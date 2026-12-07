@@ -1,5 +1,9 @@
-# 덤샷 공통 UI 작업 안내
+# 덤샷 UI 기준
 
-공통 UI 기준은 [SuperSGames 중앙 UI 템플릿](https://github.com/SuperSGames/SuperSGames/blob/main/PROJECT_TEMPLATES/UI.md)을 정본으로 참고한다.
+- 모바일 2D 세로형, 논리 화면 414×896. 최상위 게임 화면만 균일 스케일한다.
+- UI와 캐릭터는 승인된 래스터 이미지 또는 새 원화를 사용한다. 도형 조립으로 그림을 대체하지 않는다.
+- 신규 버튼은 normal/pressed 원화를 기본으로 하고, 탭·스위치는 필요한 상태별 원화를 사용한다. 숫자와 가변 문구는 코드로 표시한다.
+- 격자 이미지: 기본 셀 256×256px, 요청 크기 우선. PNG RGBA, 투명 배경, 각 셀 외곽 2px alpha=0을 실픽셀로 확인한다.
+- 부분 수정은 해당 요소와 관련 동작만 확인한다. 중앙 UI 템플릿은 추가 세부 사항이 필요한 경우 참고 자료로 사용한다.
 
-요청과 직접 관련된 UI만 확인하고, 단순 위치·크기·간격 수정에서는 전체 UI를 다시 조사하지 않는다.
+참고: [공통 UI 템플릿](https://github.com/SuperSGames/SuperSGames/blob/main/PROJECT_TEMPLATES/UI.md)
