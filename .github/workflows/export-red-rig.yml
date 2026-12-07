@@ -19,7 +19,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/red/red_survivor_parts_1x3.png assets/characters/red/rig.json
+          git add assets/characters/red/red_survivor_parts_1x3.png assets/characters/red/rig.json assets/characters/red/rig_preview.jpg
           if ! git diff --cached --quiet; then
             git commit -m "Export red survivor rig atlas"
             git push origin HEAD:main

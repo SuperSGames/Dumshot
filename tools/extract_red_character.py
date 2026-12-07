@@ -65,3 +65,21 @@ for i in range(3):
 sheet.save(OUT/"red_survivor_parts_1x3.png",optimize=True)
 (OUT/"rig.json").write_text(json.dumps(meta,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print("Saved 768x256 RGBA atlas; all cell borders alpha=0")
+
+# Render neutral, front, and outward poses for visual inspection.
+import math
+preview=Image.new("RGBA",(768,256),(77,69,84,255))
+bodycell=sheet.crop((0,0,256,256))
+for idx,angles in enumerate([(0,0),(105,-105),(35,-35)]):
+    pose=Image.new("RGBA",(256,256),(0,0,0,0))
+    pose.alpha_composite(bodycell)
+    for name,angle in zip(("left","right"),angles):
+        p=meta["parts"][name]
+        sx,sy=meta["parts"]["body"]["shoulders"][name]
+        px,py=p["pivot"]
+        a=math.radians(angle);c=math.cos(a);s=math.sin(a)
+        cellim=sheet.crop((p["cell"]*256,0,(p["cell"]+1)*256,256))
+        rot=cellim.transform((256,256),Image.Transform.AFFINE,(c,s,px-c*sx-s*sy,-s,c,py+s*sx-c*sy),resample=Image.Resampling.BICUBIC)
+        pose.alpha_composite(rot)
+    preview.alpha_composite(pose,(idx*256,0))
+preview.convert("RGB").save(OUT/"rig_preview.jpg",quality=92)
