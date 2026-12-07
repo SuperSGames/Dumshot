@@ -1,6 +1,6 @@
 from pathlib import Path
 import json, math
-from PIL import Image, ImageDraw, ImageChops
+from PIL import Image, ImageDraw, ImageChops, ImageFilter
 ROOT=Path(__file__).resolve().parents[1]
 im=Image.open(ROOT/"assets/characters/characters_concept.webp").convert("RGBA")
 assert im.size==(1448,1086), im.size
@@ -50,11 +50,28 @@ for row,(name,bodybox,outline,arms) in enumerate(RIGS):
         ab=(min(x for x,y in pts)-2,min(y for x,y in pts)-2,max(x for x,y in pts)+3,max(y for x,y in pts)+3)
         arm=masked(ab,pts)
         # Remove the outer arm, retaining the shoulder joint inside the original body.
-        cut=mask(body.size,pts,bodybox[:2])
+        cut=mask(body.size,pts,bodybox[:2]).filter(ImageFilter.MaxFilter(15))
         retain=Image.new("L",body.size,255);x,y=pivot[0]-bodybox[0],pivot[1]-bodybox[1]
         ImageDraw.Draw(retain).ellipse((x-12,y-12,x+12,y+12),fill=0)
         body.putalpha(ImageChops.multiply(body.getchannel("A"),ImageChops.invert(ImageChops.multiply(cut,retain))))
         parts.append((side,arm,ab,pivot,grip))
+    # Keep the main silhouette; reject disconnected fragments from the old arm outlines.
+    a=body.getchannel("A")
+    hard=a.point(lambda p:255 if p>=24 else 0)
+    w0,h0=hard.size; pix=hard.load(); seen=set(); largest=[]
+    for yy in range(h0):
+        for xx in range(w0):
+            if not pix[xx,yy] or (xx,yy) in seen: continue
+            stack=[(xx,yy)]; seen.add((xx,yy)); component=[]
+            while stack:
+                x1,y1=stack.pop();component.append((x1,y1))
+                for x2,y2 in ((x1-1,y1),(x1+1,y1),(x1,y1-1),(x1,y1+1)):
+                    if 0<=x2<w0 and 0<=y2<h0 and pix[x2,y2] and (x2,y2) not in seen:
+                        seen.add((x2,y2));stack.append((x2,y2))
+            if len(component)>len(largest):largest=component
+    keep=Image.new("L",a.size);ImageDraw.Draw(keep).point(largest,fill=255)
+    keep=keep.filter(ImageFilter.MaxFilter(5))
+    body.putalpha(ImageChops.multiply(a,keep))
     scale=min(248/body.width,248/body.height)
     sheet=Image.new("RGBA",(768,256))
     meta={"source":"../characters_concept.webp","cellSize":256,"columns":3,"rows":1,"scale":scale,"parts":{}}
