@@ -1,0 +1,693 @@
+[
+  {
+    "id": "1-1",
+    "status": "VERIFIED_CLEAR",
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        30,
+        60,
+        610
+      ],
+      [
+        60,
+        27,
+        524
+      ],
+      [
+        90,
+        100,
+        615
+      ],
+      [
+        180,
+        75,
+        629
+      ],
+      [
+        210,
+        75,
+        633
+      ],
+      [
+        240,
+        75,
+        632
+      ],
+      [
+        270,
+        75,
+        640
+      ],
+      [
+        300,
+        158,
+        557
+      ],
+      [
+        330,
+        221,
+        659
+      ],
+      [
+        360,
+        319,
+        640
+      ],
+      [
+        390,
+        292,
+        640
+      ],
+      [
+        570,
+        285,
+        632
+      ],
+      [
+        660,
+        207,
+        610
+      ],
+      [
+        690,
+        207,
+        668
+      ],
+      [
+        720,
+        60,
+        610
+      ],
+      [
+        750,
+        40,
+        552
+      ],
+      [
+        780,
+        59,
+        571
+      ],
+      [
+        840,
+        142,
+        654
+      ],
+      [
+        870,
+        70,
+        625
+      ],
+      [
+        900,
+        73,
+        629
+      ],
+      [
+        930,
+        95,
+        629
+      ],
+      [
+        960,
+        94,
+        629
+      ],
+      [
+        990,
+        79,
+        640
+      ],
+      [
+        1020,
+        132,
+        130
+      ],
+      [
+        1050,
+        89,
+        667
+      ],
+      [
+        1080,
+        280,
+        615
+      ],
+      [
+        1140,
+        267,
+        617
+      ],
+      [
+        1320,
+        275,
+        635
+      ]
+    ],
+    "verified": true,
+    "proof": {
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "hp": 100,
+      "maxHp": 100,
+      "minHp": 100,
+      "minHpPercent": 100,
+      "earned": 28,
+      "damage": 0,
+      "movement": 1487.868387707445,
+      "overlaps": 0,
+      "ticks": 1800,
+      "threats": {
+        "launched": 0,
+        "hit": 0,
+        "blocked": 0,
+        "expired": 0,
+        "offscreen": 0,
+        "minClearance": null
+      }
+    },
+    "expected": {
+      "result": "won",
+      "kills": 12,
+      "hp": 100,
+      "tick": 1800
+    },
+    "expanded": 9872,
+    "simulatedTicks": 296160,
+    "depth": 60,
+    "dead": 0,
+    "overlapRejected": 0,
+    "peakBeam": 12,
+    "bestTick": 1800,
+    "history": [
+      {
+        "tick": 300,
+        "alive": 12,
+        "bestKills": 2,
+        "expanded": 1442
+      },
+      {
+        "tick": 600,
+        "alive": 12,
+        "bestKills": 4,
+        "expanded": 3206
+      },
+      {
+        "tick": 900,
+        "alive": 12,
+        "bestKills": 7,
+        "expanded": 4996
+      },
+      {
+        "tick": 1200,
+        "alive": 12,
+        "bestKills": 9,
+        "expanded": 6759
+      },
+      {
+        "tick": 1500,
+        "alive": 12,
+        "bestKills": 12,
+        "expanded": 8392
+      }
+    ],
+    "options": {
+      "width": 12,
+      "step": 30,
+      "budget": 18000,
+      "strategy": "balanced"
+    },
+    "scope": "bounded beam search, exact forked combat including RNG, full spawn schedule, no authored route; independent full replay; failure is not impossibility or human difficulty proof"
+  },
+  {
+    "id": "1-2",
+    "status": "VERIFIED_CLEAR",
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        30,
+        354,
+        610
+      ],
+      [
+        60,
+        270,
+        641
+      ],
+      [
+        90,
+        270,
+        614
+      ],
+      [
+        150,
+        280,
+        625
+      ],
+      [
+        210,
+        304,
+        629
+      ],
+      [
+        270,
+        304,
+        668
+      ],
+      [
+        300,
+        207,
+        610
+      ],
+      [
+        330,
+        144,
+        668
+      ],
+      [
+        360,
+        31,
+        666
+      ],
+      [
+        390,
+        132,
+        130
+      ],
+      [
+        420,
+        70,
+        577
+      ],
+      [
+        510,
+        65,
+        625
+      ],
+      [
+        540,
+        65,
+        624
+      ],
+      [
+        570,
+        90,
+        629
+      ],
+      [
+        660,
+        173,
+        546
+      ],
+      [
+        690,
+        154,
+        668
+      ],
+      [
+        720,
+        310,
+        615
+      ],
+      [
+        750,
+        241,
+        633
+      ],
+      [
+        810,
+        354,
+        610
+      ],
+      [
+        840,
+        329,
+        615
+      ],
+      [
+        930,
+        293,
+        635
+      ],
+      [
+        1020,
+        207,
+        610
+      ],
+      [
+        1080,
+        90,
+        610
+      ],
+      [
+        1110,
+        34,
+        668
+      ],
+      [
+        1140,
+        43,
+        545
+      ],
+      [
+        1170,
+        43,
+        572
+      ],
+      [
+        1200,
+        43,
+        455
+      ],
+      [
+        1230,
+        60,
+        610
+      ],
+      [
+        1260,
+        95,
+        625
+      ],
+      [
+        1290,
+        93,
+        628
+      ],
+      [
+        1320,
+        93,
+        627
+      ],
+      [
+        1410,
+        176,
+        545
+      ],
+      [
+        1440,
+        125,
+        569
+      ]
+    ],
+    "verified": true,
+    "proof": {
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "hp": 100,
+      "maxHp": 100,
+      "minHp": 100,
+      "minHpPercent": 100,
+      "earned": 28,
+      "damage": 0,
+      "movement": 1773.8137509681128,
+      "overlaps": 0,
+      "ticks": 1800,
+      "threats": {
+        "launched": 0,
+        "hit": 0,
+        "blocked": 0,
+        "expired": 0,
+        "offscreen": 0,
+        "minClearance": null
+      }
+    },
+    "expected": {
+      "result": "won",
+      "kills": 12,
+      "hp": 100,
+      "tick": 1800
+    },
+    "expanded": 9928,
+    "simulatedTicks": 297840,
+    "depth": 60,
+    "dead": 0,
+    "overlapRejected": 0,
+    "peakBeam": 12,
+    "bestTick": 1800,
+    "history": [
+      {
+        "tick": 300,
+        "alive": 12,
+        "bestKills": 2,
+        "expanded": 1427
+      },
+      {
+        "tick": 600,
+        "alive": 12,
+        "bestKills": 4,
+        "expanded": 3195
+      },
+      {
+        "tick": 900,
+        "alive": 12,
+        "bestKills": 6,
+        "expanded": 4974
+      },
+      {
+        "tick": 1200,
+        "alive": 12,
+        "bestKills": 8,
+        "expanded": 6747
+      },
+      {
+        "tick": 1500,
+        "alive": 12,
+        "bestKills": 12,
+        "expanded": 8360
+      }
+    ],
+    "options": {
+      "width": 12,
+      "step": 30,
+      "budget": 18000,
+      "strategy": "balanced"
+    },
+    "scope": "bounded beam search, exact forked combat including RNG, full spawn schedule, no authored route; independent full replay; failure is not impossibility or human difficulty proof"
+  },
+  {
+    "id": "1-3",
+    "status": "VERIFIED_CLEAR",
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        30,
+        60,
+        610
+      ],
+      [
+        60,
+        27,
+        524
+      ],
+      [
+        90,
+        100,
+        615
+      ],
+      [
+        120,
+        95,
+        668
+      ],
+      [
+        150,
+        100,
+        610
+      ],
+      [
+        180,
+        76,
+        630
+      ],
+      [
+        210,
+        77,
+        629
+      ],
+      [
+        300,
+        159,
+        547
+      ],
+      [
+        330,
+        80,
+        648
+      ],
+      [
+        360,
+        280,
+        615
+      ],
+      [
+        420,
+        266,
+        617
+      ],
+      [
+        600,
+        266,
+        500
+      ],
+      [
+        630,
+        295,
+        639
+      ],
+      [
+        660,
+        206,
+        531
+      ],
+      [
+        690,
+        142,
+        633
+      ],
+      [
+        720,
+        79,
+        531
+      ],
+      [
+        750,
+        98,
+        550
+      ],
+      [
+        780,
+        98,
+        667
+      ],
+      [
+        810,
+        98,
+        640
+      ],
+      [
+        870,
+        100,
+        615
+      ],
+      [
+        900,
+        75,
+        629
+      ],
+      [
+        930,
+        96,
+        629
+      ],
+      [
+        1080,
+        96,
+        668
+      ],
+      [
+        1110,
+        280,
+        615
+      ],
+      [
+        1170,
+        269,
+        618
+      ]
+    ],
+    "verified": true,
+    "proof": {
+      "won": true,
+      "result": "won",
+      "kills": 16,
+      "escaped": 0,
+      "hp": 100,
+      "maxHp": 100,
+      "minHp": 100,
+      "minHpPercent": 100,
+      "earned": 32,
+      "damage": 0,
+      "movement": 1612.1105245975016,
+      "overlaps": 0,
+      "ticks": 1800,
+      "threats": {
+        "launched": 0,
+        "hit": 0,
+        "blocked": 0,
+        "expired": 0,
+        "offscreen": 0,
+        "minClearance": null
+      }
+    },
+    "expected": {
+      "result": "won",
+      "kills": 16,
+      "hp": 100,
+      "tick": 1800
+    },
+    "expanded": 10030,
+    "simulatedTicks": 300900,
+    "depth": 60,
+    "dead": 0,
+    "overlapRejected": 0,
+    "peakBeam": 12,
+    "bestTick": 1800,
+    "history": [
+      {
+        "tick": 300,
+        "alive": 12,
+        "bestKills": 1,
+        "expanded": 1454
+      },
+      {
+        "tick": 600,
+        "alive": 12,
+        "bestKills": 5,
+        "expanded": 3268
+      },
+      {
+        "tick": 900,
+        "alive": 12,
+        "bestKills": 8,
+        "expanded": 5078
+      },
+      {
+        "tick": 1200,
+        "alive": 12,
+        "bestKills": 12,
+        "expanded": 6850
+      },
+      {
+        "tick": 1500,
+        "alive": 12,
+        "bestKills": 15,
+        "expanded": 8498
+      }
+    ],
+    "options": {
+      "width": 12,
+      "step": 30,
+      "budget": 18000,
+      "strategy": "balanced"
+    },
+    "scope": "bounded beam search, exact forked combat including RNG, full spawn schedule, no authored route; independent full replay; failure is not impossibility or human difficulty proof"
+  }
+]
