@@ -1,0 +1,71 @@
+{
+  "image": "dumshot_skill_icons_2x4.png",
+  "width": 1024,
+  "height": 512,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "rows": 2,
+  "columns": 4,
+  "format": "RGBA PNG",
+  "transparentBorder": 2,
+  "sha256": "d52d19034c99bc89f033d6f6c9083a646f92df5c97540c1d9124bff153280ec6",
+  "icons": [
+    {
+      "id": "power",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "id": "rapid",
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "id": "speed",
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "id": "health",
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "id": "armor",
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "id": "multi",
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "id": "regen",
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    {
+      "id": "crit",
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    }
+  ],
+  "style": "angular cel-shaded, muted saturated skill colors, separate from slot frame"
+}
