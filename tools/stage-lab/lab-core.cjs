@@ -41,8 +41,8 @@ function legacyDraft(input={}){
 function newDraft(input={}){
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
  d.waves=[];d.obstacles=[];d.turrets=[];
- d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
- const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));d.rewards=copy(input.rewards??{clearCoins:n.coins,reward:n.reward,discount:n.discount,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}});
+ d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});d.progression.policy=C.validateEconomy(d.progression.policy??C.economyPolicy);try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
+ const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));d.rewards=copy(input.rewards??{clearCoins:C.defaultStageCoins(n.depth,d.tier,n.checkpoint,d.progression.policy),reward:n.reward,discount:n.discount,killCoins:copy(d.progression.policy.stage.killCoins)});
  const count=Math.max(2,Math.min(8,Math.floor((d.duration-3)/6)));
  const rng2=rng(d.seed+Number(d.id.split("-")[0])*7919+Number(d.id.split("-")[1])*113);
  const flip=rng2()<.5,first=flip?310:100,second=flip?100:310;
@@ -122,7 +122,9 @@ function compile(d){
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
 function proven(d){const q=economy.resolve(d.id,d.progression??{});fail(economy.key(q.build)===economy.key(d.loadout),"requested loadout does not match coin proof");return q;}
 function economyQuote(d){return economy.quote(d.id,d.progression??{});}
-function growthCatalog(){return {weapons:C.weapons,skills:C.skills,skillCap:C.cap};}
+function growthCatalog(){return {weapons:C.weapons,skills:C.skills,skillCap:C.cap,policy:copy(C.economyPolicy)};}
+function policyPreview(p){return economy.policyPreview(p);}
+function endlessTest(p,runs){return economy.endlessTest(p,runs);}
 function growthCompare(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return economy.compare(d.id,d.progression??{},b.definition);}
 function curve(d,trials=100){const built=compile(d);fail(!built.unsupported.length,"engine unsupported");return probabilityCurve(C,d.id,built.definition,trials,proven(d).state);}
 function assess(d){
@@ -138,7 +140,7 @@ function assess(d){
  const idle=v.candidateSummary.find(c=>c.name==="idle");
  if(d.criteria.minClearance!==undefined){fail(finite(d.criteria.minClearance,0,100),"clearance criterion");if(!v.solution?.threats?.launched||v.solution.threats.hit||v.solution.threats.minClearance<d.criteria.minClearance)warnings.push("PROJECTILE_CLEARANCE_FAIL");}
  if(d.criteria.requireProjectileContrast){const bad=replay(d,[[0,207,460]]);if(!bad.threats.hit)warnings.push("NO_PROJECTILE_CONTRAST");}
- const boss=economy.resolve(d.id,d.progression??{},"boss","save");const minimum=verifyStage(C,d.id,built.definition,boss.state);if(!minimum.passed)warnings.push("MINIMUM_BOSS_ROUTE_FAIL");
+ const boss=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");const minimum=verifyStage(C,d.id,built.definition,boss.state);if(!minimum.passed)warnings.push("MINIMUM_BOSS_ROUTE_FAIL");
  const growth=growthCompare(d);if(growth.rows.some(x=>x.idle?.won))warnings.push("UPGRADED_IDLE_CLEAR");if(growth.rows.some(x=>x.error||!x.complete))warnings.push("GROWTH_COVERAGE_INCOMPLETE");if(growth.rows.some(x=>x.answer&&!x.answer.won))warnings.push("GROWTH_ANSWER_FAIL");
  const qualityPassed=v.passed&&!warnings.some(x=>["MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
  return {...v,qualityPassed,probability,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
@@ -166,6 +168,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest};
 }
 module.exports=labFactory(loadCore(),verifyStage);

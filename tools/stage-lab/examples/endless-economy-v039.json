@@ -1,0 +1,131 @@
+{
+  "policy": {
+    "schema": 1,
+    "priceGrowth": 0.55,
+    "weaponLevelCap": 20,
+    "weaponStats": {
+      "pistol": {
+        "damage": 22,
+        "delay": 0.48,
+        "count": 1,
+        "spread": 0.12,
+        "damageGrowth": 0.28
+      },
+      "shotgun": {
+        "damage": 10,
+        "delay": 0.8,
+        "count": 4,
+        "spread": 0.22,
+        "damageGrowth": 0.28
+      },
+      "rifle": {
+        "damage": 9,
+        "delay": 0.19,
+        "count": 1,
+        "spread": 0.08,
+        "damageGrowth": 0.28
+      }
+    },
+    "skillStats": {
+      "power": 0.25,
+      "rapid": 0.17,
+      "speed": 0.08,
+      "health": 20,
+      "armor": 0.16,
+      "multi": 1,
+      "regen": 0.5,
+      "crit": 0.08
+    },
+    "weaponPrices": {
+      "pistol": 10,
+      "shotgun": 70,
+      "rifle": 80
+    },
+    "skillPrices": {
+      "power": 30,
+      "rapid": 35,
+      "speed": 25,
+      "health": 30,
+      "armor": 35,
+      "multi": 55,
+      "regen": 45,
+      "crit": 40
+    },
+    "stage": {
+      "base": 18,
+      "perDepth": 5,
+      "perTier": 25,
+      "bossMultiplier": 1.45,
+      "killCoins": {
+        "walker": 1,
+        "runner": 1,
+        "tank": 3,
+        "clown": 1,
+        "animal": 1,
+        "boss": 20
+      },
+      "failedKillPercent": 100
+    },
+    "endless": {
+      "checkpointMeters": 10,
+      "revisitPercent": 5,
+      "newPercent": 100,
+      "checkpointBonus": 100,
+      "killCoins": {
+        "walker": 1,
+        "runner": 1,
+        "tank": 3,
+        "clown": 1,
+        "animal": 1,
+        "boss": 20
+      }
+    }
+  },
+  "actual": {
+    "rows": [
+      {
+        "result": "test_stop",
+        "seconds": 20,
+        "coins": 217,
+        "kills": 17,
+        "hp": 100,
+        "current": 20,
+        "priorBest": 0,
+        "best": 20,
+        "checkpoint": 20,
+        "next": 30,
+        "remaining": 10,
+        "newArea": true,
+        "bonus": 200,
+        "oldCoins": 0,
+        "newCoins": 17
+      },
+      {
+        "result": "test_stop",
+        "seconds": 20,
+        "coins": 229,
+        "kills": 19,
+        "hp": 100,
+        "current": 40,
+        "priorBest": 20,
+        "best": 40,
+        "checkpoint": 40,
+        "next": 50,
+        "remaining": 10,
+        "newArea": true,
+        "bonus": 200,
+        "oldCoins": 0,
+        "newCoins": 29
+      }
+    ],
+    "coins": 446,
+    "record": {
+      "bestTick": 2400,
+      "checkpointTick": 2400,
+      "carry": 0
+    },
+    "model": "actual fixed-tick combat, test controls not human statistics"
+  },
+  "proofCoins": 217,
+  "stageCoins": 48
+}

@@ -22,6 +22,8 @@ function dispatch(endpoint,p){
  if(endpoint==="economy")return L.economyQuote(p.draft);
  if(endpoint==="growth")return L.growthCompare(p.draft);
  if(endpoint==="growthcatalog")return L.growthCatalog();
+ if(endpoint==="policypreview")return L.policyPreview(p.policy);
+ if(endpoint==="endlesstest")return L.endlessTest(p.policy,p.runs);
  if(endpoint==="search")return L.search(p.settings,p.attempts);
  throw Error("unknown endpoint");
 }
