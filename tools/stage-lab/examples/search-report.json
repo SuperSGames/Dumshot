@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "id": "2-2",
+    "seed": 42,
+    "duration": 35,
+    "pattern": "pincer",
+    "difficulty": 5
+  },
+  "history": [
+    {
+      "attempt": 0,
+      "difficulty": 5,
+      "reason": "initial",
+      "status": "FAILED",
+      "rate": 0,
+      "warnings": [
+        "FEW_FOUND_ROUTES",
+        "NO_REPRODUCIBLE_CLEAR"
+      ]
+    },
+    {
+      "attempt": 1,
+      "difficulty": 4,
+      "reason": "no robust clear: reduce pressure and change layout",
+      "status": "CLEAR_ONLY",
+      "rate": 0.45161290322580644,
+      "warnings": [
+        "IDLE_CLEAR",
+        "SIMPLE_ROUTE_WIN_RATE"
+      ]
+    },
+    {
+      "attempt": 2,
+      "difficulty": 5,
+      "reason": "too many simple clears: raise pressure and change layout",
+      "status": "FAILED",
+      "rate": 0,
+      "warnings": [
+        "FEW_FOUND_ROUTES",
+        "NO_REPRODUCIBLE_CLEAR"
+      ]
+    },
+    {
+      "attempt": 3,
+      "difficulty": 4,
+      "reason": "no robust clear: reduce pressure and change layout",
+      "status": "CANDIDATE_QUALIFIED",
+      "rate": 0.06451612903225806,
+      "warnings": []
+    }
+  ],
+  "best": {
+    "id": "2-2",
+    "status": "CANDIDATE_QUALIFIED",
+    "qualityPassed": true
+  }
+}

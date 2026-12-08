@@ -43,6 +43,10 @@ function compile(d){
  fail(d.criteria&&finite(d.criteria.minHp,1,100)&&finite(d.criteria.maxSimpleWinRate,0,1)&&typeof d.criteria.requireMovement==="boolean"&&typeof d.criteria.requireAlternative==="boolean","criteria");
  fail(d.loadout&&["pistol","shotgun","rifle"].includes(d.loadout.left)&&["pistol","shotgun","rifle"].includes(d.loadout.right)&&integer(d.loadout.leftLevel,1,20)&&integer(d.loadout.rightLevel,1,20)&&d.loadout.skills&&Object.entries(d.loadout.skills).every(([k,v])=>C.skills.some(s=>s.id===k)&&integer(v,0,5)),"loadout");
  fail(Array.isArray(d.route)&&d.route.length>0&&d.route.length<=400&&d.route.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>d.route[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"route");
+ function validateSegments(items,key,validate){fail(Array.isArray(items)&&items.length>0&&items.length<=36,key+" count");let end=0;for(const p of items){fail(p&&finite(p.start,0,d.duration)&&finite(p.end,0,d.duration)&&p.start===end&&p.end>p.start&&validate(p),key+" must be ordered, contiguous, valid");end=p.end;}fail(end===d.duration,key+" must cover full duration");}
+ validateSegments(d.phases,"phases",p=>typeof p.name==="string"&&p.name.length<=80&&typeof p.intent==="string"&&p.intent.length<=240&&integer(p.intensity,1,10));
+ validateSegments(d.terrainSegments,"terrain",p=>THEMES.includes(p.kind));
+ fail(integer(d.revision,1,9999)&&integer(d.seed,0,2147483647)&&integer(d.attempt,0,99),"revision/seed");
  const unsupported=[],occupied=new Set(),obstacles=[];
  function reserve(col,row,w){fail(integer(col,0,5)&&integer(row,-Math.ceil((680+d.duration*32)/69)-2,-1)&&col+w<=6,"grid bounds");for(let x=col;x<col+w;x++){let k=x+","+row;fail(!occupied.has(k),"overlapping object "+k);occupied.add(k);}fail(Array.from({length:6},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length<=4,"corridor narrower than two cells");}
  for(const o of d.obstacles){fail(Object.hasOwn(OBSTACLES,o.kind),"unknown obstacle");let w=OBSTACLES[o.kind];reserve(o.col,o.row,w);obstacles.push([o.col,o.row,w,1,o.kind]);}
@@ -84,11 +88,24 @@ function signature(d){const {definition}=compile(d);const normal=definition.obst
 function replay(d,route){
  const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
  const rr=route||d.route;fail(rr.length>0&&rr.length<=2000&&rr.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>rr[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"invalid replay route");
- const g=C.verificationStart(C.blank(),d.id,built.definition),frames=[];let i=0;
+ const g=C.verificationStart(C.blank(),d.id,built.definition),frames=[{t:0,hp:g.hp,player:[g.x,g.y],enemies:[],shots:[],hostile:[],obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:0,escaped:0}];let i=0;
  for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<rr.length&&rr[i+1][0]<=g.tick)i++;g.targetX=rr[i][1];g.targetY=rr[i][2];C.step(g,C.TICK);if(g.tick%6===0||g.result)frames.push({t:g.tick,hp:g.hp,player:[g.x,g.y],enemies:g.enemies.map(e=>[e.x,e.y,e.type,e.hp]),shots:g.shots.map(b=>[b.x,b.y]),hostile:g.hostile.map(b=>[b.x,b.y]),obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:g.kills,escaped:g.escaped});}
  return {result:g.result||"timeout",frames};
 }
-function search(input,attempts=3){fail(integer(attempts,1,8),"attempts 1..8");let best=null,history=[];for(let i=0;i<attempts;i++){try{const d=newDraft({...input,attempt:(input.attempt||0)+i});const v=assess(d);history.push({attempt:d.attempt,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});if(!best||Number(v.qualityPassed)>Number(best.report.qualityPassed)||v.passed&&!best.report.passed||v.passed===best.report.passed&&(v.simpleWinRate??1)<(best.report.simpleWinRate??1))best={draft:d,report:v};if(v.qualityPassed)break;}catch(e){history.push({attempt:i,status:"INVALID",error:e.message});}}return {best,history};}
+function search(input,attempts=3){
+ fail(integer(attempts,1,8),"attempts 1..8");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial";
+ const compare=v=>[Number(!!v.qualityPassed),Number(!!v.passed),-(v.simpleWinRate??1),v.solution?.minHp??0];
+ const better=(a,b)=>{const aa=compare(a),bb=compare(b);for(let i=0;i<aa.length;i++)if(aa[i]!==bb[i])return aa[i]>bb[i];return false;};
+ for(let i=0;i<attempts;i++){try{
+  const d=newDraft({...input,difficulty,attempt:Number(input.attempt||0)+i});const v=assess(d);
+  history.push({attempt:d.attempt,difficulty,reason,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});
+  if(!best||better(v,best.report))best={draft:d,report:v};
+  if(v.qualityPassed)break;
+  if(!v.passed){difficulty=Math.max(1,difficulty-1);reason="no robust clear: reduce pressure and change layout";}
+  else{difficulty=Math.min(10,difficulty+1);reason="too many simple clears: raise pressure and change layout";}
+ }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
+ return {best,history};
+}
 return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search};
 }
 module.exports=labFactory(loadCore(),verifyStage);
