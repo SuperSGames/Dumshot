@@ -1,0 +1,26 @@
+{
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "columns": 3,
+  "rows": 3,
+  "footprint": [
+    1,
+    1
+  ],
+  "rotationDegrees": 360,
+  "rotationMode": "whole_sprite",
+  "blocksMovement": true,
+  "blocksProjectiles": true,
+  "attackBehavior": "not implemented",
+  "items": [
+    "cannon",
+    "toxic_cannon",
+    "double_cannon",
+    "flamethrower",
+    "electric_tower",
+    "rocket_launcher",
+    "rotary_saw",
+    "spiked_flail",
+    "fortified_cannon"
+  ]
+}
