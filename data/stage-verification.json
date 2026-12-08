@@ -1,12 +1,5 @@
 {
   "version": "0.3.7",
-  "regression": [
-    "both projectiles blocked",
-    "overlap rejected",
-    "spawn collision rejected",
-    "escaped enemy fails",
-    "swept hit and near miss"
-  ],
   "stages": [
     {
       "id": "1-1",

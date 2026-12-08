@@ -24,7 +24,9 @@
     "targetEnabled": false,
     "targetExecution": 50,
     "targetWin": 50,
-    "targetTolerance": 25
+    "targetTolerance": 25,
+    "minClearance": 8,
+    "requireProjectileContrast": true
   },
   "phases": [
     {
@@ -208,15 +210,15 @@
   "turrets": [
     {
       "col": 3,
-      "row": -14,
+      "row": -12,
       "kind": "gun_turret",
-      "fire": "fan",
-      "angle": 115,
+      "fire": "radial",
+      "angle": 90,
       "rotation": 180,
       "range": 680,
       "windup": 0.6,
       "cooldown": 1.8,
-      "count": 3,
+      "count": 8,
       "speed": 220,
       "spread": 35,
       "damage": 24,

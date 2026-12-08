@@ -62,7 +62,12 @@ function newDraft(input={}){
  d.obstacles=[{col:d.attempt%2?5:0,row:-12,kind:obTypes[0]},{col:d.attempt%2?0:5,row:-18,kind:obTypes[1]}];
  if(d.tier===3)wave(Math.round((d.duration-4)*60),"boss",207,-16);
  d.waves.sort((a,b)=>a.tick-b.tick);
- d.notes="Route-first interception prototype. Threats are generated only after the answer is fixed; new turret/true bullet-dodge mechanics remain unsupported.";
+ if(input.turretEnabled===true){
+  const col=d.attempt%2?2:3,row=[-14,-12,-10][Math.floor(d.attempt/2)%3],angle=[115,90,65][Math.floor(d.attempt/6)%3];
+  d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:680,windup:.6,cooldown:1.8,count:3,speed:220,spread:35,damage:24,hp:100,destructible:false,aimMode:"fixed",startTick:90,endTick:Math.min(d.duration*60-120,1300),radius:2,life:3});
+  d.criteria.minClearance=8;d.criteria.requireProjectileContrast=true;
+ }
+ d.notes="Route-first: authored route remains fixed. Optional turret threats are constructed before verification. Unsupported attacks cannot qualify.";
  return d;
 }
 function compile(d){
@@ -109,6 +114,7 @@ function compile(d){
  const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
+function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
 function curve(d,trials=100){const built=compile(d);fail(!built.unsupported.length,"engine unsupported");return probabilityCurve(C,d.id,built.definition,trials);}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -119,7 +125,10 @@ function assess(d){
  const warnings=[...v.warnings];if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHp<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
  if(!answerMatches)warnings.push("MISSING_OR_CHANGED_PREAUTHORED_PLAN");
  let probability=null;if(v.passed&&answerMatches){probability=curve(d);if(d.criteria.targetEnabled){const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(Math.abs(at.winPercent-d.criteria.targetWin)>d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}}
- const qualityPassed=v.passed&&!warnings.some(x=>["IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
+ const idle=v.candidateSummary.find(c=>c.name==="idle");
+ if(d.criteria.minClearance!==undefined){fail(finite(d.criteria.minClearance,0,100),"clearance criterion");if(!v.solution?.threats?.launched||v.solution.threats.hit||v.solution.threats.minClearance<d.criteria.minClearance)warnings.push("PROJECTILE_CLEARANCE_FAIL");}
+ if(d.criteria.requireProjectileContrast){const bad=replay(d,[[0,207,460]]);if(!bad.threats.hit)warnings.push("NO_PROJECTILE_CONTRAST");}
+ const qualityPassed=v.passed&&!warnings.some(x=>["PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
  return {...v,qualityPassed,probability,strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
@@ -145,6 +154,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

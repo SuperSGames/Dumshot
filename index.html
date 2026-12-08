@@ -417,7 +417,7 @@
   function turretCenter(g,t){return {x:t.col*TILE+TILE/2,y:680+t.row*TILE+g.distance+TILE/2};}
   function launchHostile(g,b){b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
   function endHostile(g,b,result,x=b.x,y=b.y){if(b.ended)return;b.ended=true;b.life=0;g.threats[result]=(g.threats[result]||0)+1;if(g.trace)g.trace.push({event:result,tick:g.tick,id:b.id,source:b.source,x,y,minClearance:Number.isFinite(b.minClearance)?b.minClearance:null});}
-  function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(g.tick<t.startTick||g.tick>t.endTick||q.y<-34||q.y>714){t.warning=false;t.locked=null;continue;}
+  function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(g.tick<t.startTick||g.tick>t.endTick||q.y<34.5||q.y>645.5){t.warning=false;t.locked=null;continue;}
     const aim=t.aimMode==="fixed"?radians(t.angle):Math.atan2(g.y-q.y,g.x-q.x);
     if(t.locked===null){t.heading=turnToward(t.heading,aim,radians(t.rotation)*dt);if(g.tick>=t.nextTick&&Math.hypot(g.x-q.x,g.y-q.y)<=t.range&&Math.abs(Math.atan2(Math.sin(aim-t.heading),Math.cos(aim-t.heading)))<.035){t.locked=t.heading;t.fireTick=g.tick+Math.max(1,Math.round(t.windup*60));t.warning=true;if(g.trace)g.trace.push({event:"warning",tick:g.tick,source:t.id,x:q.x,y:q.y,angle:t.locked*180/Math.PI,fireTick:t.fireTick});}continue;}
     if(g.tick<t.fireTick)continue;
