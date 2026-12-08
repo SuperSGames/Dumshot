@@ -1,0 +1,1172 @@
+{
+  "rows": [
+    {
+      "mode": "boss",
+      "policy": "save",
+      "minimum": true,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "boss",
+      "policy": "save",
+      "minimum": false,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "boss",
+      "policy": "weapon",
+      "minimum": false,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "boss",
+      "policy": "shotgun",
+      "minimum": false,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "boss",
+      "policy": "rifle",
+      "minimum": false,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "boss",
+      "policy": "split",
+      "minimum": false,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "boss",
+      "policy": "skill",
+      "minimum": false,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "boss",
+      "policy": "mixed",
+      "minimum": false,
+      "complete": true,
+      "missing": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 0,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "select",
+      "policy": "save",
+      "minimum": false,
+      "complete": false,
+      "missing": 5,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 76,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "select",
+      "policy": "weapon",
+      "minimum": false,
+      "complete": false,
+      "missing": 5,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 2,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 21,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          115
+        ],
+        [
+          138,
+          205
+        ],
+        [
+          138,
+          295
+        ],
+        [
+          138,
+          385
+        ],
+        [
+          138,
+          475
+        ],
+        [
+          207,
+          30
+        ],
+        [
+          207,
+          115
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          207,
+          295
+        ],
+        [
+          207,
+          385
+        ],
+        [
+          207,
+          475
+        ],
+        [
+          276,
+          30
+        ],
+        [
+          276,
+          115
+        ],
+        [
+          276,
+          205
+        ],
+        [
+          276,
+          295
+        ],
+        [
+          390,
+          295
+        ]
+      ],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "STATIC_POSITION_CLEAR"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "select",
+      "policy": "shotgun",
+      "minimum": false,
+      "complete": false,
+      "missing": 5,
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 6,
+      "won": false,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 4,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 0,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "PRECISION_ANSWER_FAILED",
+        "LOCAL_INPUT_FRAGILE",
+        "COMBINED_INPUT_FRAGILE"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "select",
+      "policy": "rifle",
+      "minimum": false,
+      "complete": false,
+      "missing": 5,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 76,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "select",
+      "policy": "split",
+      "minimum": false,
+      "complete": false,
+      "missing": 5,
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 6,
+      "won": false,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 4,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 0,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "PRECISION_ANSWER_FAILED",
+        "LOCAL_INPUT_FRAGILE",
+        "COMBINED_INPUT_FRAGILE"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "select",
+      "policy": "skill",
+      "minimum": false,
+      "complete": false,
+      "missing": 5,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "speed": 1,
+          "power": 1
+        }
+      },
+      "coins": 32,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          115
+        ],
+        [
+          138,
+          205
+        ],
+        [
+          138,
+          295
+        ],
+        [
+          138,
+          385
+        ],
+        [
+          138,
+          475
+        ],
+        [
+          207,
+          30
+        ],
+        [
+          207,
+          115
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          207,
+          295
+        ],
+        [
+          207,
+          385
+        ],
+        [
+          207,
+          475
+        ],
+        [
+          276,
+          30
+        ],
+        [
+          276,
+          115
+        ],
+        [
+          276,
+          205
+        ],
+        [
+          276,
+          295
+        ],
+        [
+          390,
+          295
+        ]
+      ],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "STATIC_POSITION_CLEAR"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "select",
+      "policy": "mixed",
+      "minimum": false,
+      "complete": false,
+      "missing": 5,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 2,
+        "rightLevel": 1,
+        "skills": {
+          "speed": 1
+        }
+      },
+      "coins": 1,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          115
+        ],
+        [
+          138,
+          205
+        ],
+        [
+          138,
+          295
+        ],
+        [
+          138,
+          385
+        ],
+        [
+          138,
+          475
+        ],
+        [
+          207,
+          30
+        ],
+        [
+          207,
+          115
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          207,
+          295
+        ],
+        [
+          207,
+          385
+        ],
+        [
+          207,
+          475
+        ],
+        [
+          276,
+          30
+        ],
+        [
+          276,
+          115
+        ],
+        [
+          276,
+          205
+        ],
+        [
+          276,
+          295
+        ],
+        [
+          390,
+          295
+        ]
+      ],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "STATIC_POSITION_CLEAR"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "all",
+      "policy": "save",
+      "minimum": false,
+      "complete": false,
+      "missing": 20,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 181,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [],
+      "replays": 97
+    },
+    {
+      "mode": "all",
+      "policy": "weapon",
+      "minimum": false,
+      "complete": false,
+      "missing": 20,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 2,
+        "rightLevel": 2,
+        "skills": {}
+      },
+      "coins": 71,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          115
+        ],
+        [
+          138,
+          205
+        ],
+        [
+          138,
+          295
+        ],
+        [
+          138,
+          385
+        ],
+        [
+          138,
+          475
+        ],
+        [
+          207,
+          30
+        ],
+        [
+          207,
+          115
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          207,
+          295
+        ],
+        [
+          207,
+          385
+        ],
+        [
+          207,
+          475
+        ],
+        [
+          276,
+          30
+        ],
+        [
+          276,
+          115
+        ],
+        [
+          276,
+          205
+        ],
+        [
+          276,
+          295
+        ],
+        [
+          390,
+          295
+        ]
+      ],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "STATIC_POSITION_CLEAR"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "all",
+      "policy": "shotgun",
+      "minimum": false,
+      "error": "predecessor answer failed 1-3"
+    },
+    {
+      "mode": "all",
+      "policy": "rifle",
+      "minimum": false,
+      "complete": false,
+      "missing": 20,
+      "build": {
+        "left": "rifle",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 21,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          115
+        ],
+        [
+          138,
+          205
+        ],
+        [
+          138,
+          295
+        ],
+        [
+          138,
+          385
+        ],
+        [
+          207,
+          30
+        ],
+        [
+          207,
+          115
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          207,
+          295
+        ],
+        [
+          207,
+          385
+        ]
+      ],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "STATIC_POSITION_CLEAR"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "all",
+      "policy": "split",
+      "minimum": false,
+      "error": "predecessor answer failed 1-3"
+    },
+    {
+      "mode": "all",
+      "policy": "skill",
+      "minimum": false,
+      "complete": false,
+      "missing": 20,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "speed": 1,
+          "power": 2,
+          "rapid": 1,
+          "health": 1
+        }
+      },
+      "coins": 25,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [
+        [
+          69,
+          30
+        ],
+        [
+          69,
+          115
+        ],
+        [
+          69,
+          205
+        ],
+        [
+          69,
+          295
+        ],
+        [
+          69,
+          385
+        ],
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          115
+        ],
+        [
+          138,
+          205
+        ],
+        [
+          138,
+          295
+        ],
+        [
+          138,
+          385
+        ],
+        [
+          138,
+          475
+        ],
+        [
+          138,
+          565
+        ],
+        [
+          207,
+          30
+        ],
+        [
+          207,
+          115
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          207,
+          295
+        ],
+        [
+          207,
+          385
+        ],
+        [
+          207,
+          475
+        ],
+        [
+          276,
+          30
+        ],
+        [
+          276,
+          115
+        ],
+        [
+          276,
+          205
+        ],
+        [
+          276,
+          295
+        ],
+        [
+          276,
+          385
+        ],
+        [
+          276,
+          475
+        ],
+        [
+          345,
+          30
+        ],
+        [
+          345,
+          205
+        ],
+        [
+          345,
+          385
+        ],
+        [
+          390,
+          295
+        ]
+      ],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "STATIC_POSITION_CLEAR"
+      ],
+      "replays": 97
+    },
+    {
+      "mode": "all",
+      "policy": "mixed",
+      "minimum": false,
+      "complete": false,
+      "missing": 20,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 2,
+        "rightLevel": 2,
+        "skills": {
+          "speed": 1,
+          "power": 1
+        }
+      },
+      "coins": 21,
+      "won": true,
+      "hp": 100,
+      "projectileHits": 0,
+      "clearance": null,
+      "staticWins": [
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          115
+        ],
+        [
+          138,
+          205
+        ],
+        [
+          138,
+          295
+        ],
+        [
+          138,
+          385
+        ],
+        [
+          138,
+          475
+        ],
+        [
+          207,
+          30
+        ],
+        [
+          207,
+          115
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          207,
+          295
+        ],
+        [
+          207,
+          385
+        ],
+        [
+          207,
+          475
+        ],
+        [
+          276,
+          30
+        ],
+        [
+          276,
+          115
+        ],
+        [
+          276,
+          205
+        ],
+        [
+          276,
+          295
+        ],
+        [
+          276,
+          475
+        ],
+        [
+          345,
+          385
+        ],
+        [
+          390,
+          295
+        ],
+        [
+          390,
+          385
+        ]
+      ],
+      "essentialActions": 3,
+      "combined": [
+        {
+          "trials": 12,
+          "wins": 12,
+          "minHpPercent": 100
+        }
+      ],
+      "flags": [
+        "STATIC_POSITION_CLEAR"
+      ],
+      "replays": 97
+    }
+  ],
+  "uniqueBuilds": 9,
+  "replays": 873,
+  "flags": [
+    "GROWTH_COVERAGE_INCOMPLETE",
+    "STATIC_POSITION_CLEAR",
+    "PRECISION_ANSWER_FAILED",
+    "LOCAL_INPUT_FRAGILE",
+    "COMBINED_INPUT_FRAGILE"
+  ],
+  "scope": "actual shop-acquired builds; 21 progression policies plus boss-only without endless income; sampled, incomplete routes not proof"
+}

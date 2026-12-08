@@ -48,7 +48,9 @@ function spatialFactory(C,simulate){
    }
    const safe=results.filter(q=>q.won&&q.hp>=25&&q.hits===0&&(q.clearance===null||q.clearance>=6));actions.push({index:i,tick:t,target:[x,y],trials:results.length,safe:safe.length,results});
   }
-  return {base,actions,replays:cache.size+1,radius,model:"actual full combat replay per individual alternative; alternatives are not interchangeable or jointly proven"};
+  const joint=[];for(const type of ["highest-clearance","smallest-offset","earliest","latest"]){const route=copy(d.route);for(const action of actions){const good=action.results.filter(q=>q.won&&q.hp>=25&&q.hits===0&&(q.clearance===null||q.clearance>=6));const cmp=type==="highest-clearance"?(a,b)=>(b.clearance??1000)-(a.clearance??1000):type==="earliest"?(a,b)=>a.dt-b.dt:type==="latest"?(a,b)=>b.dt-a.dt:(a,b)=>Math.abs(a.dx)+Math.abs(a.dy)+Math.abs(a.dt)-Math.abs(b.dx)-Math.abs(b.dy)-Math.abs(b.dt);good.sort(cmp);if(good.length)route[action.index]=good[0].target;}
+ if(route.some((q,i)=>i&&q[0]<=route[i-1][0])){joint.push({type,invalid:true});continue;}const q=run(route);joint.push({type,route,won:q.won,hp:q.minHpPercent,hits:q.threats.hit,clearance:q.threats.minClearance});}
+ return {base,actions,joint,replays:cache.size+1,radius,model:"actual full combat replay per individual alternative; alternatives are not interchangeable or jointly proven"};
  }
  return {atlas,audit};
 }

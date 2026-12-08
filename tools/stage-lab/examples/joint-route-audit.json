@@ -1,0 +1,1836 @@
+{
+  "base": {
+    "won": true,
+    "result": "won",
+    "kills": 12,
+    "escaped": 0,
+    "hp": 100,
+    "maxHp": 100,
+    "minHp": 100,
+    "minHpPercent": 100,
+    "earned": 28,
+    "damage": 0,
+    "movement": 811.9587865424476,
+    "overlaps": 0,
+    "ticks": 1800,
+    "threats": {
+      "launched": 56,
+      "hit": 0,
+      "blocked": 7,
+      "expired": 0,
+      "offscreen": 49,
+      "minClearance": 26.89979423136294
+    }
+  },
+  "actions": [
+    {
+      "index": 1,
+      "tick": 30,
+      "target": [
+        310,
+        610
+      ],
+      "trials": 27,
+      "safe": 12,
+      "results": [
+        {
+          "target": [
+            15,
+            262,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 27.623566567172077,
+          "escaped": 0
+        },
+        {
+          "target": [
+            30,
+            262,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 27.623566567172077,
+          "escaped": 0
+        },
+        {
+          "target": [
+            45,
+            262,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 27.623566567172077,
+          "escaped": 0
+        },
+        {
+          "target": [
+            15,
+            310,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            30,
+            310,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            45,
+            310,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            15,
+            358,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": -15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            30,
+            358,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 0,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            45,
+            358,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            15,
+            262,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            30,
+            262,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            45,
+            262,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            15,
+            310,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            30,
+            310,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            45,
+            310,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            15,
+            358,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.393981063760165,
+          "escaped": 1
+        },
+        {
+          "target": [
+            30,
+            358,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.393981063760165,
+          "escaped": 1
+        },
+        {
+          "target": [
+            45,
+            358,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.393981063760165,
+          "escaped": 1
+        },
+        {
+          "target": [
+            15,
+            262,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 89.13773139447449,
+          "escaped": 1
+        },
+        {
+          "target": [
+            30,
+            262,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 89.13773139447449,
+          "escaped": 1
+        },
+        {
+          "target": [
+            45,
+            262,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 89.13773139447449,
+          "escaped": 1
+        },
+        {
+          "target": [
+            15,
+            310,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 53.167851104280075,
+          "escaped": 1
+        },
+        {
+          "target": [
+            30,
+            310,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 53.167851104280075,
+          "escaped": 1
+        },
+        {
+          "target": [
+            45,
+            310,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 53.167851104280075,
+          "escaped": 1
+        },
+        {
+          "target": [
+            15,
+            358,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 16.020315134893966,
+          "escaped": 1
+        },
+        {
+          "target": [
+            30,
+            358,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 16.020315134893966,
+          "escaped": 1
+        },
+        {
+          "target": [
+            45,
+            358,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 16.020315134893966,
+          "escaped": 1
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "tick": 390,
+      "target": [
+        100,
+        610
+      ],
+      "trials": 27,
+      "safe": 5,
+      "results": [
+        {
+          "target": [
+            375,
+            52,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": -15,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 1.7763568394002505e-15,
+          "escaped": 0
+        },
+        {
+          "target": [
+            390,
+            52,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 0,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 1.7763568394002505e-15,
+          "escaped": 0
+        },
+        {
+          "target": [
+            405,
+            52,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 15,
+          "won": true,
+          "hp": 52,
+          "hits": 2,
+          "clearance": 0,
+          "escaped": 0
+        },
+        {
+          "target": [
+            375,
+            100,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 17.636119816673556,
+          "escaped": 0
+        },
+        {
+          "target": [
+            390,
+            100,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 17.636119816673556,
+          "escaped": 0
+        },
+        {
+          "target": [
+            405,
+            100,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 15,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 0
+        },
+        {
+          "target": [
+            375,
+            148,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 54.499999999999716,
+          "escaped": 1
+        },
+        {
+          "target": [
+            390,
+            148,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 23.675786654460794,
+          "escaped": 1
+        },
+        {
+          "target": [
+            405,
+            148,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 1.7763568394002505e-15,
+          "escaped": 1
+        },
+        {
+          "target": [
+            375,
+            52,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 0
+        },
+        {
+          "target": [
+            390,
+            52,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 0
+        },
+        {
+          "target": [
+            405,
+            52,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 0
+        },
+        {
+          "target": [
+            375,
+            100,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            390,
+            100,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            405,
+            100,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 7.83518147738036,
+          "escaped": 0
+        },
+        {
+          "target": [
+            375,
+            148,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 54.5,
+          "escaped": 1
+        },
+        {
+          "target": [
+            390,
+            148,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 44.45318768168323,
+          "escaped": 1
+        },
+        {
+          "target": [
+            405,
+            148,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 7.83518147738036,
+          "escaped": 1
+        },
+        {
+          "target": [
+            375,
+            52,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            390,
+            52,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            405,
+            52,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            375,
+            100,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 27.66690193784742,
+          "escaped": 1
+        },
+        {
+          "target": [
+            390,
+            100,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 27.66690193784742,
+          "escaped": 1
+        },
+        {
+          "target": [
+            405,
+            100,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 18.36961841877674,
+          "escaped": 1
+        },
+        {
+          "target": [
+            375,
+            148,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 54.499999999999716,
+          "escaped": 1
+        },
+        {
+          "target": [
+            390,
+            148,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 54.499999999999716,
+          "escaped": 1
+        },
+        {
+          "target": [
+            405,
+            148,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 21.023227183609087,
+          "escaped": 1
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "tick": 750,
+      "target": [
+        310,
+        610
+      ],
+      "trials": 27,
+      "safe": 5,
+      "results": [
+        {
+          "target": [
+            735,
+            262,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.578082935008638,
+          "escaped": 0
+        },
+        {
+          "target": [
+            750,
+            262,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 0,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 1.7763568394002505e-15,
+          "escaped": 0
+        },
+        {
+          "target": [
+            765,
+            262,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.578082935008638,
+          "escaped": 0
+        },
+        {
+          "target": [
+            735,
+            310,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 17.616540499444028,
+          "escaped": 0
+        },
+        {
+          "target": [
+            750,
+            310,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 2.9494152337915374,
+          "escaped": 0
+        },
+        {
+          "target": [
+            765,
+            310,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 1.4922860652810872,
+          "escaped": 0
+        },
+        {
+          "target": [
+            735,
+            358,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": -15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            750,
+            358,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 0,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            765,
+            358,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 15,
+          "won": false,
+          "hp": 52,
+          "hits": 2,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            735,
+            262,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 6.5,
+          "escaped": 0
+        },
+        {
+          "target": [
+            750,
+            262,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 6.5,
+          "escaped": 0
+        },
+        {
+          "target": [
+            765,
+            262,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 0
+        },
+        {
+          "target": [
+            735,
+            310,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 28.958085831136543,
+          "escaped": 0
+        },
+        {
+          "target": [
+            750,
+            310,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            765,
+            310,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 0
+        },
+        {
+          "target": [
+            735,
+            358,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 11.313198271906689,
+          "escaped": 1
+        },
+        {
+          "target": [
+            750,
+            358,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 11.313198271906689,
+          "escaped": 1
+        },
+        {
+          "target": [
+            765,
+            358,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 0,
+          "escaped": 1
+        },
+        {
+          "target": [
+            735,
+            262,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.578082935008638,
+          "escaped": 1
+        },
+        {
+          "target": [
+            750,
+            262,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.578082935008638,
+          "escaped": 1
+        },
+        {
+          "target": [
+            765,
+            262,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.578082935008638,
+          "escaped": 1
+        },
+        {
+          "target": [
+            735,
+            310,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 28.958085831136543,
+          "escaped": 1
+        },
+        {
+          "target": [
+            750,
+            310,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 28.958085831136543,
+          "escaped": 1
+        },
+        {
+          "target": [
+            765,
+            310,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 75.3,
+          "hits": 0,
+          "clearance": 8.068850313766774,
+          "escaped": 1
+        },
+        {
+          "target": [
+            735,
+            358,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 28.958085831136543,
+          "escaped": 1
+        },
+        {
+          "target": [
+            750,
+            358,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 28.958085831136543,
+          "escaped": 1
+        },
+        {
+          "target": [
+            765,
+            358,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 5.035297106620142,
+          "escaped": 1
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "tick": 1110,
+      "target": [
+        100,
+        610
+      ],
+      "trials": 27,
+      "safe": 9,
+      "results": [
+        {
+          "target": [
+            1095,
+            52,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1110,
+            52,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1125,
+            52,
+            562
+          ],
+          "dx": -48,
+          "dy": -48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 17.843952728846823,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1095,
+            100,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 18.184349752313587,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1110,
+            100,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 18.184349752313587,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1125,
+            100,
+            562
+          ],
+          "dx": 0,
+          "dy": -48,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 18.184349752313587,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1095,
+            148,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 21.77074991139677,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1110,
+            148,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 21.77074991139677,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1125,
+            148,
+            562
+          ],
+          "dx": 48,
+          "dy": -48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 21.77074991139677,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1095,
+            52,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1110,
+            52,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1125,
+            52,
+            610
+          ],
+          "dx": -48,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1095,
+            100,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": -15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1110,
+            100,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 0,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1125,
+            100,
+            610
+          ],
+          "dx": 0,
+          "dy": 0,
+          "dt": 15,
+          "won": true,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 0
+        },
+        {
+          "target": [
+            1095,
+            148,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": -15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 1.7763568394002505e-15,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1110,
+            148,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 0,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 1.7763568394002505e-15,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1125,
+            148,
+            610
+          ],
+          "dx": 48,
+          "dy": 0,
+          "dt": 15,
+          "won": false,
+          "hp": 76,
+          "hits": 1,
+          "clearance": 1.7763568394002505e-15,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1095,
+            52,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1110,
+            52,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1125,
+            52,
+            658
+          ],
+          "dx": -48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 26.89979423136294,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1095,
+            100,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 51.3,
+          "hits": 1,
+          "clearance": -1.7763568394002505e-15,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1110,
+            100,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 51.3,
+          "hits": 1,
+          "clearance": -1.7763568394002505e-15,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1125,
+            100,
+            658
+          ],
+          "dx": 0,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 51.3,
+          "hits": 1,
+          "clearance": -1.7763568394002505e-15,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1095,
+            148,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": -15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 11.16610351258582,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1110,
+            148,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 0,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 11.16610351258582,
+          "escaped": 1
+        },
+        {
+          "target": [
+            1125,
+            148,
+            658
+          ],
+          "dx": 48,
+          "dy": 48,
+          "dt": 15,
+          "won": false,
+          "hp": 100,
+          "hits": 0,
+          "clearance": 11.16610351258582,
+          "escaped": 1
+        }
+      ]
+    }
+  ],
+  "joint": [
+    {
+      "type": "highest-clearance",
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          15,
+          262,
+          562
+        ],
+        [
+          375,
+          100,
+          610
+        ],
+        [
+          735,
+          310,
+          610
+        ],
+        [
+          1095,
+          52,
+          610
+        ]
+      ],
+      "won": true,
+      "hp": 100,
+      "hits": 0,
+      "clearance": 48.25935072790986
+    },
+    {
+      "type": "smallest-offset",
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          30,
+          310,
+          610
+        ],
+        [
+          390,
+          100,
+          610
+        ],
+        [
+          750,
+          310,
+          610
+        ],
+        [
+          1110,
+          100,
+          610
+        ]
+      ],
+      "won": true,
+      "hp": 100,
+      "hits": 0,
+      "clearance": 26.89979423136294
+    },
+    {
+      "type": "earliest",
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          15,
+          262,
+          562
+        ],
+        [
+          375,
+          100,
+          562
+        ],
+        [
+          735,
+          310,
+          562
+        ],
+        [
+          1095,
+          100,
+          562
+        ]
+      ],
+      "won": true,
+      "hp": 100,
+      "hits": 0,
+      "clearance": 17.616540499444028
+    },
+    {
+      "type": "latest",
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          45,
+          262,
+          562
+        ],
+        [
+          405,
+          100,
+          610
+        ],
+        [
+          750,
+          262,
+          610
+        ],
+        [
+          1125,
+          100,
+          562
+        ]
+      ],
+      "won": true,
+      "hp": 100,
+      "hits": 0,
+      "clearance": 6.5
+    }
+  ],
+  "replays": 109,
+  "radius": 48,
+  "model": "actual full combat replay per individual alternative; alternatives are not interchangeable or jointly proven"
+}

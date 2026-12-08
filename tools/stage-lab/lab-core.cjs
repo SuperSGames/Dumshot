@@ -171,6 +171,18 @@ function refineDraft(d,budget=36){
  // Never imply approval: this is a repair suggestion, full economy/quality verification remains required.
  return {before:before.row,best:{draft:x,change:best.candidate.row.change,screen:best.candidate.row,flags:best.flags,precision:best.audit,minimumPrecision:best.low},examined,history,routePreserved:JSON.stringify(x.route)===route&&JSON.stringify(x.answerPlan)===plan,status:"REPAIR_PREVIEW_ONLY"};
 }
+function growthPrecision(d){
+ const b=compile(d);fail(!b.unsupported.length,"unsupported combat");fail(d.route.length>=2&&d.route.length<=40,"precision route length");
+ const cfg=d.progression??{},cache=new Map(),rows=[];
+ const cases=[["boss","save",true],...["boss","select","all"].flatMap(mode=>["save","weapon","shotgun","rifle","split","skill","mixed"].map(policy=>[mode,policy,false]))];
+ for(const [mode,policy,minimum] of cases){try{
+  const proof=economy.resolve(d.id,minimum?{...cfg,endlessRuns:[]}:cfg,mode,policy);
+  const k=economy.key(proof.build)+"|"+C.fingerprint(proof.state.labEconomy??C.economyPolicy);
+  if(!cache.has(k)){const q=precision.analyze(d.id,b.definition,proof.state,{full:false});cache.set(k,{won:q.base.won,hp:q.base.minHpPercent,projectileHits:q.base.projectileHits,clearance:q.base.clearance,staticWins:q.staticTests.filter(x=>x.won).map(x=>[x.x,x.y]),essentialActions:q.essentialActions,combined:q.combined.map(x=>({trials:x.trials,wins:x.wins,minHpPercent:x.minHpPercent})),flags:q.flags,replays:q.uniqueReplays});}
+  const r=cache.get(k);rows.push({mode,policy,minimum,complete:proof.complete,missing:proof.missing.length,build:proof.build,coins:proof.coins,...r});
+ }catch(err){rows.push({mode,policy,minimum,error:err.message});}}
+ return {rows,uniqueBuilds:cache.size,replays:[...cache.values()].reduce((n,x)=>n+x.replays,0),flags:[...new Set(rows.flatMap(x=>x.error||!x.complete?["GROWTH_COVERAGE_INCOMPLETE",...(x.flags??[])]:x.flags??[]))],scope:"actual shop-acquired builds; 21 progression policies plus boss-only without endless income; sampled, incomplete routes not proof"};
+}
 function spatialAudit(d,radius=48){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const st=proven(d).state;return {atlas:spatial.atlas(d.id,b.definition,st),alternatives:spatial.audit(d.id,b.definition,st,{radius})};}
 function precisionAudit(d,full=true){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return precision.analyze(d.id,b.definition,proven(d).state,{full});}
 function assess(d){
@@ -189,8 +201,9 @@ function assess(d){
  const boss=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");const minimum=verifyStage(C,d.id,built.definition,boss.state);if(!minimum.passed)warnings.push("MINIMUM_BOSS_ROUTE_FAIL");
  const growth=growthCompare(d);if(growth.rows.some(x=>x.idle?.won))warnings.push("UPGRADED_IDLE_CLEAR");if(growth.rows.some(x=>x.error||!x.complete))warnings.push("GROWTH_COVERAGE_INCOMPLETE");if(growth.rows.some(x=>x.answer&&!x.answer.won))warnings.push("GROWTH_ANSWER_FAIL");
  let precise=null;if(v.passed){if(d.route.length>40)warnings.push("PRECISION_ROUTE_TOO_LONG");else{precise=precision.analyze(d.id,built.definition,proof.state,{full:false});warnings.push(...precise.flags);}}
- const qualityPassed=v.passed&&!warnings.some(x=>["PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
- return {...v,qualityPassed,probability,precision:precise,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
+ let growthDetail=null;if(v.passed&&d.route.length<=40){growthDetail=growthPrecision(d);if(growthDetail.flags.length)warnings.push("GROWTH_PRECISION_FAIL");}
+ const qualityPassed=v.passed&&!warnings.some(x=>["GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
+ return {...v,qualityPassed,probability,precision:precise,growthPrecision:growthDetail,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
 function replay(d,route){
@@ -215,6 +228,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision};
 }
 module.exports=labFactory(loadCore(),verifyStage);
