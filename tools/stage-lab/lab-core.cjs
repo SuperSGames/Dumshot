@@ -122,6 +122,7 @@ function compile(d){
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
 function proven(d){const q=economy.resolve(d.id,d.progression??{});fail(economy.key(q.build)===economy.key(d.loadout),"requested loadout does not match coin proof");return q;}
 function economyQuote(d){return economy.quote(d.id,d.progression??{});}
+function growthCatalog(){return {weapons:C.weapons,skills:C.skills,skillCap:C.cap};}
 function growthCompare(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return economy.compare(d.id,d.progression??{},b.definition);}
 function curve(d,trials=100){const built=compile(d);fail(!built.unsupported.length,"engine unsupported");return probabilityCurve(C,d.id,built.definition,trials,proven(d).state);}
 function assess(d){
@@ -165,6 +166,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog};
 }
 module.exports=labFactory(loadCore(),verifyStage);

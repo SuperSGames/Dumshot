@@ -39,3 +39,11 @@ The intended route is chosen before encounter placement and remains fixed across
 ## v0.3.7 projectile audit
 
 Gun/dual/fortified stationary invulnerable turrets: aimed, fan, radial, cross, spiral, sweep. Other turret types, destructible turrets and special motion remain blocked. A visible turret locks its angle before a timed warning; projectiles track actual muzzle coordinates, angle, velocity, radius, lifetime, and collision. Hostile collision uses a swept relative segment and expanded obstacle boxes (conservative corners). Trace shows per projectile launch/end and closest player edge clearance up to termination. Preview is diagnostic, not final turret art. Optional automatic turret mode retains the route, and requires no projectile hit, minimum 8 px edge clearance, and at least one idle projectile hit. Candidate search may fail; no automatic approval. The execution probability model still measures completion of authored decisions, not human statistics.
+
+## v0.3.8 코인 및 성장 경로
+
+- 지역 내 인증된 일반판과 보스는 선택 가능, 이전 지역 보스를 모두 클리어해야 다음 지역 입장. 지도 배치는 기존 계정 시드를 유지한다.
+- 초안의 rewards: clearCoins, reward, discount, killCoins(적 6종). 컴파일된 economy 필드가 실제 전투 처치 보상과 정식 노드 보상을 결정한다.
+- progression: mapSeed, shopSeed, path, purchases. 실제 게임의 최초 클리어·정산·상점 가격·구매·장착으로 장비를 증명한다. 상점 랜덤 제안은 지정 시드 표본이다. 실패 보상 및 무한 모드 파밍은 현재 성장 검증에서 제외한다.
+- 보스 직행/선택/전체 공략과 저축/무기/스킬/혼합의 12가지 표본 경로를 비교한다. 각 경로마다 정답·무조작·수행률별 성공률을 실제 엔진으로 계산한다. 미제작 판이 있는 경로는 불완전으로 표시하고 품질 승인을 차단한다. 전 장비 조합/모든 상점 난수의 완전 탐색은 아님.
+- 무기 레벨 및 실제 피해에 따라 기존 총구 이펙트 크기를, 무기 레벨에 따라 피격 이펙트 크기를 제한적으로 확장한다. 나머지 스킬별 전용 연출은 별도 구현 필요.

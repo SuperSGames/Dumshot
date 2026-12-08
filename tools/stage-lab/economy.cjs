@@ -19,7 +19,7 @@ function factory(C,simulate,curve){
   }
   ok(C.regionUnlocked(s,t.chapter),"prior boss missing; no progression proof");return {state:s,build:build(s),coins:s.coins,ledger,path,missing,complete:missing.length===0,conditional,mode,policy,shopSeed};
  }
- function quote(id,cfg){const {state,...x}=resolve(id,cfg);return x;}
+ function quote(id,cfg){const {state,...x}=resolve(id,cfg);const g=C.verificationStart(state,id,{tier:1,duration:30,spawns:[],obstacles:[],route:[[0,207,460]]});return {...x,combat:{maxHp:g.maxHp,...g.stats,hands:g.hands.map(w=>({side:w.side,id:w.id,level:w.level,damage:w.damage,shotsPerSecond:1/w.delay,count:w.count,spread:w.spread}))},prices:{weapons:[0,1].flatMap(side=>C.weapons.map(w=>({side,id:w.id,name:w.name,owned:state.hands[side].owned[w.id]||0,price:C.weaponPrice(state,side,w.id)}))),skills:C.skills.map(k=>({id:k.id,name:k.name,level:state.skills[k.id]||0,cap:C.cap,price:C.skillPrice(state,k.id)}))}};}
  function compare(id,cfg,d){const rows=[];for(const mode of ["boss","select","all"])for(const policy of ["save","weapon","skill","mixed"]){try{const q=resolve(id,cfg,mode,policy),{state,...out}=q;rows.push({...out,answer:simulate(C,id,d,d.route,state),idle:simulate(C,id,d,[[0,207,460]],state),curve:curve(C,id,d,100,state).points});}catch(e){rows.push({mode,policy,error:e.message});}}return {rows,scope:"12 sampled first-clear policies; incomplete routes marked; random offers sampled; failed/endless farming excluded"};}
  return {build,key,plan,resolve,quote,compare};
 }

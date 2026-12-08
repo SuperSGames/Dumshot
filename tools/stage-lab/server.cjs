@@ -19,6 +19,9 @@ function dispatch(endpoint,p){
  if(endpoint==="replay")return L.replay(p.draft,p.route);
  if(endpoint==="curve")return L.curve(p.draft,p.trials??100);
  if(endpoint==="audit")return L.audit(p.draft,p.route);
+ if(endpoint==="economy")return L.economyQuote(p.draft);
+ if(endpoint==="growth")return L.growthCompare(p.draft);
+ if(endpoint==="growthcatalog")return L.growthCatalog();
  if(endpoint==="search")return L.search(p.settings,p.attempts);
  throw Error("unknown endpoint");
 }
