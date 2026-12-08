@@ -6,6 +6,7 @@ const economy=require("./economy.cjs");
 const precision=require("./precision.cjs");
 const spatial=require("./spatial.cjs");
 const design=require("./design-audit.cjs");
+const experience=require("./experience.cjs");
 function labFactory(C,verifyStage){
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
@@ -43,7 +44,7 @@ function legacyDraft(input={}){
 }
 function newDraft(input={}){
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
- d.waves=[];d.obstacles=[];d.turrets=[];
+ d.waves=[];d.obstacles=[];d.turrets=[];d.experience=experience.policy(input.experience);
  d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});d.progression.policy=C.validateEconomy(d.progression.policy??C.economyPolicy);try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
  const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));d.rewards=copy(input.rewards??{clearCoins:C.defaultStageCoins(n.depth,d.tier,n.checkpoint,d.progression.policy),reward:n.reward,discount:n.discount,killCoins:copy(d.progression.policy.stage.killCoins)});
  const count=Math.max(2,Math.min(8,Math.floor((d.duration-3)/6)));
@@ -219,6 +220,7 @@ function reactionAudit(d){
  return {projectiles,delays,reactive,unwarned:projectiles.filter(q=>q.warningTick===null).length,scope:"actual route-delay and causal delayed-observation controller; controller knows authored targets; not human reaction statistics"};
 }
 function precisionAudit(d,full=true){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return precision.analyze(d.id,b.definition,proven(d).state,{full});}
+function experienceAudit(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const proof=proven(d);const minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return experience.audit(d.id,b.definition,proof.state,d.experience,minimum.state);}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
  let proof;try{proof=proven(d);}catch(e){return {id:d.id,passed:false,qualityPassed:false,status:"ECONOMY_UNPROVEN",strictWarnings:[e.message]};}
@@ -237,8 +239,9 @@ function assess(d){
  const growth=growthCompare(d);if(growth.rows.some(x=>x.idle?.won))warnings.push("UPGRADED_IDLE_CLEAR");if(growth.rows.some(x=>x.error||!x.complete))warnings.push("GROWTH_COVERAGE_INCOMPLETE");if(growth.rows.some(x=>x.answer&&!x.answer.won))warnings.push("GROWTH_ANSWER_FAIL");
  let precise=null;if(v.passed){if(d.route.length>40)warnings.push("PRECISION_ROUTE_TOO_LONG");else{precise=precision.analyze(d.id,built.definition,proof.state,{full:false});warnings.push(...precise.flags);}}
  let growthDetail=null;if(v.passed&&d.route.length<=40){growthDetail=growthPrecision(d);if(growthDetail.flags.length)warnings.push("GROWTH_PRECISION_FAIL");}
- const qualityPassed=v.passed&&!warnings.some(x=>["ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
- return {...v,qualityPassed,probability,precision:precise,growthPrecision:growthDetail,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
+ let experienceResult=null;if(v.passed&&d.route.length<=40){experienceResult=experience.audit(d.id,built.definition,proof.state,d.experience,boss.state);warnings.push(...experienceResult.blocking);if(experienceResult.blocking.length)warnings.push("EXPERIENCE_GATE_FAIL");}
+ const qualityPassed=v.passed&&!warnings.some(x=>["EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
+ return {...v,qualityPassed,probability,precision:precise,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
 function replay(d,route){
@@ -263,6 +266,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

@@ -27,6 +27,7 @@ function dispatch(endpoint,p){
  if(endpoint==="audit")return L.audit(p.draft,p.route);
  if(endpoint==="precision")return L.precisionAudit(p.draft,p.full!==false);
  if(endpoint==="reaction")return L.reactionAudit(p.draft);
+ if(endpoint==="experience")return L.experienceAudit(p.draft);
  if(endpoint==="corridor")return L.corridorAudit(p.draft,p.budget??96);
  if(endpoint==="similarity")return L.similarities(p.draft,list().flatMap(n=>{try{const d=read(n);L.compile(d);return [d];}catch{return [];}}));
  if(endpoint==="rewardaudit")return L.rewardAudit(p.draft,p.options??{});
