@@ -5,6 +5,7 @@ const {probabilityCurve}=require("./route-probability.cjs");
 const economy=require("./economy.cjs");
 const precision=require("./precision.cjs");
 const spatial=require("./spatial.cjs");
+const design=require("./design-audit.cjs");
 function labFactory(C,verifyStage){
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
@@ -192,6 +193,9 @@ function growthPrecision(d){
  return {rows,uniqueBuilds:cache.size,replays:[...cache.values()].reduce((n,x)=>n+x.replays,0),flags:[...new Set(rows.flatMap(x=>x.error||!x.complete?["GROWTH_COVERAGE_INCOMPLETE",...(x.flags??[])]:x.flags??[]))],scope:"actual shop-acquired builds; 21 progression policies plus boss-only without endless income; sampled, incomplete routes not proof"};
 }
 function spatialAudit(d,radius=48){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const st=proven(d).state;return {atlas:spatial.atlas(d.id,b.definition,st),alternatives:spatial.audit(d.id,b.definition,st,{radius})};}
+function corridorAudit(d,budget=96){const proof=proven(d),min=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return design.corridor(d,compile,proof.state,min.state,budget);}
+function similarities(d,others=[]){const b=compile(d).definition;const items=[...Object.entries(C.stageData).filter(([id])=>id!==d.id).map(([id,definition])=>({id,definition,source:"published"})),...others.filter(x=>x.id!==d.id).map(x=>({id:x.id,definition:compile(x).definition,source:"draft"}))];return items.map(x=>({id:x.id,source:x.source,...design.similarity(b,x.definition)})).sort((a,b)=>b.score-a.score);}
+function rewardAudit(d,options={}){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return design.reward(d.id,b.definition,proven(d).state,options);}
 function reactionAudit(d){
  const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const state=proven(d).state,def=b.definition,base=precision.inspect(d.id,def,state);
  const projectiles=base.detail.projectiles.map(shot=>{const w=base.detail.warnings.filter(q=>q.source===shot.source&&q.fireTick===shot.tick).at(-1);return {id:shot.id,source:shot.source,warningTick:w?.tick??null,launchTick:shot.tick,closestTick:shot.closestTick??null,warningSeconds:w?(shot.tick-w.tick)/60:null,warningToClosestSeconds:w&&shot.closestTick!=null?(shot.closestTick-w.tick)/60:null,clearance:shot.minClearance,outcome:shot.outcome};});
@@ -258,6 +262,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

@@ -21,12 +21,15 @@ function dispatch(endpoint,p){
  if(endpoint==="policyget")return getPolicy();
  if(endpoint==="policysave")return savePolicy(p.policy);
  if(endpoint==="compile")return L.compile(p.draft);
- if(endpoint==="verify"){const report=L.assess(p.draft),dupes=duplicates(p.draft);return {...report,duplicates:dupes,qualityPassed:report.qualityPassed&&!dupes.length,status:dupes.length?"DUPLICATE":report.status};}
+ if(endpoint==="verify"){const report=L.assess(p.draft),dupes=duplicates(p.draft),similar=L.similarities(p.draft,list().flatMap(n=>{try{const d=read(n);L.compile(d);return [d];}catch{return [];}})),near=similar.filter(q=>q.score>=.85);return {...report,similar,duplicates:[...dupes,...near.map(q=>"유사 공략 "+q.id+" "+Math.round(q.score*100)+"%")],qualityPassed:report.qualityPassed&&!dupes.length&&!near.length,status:dupes.length||near.length?"DUPLICATE":report.status};}
  if(endpoint==="replay")return L.replay(p.draft,p.route);
  if(endpoint==="curve")return L.curve(p.draft,p.trials??100);
  if(endpoint==="audit")return L.audit(p.draft,p.route);
  if(endpoint==="precision")return L.precisionAudit(p.draft,p.full!==false);
  if(endpoint==="reaction")return L.reactionAudit(p.draft);
+ if(endpoint==="corridor")return L.corridorAudit(p.draft,p.budget??96);
+ if(endpoint==="similarity")return L.similarities(p.draft,list().flatMap(n=>{try{const d=read(n);L.compile(d);return [d];}catch{return [];}}));
+ if(endpoint==="rewardaudit")return L.rewardAudit(p.draft,p.options??{});
  if(endpoint==="spatial")return L.spatialAudit(p.draft,p.radius??48);
  if(endpoint==="growthprecision")return L.growthPrecision(p.draft);
  if(endpoint==="refine")return L.refineDraft(p.draft,p.budget??36);

@@ -1,0 +1,3010 @@
+{
+  "corridor": {
+    "status": "SAFE_SAMPLE_CANDIDATE",
+    "before": {
+      "change": "original",
+      "good": false,
+      "answer": true,
+      "minimum": true,
+      "idle": false,
+      "hits": 2,
+      "clearance": 0,
+      "contrast": true,
+      "shots": 27,
+      "zoneAttacks": 0,
+      "hp": 76,
+      "score": [
+        0,
+        1,
+        1,
+        -2,
+        1,
+        0,
+        76
+      ]
+    },
+    "best": {
+      "change": {
+        "round": 1,
+        "turret": 0,
+        "change": {
+          "angle": 85
+        }
+      },
+      "good": true,
+      "answer": true,
+      "minimum": true,
+      "idle": false,
+      "hits": 0,
+      "clearance": 17.083881356722916,
+      "contrast": true,
+      "shots": 27,
+      "zoneAttacks": 0,
+      "hp": 100,
+      "score": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        17.083881356722916,
+        100
+      ]
+    },
+    "draft": {
+      "schema": 2,
+      "id": "1-1",
+      "seed": 42,
+      "attempt": 0,
+      "duration": 30,
+      "tier": 1,
+      "difficulty": 3,
+      "pattern": "mixed",
+      "terrain": "brick",
+      "notes": "Route-first: authored route remains fixed. Optional turret threats are constructed before verification. Unsupported attacks cannot qualify.",
+      "loadout": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "criteria": {
+        "minHp": 25,
+        "maxSimpleWinRate": 0.35,
+        "requireMovement": true,
+        "requireAlternative": false,
+        "targetEnabled": false,
+        "targetExecution": 50,
+        "targetWin": 50,
+        "targetTolerance": 25,
+        "minClearance": 8,
+        "requireProjectileContrast": true
+      },
+      "phases": [
+        {
+          "name": "intro",
+          "start": 0,
+          "end": 6,
+          "intensity": 2,
+          "intent": "observe"
+        },
+        {
+          "name": "teach",
+          "start": 6,
+          "end": 12,
+          "intensity": 4,
+          "intent": "choose-side"
+        },
+        {
+          "name": "pressure",
+          "start": 12,
+          "end": 18,
+          "intensity": 7,
+          "intent": "switch-lane"
+        },
+        {
+          "name": "relief",
+          "start": 18,
+          "end": 24,
+          "intensity": 3,
+          "intent": "recover"
+        },
+        {
+          "name": "finale",
+          "start": 24,
+          "end": 30,
+          "intensity": 9,
+          "intent": "combine"
+        }
+      ],
+      "waves": [
+        {
+          "tick": 85,
+          "formation": "line",
+          "type": "walker",
+          "count": 1,
+          "spacing": 30,
+          "side": "front",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 132,
+          "anchorY": -16,
+          "stepX": 0,
+          "stepY": 0,
+          "intent": "front-pressure"
+        },
+        {
+          "tick": 150,
+          "formation": "line",
+          "type": "tank",
+          "count": 2,
+          "spacing": 30,
+          "side": "rear",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 280,
+          "anchorY": 680,
+          "stepX": 30,
+          "stepY": 0,
+          "intent": "intercept-before-escape"
+        },
+        {
+          "tick": 445,
+          "formation": "line",
+          "type": "walker",
+          "count": 1,
+          "spacing": 30,
+          "side": "front",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 132,
+          "anchorY": -16,
+          "stepX": 0,
+          "stepY": 0,
+          "intent": "front-pressure"
+        },
+        {
+          "tick": 510,
+          "formation": "line",
+          "type": "tank",
+          "count": 2,
+          "spacing": 30,
+          "side": "rear",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 70,
+          "anchorY": 680,
+          "stepX": 30,
+          "stepY": 0,
+          "intent": "intercept-before-escape"
+        },
+        {
+          "tick": 805,
+          "formation": "line",
+          "type": "walker",
+          "count": 1,
+          "spacing": 30,
+          "side": "front",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 132,
+          "anchorY": -16,
+          "stepX": 0,
+          "stepY": 0,
+          "intent": "front-pressure"
+        },
+        {
+          "tick": 870,
+          "formation": "line",
+          "type": "tank",
+          "count": 2,
+          "spacing": 30,
+          "side": "rear",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 280,
+          "anchorY": 680,
+          "stepX": 30,
+          "stepY": 0,
+          "intent": "intercept-before-escape"
+        },
+        {
+          "tick": 1165,
+          "formation": "line",
+          "type": "walker",
+          "count": 1,
+          "spacing": 30,
+          "side": "front",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 132,
+          "anchorY": -16,
+          "stepX": 0,
+          "stepY": 0,
+          "intent": "front-pressure"
+        },
+        {
+          "tick": 1230,
+          "formation": "line",
+          "type": "tank",
+          "count": 2,
+          "spacing": 30,
+          "side": "rear",
+          "motion": "chase",
+          "attack": "native",
+          "offset": 0,
+          "anchorX": 70,
+          "anchorY": 680,
+          "stepX": 30,
+          "stepY": 0,
+          "intent": "intercept-before-escape"
+        }
+      ],
+      "obstacles": [
+        {
+          "col": 0,
+          "row": -12,
+          "kind": "crate"
+        },
+        {
+          "col": 5,
+          "row": -18,
+          "kind": "barrel"
+        }
+      ],
+      "turrets": [
+        {
+          "col": 3,
+          "row": -14,
+          "kind": "gun_turret",
+          "fire": "fan",
+          "angle": 85,
+          "rotation": 180,
+          "range": 680,
+          "windup": 0.6,
+          "cooldown": 1.8,
+          "count": 3,
+          "speed": 220,
+          "spread": 35,
+          "damage": 24,
+          "hp": 100,
+          "destructible": false,
+          "aimMode": "fixed",
+          "startTick": 90,
+          "endTick": 1300,
+          "radius": 2,
+          "life": 3
+        },
+        {
+          "col": 5,
+          "row": -16,
+          "kind": "gun_turret",
+          "fire": "fan",
+          "angle": 180,
+          "rotation": 180,
+          "range": 680,
+          "windup": 0.8,
+          "cooldown": 2.6,
+          "count": 3,
+          "speed": 160,
+          "spread": 24,
+          "damage": 24,
+          "hp": 100,
+          "destructible": false,
+          "aimMode": "fixed",
+          "startTick": 270,
+          "endTick": 1300,
+          "radius": 2,
+          "life": 3
+        }
+      ],
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          30,
+          310,
+          610
+        ],
+        [
+          390,
+          100,
+          610
+        ],
+        [
+          750,
+          310,
+          610
+        ],
+        [
+          1110,
+          100,
+          610
+        ]
+      ],
+      "terrainSegments": [
+        {
+          "start": 0,
+          "end": 30,
+          "kind": "brick"
+        }
+      ],
+      "revision": 2,
+      "progression": {
+        "mapSeed": 42,
+        "shopSeed": 42,
+        "purchases": [],
+        "policy": {
+          "schema": 1,
+          "priceGrowth": 0.55,
+          "weaponLevelCap": 20,
+          "weaponStats": {
+            "pistol": {
+              "damage": 18,
+              "delay": 0.48,
+              "count": 1,
+              "spread": 0.12,
+              "damageGrowth": 0.28
+            },
+            "shotgun": {
+              "damage": 10,
+              "delay": 0.8,
+              "count": 4,
+              "spread": 0.22,
+              "damageGrowth": 0.28
+            },
+            "rifle": {
+              "damage": 9,
+              "delay": 0.19,
+              "count": 1,
+              "spread": 0.08,
+              "damageGrowth": 0.28
+            }
+          },
+          "skillStats": {
+            "power": 0.15,
+            "rapid": 0.17,
+            "speed": 0.08,
+            "health": 20,
+            "armor": 0.16,
+            "multi": 1,
+            "regen": 0.5,
+            "crit": 0.08
+          },
+          "weaponPrices": {
+            "pistol": 35,
+            "shotgun": 70,
+            "rifle": 80
+          },
+          "skillPrices": {
+            "power": 30,
+            "rapid": 35,
+            "speed": 25,
+            "health": 30,
+            "armor": 35,
+            "multi": 55,
+            "regen": 45,
+            "crit": 40
+          },
+          "stage": {
+            "base": 18,
+            "perDepth": 5,
+            "perTier": 25,
+            "bossMultiplier": 1.45,
+            "killCoins": {
+              "walker": 1,
+              "runner": 1,
+              "tank": 3,
+              "clown": 1,
+              "animal": 1,
+              "boss": 20
+            },
+            "failedKillPercent": 100
+          },
+          "endless": {
+            "checkpointMeters": 100,
+            "revisitPercent": 5,
+            "newPercent": 100,
+            "checkpointBonus": 100,
+            "killCoins": {
+              "walker": 1,
+              "runner": 1,
+              "tank": 3,
+              "clown": 1,
+              "animal": 1,
+              "boss": 20
+            }
+          }
+        }
+      },
+      "rewards": {
+        "clearCoins": 48,
+        "reward": "weapon",
+        "discount": 0.2,
+        "killCoins": {
+          "walker": 1,
+          "runner": 1,
+          "tank": 3,
+          "clown": 1,
+          "animal": 1,
+          "boss": 20
+        }
+      },
+      "routeStyle": "intercept",
+      "answerPlan": {
+        "version": 1,
+        "method": "route-first",
+        "actions": [
+          {
+            "tick": 30,
+            "x": 310,
+            "y": 610,
+            "intent": "first authored tactical target"
+          },
+          {
+            "tick": 390,
+            "x": 100,
+            "y": 610,
+            "intent": "move to authored tactical target"
+          },
+          {
+            "tick": 750,
+            "x": 310,
+            "y": 610,
+            "intent": "move to authored tactical target"
+          },
+          {
+            "tick": 1110,
+            "x": 100,
+            "y": 610,
+            "intent": "move to authored tactical target"
+          }
+        ]
+      },
+      "turretCount": 2,
+      "turretEnabled": true
+    },
+    "examined": 88,
+    "history": [
+      {
+        "change": "original",
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "angle": 70
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "angle": 160
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 18.354899955757084,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          18.354899955757084,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "angle": 25
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "angle": 205
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "angle": 100
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 1.7763568394002505e-15,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          1.7763568394002505e-15,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "angle": 130
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 1.7763568394002505e-15,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          0,
+          1.7763568394002505e-15,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "startTick": 30
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "startTick": 150
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "windup": 0.95
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 4,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 52,
+        "score": [
+          0,
+          1,
+          1,
+          -4,
+          1,
+          0,
+          52
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "cooldown": 2.2
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": -1.7763568394002505e-15,
+        "contrast": true,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          -1.7763568394002505e-15,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 0,
+          "change": {
+            "spread": 20
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 4,
+        "clearance": 1.7763568394002505e-15,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 52,
+        "score": [
+          0,
+          1,
+          1,
+          -4,
+          1,
+          1.7763568394002505e-15,
+          52
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "angle": 135
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "angle": 225
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "angle": 90
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "angle": 270
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "angle": 165
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "angle": 195
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "startTick": 330
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "startTick": 390
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "windup": 1.15
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "cooldown": 3
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 0,
+          "turret": 1,
+          "change": {
+            "spread": 9
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 2,
+        "clearance": 0,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 76,
+        "score": [
+          0,
+          1,
+          1,
+          -2,
+          1,
+          0,
+          76
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 340
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 192.53889051416837,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 295
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 192.53889051416837,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 10
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 192.53889051416837,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 40
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 84.49228000528689,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          84.49228000528689,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 30
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 150
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "windup": 0.95
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 159.31722012143908,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "cooldown": 2.2
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 148.1720815005596,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "spread": 20
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 190.7370233306235,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 135
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 225
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 90
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 14.520385984739836,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          14.520385984739836,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 270
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 165
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 95.57285949031743,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          95.57285949031743,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 195
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 330
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 390
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "windup": 1.15
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "cooldown": 3
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "spread": 9
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 157.70380747381247,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 250
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 192.53889051416837,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 190
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 119.35902340668835,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 220
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 192.53889051416837,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 30
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 150
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "windup": 0.95
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 182.4647188247088,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "cooldown": 2.2
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 187.26417479317197,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "spread": 20
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 179.24045506518897,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 135
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 225
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 90
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 14.520385984739836,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          14.520385984739836,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 270
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 165
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 95.57285949031743,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          95.57285949031743,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 195
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 330
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 390
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "windup": 1.15
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "cooldown": 3
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "spread": 9
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 161.66707629470173,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          100,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 55
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 7.4380482469480675,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          7.4380482469480675,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "angle": 85
+          }
+        },
+        "good": true,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 17.083881356722916,
+        "contrast": true,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          17.083881356722916,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 30
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 150
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "windup": 0.95
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 26.928311610008322,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          26.928311610008322,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "cooldown": 2.2
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 2.0194460499829994,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          2.0194460499829994,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 0,
+          "change": {
+            "spread": 20
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 4,
+        "clearance": 0,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 52,
+        "score": [
+          0,
+          1,
+          1,
+          -4,
+          0,
+          0,
+          52
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 135
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 225
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 90
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 14.520385984739836,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          14.520385984739836,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 270
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 165
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "angle": 195
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 210
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 330
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "startTick": 390
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "windup": 1.15
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 24,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "cooldown": 3
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      },
+      {
+        "change": {
+          "round": 1,
+          "turret": 1,
+          "change": {
+            "spread": 9
+          }
+        },
+        "good": false,
+        "answer": true,
+        "minimum": true,
+        "idle": false,
+        "hits": 0,
+        "clearance": 20.383312930078937,
+        "contrast": false,
+        "shots": 27,
+        "zoneAttacks": 0,
+        "hp": 100,
+        "score": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          20.383312930078937,
+          100
+        ]
+      }
+    ],
+    "routePreserved": true,
+    "scope": "bounded actual combat search with fixed authored route; further growth/precision/duplicate verification required"
+  },
+  "similarity": {
+    "identity": {
+      "mirror": false,
+      "score": 1,
+      "parts": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "mirror": {
+      "mirror": true,
+      "score": 1,
+      "parts": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "reward": {
+    "target": {
+      "kind": "weapon",
+      "side": 0,
+      "id": "pistol"
+    },
+    "price": 44,
+    "before": 0,
+    "killCoins": 28,
+    "difficultyScore": 0.13532646442374127,
+    "baseNeeded": 16,
+    "recommended": 16,
+    "rows": [
+      {
+        "clearCoins": 0,
+        "coins": 28,
+        "price": 44,
+        "affordable": false,
+        "purchasedInSample": false,
+        "remaining": 28,
+        "offered": true,
+        "coinsPerMinute": 56
+      },
+      {
+        "clearCoins": 16,
+        "coins": 44,
+        "price": 44,
+        "affordable": true,
+        "purchasedInSample": true,
+        "remaining": 0,
+        "offered": true,
+        "coinsPerMinute": 88
+      },
+      {
+        "clearCoins": 48,
+        "coins": 76,
+        "price": 44,
+        "affordable": true,
+        "purchasedInSample": true,
+        "remaining": 32,
+        "offered": true,
+        "coinsPerMinute": 152
+      }
+    ],
+    "scope": "target purchase budget, authored clear actual earnings, one deterministic skill-offer sample; bonus heuristic, not measured fun or global optimal economy"
+  }
+}
