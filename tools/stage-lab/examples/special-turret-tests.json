@@ -1,0 +1,356 @@
+[
+  {
+    "kind": "gun_turret",
+    "fire": "aimed",
+    "launched": 2,
+    "zoneAttacks": 0,
+    "zoneHits": 0,
+    "hit": 0,
+    "hp": 100,
+    "trace": [
+      {
+        "event": "launch",
+        "tick": 31,
+        "id": 1,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 491.7333333333333,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      },
+      {
+        "event": "launch",
+        "tick": 121,
+        "id": 2,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 539.7333333333332,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      }
+    ]
+  },
+  {
+    "kind": "dual_gun_turret",
+    "fire": "aimed",
+    "launched": 2,
+    "zoneAttacks": 0,
+    "zoneHits": 0,
+    "hit": 0,
+    "hp": 100,
+    "trace": [
+      {
+        "event": "launch",
+        "tick": 31,
+        "id": 1,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 491.7333333333333,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      },
+      {
+        "event": "launch",
+        "tick": 121,
+        "id": 2,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 539.7333333333332,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      }
+    ]
+  },
+  {
+    "kind": "fortified_gun_turret",
+    "fire": "aimed",
+    "launched": 2,
+    "zoneAttacks": 0,
+    "zoneHits": 0,
+    "hit": 0,
+    "hp": 100,
+    "trace": [
+      {
+        "event": "launch",
+        "tick": 31,
+        "id": 1,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 491.7333333333333,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      },
+      {
+        "event": "launch",
+        "tick": 121,
+        "id": 2,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 539.7333333333332,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      }
+    ]
+  },
+  {
+    "kind": "toxic_turret",
+    "fire": "fan",
+    "launched": 6,
+    "zoneAttacks": 0,
+    "zoneHits": 0,
+    "hit": 0,
+    "hp": 100,
+    "trace": [
+      {
+        "event": "launch",
+        "tick": 31,
+        "id": 1,
+        "source": "turret-0",
+        "x": 209.2,
+        "y": 491.7333333333333,
+        "angle": 45,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      },
+      {
+        "event": "launch",
+        "tick": 31,
+        "id": 2,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 491.7333333333333,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      },
+      {
+        "event": "launch",
+        "tick": 31,
+        "id": 3,
+        "source": "turret-0",
+        "x": 135.8,
+        "y": 491.7333333333333,
+        "angle": 135,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      }
+    ]
+  },
+  {
+    "kind": "flame_turret",
+    "fire": "cone",
+    "launched": 0,
+    "zoneAttacks": 2,
+    "zoneHits": 2,
+    "hit": 0,
+    "hp": 80,
+    "trace": [
+      {
+        "event": "zone",
+        "tick": 31,
+        "source": "turret-0",
+        "kind": "cone",
+        "x": 172.5,
+        "y": 455.0333333333333,
+        "angle": 90,
+        "range": 200,
+        "spread": 90,
+        "hit": true,
+        "blocked": false,
+        "clearance": -108.82594694744138
+      },
+      {
+        "event": "zone",
+        "tick": 121,
+        "source": "turret-0",
+        "kind": "cone",
+        "x": 172.5,
+        "y": 503.03333333333325,
+        "angle": 90,
+        "range": 200,
+        "spread": 90,
+        "hit": true,
+        "blocked": false,
+        "clearance": -145.40081748916793
+      }
+    ]
+  },
+  {
+    "kind": "electric_coil",
+    "fire": "pulse",
+    "launched": 0,
+    "zoneAttacks": 2,
+    "zoneHits": 2,
+    "hit": 0,
+    "hp": 80,
+    "trace": [
+      {
+        "event": "zone",
+        "tick": 31,
+        "source": "turret-0",
+        "kind": "pulse",
+        "x": 172.5,
+        "y": 455.0333333333333,
+        "angle": 90,
+        "range": 180,
+        "spread": 90,
+        "hit": true,
+        "blocked": false,
+        "clearance": -88.82594694744138
+      },
+      {
+        "event": "zone",
+        "tick": 121,
+        "source": "turret-0",
+        "kind": "pulse",
+        "x": 172.5,
+        "y": 503.03333333333325,
+        "angle": 90,
+        "range": 180,
+        "spread": 90,
+        "hit": true,
+        "blocked": false,
+        "clearance": -125.40081748916792
+      }
+    ]
+  },
+  {
+    "kind": "rocket_turret",
+    "fire": "homing",
+    "launched": 2,
+    "zoneAttacks": 0,
+    "zoneHits": 0,
+    "hit": 1,
+    "hp": 90,
+    "trace": [
+      {
+        "event": "launch",
+        "tick": 31,
+        "id": 1,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 491.7333333333333,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      },
+      {
+        "event": "launch",
+        "tick": 121,
+        "id": 2,
+        "source": "turret-0",
+        "x": 172.5,
+        "y": 539.7333333333332,
+        "angle": 90,
+        "speed": 160,
+        "radius": 2,
+        "life": 3,
+        "damage": 10
+      }
+    ]
+  },
+  {
+    "kind": "saw_turret",
+    "fire": "melee",
+    "launched": 0,
+    "zoneAttacks": 2,
+    "zoneHits": 1,
+    "hit": 0,
+    "hp": 90,
+    "trace": [
+      {
+        "event": "zone",
+        "tick": 31,
+        "source": "turret-0",
+        "kind": "melee",
+        "x": 172.5,
+        "y": 455.0333333333333,
+        "angle": 90,
+        "range": 85,
+        "spread": 90,
+        "hit": false,
+        "blocked": false,
+        "clearance": 6.1740530525586195
+      },
+      {
+        "event": "zone",
+        "tick": 121,
+        "source": "turret-0",
+        "kind": "melee",
+        "x": 172.5,
+        "y": 503.03333333333325,
+        "angle": 90,
+        "range": 85,
+        "spread": 90,
+        "hit": true,
+        "blocked": false,
+        "clearance": -30.40081748916792
+      }
+    ]
+  },
+  {
+    "kind": "flail_turret",
+    "fire": "melee",
+    "launched": 0,
+    "zoneAttacks": 2,
+    "zoneHits": 2,
+    "hit": 0,
+    "hp": 80,
+    "trace": [
+      {
+        "event": "zone",
+        "tick": 31,
+        "source": "turret-0",
+        "kind": "melee",
+        "x": 172.5,
+        "y": 455.0333333333333,
+        "angle": 90,
+        "range": 125,
+        "spread": 90,
+        "hit": true,
+        "blocked": false,
+        "clearance": -33.82594694744138
+      },
+      {
+        "event": "zone",
+        "tick": 121,
+        "source": "turret-0",
+        "kind": "melee",
+        "x": 172.5,
+        "y": 503.03333333333325,
+        "angle": 90,
+        "range": 125,
+        "spread": 90,
+        "hit": true,
+        "blocked": false,
+        "clearance": -70.40081748916792
+      }
+    ]
+  }
+]

@@ -19,10 +19,10 @@ function precisionFactory(C,simulate){
     if(g.tick%30===0||g.result)windows.push({tick:g.tick,x:g.x,y:g.y,hp:g.hp,hostile:g.hostile.length,enemies:g.enemies.length,wallClearance:Number.isFinite(wall)?wall:null,enemyClearance:Number.isFinite(enemy)?enemy:null,kills:g.kills,escaped:g.escaped});
    }
   }
-  const result={won:g.result==="won"&&g.kills===d.spawns.length&&!g.escaped&&!overlap,result:g.result||"timeout",hp:g.hp,minHpPercent:100*minHp/g.maxHp,firstDamage,escape,overlap,kills:g.kills,ticks:g.tick,projectileHits:g.threats.hit,projectiles:g.threats.launched,clearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null};
+  const result={won:g.result==="won"&&g.kills===d.spawns.length&&!g.escaped&&!overlap,result:g.result||"timeout",hp:g.hp,minHpPercent:100*minHp/g.maxHp,firstDamage,escape,overlap,kills:g.kills,ticks:g.tick,zoneHits:g.threats.zoneHits??0,zoneAttacks:g.threats.zoneAttacks??0,projectileHits:g.threats.hit,projectiles:g.threats.launched,clearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null};
   if(detail){const shots=new Map();for(const event of g.trace){if(event.event==="launch")shots.set(event.id,{...event,outcome:"active",minClearance:null});else if(shots.has(event.id)){const b=shots.get(event.id);b.outcome=event.event;b.endTick=event.tick;b.minClearance=event.minClearance;b.closestTick=event.closestTick??null;}}
    for(const b of g.hostile){const q=shots.get(b.id);if(q){q.minClearance=Number.isFinite(b.minClearance)?b.minClearance:null;q.closestTick=b.closestTick??null;}}
-   result.detail={minWall:Number.isFinite(minWall)?minWall:null,minEnemy:Number.isFinite(minEnemy)?minEnemy:null,peak,windows,projectiles:[...shots.values()],warnings:g.trace.filter(x=>x.event==="warning")};}
+   result.detail={minWall:Number.isFinite(minWall)?minWall:null,minEnemy:Number.isFinite(minEnemy)?minEnemy:null,peak,windows,projectiles:[...shots.values()],warnings:g.trace.filter(x=>x.event==="warning"),zones:g.trace.filter(x=>x.event==="zone")};}
   return result;
  }
  function perturb(route,index,delay,dx,dy){const r=copy(route);const p=r[index];if(!p||index===0)return null;const t=p[0]+delay;if(t<=r[index-1][0]||(index+1<r.length&&t>=r[index+1][0]))return null;p[0]=t;p[1]=clamp(p[1]+dx,12,402);p[2]=clamp(p[2]+dy,12,668);return r;}

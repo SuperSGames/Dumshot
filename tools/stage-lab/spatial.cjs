@@ -33,7 +33,7 @@ function spatialFactory(C,simulate){
    g.trace=[];prev=new Map(g.hostile.map(q=>[q.id,{a:[q.x,q.y],r:q.radius??2}]));
   }
   if(frame){frame.free=frame.mask.filter(x=>x===0).length;frames.push(frame);}
-  return {grid:{x:X,y:Y,step:32,cols:X.length,rows:Y.length},frames,result:g.result||"timeout",scope:"observed 60Hz samples grouped into 15-tick union masks; counterfactual enemy/aim changes not represented; green is not a guaranteed route"};
+  return {grid:{x:X,y:Y,step:32,cols:X.length,rows:Y.length},frames,result:g.result||"timeout",scope:"observed 60Hz projectile/contact/obstacle samples; instantaneous zone attacks and poison are not mapped; counterfactual changes not represented; green is not a guaranteed route"};
  }
  function audit(id,d,state,options={}){
   if(d.route.length<2||d.route.length>40)throw Error("spatial audit supports 1..39 decisions");
