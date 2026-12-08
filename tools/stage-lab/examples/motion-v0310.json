@@ -1,0 +1,4376 @@
+{
+  "tests": [
+    {
+      "motion": "chase",
+      "warning": 1,
+      "launch": 31,
+      "angle": 70,
+      "position": [
+        183.38085572280056,
+        194.32894167203426
+      ]
+    },
+    {
+      "motion": "straight",
+      "warning": 1,
+      "launch": 31,
+      "angle": 70,
+      "position": [
+        180,
+        194.46666666666596
+      ]
+    },
+    {
+      "motion": "zigzag",
+      "warning": 1,
+      "launch": 31,
+      "angle": 70,
+      "position": [
+        187.70028492225242,
+        174.94908427190998
+      ]
+    },
+    {
+      "motion": "curve",
+      "warning": 1,
+      "launch": 31,
+      "angle": 70,
+      "position": [
+        176.64552425099438,
+        186.746946067746
+      ]
+    },
+    {
+      "motion": "dash",
+      "warning": 1,
+      "launch": 31,
+      "angle": 70,
+      "position": [
+        182.18137349038187,
+        181.8849798717457
+      ]
+    },
+    {
+      "motion": "stationary",
+      "warning": 1,
+      "launch": 31,
+      "angle": 70,
+      "position": [
+        180,
+        152.7999999999998
+      ]
+    },
+    {
+      "motion": "escort",
+      "warning": 1,
+      "launch": 31,
+      "angle": 70,
+      "position": [
+        180,
+        194.46666666666596
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "attempt": 0,
+      "won": false,
+      "hp": 100,
+      "escaped": 1,
+      "shots": 10,
+      "hits": 0,
+      "idle": false
+    },
+    {
+      "attempt": 1,
+      "won": true,
+      "hp": 100,
+      "escaped": 0,
+      "shots": 11,
+      "hits": 0,
+      "idle": false
+    },
+    {
+      "attempt": 2,
+      "won": true,
+      "hp": 100,
+      "escaped": 0,
+      "shots": 14,
+      "hits": 0,
+      "idle": false
+    },
+    {
+      "attempt": 3,
+      "won": true,
+      "hp": 100,
+      "escaped": 0,
+      "shots": 11,
+      "hits": 0,
+      "idle": false
+    },
+    {
+      "attempt": 4,
+      "won": true,
+      "hp": 93.875,
+      "escaped": 0,
+      "shots": 15,
+      "hits": 1,
+      "idle": false
+    },
+    {
+      "attempt": 5,
+      "won": true,
+      "hp": 100,
+      "escaped": 0,
+      "shots": 11,
+      "hits": 0,
+      "idle": false
+    }
+  ],
+  "chosen": {
+    "schema": 2,
+    "id": "1-1",
+    "seed": 42,
+    "attempt": 1,
+    "duration": 30,
+    "tier": 1,
+    "difficulty": 3,
+    "pattern": "mixed",
+    "terrain": "brick",
+    "notes": "Route-first: authored route remains fixed. Optional turret threats are constructed before verification. Unsupported attacks cannot qualify.",
+    "loadout": {
+      "left": "pistol",
+      "right": "pistol",
+      "leftLevel": 1,
+      "rightLevel": 1,
+      "skills": {}
+    },
+    "criteria": {
+      "minHp": 25,
+      "maxSimpleWinRate": 0.35,
+      "requireMovement": true,
+      "requireAlternative": false,
+      "targetEnabled": false,
+      "targetExecution": 50,
+      "targetWin": 50,
+      "targetTolerance": 25
+    },
+    "phases": [
+      {
+        "name": "intro",
+        "start": 0,
+        "end": 6,
+        "intensity": 2,
+        "intent": "observe"
+      },
+      {
+        "name": "teach",
+        "start": 6,
+        "end": 12,
+        "intensity": 4,
+        "intent": "choose-side"
+      },
+      {
+        "name": "pressure",
+        "start": 12,
+        "end": 18,
+        "intensity": 7,
+        "intent": "switch-lane"
+      },
+      {
+        "name": "relief",
+        "start": 18,
+        "end": 24,
+        "intensity": 3,
+        "intent": "recover"
+      },
+      {
+        "name": "finale",
+        "start": 24,
+        "end": 30,
+        "intensity": 9,
+        "intent": "combine"
+      }
+    ],
+    "waves": [
+      {
+        "tick": 85,
+        "formation": "line",
+        "type": "walker",
+        "count": 1,
+        "spacing": 30,
+        "side": "front",
+        "motion": "zigzag",
+        "attack": "fan",
+        "offset": 0,
+        "anchorX": 132,
+        "anchorY": -16,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "front-pressure",
+        "heading": 90,
+        "speedFactor": 1,
+        "amplitude": 25,
+        "period": 2.5,
+        "activeSeconds": 1.5,
+        "windup": 0.6,
+        "cooldown": 2.5,
+        "bulletCount": 3,
+        "bulletSpread": 35,
+        "bulletSpeed": 140,
+        "bulletRadius": 2,
+        "bulletLife": 2,
+        "damageFactor": 0.5,
+        "aimMode": "track",
+        "attackRange": 650
+      },
+      {
+        "tick": 150,
+        "formation": "line",
+        "type": "tank",
+        "count": 2,
+        "spacing": 30,
+        "side": "rear",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 280,
+        "anchorY": 680,
+        "stepX": 30,
+        "stepY": 0,
+        "intent": "intercept-before-escape"
+      },
+      {
+        "tick": 445,
+        "formation": "line",
+        "type": "walker",
+        "count": 1,
+        "spacing": 30,
+        "side": "front",
+        "motion": "curve",
+        "attack": "radial",
+        "offset": 0,
+        "anchorX": 132,
+        "anchorY": -16,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "front-pressure",
+        "heading": 90,
+        "speedFactor": 1,
+        "amplitude": 25,
+        "period": 2.5,
+        "activeSeconds": 1.5,
+        "windup": 0.6,
+        "cooldown": 2.5,
+        "bulletCount": 3,
+        "bulletSpread": 35,
+        "bulletSpeed": 140,
+        "bulletRadius": 2,
+        "bulletLife": 2,
+        "damageFactor": 0.5,
+        "aimMode": "track",
+        "attackRange": 650
+      },
+      {
+        "tick": 510,
+        "formation": "line",
+        "type": "tank",
+        "count": 2,
+        "spacing": 30,
+        "side": "rear",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 70,
+        "anchorY": 680,
+        "stepX": 30,
+        "stepY": 0,
+        "intent": "intercept-before-escape"
+      },
+      {
+        "tick": 805,
+        "formation": "line",
+        "type": "walker",
+        "count": 1,
+        "spacing": 30,
+        "side": "front",
+        "motion": "dash",
+        "attack": "cross",
+        "offset": 0,
+        "anchorX": 132,
+        "anchorY": -16,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "front-pressure",
+        "heading": 90,
+        "speedFactor": 1,
+        "amplitude": 25,
+        "period": 2.5,
+        "activeSeconds": 1.5,
+        "windup": 0.6,
+        "cooldown": 2.5,
+        "bulletCount": 3,
+        "bulletSpread": 35,
+        "bulletSpeed": 140,
+        "bulletRadius": 2,
+        "bulletLife": 2,
+        "damageFactor": 0.5,
+        "aimMode": "track",
+        "attackRange": 650
+      },
+      {
+        "tick": 870,
+        "formation": "line",
+        "type": "tank",
+        "count": 2,
+        "spacing": 30,
+        "side": "rear",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 280,
+        "anchorY": 680,
+        "stepX": 30,
+        "stepY": 0,
+        "intent": "intercept-before-escape"
+      },
+      {
+        "tick": 1165,
+        "formation": "line",
+        "type": "walker",
+        "count": 1,
+        "spacing": 30,
+        "side": "front",
+        "motion": "stationary",
+        "attack": "aimed",
+        "offset": 0,
+        "anchorX": 132,
+        "anchorY": -16,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "front-pressure",
+        "heading": 90,
+        "speedFactor": 1,
+        "amplitude": 25,
+        "period": 2.5,
+        "activeSeconds": 1.5,
+        "windup": 0.6,
+        "cooldown": 2.5,
+        "bulletCount": 3,
+        "bulletSpread": 35,
+        "bulletSpeed": 140,
+        "bulletRadius": 2,
+        "bulletLife": 2,
+        "damageFactor": 0.5,
+        "aimMode": "track",
+        "attackRange": 650
+      },
+      {
+        "tick": 1230,
+        "formation": "line",
+        "type": "tank",
+        "count": 2,
+        "spacing": 30,
+        "side": "rear",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 70,
+        "anchorY": 680,
+        "stepX": 30,
+        "stepY": 0,
+        "intent": "intercept-before-escape"
+      }
+    ],
+    "obstacles": [
+      {
+        "col": 5,
+        "row": -12,
+        "kind": "crate"
+      },
+      {
+        "col": 0,
+        "row": -18,
+        "kind": "barrel"
+      }
+    ],
+    "turrets": [],
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        30,
+        310,
+        610
+      ],
+      [
+        390,
+        100,
+        500
+      ],
+      [
+        750,
+        310,
+        625
+      ],
+      [
+        1110,
+        100,
+        530
+      ]
+    ],
+    "terrainSegments": [
+      {
+        "start": 0,
+        "end": 30,
+        "kind": "brick"
+      }
+    ],
+    "revision": 1,
+    "progression": {
+      "mapSeed": 42,
+      "shopSeed": 42,
+      "purchases": [],
+      "policy": {
+        "schema": 1,
+        "priceGrowth": 0.55,
+        "weaponLevelCap": 20,
+        "weaponStats": {
+          "pistol": {
+            "damage": 18,
+            "delay": 0.48,
+            "count": 1,
+            "spread": 0.12,
+            "damageGrowth": 0.28
+          },
+          "shotgun": {
+            "damage": 10,
+            "delay": 0.8,
+            "count": 4,
+            "spread": 0.22,
+            "damageGrowth": 0.28
+          },
+          "rifle": {
+            "damage": 9,
+            "delay": 0.19,
+            "count": 1,
+            "spread": 0.08,
+            "damageGrowth": 0.28
+          }
+        },
+        "skillStats": {
+          "power": 0.15,
+          "rapid": 0.17,
+          "speed": 0.08,
+          "health": 20,
+          "armor": 0.16,
+          "multi": 1,
+          "regen": 0.5,
+          "crit": 0.08
+        },
+        "weaponPrices": {
+          "pistol": 35,
+          "shotgun": 70,
+          "rifle": 80
+        },
+        "skillPrices": {
+          "power": 30,
+          "rapid": 35,
+          "speed": 25,
+          "health": 30,
+          "armor": 35,
+          "multi": 55,
+          "regen": 45,
+          "crit": 40
+        },
+        "stage": {
+          "base": 18,
+          "perDepth": 5,
+          "perTier": 25,
+          "bossMultiplier": 1.45,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          },
+          "failedKillPercent": 100
+        },
+        "endless": {
+          "checkpointMeters": 100,
+          "revisitPercent": 5,
+          "newPercent": 100,
+          "checkpointBonus": 100,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          }
+        }
+      }
+    },
+    "rewards": {
+      "clearCoins": 48,
+      "reward": "weapon",
+      "discount": 0.2,
+      "killCoins": {
+        "walker": 1,
+        "runner": 1,
+        "tank": 3,
+        "clown": 1,
+        "animal": 1,
+        "boss": 20
+      }
+    },
+    "routeStyle": "depth-shift",
+    "answerPlan": {
+      "version": 1,
+      "method": "route-first",
+      "actions": [
+        {
+          "tick": 30,
+          "x": 310,
+          "y": 610,
+          "intent": "first authored tactical target"
+        },
+        {
+          "tick": 390,
+          "x": 100,
+          "y": 500,
+          "intent": "move to authored tactical target"
+        },
+        {
+          "tick": 750,
+          "x": 310,
+          "y": 625,
+          "intent": "move to authored tactical target"
+        },
+        {
+          "tick": 1110,
+          "x": 100,
+          "y": 530,
+          "intent": "move to authored tactical target"
+        }
+      ]
+    },
+    "motionEnabled": true
+  },
+  "detail": {
+    "model": "actual 60Hz combat; finite sampled perturbations; not continuous safety proof or human success rate",
+    "base": {
+      "won": true,
+      "result": "won",
+      "hp": 100,
+      "minHpPercent": 100,
+      "firstDamage": null,
+      "escape": null,
+      "overlap": 0,
+      "kills": 12,
+      "ticks": 1800,
+      "projectileHits": 0,
+      "projectiles": 11,
+      "clearance": 78.45144281214895,
+      "detail": {
+        "minWall": 58.21395872617998,
+        "minEnemy": 30.58333333333337,
+        "peak": {
+          "hostile": 4,
+          "enemies": 3
+        },
+        "windows": [
+          {
+            "tick": 30,
+            "x": 207,
+            "y": 460,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 528.9001756331754,
+            "enemyClearance": null,
+            "kills": 0,
+            "escaped": 0
+          },
+          {
+            "tick": 60,
+            "x": 257.9456024418886,
+            "y": 534.192624915372,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 575.6762164578605,
+            "enemyClearance": null,
+            "kills": 0,
+            "escaped": 0
+          },
+          {
+            "tick": 90,
+            "x": 308.8912048837769,
+            "y": 608.3852498307431,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 628.404046509598,
+            "enemyClearance": 621.1014392577043,
+            "kills": 0,
+            "escaped": 0
+          },
+          {
+            "tick": 120,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 613.9792328823697,
+            "enemyClearance": 596.6787860922226,
+            "kills": 0,
+            "escaped": 0
+          },
+          {
+            "tick": 150,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 3,
+            "enemies": 2,
+            "wallClearance": 598.0049180129616,
+            "enemyClearance": 51.741064391972444,
+            "kills": 0,
+            "escaped": 0
+          },
+          {
+            "tick": 180,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 3,
+            "enemies": 3,
+            "wallClearance": 582.0319856708056,
+            "enemyClearance": 45.58333333333337,
+            "kills": 0,
+            "escaped": 0
+          },
+          {
+            "tick": 210,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 3,
+            "enemies": 2,
+            "wallClearance": 566.0605504616279,
+            "enemyClearance": 49.0833333333336,
+            "kills": 1,
+            "escaped": 0
+          },
+          {
+            "tick": 240,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 3,
+            "enemies": 2,
+            "wallClearance": 550.0907400055621,
+            "enemyClearance": 52.583333333333826,
+            "kills": 1,
+            "escaped": 0
+          },
+          {
+            "tick": 270,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 2,
+            "wallClearance": 534.1226968365263,
+            "enemyClearance": 56.08333333333405,
+            "kills": 1,
+            "escaped": 0
+          },
+          {
+            "tick": 300,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 518.1565806438703,
+            "enemyClearance": 66.40815004193402,
+            "kills": 2,
+            "escaped": 0
+          },
+          {
+            "tick": 330,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 502.1925709303864,
+            "enemyClearance": 69.74484090857378,
+            "kills": 2,
+            "escaped": 0
+          },
+          {
+            "tick": 360,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 486.2308701796793,
+            "enemyClearance": null,
+            "kills": 3,
+            "escaped": 0
+          },
+          {
+            "tick": 390,
+            "x": 310,
+            "y": 610,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 470.2717076503664,
+            "enemyClearance": null,
+            "kills": 3,
+            "escaped": 0
+          },
+          {
+            "tick": 420,
+            "x": 230.2751618247865,
+            "y": 568.2393704796505,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 426.51266027144555,
+            "enemyClearance": null,
+            "kills": 3,
+            "escaped": 0
+          },
+          {
+            "tick": 450,
+            "x": 150.5503236495727,
+            "y": 526.4787409593008,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 401.98718183777396,
+            "enemyClearance": 511.9702748885717,
+            "kills": 3,
+            "escaped": 0
+          },
+          {
+            "tick": 480,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 393.395142509285,
+            "enemyClearance": 452.63571634658746,
+            "kills": 3,
+            "escaped": 0
+          },
+          {
+            "tick": 510,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 3,
+            "enemies": 2,
+            "wallClearance": 380.76487956244824,
+            "enemyClearance": 158.0458133934774,
+            "kills": 3,
+            "escaped": 0
+          },
+          {
+            "tick": 540,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 3,
+            "enemies": 3,
+            "wallClearance": 368.3883274566736,
+            "enemyClearance": 155.5530003924859,
+            "kills": 3,
+            "escaped": 0
+          },
+          {
+            "tick": 570,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 3,
+            "enemies": 2,
+            "wallClearance": 356.2910652091177,
+            "enemyClearance": 159.05299963286626,
+            "kills": 4,
+            "escaped": 0
+          },
+          {
+            "tick": 600,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 2,
+            "enemies": 2,
+            "wallClearance": 344.50152560746176,
+            "enemyClearance": 162.5529989949898,
+            "kills": 4,
+            "escaped": 0
+          },
+          {
+            "tick": 630,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 2,
+            "wallClearance": 333.05125243654584,
+            "enemyClearance": 166.05299845758736,
+            "kills": 4,
+            "escaped": 0
+          },
+          {
+            "tick": 660,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 2,
+            "wallClearance": 321.97514257143473,
+            "enemyClearance": 169.55299800340237,
+            "kills": 4,
+            "escaped": 0
+          },
+          {
+            "tick": 690,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 311.3116529034972,
+            "enemyClearance": 178.22188321004253,
+            "kills": 5,
+            "escaped": 0
+          },
+          {
+            "tick": 720,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 301.10294465362784,
+            "enemyClearance": 181.6470950722254,
+            "kills": 5,
+            "escaped": 0
+          },
+          {
+            "tick": 750,
+            "x": 100.05792613860432,
+            "y": 500.03034226307847,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 291.3949290913646,
+            "enemyClearance": 185.08305508516813,
+            "kills": 5,
+            "escaped": 0
+          },
+          {
+            "tick": 780,
+            "x": 177.3936158424136,
+            "y": 546.0650150438883,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 255.9553703990249,
+            "enemyClearance": null,
+            "kills": 6,
+            "escaped": 0
+          },
+          {
+            "tick": 810,
+            "x": 254.7293055462229,
+            "y": 592.0996878246976,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 243.57280566412228,
+            "enemyClearance": 593.7472181632216,
+            "kills": 6,
+            "escaped": 0
+          },
+          {
+            "tick": 840,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 246.38150088579386,
+            "enemyClearance": 623.2887900912373,
+            "kills": 6,
+            "escaped": 0
+          },
+          {
+            "tick": 870,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 2,
+            "wallClearance": 230.53865671268855,
+            "enemyClearance": 38.23315376404168,
+            "kills": 6,
+            "escaped": 0
+          },
+          {
+            "tick": 900,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 4,
+            "enemies": 3,
+            "wallClearance": 214.71788636981276,
+            "enemyClearance": 30.58333333333337,
+            "kills": 6,
+            "escaped": 0
+          },
+          {
+            "tick": 930,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 4,
+            "enemies": 2,
+            "wallClearance": 198.924156985385,
+            "enemyClearance": 34.0833333333336,
+            "kills": 7,
+            "escaped": 0
+          },
+          {
+            "tick": 960,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 2,
+            "enemies": 2,
+            "wallClearance": 183.16403357175065,
+            "enemyClearance": 37.583333333333826,
+            "kills": 7,
+            "escaped": 0
+          },
+          {
+            "tick": 990,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 2,
+            "enemies": 2,
+            "wallClearance": 167.44637081868257,
+            "enemyClearance": 41.08333333333405,
+            "kills": 7,
+            "escaped": 0
+          },
+          {
+            "tick": 1020,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 151.78339354158211,
+            "enemyClearance": 51.986014481177975,
+            "kills": 8,
+            "escaped": 0
+          },
+          {
+            "tick": 1050,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 136.19244245236442,
+            "enemyClearance": 55.322560117644215,
+            "kills": 8,
+            "escaped": 0
+          },
+          {
+            "tick": 1080,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 120.69890730521436,
+            "enemyClearance": null,
+            "kills": 9,
+            "escaped": 0
+          },
+          {
+            "tick": 1110,
+            "x": 310,
+            "y": 625,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 105.34138229967441,
+            "enemyClearance": null,
+            "kills": 9,
+            "escaped": 0
+          },
+          {
+            "tick": 1140,
+            "x": 228.0002869445482,
+            "y": 587.90489171301,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 118.99129407246392,
+            "enemyClearance": null,
+            "kills": 9,
+            "escaped": 0
+          },
+          {
+            "tick": 1170,
+            "x": 146.00057388909588,
+            "y": 550.8097834260196,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 187.0842162903086,
+            "enemyClearance": 540.3168190442148,
+            "kills": 9,
+            "escaped": 0
+          },
+          {
+            "tick": 1200,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 233,
+            "enemyClearance": 504.3033640290819,
+            "kills": 9,
+            "escaped": 0
+          },
+          {
+            "tick": 1230,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 2,
+            "wallClearance": 233,
+            "enemyClearance": 128.5539187411169,
+            "kills": 9,
+            "escaped": 0
+          },
+          {
+            "tick": 1260,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 1,
+            "enemies": 3,
+            "wallClearance": 233,
+            "enemyClearance": 125.58333333333337,
+            "kills": 9,
+            "escaped": 0
+          },
+          {
+            "tick": 1290,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 1,
+            "enemies": 2,
+            "wallClearance": 233.2039967047847,
+            "enemyClearance": 129.0833333333336,
+            "kills": 10,
+            "escaped": 0
+          },
+          {
+            "tick": 1320,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 1,
+            "enemies": 2,
+            "wallClearance": 234.37572932413627,
+            "enemyClearance": 132.58333333333383,
+            "kills": 10,
+            "escaped": 0
+          },
+          {
+            "tick": 1350,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 1,
+            "enemies": 2,
+            "wallClearance": 236.57393266390588,
+            "enemyClearance": 136.08333333333405,
+            "kills": 10,
+            "escaped": 0
+          },
+          {
+            "tick": 1380,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 2,
+            "wallClearance": 239.77172200229296,
+            "enemyClearance": 139.58333333333428,
+            "kills": 10,
+            "escaped": 0
+          },
+          {
+            "tick": 1410,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 243.9316314956003,
+            "enemyClearance": 148.469615350145,
+            "kills": 11,
+            "escaped": 0
+          },
+          {
+            "tick": 1440,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 244.87740266516505,
+            "enemyClearance": 151.8819933422334,
+            "kills": 11,
+            "escaped": 0
+          },
+          {
+            "tick": 1470,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 1,
+            "wallClearance": 229.00207467987008,
+            "enemyClearance": 155.30890270025319,
+            "kills": 11,
+            "escaped": 0
+          },
+          {
+            "tick": 1500,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 213.1443981093067,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1530,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 197.30838492521556,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1560,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 181.4993540040958,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1590,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 165.72450590732416,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1620,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 149.9938270428925,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1650,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 134.32156368766215,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1680,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 118.72872675889761,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1710,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 103.24755962710185,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1740,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 87.92997548284612,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1770,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 72.86459803712025,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          },
+          {
+            "tick": 1800,
+            "x": 100,
+            "y": 530,
+            "hp": 100,
+            "hostile": 0,
+            "enemies": 0,
+            "wallClearance": 58.21395872617998,
+            "enemyClearance": null,
+            "kills": 12,
+            "escaped": 0
+          }
+        ],
+        "projectiles": [
+          {
+            "event": "launch",
+            "tick": 149,
+            "id": 1,
+            "source": "enemy-1-85-0",
+            "x": 133.88807436056035,
+            "y": 64.03469876025207,
+            "angle": 54.60043074701955,
+            "speed": 140,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 240.1095719260343,
+            "endTick": 269,
+            "closestTick": 269
+          },
+          {
+            "event": "launch",
+            "tick": 149,
+            "id": 2,
+            "source": "enemy-1-85-0",
+            "x": 130.02673111767572,
+            "y": 65.97249556664954,
+            "angle": 72.10043074701953,
+            "speed": 140,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 219.3167452245373,
+            "endTick": 269,
+            "closestTick": 269
+          },
+          {
+            "event": "launch",
+            "tick": 149,
+            "id": 3,
+            "source": "enemy-1-85-0",
+            "x": 125.76139587633494,
+            "y": 66.65947692100453,
+            "angle": 89.60043074701954,
+            "speed": 140,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 256.12502388124864,
+            "endTick": 269,
+            "closestTick": 269
+          },
+          {
+            "event": "launch",
+            "tick": 505,
+            "id": 4,
+            "source": "enemy-4-445-0",
+            "x": 107.55761063373825,
+            "y": 64.2309746290899,
+            "angle": 92.98593194438942,
+            "speed": 140,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 78.45144281214895,
+            "endTick": 625,
+            "closestTick": 625
+          },
+          {
+            "event": "launch",
+            "tick": 505,
+            "id": 5,
+            "source": "enemy-4-445-0",
+            "x": 96.38627875296208,
+            "y": 42.3193032184112,
+            "angle": -147.0140680556106,
+            "speed": 140,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "offscreen",
+            "minClearance": 443.72576534194945,
+            "endTick": 578,
+            "closestTick": 505
+          },
+          {
+            "event": "launch",
+            "tick": 505,
+            "id": 6,
+            "source": "enemy-4-445-0",
+            "x": 120.94800877437511,
+            "y": 43.600481720891395,
+            "angle": -27.01406805561062,
+            "speed": 140.00000000000003,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 442.907663699231,
+            "endTick": 625,
+            "closestTick": 505
+          },
+          {
+            "event": "launch",
+            "tick": 884,
+            "id": 7,
+            "source": "enemy-7-805-0",
+            "x": 141.48416570619887,
+            "y": 70.07250287447859,
+            "angle": 73.88390078082583,
+            "speed": 140.00000000000003,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 225.7845999869647,
+            "endTick": 1004,
+            "closestTick": 1004
+          },
+          {
+            "event": "launch",
+            "tick": 884,
+            "id": 8,
+            "source": "enemy-7-805-0",
+            "x": 123.9005073258584,
+            "y": 60.37224731271722,
+            "angle": 163.88390078082585,
+            "speed": 140.00000000000003,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "offscreen",
+            "minClearance": 572.7544004801401,
+            "endTick": 960,
+            "closestTick": 922
+          },
+          {
+            "event": "launch",
+            "tick": 884,
+            "id": 9,
+            "source": "enemy-7-805-0",
+            "x": 133.60076288761977,
+            "y": 42.788588932376754,
+            "angle": -106.11609921917422,
+            "speed": 140.00000000000003,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "offscreen",
+            "minClearance": 594.3476128260738,
+            "endTick": 936,
+            "closestTick": 884
+          },
+          {
+            "event": "launch",
+            "tick": 884,
+            "id": 10,
+            "source": "enemy-7-805-0",
+            "x": 151.18442126796023,
+            "y": 52.488844494138114,
+            "angle": -16.11609921917421,
+            "speed": 140.00000000000003,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 566.3921167574164,
+            "endTick": 1004,
+            "closestTick": 941
+          },
+          {
+            "event": "launch",
+            "tick": 1254,
+            "id": 11,
+            "source": "enemy-10-1165-0",
+            "x": 131.1239997560686,
+            "y": 45.63962061327332,
+            "angle": 93.53683145477085,
+            "speed": 140,
+            "radius": 2,
+            "life": 2,
+            "damage": 6.125,
+            "outcome": "expired",
+            "minClearance": 127.57285408181517,
+            "endTick": 1374,
+            "closestTick": 1374
+          }
+        ],
+        "warnings": [
+          {
+            "event": "warning",
+            "tick": 113,
+            "source": "enemy-1-85-0",
+            "x": 116.94295954706035,
+            "y": 12.268534409257025,
+            "angle": 72.10043074701953,
+            "fireTick": 149
+          },
+          {
+            "event": "warning",
+            "tick": 469,
+            "source": "enemy-4-445-0",
+            "x": 125.48360764135819,
+            "y": 12.589502854576159,
+            "angle": 92.98593194438942,
+            "fireTick": 505
+          },
+          {
+            "event": "warning",
+            "tick": 848,
+            "source": "enemy-7-805-0",
+            "x": 133.00772078125624,
+            "y": 12.44191743698686,
+            "angle": 73.88390078082583,
+            "fireTick": 884
+          },
+          {
+            "event": "warning",
+            "tick": 1218,
+            "source": "enemy-10-1165-0",
+            "x": 132,
+            "y": 12.266666666666662,
+            "angle": 93.53683145477085,
+            "fireTick": 1254
+          }
+        ]
+      }
+    },
+    "actions": [
+      {
+        "index": 1,
+        "tick": 30,
+        "target": [
+          310,
+          610
+        ],
+        "essential": false,
+        "omit": {
+          "won": true,
+          "result": "won",
+          "hp": 100,
+          "minHpPercent": 100,
+          "firstDamage": null,
+          "escape": null,
+          "overlap": 0,
+          "kills": 12,
+          "ticks": 1800,
+          "projectileHits": 0,
+          "projectiles": 11,
+          "clearance": 45.84869612423224
+        },
+        "timing": [
+          {
+            "ticks": -30,
+            "invalid": true
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          }
+        ],
+        "position": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.10311530103293
+          },
+          {
+            "dx": -6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.78295137761506
+          },
+          {
+            "dx": 0,
+            "dy": 6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.28564988675346
+          },
+          {
+            "dx": 0,
+            "dy": -6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.55418824968294
+          },
+          {
+            "dx": 12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 77.9097219005323
+          },
+          {
+            "dx": -12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.42135672626506
+          },
+          {
+            "dx": 0,
+            "dy": 12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.08854061926179
+          },
+          {
+            "dx": 0,
+            "dy": -12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.73267552684459
+          },
+          {
+            "dx": 24,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.10960178821277
+          },
+          {
+            "dx": -24,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.46809244906899
+          },
+          {
+            "dx": 0,
+            "dy": 24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 77.95402156347015
+          },
+          {
+            "dx": 0,
+            "dy": -24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.42135672626506
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "tick": 390,
+        "target": [
+          100,
+          500
+        ],
+        "essential": true,
+        "omit": {
+          "won": false,
+          "result": "lost",
+          "hp": 100,
+          "minHpPercent": 100,
+          "firstDamage": null,
+          "escape": {
+            "tick": 759,
+            "player": [
+              310,
+              625
+            ],
+            "escaped": 1
+          },
+          "overlap": 0,
+          "kills": 5,
+          "ticks": 759,
+          "projectileHits": 0,
+          "projectiles": 9,
+          "clearance": 168.9968034717482
+        },
+        "timing": [
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 77.8710763581208
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 14,
+            "clearance": 18.477342059296234
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 14,
+            "clearance": 18.477342059296234
+          }
+        ],
+        "position": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.84186135691586
+          },
+          {
+            "dx": -6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.20063148164249
+          },
+          {
+            "dx": 0,
+            "dy": 6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 84.5321508115238
+          },
+          {
+            "dx": 0,
+            "dy": -6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 72.26733296191928
+          },
+          {
+            "dx": 12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.62191177074254
+          },
+          {
+            "dx": -12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.29280951929186
+          },
+          {
+            "dx": 0,
+            "dy": 12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 90.657113787325
+          },
+          {
+            "dx": 0,
+            "dy": -12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 66.12970680163008
+          },
+          {
+            "dx": 24,
+            "dy": 0,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 937,
+              "player": [
+                310,
+                625
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 6,
+            "ticks": 937,
+            "projectileHits": 0,
+            "projectiles": 13,
+            "clearance": 21.473879887778047
+          },
+          {
+            "dx": -24,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 79.58724861288847
+          },
+          {
+            "dx": 0,
+            "dy": 24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 102.2875269254214
+          },
+          {
+            "dx": 0,
+            "dy": -24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 53.97790869142061
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "tick": 750,
+        "target": [
+          310,
+          625
+        ],
+        "essential": true,
+        "omit": {
+          "won": false,
+          "result": "lost",
+          "hp": 100,
+          "minHpPercent": 100,
+          "firstDamage": null,
+          "escape": {
+            "tick": 1301,
+            "player": [
+              100,
+              530
+            ],
+            "escaped": 1
+          },
+          "overlap": 0,
+          "kills": 9,
+          "ticks": 1301,
+          "projectileHits": 0,
+          "projectiles": 11,
+          "clearance": 72.27739413623365
+        },
+        "timing": [
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          }
+        ],
+        "position": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": -6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": 6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": -6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": -12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": 12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": -12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 24,
+            "dy": 0,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 1325,
+              "player": [
+                100.50868228121202,
+                530.2065163107485
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 9,
+            "ticks": 1325,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": -24,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": 24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": -24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "tick": 1110,
+        "target": [
+          100,
+          530
+        ],
+        "essential": true,
+        "omit": {
+          "won": false,
+          "result": "lost",
+          "hp": 100,
+          "minHpPercent": 100,
+          "firstDamage": null,
+          "escape": {
+            "tick": 1463,
+            "player": [
+              310,
+              625
+            ],
+            "escaped": 1
+          },
+          "overlap": 0,
+          "kills": 10,
+          "ticks": 1463,
+          "projectileHits": 0,
+          "projectiles": 11,
+          "clearance": 78.45144281214895
+        },
+        "timing": [
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "ticks": 1800,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          }
+        ],
+        "position": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": -6,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": 6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": -6,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": -12,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": 12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": -12,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 24,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": -24,
+            "dy": 0,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": 24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          },
+          {
+            "dx": 0,
+            "dy": -24,
+            "won": true,
+            "result": "won",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": null,
+            "overlap": 0,
+            "kills": 12,
+            "ticks": 1800,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 78.45144281214895
+          }
+        ]
+      }
+    ],
+    "combined": [
+      {
+        "maxTickError": 6,
+        "maxPositionError": 6,
+        "trials": 24,
+        "wins": 24,
+        "minHpPercent": 100,
+        "failures": []
+      },
+      {
+        "maxTickError": 15,
+        "maxPositionError": 12,
+        "trials": 24,
+        "wins": 23,
+        "minHpPercent": 100,
+        "failures": [
+          {
+            "sample": 13,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 937,
+              "player": [
+                319,
+                616
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 6,
+            "ticks": 937,
+            "projectileHits": 0,
+            "projectiles": 13,
+            "clearance": 40.128710659274866
+          }
+        ]
+      },
+      {
+        "maxTickError": 30,
+        "maxPositionError": 24,
+        "trials": 24,
+        "wins": 16,
+        "minHpPercent": 93.875,
+        "failures": [
+          {
+            "sample": 1,
+            "won": false,
+            "result": "lost",
+            "hp": 93.875,
+            "minHpPercent": 93.875,
+            "firstDamage": {
+              "tick": 754,
+              "x": 123,
+              "y": 486,
+              "damage": 6.125,
+              "source": "projectile"
+            },
+            "escape": {
+              "tick": 949,
+              "player": [
+                292,
+                643
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 6,
+            "ticks": 949,
+            "projectileHits": 1,
+            "projectiles": 13,
+            "clearance": 0
+          },
+          {
+            "sample": 2,
+            "won": false,
+            "result": "lost",
+            "hp": 93.875,
+            "minHpPercent": 93.875,
+            "firstDamage": {
+              "tick": 751,
+              "x": 92,
+              "y": 478,
+              "damage": 6.125,
+              "source": "projectile"
+            },
+            "escape": {
+              "tick": 1342,
+              "player": [
+                116,
+                538
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 9,
+            "ticks": 1342,
+            "projectileHits": 1,
+            "projectiles": 14,
+            "clearance": 0
+          },
+          {
+            "sample": 5,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 925,
+              "player": [
+                290.79362026957887,
+                626.8442521185485
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 6,
+            "ticks": 925,
+            "projectileHits": 0,
+            "projectiles": 13,
+            "clearance": 77.46912874668502
+          },
+          {
+            "sample": 9,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 958,
+              "player": [
+                289,
+                608
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 6,
+            "ticks": 958,
+            "projectileHits": 0,
+            "projectiles": 13,
+            "clearance": 19.48969740294214
+          },
+          {
+            "sample": 10,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 925,
+              "player": [
+                317,
+                643
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 6,
+            "ticks": 925,
+            "projectileHits": 0,
+            "projectiles": 13,
+            "clearance": 26.28059621095104
+          },
+          {
+            "sample": 17,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 1326,
+              "player": [
+                95,
+                540
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 9,
+            "ticks": 1326,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 89.7167809688694
+          },
+          {
+            "sample": 19,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 1315,
+              "player": [
+                114,
+                533
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 9,
+            "ticks": 1315,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 82.41438367724501
+          },
+          {
+            "sample": 23,
+            "won": false,
+            "result": "lost",
+            "hp": 100,
+            "minHpPercent": 100,
+            "firstDamage": null,
+            "escape": {
+              "tick": 1339,
+              "player": [
+                110,
+                526
+              ],
+              "escaped": 1
+            },
+            "overlap": 0,
+            "kills": 9,
+            "ticks": 1339,
+            "projectileHits": 0,
+            "projectiles": 11,
+            "clearance": 95.32283095277977
+          }
+        ]
+      }
+    ],
+    "staticTests": [
+      {
+        "x": 24,
+        "y": 30,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 751,
+          "player": [
+            24,
+            30
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 751,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 24,
+        "y": 115,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 729,
+          "player": [
+            24.248545982600447,
+            115.46857029506641
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 729,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 24,
+        "y": 205,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 697,
+          "player": [
+            24,
+            205
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 697,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 24,
+        "y": 295,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 588,
+          "x": 24.298642732934912,
+          "y": 295.2692680378921,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 655,
+          "player": [
+            24.298642732934912,
+            295.2692680378921
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 3,
+        "ticks": 655,
+        "projectileHits": 1,
+        "projectiles": 6,
+        "clearance": -1.7763568394002505e-15
+      },
+      {
+        "x": 24,
+        "y": 385,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 599,
+          "player": [
+            24,
+            385
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 2,
+        "ticks": 599,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 19.12042894308194
+      },
+      {
+        "x": 24,
+        "y": 475,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 528,
+          "player": [
+            24.611673614486786,
+            474.9498628184847
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 1,
+        "ticks": 528,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 68.3844324905022
+      },
+      {
+        "x": 24,
+        "y": 565,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 438,
+          "player": [
+            24.852978602550778,
+            564.5105860477167
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 1,
+        "ticks": 438,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 152.3332382500211
+      },
+      {
+        "x": 24,
+        "y": 655,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 348,
+          "player": [
+            24.28810748683062,
+            654.6930002189509
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 1,
+        "ticks": 348,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 240.08158980952248
+      },
+      {
+        "x": 69,
+        "y": 30,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 781,
+          "player": [
+            69,
+            30
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 781,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 69,
+        "y": 115,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 762,
+          "player": [
+            69,
+            115
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 762,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 69,
+        "y": 205,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 736,
+          "player": [
+            69,
+            205
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 736,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 69,
+        "y": 295,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 582,
+          "x": 69,
+          "y": 295,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 700,
+          "player": [
+            69,
+            295
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 700,
+        "projectileHits": 1,
+        "projectiles": 3,
+        "clearance": -1.7763568394002505e-15
+      },
+      {
+        "x": 69,
+        "y": 385,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 613,
+          "x": 69,
+          "y": 385,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 649,
+          "player": [
+            69,
+            385
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 3,
+        "ticks": 649,
+        "projectileHits": 1,
+        "projectiles": 6,
+        "clearance": 0
+      },
+      {
+        "x": 69,
+        "y": 475,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 577,
+          "player": [
+            69.80806409641474,
+            474.91216694604185
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 3,
+        "ticks": 577,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 56.73317207813611
+      },
+      {
+        "x": 69,
+        "y": 565,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 480,
+          "player": [
+            69,
+            565
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 1,
+        "ticks": 480,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 144.54875525970053
+      },
+      {
+        "x": 69,
+        "y": 655,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 365,
+          "player": [
+            69,
+            655
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 1,
+        "ticks": 365,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 233.60979113000207
+      },
+      {
+        "x": 138,
+        "y": 30,
+        "won": false,
+        "result": "lost",
+        "hp": 75.5,
+        "minHpPercent": 75.5,
+        "firstDamage": {
+          "tick": 140,
+          "x": 140.93124429477936,
+          "y": 48.26717459065432,
+          "damage": 12.25,
+          "source": "contact"
+        },
+        "escape": {
+          "tick": 821,
+          "player": [
+            138.07935555930226,
+            30.494534644927086
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 821,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 138,
+        "y": 115,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 810,
+          "player": [
+            138.16323656649774,
+            115.81618283248866
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 810,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 138,
+        "y": 205,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 794,
+          "player": [
+            138.04450751930563,
+            205.1644843104773
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 794,
+        "projectileHits": 0,
+        "projectiles": 0,
+        "clearance": null
+      },
+      {
+        "x": 138,
+        "y": 295,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 224,
+          "x": 138,
+          "y": 295,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 771,
+          "player": [
+            138,
+            295
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 771,
+        "projectileHits": 1,
+        "projectiles": 6,
+        "clearance": 1.7763568394002505e-15
+      },
+      {
+        "x": 138,
+        "y": 385,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 255,
+          "x": 138,
+          "y": 385,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 735,
+          "player": [
+            138,
+            385
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 735,
+        "projectileHits": 1,
+        "projectiles": 6,
+        "clearance": 0
+      },
+      {
+        "x": 138,
+        "y": 475,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 677,
+          "player": [
+            138,
+            475
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 3,
+        "ticks": 677,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 50.652626234693614
+      },
+      {
+        "x": 138,
+        "y": 565,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 427,
+          "x": 138,
+          "y": 565,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 577,
+          "player": [
+            138,
+            565
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 2,
+        "ticks": 577,
+        "projectileHits": 1,
+        "projectiles": 9,
+        "clearance": -1.7763568394002505e-15
+      },
+      {
+        "x": 138,
+        "y": 655,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 424,
+          "player": [
+            138,
+            655
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 1,
+        "ticks": 424,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 230.5128933845356
+      },
+      {
+        "x": 207,
+        "y": 30,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 1168,
+          "player": [
+            207,
+            31
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 8,
+        "ticks": 1168,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 54.583920159232946
+      },
+      {
+        "x": 207,
+        "y": 115,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 177,
+          "x": 207,
+          "y": 115,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 847,
+          "player": [
+            207,
+            115
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 5,
+        "ticks": 847,
+        "projectileHits": 1,
+        "projectiles": 3,
+        "clearance": -1.7763568394002505e-15
+      },
+      {
+        "x": 207,
+        "y": 205,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 841,
+          "player": [
+            207,
+            205
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 841,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 7.5585433115982745
+      },
+      {
+        "x": 207,
+        "y": 295,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 831,
+          "player": [
+            207,
+            295
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 831,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 3.4906489862750476
+      },
+      {
+        "x": 207,
+        "y": 385,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 1108,
+          "player": [
+            207,
+            385
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 7,
+        "ticks": 1108,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 1.2592921129983452
+      },
+      {
+        "x": 207,
+        "y": 475,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 1065,
+          "player": [
+            207,
+            475
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 7,
+        "ticks": 1065,
+        "projectileHits": 0,
+        "projectiles": 13,
+        "clearance": 2.228115544467368
+      },
+      {
+        "x": 207,
+        "y": 565,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 728,
+          "player": [
+            207,
+            565
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 728,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 147.78786882638556
+      },
+      {
+        "x": 207,
+        "y": 655,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 570,
+          "player": [
+            207,
+            655
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 1,
+        "ticks": 570,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 236.4844573790004
+      },
+      {
+        "x": 276,
+        "y": 30,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 840,
+          "player": [
+            275.92064444069774,
+            30.49453464492717
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 840,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 82.25351287686763
+      },
+      {
+        "x": 276,
+        "y": 115,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 840,
+          "player": [
+            275.83676343350226,
+            115.81618283248866
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 840,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 5.726111359636349
+      },
+      {
+        "x": 276,
+        "y": 205,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 222,
+          "x": 275.9554924806944,
+          "y": 205.1644843104773,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 840,
+          "player": [
+            275.9554924806944,
+            205.1644843104773
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 840,
+        "projectileHits": 1,
+        "projectiles": 6,
+        "clearance": -1.7763568394002505e-15
+      },
+      {
+        "x": 276,
+        "y": 295,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 840,
+          "player": [
+            276,
+            295
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 840,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 22.446313918224234
+      },
+      {
+        "x": 276,
+        "y": 385,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 1022,
+          "player": [
+            276,
+            385
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 6,
+        "ticks": 1022,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 20.899906735257602
+      },
+      {
+        "x": 276,
+        "y": 475,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 954,
+          "player": [
+            276,
+            475
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 6,
+        "ticks": 954,
+        "projectileHits": 0,
+        "projectiles": 13,
+        "clearance": 14.134787007178918
+      },
+      {
+        "x": 276,
+        "y": 565,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 851,
+          "player": [
+            276,
+            565
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 5,
+        "ticks": 851,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 165.58892498090265
+      },
+      {
+        "x": 276,
+        "y": 655,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 728,
+          "player": [
+            276,
+            655
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 728,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 239.45951509395883
+      },
+      {
+        "x": 345,
+        "y": 30,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 828,
+          "player": [
+            345,
+            374.6100000000085
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 828,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 10.964321766978422
+      },
+      {
+        "x": 345,
+        "y": 115,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 828,
+          "player": [
+            345,
+            374.6100000000085
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 828,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 10.964321766978422
+      },
+      {
+        "x": 345,
+        "y": 205,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 242,
+          "x": 345,
+          "y": 205,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 827,
+          "player": [
+            345,
+            374.0766666666751
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 827,
+        "projectileHits": 1,
+        "projectiles": 6,
+        "clearance": -1.7763568394002505e-15
+      },
+      {
+        "x": 345,
+        "y": 295,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 824,
+          "player": [
+            345,
+            372.47666666667504
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 824,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 15.406736233590443
+      },
+      {
+        "x": 345,
+        "y": 385,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 817,
+          "player": [
+            345,
+            385
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 817,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 54.101646804567196
+      },
+      {
+        "x": 345,
+        "y": 475,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 869,
+          "player": [
+            344.19193590358555,
+            474.9121669460419
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 5,
+        "ticks": 869,
+        "projectileHits": 0,
+        "projectiles": 9,
+        "clearance": 26.51750197316438
+      },
+      {
+        "x": 345,
+        "y": 565,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 777,
+          "player": [
+            345,
+            565
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 777,
+        "projectileHits": 0,
+        "projectiles": 9,
+        "clearance": 87.62289884653369
+      },
+      {
+        "x": 345,
+        "y": 655,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 672,
+          "player": [
+            345,
+            655
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 2,
+        "ticks": 672,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 241.73560593338993
+      },
+      {
+        "x": 390,
+        "y": 30,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 808,
+          "player": [
+            390,
+            363.9433333333413
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 2,
+        "ticks": 808,
+        "projectileHits": 0,
+        "projectiles": 9,
+        "clearance": 21.17494935970862
+      },
+      {
+        "x": 390,
+        "y": 115,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 807,
+          "player": [
+            390,
+            363.4100000000079
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 2,
+        "ticks": 807,
+        "projectileHits": 0,
+        "projectiles": 9,
+        "clearance": 21.17494935970862
+      },
+      {
+        "x": 390,
+        "y": 205,
+        "won": false,
+        "result": "lost",
+        "hp": 93.875,
+        "minHpPercent": 93.875,
+        "firstDamage": {
+          "tick": 258,
+          "x": 390,
+          "y": 205,
+          "damage": 6.125,
+          "source": "projectile"
+        },
+        "escape": {
+          "tick": 804,
+          "player": [
+            390,
+            361.81000000000785
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 2,
+        "ticks": 804,
+        "projectileHits": 1,
+        "projectiles": 9,
+        "clearance": 1.7763568394002505e-15
+      },
+      {
+        "x": 390,
+        "y": 295,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 795,
+          "player": [
+            390,
+            357.0100000000076
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 3,
+        "ticks": 795,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 24.590140053876794
+      },
+      {
+        "x": 390,
+        "y": 385,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 778,
+          "player": [
+            390,
+            385
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 3,
+        "ticks": 778,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 81.70630948701525
+      },
+      {
+        "x": 390,
+        "y": 475,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 748,
+          "player": [
+            389.3883263855132,
+            474.9498628184847
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 4,
+        "ticks": 748,
+        "projectileHits": 0,
+        "projectiles": 9,
+        "clearance": 124.91724627714896
+      },
+      {
+        "x": 390,
+        "y": 565,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 685,
+          "player": [
+            389.1470213974492,
+            564.5105860477167
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 3,
+        "ticks": 685,
+        "projectileHits": 0,
+        "projectiles": 6,
+        "clearance": 213.41225713856005
+      },
+      {
+        "x": 390,
+        "y": 655,
+        "won": false,
+        "result": "lost",
+        "hp": 100,
+        "minHpPercent": 100,
+        "firstDamage": null,
+        "escape": {
+          "tick": 520,
+          "player": [
+            389.71189251317,
+            654.6930002189516
+          ],
+          "escaped": 1
+        },
+        "overlap": 0,
+        "kills": 2,
+        "ticks": 520,
+        "projectileHits": 0,
+        "projectiles": 3,
+        "clearance": 243.54675650278762
+      }
+    ],
+    "flags": [],
+    "uniqueReplays": 204,
+    "essentialActions": 3
+  }
+}

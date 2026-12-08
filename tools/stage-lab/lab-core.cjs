@@ -73,6 +73,11 @@ function newDraft(input={}){
  const obTypes=d.terrain==="dirt"?["crate","rock"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier"]:["crate","barrel"];
  d.obstacles=[{col:d.attempt%2?5:0,row:-12,kind:obTypes[0]},{col:d.attempt%2?0:5,row:-18,kind:obTypes[1]}];
  if(d.tier===3)wave(Math.round((d.duration-4)*60),"boss",207,-16);
+ if(input.motionEnabled===true){
+  d.motionEnabled=true;const modes=["straight","zigzag","curve","dash","stationary","escort"],attacks=["aimed","fan","radial","cross"];
+  const front=d.waves.filter(w=>w.side==="front"&&w.type!=="boss");
+  for(let i=0;i<front.length;i++){const w=front[i];Object.assign(w,{motion:modes[(d.attempt+i)%modes.length],attack:attacks[(d.attempt+i)%attacks.length],heading:90,speedFactor:1,amplitude:25,period:2.5,activeSeconds:1.5,windup:.6,cooldown:2.5,bulletCount:3,bulletSpread:35,bulletSpeed:140,bulletRadius:2,bulletLife:2,damageFactor:.5,aimMode:"track",attackRange:650});}
+ }
  d.waves.sort((a,b)=>a.tick-b.tick);
  if(input.turretEnabled===true){
   const col=d.attempt%2?2:3,row=[-14,-12,-10][Math.floor(d.attempt/2)%3],angle=[115,90,65][Math.floor(d.attempt/6)%3];
@@ -102,10 +107,11 @@ function compile(d){
 
  const spawns=[];
  function blocked(t,type,x,y){const rr=type==="boss"?24:12;return obstacles.some(([c,row,w,h])=>{const sy=680+row*69+t*32/60;return x+rr>c*69&&x-rr<(c+w)*69&&y+rr>sy&&y-rr<sy+h*69;});}
- for(const w of d.waves){fail(integer(w.tick,1,d.duration*60)&&integer(w.count,1,24)&&integer(w.spacing,1,240)&&TYPES.includes(w.type)&&FORMATIONS.includes(w.formation)&&MOTIONS.includes(w.motion)&&["front","left","right","rear","both"].includes(w.side)&&finite(w.offset,-100,100)&&["native",...FIRE].includes(w.attack),"wave settings");if(w.motion!=="chase")unsupported.push("motion:"+w.motion);if(w.attack!=="native")unsupported.push("attack:"+w.attack);
+ for(const [wi,w] of d.waves.entries()){fail(integer(w.tick,1,d.duration*60)&&integer(w.count,1,24)&&integer(w.spacing,1,240)&&TYPES.includes(w.type)&&FORMATIONS.includes(w.formation)&&MOTIONS.includes(w.motion)&&["front","left","right","rear","both"].includes(w.side)&&finite(w.offset,-100,100)&&["native",...FIRE].includes(w.attack),"wave settings");if(!C.motionModes.includes(w.motion))unsupported.push("motion:"+w.motion);if(!C.attackModes.includes(w.attack))unsupported.push("attack:"+w.attack);
+ const makeEvent=(t,x,y,i)=>{const event=[t,w.type,x,y];if(w.motion!=="chase"||w.attack!=="native"){const b={motion:w.motion,attack:w.attack,group:"wave-"+wi,member:i,heading:w.heading??(w.side==="rear"?270:w.side==="left"?0:w.side==="right"?180:90),speedFactor:w.speedFactor??1,amplitude:w.amplitude??40,period:w.period??2,activeSeconds:w.activeSeconds??3,windup:w.windup??.6,cooldown:w.cooldown??2,count:w.bulletCount??3,spread:w.bulletSpread??35,bulletSpeed:w.bulletSpeed??170,radius:w.bulletRadius??2,life:w.bulletLife??3,damageFactor:w.damageFactor??1,aimMode:w.aimMode??"track",aimAngle:w.aimAngle??90,range:w.attackRange??260};if(C.motionModes.includes(w.motion)&&C.attackModes.includes(w.attack))C.validateBehavior(b);event.push(b);}return event;};
  const fixed=w.anchorX!==undefined&&w.anchorX!==null&&w.anchorX!=="";
  if(fixed)fail(finite(w.anchorX,-16,430)&&finite(w.anchorY,-16,696)&&finite(w.stepX??0,-100,100)&&finite(w.stepY??0,-100,100),"fixed wave coordinates");
- for(let i=0;i<w.count;i++){if(fixed){const t=w.tick+i*w.spacing,x=w.anchorX+i*(w.stepX||0),y=w.anchorY+i*(w.stepY||0);fail(t<=d.duration*60&&finite(x,-30,444)&&finite(y,-30,710)&&!blocked(t,w.type,x,y),"fixed spawn out of range or blocked");spawns.push([t,w.type,x,y]);continue;}let side=w.side,t=w.tick+i*w.spacing,x=207,y=-16;const n=w.count,frac=n===1?.5:i/(n-1);
+ for(let i=0;i<w.count;i++){if(fixed){const t=w.tick+i*w.spacing,x=w.anchorX+i*(w.stepX||0),y=w.anchorY+i*(w.stepY||0);fail(t<=d.duration*60&&finite(x,-30,444)&&finite(y,-30,710)&&!blocked(t,w.type,x,y),"fixed spawn out of range or blocked");spawns.push(makeEvent(t,x,y,i));continue;}let side=w.side,t=w.tick+i*w.spacing,x=207,y=-16;const n=w.count,frac=n===1?.5:i/(n-1);
  if(w.formation==="pincer"||side==="both")side=i%2?"left":"right";
  if(w.formation==="rear")side="rear";
  if(side==="front"||side==="rear"){x=w.formation==="line"?207:34+346*frac;y=side==="rear"?696:-16;}
@@ -119,7 +125,7 @@ function compile(d){
  x=Math.max(-16,Math.min(430,Math.round(x+w.offset)));y=Math.round(y);
  fail(t<=d.duration*60,"wave extends beyond duration");
  if(blocked(t,w.type,x,y)){const rr=[34,103,172,241,310,379].sort((a,b)=>Math.abs(a-x)-Math.abs(b-x)).find(v=>!blocked(t,w.type,v,y));fail(rr!==undefined,"blocked spawn");x=rr;}
- spawns.push([t,w.type,x,y]);}}
+ spawns.push(makeEvent(t,x,y,i));}}
  fail(spawns.length<=240,"enemy limit");
  spawns.sort((a,b)=>a[0]-b[0]);
  const turrets=d.turrets.map((t,i)=>({...t,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
