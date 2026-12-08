@@ -1,0 +1,94 @@
+"use strict";
+const {loadCore}=require("../stage-core.cjs");
+const {verifyStage}=require("../verify-stages.cjs");
+function labFactory(C,verifyStage){
+const TYPES=["walker","runner","tank","clown","animal","boss"];
+const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
+const MOTIONS=["chase","straight","zigzag","curve","dash","orbit","stationary","reentry","escort","split","wait","block"];
+const TURRETS=["gun_turret","toxic_turret","dual_gun_turret","flame_turret","electric_coil","rocket_turret","saw_turret","flail_turret","fortified_gun_turret"];
+const FIRE=["aimed","fan","radial","spiral","cross","sweep","burst","homing","cone","pulse","melee"];
+const THEMES=["dirt","grass","stone","brick","asphalt"];
+const PATTERNS=["crossfire","corridor","ambush","mixed","pincer","rear","escort","blockade","gauntlet","boss"];
+const OBSTACLES={spiked_barricade:1,concrete_barrier:1,barrel:1,crate:1,rock:1,medical_cart:1,road_barrier:1,sandbags:1,generator:1,wrecked_car:2,broken_wall:2,concrete_barrier_wide:2,barrel_group:2,crate_wide:2,sandbags_wide:2};
+const LIMITS={depth:1000,seconds:90,enemies:240,waves:36,obstacles:64,turrets:20,route:400,searchAttempts:8};
+const fail=(b,m)=>{if(!b)throw Error(m)};
+const finite=(v,a,b)=>typeof v==="number"&&Number.isFinite(v)&&v>=a&&v<=b;
+const integer=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+const copy=o=>JSON.parse(JSON.stringify(o));
+function rng(seed){let n=seed>>>0;return()=>{n=(n+0x6D2B79F5)>>>0;let t=n;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}}
+function newDraft(input={}){
+ const id=String(input.id??"2-2"),m=/^([1-9]\d*)-([0-4])$/.exec(id);fail(m&&+m[1]<=1000,"스테이지 ID: 1~1000-0~4");
+ const seed=Number(input.seed??271828),duration=Number(input.duration??45),difficulty=Number(input.difficulty??3),pattern=String(input.pattern??"mixed"),terrain=String(input.terrain??"brick"),attempt=Number(input.attempt??0);
+ fail(integer(seed,0,2147483647)&&integer(duration,20,90)&&integer(difficulty,1,10)&&PATTERNS.includes(pattern)&&THEMES.includes(terrain)&&integer(attempt,0,99),"제작 설정 범위 오류");
+ const r=rng(seed+Number(m[1])*7919+Number(m[2])*113+attempt*65537),pick=a=>a[Math.floor(r()*a.length)];
+ const d={schema:2,id,seed,attempt,duration,tier:+m[1]%10===0||pattern==="boss"?3:difficulty>=5?2:1,difficulty,pattern,terrain,notes:"",loadout:{left:"pistol",right:"pistol",leftLevel:1,rightLevel:1,skills:{}},criteria:{minHp:25,maxSimpleWinRate:.35,requireMovement:true,requireAlternative:false},phases:[],waves:[],obstacles:[],turrets:[],route:[[0,207,460]],terrainSegments:[{start:0,end:duration,kind:terrain}],revision:1};
+ const phaseKinds=["intro","teach","pressure","relief","finale"];
+ for(let i=0;i<5;i++)d.phases.push({name:phaseKinds[i],start:Math.round(i*duration/5),end:Math.round((i+1)*duration/5),intensity:[2,4,7,3,9][i],intent:["observe","choose-side","switch-lane","recover","combine"][i]});
+ const rows=new Set();const oc=new Set();
+ function block(col,row,kind){const w=OBSTACLES[kind];if(col+w>6)return;for(let x=col;x<col+w;x++)if(oc.has(x+","+row))return;const fill=Array.from({length:6},(_,i)=>oc.has(i+","+row)||i>=col&&i<col+w).filter(Boolean).length;if(fill>4)return;for(let x=col;x<col+w;x++)oc.add(x+","+row);d.obstacles.push({col,row,kind});rows.add(row);}
+ const count=Math.min(12,3+Math.floor(difficulty*.8)),types=terrain==="dirt"?["crate","rock","sandbags"]:terrain==="asphalt"?["concrete_barrier","wrecked_car","road_barrier"]:["barrel","crate","broken_wall","concrete_barrier_wide"];
+ for(let i=0;i<count;i++){const row=-11-Math.floor(i*(duration*32/69-2)/Math.max(1,count));const side=(i+attempt)%2;const kind=pick(types);block(side?6-OBSTACLES[kind]:0,row,kind);if(pattern==="corridor"&&i%2===0)block(side?0:4,row,"concrete_barrier_wide");}
+ const form=pattern==="corridor"?["line","blockade","stagger"]:pattern==="ambush"?["pincer","diagonal","rear"]:pattern==="pincer"?["pincer","vee"]:pattern==="rear"?["rear","pincer"]:pattern==="escort"||pattern==="boss"?["escort","row"]:pattern==="blockade"?["blockade","row"]:pattern==="gauntlet"?["stagger","pincer","zigzag"]:["row","vee","diagonal","pincer","stagger","zigzag","rear"];
+ const waveN=Math.min(20,Math.max(5,Math.round(duration/(5.2-difficulty*.26))));
+ for(let i=0;i<waveN;i++){const t=Math.round((1.5+i*(duration-5)/(waveN-1))*60),phase=d.phases.find(p=>t/60>=p.start&&t/60<p.end)||d.phases[4],pressure=phase.intensity;
+ const count=Math.min(12,Math.max(2,Math.round(1+difficulty*.55+pressure*.24+(r()-.5)*2)));const formation=pick(form),type=i===0?"walker":pick(difficulty>=4?["walker","runner","animal","clown","tank"]:["walker","runner","animal"]);
+ d.waves.push({tick:t,formation,type,count,spacing:Math.max(8,24-difficulty),side:formation==="rear"?"rear":formation==="pincer"?"both":pick(["front","front","left","right"]),motion:"chase",attack:"native",offset:0,intent:phase.intent});}
+ if(d.tier===3)d.waves.push({tick:Math.round((duration-8)*60),formation:"line",type:"boss",count:1,spacing:18,side:"front",motion:"chase",attack:"native",offset:0,intent:"boss"});
+ d.waves.sort((a,b)=>a.tick-b.tick);return d;
+}
+function compile(d){
+ fail(d&&d.schema===2&&/^[1-9]\d*-[0-4]$/.test(d.id)&&+d.id.split("-")[0]<=1000,"draft schema/id");
+ fail(integer(d.duration,20,90)&&integer(d.tier,1,3)&&integer(d.difficulty,1,10)&&PATTERNS.includes(d.pattern)&&THEMES.includes(d.terrain),"draft settings");
+ fail(Array.isArray(d.obstacles)&&d.obstacles.length<=64&&Array.isArray(d.waves)&&d.waves.length>0&&d.waves.length<=36&&Array.isArray(d.turrets)&&d.turrets.length<=20,"draft limits");
+ fail(d.criteria&&finite(d.criteria.minHp,1,100)&&finite(d.criteria.maxSimpleWinRate,0,1)&&typeof d.criteria.requireMovement==="boolean"&&typeof d.criteria.requireAlternative==="boolean","criteria");
+ fail(d.loadout&&["pistol","shotgun","rifle"].includes(d.loadout.left)&&["pistol","shotgun","rifle"].includes(d.loadout.right)&&integer(d.loadout.leftLevel,1,20)&&integer(d.loadout.rightLevel,1,20)&&d.loadout.skills&&Object.entries(d.loadout.skills).every(([k,v])=>C.skills.some(s=>s.id===k)&&integer(v,0,5)),"loadout");
+ fail(Array.isArray(d.route)&&d.route.length>0&&d.route.length<=400&&d.route.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>d.route[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"route");
+ const unsupported=[],occupied=new Set(),obstacles=[];
+ function reserve(col,row,w){fail(integer(col,0,5)&&integer(row,-Math.ceil((680+d.duration*32)/69)-2,-1)&&col+w<=6,"grid bounds");for(let x=col;x<col+w;x++){let k=x+","+row;fail(!occupied.has(k),"overlapping object "+k);occupied.add(k);}fail(Array.from({length:6},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length<=4,"corridor narrower than two cells");}
+ for(const o of d.obstacles){fail(Object.hasOwn(OBSTACLES,o.kind),"unknown obstacle");let w=OBSTACLES[o.kind];reserve(o.col,o.row,w);obstacles.push([o.col,o.row,w,1,o.kind]);}
+ for(const t of d.turrets){fail(TURRETS.includes(t.kind)&&FIRE.includes(t.fire)&&finite(t.angle,0,360)&&finite(t.rotation,0,360)&&finite(t.range,40,680)&&finite(t.windup,.1,5)&&finite(t.cooldown,.15,10)&&integer(t.count,1,24)&&finite(t.speed,30,500)&&finite(t.spread,0,360)&&finite(t.damage,1,100)&&finite(t.hp,1,5000)&&typeof t.destructible==="boolean","turret settings");reserve(t.col,t.row,1);unsupported.push("turret:"+t.kind);}
+ if(d.loadout.left!=="pistol"||d.loadout.right!=="pistol"||d.loadout.leftLevel!==1||d.loadout.rightLevel!==1||Object.values(d.loadout.skills).some(Boolean))unsupported.push("loadout economy / alternate build verification");
+ const spawns=[];
+ function blocked(t,type,x,y){const rr=type==="boss"?24:12;return obstacles.some(([c,row,w,h])=>{const sy=680+row*69+t*32/60;return x+rr>c*69&&x-rr<(c+w)*69&&y+rr>sy&&y-rr<sy+h*69;});}
+ for(const w of d.waves){fail(integer(w.tick,1,d.duration*60)&&integer(w.count,1,24)&&integer(w.spacing,1,240)&&TYPES.includes(w.type)&&FORMATIONS.includes(w.formation)&&MOTIONS.includes(w.motion)&&["front","left","right","rear","both"].includes(w.side)&&finite(w.offset,-100,100)&&["native",...FIRE].includes(w.attack),"wave settings");if(w.motion!=="chase")unsupported.push("motion:"+w.motion);if(w.attack!=="native")unsupported.push("attack:"+w.attack);
+ for(let i=0;i<w.count;i++){let side=w.side,t=w.tick+i*w.spacing,x=207,y=-16;const n=w.count,frac=n===1?.5:i/(n-1);
+ if(w.formation==="pincer"||side==="both")side=i%2?"left":"right";
+ if(w.formation==="rear")side="rear";
+ if(side==="front"||side==="rear"){x=w.formation==="line"?207:34+346*frac;y=side==="rear"?696:-16;}
+ else{x=side==="left"?-16:430;y=110+430*frac;}
+ if(w.formation==="vee")t+=Math.round(Math.abs(frac-.5)*60);
+ if(w.formation==="zigzag"){if(side==="front"||side==="rear")x=i%2?330:84;else y=i%2?430:200;}
+ if(w.formation==="row"||w.formation==="blockade")t=w.tick+Math.floor(i/6)*w.spacing;
+ if(w.formation==="ring"){side=["front","right","rear","left"][i%4];x=side==="left"?-16:side==="right"?430:34+346*frac;y=side==="front"?-16:side==="rear"?696:110+430*frac;}
+ if(w.formation==="escort"){x=34+346*frac;if(side==="left"||side==="right")x=side==="left"?-16:430;}
+ if(w.formation==="split")unsupported.push("formation split movement");
+ x=Math.max(-16,Math.min(430,Math.round(x+w.offset)));y=Math.round(y);
+ fail(t<=d.duration*60,"wave extends beyond duration");
+ if(blocked(t,w.type,x,y)){const rr=[34,103,172,241,310,379].sort((a,b)=>Math.abs(a-x)-Math.abs(b-x)).find(v=>!blocked(t,w.type,v,y));fail(rr!==undefined,"blocked spawn");x=rr;}
+ spawns.push([t,w.type,x,y]);}}
+ fail(spawns.length<=240,"enemy limit");
+ spawns.sort((a,b)=>a[0]-b[0]);
+ const definition={tier:d.tier,duration:d.duration,spawns,obstacles,route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision}};
+ return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
+}
+function assess(d){
+ const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
+ const v=verifyStage(C,d.id,built.definition);
+ const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-"));
+ const rate=simple.filter(x=>x.won).length/simple.length;
+ const warnings=[...v.warnings];if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHp<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
+ const qualityPassed=v.passed&&!warnings.some(x=>["IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE"].includes(x));
+ return {...v,qualityPassed,strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
+}
+function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
+function replay(d,route){
+ const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
+ const rr=route||d.route;fail(rr.length>0&&rr.length<=2000&&rr.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>rr[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"invalid replay route");
+ const g=C.verificationStart(C.blank(),d.id,built.definition),frames=[];let i=0;
+ for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<rr.length&&rr[i+1][0]<=g.tick)i++;g.targetX=rr[i][1];g.targetY=rr[i][2];C.step(g,C.TICK);if(g.tick%6===0||g.result)frames.push({t:g.tick,hp:g.hp,player:[g.x,g.y],enemies:g.enemies.map(e=>[e.x,e.y,e.type,e.hp]),shots:g.shots.map(b=>[b.x,b.y]),hostile:g.hostile.map(b=>[b.x,b.y]),obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:g.kills,escaped:g.escaped});}
+ return {result:g.result||"timeout",frames};
+}
+function search(input,attempts=3){fail(integer(attempts,1,8),"attempts 1..8");let best=null,history=[];for(let i=0;i<attempts;i++){try{const d=newDraft({...input,attempt:(input.attempt||0)+i});const v=assess(d);history.push({attempt:d.attempt,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});if(!best||Number(v.qualityPassed)>Number(best.report.qualityPassed)||v.passed&&!best.report.passed||v.passed===best.report.passed&&(v.simpleWinRate??1)<(best.report.simpleWinRate??1))best={draft:d,report:v};if(v.qualityPassed)break;}catch(e){history.push({attempt:i,status:"INVALID",error:e.message});}}return {best,history};}
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search};
+}
+module.exports=labFactory(loadCore(),verifyStage);

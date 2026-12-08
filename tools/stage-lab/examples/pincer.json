@@ -1,0 +1,225 @@
+{
+  "schema": 2,
+  "id": "2-2",
+  "seed": 42,
+  "attempt": 0,
+  "duration": 35,
+  "tier": 2,
+  "difficulty": 5,
+  "pattern": "pincer",
+  "terrain": "brick",
+  "notes": "",
+  "loadout": {
+    "left": "pistol",
+    "right": "pistol",
+    "leftLevel": 1,
+    "rightLevel": 1,
+    "skills": {}
+  },
+  "criteria": {
+    "minHp": 25,
+    "maxSimpleWinRate": 0.35,
+    "requireMovement": true,
+    "requireAlternative": false
+  },
+  "phases": [
+    {
+      "name": "intro",
+      "start": 0,
+      "end": 7,
+      "intensity": 2,
+      "intent": "observe"
+    },
+    {
+      "name": "teach",
+      "start": 7,
+      "end": 14,
+      "intensity": 4,
+      "intent": "choose-side"
+    },
+    {
+      "name": "pressure",
+      "start": 14,
+      "end": 21,
+      "intensity": 7,
+      "intent": "switch-lane"
+    },
+    {
+      "name": "relief",
+      "start": 21,
+      "end": 28,
+      "intensity": 3,
+      "intent": "recover"
+    },
+    {
+      "name": "finale",
+      "start": 28,
+      "end": 35,
+      "intensity": 9,
+      "intent": "combine"
+    }
+  ],
+  "waves": [
+    {
+      "tick": 90,
+      "formation": "pincer",
+      "type": "walker",
+      "count": 5,
+      "spacing": 19,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "observe"
+    },
+    {
+      "tick": 315,
+      "formation": "pincer",
+      "type": "tank",
+      "count": 5,
+      "spacing": 19,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "observe"
+    },
+    {
+      "tick": 540,
+      "formation": "vee",
+      "type": "runner",
+      "count": 5,
+      "spacing": 19,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "choose-side"
+    },
+    {
+      "tick": 765,
+      "formation": "pincer",
+      "type": "clown",
+      "count": 4,
+      "spacing": 19,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "choose-side"
+    },
+    {
+      "tick": 990,
+      "formation": "vee",
+      "type": "walker",
+      "count": 6,
+      "spacing": 19,
+      "side": "left",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "switch-lane"
+    },
+    {
+      "tick": 1215,
+      "formation": "pincer",
+      "type": "animal",
+      "count": 6,
+      "spacing": 19,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "switch-lane"
+    },
+    {
+      "tick": 1440,
+      "formation": "vee",
+      "type": "walker",
+      "count": 5,
+      "spacing": 19,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "recover"
+    },
+    {
+      "tick": 1665,
+      "formation": "pincer",
+      "type": "animal",
+      "count": 4,
+      "spacing": 19,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "recover"
+    },
+    {
+      "tick": 1890,
+      "formation": "pincer",
+      "type": "runner",
+      "count": 6,
+      "spacing": 19,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "combine"
+    }
+  ],
+  "obstacles": [
+    {
+      "col": 0,
+      "row": -11,
+      "kind": "crate"
+    },
+    {
+      "col": 5,
+      "row": -13,
+      "kind": "barrel"
+    },
+    {
+      "col": 0,
+      "row": -15,
+      "kind": "broken_wall"
+    },
+    {
+      "col": 5,
+      "row": -17,
+      "kind": "crate"
+    },
+    {
+      "col": 0,
+      "row": -19,
+      "kind": "barrel"
+    },
+    {
+      "col": 4,
+      "row": -21,
+      "kind": "concrete_barrier_wide"
+    },
+    {
+      "col": 0,
+      "row": -23,
+      "kind": "broken_wall"
+    }
+  ],
+  "turrets": [],
+  "route": [
+    [
+      0,
+      207,
+      460
+    ]
+  ],
+  "terrainSegments": [
+    {
+      "start": 0,
+      "end": 35,
+      "kind": "brick"
+    }
+  ],
+  "revision": 1
+}
