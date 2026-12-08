@@ -47,6 +47,6 @@ function precisionFactory(C,simulate){
   const flags=[];if(!base.won)flags.push("PRECISION_ANSWER_FAILED");if(!actions.some(x=>x.essential))flags.push("NO_ESSENTIAL_ACTION");if(staticTests.some(x=>x.won))flags.push("STATIC_POSITION_CLEAR");if(actions.some(x=>x.timing.some(y=>Math.abs(y.ticks)<=6&&(y.invalid||!y.won))||x.position.some(y=>Math.abs(y.dx)+Math.abs(y.dy)<=6&&!y.won)))flags.push("LOCAL_INPUT_FRAGILE");if(combined[0].wins<combined[0].trials)flags.push("COMBINED_INPUT_FRAGILE");
   return {model:"actual 60Hz combat; finite sampled perturbations; not continuous safety proof or human success rate",base,actions,combined,staticTests,flags,uniqueReplays:cache.size+1,essentialActions:actions.filter(x=>x.essential).length};
  }
- return {analyze};
+ return {analyze,inspect:(id,d,state,route=d.route)=>run(id,d,state,route,true)};
 }
 module.exports=precisionFactory(loadCore(),simulate);

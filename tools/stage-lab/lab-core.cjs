@@ -128,6 +128,41 @@ function policyPreview(p){return economy.policyPreview(p);}
 function endlessTest(p,runs){return economy.endlessTest(p,runs);}
 function growthCompare(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return economy.compare(d.id,d.progression??{},b.definition);}
 function curve(d,trials=100){const built=compile(d);fail(!built.unsupported.length,"engine unsupported");return probabilityCurve(C,d.id,built.definition,trials,proven(d).state);}
+function refineDraft(d,budget=36){
+ fail(integer(budget,8,64),"repair budget 8..64");
+ const original=copy(d),route=JSON.stringify(d.route),plan=JSON.stringify(d.answerPlan),proof=proven(d),min=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state;
+ const history=[],seen=new Set(),candidates=[];let examined=0;
+ const check=(x,change)=>{if(examined>=budget)return null;const key=JSON.stringify([x.waves,x.obstacles,x.turrets]);if(seen.has(key))return null;seen.add(key);examined++;
+  try{fail(JSON.stringify(x.route)===route&&JSON.stringify(x.answerPlan)===plan,"authored answer changed");const b=compile(x);fail(!b.unsupported.length,"unsupported combat");const good=precision.inspect(x.id,b.definition,proof.state),low=precision.inspect(x.id,b.definition,min),idle=precision.inspect(x.id,b.definition,proof.state,[[0,207,460]]);const margin=x.criteria.minClearance??0;
+   const danger=Math.min(good.clearance??1000,low.clearance??1000),safe=(!x.criteria.minClearance||good.projectiles>0&&low.projectiles>0&&good.projectileHits===0&&low.projectileHits===0&&danger>=margin);
+   const contrast=!x.criteria.requireProjectileContrast||idle.projectileHits>0;
+   const score=[Number(good.won&&low.won),Number(!idle.won),Number(safe),Number(contrast),Math.min(good.minHpPercent,low.minHpPercent),-good.projectileHits-low.projectileHits,Math.min(80,danger)];
+   const row={change,good:{won:good.won,hp:good.minHpPercent,hits:good.projectileHits,clearance:good.clearance,firstDamage:good.firstDamage,escape:good.escape},minimum:{won:low.won,hp:low.minHpPercent,hits:low.projectileHits,clearance:low.clearance},idle:{won:idle.won,hits:idle.projectileHits},safe,contrast,score};history.push(row);const result={draft:x,row,detail:good.detail};candidates.push(result);return result;
+  }catch(err){history.push({change,error:err.message});return null;}
+ };
+ const before=check(original,"original");fail(before,"invalid initial draft");
+ // Find the actual closest/hitting projectile source, not a random turret.
+ const sorted=before.detail.projectiles.filter(z=>z.minClearance!==null).sort((a,b)=>a.minClearance-b.minClearance);
+ const affected=[...new Set(sorted.map(z=>z.source).filter(z=>/^turret-\d+$/.test(z)).map(z=>Number(z.split("-")[1])))];
+ for(let i=0;i<d.turrets.length;i++)if(!affected.includes(i))affected.push(i);
+ const angle=x=>(x%360+360)%360;
+ for(const idx of affected.slice(0,3)){
+  const base=d.turrets[idx];if(!base)continue;
+  const variants=[...[-30,-15,-5,5,15,30,60,-60].map(n=>({angle:angle(base.angle+n)})),...[-30,-15,15,30,60].map(n=>({startTick:Math.max(1,(base.startTick??1)+n)})),...[-.3,.3,.6].map(n=>({windup:Math.max(.1,Math.min(5,base.windup+n))})),...[-40,40].map(n=>({speed:Math.max(30,Math.min(500,base.speed+n))})),{spread:Math.max(0,base.spread-15)},{spread:Math.min(360,base.spread+15)},{cooldown:Math.min(10,base.cooldown+.4)},{col:Math.max(0,base.col-1)},{col:Math.min(5,base.col+1)}];
+  for(const changes of variants){const x=copy(d);Object.assign(x.turrets[idx],changes);check(x,{turret:idx,changes});if(examined>=budget-6)break;}if(examined>=budget-6)break;
+ }
+ // If escape is the failure, repair only the wave whose timing is nearest that failure.
+ const tick=before.row.good.escape?.tick??before.row.good.firstDamage?.tick??Math.round(d.duration*30);
+ const waves=d.waves.map((w,i)=>({i,delta:Math.abs(w.tick-tick)})).sort((a,b)=>a.delta-b.delta).slice(0,3);
+ for(const {i} of waves){const base=d.waves[i];for(const delta of [-30,30,-60,60]){const x=copy(d);x.waves[i].tick=Math.max(1,Math.min(d.duration*60-(base.count-1)*base.spacing,base.tick+delta));x.waves.sort((a,b)=>a.tick-b.tick);check(x,{wave:i,tick:x.waves.find(w=>w===x.waves[i])?.tick,delta});if(examined>=budget)break;}if(examined>=budget)break;}
+ const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return b[i]-a[i];return 0;};
+ candidates.sort((a,b)=>cmp(a.row.score,b.row.score));
+ const finalists=[];for(const candidate of candidates.slice(0,Math.min(4,candidates.length))){const x=candidate.draft,b=compile(x);const audit=precision.analyze(x.id,b.definition,proof.state,{full:false});const low=precision.analyze(x.id,b.definition,min,{full:false});finalists.push({candidate,audit,low,flags:[...new Set([...audit.flags,...low.flags])]});}
+ finalists.sort((a,b)=>a.flags.length-b.flags.length||cmp(a.candidate.row.score,b.candidate.row.score));const best=finalists[0],x=copy(best.candidate.draft);
+ if(JSON.stringify([x.waves,x.obstacles,x.turrets])!==JSON.stringify([d.waves,d.obstacles,d.turrets]))x.revision=d.revision+1;
+ // Never imply approval: this is a repair suggestion, full economy/quality verification remains required.
+ return {before:before.row,best:{draft:x,change:best.candidate.row.change,screen:best.candidate.row,flags:best.flags,precision:best.audit,minimumPrecision:best.low},examined,history,routePreserved:JSON.stringify(x.route)===route&&JSON.stringify(x.answerPlan)===plan,status:"REPAIR_PREVIEW_ONLY"};
+}
 function precisionAudit(d,full=true){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return precision.analyze(d.id,b.definition,proven(d).state,{full});}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -171,6 +206,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft};
 }
 module.exports=labFactory(loadCore(),verifyStage);
