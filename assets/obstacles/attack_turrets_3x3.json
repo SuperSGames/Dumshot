@@ -7,20 +7,20 @@
     1,
     1
   ],
+  "artStatus": "approved composite concept; base and rotating head not separated",
   "rotationDegrees": 360,
-  "rotationMode": "whole_sprite",
+  "defaultFacing": "right for directional weapons",
   "blocksMovement": true,
   "blocksProjectiles": true,
-  "attackBehavior": "not implemented",
   "items": [
-    "cannon",
-    "toxic_cannon",
-    "double_cannon",
-    "flamethrower",
-    "electric_tower",
-    "rocket_launcher",
-    "rotary_saw",
-    "spiked_flail",
-    "fortified_cannon"
+    "gun_turret",
+    "toxic_turret",
+    "dual_gun_turret",
+    "flame_turret",
+    "electric_coil",
+    "rocket_turret",
+    "saw_turret",
+    "flail_turret",
+    "fortified_gun_turret"
   ]
 }
