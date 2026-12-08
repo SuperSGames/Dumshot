@@ -7,6 +7,7 @@ const precision=require("./precision.cjs");
 const spatial=require("./spatial.cjs");
 const design=require("./design-audit.cjs");
 const experience=require("./experience.cjs");
+const investment=require("./investment.cjs");
 function labFactory(C,verifyStage){
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
@@ -140,6 +141,7 @@ function compile(d){
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
 function proven(d){const q=economy.resolve(d.id,d.progression??{});fail(economy.key(q.build)===economy.key(d.loadout),"requested loadout does not match coin proof");return q;}
+function investmentAudit(d,options={}){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");proven(d);const q=economy.resolve(d.id,{...(d.progression??{}),captureShop:true});return investment.analyze(d.id,b.definition,q.lastShop,options);}
 function economyQuote(d){return economy.quote(d.id,d.progression??{});}
 function growthCatalog(){return {weapons:C.weapons,skills:C.skills,skillCap:C.cap,policy:copy(C.economyPolicy)};}
 function policyPreview(p){return economy.policyPreview(p);}
@@ -303,6 +305,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

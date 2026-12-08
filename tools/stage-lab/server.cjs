@@ -28,6 +28,7 @@ function dispatch(endpoint,p){
  if(endpoint==="precision")return L.precisionAudit(p.draft,p.full!==false);
  if(endpoint==="reaction")return L.reactionAudit(p.draft);
  if(endpoint==="experience")return L.experienceAudit(p.draft);
+ if(endpoint==="investment")return L.investmentAudit(p.draft,p.options??{});
  if(endpoint==="pacingrepair")return L.pacingRepair(p.draft);
  if(endpoint==="playtestprepare")return L.playtestPrepare(p.draft,p.mode);
  if(endpoint==="playtestreview")return L.playtestReview(p.draft,p.mode,p.route,p.stopTick,p.claimed);
