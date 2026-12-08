@@ -1,79 +1,398 @@
 {
-  "version": "0.3.4",
+  "version": "0.3.5",
   "tickHz": 60,
-  "baseline": {
-    "hands": [
-      "pistol Lv.1",
-      "pistol Lv.1"
-    ],
-    "skills": {}
-  },
-  "repeats": 3,
+  "regression": [
+    "both projectiles blocked",
+    "overlap rejected",
+    "spawn collision rejected",
+    "escaped enemy fails"
+  ],
   "stages": [
     {
       "id": "1-1",
-      "result": "won",
-      "kills": 8,
-      "total": 8,
-      "hp": 100,
-      "minHP": 100,
-      "tick": 1440,
-      "escaped": 0,
-      "route": [
-        [
-          0,
-          207,
-          460
+      "fingerprint": "527f450e",
+      "passed": true,
+      "qualityPassed": false,
+      "baseline": "dual Lv1 pistols, no skills",
+      "candidateCount": 37,
+      "successfulCandidates": 37,
+      "idleClear": true,
+      "warnings": [
+        "CENTER_IDLE_CLEAR"
+      ],
+      "solution": {
+        "name": "idle",
+        "won": true,
+        "result": "won",
+        "kills": 8,
+        "escaped": 0,
+        "hp": 100,
+        "minHp": 100,
+        "damage": 0,
+        "movement": 0,
+        "playerOverlap": 0,
+        "enemyOverlap": 0,
+        "peak": 1,
+        "ticks": 1440,
+        "route": [
+          [
+            0,
+            207,
+            460
+          ]
         ]
+      },
+      "robustness": [
+        {
+          "won": true,
+          "result": "won",
+          "kills": 8,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 8.485,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 1,
+          "ticks": 1440
+        },
+        {
+          "won": true,
+          "result": "won",
+          "kills": 8,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 8.485,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 1,
+          "ticks": 1440
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "avoid-460-0",
+          "minHp": 100,
+          "kills": 8,
+          "ticks": 1440,
+          "route": [
+            [
+              0,
+              235,
+              460
+            ]
+          ]
+        },
+        {
+          "name": "avoid-460-1",
+          "minHp": 100,
+          "kills": 8,
+          "ticks": 1440,
+          "route": [
+            [
+              0,
+              235,
+              460
+            ]
+          ]
+        },
+        {
+          "name": "hold-138-500",
+          "minHp": 100,
+          "kills": 8,
+          "ticks": 1440,
+          "route": [
+            [
+              0,
+              138,
+              500
+            ]
+          ]
+        }
+      ],
+      "failureSummary": [
+        {
+          "name": "idle",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 8
+        },
+        {
+          "name": "hold-80-350",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 8
+        },
+        {
+          "name": "hold-80-500",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 8
+        }
       ]
     },
     {
       "id": "1-2",
-      "result": "won",
-      "kills": 9,
-      "total": 9,
-      "hp": 100,
-      "minHP": 100,
-      "tick": 1620,
-      "escaped": 0,
-      "route": [
-        [
-          0,
-          207,
-          460
+      "fingerprint": "3f61f88f",
+      "passed": true,
+      "qualityPassed": false,
+      "baseline": "dual Lv1 pistols, no skills",
+      "candidateCount": 37,
+      "successfulCandidates": 37,
+      "idleClear": true,
+      "warnings": [
+        "CENTER_IDLE_CLEAR"
+      ],
+      "solution": {
+        "name": "idle",
+        "won": true,
+        "result": "won",
+        "kills": 9,
+        "escaped": 0,
+        "hp": 100,
+        "minHp": 100,
+        "damage": 0,
+        "movement": 0,
+        "playerOverlap": 0,
+        "enemyOverlap": 0,
+        "peak": 2,
+        "ticks": 1620,
+        "route": [
+          [
+            0,
+            207,
+            460
+          ]
         ]
+      },
+      "robustness": [
+        {
+          "won": true,
+          "result": "won",
+          "kills": 9,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 8.485,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 1620
+        },
+        {
+          "won": true,
+          "result": "won",
+          "kills": 9,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 8.485,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 1620
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "hold-276-500",
+          "minHp": 100,
+          "kills": 9,
+          "ticks": 1620,
+          "route": [
+            [
+              0,
+              276,
+              500
+            ]
+          ]
+        },
+        {
+          "name": "avoid-340-0",
+          "minHp": 100,
+          "kills": 9,
+          "ticks": 1620,
+          "route": [
+            [
+              0,
+              235,
+              340
+            ]
+          ]
+        },
+        {
+          "name": "avoid-340-1",
+          "minHp": 100,
+          "kills": 9,
+          "ticks": 1620,
+          "route": [
+            [
+              0,
+              235,
+              340
+            ]
+          ]
+        }
+      ],
+      "failureSummary": [
+        {
+          "name": "idle",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 9
+        },
+        {
+          "name": "hold-80-350",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 9
+        },
+        {
+          "name": "hold-80-500",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 9
+        }
       ]
     },
     {
       "id": "1-3",
-      "result": "won",
-      "kills": 10,
-      "total": 10,
-      "hp": 100,
-      "minHP": 100,
-      "tick": 1800,
-      "escaped": 0,
-      "route": [
-        [
-          0,
-          207,
-          460
-        ],
-        [
-          420,
-          170,
-          440
-        ],
-        [
-          660,
-          240,
-          460
-        ],
-        [
-          960,
-          207,
-          460
+      "fingerprint": "88b940f7",
+      "passed": true,
+      "qualityPassed": false,
+      "baseline": "dual Lv1 pistols, no skills",
+      "candidateCount": 38,
+      "successfulCandidates": 38,
+      "idleClear": true,
+      "warnings": [
+        "CENTER_IDLE_CLEAR"
+      ],
+      "solution": {
+        "name": "idle",
+        "won": true,
+        "result": "won",
+        "kills": 10,
+        "escaped": 0,
+        "hp": 100,
+        "minHp": 100,
+        "damage": 0,
+        "movement": 0,
+        "playerOverlap": 0,
+        "enemyOverlap": 0,
+        "peak": 2,
+        "ticks": 1800,
+        "route": [
+          [
+            0,
+            207,
+            460
+          ]
         ]
+      },
+      "robustness": [
+        {
+          "won": true,
+          "result": "won",
+          "kills": 10,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 8.485,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 1800
+        },
+        {
+          "won": true,
+          "result": "won",
+          "kills": 10,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 8.485,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 1800
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "avoid-460-0",
+          "minHp": 100,
+          "kills": 10,
+          "ticks": 1800,
+          "route": [
+            [
+              0,
+              235,
+              460
+            ]
+          ]
+        },
+        {
+          "name": "avoid-460-1",
+          "minHp": 100,
+          "kills": 10,
+          "ticks": 1800,
+          "route": [
+            [
+              0,
+              235,
+              460
+            ]
+          ]
+        },
+        {
+          "name": "hold-276-500",
+          "minHp": 100,
+          "kills": 10,
+          "ticks": 1800,
+          "route": [
+            [
+              0,
+              276,
+              500
+            ]
+          ]
+        }
+      ],
+      "failureSummary": [
+        {
+          "name": "idle",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 10
+        },
+        {
+          "name": "authored",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 10
+        },
+        {
+          "name": "hold-80-350",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 10
+        }
       ]
     }
   ]

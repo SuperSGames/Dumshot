@@ -1,25 +1,47 @@
-// Run: node tools/verify-stages.cjs
+"use strict";
 const fs=require("node:fs");
-const path=require("node:path");
-const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
-const core=html.split("<script>")[1].split("})();(function mount(C)")[0]+"})();return C;";
-const C=new Function(core)();
-function verify(C){
-const check=(v,m)=>{if(!v)throw Error(m)};
-const reports=[];
-for(const [id,d] of Object.entries(C.stageData)){
-  const [depth,lane]=id.split("-").map(Number);
-  check(d.route.length&&d.route[0][0]===0,id+" missing initial route");
-  for(const [i,a] of d.obstacles.entries()){const [x,y,w,h]=a;check([x,y,w,h].every(Number.isInteger)&&x>=0&&x+w<=6&&[[1,1],[2,1],[1,2],[2,2]].some(p=>p[0]===w&&p[1]===h),id+" obstacle grid");for(const b of d.obstacles.slice(i+1))check(!(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]),id+" overlapping obstacles");}
-  check(d.spawns.every((e,i)=>Number.isInteger(e[0])&&e[0]>0&&e[0]<=d.duration/C.TICK&&C.enemies[e[1]]&&Number.isFinite(e[2])&&Number.isFinite(e[3])&&(!i||e[0]>=d.spawns[i-1][0])),id+" spawn data");
-  let first=null;
-  for(const seed of [1,78,123456]){
-    const st=C.blank();st.seed=seed;const g=C.start(st,"stage",C.node(seed,depth,lane));check(g,id+" cannot enter");
-    let ri=0,minHP=g.hp;
-    for(let i=0;i<(d.duration+45)/C.TICK&&!g.result;i++){while(ri+1<d.route.length&&d.route[ri+1][0]<=g.tick)ri++;g.targetX=d.route[ri][1];g.targetY=d.route[ri][2];C.step(g,C.TICK);minHP=Math.min(minHP,g.hp);check(!C.blocked(g,g.x,g.y),id+" player overlaps obstacle at tick "+g.tick);}
-    const rec={id,result:g.result,kills:g.kills,total:d.spawns.length,hp:g.hp,minHP,tick:g.tick,escaped:g.escaped,route:d.route};check(g.result==="won"&&g.kills===d.spawns.length&&g.escaped===0,id+" clear failed "+JSON.stringify(rec));if(first)check(JSON.stringify(rec)===JSON.stringify(first),id+" seed changed replay");else first=rec;
-  }reports.push(first);
+const {loadCore}=require("./stage-core.cjs");
+function verifyStage(C,id,d){
+  const check=(v,m)=>{if(!v)throw Error(id+": "+m)};
+  check(/^[1-9]\d*-[0-4]$/.test(id),"invalid id");
+  check(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=3&&Number.isFinite(d.duration)&&d.duration>=5&&d.duration<=120,"tier/duration");
+  check(Array.isArray(d.spawns)&&d.spawns.length>0&&d.spawns.length<=500&&Array.isArray(d.obstacles),"missing data");
+  const cells=new Set(),kinds=["crate","rock","barrel","barrier","spiked_barricade","concrete_barrier","medical_cart","road_barrier","sandbags","generator","wrecked_car","broken_wall","concrete_barrier_wide","barrel_group","crate_wide","sandbags_wide"];
+  for(const o of d.obstacles){check(Array.isArray(o)&&o.length===5,"obstacle format");const [x,y,w,h,k]=o;check([x,y,w,h].every(Number.isInteger)&&x>=0&&x+w<=6&&y<0&&[[1,1],[2,1],[1,2],[2,2]].some(p=>p[0]===w&&p[1]===h)&&kinds.includes(k),"obstacle grid/type");for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){const key=xx+","+yy;check(!cells.has(key),"overlapping obstacles");cells.add(key);}}
+  for(const key of cells){const row=key.split(",")[1];check(Array.from({length:6},(_,x)=>!cells.has(x+","+row)).some(Boolean),"fully blocked row");}
+  for(const [i,e] of d.spawns.entries()){check(Array.isArray(e)&&e.length===4,"spawn format");const [t,k,x,y]=e;check(Number.isInteger(t)&&t>0&&t<=Math.round(d.duration/C.TICK)&&Object.hasOwn(C.enemies,k)&&Number.isFinite(x)&&Number.isFinite(y)&&x>=-30&&x<=444&&y>=-30&&y<=710&&(!i||t>=d.spawns[i-1][0]),"spawn data");const radius=k==="boss"?24:12;check(!d.obstacles.some(([col,row,w,h])=>{let sy=680+row*69+t*32/60;return x+radius>col*69&&x-radius<(col+w)*69&&y+radius>sy&&y-radius<sy+h*69;}),"spawn inside obstacle at tick "+t);}
+  const limit=Math.ceil((d.duration+45)/C.TICK);
+  function run(route,policy=null,seed=1){
+    check(route.length&&route.every((p,i)=>Array.isArray(p)&&p.length===3&&Number.isInteger(p[0])&&(i?p[0]>route[i-1][0]:p[0]===0)&&Number.isFinite(p[1])&&Number.isFinite(p[2])&&p[1]>=12&&p[1]<=402&&p[2]>=12&&p[2]<=668),"invalid route");
+    const st=C.blank();st.seed=seed;const g=C.verificationStart(st,id,d);let i=0,minHp=g.hp,damage=0,movement=0,playerOverlap=0,enemyOverlap=0,peak=0;const record=route.map(p=>p.slice());
+    for(let j=0;j<limit&&!g.result;j++){
+      if(policy&&g.tick%30===0){const p=policy(g),last=record.at(-1);if(last[1]!==p[0]||last[2]!==p[1]){if(last[0]===g.tick)record.pop();record.push([g.tick,...p]);}}
+      while(i+1<record.length&&record[i+1][0]<=g.tick)i++;
+      g.targetX=record[i][1];g.targetY=record[i][2];const hp=g.hp,x=g.x,y=g.y;C.step(g,C.TICK);
+      minHp=Math.min(minHp,g.hp);damage+=Math.max(0,hp-g.hp);movement+=Math.hypot(x-g.x,y-g.y);if(C.blocked(g,g.x,g.y))playerOverlap++;
+      for(const e of g.enemies)if(C.blocked(g,e.x,e.y,e.type==="boss"?24:12))enemyOverlap++;
+      peak=Math.max(peak,g.enemies.length);
+    }
+    const round=v=>Math.round(v*1000)/1000;
+    return {won:g.result==="won"&&g.kills===d.spawns.length&&!g.escaped&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),minHp:round(minHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,route:record};
+  }
+  const center=[[0,207,460]],candidates=[];
+  function add(name,route,policy=null){candidates.push({name,...run(route,policy)});}
+  add("idle",center);if(d.route&&JSON.stringify(d.route)!==JSON.stringify(center))add("authored",d.route);
+  for(const x of [80,138,276,334])for(const y of [350,500,600])add("hold-"+x+"-"+y,[[0,x,y]]);
+  for(const y of [380,480,590])for(const period of [120,240,360])for(const reverse of [false,true]){let route=[[0,reverse?330:84,y]];for(let t=period;t<limit;t+=period)route.push([t,((t/period)%2===1)!==reverse?330:84,y]);add("sweep-"+y+"-"+period+"-"+reverse,route);}
+  for(const y of [340,460,570])for(const bias of [0,1])add("avoid-"+y+"-"+bias,center,g=>{let best=null;for(const x of [55,115,175,235,295,355]){if(C.blocked(g,x,y,18))continue;let score=-Math.hypot(g.x-x,g.y-y)*.1+bias*x*.001;for(const e of g.enemies){let dist=Math.hypot(e.x-x,e.y-y);score+=Math.min(dist,180)*.06;if(dist<85)score-=(85-dist)*2;}for(const b of g.hostile){const dist=Math.hypot(b.x+b.vx*.22-x,b.y+b.vy*.22-y);if(dist<70)score-=(70-dist)*3;}if(!best||score>best.score)best={score,p:[x,y]};}return best?best.p:[207,y];});
+  const wins=candidates.filter(v=>v.won).sort((a,b)=>b.minHp-a.minHp||a.damage-b.damage||a.ticks-b.ticks||a.movement-b.movement);
+  function jitter(route,dir){return route.map(([t,x,y],i)=>[i?Math.max(1,t+dir*6):0,Math.max(12,Math.min(402,x+dir*6)),Math.max(12,Math.min(668,y-dir*6))]).map((p,i,a)=>{if(i&&p[0]<=a[i-1][0])p[0]=a[i-1][0]+1;return p;});}
+  let solution=null,robustness=[];
+  for(const w of wins.slice(0,12)){const replays=[1,78,123456].map(seed=>run(w.route,null,seed));if(!replays.every(v=>v.won&&JSON.stringify(v)===JSON.stringify(replays[0])))continue;const variants=[-1,1].map(dir=>run(jitter(w.route,dir)));if(!solution||variants.filter(v=>v.won).length>robustness.filter(v=>v.won).length){solution={name:w.name,...replays[0]};robustness=variants;}if(variants.every(v=>v.won))break;}
+  const warnings=[];if(candidates[0].won&&candidates[0].minHp>=95)warnings.push("CENTER_IDLE_CLEAR");if(solution&&solution.minHp<25)warnings.push("LOW_HP_MARGIN");if(solution&&robustness.some(v=>!v.won))warnings.push("INPUT_SENSITIVE");if(wins.length<2)warnings.push("FEW_FOUND_ROUTES");if(!solution)warnings.push("NO_REPRODUCIBLE_CLEAR");
+  const passed=!!solution&&solution.minHp>=25&&robustness.every(v=>v.won);
+  return {id,fingerprint:C.fingerprint(d),passed,qualityPassed:passed&&!warnings.includes("CENTER_IDLE_CLEAR")&&!warnings.includes("FEW_FOUND_ROUTES"),baseline:"dual Lv1 pistols, no skills",candidateCount:candidates.length,successfulCandidates:wins.length,idleClear:candidates[0].won,warnings,solution,robustness:robustness.map(({route,...v})=>v),alternatives:wins.filter(w=>solution&&JSON.stringify(w.route)!==JSON.stringify(solution.route)).slice(0,3).map(({name,minHp,kills,ticks,route})=>({name,minHp,kills,ticks,route})),failureSummary:candidates.slice(0,3).map(({name,result,playerOverlap,enemyOverlap,kills})=>({name,result,playerOverlap,enemyOverlap,kills}))};
 }
-const g=C.start(C.blank(),"endless");g.obstacles=[{col:2,row:-6,w:1,h:1,kind:"crate"}];let q=C.obstacleRect(g,g.obstacles[0]);check(C.wallHit(g,q.x-20,q.y+10,q.x+q.w+20,q.y+10)!==Infinity,"wall ray");check(C.wallHit(g,q.x-20,q.y-10,q.x+q.w+20,q.y-10)===Infinity,"clear ray");g.spawn=100;g.shots=[{x:q.x-2,y:q.y+20,vx:450,vy:0,life:1,damage:10}];g.hostile=[{x:q.x-2,y:q.y+25,vx:170,vy:0,life:1,damage:10}];C.step(g,C.TICK);check(g.shots.length===0&&g.hostile.length===0,"projectiles must stop");return reports;
+function regression(C){
+  const ok=(v,m)=>{if(!v)throw Error("regression: "+m)};
+  const g=C.start(C.blank(),"endless");g.spawn=100;g.obstacles=[{col:2,row:-6,w:1,h:1,kind:"crate"}];const q=C.obstacleRect(g,g.obstacles[0]);ok(C.wallHit(g,q.x-20,q.y+10,q.x+q.w+20,q.y+10)!==Infinity,"blocked ray");ok(C.wallHit(g,q.x-20,q.y-10,q.x+q.w+20,q.y-10)===Infinity,"clear ray");g.shots=[{x:q.x-2,y:q.y+20,vx:450,vy:0,life:1,damage:10}];g.hostile=[{x:q.x-2,y:q.y+25,vx:170,vy:0,life:1,damage:10}];C.step(g,C.TICK);ok(!g.shots.length&&!g.hostile.length,"projectiles blocked");const d=C.stageData["1-1"];let rejected=false;try{verifyStage(C,"1-1",{...d,obstacles:[[0,-10,2,1,"barrier"],[1,-10,1,1,"crate"]]});}catch{rejected=true;}ok(rejected,"overlap rejected");rejected=false;try{verifyStage(C,"1-1",{...d,spawns:[[540,"walker",345,-16]]});}catch{rejected=true;}ok(rejected,"spawn collision rejected");const b=C.verificationStart(C.blank(),"1-1",d);b.enemies.push({type:"walker",x:207,y:761,hp:20,speed:0,damage:0,attack:1});C.step(b,C.TICK);ok(b.result==="lost","escape fails");return ["both projectiles blocked","overlap rejected","spawn collision rejected","escaped enemy fails"];
 }
-const result=verify(C);console.log(JSON.stringify(result,null,2));
+module.exports={verifyStage,regression};
+if(require.main===module){try{const args=process.argv.slice(2),C=loadCore();let results;if(args[0]==="--draft"){const d=JSON.parse(fs.readFileSync(args[1],"utf8"));results=[verifyStage(C,d.id,d.definition)];}else results=Object.entries(C.stageData).map(([id,d])=>verifyStage(C,id,d));const report={version:C.version,tickHz:60,regression:regression(C),stages:results};console.log(JSON.stringify(report,null,2));if(results.some(r=>!r.passed)||(args.includes("--strict")&&results.some(r=>!r.qualityPassed)))process.exitCode=1;}catch(e){console.error(e.stack);process.exitCode=1;}}

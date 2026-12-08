@@ -1,0 +1,129 @@
+{
+  "id": "2-2",
+  "fingerprint": "04e29ca1",
+  "passed": true,
+  "qualityPassed": false,
+  "baseline": "dual Lv1 pistols, no skills",
+  "candidateCount": 37,
+  "successfulCandidates": 37,
+  "idleClear": true,
+  "warnings": [
+    "CENTER_IDLE_CLEAR"
+  ],
+  "solution": {
+    "name": "idle",
+    "won": true,
+    "result": "won",
+    "kills": 9,
+    "escaped": 0,
+    "hp": 100,
+    "minHp": 100,
+    "damage": 0,
+    "movement": 0,
+    "playerOverlap": 0,
+    "enemyOverlap": 0,
+    "peak": 3,
+    "ticks": 1680,
+    "route": [
+      [
+        0,
+        207,
+        460
+      ]
+    ]
+  },
+  "robustness": [
+    {
+      "won": true,
+      "result": "won",
+      "kills": 9,
+      "escaped": 0,
+      "hp": 100,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 8.485,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 1680
+    },
+    {
+      "won": true,
+      "result": "won",
+      "kills": 9,
+      "escaped": 0,
+      "hp": 100,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 8.485,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 1680
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "avoid-460-0",
+      "minHp": 100,
+      "kills": 9,
+      "ticks": 1680,
+      "route": [
+        [
+          0,
+          235,
+          460
+        ]
+      ]
+    },
+    {
+      "name": "avoid-460-1",
+      "minHp": 100,
+      "kills": 9,
+      "ticks": 1680,
+      "route": [
+        [
+          0,
+          235,
+          460
+        ]
+      ]
+    },
+    {
+      "name": "avoid-340-0",
+      "minHp": 100,
+      "kills": 9,
+      "ticks": 1680,
+      "route": [
+        [
+          0,
+          235,
+          340
+        ]
+      ]
+    }
+  ],
+  "failureSummary": [
+    {
+      "name": "idle",
+      "result": "won",
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "kills": 9
+    },
+    {
+      "name": "hold-80-350",
+      "result": "won",
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "kills": 9
+    },
+    {
+      "name": "hold-80-500",
+      "result": "won",
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "kills": 9
+    }
+  ]
+}
