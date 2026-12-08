@@ -236,6 +236,27 @@ function playtestReview(d,mode,route,stopTick,claimed){
  const rewards=def.economy,clear=g.result==="won"&&g.kills===def.spawns.length&&!g.escaped&&!overlap;
  return {version:prep.version,fingerprint:prep.fingerprint,id:d.id,mode,build:prep.build,match,result,clear,seconds:g.tick/60,minHpPercent:100*minHp/g.maxHp,movement,overlap,firstDamage,lastDamage,lastKillSeconds:lastKill===null?null:lastKill/60,events,projectileNearMisses:g.trace.filter(x=>x.event!=="hit"&&x.minClearance!==null&&x.minClearance!==undefined&&x.minClearance>=0&&x.minClearance<=20).map(x=>({id:x.id,source:x.source,tick:x.closestTick,clearance:x.minClearance})),draftCoins:clear?g.earned+rewards.clearCoins:Math.floor(g.earned*(prep.state.labEconomy??C.economyPolicy).stage.failedKillPercent/100),scope:"recorded inputs replayed from tick zero by the same core; ratings are supplied by human, no automatic publication or live coins"};
 }
+function pacingRepair(d){
+ const source=copy(d),proof=proven(d),minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state,policy=experience.policy(d.experience),fixed=JSON.stringify([d.route,d.answerPlan,d.progression,d.rewards]);
+ const baseline=experienceAudit(d),history=[],candidates=[];
+ const test=(x,change)=>{try{
+  fail(JSON.stringify([x.route,x.answerPlan,x.progression,x.rewards])===fixed,"fixed plan changed");const b=compile(x);fail(!b.unsupported.length,"unsupported");const q=experience.audit(x.id,b.definition,proof.state,policy,minimum);
+  const valid=q.skill.base.won&&!q.skill.idle.won&&q.minimumSkill.base.won&&!q.minimumSkill.idle.won&&q.skill.base.minHpPercent>=d.criteria.minHp&&q.minimumSkill.base.minHpPercent>=d.criteria.minHp&&q.skill.base.threats.hit<=baseline.skill.base.threats.hit&&(q.skill.base.threats.zoneHits??0)<=(baseline.skill.base.threats.zoneHits??0)&&q.minimumSkill.base.threats.hit<=baseline.minimumSkill.base.threats.hit&&(q.minimumSkill.base.threats.zoneHits??0)<=(baseline.minimumSkill.base.threats.zoneHits??0)&&q.skill.rows[2].winRate>=baseline.skill.rows[2].winRate&&q.minimumSkill.rows[2].winRate>=baseline.minimumSkill.rows[2].winRate;
+  const row={change,valid,seconds:q.rhythm.seconds,quiet:q.rhythm.longestQuietSeconds,tail:q.rhythm.emptyTailSeconds,skilled:q.skill.rows[2].winRate,minimumSkilled:q.minimumSkill.rows[2].winRate,gap:q.skill.gap,flags:q.advisories};
+  history.push(row);if(valid)candidates.push({draft:x,row});}catch(e){history.push({change,error:e.message});}};
+ test(source,"original");
+ // Trim empty end time only; do not remove threats or move the authored route.
+ if(baseline.rhythm.emptyTailSeconds>policy.maxEmptyTailSeconds){
+  const maxTrim=Math.min(8,Math.floor(baseline.rhythm.emptyTailSeconds));for(let n=1;n<=maxTrim;n++){const x=copy(d),end=d.duration-n;if(end<20||x.route.at(-1)[0]>=end*60||x.waves.some(w=>w.tick+(w.count-1)*w.spacing>end*60)||x.turrets.some(t=>(t.endTick??d.duration*60)>end*60))continue;
+  x.duration=end;for(const key of ["phases","terrainSegments"]){x[key]=x[key].filter(q=>q.start<end).map(q=>({...q,end:Math.min(q.end,end)}));}test(x,{trimSeconds:n});}}
+ // Preserve all enemy counts and positions; move only final existing wave earlier/later within safe bounds.
+ const late=d.waves.map((w,i)=>({w,i})).sort((a,b)=>b.w.tick-a.w.tick).slice(0,2);for(const {w,i} of late){for(const dt of [30,60,90,120,-30,-60]){const x=copy(d);x.waves[i].tick+=dt;if(x.waves[i].tick<1||x.waves[i].tick+(w.count-1)*w.spacing>x.duration*60)continue;x.waves.sort((a,b)=>a.tick-b.tick);test(x,{wave:i,delta:dt});}}
+ const cost=r=>Math.max(0,r.tail-policy.maxEmptyTailSeconds)*3+Math.max(0,r.quiet-policy.maxQuietSeconds)*2;
+ candidates.sort((a,b)=>cost(a.row)-cost(b.row)||b.row.gap-a.row.gap||a.row.seconds-b.row.seconds);
+ const best=candidates[0],before=history[0],improved=!!best&&cost(best.row)<cost(before);
+ const chosen=improved?copy(best.draft):source;if(improved)chosen.revision=d.revision+1;
+ return {status:improved?"PACING_PREVIEW":"NO_IMPROVEMENT",before,best:improved?best.row:before,draft:chosen,history,routePreserved:JSON.stringify([chosen.route,chosen.answerPlan,chosen.progression,chosen.rewards])===fixed,scope:"bounded pacing adjustment, no enemy count or economy changes; full quality and human review required"};
+}
 function experienceAudit(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const proof=proven(d);const minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return experience.audit(d.id,b.definition,proof.state,d.experience,minimum.state);}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -282,6 +303,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair};
 }
 module.exports=labFactory(loadCore(),verifyStage);
