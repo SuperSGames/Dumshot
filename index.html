@@ -428,7 +428,7 @@
   const turnToward=(a,b,m)=>a+Math.max(-m,Math.min(m,Math.atan2(Math.sin(b-a),Math.cos(b-a))));
   function turretCenter(g,t){return {x:t.col*TILE+TILE/2,y:680+t.row*TILE+g.distance+TILE/2};}
   function launchHostile(g,b){b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
-  function endHostile(g,b,result,x=b.x,y=b.y){if(b.ended)return;b.ended=true;b.life=0;g.threats[result]=(g.threats[result]||0)+1;if(g.trace)g.trace.push({event:result,tick:g.tick,id:b.id,source:b.source,x,y,minClearance:Number.isFinite(b.minClearance)?b.minClearance:null});}
+  function endHostile(g,b,result,x=b.x,y=b.y){if(b.ended)return;b.ended=true;b.life=0;g.threats[result]=(g.threats[result]||0)+1;if(g.trace)g.trace.push({event:result,tick:g.tick,id:b.id,source:b.source,x,y,minClearance:Number.isFinite(b.minClearance)?b.minClearance:null,closestTick:b.closestTick??null});}
   function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(g.tick<t.startTick||g.tick>t.endTick||q.y<34.5||q.y>645.5){t.warning=false;t.locked=null;continue;}
     const aim=t.aimMode==="fixed"?radians(t.angle):Math.atan2(g.y-q.y,g.x-q.x);
     if(t.locked===null){t.heading=turnToward(t.heading,aim,radians(t.rotation)*dt);if(g.tick>=t.nextTick&&Math.hypot(g.x-q.x,g.y-q.y)<=t.range&&Math.abs(Math.atan2(Math.sin(aim-t.heading),Math.cos(aim-t.heading)))<.035){t.locked=t.heading;t.fireTick=g.tick+Math.max(1,Math.round(t.windup*60));t.warning=true;if(g.trace)g.trace.push({event:"warning",tick:g.tick,source:t.id,x:q.x,y:q.y,angle:t.locked*180/Math.PI,fireTick:t.fireTick});}continue;}
@@ -443,7 +443,7 @@
     const duration=Math.min(dt,Math.max(0,b.life)),nx=b.x+b.vx*duration,ny=b.y+b.vy*duration;
     const wx=wallHit(g,b.x,b.y,nx,ny,radius),hx=circleSweep(px-old.x,py-old.y,nx-g.x,ny-g.y,12+radius);
     const end=Math.min(1,wx,hx),rx=px-old.x,ry=py-old.y,ex=rx+(nx-g.x-rx)*end,ey=ry+(ny-g.y-ry)*end;
-    const clear=segmentClearance(rx,ry,ex,ey,12+radius);b.minClearance=Math.min(b.minClearance??Infinity,clear);g.threats.minClearance=Math.min(g.threats.minClearance,clear);
+    const clear=segmentClearance(rx,ry,ex,ey,12+radius);if(clear<(b.minClearance??Infinity)){b.minClearance=clear;b.closestTick=g.tick;}g.threats.minClearance=Math.min(g.threats.minClearance,clear);
     if(wx!==Infinity&&wx<=hx){endHostile(g,b,"blocked",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx);return;}
     if(hx!==Infinity){g.hp-=b.damage*g.stats.armor;hurtFX(g);endHostile(g,b,"hit",b.x+(nx-b.x)*hx,b.y+(ny-b.y)*hx);return;}
     b.x=nx;b.y=ny;b.life-=dt;delete b.prevX;delete b.prevY;if(b.life<=0)endHostile(g,b,"expired");else if(b.x<-48||b.x>462||b.y<-48||b.y>728)endHostile(g,b,"offscreen");

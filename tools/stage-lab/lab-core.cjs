@@ -3,6 +3,7 @@ const {loadCore}=require("../stage-core.cjs");
 const {verifyStage}=require("../verify-stages.cjs");
 const {probabilityCurve}=require("./route-probability.cjs");
 const economy=require("./economy.cjs");
+const precision=require("./precision.cjs");
 function labFactory(C,verifyStage){
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
@@ -127,6 +128,7 @@ function policyPreview(p){return economy.policyPreview(p);}
 function endlessTest(p,runs){return economy.endlessTest(p,runs);}
 function growthCompare(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return economy.compare(d.id,d.progression??{},b.definition);}
 function curve(d,trials=100){const built=compile(d);fail(!built.unsupported.length,"engine unsupported");return probabilityCurve(C,d.id,built.definition,trials,proven(d).state);}
+function precisionAudit(d,full=true){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return precision.analyze(d.id,b.definition,proven(d).state,{full});}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
  let proof;try{proof=proven(d);}catch(e){return {id:d.id,passed:false,qualityPassed:false,status:"ECONOMY_UNPROVEN",strictWarnings:[e.message]};}
@@ -142,8 +144,9 @@ function assess(d){
  if(d.criteria.requireProjectileContrast){const bad=replay(d,[[0,207,460]]);if(!bad.threats.hit)warnings.push("NO_PROJECTILE_CONTRAST");}
  const boss=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");const minimum=verifyStage(C,d.id,built.definition,boss.state);if(!minimum.passed)warnings.push("MINIMUM_BOSS_ROUTE_FAIL");
  const growth=growthCompare(d);if(growth.rows.some(x=>x.idle?.won))warnings.push("UPGRADED_IDLE_CLEAR");if(growth.rows.some(x=>x.error||!x.complete))warnings.push("GROWTH_COVERAGE_INCOMPLETE");if(growth.rows.some(x=>x.answer&&!x.answer.won))warnings.push("GROWTH_ANSWER_FAIL");
- const qualityPassed=v.passed&&!warnings.some(x=>["MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
- return {...v,qualityPassed,probability,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
+ let precise=null;if(v.passed){if(d.route.length>40)warnings.push("PRECISION_ROUTE_TOO_LONG");else{precise=precision.analyze(d.id,built.definition,proof.state,{full:false});warnings.push(...precise.flags);}}
+ const qualityPassed=v.passed&&!warnings.some(x=>["PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
+ return {...v,qualityPassed,probability,precision:precise,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
 function replay(d,route){
@@ -168,6 +171,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
