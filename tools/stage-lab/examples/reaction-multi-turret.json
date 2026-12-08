@@ -1,0 +1,810 @@
+{
+  "reaction": {
+    "projectiles": [
+      {
+        "id": 1,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 429,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 2.5166666666666666,
+        "clearance": 44.45318768168323,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 2,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 411,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 2.216666666666667,
+        "clearance": 351.2037699896705,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 3,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 314,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 551.8976124510318,
+        "outcome": "blocked"
+      },
+      {
+        "id": 4,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 314,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 587.9965485320035,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 5,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 314,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 582.6783509098055,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 6,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 314,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 579.585751551067,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 7,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 344,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.1,
+        "clearance": 532.193538797408,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 8,
+        "source": "turret-0",
+        "warningTick": 278,
+        "launchTick": 314,
+        "closestTick": 384,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.7666666666666666,
+        "clearance": 320.58110441470626,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 9,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 563,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 2.35,
+        "clearance": 127.5,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 10,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 555,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 2.216666666666667,
+        "clearance": 188.42789743781464,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 11,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 494,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.2,
+        "clearance": 447.21746881342216,
+        "outcome": "blocked"
+      },
+      {
+        "id": 12,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 458,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 511.3081423740215,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 13,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 458,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 519.4298964666727,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 14,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 458,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 529.9117984052609,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 15,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 458,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 495.2321943649856,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 16,
+        "source": "turret-0",
+        "warningTick": 422,
+        "launchTick": 458,
+        "closestTick": 513,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.5166666666666666,
+        "clearance": 406.01275318511017,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 17,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 689,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 2.05,
+        "clearance": 127.5,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 18,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 687,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 2.0166666666666666,
+        "clearance": 139.1558996310442,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 19,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 638,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.2,
+        "clearance": 370.5997514447776,
+        "outcome": "blocked"
+      },
+      {
+        "id": 20,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 602,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 437.46552963038306,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 21,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 602,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 447.3678948999835,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 22,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 602,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 459.91278147402,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 23,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 602,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 426.1225145090578,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 24,
+        "source": "turret-0",
+        "warningTick": 566,
+        "launchTick": 602,
+        "closestTick": 643,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.2833333333333334,
+        "clearance": 356.98425681956326,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 25,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 809,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.65,
+        "clearance": 26.89979423136294,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 26,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 784,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.2333333333333334,
+        "clearance": 180.2231989312512,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 27,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 767,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.95,
+        "clearance": 301.5744390530357,
+        "outcome": "blocked"
+      },
+      {
+        "id": 28,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 746,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 363.1849472665099,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 29,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 746,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 374.9828973675319,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 30,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 746,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 389.7829670063361,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 31,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 746,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 357.20386282711775,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 32,
+        "source": "turret-0",
+        "warningTick": 710,
+        "launchTick": 746,
+        "closestTick": 816,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.7666666666666666,
+        "clearance": 163.6162702068856,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 33,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 940,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.4333333333333333,
+        "clearance": 54.5,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 34,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 913,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.9833333333333333,
+        "clearance": 202.73832389496408,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 35,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 890,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 256.1574869918891,
+        "outcome": "blocked"
+      },
+      {
+        "id": 36,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 890,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 290.296441721619,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 37,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 890,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 279.63503613233667,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 38,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 890,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 273.2986676690977,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 39,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 908,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.9,
+        "clearance": 228.19258464919517,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 40,
+        "source": "turret-0",
+        "warningTick": 854,
+        "launchTick": 890,
+        "closestTick": 935,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.35,
+        "clearance": 97.28784709345402,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 41,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1066,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.1333333333333333,
+        "clearance": 54.5,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 42,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1043,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.75,
+        "clearance": 153.70982752941921,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 43,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1034,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 187.64946758614178,
+        "outcome": "blocked"
+      },
+      {
+        "id": 44,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1034,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 219.74482763141603,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 45,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1034,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 205.6858084730108,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 46,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1034,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 197.1417638565151,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 47,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1049,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.85,
+        "clearance": 152.1923461121452,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 48,
+        "source": "turret-0",
+        "warningTick": 998,
+        "launchTick": 1034,
+        "closestTick": 1064,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.1,
+        "clearance": 48.25935072790986,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 49,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1192,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.8333333333333334,
+        "clearance": 127.5,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 50,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1205,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.05,
+        "clearance": 28.958085831136543,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 51,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1209,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 1.1166666666666667,
+        "clearance": 65.68449883797018,
+        "outcome": "blocked"
+      },
+      {
+        "id": 52,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1178,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 150.82671034890868,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 53,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1178,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 175.12074038677787,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 54,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1178,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 202.93142797769767,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 55,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1178,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 182.77964269145514,
+        "outcome": "offscreen"
+      },
+      {
+        "id": 56,
+        "source": "turret-0",
+        "warningTick": 1142,
+        "launchTick": 1178,
+        "closestTick": 1178,
+        "warningSeconds": 0.6,
+        "warningToClosestSeconds": 0.6,
+        "clearance": 167.87630717361316,
+        "outcome": "offscreen"
+      }
+    ],
+    "delays": [
+      {
+        "delayTicks": 0,
+        "seconds": 0,
+        "won": true,
+        "hp": 100,
+        "hits": 0,
+        "clearance": 26.89979423136294,
+        "firstDamage": null,
+        "escape": null
+      },
+      {
+        "delayTicks": 6,
+        "seconds": 0.1,
+        "won": true,
+        "hp": 100,
+        "hits": 0,
+        "clearance": 12.252591749641788,
+        "firstDamage": null,
+        "escape": null
+      },
+      {
+        "delayTicks": 12,
+        "seconds": 0.2,
+        "won": true,
+        "hp": 76,
+        "hits": 1,
+        "clearance": -1.7763568394002505e-15,
+        "firstDamage": {
+          "tick": 811,
+          "x": 247,
+          "y": 610,
+          "damage": 24,
+          "source": "projectile"
+        },
+        "escape": null
+      },
+      {
+        "delayTicks": 18,
+        "seconds": 0.3,
+        "won": true,
+        "hp": 76,
+        "hits": 1,
+        "clearance": 3.552713678800501e-15,
+        "firstDamage": {
+          "tick": 812,
+          "x": 232,
+          "y": 610,
+          "damage": 24,
+          "source": "projectile"
+        },
+        "escape": null
+      },
+      {
+        "delayTicks": 24,
+        "seconds": 0.4,
+        "won": true,
+        "hp": 76,
+        "hits": 1,
+        "clearance": 0,
+        "firstDamage": {
+          "tick": 435,
+          "x": 247,
+          "y": 610,
+          "damage": 24,
+          "source": "projectile"
+        },
+        "escape": null
+      },
+      {
+        "delayTicks": 30,
+        "seconds": 0.5,
+        "won": true,
+        "hp": 76,
+        "hits": 1,
+        "clearance": -1.7763568394002505e-15,
+        "firstDamage": {
+          "tick": 1195,
+          "x": 145,
+          "y": 610,
+          "damage": 24,
+          "source": "projectile"
+        },
+        "escape": null
+      }
+    ],
+    "reactive": [
+      {
+        "delayTicks": 0,
+        "seconds": 0,
+        "won": true,
+        "hp": 100,
+        "hits": 0,
+        "escaped": 0
+      },
+      {
+        "delayTicks": 9,
+        "seconds": 0.15,
+        "won": true,
+        "hp": 100,
+        "hits": 0,
+        "escaped": 0
+      },
+      {
+        "delayTicks": 18,
+        "seconds": 0.3,
+        "won": true,
+        "hp": 100,
+        "hits": 0,
+        "escaped": 0
+      },
+      {
+        "delayTicks": 30,
+        "seconds": 0.5,
+        "won": true,
+        "hp": 100,
+        "hits": 0,
+        "escaped": 0
+      }
+    ],
+    "unwarned": 0,
+    "scope": "actual route-delay and causal delayed-observation controller; controller knows authored targets; not human reaction statistics"
+  },
+  "trials": [
+    {
+      "attempt": 0,
+      "won": true,
+      "idle": false,
+      "hp": 76,
+      "shots": 27,
+      "hits": 1,
+      "clearance": 0
+    },
+    {
+      "attempt": 1,
+      "error": "fixed spawn out of range or blocked"
+    },
+    {
+      "attempt": 2,
+      "won": true,
+      "idle": false,
+      "hp": 76,
+      "shots": 30,
+      "hits": 1,
+      "clearance": 0
+    },
+    {
+      "attempt": 3,
+      "won": true,
+      "idle": false,
+      "hp": 76,
+      "shots": 30,
+      "hits": 1,
+      "clearance": 0
+    },
+    {
+      "attempt": 4,
+      "won": true,
+      "idle": false,
+      "hp": 76,
+      "shots": 33,
+      "hits": 1,
+      "clearance": -1.7763568394002505e-15
+    },
+    {
+      "attempt": 5,
+      "won": true,
+      "idle": false,
+      "hp": 76,
+      "shots": 33,
+      "hits": 1,
+      "clearance": 0
+    },
+    {
+      "attempt": 6,
+      "won": true,
+      "idle": false,
+      "hp": 76,
+      "shots": 27,
+      "hits": 1,
+      "clearance": 0
+    },
+    {
+      "attempt": 7,
+      "error": "fixed spawn out of range or blocked"
+    }
+  ],
+  "chosen": null,
+  "multi": null
+}

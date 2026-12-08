@@ -26,6 +26,7 @@ function dispatch(endpoint,p){
  if(endpoint==="curve")return L.curve(p.draft,p.trials??100);
  if(endpoint==="audit")return L.audit(p.draft,p.route);
  if(endpoint==="precision")return L.precisionAudit(p.draft,p.full!==false);
+ if(endpoint==="reaction")return L.reactionAudit(p.draft);
  if(endpoint==="spatial")return L.spatialAudit(p.draft,p.radius??48);
  if(endpoint==="growthprecision")return L.growthPrecision(p.draft);
  if(endpoint==="refine")return L.refineDraft(p.draft,p.budget??36);

@@ -82,6 +82,8 @@ function newDraft(input={}){
  if(input.turretEnabled===true){
   const col=d.attempt%2?2:3,row=[-14,-12,-10][Math.floor(d.attempt/2)%3],angle=[115,90,65][Math.floor(d.attempt/6)%3];
   d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:680,windup:.6,cooldown:1.8,count:3,speed:220,spread:35,damage:24,hp:100,destructible:false,aimMode:"fixed",startTick:90,endTick:Math.min(d.duration*60-120,1300),radius:2,life:3});
+  const count=Number(input.turretCount??1);fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
+  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5:0,row:i===1?-16:-17,angle:i===1?180:0,fire:i===1?"fan":"radial",count:i===1?3:4,spread:24,speed:160,windup:.8,cooldown:2.6,startTick:180+i*90,endTick:Math.min(d.duration*60-120,1300)});d.turrets.push(q);}
   d.criteria.minClearance=8;d.criteria.requireProjectileContrast=true;
  }
  d.notes="Route-first: authored route remains fixed. Optional turret threats are constructed before verification. Unsupported attacks cannot qualify.";
@@ -190,6 +192,28 @@ function growthPrecision(d){
  return {rows,uniqueBuilds:cache.size,replays:[...cache.values()].reduce((n,x)=>n+x.replays,0),flags:[...new Set(rows.flatMap(x=>x.error||!x.complete?["GROWTH_COVERAGE_INCOMPLETE",...(x.flags??[])]:x.flags??[]))],scope:"actual shop-acquired builds; 21 progression policies plus boss-only without endless income; sampled, incomplete routes not proof"};
 }
 function spatialAudit(d,radius=48){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const st=proven(d).state;return {atlas:spatial.atlas(d.id,b.definition,st),alternatives:spatial.audit(d.id,b.definition,st,{radius})};}
+function reactionAudit(d){
+ const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const state=proven(d).state,def=b.definition,base=precision.inspect(d.id,def,state);
+ const projectiles=base.detail.projectiles.map(shot=>{const w=base.detail.warnings.filter(q=>q.source===shot.source&&q.fireTick===shot.tick).at(-1);return {id:shot.id,source:shot.source,warningTick:w?.tick??null,launchTick:shot.tick,closestTick:shot.closestTick??null,warningSeconds:w?(shot.tick-w.tick)/60:null,warningToClosestSeconds:w&&shot.closestTick!=null?(shot.closestTick-w.tick)/60:null,clearance:shot.minClearance,outcome:shot.outcome};});
+ const delays=[0,6,12,18,24,30].map(dt=>{const route=def.route.map(([t,x,y],i)=>[i?t+dt:t,x,y]);const q=precision.inspect(d.id,def,state,route);return {delayTicks:dt,seconds:dt/60,won:q.won,hp:q.minHpPercent,hits:q.projectileHits,clearance:q.clearance,firstDamage:q.firstDamage,escape:q.escape};});
+ // Delayed observations are sampled causally; this controller still knows the authored waypoint schedule.
+ const reactive=[];
+ for(const delay of [0,9,18,30]){const g=C.verificationStart(copy(state),d.id,def),queue=[];let i=0,overlap=0;
+  for(let j=0;j<(def.duration+45)*60&&!g.result;j++){
+   queue.push({tick:g.tick,bullets:g.hostile.filter(q=>q.x>=0&&q.x<=414&&q.y>=0&&q.y<=680).map(q=>({x:q.x,y:q.y,vx:q.vx,vy:q.vy,r:q.radius??2,life:q.life})),enemies:g.enemies.filter(q=>q.x>=0&&q.x<=414&&q.y>=0&&q.y<=680).map(q=>({x:q.x,y:q.y,r:q.type==="boss"?24:12})),walls:g.obstacles.map(q=>C.obstacleRect(g,q))});if(queue.length>delay+1)queue.shift();
+   while(i+1<def.route.length&&def.route[i+1][0]<=g.tick)i++;
+   if(g.tick%6===0&&queue.length>=delay+1){const q=queue[0],[,tx,ty]=def.route[i];let best=null;
+    for(const ox of [-42,0,42])for(const oy of [-42,0,42]){const x=Math.max(12,Math.min(402,tx+ox)),y=Math.max(12,Math.min(668,ty+oy));let score=-Math.hypot(x-tx,y-ty)*.35;
+     if(q.walls.some(w=>x+12>w.x&&x-12<w.x+w.w&&y+12>w.y&&y-12<w.y+w.h))continue;
+     for(const z of q.enemies)score-=Math.max(0,z.r+45-Math.hypot(x-z.x,y-z.y))*2;
+     for(const z of q.bullets){const time=Math.min(z.life,delay/60+.35),c=C.segmentClearance(z.x-x,z.y-y,z.x+z.vx*time-x,z.y+(z.vy+32)*time-y,12+z.r);score-=Math.max(0,30-c)*6;}
+     if(!best||score>best.score)best={x,y,score};}
+    g.targetX=best?.x??tx;g.targetY=best?.y??ty;
+   }C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(z=>C.blocked(g,z.x,z.y,z.type==="boss"?24:12)))overlap++;
+  }reactive.push({delayTicks:delay,seconds:delay/60,won:g.result==="won"&&g.kills===def.spawns.length&&!g.escaped&&!overlap,hp:g.hp,hits:g.threats.hit,escaped:g.escaped});
+ }
+ return {projectiles,delays,reactive,unwarned:projectiles.filter(q=>q.warningTick===null).length,scope:"actual route-delay and causal delayed-observation controller; controller knows authored targets; not human reaction statistics"};
+}
 function precisionAudit(d,full=true){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return precision.analyze(d.id,b.definition,proven(d).state,{full});}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -234,6 +258,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
