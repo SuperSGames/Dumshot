@@ -1,0 +1,20 @@
+{
+  "cellWidth": 512,
+  "cellHeight": 256,
+  "columns": 2,
+  "rows": 3,
+  "footprint": [
+    2,
+    1
+  ],
+  "blocksProjectiles": true,
+  "blocksMovement": true,
+  "items": [
+    "wrecked_car",
+    "broken_wall",
+    "concrete_barrier_wide",
+    "barrel_group",
+    "crate_wide",
+    "sandbags_wide"
+  ]
+}
