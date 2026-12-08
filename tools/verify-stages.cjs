@@ -6,9 +6,11 @@ function verifyStage(C,id,d){
   check(/^[1-9]\d*-[0-4]$/.test(id),"invalid id");
   check(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=3&&Number.isFinite(d.duration)&&d.duration>=5&&d.duration<=120,"tier/duration");
   check(Array.isArray(d.spawns)&&d.spawns.length>0&&d.spawns.length<=500&&Array.isArray(d.obstacles),"missing data");
-  const cells=new Set(),kinds=["crate","rock","barrel","barrier","spiked_barricade","concrete_barrier","medical_cart","road_barrier","sandbags","generator","wrecked_car","broken_wall","concrete_barrier_wide","barrel_group","crate_wide","sandbags_wide"];
+  const cells=new Set(),kinds=["crate","rock","barrel","barrier","spiked_barricade","concrete_barrier","medical_cart","road_barrier","sandbags","generator","wrecked_car","broken_wall","concrete_barrier_wide","barrel_group","crate_wide","sandbags_wide","turret_base"];
   for(const o of d.obstacles){check(Array.isArray(o)&&o.length===5,"obstacle format");const [x,y,w,h,k]=o;check([x,y,w,h].every(Number.isInteger)&&x>=0&&x+w<=6&&y<0&&[[1,1],[2,1],[1,2],[2,2]].some(p=>p[0]===w&&p[1]===h)&&kinds.includes(k),"obstacle grid/type");for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){const key=xx+","+yy;check(!cells.has(key),"overlapping obstacles");cells.add(key);}}
   for(const key of cells){const row=key.split(",")[1];check(Array.from({length:6},(_,x)=>!cells.has(x+","+row)).some(Boolean),"fully blocked row");}
+  const turretKinds=["gun_turret","dual_gun_turret","fortified_gun_turret"],turretFire=["aimed","fan","radial","cross","spiral","sweep"];
+  const ids=new Set();for(const t of d.turrets||[]){const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;check(turretKinds.includes(t.kind)&&turretFire.includes(t.fire)&&typeof t.id==="string"&&!ids.has(t.id)&&["fixed","track"].includes(t.aimMode)&&Number.isInteger(t.startTick)&&Number.isInteger(t.endTick)&&t.startTick>=1&&t.endTick<=Math.round(d.duration/C.TICK)&&t.endTick>t.startTick&&num(t.angle,0,360)&&num(t.rotation,1,360)&&num(t.range,40,680)&&num(t.windup,.1,5)&&num(t.cooldown,.15,10)&&Number.isInteger(t.count)&&num(t.count,1,24)&&num(t.speed,30,500)&&num(t.spread,0,360)&&num(t.damage,1,100)&&num(t.radius,1,8)&&num(t.life,.1,6)&&t.destructible===false,"unsupported or invalid turret");ids.add(t.id);check(d.obstacles.some(o=>o[0]===t.col&&o[1]===t.row&&o[2]===1&&o[3]===1&&o[4]==="turret_base"),"missing turret collision base");}
   for(const [i,e] of d.spawns.entries()){check(Array.isArray(e)&&e.length===4,"spawn format");const [t,k,x,y]=e;check(Number.isInteger(t)&&t>0&&t<=Math.round(d.duration/C.TICK)&&Object.hasOwn(C.enemies,k)&&Number.isFinite(x)&&Number.isFinite(y)&&x>=-30&&x<=444&&y>=-30&&y<=710&&(!i||t>=d.spawns[i-1][0]),"spawn data");const radius=k==="boss"?24:12;check(!d.obstacles.some(([col,row,w,h])=>{let sy=680+row*69+t*32/60;return x+radius>col*69&&x-radius<(col+w)*69&&y+radius>sy&&y-radius<sy+h*69;}),"spawn inside obstacle at tick "+t);}
   const limit=Math.ceil((d.duration+45)/C.TICK);
   function run(route,policy=null,seed=1){
@@ -23,7 +25,7 @@ function verifyStage(C,id,d){
       peak=Math.max(peak,g.enemies.length);
     }
     const round=v=>Math.round(v*1000)/1000;
-    return {won:g.result==="won"&&g.kills===d.spawns.length&&!g.escaped&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),minHp:round(minHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,route:record};
+    return {won:g.result==="won"&&g.kills===d.spawns.length&&!g.escaped&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),minHp:round(minHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
   }
   const center=[[0,207,460]],candidates=[];
   function add(name,route,policy=null){candidates.push({name,...run(route,policy)});}

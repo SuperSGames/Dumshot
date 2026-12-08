@@ -1,0 +1,297 @@
+{
+  "schema": 2,
+  "id": "2-2",
+  "seed": 42,
+  "attempt": 0,
+  "duration": 30,
+  "tier": 1,
+  "difficulty": 3,
+  "pattern": "pincer",
+  "terrain": "brick",
+  "notes": "Route-first interception prototype. Threats are generated only after the answer is fixed; new turret/true bullet-dodge mechanics remain unsupported.",
+  "loadout": {
+    "left": "pistol",
+    "right": "pistol",
+    "leftLevel": 1,
+    "rightLevel": 1,
+    "skills": {}
+  },
+  "criteria": {
+    "minHp": 25,
+    "maxSimpleWinRate": 0.35,
+    "requireMovement": true,
+    "requireAlternative": false,
+    "targetEnabled": false,
+    "targetExecution": 50,
+    "targetWin": 50,
+    "targetTolerance": 25
+  },
+  "phases": [
+    {
+      "name": "intro",
+      "start": 0,
+      "end": 6,
+      "intensity": 2,
+      "intent": "observe"
+    },
+    {
+      "name": "teach",
+      "start": 6,
+      "end": 12,
+      "intensity": 4,
+      "intent": "choose-side"
+    },
+    {
+      "name": "pressure",
+      "start": 12,
+      "end": 18,
+      "intensity": 7,
+      "intent": "switch-lane"
+    },
+    {
+      "name": "relief",
+      "start": 18,
+      "end": 24,
+      "intensity": 3,
+      "intent": "recover"
+    },
+    {
+      "name": "finale",
+      "start": 24,
+      "end": 30,
+      "intensity": 9,
+      "intent": "combine"
+    }
+  ],
+  "waves": [
+    {
+      "tick": 85,
+      "formation": "line",
+      "type": "walker",
+      "count": 1,
+      "spacing": 30,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 132,
+      "anchorY": -16,
+      "stepX": 0,
+      "stepY": 0,
+      "intent": "front-pressure"
+    },
+    {
+      "tick": 150,
+      "formation": "line",
+      "type": "tank",
+      "count": 2,
+      "spacing": 30,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 280,
+      "anchorY": 680,
+      "stepX": 30,
+      "stepY": 0,
+      "intent": "intercept-before-escape"
+    },
+    {
+      "tick": 445,
+      "formation": "line",
+      "type": "walker",
+      "count": 1,
+      "spacing": 30,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 132,
+      "anchorY": -16,
+      "stepX": 0,
+      "stepY": 0,
+      "intent": "front-pressure"
+    },
+    {
+      "tick": 510,
+      "formation": "line",
+      "type": "tank",
+      "count": 2,
+      "spacing": 30,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 70,
+      "anchorY": 680,
+      "stepX": 30,
+      "stepY": 0,
+      "intent": "intercept-before-escape"
+    },
+    {
+      "tick": 805,
+      "formation": "line",
+      "type": "walker",
+      "count": 1,
+      "spacing": 30,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 132,
+      "anchorY": -16,
+      "stepX": 0,
+      "stepY": 0,
+      "intent": "front-pressure"
+    },
+    {
+      "tick": 870,
+      "formation": "line",
+      "type": "tank",
+      "count": 2,
+      "spacing": 30,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 280,
+      "anchorY": 680,
+      "stepX": 30,
+      "stepY": 0,
+      "intent": "intercept-before-escape"
+    },
+    {
+      "tick": 1165,
+      "formation": "line",
+      "type": "walker",
+      "count": 1,
+      "spacing": 30,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 132,
+      "anchorY": -16,
+      "stepX": 0,
+      "stepY": 0,
+      "intent": "front-pressure"
+    },
+    {
+      "tick": 1230,
+      "formation": "line",
+      "type": "tank",
+      "count": 2,
+      "spacing": 30,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 70,
+      "anchorY": 680,
+      "stepX": 30,
+      "stepY": 0,
+      "intent": "intercept-before-escape"
+    }
+  ],
+  "obstacles": [
+    {
+      "col": 0,
+      "row": -12,
+      "kind": "crate"
+    },
+    {
+      "col": 5,
+      "row": -18,
+      "kind": "barrel"
+    }
+  ],
+  "turrets": [
+    {
+      "col": 3,
+      "row": -14,
+      "kind": "gun_turret",
+      "fire": "fan",
+      "angle": 115,
+      "rotation": 180,
+      "range": 680,
+      "windup": 0.6,
+      "cooldown": 1.8,
+      "count": 3,
+      "speed": 220,
+      "spread": 35,
+      "damage": 24,
+      "hp": 100,
+      "destructible": false,
+      "aimMode": "fixed",
+      "startTick": 90,
+      "endTick": 1300,
+      "radius": 2,
+      "life": 3
+    }
+  ],
+  "route": [
+    [
+      0,
+      207,
+      460
+    ],
+    [
+      30,
+      310,
+      610
+    ],
+    [
+      390,
+      100,
+      610
+    ],
+    [
+      750,
+      310,
+      610
+    ],
+    [
+      1110,
+      100,
+      610
+    ]
+  ],
+  "terrainSegments": [
+    {
+      "start": 0,
+      "end": 30,
+      "kind": "brick"
+    }
+  ],
+  "revision": 1,
+  "answerPlan": {
+    "version": 1,
+    "method": "route-first",
+    "actions": [
+      {
+        "tick": 30,
+        "x": 310,
+        "y": 610,
+        "intent": "move to rear interception lane"
+      },
+      {
+        "tick": 390,
+        "x": 100,
+        "y": 610,
+        "intent": "switch interception lane"
+      },
+      {
+        "tick": 750,
+        "x": 310,
+        "y": 610,
+        "intent": "switch interception lane"
+      },
+      {
+        "tick": 1110,
+        "x": 100,
+        "y": 610,
+        "intent": "switch interception lane"
+      }
+    ]
+  }
+}

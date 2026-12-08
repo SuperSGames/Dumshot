@@ -1,0 +1,472 @@
+{
+  "result": "won",
+  "threats": {
+    "launched": 18,
+    "hit": 0,
+    "blocked": 0,
+    "expired": 0,
+    "offscreen": 18,
+    "minClearance": 24.647131909496338
+  },
+  "events": [
+    {
+      "event": "warning",
+      "tick": 408,
+      "source": "turret-0",
+      "x": 241.5,
+      "y": -33.9000000000006,
+      "angle": 114.99999999999999,
+      "fireTick": 444
+    },
+    {
+      "event": "launch",
+      "tick": 444,
+      "id": 1,
+      "source": "turret-0",
+      "x": 236.66835333854257,
+      "y": 21.999999999999332,
+      "angle": 97.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 444,
+      "id": 2,
+      "source": "turret-0",
+      "x": 224.38650894571157,
+      "y": 21.999999999999332,
+      "angle": 114.99999999999999,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 444,
+      "id": 3,
+      "source": "turret-0",
+      "x": 207.87064591356057,
+      "y": 21.999999999999332,
+      "angle": 132.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "offscreen",
+      "tick": 547,
+      "id": 3,
+      "source": "turret-0",
+      "x": -49.75441992387798,
+      "y": 358.08175777026094,
+      "minClearance": 279.06857056814994
+    },
+    {
+      "event": "warning",
+      "tick": 552,
+      "source": "turret-0",
+      "x": 241.5,
+      "y": 42.90000000000117,
+      "angle": 114.99999999999999,
+      "fireTick": 588
+    },
+    {
+      "event": "launch",
+      "tick": 588,
+      "id": 4,
+      "source": "turret-0",
+      "x": 236.66835333854257,
+      "y": 98.80000000000213,
+      "angle": 97.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 588,
+      "id": 5,
+      "source": "turret-0",
+      "x": 224.38650894571157,
+      "y": 98.80000000000213,
+      "angle": 114.99999999999999,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 588,
+      "id": 6,
+      "source": "turret-0",
+      "x": 207.87064591356057,
+      "y": 98.80000000000213,
+      "angle": 132.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "offscreen",
+      "tick": 613,
+      "id": 1,
+      "source": "turret-0",
+      "x": 155.3070268547116,
+      "y": 730.1339635896765,
+      "minClearance": 54.64852738220236
+    },
+    {
+      "event": "offscreen",
+      "tick": 619,
+      "id": 2,
+      "source": "turret-0",
+      "x": -48.34314263095235,
+      "y": 700.2039585676491,
+      "minClearance": 90.01450590788973
+    },
+    {
+      "event": "offscreen",
+      "tick": 691,
+      "id": 6,
+      "source": "turret-0",
+      "x": -49.75441992387798,
+      "y": 434.8817577702644,
+      "minClearance": 216.41871679264585
+    },
+    {
+      "event": "warning",
+      "tick": 696,
+      "source": "turret-0",
+      "x": 241.5,
+      "y": 119.70000000000499,
+      "angle": 114.99999999999999,
+      "fireTick": 732
+    },
+    {
+      "event": "launch",
+      "tick": 732,
+      "id": 7,
+      "source": "turret-0",
+      "x": 236.66835333854257,
+      "y": 175.60000000000593,
+      "angle": 97.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 732,
+      "id": 8,
+      "source": "turret-0",
+      "x": 224.38650894571157,
+      "y": 175.60000000000593,
+      "angle": 114.99999999999999,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 732,
+      "id": 9,
+      "source": "turret-0",
+      "x": 207.87064591356057,
+      "y": 175.60000000000593,
+      "angle": 132.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "offscreen",
+      "tick": 739,
+      "id": 4,
+      "source": "turret-0",
+      "x": 163.9217555412349,
+      "y": 731.8986027390079,
+      "minClearance": 63.40830965033247
+    },
+    {
+      "event": "offscreen",
+      "tick": 751,
+      "id": 5,
+      "source": "turret-0",
+      "x": -29.74793911436158,
+      "y": 730.7264159380386,
+      "minClearance": 61.37998035349588
+    },
+    {
+      "event": "offscreen",
+      "tick": 835,
+      "id": 9,
+      "source": "turret-0",
+      "x": -49.75441992387798,
+      "y": 511.6817577702689,
+      "minClearance": 276.56238959969454
+    },
+    {
+      "event": "warning",
+      "tick": 840,
+      "source": "turret-0",
+      "x": 241.5,
+      "y": 196.5000000000088,
+      "angle": 114.99999999999999,
+      "fireTick": 876
+    },
+    {
+      "event": "offscreen",
+      "tick": 864,
+      "id": 7,
+      "source": "turret-0",
+      "x": 173.01508026589835,
+      "y": 729.4946107299696,
+      "minClearance": 108.46142738279258
+    },
+    {
+      "event": "offscreen",
+      "tick": 875,
+      "id": 8,
+      "source": "turret-0",
+      "x": 1.2440667466230408,
+      "y": 730.3971782220214,
+      "minClearance": 200.4918048633531
+    },
+    {
+      "event": "launch",
+      "tick": 876,
+      "id": 10,
+      "source": "turret-0",
+      "x": 236.66835333854257,
+      "y": 252.40000000000975,
+      "angle": 97.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 876,
+      "id": 11,
+      "source": "turret-0",
+      "x": 224.38650894571157,
+      "y": 252.40000000000975,
+      "angle": 114.99999999999999,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 876,
+      "id": 12,
+      "source": "turret-0",
+      "x": 207.87064591356057,
+      "y": 252.40000000000975,
+      "angle": 132.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "offscreen",
+      "tick": 979,
+      "id": 12,
+      "source": "turret-0",
+      "x": -49.75441992387798,
+      "y": 588.481757770272,
+      "minClearance": 284.7643712728007
+    },
+    {
+      "event": "warning",
+      "tick": 984,
+      "source": "turret-0",
+      "x": 241.5,
+      "y": 273.3000000000112,
+      "angle": 114.99999999999999,
+      "fireTick": 1020
+    },
+    {
+      "event": "offscreen",
+      "tick": 990,
+      "id": 10,
+      "source": "turret-0",
+      "x": 181.62980895242163,
+      "y": 731.2592498793022,
+      "minClearance": 99.70164511466234
+    },
+    {
+      "event": "offscreen",
+      "tick": 999,
+      "id": 11,
+      "source": "turret-0",
+      "x": 32.23607260760766,
+      "y": 730.0679405060041,
+      "minClearance": 198.96856103935787
+    },
+    {
+      "event": "launch",
+      "tick": 1020,
+      "id": 13,
+      "source": "turret-0",
+      "x": 236.66835333854257,
+      "y": 329.2000000000101,
+      "angle": 97.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 1020,
+      "id": 14,
+      "source": "turret-0",
+      "x": 224.38650894571157,
+      "y": 329.2000000000101,
+      "angle": 114.99999999999999,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 1020,
+      "id": 15,
+      "source": "turret-0",
+      "x": 207.87064591356057,
+      "y": 329.2000000000101,
+      "angle": 132.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "offscreen",
+      "tick": 1115,
+      "id": 13,
+      "source": "turret-0",
+      "x": 190.7231336770851,
+      "y": 728.85525787026,
+      "minClearance": 90.94186284653259
+    },
+    {
+      "event": "offscreen",
+      "tick": 1123,
+      "id": 14,
+      "source": "turret-0",
+      "x": 63.22807846859228,
+      "y": 729.7387027899829,
+      "minClearance": 170.3340354849652
+    },
+    {
+      "event": "offscreen",
+      "tick": 1123,
+      "id": 15,
+      "source": "turret-0",
+      "x": -49.75441992387798,
+      "y": 665.281757770271,
+      "minClearance": 238.0877953200339
+    },
+    {
+      "event": "warning",
+      "tick": 1128,
+      "source": "turret-0",
+      "x": 241.5,
+      "y": 350.10000000000684,
+      "angle": 114.99999999999999,
+      "fireTick": 1164
+    },
+    {
+      "event": "launch",
+      "tick": 1164,
+      "id": 16,
+      "source": "turret-0",
+      "x": 236.66835333854257,
+      "y": 406.00000000000574,
+      "angle": 97.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 1164,
+      "id": 17,
+      "source": "turret-0",
+      "x": 224.38650894571157,
+      "y": 406.00000000000574,
+      "angle": 114.99999999999999,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "launch",
+      "tick": 1164,
+      "id": 18,
+      "source": "turret-0",
+      "x": 207.87064591356057,
+      "y": 406.00000000000574,
+      "angle": 132.5,
+      "speed": 220,
+      "radius": 2,
+      "life": 3,
+      "damage": 24
+    },
+    {
+      "event": "offscreen",
+      "tick": 1241,
+      "id": 16,
+      "source": "turret-0",
+      "x": 199.33786236360837,
+      "y": 730.6198970195837,
+      "minClearance": 98.44743872285193
+    },
+    {
+      "event": "offscreen",
+      "tick": 1247,
+      "id": 17,
+      "source": "turret-0",
+      "x": 94.22008432957676,
+      "y": 729.4094650739569,
+      "minClearance": 25.158121864075987
+    },
+    {
+      "event": "offscreen",
+      "tick": 1263,
+      "id": 18,
+      "source": "turret-0",
+      "x": -39.84576354551496,
+      "y": 729.1350234970503,
+      "minClearance": 24.647131909496338
+    },
+    {
+      "event": "warning",
+      "tick": 1272,
+      "source": "turret-0",
+      "x": 241.5,
+      "y": 426.9000000000025,
+      "angle": 114.99999999999999,
+      "fireTick": 1308
+    }
+  ]
+}
