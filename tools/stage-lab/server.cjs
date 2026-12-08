@@ -28,6 +28,8 @@ function dispatch(endpoint,p){
  if(endpoint==="precision")return L.precisionAudit(p.draft,p.full!==false);
  if(endpoint==="reaction")return L.reactionAudit(p.draft);
  if(endpoint==="experience")return L.experienceAudit(p.draft);
+ if(endpoint==="playtestprepare")return L.playtestPrepare(p.draft,p.mode);
+ if(endpoint==="playtestreview")return L.playtestReview(p.draft,p.mode,p.route,p.stopTick,p.claimed);
  if(endpoint==="corridor")return L.corridorAudit(p.draft,p.budget??96);
  if(endpoint==="similarity")return L.similarities(p.draft,list().flatMap(n=>{try{const d=read(n);L.compile(d);return [d];}catch{return [];}}));
  if(endpoint==="rewardaudit")return L.rewardAudit(p.draft,p.options??{});
@@ -42,10 +44,10 @@ function dispatch(endpoint,p){
  if(endpoint==="search")return L.search(settingsWithPolicy(p.settings),p.attempts);
  throw Error("unknown endpoint");
 }
-const staticFiles=new Map([["/","index.html"],["/app.js","app.js"],["/style.css","style.css"]]);
+const staticFiles=new Map([["/","index.html"],["/app.js","app.js"],["/style.css","style.css"],["/playtest.js","playtest.js"]]);
 const assets=new Set(["/assets/obstacles/obstacles_1x1_3x3.png","/assets/obstacles/obstacles_2x1_3x2.png","/assets/obstacles/attack_turrets_3x3.png","/assets/terrain/dumshot_terrain_72_runtime.png"]);
 function respond(res,status,data){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(JSON.stringify(data));}
-function handler(req,res){const host=String(req.headers.host||"");if(!/^(localhost|127\.0\.0\.1)(:[0-9]+)?$/.test(host))return respond(res,403,{error:"local only"});const u=new URL(req.url,"http://localhost");if(req.method==="GET"&&(staticFiles.has(u.pathname)||assets.has(u.pathname))){const f=staticFiles.has(u.pathname)?path.join(__dirname,staticFiles.get(u.pathname)):path.join(root,u.pathname.slice(1));try{const b=fs.readFileSync(f),ext=path.extname(f);res.writeHead(200,{"Content-Type":{".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png"}[ext],"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(b);}catch{respond(res,404,{error:"file missing"});}return;}
+function handler(req,res){const host=String(req.headers.host||"");if(!/^(localhost|127\.0\.0\.1)(:[0-9]+)?$/.test(host))return respond(res,403,{error:"local only"});const u=new URL(req.url,"http://localhost");if(req.method==="GET"&&u.pathname==="/game-core.js"){try{const html=fs.readFileSync(path.join(root,"index.html"),"utf8"),src=html.split("<script>")[1].split("})();(function mount(C)")[0]+"})();";res.writeHead(200,{"Content-Type":"text/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(src);}catch(e){respond(res,500,{error:e.message});}return;}if(req.method==="GET"&&(staticFiles.has(u.pathname)||assets.has(u.pathname))){const f=staticFiles.has(u.pathname)?path.join(__dirname,staticFiles.get(u.pathname)):path.join(root,u.pathname.slice(1));try{const b=fs.readFileSync(f),ext=path.extname(f);res.writeHead(200,{"Content-Type":{".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png"}[ext],"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(b);}catch{respond(res,404,{error:"file missing"});}return;}
  if(req.method!=="POST"||!/^\/api\/[a-z]+$/.test(u.pathname))return respond(res,404,{error:"not found"});
  if(req.headers.origin&&req.headers.origin!=="http://"+host)return respond(res,403,{error:"same origin only"});
  if(!String(req.headers["content-type"]||"").startsWith("application/json"))return respond(res,415,{error:"JSON required"});

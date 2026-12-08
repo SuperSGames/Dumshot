@@ -220,6 +220,22 @@ function reactionAudit(d){
  return {projectiles,delays,reactive,unwarned:projectiles.filter(q=>q.warningTick===null).length,scope:"actual route-delay and causal delayed-observation controller; controller knows authored targets; not human reaction statistics"};
 }
 function precisionAudit(d,full=true){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return precision.analyze(d.id,b.definition,proven(d).state,{full});}
+function playtestPrepare(d,mode="primary"){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");fail(["primary","minimum"].includes(mode),"invalid playtest build");const q=mode==="primary"?proven(d):economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return {id:d.id,definition:b.definition,state:copy(q.state),build:q.build,mode,version:C.version,fingerprint:C.fingerprint({definition:b.definition,state:q.state})};}
+function playtestReview(d,mode,route,stopTick,claimed){
+ const prep=playtestPrepare(d,mode),def=prep.definition,limit=Math.ceil((def.duration+45)/C.TICK);
+ fail(integer(stopTick,1,limit)&&Array.isArray(route)&&route.length>=1&&route.length<=limit+1&&JSON.stringify(route[0])==="[0,207,460]"&&route.every((q,i)=>Array.isArray(q)&&q.length===3&&integer(q[0],0,stopTick-1)&&(!i||q[0]>route[i-1][0])&&finite(q[1],12,402)&&finite(q[2],12,668)),"invalid playtest input");
+ const g=C.verificationStart(copy(prep.state),d.id,def);g.trace=[];let i=0,movement=0,minHp=g.hp,firstDamage=null,lastDamage=null,lastKill=null,overlap=0,events=[],lastHits=0,lastZones=0,oldKills=0,oldEscaped=0;
+ while(g.tick<stopTick&&!g.result){while(i+1<route.length&&route[i+1][0]<=g.tick)i++;g.targetX=route[i][1];g.targetY=route[i][2];const x=g.x,y=g.y,hp=g.hp;C.step(g,C.TICK);movement+=Math.hypot(g.x-x,g.y-y);minHp=Math.min(minHp,g.hp);
+  if(g.hp<hp-1e-8){const ev={tick:g.tick,type:"damage",amount:hp-g.hp,position:[g.x,g.y],source:g.threats.hit>lastHits?"projectile":(g.threats.zoneHits??0)>lastZones?"zone":"contact_or_poison"};if(!firstDamage)firstDamage=ev;lastDamage=ev;}
+  if(g.kills>oldKills){lastKill=g.tick;events.push({tick:g.tick,type:"kill",count:g.kills-oldKills,total:g.kills});}
+  if(g.escaped>oldEscaped)events.push({tick:g.tick,type:"escape",count:g.escaped-oldEscaped,position:[g.x,g.y]});oldKills=g.kills;oldEscaped=g.escaped;lastHits=g.threats.hit;lastZones=g.threats.zoneHits??0;
+  if(C.blocked(g,g.x,g.y)||g.enemies.some(z=>C.blocked(g,z.x,z.y,z.type==="boss"?24:12)))overlap++;
+ }
+ const result={tick:g.tick,result:g.result??"stopped",hp:g.hp,kills:g.kills,escaped:g.escaped,earned:g.earned,hits:g.threats.hit,zoneHits:g.threats.zoneHits??0};
+ const match=!!claimed&&Object.keys(result).every(k=>typeof result[k]==="number"?Number.isFinite(claimed[k])&&Math.abs(result[k]-claimed[k])<1e-7:result[k]===claimed[k]);
+ const rewards=def.economy,clear=g.result==="won"&&g.kills===def.spawns.length&&!g.escaped&&!overlap;
+ return {version:prep.version,fingerprint:prep.fingerprint,id:d.id,mode,build:prep.build,match,result,clear,seconds:g.tick/60,minHpPercent:100*minHp/g.maxHp,movement,overlap,firstDamage,lastDamage,lastKillSeconds:lastKill===null?null:lastKill/60,events,projectileNearMisses:g.trace.filter(x=>x.event!=="hit"&&x.minClearance!==null&&x.minClearance!==undefined&&x.minClearance>=0&&x.minClearance<=20).map(x=>({id:x.id,source:x.source,tick:x.closestTick,clearance:x.minClearance})),draftCoins:clear?g.earned+rewards.clearCoins:Math.floor(g.earned*(prep.state.labEconomy??C.economyPolicy).stage.failedKillPercent/100),scope:"recorded inputs replayed from tick zero by the same core; ratings are supplied by human, no automatic publication or live coins"};
+}
 function experienceAudit(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const proof=proven(d);const minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return experience.audit(d.id,b.definition,proof.state,d.experience,minimum.state);}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -266,6 +282,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview};
 }
 module.exports=labFactory(loadCore(),verifyStage);

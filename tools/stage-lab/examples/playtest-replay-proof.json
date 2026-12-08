@@ -1,0 +1,113 @@
+{
+  "report": {
+    "version": "0.3.11",
+    "fingerprint": "d7df3fb9",
+    "id": "1-1",
+    "mode": "primary",
+    "build": {
+      "left": "pistol",
+      "right": "pistol",
+      "leftLevel": 1,
+      "rightLevel": 1,
+      "skills": {}
+    },
+    "match": true,
+    "result": {
+      "tick": 1800,
+      "result": "won",
+      "hp": 100,
+      "kills": 12,
+      "escaped": 0,
+      "earned": 28,
+      "hits": 0,
+      "zoneHits": 0
+    },
+    "clear": true,
+    "seconds": 30,
+    "minHpPercent": 100,
+    "movement": 893.7690911010781,
+    "overlap": 0,
+    "firstDamage": null,
+    "lastDamage": null,
+    "lastKillSeconds": 24.566666666666666,
+    "events": [
+      {
+        "tick": 185,
+        "type": "kill",
+        "count": 1,
+        "total": 1
+      },
+      {
+        "tick": 295,
+        "type": "kill",
+        "count": 1,
+        "total": 2
+      },
+      {
+        "tick": 355,
+        "type": "kill",
+        "count": 1,
+        "total": 3
+      },
+      {
+        "tick": 529,
+        "type": "kill",
+        "count": 1,
+        "total": 4
+      },
+      {
+        "tick": 669,
+        "type": "kill",
+        "count": 1,
+        "total": 5
+      },
+      {
+        "tick": 758,
+        "type": "kill",
+        "count": 1,
+        "total": 6
+      },
+      {
+        "tick": 907,
+        "type": "kill",
+        "count": 1,
+        "total": 7
+      },
+      {
+        "tick": 1013,
+        "type": "kill",
+        "count": 1,
+        "total": 8
+      },
+      {
+        "tick": 1073,
+        "type": "kill",
+        "count": 1,
+        "total": 9
+      },
+      {
+        "tick": 1253,
+        "type": "kill",
+        "count": 1,
+        "total": 10
+      },
+      {
+        "tick": 1385,
+        "type": "kill",
+        "count": 1,
+        "total": 11
+      },
+      {
+        "tick": 1474,
+        "type": "kill",
+        "count": 1,
+        "total": 12
+      }
+    ],
+    "projectileNearMisses": [],
+    "draftCoins": 76,
+    "scope": "recorded inputs replayed from tick zero by the same core; ratings are supplied by human, no automatic publication or live coins"
+  },
+  "automatedInput": true,
+  "tamperedRejected": true
+}
