@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs");
 const {loadCore}=require("./stage-core.cjs");
-function verifyStage(C,id,d){
+function verifyStage(C,id,d,state=null){
   const check=(v,m)=>{if(!v)throw Error(id+": "+m)};
   check(/^[1-9]\d*-[0-4]$/.test(id),"invalid id");
   check(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=3&&Number.isFinite(d.duration)&&d.duration>=5&&d.duration<=120,"tier/duration");
@@ -15,7 +15,7 @@ function verifyStage(C,id,d){
   const limit=Math.ceil((d.duration+45)/C.TICK);
   function run(route,policy=null,seed=1){
     check(route.length&&route.every((p,i)=>Array.isArray(p)&&p.length===3&&Number.isInteger(p[0])&&(i?p[0]>route[i-1][0]:p[0]===0)&&Number.isFinite(p[1])&&Number.isFinite(p[2])&&p[1]>=12&&p[1]<=402&&p[2]>=12&&p[2]<=668),"invalid route");
-    const st=C.blank();st.seed=seed;const g=C.verificationStart(st,id,d);let i=0,minHp=g.hp,damage=0,movement=0,playerOverlap=0,enemyOverlap=0,peak=0;const record=route.map(p=>p.slice());
+    const st=state?JSON.parse(JSON.stringify(state)):C.blank();st.seed=seed;const g=C.verificationStart(st,id,d);let i=0,minHp=g.hp,damage=0,movement=0,playerOverlap=0,enemyOverlap=0,peak=0;const record=route.map(p=>p.slice());
     for(let j=0;j<limit&&!g.result;j++){
       if(policy&&g.tick%30===0){const p=policy(g),last=record.at(-1);if(last[1]!==p[0]||last[2]!==p[1]){if(last[0]===g.tick)record.pop();record.push([g.tick,...p]);}}
       while(i+1<record.length&&record[i+1][0]<=g.tick)i++;
@@ -25,7 +25,7 @@ function verifyStage(C,id,d){
       peak=Math.max(peak,g.enemies.length);
     }
     const round=v=>Math.round(v*1000)/1000;
-    return {won:g.result==="won"&&g.kills===d.spawns.length&&!g.escaped&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),minHp:round(minHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
+    return {won:g.result==="won"&&g.kills===d.spawns.length&&!g.escaped&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),maxHp:g.maxHp,minHp:round(minHp),minHpPercent:round(100*minHp/g.maxHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
   }
   const center=[[0,207,460]],candidates=[];
   function add(name,route,policy=null){candidates.push({name,...run(route,policy)});}
@@ -37,9 +37,9 @@ function verifyStage(C,id,d){
   function jitter(route,dir){return route.map(([t,x,y],i)=>[i?Math.max(1,t+dir*6):0,Math.max(12,Math.min(402,x+dir*6)),Math.max(12,Math.min(668,y-dir*6))]).map((p,i,a)=>{if(i&&p[0]<=a[i-1][0])p[0]=a[i-1][0]+1;return p;});}
   let solution=null,robustness=[];
   for(const w of wins.filter(w=>w.name==="authored")){const replays=[1,78,123456].map(seed=>run(w.route,null,seed));if(!replays.every(v=>v.won&&JSON.stringify(v)===JSON.stringify(replays[0])))continue;const variants=[-1,1].map(dir=>run(jitter(w.route,dir)));if(!solution||variants.filter(v=>v.won).length>robustness.filter(v=>v.won).length){solution={name:w.name,...replays[0]};robustness=variants;}if(variants.every(v=>v.won))break;}
-  const warnings=[];if(candidates[0].won)warnings.push("CENTER_IDLE_CLEAR");if(solution&&solution.minHp<25)warnings.push("LOW_HP_MARGIN");if(solution&&robustness.some(v=>!v.won))warnings.push("INPUT_SENSITIVE");if(wins.length<2)warnings.push("FEW_FOUND_ROUTES");if(!solution)warnings.push("PREAUTHORED_ANSWER_FAILED");
-  const passed=!!solution&&solution.minHp>=25&&robustness.every(v=>v.won)&&!candidates[0].won;
-  return {id,fingerprint:C.fingerprint(d),passed,qualityPassed:passed&&!warnings.includes("CENTER_IDLE_CLEAR"),baseline:"dual Lv1 pistols, no skills",candidateCount:candidates.length,successfulCandidates:wins.length,idleClear:candidates[0].won,warnings,solution,robustness:robustness.map(({route,...v})=>v),alternatives:wins.filter(w=>solution&&JSON.stringify(w.route)!==JSON.stringify(solution.route)).slice(0,3).map(({name,minHp,kills,ticks,route})=>({name,minHp,kills,ticks,route})),candidateSummary:candidates.map(({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks})=>({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks})),failureSummary:candidates.slice(0,3).map(({name,result,playerOverlap,enemyOverlap,kills})=>({name,result,playerOverlap,enemyOverlap,kills}))};
+  const warnings=[];if(candidates[0].won)warnings.push("CENTER_IDLE_CLEAR");if(solution&&solution.minHpPercent<25)warnings.push("LOW_HP_MARGIN");if(solution&&robustness.some(v=>!v.won))warnings.push("INPUT_SENSITIVE");if(wins.length<2)warnings.push("FEW_FOUND_ROUTES");if(!solution)warnings.push("PREAUTHORED_ANSWER_FAILED");
+  const passed=!!solution&&solution.minHpPercent>=25&&robustness.every(v=>v.won)&&!candidates[0].won;
+  return {id,fingerprint:C.fingerprint(d),passed,qualityPassed:passed&&!warnings.includes("CENTER_IDLE_CLEAR"),baseline:state?{hands:state.hands,skills:state.skills}:"dual Lv1 pistols, no skills",candidateCount:candidates.length,successfulCandidates:wins.length,idleClear:candidates[0].won,warnings,solution,robustness:robustness.map(({route,...v})=>v),alternatives:wins.filter(w=>solution&&JSON.stringify(w.route)!==JSON.stringify(solution.route)).slice(0,3).map(({name,minHp,kills,ticks,route})=>({name,minHp,kills,ticks,route})),candidateSummary:candidates.map(({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks})=>({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks})),failureSummary:candidates.slice(0,3).map(({name,result,playerOverlap,enemyOverlap,kills})=>({name,result,playerOverlap,enemyOverlap,kills}))};
 }
 function regression(C){
   const ok=(v,m)=>{if(!v)throw Error("regression: "+m)};

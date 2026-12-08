@@ -1,20 +1,20 @@
 "use strict";
-function simulate(C,id,d,route){
- const g=C.verificationStart(C.blank(),id,d);let i=0,minHp=g.hp,overlaps=0,movement=0,damage=0;
+function simulate(C,id,d,route,state=null){
+ const g=C.verificationStart(state?JSON.parse(JSON.stringify(state)):C.blank(),id,d);let i=0,minHp=g.hp,overlaps=0,movement=0,damage=0;
  for(let j=0;j<Math.ceil((d.duration+45)/C.TICK)&&!g.result;j++){
   while(i+1<route.length&&route[i+1][0]<=g.tick)i++;
   g.targetX=route[i][1];g.targetY=route[i][2];let x=g.x,y=g.y,hp=g.hp;C.step(g,C.TICK);
   minHp=Math.min(minHp,g.hp);damage+=Math.max(0,hp-g.hp);movement+=Math.hypot(g.x-x,g.y-y);
   if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlaps++;
  }
- return {won:g.result==="won"&&g.kills===d.spawns.length&&g.escaped===0&&!overlaps,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:g.hp,minHp,damage,movement,overlaps,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
+ return {won:g.result==="won"&&g.kills===d.spawns.length&&g.escaped===0&&!overlaps,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:g.hp,maxHp:g.maxHp,minHp,minHpPercent:100*minHp/g.maxHp,earned:g.earned,damage,movement,overlaps,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
 }
-function probabilityCurve(C,id,d,trials=100){
+function probabilityCurve(C,id,d,trials=100,state=null){
  if(!Number.isInteger(trials)||trials<20||trials>300)throw Error("sample count must be 20..300");
  const base=d.route,actions=base.slice(1),n=actions.length;
  if(base[0]?.[0]!==0||base[0]?.[1]!==207||base[0]?.[2]!==460||n<1||n>399)throw Error("route must start from spawn and include movement decisions");
  const cache=new Map();
- const evalMask=mask=>{const key=mask.join("");if(!cache.has(key)){const route=[base[0],...actions.filter((_,i)=>mask[i])];cache.set(key,simulate(C,id,d,route));}return cache.get(key);};
+ const evalMask=mask=>{const key=mask.join("");if(!cache.has(key)){const route=[base[0],...actions.filter((_,i)=>mask[i])];cache.set(key,simulate(C,id,d,route,state));}return cache.get(key);};
  const exact=n<=8, groups=Array.from({length:n+1},()=>({wins:0,total:0,hp:0}));
  if(exact){for(let i=0;i<2**n;i++){const bits=Array.from({length:n},(_,k)=>(i>>k)&1),k=bits.reduce((a,b)=>a+b,0),v=evalMask(bits);groups[k].total++;groups[k].wins+=Number(v.won);groups[k].hp+=v.hp;}}
  // Stable sampling independent from actual combat RNG; common random numbers across levels.

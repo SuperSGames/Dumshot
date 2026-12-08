@@ -1,0 +1,26 @@
+"use strict";
+const {loadCore}=require("../stage-core.cjs");
+const {simulate,probabilityCurve}=require("./route-probability.cjs");
+function factory(C,simulate,curve){
+ const cp=x=>JSON.parse(JSON.stringify(x)),ok=(b,m)=>{if(!b)throw Error(m)};
+ const build=s=>({left:s.hands[0].equipped,right:s.hands[1].equipped,leftLevel:s.hands[0].owned[s.hands[0].equipped],rightLevel:s.hands[1].owned[s.hands[1].equipped],skills:cp(s.skills)});
+ const key=b=>JSON.stringify([b.left,b.right,b.leftLevel,b.rightLevel,Object.entries(b.skills||{}).filter(x=>x[1]>0).sort()]);
+ function node(id,seed){ok(typeof id==="string"&&/^[1-9]\d*-[0-4]$/.test(id),"invalid ID");const [d,l]=id.split("-").map(Number);ok(d<=1000&&C.lanes(seed,d).includes(l),"stage absent on map seed");return C.node(seed,d,l);}
+ function plan(id,seed,mode){const t=node(id,seed),path=[];for(let ch=1;ch<=t.chapter;ch++){const normal=Array.from({length:9},(_,i)=>(ch-1)*10+i+1).flatMap(d=>C.lanes(seed,d).map(l=>C.node(seed,d,l))).filter(n=>n.id!==id);if(mode==="all")path.push(...normal.map(n=>n.id));if(mode==="select")path.push(...normal.sort((a,b)=>a.tier-b.tier||b.coins-a.coins||a.id.localeCompare(b.id)).slice(0,Math.ceil(normal.length*.25)).map(n=>n.id));if(ch<t.chapter)path.push(ch*10+"-2");}return path;}
+ function resolve(id,cfg={},mode="manual",policy="save"){
+  const seed=cfg.mapSeed??42,shopSeed=cfg.shopSeed??42;ok(Number.isInteger(seed)&&seed>=0&&seed<=2147483647&&Number.isInteger(shopSeed)&&shopSeed>=0&&shopSeed<=2147483647,"invalid seed");const t=node(id,seed),path=mode==="manual"?(cfg.path??plan(id,seed,"boss")):plan(id,seed,mode),orders=cfg.purchases??[];
+  ok(Array.isArray(path)&&path.length<=5000&&new Set(path).size===path.length&&!path.includes(id),"invalid path");ok(Array.isArray(orders)&&orders.length<=500,"invalid purchases");if(mode==="manual")for(const o of orders)ok(o&&path.includes(o.after)&&["skill","weapon","equip"].includes(o.kind)&&(o.kind==="skill"||[0,1].includes(o.side)),"invalid order");
+  const s=C.blank();s.seed=seed;let n=shopSeed>>>0;const rng=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};const ledger=[],missing=[];let conditional=false;
+  for(const sid of path){const q=node(sid,seed);ok(q.chapter<=t.chapter&&!(q.checkpoint&&q.chapter===t.chapter),"path beyond target");const d=C.stageData[sid];if(!d){missing.push(sid);if(mode==="manual")throw Error("missing certified stage "+sid);continue;}if(!C.regionUnlocked(s,q.chapter)){missing.push(sid);continue;}const g=C.start(s,"stage",q);ok(g,"uncertified stage "+sid);let i=0,over=0;for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))over++;}ok(g.result==="won"&&!over&&!g.escaped&&g.kills===d.spawns.length,"predecessor answer failed "+sid);
+   const before=s.coins,reward=C.stageReward(s,q);ok(C.finish(s,g,true),"settlement failed");C.offers(s,rng);const e={stage:sid,before,killCoins:g.earned,clearCoins:reward.coins,offers:[...s.shop.offers],discount:cp(s.discount),purchases:[]};
+   function buy(o){const old=s.coins;let yes;if(o.kind==="skill"){ok(C.skills.some(x=>x.id===o.id),"unknown skill");yes=C.buySkill(s,o.id);conditional=true;}else if(o.kind==="weapon"){ok(C.weapons.some(x=>x.id===o.id),"unknown weapon");yes=C.buyWeapon(s,o.side,o.id);}else yes=C.equip(s,o.side,o.id);ok(yes,"unavailable/unaffordable "+sid+" "+o.kind+" "+o.id+" / coins "+old);e.purchases.push({...o,price:old-s.coins});}
+   if(mode==="manual")for(const o of orders.filter(o=>o.after===sid))buy(o);else{if(policy==="skill"||policy==="mixed")for(const k of ["speed","power","rapid","multi","armor","health","regen","crit"]){if(s.shop.offers.includes(k)&&!s.shop.sold.includes(k)&&C.skillPrice(s,k)<=s.coins){buy({kind:"skill",id:k});if(policy==="mixed")break;}}if(policy==="weapon"||policy==="mixed")for(let j=0;j<40;j++){const z=[0,1].map(side=>({side,id:s.hands[side].equipped,kind:"weapon"})).filter(x=>C.weaponPrice(s,x.side,x.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side)[0];if(!z)break;buy(z);if(policy==="mixed")break;}}
+   e.remaining=s.coins;e.build=build(s);ledger.push(e);s.shop=null;s.discount=null;
+  }
+  ok(C.regionUnlocked(s,t.chapter),"prior boss missing; no progression proof");return {state:s,build:build(s),coins:s.coins,ledger,path,missing,complete:missing.length===0,conditional,mode,policy,shopSeed};
+ }
+ function quote(id,cfg){const {state,...x}=resolve(id,cfg);return x;}
+ function compare(id,cfg,d){const rows=[];for(const mode of ["boss","select","all"])for(const policy of ["save","weapon","skill","mixed"]){try{const q=resolve(id,cfg,mode,policy),{state,...out}=q;rows.push({...out,answer:simulate(C,id,d,d.route,state),idle:simulate(C,id,d,[[0,207,460]],state),curve:curve(C,id,d,100,state).points});}catch(e){rows.push({mode,policy,error:e.message});}}return {rows,scope:"12 sampled first-clear policies; incomplete routes marked; random offers sampled; failed/endless farming excluded"};}
+ return {build,key,plan,resolve,quote,compare};
+}
+module.exports=factory(loadCore(),simulate,probabilityCurve);

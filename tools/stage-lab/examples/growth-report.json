@@ -1,0 +1,3714 @@
+{
+  "id": "1-1",
+  "fingerprint": "1247b598",
+  "passed": false,
+  "qualityPassed": false,
+  "baseline": {
+    "hands": [
+      {
+        "owned": {
+          "pistol": 2
+        },
+        "equipped": "pistol"
+      },
+      {
+        "owned": {
+          "pistol": 1
+        },
+        "equipped": "pistol"
+      }
+    ],
+    "skills": {}
+  },
+  "candidateCount": 38,
+  "successfulCandidates": 15,
+  "idleClear": true,
+  "warnings": [
+    "CENTER_IDLE_CLEAR"
+  ],
+  "solution": {
+    "name": "authored",
+    "won": true,
+    "result": "won",
+    "kills": 12,
+    "escaped": 0,
+    "hp": 100,
+    "maxHp": 100,
+    "minHp": 100,
+    "minHpPercent": 100,
+    "damage": 0,
+    "movement": 811.959,
+    "playerOverlap": 0,
+    "enemyOverlap": 0,
+    "peak": 2,
+    "ticks": 1800,
+    "threats": {
+      "launched": 0,
+      "hit": 0,
+      "blocked": 0,
+      "expired": 0,
+      "offscreen": 0,
+      "minClearance": null
+    },
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        30,
+        310,
+        610
+      ],
+      [
+        390,
+        100,
+        610
+      ],
+      [
+        750,
+        310,
+        610
+      ],
+      [
+        1110,
+        100,
+        610
+      ]
+    ]
+  },
+  "robustness": [
+    {
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "hp": 100,
+      "maxHp": 100,
+      "minHp": 100,
+      "minHpPercent": 100,
+      "damage": 0,
+      "movement": 820.444,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800,
+      "threats": {
+        "launched": 0,
+        "hit": 0,
+        "blocked": 0,
+        "expired": 0,
+        "offscreen": 0,
+        "minClearance": null
+      }
+    },
+    {
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "hp": 100,
+      "maxHp": 100,
+      "minHp": 100,
+      "minHpPercent": 100,
+      "damage": 0,
+      "movement": 820.444,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800,
+      "threats": {
+        "launched": 0,
+        "hit": 0,
+        "blocked": 0,
+        "expired": 0,
+        "offscreen": 0,
+        "minClearance": null
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "idle",
+      "minHp": 100,
+      "kills": 12,
+      "ticks": 1800,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ]
+      ]
+    },
+    {
+      "name": "hold-138-500",
+      "minHp": 100,
+      "kills": 12,
+      "ticks": 1800,
+      "route": [
+        [
+          0,
+          138,
+          500
+        ]
+      ]
+    },
+    {
+      "name": "avoid-340-0",
+      "minHp": 100,
+      "kills": 12,
+      "ticks": 1800,
+      "route": [
+        [
+          0,
+          235,
+          340
+        ]
+      ]
+    }
+  ],
+  "candidateSummary": [
+    {
+      "name": "idle",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 0,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "authored",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 811.959,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "hold-80-350",
+      "won": false,
+      "result": "lost",
+      "kills": 9,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 428.334,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 1270
+    },
+    {
+      "name": "hold-80-500",
+      "won": false,
+      "result": "lost",
+      "kills": 3,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 133.15,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 566
+    },
+    {
+      "name": "hold-80-600",
+      "won": false,
+      "result": "lost",
+      "kills": 2,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 189,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 449
+    },
+    {
+      "name": "hold-138-350",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 129,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "hold-138-500",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 79.756,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "hold-138-600",
+      "won": false,
+      "result": "lost",
+      "kills": 3,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 156,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 522
+    },
+    {
+      "name": "hold-276-350",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 129,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "hold-276-500",
+      "won": false,
+      "result": "lost",
+      "kills": 6,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 79.756,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 929
+    },
+    {
+      "name": "hold-276-600",
+      "won": false,
+      "result": "lost",
+      "kills": 5,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 156,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 803
+    },
+    {
+      "name": "hold-334-350",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 297,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "hold-334-500",
+      "won": false,
+      "result": "lost",
+      "kills": 5,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 133.15,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 856
+    },
+    {
+      "name": "hold-334-600",
+      "won": false,
+      "result": "lost",
+      "kills": 5,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 189,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 755
+    },
+    {
+      "name": "sweep-380-120-false",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 3590.728,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "sweep-380-120-true",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 3590.728,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "sweep-380-240-false",
+      "won": false,
+      "result": "lost",
+      "kills": 11,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1868.728,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1763
+    },
+    {
+      "name": "sweep-380-240-true",
+      "won": false,
+      "result": "lost",
+      "kills": 7,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1130.728,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 1043
+    },
+    {
+      "name": "sweep-380-360-false",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1130.728,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "sweep-380-360-true",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1130.728,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "sweep-480-120-false",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 3568.615,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "sweep-480-120-true",
+      "won": false,
+      "result": "lost",
+      "kills": 7,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1966.615,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 1000
+    },
+    {
+      "name": "sweep-480-240-false",
+      "won": false,
+      "result": "lost",
+      "kills": 4,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 616.615,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 676
+    },
+    {
+      "name": "sweep-480-240-true",
+      "won": false,
+      "result": "lost",
+      "kills": 6,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 886.615,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 968
+    },
+    {
+      "name": "sweep-480-360-false",
+      "won": false,
+      "result": "lost",
+      "kills": 4,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 370.615,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 664
+    },
+    {
+      "name": "sweep-480-360-true",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1108.615,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "sweep-590-120-false",
+      "won": false,
+      "result": "lost",
+      "kills": 3,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1162.966,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 597
+    },
+    {
+      "name": "sweep-590-120-true",
+      "won": false,
+      "result": "lost",
+      "kills": 3,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1162.966,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 566
+    },
+    {
+      "name": "sweep-590-240-false",
+      "won": false,
+      "result": "lost",
+      "kills": 3,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 670.966,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 588
+    },
+    {
+      "name": "sweep-590-240-true",
+      "won": false,
+      "result": "lost",
+      "kills": 5,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 916.966,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 808
+    },
+    {
+      "name": "sweep-590-360-false",
+      "won": false,
+      "result": "lost",
+      "kills": 2,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 424.966,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 510
+    },
+    {
+      "name": "sweep-590-360-true",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 1162.966,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "avoid-340-0",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 123,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "avoid-340-1",
+      "won": true,
+      "result": "won",
+      "kills": 12,
+      "escaped": 0,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 123,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 2,
+      "ticks": 1800
+    },
+    {
+      "name": "avoid-460-0",
+      "won": false,
+      "result": "lost",
+      "kills": 7,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 27,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 1032
+    },
+    {
+      "name": "avoid-460-1",
+      "won": false,
+      "result": "lost",
+      "kills": 7,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 27,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 1032
+    },
+    {
+      "name": "avoid-570-0",
+      "won": false,
+      "result": "lost",
+      "kills": 6,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 113.508,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 913
+    },
+    {
+      "name": "avoid-570-1",
+      "won": false,
+      "result": "lost",
+      "kills": 6,
+      "escaped": 1,
+      "minHp": 100,
+      "damage": 0,
+      "movement": 113.508,
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "peak": 3,
+      "ticks": 913
+    }
+  ],
+  "failureSummary": [
+    {
+      "name": "idle",
+      "result": "won",
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "kills": 12
+    },
+    {
+      "name": "authored",
+      "result": "won",
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "kills": 12
+    },
+    {
+      "name": "hold-80-350",
+      "result": "lost",
+      "playerOverlap": 0,
+      "enemyOverlap": 0,
+      "kills": 9
+    }
+  ],
+  "probability": null,
+  "economy": {
+    "primary": {
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 2,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 21,
+      "ledger": [
+        {
+          "stage": "1-2",
+          "before": 0,
+          "killCoins": 28,
+          "clearCoins": 48,
+          "offers": [
+            "speed",
+            "power",
+            "multi"
+          ],
+          "discount": {
+            "kind": "skill",
+            "amount": 0.2
+          },
+          "purchases": [
+            {
+              "after": "1-2",
+              "kind": "weapon",
+              "side": 0,
+              "id": "pistol",
+              "price": 55
+            }
+          ],
+          "remaining": 21,
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 2,
+            "rightLevel": 1,
+            "skills": {}
+          }
+        }
+      ]
+    },
+    "minimum": {
+      "id": "1-1",
+      "fingerprint": "1247b598",
+      "passed": true,
+      "qualityPassed": true,
+      "baseline": {
+        "hands": [
+          {
+            "owned": {
+              "pistol": 1
+            },
+            "equipped": "pistol"
+          },
+          {
+            "owned": {
+              "pistol": 1
+            },
+            "equipped": "pistol"
+          }
+        ],
+        "skills": {}
+      },
+      "candidateCount": 38,
+      "successfulCandidates": 3,
+      "idleClear": false,
+      "warnings": [],
+      "solution": {
+        "name": "authored",
+        "won": true,
+        "result": "won",
+        "kills": 12,
+        "escaped": 0,
+        "hp": 100,
+        "maxHp": 100,
+        "minHp": 100,
+        "minHpPercent": 100,
+        "damage": 0,
+        "movement": 811.959,
+        "playerOverlap": 0,
+        "enemyOverlap": 0,
+        "peak": 3,
+        "ticks": 1800,
+        "threats": {
+          "launched": 0,
+          "hit": 0,
+          "blocked": 0,
+          "expired": 0,
+          "offscreen": 0,
+          "minClearance": null
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            310,
+            610
+          ],
+          [
+            390,
+            100,
+            610
+          ],
+          [
+            750,
+            310,
+            610
+          ],
+          [
+            1110,
+            100,
+            610
+          ]
+        ]
+      },
+      "robustness": [
+        {
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "hp": 100,
+          "maxHp": 100,
+          "minHp": 100,
+          "minHpPercent": 100,
+          "damage": 0,
+          "movement": 820.444,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800,
+          "threats": {
+            "launched": 0,
+            "hit": 0,
+            "blocked": 0,
+            "expired": 0,
+            "offscreen": 0,
+            "minClearance": null
+          }
+        },
+        {
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "hp": 100,
+          "maxHp": 100,
+          "minHp": 100,
+          "minHpPercent": 100,
+          "damage": 0,
+          "movement": 820.444,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800,
+          "threats": {
+            "launched": 0,
+            "hit": 0,
+            "blocked": 0,
+            "expired": 0,
+            "offscreen": 0,
+            "minClearance": null
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "sweep-480-360-true",
+          "minHp": 100,
+          "kills": 12,
+          "ticks": 1800,
+          "route": [
+            [
+              0,
+              330,
+              480
+            ],
+            [
+              360,
+              84,
+              480
+            ],
+            [
+              720,
+              330,
+              480
+            ],
+            [
+              1080,
+              84,
+              480
+            ],
+            [
+              1440,
+              330,
+              480
+            ],
+            [
+              1800,
+              84,
+              480
+            ],
+            [
+              2160,
+              330,
+              480
+            ],
+            [
+              2520,
+              84,
+              480
+            ],
+            [
+              2880,
+              330,
+              480
+            ],
+            [
+              3240,
+              84,
+              480
+            ],
+            [
+              3600,
+              330,
+              480
+            ],
+            [
+              3960,
+              84,
+              480
+            ],
+            [
+              4320,
+              330,
+              480
+            ]
+          ]
+        },
+        {
+          "name": "sweep-590-360-true",
+          "minHp": 100,
+          "kills": 12,
+          "ticks": 1800,
+          "route": [
+            [
+              0,
+              330,
+              590
+            ],
+            [
+              360,
+              84,
+              590
+            ],
+            [
+              720,
+              330,
+              590
+            ],
+            [
+              1080,
+              84,
+              590
+            ],
+            [
+              1440,
+              330,
+              590
+            ],
+            [
+              1800,
+              84,
+              590
+            ],
+            [
+              2160,
+              330,
+              590
+            ],
+            [
+              2520,
+              84,
+              590
+            ],
+            [
+              2880,
+              330,
+              590
+            ],
+            [
+              3240,
+              84,
+              590
+            ],
+            [
+              3600,
+              330,
+              590
+            ],
+            [
+              3960,
+              84,
+              590
+            ],
+            [
+              4320,
+              330,
+              590
+            ]
+          ]
+        }
+      ],
+      "candidateSummary": [
+        {
+          "name": "idle",
+          "won": false,
+          "result": "lost",
+          "kills": 7,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 0,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1074
+        },
+        {
+          "name": "authored",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 811.959,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800
+        },
+        {
+          "name": "hold-80-350",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 168,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 684
+        },
+        {
+          "name": "hold-80-500",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 566
+        },
+        {
+          "name": "hold-80-600",
+          "won": false,
+          "result": "lost",
+          "kills": 1,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 449
+        },
+        {
+          "name": "hold-138-350",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 751
+        },
+        {
+          "name": "hold-138-500",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 655
+        },
+        {
+          "name": "hold-138-600",
+          "won": false,
+          "result": "lost",
+          "kills": 1,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 522
+        },
+        {
+          "name": "hold-276-350",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1042
+        },
+        {
+          "name": "hold-276-500",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 929
+        },
+        {
+          "name": "hold-276-600",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 803
+        },
+        {
+          "name": "hold-334-350",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 168,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 826
+        },
+        {
+          "name": "hold-334-500",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 856
+        },
+        {
+          "name": "hold-334-600",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 755
+        },
+        {
+          "name": "sweep-380-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 2114.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1079
+        },
+        {
+          "name": "sweep-380-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1457.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 747
+        },
+        {
+          "name": "sweep-380-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1130.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1069
+        },
+        {
+          "name": "sweep-380-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 7,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1130.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1043
+        },
+        {
+          "name": "sweep-380-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 464.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 744
+        },
+        {
+          "name": "sweep-380-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 392.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 719
+        },
+        {
+          "name": "sweep-480-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1354.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 715
+        },
+        {
+          "name": "sweep-480-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1354.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 692
+        },
+        {
+          "name": "sweep-480-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 676
+        },
+        {
+          "name": "sweep-480-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 681
+        },
+        {
+          "name": "sweep-480-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 370.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 664
+        },
+        {
+          "name": "sweep-480-360-true",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1108.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 1800
+        },
+        {
+          "name": "sweep-590-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 597
+        },
+        {
+          "name": "sweep-590-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 566
+        },
+        {
+          "name": "sweep-590-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 652.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 556
+        },
+        {
+          "name": "sweep-590-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 619.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 545
+        },
+        {
+          "name": "sweep-590-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 1,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 424.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 489
+        },
+        {
+          "name": "sweep-590-360-true",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800
+        },
+        {
+          "name": "avoid-340-0",
+          "won": false,
+          "result": "lost",
+          "kills": 7,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1093
+        },
+        {
+          "name": "avoid-340-1",
+          "won": false,
+          "result": "lost",
+          "kills": 7,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1093
+        },
+        {
+          "name": "avoid-460-0",
+          "won": false,
+          "result": "lost",
+          "kills": 7,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1032
+        },
+        {
+          "name": "avoid-460-1",
+          "won": false,
+          "result": "lost",
+          "kills": 7,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1032
+        },
+        {
+          "name": "avoid-570-0",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 785
+        },
+        {
+          "name": "avoid-570-1",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 785
+        }
+      ],
+      "failureSummary": [
+        {
+          "name": "idle",
+          "result": "lost",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 7
+        },
+        {
+          "name": "authored",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 12
+        },
+        {
+          "name": "hold-80-350",
+          "result": "lost",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 3
+        }
+      ]
+    },
+    "growth": {
+      "rows": [
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 0,
+          "ledger": [],
+          "path": [],
+          "missing": [],
+          "complete": true,
+          "conditional": false,
+          "mode": "boss",
+          "policy": "save",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": false,
+            "result": "lost",
+            "kills": 7,
+            "escaped": 1,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 15,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1074,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 0,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 0.1,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 0.8,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 2.7,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 6.4,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 12.5,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 21.6,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 34.3,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 51.2,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 72.9,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 0,
+          "ledger": [],
+          "path": [],
+          "missing": [],
+          "complete": true,
+          "conditional": false,
+          "mode": "boss",
+          "policy": "weapon",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": false,
+            "result": "lost",
+            "kills": 7,
+            "escaped": 1,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 15,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1074,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 0,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 0.1,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 0.8,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 2.7,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 6.4,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 12.5,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 21.6,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 34.3,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 51.2,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 72.9,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 0,
+          "ledger": [],
+          "path": [],
+          "missing": [],
+          "complete": true,
+          "conditional": false,
+          "mode": "boss",
+          "policy": "skill",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": false,
+            "result": "lost",
+            "kills": 7,
+            "escaped": 1,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 15,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1074,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 0,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 0.1,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 0.8,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 2.7,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 6.4,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 12.5,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 21.6,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 34.3,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 51.2,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 72.9,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 0,
+          "ledger": [],
+          "path": [],
+          "missing": [],
+          "complete": true,
+          "conditional": false,
+          "mode": "boss",
+          "policy": "mixed",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": false,
+            "result": "lost",
+            "kills": 7,
+            "escaped": 1,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 15,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1074,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 0,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 0.1,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 0.8,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 2.7,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 6.4,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 12.5,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 21.6,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 34.3,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 51.2,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 72.9,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 76,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [],
+              "remaining": 76,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 1,
+                "rightLevel": 1,
+                "skills": {}
+              }
+            }
+          ],
+          "path": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1",
+            "1-2"
+          ],
+          "missing": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1"
+          ],
+          "complete": false,
+          "conditional": false,
+          "mode": "select",
+          "policy": "save",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": false,
+            "result": "lost",
+            "kills": 7,
+            "escaped": 1,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 15,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1074,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 0,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 0.1,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 0.8,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 2.7,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 6.4,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 12.5,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 21.6,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 34.3,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 51.2,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 72.9,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 2,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 21,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [
+                {
+                  "side": 0,
+                  "id": "pistol",
+                  "kind": "weapon",
+                  "price": 55
+                }
+              ],
+              "remaining": 21,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 2,
+                "rightLevel": 1,
+                "skills": {}
+              }
+            }
+          ],
+          "path": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1",
+            "1-2"
+          ],
+          "missing": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1"
+          ],
+          "complete": false,
+          "conditional": false,
+          "mode": "select",
+          "policy": "weapon",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 100,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 31.25,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {
+              "speed": 1,
+              "power": 1
+            }
+          },
+          "coins": 32,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [
+                {
+                  "kind": "skill",
+                  "id": "speed",
+                  "price": 20
+                },
+                {
+                  "kind": "skill",
+                  "id": "power",
+                  "price": 24
+                }
+              ],
+              "remaining": 32,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 1,
+                "rightLevel": 1,
+                "skills": {
+                  "speed": 1,
+                  "power": 1
+                }
+              }
+            }
+          ],
+          "path": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1",
+            "1-2"
+          ],
+          "missing": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1"
+          ],
+          "complete": false,
+          "conditional": true,
+          "mode": "select",
+          "policy": "skill",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.1467706085623,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 100,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 31.25,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 2,
+            "rightLevel": 1,
+            "skills": {
+              "speed": 1
+            }
+          },
+          "coins": 1,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [
+                {
+                  "kind": "skill",
+                  "id": "speed",
+                  "price": 20
+                },
+                {
+                  "side": 0,
+                  "id": "pistol",
+                  "kind": "weapon",
+                  "price": 55
+                }
+              ],
+              "remaining": 1,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 2,
+                "rightLevel": 1,
+                "skills": {
+                  "speed": 1
+                }
+              }
+            }
+          ],
+          "path": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1",
+            "1-2"
+          ],
+          "missing": [
+            "7-0",
+            "7-2",
+            "7-3",
+            "4-3",
+            "3-1"
+          ],
+          "complete": false,
+          "conditional": true,
+          "mode": "select",
+          "policy": "mixed",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.1467706085623,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 100,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 31.25,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 181,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [],
+              "remaining": 76,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 1,
+                "rightLevel": 1,
+                "skills": {}
+              }
+            },
+            {
+              "stage": "1-3",
+              "before": 76,
+              "killCoins": 32,
+              "clearCoins": 73,
+              "offers": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "discount": null,
+              "purchases": [],
+              "remaining": 181,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 1,
+                "rightLevel": 1,
+                "skills": {}
+              }
+            }
+          ],
+          "path": [
+            "1-2",
+            "1-3",
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "missing": [
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "complete": false,
+          "conditional": false,
+          "mode": "all",
+          "policy": "save",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": false,
+            "result": "lost",
+            "kills": 7,
+            "escaped": 1,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 15,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1074,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 0,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 0.1,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 0.8,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 2.7,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 6.4,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 12.5,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 21.6,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 34.3,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 51.2,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 72.9,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 2,
+            "rightLevel": 2,
+            "skills": {}
+          },
+          "coins": 71,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [
+                {
+                  "side": 0,
+                  "id": "pistol",
+                  "kind": "weapon",
+                  "price": 55
+                }
+              ],
+              "remaining": 21,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 2,
+                "rightLevel": 1,
+                "skills": {}
+              }
+            },
+            {
+              "stage": "1-3",
+              "before": 21,
+              "killCoins": 32,
+              "clearCoins": 73,
+              "offers": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "discount": null,
+              "purchases": [
+                {
+                  "side": 1,
+                  "id": "pistol",
+                  "kind": "weapon",
+                  "price": 55
+                }
+              ],
+              "remaining": 71,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 2,
+                "rightLevel": 2,
+                "skills": {}
+              }
+            }
+          ],
+          "path": [
+            "1-2",
+            "1-3",
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "missing": [
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "complete": false,
+          "conditional": false,
+          "mode": "all",
+          "policy": "weapon",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.9587865424476,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 100,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 31.25,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {
+              "speed": 1,
+              "power": 2,
+              "rapid": 1,
+              "health": 1
+            }
+          },
+          "coins": 25,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [
+                {
+                  "kind": "skill",
+                  "id": "speed",
+                  "price": 20
+                },
+                {
+                  "kind": "skill",
+                  "id": "power",
+                  "price": 24
+                }
+              ],
+              "remaining": 32,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 1,
+                "rightLevel": 1,
+                "skills": {
+                  "speed": 1,
+                  "power": 1
+                }
+              }
+            },
+            {
+              "stage": "1-3",
+              "before": 32,
+              "killCoins": 32,
+              "clearCoins": 73,
+              "offers": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "discount": null,
+              "purchases": [
+                {
+                  "kind": "skill",
+                  "id": "power",
+                  "price": 47
+                },
+                {
+                  "kind": "skill",
+                  "id": "rapid",
+                  "price": 35
+                },
+                {
+                  "kind": "skill",
+                  "id": "health",
+                  "price": 30
+                }
+              ],
+              "remaining": 25,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 1,
+                "rightLevel": 1,
+                "skills": {
+                  "speed": 1,
+                  "power": 2,
+                  "rapid": 1,
+                  "health": 1
+                }
+              }
+            }
+          ],
+          "path": [
+            "1-2",
+            "1-3",
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "missing": [
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "complete": false,
+          "conditional": true,
+          "mode": "all",
+          "policy": "skill",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 120,
+            "maxHp": 120,
+            "minHp": 120,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.1467706085623,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 120,
+            "maxHp": 120,
+            "minHp": 120,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 100,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 73.81,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 54.56,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 41.41,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 33.76,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 31.25,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 33.76,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 41.41,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 54.56,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 73.81,
+              "meanEndHp": 120
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 120
+            }
+          ]
+        },
+        {
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 2,
+            "rightLevel": 2,
+            "skills": {
+              "speed": 1,
+              "power": 1
+            }
+          },
+          "coins": 21,
+          "ledger": [
+            {
+              "stage": "1-2",
+              "before": 0,
+              "killCoins": 28,
+              "clearCoins": 48,
+              "offers": [
+                "speed",
+                "power",
+                "multi"
+              ],
+              "discount": {
+                "kind": "skill",
+                "amount": 0.2
+              },
+              "purchases": [
+                {
+                  "kind": "skill",
+                  "id": "speed",
+                  "price": 20
+                },
+                {
+                  "side": 0,
+                  "id": "pistol",
+                  "kind": "weapon",
+                  "price": 55
+                }
+              ],
+              "remaining": 1,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 2,
+                "rightLevel": 1,
+                "skills": {
+                  "speed": 1
+                }
+              }
+            },
+            {
+              "stage": "1-3",
+              "before": 1,
+              "killCoins": 32,
+              "clearCoins": 73,
+              "offers": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "discount": null,
+              "purchases": [
+                {
+                  "kind": "skill",
+                  "id": "power",
+                  "price": 30
+                },
+                {
+                  "side": 1,
+                  "id": "pistol",
+                  "kind": "weapon",
+                  "price": 55
+                }
+              ],
+              "remaining": 21,
+              "build": {
+                "left": "pistol",
+                "right": "pistol",
+                "leftLevel": 2,
+                "rightLevel": 2,
+                "skills": {
+                  "speed": 1,
+                  "power": 1
+                }
+              }
+            }
+          ],
+          "path": [
+            "1-2",
+            "1-3",
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "missing": [
+            "2-1",
+            "2-2",
+            "3-1",
+            "3-3",
+            "3-4",
+            "4-1",
+            "4-3",
+            "5-1",
+            "5-3",
+            "6-0",
+            "6-3",
+            "7-0",
+            "7-2",
+            "7-3",
+            "7-4",
+            "8-3",
+            "8-4",
+            "9-1",
+            "9-2",
+            "9-3"
+          ],
+          "complete": false,
+          "conditional": true,
+          "mode": "all",
+          "policy": "mixed",
+          "shopSeed": 42,
+          "answer": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 811.1467706085623,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "idle": {
+            "won": true,
+            "result": "won",
+            "kills": 12,
+            "escaped": 0,
+            "hp": 100,
+            "maxHp": 100,
+            "minHp": 100,
+            "minHpPercent": 100,
+            "earned": 28,
+            "damage": 0,
+            "movement": 0,
+            "overlaps": 0,
+            "ticks": 1800,
+            "threats": {
+              "launched": 0,
+              "hit": 0,
+              "blocked": 0,
+              "expired": 0,
+              "offscreen": 0,
+              "minClearance": null
+            }
+          },
+          "curve": [
+            {
+              "executionPercent": 0,
+              "winPercent": 100,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 10,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 20,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 30,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 40,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 50,
+              "winPercent": 31.25,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 60,
+              "winPercent": 33.76,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 70,
+              "winPercent": 41.41,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 80,
+              "winPercent": 54.56,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 90,
+              "winPercent": 73.81,
+              "meanEndHp": 100
+            },
+            {
+              "executionPercent": 100,
+              "winPercent": 100,
+              "meanEndHp": 100
+            }
+          ]
+        }
+      ],
+      "scope": "12 sampled first-clear policies; incomplete routes marked; random offers sampled; failed/endless farming excluded"
+    }
+  },
+  "strictWarnings": [
+    "CENTER_IDLE_CLEAR",
+    "IDLE_CLEAR",
+    "SIMPLE_ROUTE_WIN_RATE",
+    "UPGRADED_IDLE_CLEAR",
+    "GROWTH_COVERAGE_INCOMPLETE"
+  ],
+  "simpleWinRate": 0.3870967741935484,
+  "status": "FAILED"
+}
