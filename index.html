@@ -430,14 +430,16 @@
   function launchHostile(g,b){b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
   function endHostile(g,b,result,x=b.x,y=b.y){if(b.ended)return;b.ended=true;b.life=0;g.threats[result]=(g.threats[result]||0)+1;if(g.trace)g.trace.push({event:result,tick:g.tick,id:b.id,source:b.source,x,y,minClearance:Number.isFinite(b.minClearance)?b.minClearance:null,closestTick:b.closestTick??null});}
   const turretModes={gun_turret:["aimed","fan","radial","cross","spiral","sweep"],dual_gun_turret:["aimed","fan","cross"],fortified_gun_turret:["aimed","fan","radial","cross","spiral","sweep"],toxic_turret:["fan"],flame_turret:["cone"],electric_coil:["pulse"],rocket_turret:["homing"],saw_turret:["melee"],flail_turret:["melee"]};
-  function zoneHit(g,t,q,kind,angle){const dx=g.x-q.x,dy=g.y-q.y,d=Math.hypot(dx,dy),delta=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle)));
+  function zoneGeometry(g,t,q,kind,angle,x,y){const dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy),delta=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle)));
     const reach=Math.min(t.range,kind==="melee"?t.kind==="saw_turret"?85:125:kind==="pulse"?180:200);
     const hit=d<=reach+12&&(kind!=="cone"&&t.kind!=="flail_turret"||delta<=radians(Math.max(20,t.spread)/2)+Math.asin(Math.min(1,12/Math.max(d,12))));
     // Ignore own base by starting just beyond it. Other walls provide cover.
-    const a=Math.atan2(dy,dx),ux=Math.cos(a),uy=Math.sin(a),m=34.7/Math.max(Math.abs(ux),Math.abs(uy)),blocked=d>m&&wallHit(g,q.x+ux*m,q.y+uy*m,g.x,g.y)!==Infinity;
-    const applied=hit&&!blocked;g.threats.zoneAttacks=(g.threats.zoneAttacks||0)+1;
+    const a=Math.atan2(dy,dx),ux=Math.cos(a),uy=Math.sin(a),m=34.7/Math.max(Math.abs(ux),Math.abs(uy)),blocked=d>m&&wallHit(g,q.x+ux*m,q.y+uy*m,x,y)!==Infinity;
+    return {hit:hit&&!blocked,blocked,reach,clearance:d-reach-12};
+  }
+  function zoneHit(g,t,q,kind,angle){const {hit:applied,blocked,reach,clearance}=zoneGeometry(g,t,q,kind,angle,g.x,g.y);g.threats.zoneAttacks=(g.threats.zoneAttacks||0)+1;
     if(applied){g.hp-=t.damage*g.stats.armor;hurtFX(g);g.threats.zoneHits=(g.threats.zoneHits||0)+1;}
-    if(g.trace)g.trace.push({event:"zone",tick:g.tick,source:t.id,kind,x:q.x,y:q.y,angle:angle*180/Math.PI,range:reach,spread:t.spread,hit:applied,blocked,clearance:d-reach-12});
+    if(g.trace)g.trace.push({event:"zone",tick:g.tick,source:t.id,kind,x:q.x,y:q.y,angle:angle*180/Math.PI,range:reach,spread:t.spread,hit:applied,blocked,clearance});
   }
   function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(g.tick<t.startTick||g.tick>t.endTick||q.y<34.5||q.y>645.5){t.warning=false;t.locked=null;continue;}
     const aim=t.aimMode==="fixed"?radians(t.angle):Math.atan2(g.y-q.y,g.x-q.x);
@@ -547,9 +549,9 @@
     for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y,{size:e.type==="boss"?85:e.type==="tank"?48:36,life:e.type==="boss"?.65:.42});g.kills++;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
     g.escaped+=g.enemies.filter(e=>e.hp>0&&e.y>760).length;g.enemies=g.enemies.filter(e=>e.hp>0&&e.y<=760); // Outpaced enemies leave the battlefield without kill rewards.
     if(g.mode==="endless")endlessAdvance(g);
-    if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition&&g.escaped>0)g.result="lost";else if(elapsed&&g.spawnIndex===g.definition.spawns.length&&g.enemies.length===0&&g.hostile.length===0&&g.turrets.every(t=>g.tick>t.endTick||t.warning===false))g.result=g.kills===g.definition.spawns.length?"won":"lost";
+    if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition&&g.escaped>0)g.result="lost";else if(elapsed&&g.spawnIndex===g.definition.spawns.length&&g.enemies.length===0&&g.hostile.length===0&&g.poison.length===0&&g.turrets.every(t=>g.tick>t.endTick||t.warning===false))g.result=g.kills===g.definition.spawns.length?"won":"lost";
   }
-  return {version,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,TICK,stageData,stageDefinition,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,fingerprint,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,regionUnlocked,frontierRegion,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {version,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,TICK,stageData,stageDefinition,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,regionUnlocked,frontierRegion,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const $=id=>document.getElementById(id), app=$("app"),saveKey="dumshot-v010",read=()=>{try{return C.migrate(JSON.parse(localStorage.getItem(saveKey)))}catch{return C.blank()}},persist=()=>{try{localStorage.setItem(saveKey,JSON.stringify(s))}catch{}};
  let s=read(),screen="home",shopHand=0,mapPage=C.frontierRegion(s),selected=null,g=null,raf=0,last=0,keys=new Set(),drag=false;

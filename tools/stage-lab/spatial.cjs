@@ -25,6 +25,7 @@ function spatialFactory(C,simulate){
    for(let k=0;k<N;k++){let mask=frame.mask[k];const [x,y]=points[k];
     if(!(mask&1)&&rects.some(r=>x+12>r.x&&x-12<r.x+r.w&&y+12>r.y&&y-12<r.y+r.h))mask|=1;
     if(!(mask&2)&&g.enemies.some(z=>Math.hypot(z.x-x,z.y-y)<(z.type==="boss"?36:24)))mask|=2;
+    if(!(mask&8)&&g.trace.some(ev=>{if(ev.event!=="zone")return false;const t=g.turrets.find(q=>q.id===ev.source);return t&&C.zoneGeometry(g,t,{x:ev.x,y:ev.y},ev.kind,ev.angle*Math.PI/180,x,y).hit;}))mask|=8;
     if(!(mask&4)&&segments.some(z=>C.segmentClearance(z.a[0]-x,z.a[1]-y,z.b[0]-x,z.b[1]-y,12+z.r)<=0))mask|=4;
     frame.mask[k]=mask;
    }
@@ -33,7 +34,7 @@ function spatialFactory(C,simulate){
    g.trace=[];prev=new Map(g.hostile.map(q=>[q.id,{a:[q.x,q.y],r:q.radius??2}]));
   }
   if(frame){frame.free=frame.mask.filter(x=>x===0).length;frames.push(frame);}
-  return {grid:{x:X,y:Y,step:32,cols:X.length,rows:Y.length},frames,result:g.result||"timeout",scope:"observed 60Hz projectile/contact/obstacle samples; instantaneous zone attacks and poison are not mapped; counterfactual changes not represented; green is not a guaranteed route"};
+  return {grid:{x:X,y:Y,step:32,cols:X.length,rows:Y.length},frames,result:g.result||"timeout",scope:"observed 60Hz projectile/contact/obstacle/instantaneous zone samples; poison damage over time is not spatial; counterfactual changes not represented; green is not a guaranteed route"};
  }
  function audit(id,d,state,options={}){
   if(d.route.length<2||d.route.length>40)throw Error("spatial audit supports 1..39 decisions");
