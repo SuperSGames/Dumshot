@@ -1,0 +1,208 @@
+{
+  "schema": 2,
+  "id": "2-2",
+  "seed": 42,
+  "attempt": 3,
+  "duration": 35,
+  "tier": 1,
+  "difficulty": 4,
+  "pattern": "pincer",
+  "terrain": "brick",
+  "notes": "",
+  "loadout": {
+    "left": "pistol",
+    "right": "pistol",
+    "leftLevel": 1,
+    "rightLevel": 1,
+    "skills": {}
+  },
+  "criteria": {
+    "minHp": 25,
+    "maxSimpleWinRate": 0.35,
+    "requireMovement": true,
+    "requireAlternative": false
+  },
+  "phases": [
+    {
+      "name": "intro",
+      "start": 0,
+      "end": 7,
+      "intensity": 2,
+      "intent": "observe"
+    },
+    {
+      "name": "teach",
+      "start": 7,
+      "end": 14,
+      "intensity": 4,
+      "intent": "choose-side"
+    },
+    {
+      "name": "pressure",
+      "start": 14,
+      "end": 21,
+      "intensity": 7,
+      "intent": "switch-lane"
+    },
+    {
+      "name": "relief",
+      "start": 21,
+      "end": 28,
+      "intensity": 3,
+      "intent": "recover"
+    },
+    {
+      "name": "finale",
+      "start": 28,
+      "end": 35,
+      "intensity": 9,
+      "intent": "combine"
+    }
+  ],
+  "waves": [
+    {
+      "tick": 90,
+      "formation": "pincer",
+      "type": "walker",
+      "count": 3,
+      "spacing": 20,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "observe"
+    },
+    {
+      "tick": 347,
+      "formation": "vee",
+      "type": "animal",
+      "count": 3,
+      "spacing": 20,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "observe"
+    },
+    {
+      "tick": 604,
+      "formation": "pincer",
+      "type": "walker",
+      "count": 4,
+      "spacing": 20,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "choose-side"
+    },
+    {
+      "tick": 861,
+      "formation": "vee",
+      "type": "walker",
+      "count": 4,
+      "spacing": 20,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "switch-lane"
+    },
+    {
+      "tick": 1119,
+      "formation": "vee",
+      "type": "walker",
+      "count": 6,
+      "spacing": 20,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "switch-lane"
+    },
+    {
+      "tick": 1376,
+      "formation": "pincer",
+      "type": "tank",
+      "count": 4,
+      "spacing": 20,
+      "side": "both",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "recover"
+    },
+    {
+      "tick": 1633,
+      "formation": "vee",
+      "type": "animal",
+      "count": 5,
+      "spacing": 20,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "recover"
+    },
+    {
+      "tick": 1890,
+      "formation": "vee",
+      "type": "walker",
+      "count": 5,
+      "spacing": 20,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "intent": "combine"
+    }
+  ],
+  "obstacles": [
+    {
+      "col": 4,
+      "row": -11,
+      "kind": "broken_wall"
+    },
+    {
+      "col": 0,
+      "row": -13,
+      "kind": "barrel"
+    },
+    {
+      "col": 4,
+      "row": -15,
+      "kind": "concrete_barrier_wide"
+    },
+    {
+      "col": 0,
+      "row": -18,
+      "kind": "crate"
+    },
+    {
+      "col": 4,
+      "row": -20,
+      "kind": "concrete_barrier_wide"
+    },
+    {
+      "col": 0,
+      "row": -22,
+      "kind": "crate"
+    }
+  ],
+  "turrets": [],
+  "route": [
+    [
+      0,
+      207,
+      460
+    ]
+  ],
+  "terrainSegments": [
+    {
+      "start": 0,
+      "end": 35,
+      "kind": "brick"
+    }
+  ],
+  "revision": 1
+}
