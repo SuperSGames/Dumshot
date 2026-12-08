@@ -4,6 +4,7 @@ const {verifyStage}=require("../verify-stages.cjs");
 const {probabilityCurve}=require("./route-probability.cjs");
 const economy=require("./economy.cjs");
 const precision=require("./precision.cjs");
+const spatial=require("./spatial.cjs");
 function labFactory(C,verifyStage){
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
@@ -49,15 +50,22 @@ function newDraft(input={}){
  const flip=rng2()<.5,first=flip?310:100,second=flip?100:310;
  // This route is established before any combat placement and is invariant across retry attempts.
  d.route=[[0,207,460]];
- for(let i=0;i<count;i++){const x=i%2?second:first,y=d.pattern==="gauntlet"&&i%2?625:610;d.route.push([30+i*360,x,y]);}
- d.answerPlan={version:1,method:"route-first",actions:d.route.slice(1).map(([tick,x,y],i)=>({tick,x,y,intent:i?"switch interception lane":"move to rear interception lane"}))};
+ const style=input.routeStyle??"intercept";
+ fail(["intercept","depth-shift","three-lane","diagonal","custom"].includes(style),"route style");d.routeStyle=style;
+ if(style==="custom"){fail(Array.isArray(input.authoredRoute)&&input.authoredRoute.length>=2&&input.authoredRoute.length<=20,"custom route required");d.route=copy(input.authoredRoute);fail(JSON.stringify(d.route[0])==="[0,207,460]"&&d.route.every((q,i)=>Array.isArray(q)&&q.length===3&&integer(q[0],0,d.duration*60-180)&&(!i||q[0]-d.route[i-1][0]>=30)&&finite(q[1],45,369)&&finite(q[2],100,650)||i===0&&JSON.stringify(q)==="[0,207,460]"),"custom route bounds");}
+ else for(let i=0;i<count;i++){let x=i%2?second:first,y=d.pattern==="gauntlet"&&i%2?625:610;
+ if(style==="depth-shift")y=[610,500,625,530][i%4];
+ if(style==="three-lane")x=[first,207,second,207][i%4];
+ if(style==="diagonal"){x=[first,second,first,second][i%4];y=[600,495,565,625][i%4];}
+ d.route.push([30+i*360,x,y]);}
+ d.answerPlan={version:1,method:"route-first",actions:d.route.slice(1).map(([tick,x,y],i)=>({tick,x,y,intent:i?"move to authored tactical target":"first authored tactical target"}))};
  const p=Number(input.targetExecution??50),target=Number(input.targetWin??50),tol=Number(input.targetTolerance??25);
  fail(integer(p,0,100)&&p%10===0&&finite(target,0,100)&&finite(tol,0,100),"probability target");
  d.criteria.targetEnabled=input.targetEnabled===true;d.criteria.targetExecution=p;d.criteria.targetWin=target;d.criteria.targetTolerance=tol;
  const frontCount=Math.min(3,Math.max(0,Math.floor((d.difficulty-1)/2))),pair=d.difficulty>=1?2:1;
  function wave(t,type,x,y,n=1,step=0,spacing=30){d.waves.push({tick:t,formation:"line",type,count:n,spacing,side:y>=680?"rear":"front",motion:"chase",attack:"native",offset:0,anchorX:x,anchorY:y,stepX:step,stepY:0,intent:y>=680?"intercept-before-escape":"front-pressure"});}
  // Two rear tanks pressure each predetermined movement window; front waves are configurable.
- for(let i=0;i<count;i++){const [t,x,y]=d.route[i+1],attack=t+120;
+ for(let i=0;i<d.route.length-1;i++){const [t,x,y]=d.route[i+1],attack=t+120;
   wave(attack,"tank",x-30,680,pair,30,30);
   for(let j=0;j<frontCount;j++)wave(attack-65+j*20,j===2?"runner":"walker",132+j*75,-16);
  }
@@ -163,6 +171,7 @@ function refineDraft(d,budget=36){
  // Never imply approval: this is a repair suggestion, full economy/quality verification remains required.
  return {before:before.row,best:{draft:x,change:best.candidate.row.change,screen:best.candidate.row,flags:best.flags,precision:best.audit,minimumPrecision:best.low},examined,history,routePreserved:JSON.stringify(x.route)===route&&JSON.stringify(x.answerPlan)===plan,status:"REPAIR_PREVIEW_ONLY"};
 }
+function spatialAudit(d,radius=48){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const st=proven(d).state;return {atlas:spatial.atlas(d.id,b.definition,st),alternatives:spatial.audit(d.id,b.definition,st,{radius})};}
 function precisionAudit(d,full=true){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return precision.analyze(d.id,b.definition,proven(d).state,{full});}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -206,6 +215,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
