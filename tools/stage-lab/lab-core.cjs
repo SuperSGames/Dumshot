@@ -8,6 +8,7 @@ const spatial=require("./spatial.cjs");
 const design=require("./design-audit.cjs");
 const experience=require("./experience.cjs");
 const investment=require("./investment.cjs");
+const solver=require("./solver.cjs");
 function labFactory(C,verifyStage){
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
@@ -141,6 +142,7 @@ function compile(d){
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
 function proven(d){const q=economy.resolve(d.id,d.progression??{});fail(economy.key(q.build)===economy.key(d.loadout),"requested loadout does not match coin proof");return q;}
+function solverAudit(d,mode="minimum",level="deep"){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");fail(["minimum","primary"].includes(mode),"invalid solver build");const q=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save"):proven(d);const result=solver.portfolio(d.id,b.definition,q.state,{level});return {...result,mode,build:q.build,coins:q.coins,definitionFingerprint:C.fingerprint(b.definition),version:C.version};}
 function investmentAudit(d,options={}){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");proven(d);const q=economy.resolve(d.id,{...(d.progression??{}),captureShop:true});return investment.analyze(d.id,b.definition,q.lastShop,options);}
 function economyQuote(d){return economy.quote(d.id,d.progression??{});}
 function growthCatalog(){return {weapons:C.weapons,skills:C.skills,skillCap:C.cap,policy:copy(C.economyPolicy)};}
@@ -283,10 +285,10 @@ function assess(d){
  return {...v,qualityPassed,probability,precision:precise,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
-function replay(d,route){
+function replay(d,route,mode="primary"){
  const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
  const rr=route||d.route;fail(rr.length>0&&rr.length<=2000&&rr.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>rr[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"invalid replay route");
- const g=C.verificationStart(proven(d).state,d.id,built.definition),frames=[{t:0,hp:g.hp,player:[g.x,g.y],enemies:[],shots:[],hostile:[],obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:0,escaped:0}];let i=0;g.trace=[];
+ fail(["primary","minimum"].includes(mode),"invalid replay build");const state=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;const g=C.verificationStart(state,d.id,built.definition),frames=[{t:0,hp:g.hp,player:[g.x,g.y],enemies:[],shots:[],hostile:[],obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:0,escaped:0}];let i=0;g.trace=[];
  for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<rr.length&&rr[i+1][0]<=g.tick)i++;g.targetX=rr[i][1];g.targetY=rr[i][2];C.step(g,C.TICK);if(g.tick%6===0||g.result)frames.push({t:g.tick,hp:g.hp,player:[g.x,g.y],enemies:g.enemies.map(e=>[e.x,e.y,e.type,e.hp]),shots:g.shots.map(b=>[b.x,b.y]),hostile:g.hostile.map(b=>[b.x,b.y,b.radius??2,b.id]),turrets:g.turrets.map(t=>({...C.turretCenter(g,t),kind:t.kind,angle:t.heading,locked:t.locked,warning:t.warning,range:t.range,fireTick:t.fireTick})),obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:g.kills,escaped:g.escaped});}
  return {result:g.result||"timeout",frames,trace:g.trace,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
 }
@@ -305,6 +307,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

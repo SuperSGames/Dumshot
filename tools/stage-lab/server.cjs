@@ -22,7 +22,8 @@ function dispatch(endpoint,p){
  if(endpoint==="policysave")return savePolicy(p.policy);
  if(endpoint==="compile")return L.compile(p.draft);
  if(endpoint==="verify"){const report=L.assess(p.draft),dupes=duplicates(p.draft),similar=L.similarities(p.draft,list().flatMap(n=>{try{const d=read(n);L.compile(d);return [d];}catch{return [];}})),near=similar.filter(q=>q.score>=.85);return {...report,similar,duplicates:[...dupes,...near.map(q=>"유사 공략 "+q.id+" "+Math.round(q.score*100)+"%")],qualityPassed:report.qualityPassed&&!dupes.length&&!near.length,status:dupes.length||near.length?"DUPLICATE":report.status};}
- if(endpoint==="replay")return L.replay(p.draft,p.route);
+ if(endpoint==="replay")return L.replay(p.draft,p.route,p.mode??"primary");
+ if(endpoint==="solver")return L.solverAudit(p.draft,p.mode??"minimum",p.level??"deep");
  if(endpoint==="curve")return L.curve(p.draft,p.trials??100);
  if(endpoint==="audit")return L.audit(p.draft,p.route);
  if(endpoint==="precision")return L.precisionAudit(p.draft,p.full!==false);
