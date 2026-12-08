@@ -1,0 +1,46 @@
+{
+  "image": "common_ui_source.png",
+  "size": [
+    1448,
+    1086
+  ],
+  "assets": {
+    "button_normal": [
+      15,
+      116,
+      427,
+      138
+    ],
+    "button_pressed": [
+      15,
+      286,
+      427,
+      140
+    ],
+    "popup": [
+      467,
+      17,
+      560,
+      693
+    ],
+    "panel": [
+      1053,
+      142,
+      378,
+      464
+    ],
+    "hud": [
+      15,
+      745,
+      1417,
+      206
+    ],
+    "bar": [
+      49,
+      984,
+      1351,
+      81
+    ]
+  },
+  "note": "Original transparent source sheet; bounds approximate at alpha >30; duplicate small button pair unused. Button color tint only; panel colors preserved."
+}
