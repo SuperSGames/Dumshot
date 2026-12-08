@@ -1,0 +1,33 @@
+"use strict";
+const http=require("node:http"),fs=require("node:fs"),path=require("node:path");
+const L=require("./lab-core.cjs");
+const root=path.resolve(__dirname,"../.."),draftDir=path.join(__dirname,"drafts");
+const catalog=()=>Object.fromEntries(["TYPES","FORMATIONS","MOTIONS","TURRETS","FIRE","THEMES","PATTERNS","OBSTACLES","LIMITS"].map(k=>[k,L[k]]));
+function list(){if(!fs.existsSync(draftDir))return [];return fs.readdirSync(draftDir).filter(n=>/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.json$/.test(n)).sort();}
+function fileName(n){if(typeof n!=="string"||!/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.json$/.test(n))throw Error("invalid draft filename");return path.join(draftDir,n);}
+function read(n){return JSON.parse(fs.readFileSync(fileName(n),"utf8"));}
+function save(d){L.compile(d);if(!Number.isInteger(d.revision)||d.revision<1||d.revision>9999)throw Error("invalid revision");fs.mkdirSync(draftDir,{recursive:true});const n=d.id+"-r"+d.revision+".json";fs.writeFileSync(fileName(n),JSON.stringify(d,null,2)+"\n",{flag:"wx"});return {name:n};}
+function duplicates(d){const s=L.signature(d),out=[];for(const n of list()){try{const other=read(n);if(other.id!==d.id&&L.signature(other)===s)out.push(n);}catch{}}return out;}
+function dispatch(endpoint,p){
+ if(endpoint==="catalog")return catalog();
+ if(endpoint==="list")return list();
+ if(endpoint==="load")return read(p.name);
+ if(endpoint==="save")return save(p.draft);
+ if(endpoint==="generate")return L.newDraft(p);
+ if(endpoint==="compile")return L.compile(p.draft);
+ if(endpoint==="verify"){const report=L.assess(p.draft),dupes=duplicates(p.draft);return {...report,duplicates:dupes,qualityPassed:report.qualityPassed&&!dupes.length,status:dupes.length?"DUPLICATE":report.status};}
+ if(endpoint==="replay")return L.replay(p.draft,p.route);
+ if(endpoint==="search")return L.search(p.settings,p.attempts);
+ throw Error("unknown endpoint");
+}
+const staticFiles=new Map([["/","index.html"],["/app.js","app.js"],["/style.css","style.css"]]);
+const assets=new Set(["/assets/obstacles/obstacles_1x1_3x3.png","/assets/obstacles/obstacles_2x1_3x2.png","/assets/obstacles/attack_turrets_3x3.png","/assets/terrain/dumshot_terrain_72_runtime.png"]);
+function respond(res,status,data){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(JSON.stringify(data));}
+function handler(req,res){const host=String(req.headers.host||"");if(!/^(localhost|127\.0\.0\.1)(:[0-9]+)?$/.test(host))return respond(res,403,{error:"local only"});const u=new URL(req.url,"http://localhost");if(req.method==="GET"&&(staticFiles.has(u.pathname)||assets.has(u.pathname))){const f=staticFiles.has(u.pathname)?path.join(__dirname,staticFiles.get(u.pathname)):path.join(root,u.pathname.slice(1));try{const b=fs.readFileSync(f),ext=path.extname(f);res.writeHead(200,{"Content-Type":{".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png"}[ext],"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(b);}catch{respond(res,404,{error:"file missing"});}return;}
+ if(req.method!=="POST"||!/^\/api\/[a-z]+$/.test(u.pathname))return respond(res,404,{error:"not found"});
+ if(req.headers.origin&&req.headers.origin!=="http://"+host)return respond(res,403,{error:"same origin only"});
+ if(!String(req.headers["content-type"]||"").startsWith("application/json"))return respond(res,415,{error:"JSON required"});
+ let body="",tooLarge=false;req.setEncoding("utf8");req.on("data",s=>{if(tooLarge)return;body+=s;if(Buffer.byteLength(body)>1024*1024){tooLarge=true;respond(res,413,{error:"body too large"});}});req.on("end",()=>{if(tooLarge)return;try{respond(res,200,dispatch(u.pathname.slice(5),JSON.parse(body||"{}")));}catch(e){respond(res,400,{error:e.message});}});
+}
+if(require.main===module){const port=Number(process.argv[2]||8787);if(!Number.isInteger(port)||port<1024||port>65535)throw Error("invalid port");http.createServer(handler).listen(port,"127.0.0.1",()=>console.log("Dumshot Stage Lab: http://127.0.0.1:"+port));}
+module.exports={dispatch,handler};
