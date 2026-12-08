@@ -8,12 +8,18 @@ function fileName(n){if(typeof n!=="string"||!/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.
 function read(n){return JSON.parse(fs.readFileSync(fileName(n),"utf8"));}
 function save(d){L.compile(d);if(!Number.isInteger(d.revision)||d.revision<1||d.revision>9999)throw Error("invalid revision");fs.mkdirSync(draftDir,{recursive:true});const n=d.id+"-r"+d.revision+".json";fs.writeFileSync(fileName(n),JSON.stringify(d,null,2)+"\n",{flag:"wx"});return {name:n};}
 function duplicates(d){const s=L.signature(d),out=[];for(const n of list()){try{const other=read(n);if(other.id!==d.id&&L.signature(other)===s)out.push(n);}catch{}}return out;}
+const policyFile=path.join(draftDir,"economy-policy.json");
+function getPolicy(){return fs.existsSync(policyFile)?L.policyPreview(JSON.parse(fs.readFileSync(policyFile,"utf8"))).policy:L.growthCatalog().policy;}
+function savePolicy(policy){const p=L.policyPreview(policy).policy;fs.mkdirSync(draftDir,{recursive:true});const tmp=policyFile+".tmp";fs.writeFileSync(tmp,JSON.stringify(p,null,2)+"\n");fs.renameSync(tmp,policyFile);return p;}
+function settingsWithPolicy(p){return {...p,progression:{...(p.progression??{}),policy:p.progression?.policy??getPolicy()}};}
 function dispatch(endpoint,p){
  if(endpoint==="catalog")return catalog();
  if(endpoint==="list")return list();
  if(endpoint==="load")return read(p.name);
  if(endpoint==="save")return save(p.draft);
- if(endpoint==="generate")return L.newDraft(p);
+ if(endpoint==="generate")return L.newDraft(settingsWithPolicy(p));
+ if(endpoint==="policyget")return getPolicy();
+ if(endpoint==="policysave")return savePolicy(p.policy);
  if(endpoint==="compile")return L.compile(p.draft);
  if(endpoint==="verify"){const report=L.assess(p.draft),dupes=duplicates(p.draft);return {...report,duplicates:dupes,qualityPassed:report.qualityPassed&&!dupes.length,status:dupes.length?"DUPLICATE":report.status};}
  if(endpoint==="replay")return L.replay(p.draft,p.route);
@@ -24,7 +30,7 @@ function dispatch(endpoint,p){
  if(endpoint==="growthcatalog")return L.growthCatalog();
  if(endpoint==="policypreview")return L.policyPreview(p.policy);
  if(endpoint==="endlesstest")return L.endlessTest(p.policy,p.runs);
- if(endpoint==="search")return L.search(p.settings,p.attempts);
+ if(endpoint==="search")return L.search(settingsWithPolicy(p.settings),p.attempts);
  throw Error("unknown endpoint");
 }
 const staticFiles=new Map([["/","index.html"],["/app.js","app.js"],["/style.css","style.css"]]);

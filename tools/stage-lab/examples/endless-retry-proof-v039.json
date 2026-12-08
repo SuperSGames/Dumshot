@@ -1,0 +1,365 @@
+{
+  "policy": {
+    "schema": 1,
+    "priceGrowth": 0.55,
+    "weaponLevelCap": 20,
+    "weaponStats": {
+      "pistol": {
+        "damage": 18,
+        "delay": 0.48,
+        "count": 1,
+        "spread": 0.12,
+        "damageGrowth": 0.28
+      },
+      "shotgun": {
+        "damage": 10,
+        "delay": 0.8,
+        "count": 4,
+        "spread": 0.22,
+        "damageGrowth": 0.28
+      },
+      "rifle": {
+        "damage": 9,
+        "delay": 0.19,
+        "count": 1,
+        "spread": 0.08,
+        "damageGrowth": 0.28
+      }
+    },
+    "skillStats": {
+      "power": 0.15,
+      "rapid": 0.17,
+      "speed": 0.08,
+      "health": 20,
+      "armor": 0.16,
+      "multi": 1,
+      "regen": 0.5,
+      "crit": 0.08
+    },
+    "weaponPrices": {
+      "pistol": 35,
+      "shotgun": 70,
+      "rifle": 80
+    },
+    "skillPrices": {
+      "power": 30,
+      "rapid": 35,
+      "speed": 25,
+      "health": 30,
+      "armor": 35,
+      "multi": 55,
+      "regen": 45,
+      "crit": 40
+    },
+    "stage": {
+      "base": 18,
+      "perDepth": 5,
+      "perTier": 25,
+      "bossMultiplier": 1.45,
+      "killCoins": {
+        "walker": 1,
+        "runner": 1,
+        "tank": 3,
+        "clown": 1,
+        "animal": 1,
+        "boss": 20
+      },
+      "failedKillPercent": 100
+    },
+    "endless": {
+      "checkpointMeters": 10,
+      "revisitPercent": 5,
+      "newPercent": 100,
+      "checkpointBonus": 100,
+      "killCoins": {
+        "walker": 1,
+        "runner": 1,
+        "tank": 3,
+        "clown": 1,
+        "animal": 1,
+        "boss": 20
+      }
+    }
+  },
+  "result": {
+    "rows": [
+      {
+        "result": "test_stop",
+        "seconds": 17,
+        "coins": 114,
+        "kills": 14,
+        "hp": 100,
+        "current": 17,
+        "priorBest": 0,
+        "best": 17,
+        "checkpoint": 10,
+        "next": 20,
+        "remaining": 3,
+        "newArea": true,
+        "bonus": 100,
+        "oldCoins": 0,
+        "newCoins": 14
+      },
+      {
+        "result": "test_stop",
+        "seconds": 12,
+        "coins": 104,
+        "kills": 10,
+        "hp": 100,
+        "current": 22,
+        "priorBest": 17,
+        "best": 22,
+        "checkpoint": 20,
+        "next": 30,
+        "remaining": 8,
+        "newArea": true,
+        "bonus": 100,
+        "oldCoins": 0.3,
+        "newCoins": 4
+      }
+    ],
+    "coins": 218,
+    "record": {
+      "bestTick": 1320,
+      "checkpointTick": 1200,
+      "carry": 30
+    },
+    "model": "actual fixed-tick combat, test controls not human statistics"
+  },
+  "proof": {
+    "build": {
+      "left": "pistol",
+      "right": "pistol",
+      "leftLevel": 2,
+      "rightLevel": 1,
+      "skills": {}
+    },
+    "coins": 59,
+    "ledger": [
+      {
+        "stage": "endless-1",
+        "before": 0,
+        "result": "test_stop",
+        "seconds": 17,
+        "coins": 114,
+        "kills": 14,
+        "hp": 100,
+        "current": 17,
+        "priorBest": 0,
+        "best": 17,
+        "checkpoint": 10,
+        "next": 20,
+        "remaining": 59,
+        "newArea": true,
+        "bonus": 100,
+        "oldCoins": 0,
+        "newCoins": 14,
+        "offers": [
+          "speed",
+          "power",
+          "multi"
+        ],
+        "purchases": [
+          {
+            "after": "endless-1",
+            "kind": "weapon",
+            "side": 0,
+            "id": "pistol",
+            "price": 55
+          }
+        ],
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 2,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      }
+    ],
+    "path": [],
+    "missing": [],
+    "complete": true,
+    "conditional": false,
+    "mode": "manual",
+    "policy": "save",
+    "shopSeed": 42,
+    "policyFingerprint": "74f7ee02",
+    "combat": {
+      "maxHp": 100,
+      "speed": 180,
+      "armor": 1,
+      "regen": 0,
+      "crit": 0,
+      "hands": [
+        {
+          "side": 0,
+          "id": "pistol",
+          "level": 2,
+          "damage": 23.04,
+          "shotsPerSecond": 2.0833333333333335,
+          "count": 1,
+          "spread": 0.12
+        },
+        {
+          "side": 1,
+          "id": "pistol",
+          "level": 1,
+          "damage": 18,
+          "shotsPerSecond": 2.0833333333333335,
+          "count": 1,
+          "spread": 0.12
+        }
+      ]
+    },
+    "prices": {
+      "weapons": [
+        {
+          "side": 0,
+          "id": "pistol",
+          "name": "권총",
+          "owned": 2,
+          "price": 74
+        },
+        {
+          "side": 0,
+          "id": "shotgun",
+          "name": "산탄총",
+          "owned": 0,
+          "price": 70
+        },
+        {
+          "side": 0,
+          "id": "rifle",
+          "name": "기관단총",
+          "owned": 0,
+          "price": 80
+        },
+        {
+          "side": 1,
+          "id": "pistol",
+          "name": "권총",
+          "owned": 1,
+          "price": 55
+        },
+        {
+          "side": 1,
+          "id": "shotgun",
+          "name": "산탄총",
+          "owned": 0,
+          "price": 70
+        },
+        {
+          "side": 1,
+          "id": "rifle",
+          "name": "기관단총",
+          "owned": 0,
+          "price": 80
+        }
+      ],
+      "skills": [
+        {
+          "id": "power",
+          "name": "공격력",
+          "level": 0,
+          "cap": 5,
+          "price": 30
+        },
+        {
+          "id": "rapid",
+          "name": "연사",
+          "level": 0,
+          "cap": 5,
+          "price": 35
+        },
+        {
+          "id": "speed",
+          "name": "이동 속도",
+          "level": 0,
+          "cap": 5,
+          "price": 25
+        },
+        {
+          "id": "health",
+          "name": "체력",
+          "level": 0,
+          "cap": 5,
+          "price": 30
+        },
+        {
+          "id": "armor",
+          "name": "방어력",
+          "level": 0,
+          "cap": 5,
+          "price": 35
+        },
+        {
+          "id": "multi",
+          "name": "추가 탄환",
+          "level": 0,
+          "cap": 5,
+          "price": 55
+        },
+        {
+          "id": "regen",
+          "name": "회복",
+          "level": 0,
+          "cap": 5,
+          "price": 45
+        },
+        {
+          "id": "crit",
+          "name": "치명타",
+          "level": 0,
+          "cap": 5,
+          "price": 40
+        }
+      ]
+    }
+  },
+  "defaultResult": {
+    "rows": [
+      {
+        "result": "lost",
+        "seconds": 75.33333333333333,
+        "coins": 89,
+        "kills": 67,
+        "hp": 0,
+        "current": 75.33333333333333,
+        "priorBest": 0,
+        "best": 75.31666666666666,
+        "checkpoint": 0,
+        "next": 100,
+        "remaining": 24.666666666666668,
+        "newArea": true,
+        "bonus": 0,
+        "oldCoins": 0,
+        "newCoins": 89
+      },
+      {
+        "result": "lost",
+        "seconds": 75.33333333333333,
+        "coins": 4,
+        "kills": 67,
+        "hp": 0,
+        "current": 75.33333333333333,
+        "priorBest": 75.31666666666666,
+        "best": 75.31666666666666,
+        "checkpoint": 0,
+        "next": 100,
+        "remaining": 24.666666666666668,
+        "newArea": true,
+        "bonus": 0,
+        "oldCoins": 4.45,
+        "newCoins": 0
+      }
+    ],
+    "coins": 93,
+    "record": {
+      "bestTick": 4519,
+      "checkpointTick": 0,
+      "carry": 45
+    },
+    "model": "actual fixed-tick combat, test controls not human statistics"
+  }
+}
