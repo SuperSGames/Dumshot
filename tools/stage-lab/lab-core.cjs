@@ -1,6 +1,7 @@
 "use strict";
 const {loadCore}=require("../stage-core.cjs");
 const {verifyStage}=require("../verify-stages.cjs");
+const {probabilityCurve}=require("./route-probability.cjs");
 function labFactory(C,verifyStage){
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
@@ -16,7 +17,7 @@ const finite=(v,a,b)=>typeof v==="number"&&Number.isFinite(v)&&v>=a&&v<=b;
 const integer=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 const copy=o=>JSON.parse(JSON.stringify(o));
 function rng(seed){let n=seed>>>0;return()=>{n=(n+0x6D2B79F5)>>>0;let t=n;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}}
-function newDraft(input={}){
+function legacyDraft(input={}){
  const id=String(input.id??"2-2"),m=/^([1-9]\d*)-([0-4])$/.exec(id);fail(m&&+m[1]<=1000,"스테이지 ID: 1~1000-0~4");
  const seed=Number(input.seed??271828),duration=Number(input.duration??45),difficulty=Number(input.difficulty??3),pattern=String(input.pattern??"mixed"),terrain=String(input.terrain??"brick"),attempt=Number(input.attempt??0);
  fail(integer(seed,0,2147483647)&&integer(duration,20,90)&&integer(difficulty,1,10)&&PATTERNS.includes(pattern)&&THEMES.includes(terrain)&&integer(attempt,0,99),"제작 설정 범위 오류");
@@ -36,6 +37,34 @@ function newDraft(input={}){
  if(d.tier===3)d.waves.push({tick:Math.round((duration-8)*60),formation:"line",type:"boss",count:1,spacing:18,side:"front",motion:"chase",attack:"native",offset:0,intent:"boss"});
  d.waves.sort((a,b)=>a.tick-b.tick);return d;
 }
+function newDraft(input={}){
+ const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
+ d.waves=[];d.obstacles=[];d.turrets=[];
+ const count=Math.max(2,Math.min(8,Math.floor((d.duration-3)/6)));
+ const rng2=rng(d.seed+Number(d.id.split("-")[0])*7919+Number(d.id.split("-")[1])*113);
+ const flip=rng2()<.5,first=flip?310:100,second=flip?100:310;
+ // This route is established before any combat placement and is invariant across retry attempts.
+ d.route=[[0,207,460]];
+ for(let i=0;i<count;i++){const x=i%2?second:first,y=d.pattern==="gauntlet"&&i%2?625:610;d.route.push([30+i*360,x,y]);}
+ d.answerPlan={version:1,method:"route-first",actions:d.route.slice(1).map(([tick,x,y],i)=>({tick,x,y,intent:i?"switch interception lane":"move to rear interception lane"}))};
+ const p=Number(input.targetExecution??50),target=Number(input.targetWin??50),tol=Number(input.targetTolerance??25);
+ fail(integer(p,0,100)&&p%10===0&&finite(target,0,100)&&finite(tol,0,100),"probability target");
+ d.criteria.targetEnabled=input.targetEnabled===true;d.criteria.targetExecution=p;d.criteria.targetWin=target;d.criteria.targetTolerance=tol;
+ const frontCount=Math.min(3,Math.max(0,Math.floor((d.difficulty-1)/2))),pair=d.difficulty>=1?2:1;
+ function wave(t,type,x,y,n=1,step=0,spacing=30){d.waves.push({tick:t,formation:"line",type,count:n,spacing,side:y>=680?"rear":"front",motion:"chase",attack:"native",offset:0,anchorX:x,anchorY:y,stepX:step,stepY:0,intent:y>=680?"intercept-before-escape":"front-pressure"});}
+ // Two rear tanks pressure each predetermined movement window; front waves are configurable.
+ for(let i=0;i<count;i++){const [t,x,y]=d.route[i+1],attack=t+120;
+  wave(attack,"tank",x-30,680,pair,30,30);
+  for(let j=0;j<frontCount;j++)wave(attack-65+j*20,j===2?"runner":"walker",132+j*75,-16);
+ }
+ // Obstacles are placed outside the core movement corridor. Retry variants never modify the answer.
+ const obTypes=d.terrain==="dirt"?["crate","rock"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier"]:["crate","barrel"];
+ d.obstacles=[{col:d.attempt%2?5:0,row:-12,kind:obTypes[0]},{col:d.attempt%2?0:5,row:-18,kind:obTypes[1]}];
+ if(d.tier===3)wave(Math.round((d.duration-4)*60),"boss",207,-16);
+ d.waves.sort((a,b)=>a.tick-b.tick);
+ d.notes="Route-first interception prototype. Threats are generated only after the answer is fixed; new turret/true bullet-dodge mechanics remain unsupported.";
+ return d;
+}
 function compile(d){
  fail(d&&d.schema===2&&/^[1-9]\d*-[0-4]$/.test(d.id)&&+d.id.split("-")[0]<=1000,"draft schema/id");
  fail(integer(d.duration,20,90)&&integer(d.tier,1,3)&&integer(d.difficulty,1,10)&&PATTERNS.includes(d.pattern)&&THEMES.includes(d.terrain),"draft settings");
@@ -47,6 +76,8 @@ function compile(d){
  validateSegments(d.phases,"phases",p=>typeof p.name==="string"&&p.name.length<=80&&typeof p.intent==="string"&&p.intent.length<=240&&integer(p.intensity,1,10));
  validateSegments(d.terrainSegments,"terrain",p=>THEMES.includes(p.kind));
  fail(integer(d.revision,1,9999)&&integer(d.seed,0,2147483647)&&integer(d.attempt,0,99),"revision/seed");
+ fail(d.criteria.requireMovement===true,"무조작 실패 필수: 해제 불가");
+ if(d.criteria.targetEnabled!==undefined)fail(typeof d.criteria.targetEnabled==="boolean"&&integer(d.criteria.targetExecution,0,100)&&d.criteria.targetExecution%10===0&&finite(d.criteria.targetWin,0,100)&&finite(d.criteria.targetTolerance,0,100),"probability target");
  const unsupported=[],occupied=new Set(),obstacles=[];
  function reserve(col,row,w){fail(integer(col,0,5)&&integer(row,-Math.ceil((680+d.duration*32)/69)-2,-1)&&col+w<=6,"grid bounds");for(let x=col;x<col+w;x++){let k=x+","+row;fail(!occupied.has(k),"overlapping object "+k);occupied.add(k);}fail(Array.from({length:6},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length<=4,"corridor narrower than two cells");}
  for(const o of d.obstacles){fail(Object.hasOwn(OBSTACLES,o.kind),"unknown obstacle");let w=OBSTACLES[o.kind];reserve(o.col,o.row,w);obstacles.push([o.col,o.row,w,1,o.kind]);}
@@ -55,7 +86,9 @@ function compile(d){
  const spawns=[];
  function blocked(t,type,x,y){const rr=type==="boss"?24:12;return obstacles.some(([c,row,w,h])=>{const sy=680+row*69+t*32/60;return x+rr>c*69&&x-rr<(c+w)*69&&y+rr>sy&&y-rr<sy+h*69;});}
  for(const w of d.waves){fail(integer(w.tick,1,d.duration*60)&&integer(w.count,1,24)&&integer(w.spacing,1,240)&&TYPES.includes(w.type)&&FORMATIONS.includes(w.formation)&&MOTIONS.includes(w.motion)&&["front","left","right","rear","both"].includes(w.side)&&finite(w.offset,-100,100)&&["native",...FIRE].includes(w.attack),"wave settings");if(w.motion!=="chase")unsupported.push("motion:"+w.motion);if(w.attack!=="native")unsupported.push("attack:"+w.attack);
- for(let i=0;i<w.count;i++){let side=w.side,t=w.tick+i*w.spacing,x=207,y=-16;const n=w.count,frac=n===1?.5:i/(n-1);
+ const fixed=w.anchorX!==undefined&&w.anchorX!==null&&w.anchorX!=="";
+ if(fixed)fail(finite(w.anchorX,-16,430)&&finite(w.anchorY,-16,696)&&finite(w.stepX??0,-100,100)&&finite(w.stepY??0,-100,100),"fixed wave coordinates");
+ for(let i=0;i<w.count;i++){if(fixed){const t=w.tick+i*w.spacing,x=w.anchorX+i*(w.stepX||0),y=w.anchorY+i*(w.stepY||0);fail(t<=d.duration*60&&finite(x,-30,444)&&finite(y,-30,710)&&!blocked(t,w.type,x,y),"fixed spawn out of range or blocked");spawns.push([t,w.type,x,y]);continue;}let side=w.side,t=w.tick+i*w.spacing,x=207,y=-16;const n=w.count,frac=n===1?.5:i/(n-1);
  if(w.formation==="pincer"||side==="both")side=i%2?"left":"right";
  if(w.formation==="rear")side="rear";
  if(side==="front"||side==="rear"){x=w.formation==="line"?207:34+346*frac;y=side==="rear"?696:-16;}
@@ -75,14 +108,18 @@ function compile(d){
  const definition={tier:d.tier,duration:d.duration,spawns,obstacles,route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
+function curve(d,trials=100){const built=compile(d);fail(!built.unsupported.length,"engine unsupported");return probabilityCurve(C,d.id,built.definition,trials);}
 function assess(d){
  const built=compile(d);if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
  const v=verifyStage(C,d.id,built.definition);
+ const answerMatches=d.answerPlan?.method==="route-first"&&JSON.stringify(d.answerPlan.actions.map(a=>[a.tick,a.x,a.y]))===JSON.stringify(d.route.slice(1))&&d.route[0][0]===0&&d.route[0][1]===207&&d.route[0][2]===460;
  const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-"));
  const rate=simple.filter(x=>x.won).length/simple.length;
  const warnings=[...v.warnings];if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHp<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
- const qualityPassed=v.passed&&!warnings.some(x=>["IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE"].includes(x));
- return {...v,qualityPassed,strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
+ if(!answerMatches)warnings.push("MISSING_OR_CHANGED_PREAUTHORED_PLAN");
+ let probability=null;if(v.passed&&answerMatches){probability=curve(d);if(d.criteria.targetEnabled){const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(Math.abs(at.winPercent-d.criteria.targetWin)>d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}}
+ const qualityPassed=v.passed&&!warnings.some(x=>["IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
+ return {...v,qualityPassed,probability,strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
 function replay(d,route){
@@ -101,11 +138,12 @@ function search(input,attempts=3){
   history.push({attempt:d.attempt,difficulty,reason,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});
   if(!best||better(v,best.report))best={draft:d,report:v};
   if(v.qualityPassed)break;
-  if(!v.passed){difficulty=Math.max(1,difficulty-1);reason="no robust clear: reduce pressure and change layout";}
-  else{difficulty=Math.min(10,difficulty+1);reason="too many simple clears: raise pressure and change layout";}
+  if(!v.passed){difficulty=Math.max(1,difficulty-1);reason="preserve answer; reduce pressure and change layout";}
+  else if(v.strictWarnings.includes("PROBABILITY_TARGET_MISS")){const actual=v.probability.points.find(p=>p.executionPercent===d.criteria.targetExecution).winPercent;difficulty=Math.max(1,Math.min(10,difficulty+(actual>d.criteria.targetWin?1:-1)));reason="adjust threat pressure toward probability target; preserve answer";}
+  else{difficulty=Math.min(10,difficulty+1);reason="too many simple clears: raise pressure and change layout; preserve answer";}
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search};
+return {TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve};
 }
 module.exports=labFactory(loadCore(),verifyStage);

@@ -17,6 +17,7 @@ function dispatch(endpoint,p){
  if(endpoint==="compile")return L.compile(p.draft);
  if(endpoint==="verify"){const report=L.assess(p.draft),dupes=duplicates(p.draft);return {...report,duplicates:dupes,qualityPassed:report.qualityPassed&&!dupes.length,status:dupes.length?"DUPLICATE":report.status};}
  if(endpoint==="replay")return L.replay(p.draft,p.route);
+ if(endpoint==="curve")return L.curve(p.draft,p.trials??100);
  if(endpoint==="search")return L.search(p.settings,p.attempts);
  throw Error("unknown endpoint");
 }

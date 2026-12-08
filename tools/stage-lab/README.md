@@ -32,3 +32,6 @@ node tools/stage-lab/server.cjs
 - 실제 브라우저·모바일 성능·사람의 재미는 아직 검증하지 않음.
 
 상세 명세 STAGE_DESIGN_SPEC.md. examples/qualified-2-2.json, qualified-2-2-report.json, qualified-2-2-compiled.json은 자동 기준 통과 초안이다. 정식 판 아님.
+
+## Route-first revision (v0.3.6)
+The intended route is chosen before encounter placement and remains fixed across retry candidates. The verifier accepts only that authored route as the primary answer; alternate successes cannot rescue a failed primary. No idle clears, including depth 1. The probability slider measures independent completion of authored movement decisions, not the literal percentage of incoming bullets dodged. Missing a decision retains the previous target. 0% and 100% are deterministic; up to 8 actions enumerate all subsets, more use 100 deterministic Monte Carlo trials per level. Optional target probability is an acceptance constraint, never an artificial output adjustment. Current prototype pressures rear interception before escape; new turret and bullet-dodge logic remains unimplemented. Old examples and historical reports are not current certifications.

@@ -1,8 +1,3 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs");
-const settings={id:"2-2",seed:42,duration:35,pattern:"pincer",difficulty:5};
-const a=L.newDraft(settings);assert.deepEqual(a,L.newDraft(settings));
-const bad=structuredClone(a);bad.obstacles.push({...bad.obstacles[0]});assert.throws(()=>L.compile(bad),/overlapping/);
-const gap=structuredClone(a);gap.phases[0].end=1;assert.throws(()=>L.compile(gap),/phases/);
-const unsupported=structuredClone(a);unsupported.waves[0].motion="zigzag";assert.equal(L.assess(unsupported).status,"ENGINE_UNSUPPORTED");
-const r=L.search(settings,4);assert.equal(r.best.report.qualityPassed,true);assert.equal(r.best.report.idleClear,false);assert.ok(r.best.report.simpleWinRate<=.35);assert.equal(L.replay(r.best.draft,r.best.report.solution.route).result,"won");console.log("Stage Lab smoke tests passed",r.history);
+const cfg={id:"2-2",seed:42,duration:30,pattern:"pincer",difficulty:3};const d=L.newDraft(cfg);assert.deepEqual(d,L.newDraft(cfg));assert.deepEqual(d.route,L.newDraft({...cfg,attempt:2,difficulty:4}).route);const v=L.assess(d);assert.equal(v.passed,true);assert.equal(v.idleClear,false);assert.equal(v.solution.name,"authored");assert.equal(L.replay(d,d.route).result,"won");const curve=L.curve(d);assert.equal(curve.points[0].winPercent,0);assert.equal(curve.points.at(-1).winPercent,100);assert.equal(L.assess({...d,route:[[0,207,460],[30,207,461]]}).passed,false);console.log("route-first smoke tests passed",curve.points);

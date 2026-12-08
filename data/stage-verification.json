@@ -1,302 +1,56 @@
 {
-  "version": "0.3.5",
-  "tickHz": 60,
-  "regression": [
-    "both projectiles blocked",
-    "overlap rejected",
-    "spawn collision rejected",
-    "escaped enemy fails"
-  ],
+  "version": "0.3.6",
+  "policy": "route-first, no idle clears",
   "stages": [
     {
       "id": "1-1",
-      "fingerprint": "527f450e",
+      "fingerprint": "4afbb5f5",
       "passed": true,
-      "qualityPassed": false,
-      "baseline": "dual Lv1 pistols, no skills",
-      "candidateCount": 37,
-      "successfulCandidates": 37,
-      "idleClear": true,
-      "warnings": [
-        "CENTER_IDLE_CLEAR"
-      ],
-      "solution": {
-        "name": "idle",
-        "won": true,
-        "result": "won",
-        "kills": 8,
-        "escaped": 0,
-        "hp": 100,
-        "minHp": 100,
-        "damage": 0,
-        "movement": 0,
-        "playerOverlap": 0,
-        "enemyOverlap": 0,
-        "peak": 1,
-        "ticks": 1440,
-        "route": [
-          [
-            0,
-            207,
-            460
-          ]
-        ]
-      },
-      "robustness": [
-        {
-          "won": true,
-          "result": "won",
-          "kills": 8,
-          "escaped": 0,
-          "hp": 100,
-          "minHp": 100,
-          "damage": 0,
-          "movement": 8.485,
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "peak": 1,
-          "ticks": 1440
-        },
-        {
-          "won": true,
-          "result": "won",
-          "kills": 8,
-          "escaped": 0,
-          "hp": 100,
-          "minHp": 100,
-          "damage": 0,
-          "movement": 8.485,
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "peak": 1,
-          "ticks": 1440
-        }
-      ],
-      "alternatives": [
-        {
-          "name": "avoid-460-0",
-          "minHp": 100,
-          "kills": 8,
-          "ticks": 1440,
-          "route": [
-            [
-              0,
-              235,
-              460
-            ]
-          ]
-        },
-        {
-          "name": "avoid-460-1",
-          "minHp": 100,
-          "kills": 8,
-          "ticks": 1440,
-          "route": [
-            [
-              0,
-              235,
-              460
-            ]
-          ]
-        },
-        {
-          "name": "hold-138-500",
-          "minHp": 100,
-          "kills": 8,
-          "ticks": 1440,
-          "route": [
-            [
-              0,
-              138,
-              500
-            ]
-          ]
-        }
-      ],
-      "failureSummary": [
-        {
-          "name": "idle",
-          "result": "won",
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "kills": 8
-        },
-        {
-          "name": "hold-80-350",
-          "result": "won",
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "kills": 8
-        },
-        {
-          "name": "hold-80-500",
-          "result": "won",
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "kills": 8
-        }
-      ]
-    },
-    {
-      "id": "1-2",
-      "fingerprint": "3f61f88f",
-      "passed": true,
-      "qualityPassed": false,
-      "baseline": "dual Lv1 pistols, no skills",
-      "candidateCount": 37,
-      "successfulCandidates": 37,
-      "idleClear": true,
-      "warnings": [
-        "CENTER_IDLE_CLEAR"
-      ],
-      "solution": {
-        "name": "idle",
-        "won": true,
-        "result": "won",
-        "kills": 9,
-        "escaped": 0,
-        "hp": 100,
-        "minHp": 100,
-        "damage": 0,
-        "movement": 0,
-        "playerOverlap": 0,
-        "enemyOverlap": 0,
-        "peak": 2,
-        "ticks": 1620,
-        "route": [
-          [
-            0,
-            207,
-            460
-          ]
-        ]
-      },
-      "robustness": [
-        {
-          "won": true,
-          "result": "won",
-          "kills": 9,
-          "escaped": 0,
-          "hp": 100,
-          "minHp": 100,
-          "damage": 0,
-          "movement": 8.485,
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "peak": 2,
-          "ticks": 1620
-        },
-        {
-          "won": true,
-          "result": "won",
-          "kills": 9,
-          "escaped": 0,
-          "hp": 100,
-          "minHp": 100,
-          "damage": 0,
-          "movement": 8.485,
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "peak": 2,
-          "ticks": 1620
-        }
-      ],
-      "alternatives": [
-        {
-          "name": "hold-276-500",
-          "minHp": 100,
-          "kills": 9,
-          "ticks": 1620,
-          "route": [
-            [
-              0,
-              276,
-              500
-            ]
-          ]
-        },
-        {
-          "name": "avoid-340-0",
-          "minHp": 100,
-          "kills": 9,
-          "ticks": 1620,
-          "route": [
-            [
-              0,
-              235,
-              340
-            ]
-          ]
-        },
-        {
-          "name": "avoid-340-1",
-          "minHp": 100,
-          "kills": 9,
-          "ticks": 1620,
-          "route": [
-            [
-              0,
-              235,
-              340
-            ]
-          ]
-        }
-      ],
-      "failureSummary": [
-        {
-          "name": "idle",
-          "result": "won",
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "kills": 9
-        },
-        {
-          "name": "hold-80-350",
-          "result": "won",
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "kills": 9
-        },
-        {
-          "name": "hold-80-500",
-          "result": "won",
-          "playerOverlap": 0,
-          "enemyOverlap": 0,
-          "kills": 9
-        }
-      ]
-    },
-    {
-      "id": "1-3",
-      "fingerprint": "88b940f7",
-      "passed": true,
-      "qualityPassed": false,
+      "qualityPassed": true,
       "baseline": "dual Lv1 pistols, no skills",
       "candidateCount": 38,
-      "successfulCandidates": 38,
-      "idleClear": true,
-      "warnings": [
-        "CENTER_IDLE_CLEAR"
-      ],
+      "successfulCandidates": 3,
+      "idleClear": false,
+      "warnings": [],
       "solution": {
-        "name": "idle",
+        "name": "authored",
         "won": true,
         "result": "won",
-        "kills": 10,
+        "kills": 12,
         "escaped": 0,
         "hp": 100,
         "minHp": 100,
         "damage": 0,
-        "movement": 0,
+        "movement": 814.253,
         "playerOverlap": 0,
         "enemyOverlap": 0,
-        "peak": 2,
+        "peak": 3,
         "ticks": 1800,
         "route": [
           [
             0,
             207,
             460
+          ],
+          [
+            30,
+            100,
+            610
+          ],
+          [
+            390,
+            310,
+            610
+          ],
+          [
+            750,
+            100,
+            610
+          ],
+          [
+            1110,
+            310,
+            610
           ]
         ]
       },
@@ -304,96 +58,2441 @@
         {
           "won": true,
           "result": "won",
-          "kills": 10,
+          "kills": 12,
           "escaped": 0,
           "hp": 100,
           "minHp": 100,
           "damage": 0,
-          "movement": 8.485,
+          "movement": 822.738,
           "playerOverlap": 0,
           "enemyOverlap": 0,
-          "peak": 2,
+          "peak": 3,
           "ticks": 1800
         },
         {
           "won": true,
           "result": "won",
-          "kills": 10,
+          "kills": 12,
           "escaped": 0,
           "hp": 100,
           "minHp": 100,
           "damage": 0,
-          "movement": 8.485,
+          "movement": 822.738,
           "playerOverlap": 0,
           "enemyOverlap": 0,
-          "peak": 2,
+          "peak": 3,
           "ticks": 1800
         }
       ],
       "alternatives": [
         {
-          "name": "avoid-460-0",
+          "name": "sweep-480-360-false",
           "minHp": 100,
-          "kills": 10,
+          "kills": 12,
           "ticks": 1800,
           "route": [
             [
               0,
-              235,
-              460
+              84,
+              480
+            ],
+            [
+              360,
+              330,
+              480
+            ],
+            [
+              720,
+              84,
+              480
+            ],
+            [
+              1080,
+              330,
+              480
+            ],
+            [
+              1440,
+              84,
+              480
+            ],
+            [
+              1800,
+              330,
+              480
+            ],
+            [
+              2160,
+              84,
+              480
+            ],
+            [
+              2520,
+              330,
+              480
+            ],
+            [
+              2880,
+              84,
+              480
+            ],
+            [
+              3240,
+              330,
+              480
+            ],
+            [
+              3600,
+              84,
+              480
+            ],
+            [
+              3960,
+              330,
+              480
+            ],
+            [
+              4320,
+              84,
+              480
             ]
           ]
         },
         {
-          "name": "avoid-460-1",
+          "name": "sweep-590-360-false",
           "minHp": 100,
-          "kills": 10,
+          "kills": 12,
           "ticks": 1800,
           "route": [
             [
               0,
-              235,
-              460
+              84,
+              590
+            ],
+            [
+              360,
+              330,
+              590
+            ],
+            [
+              720,
+              84,
+              590
+            ],
+            [
+              1080,
+              330,
+              590
+            ],
+            [
+              1440,
+              84,
+              590
+            ],
+            [
+              1800,
+              330,
+              590
+            ],
+            [
+              2160,
+              84,
+              590
+            ],
+            [
+              2520,
+              330,
+              590
+            ],
+            [
+              2880,
+              84,
+              590
+            ],
+            [
+              3240,
+              330,
+              590
+            ],
+            [
+              3600,
+              84,
+              590
+            ],
+            [
+              3960,
+              330,
+              590
+            ],
+            [
+              4320,
+              84,
+              590
             ]
           ]
+        }
+      ],
+      "candidateSummary": [
+        {
+          "name": "idle",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 0,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 714
+        },
+        {
+          "name": "authored",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 814.253,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800
+        },
+        {
+          "name": "hold-80-350",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 298.2,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1026
+        },
+        {
+          "name": "hold-80-500",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 926
+        },
+        {
+          "name": "hold-80-600",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 809
+        },
+        {
+          "name": "hold-138-350",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 818
+        },
+        {
+          "name": "hold-138-500",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1015
+        },
+        {
+          "name": "hold-138-600",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 747
+        },
+        {
+          "name": "hold-276-350",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 682
         },
         {
           "name": "hold-276-500",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
           "minHp": 100,
-          "kills": 10,
-          "ticks": 1800,
-          "route": [
-            [
-              0,
-              276,
-              500
-            ]
-          ]
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 569
+        },
+        {
+          "name": "hold-276-600",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 443
+        },
+        {
+          "name": "hold-334-350",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 168,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 616
+        },
+        {
+          "name": "hold-334-500",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 496
+        },
+        {
+          "name": "hold-334-600",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 395
+        },
+        {
+          "name": "sweep-380-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1376.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 698
+        },
+        {
+          "name": "sweep-380-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1376.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 719
+        },
+        {
+          "name": "sweep-380-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 638.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 703
+        },
+        {
+          "name": "sweep-380-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 638.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 679
+        },
+        {
+          "name": "sweep-380-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 392.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 688
+        },
+        {
+          "name": "sweep-380-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 392.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 678
+        },
+        {
+          "name": "sweep-480-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1228.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 640
+        },
+        {
+          "name": "sweep-480-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1261.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 651
+        },
+        {
+          "name": "sweep-480-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 629
+        },
+        {
+          "name": "sweep-480-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 625
+        },
+        {
+          "name": "sweep-480-360-false",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1108.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 1800
+        },
+        {
+          "name": "sweep-480-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 370.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 590
+        },
+        {
+          "name": "sweep-590-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 961.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 495
+        },
+        {
+          "name": "sweep-590-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1153.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 559
+        },
+        {
+          "name": "sweep-590-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 466.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 494
+        },
+        {
+          "name": "sweep-590-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 631.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 549
+        },
+        {
+          "name": "sweep-590-360-false",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800
+        },
+        {
+          "name": "sweep-590-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 394.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 432
+        },
+        {
+          "name": "avoid-340-0",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 733
+        },
+        {
+          "name": "avoid-340-1",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 733
+        },
+        {
+          "name": "avoid-460-0",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 672
+        },
+        {
+          "name": "avoid-460-1",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 672
+        },
+        {
+          "name": "avoid-570-0",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 553
+        },
+        {
+          "name": "avoid-570-1",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 553
         }
       ],
       "failureSummary": [
         {
           "name": "idle",
-          "result": "won",
+          "result": "lost",
           "playerOverlap": 0,
           "enemyOverlap": 0,
-          "kills": 10
+          "kills": 4
         },
         {
           "name": "authored",
           "result": "won",
           "playerOverlap": 0,
           "enemyOverlap": 0,
-          "kills": 10
+          "kills": 12
         },
         {
           "name": "hold-80-350",
+          "result": "lost",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 6
+        }
+      ],
+      "probability": {
+        "model": "independent completion of pre-authored movement decisions; skipped decision retains previous target; actual combat, not literal projectile dodge percentage",
+        "actions": 4,
+        "method": "exact enumeration",
+        "trialsPerPoint": null,
+        "uniqueReplays": 16,
+        "points": [
+          {
+            "executionPercent": 0,
+            "winPercent": 0,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 10,
+            "winPercent": 0.01,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 20,
+            "winPercent": 0.16,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 30,
+            "winPercent": 0.81,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 40,
+            "winPercent": 2.56,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 50,
+            "winPercent": 6.25,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 60,
+            "winPercent": 12.96,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 70,
+            "winPercent": 24.01,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 80,
+            "winPercent": 40.96,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 90,
+            "winPercent": 65.61,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 100,
+            "winPercent": 100,
+            "meanEndHp": 100
+          }
+        ],
+        "byCompletedCount": [
+          {
+            "completed": 0,
+            "wins": 0,
+            "total": 1
+          },
+          {
+            "completed": 1,
+            "wins": 0,
+            "total": 4
+          },
+          {
+            "completed": 2,
+            "wins": 0,
+            "total": 6
+          },
+          {
+            "completed": 3,
+            "wins": 0,
+            "total": 4
+          },
+          {
+            "completed": 4,
+            "wins": 1,
+            "total": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "1-2",
+      "fingerprint": "14060945",
+      "passed": true,
+      "qualityPassed": true,
+      "baseline": "dual Lv1 pistols, no skills",
+      "candidateCount": 38,
+      "successfulCandidates": 3,
+      "idleClear": false,
+      "warnings": [],
+      "solution": {
+        "name": "authored",
+        "won": true,
+        "result": "won",
+        "kills": 12,
+        "escaped": 0,
+        "hp": 100,
+        "minHp": 100,
+        "damage": 0,
+        "movement": 826.959,
+        "playerOverlap": 0,
+        "enemyOverlap": 0,
+        "peak": 3,
+        "ticks": 1800,
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            310,
+            610
+          ],
+          [
+            390,
+            95,
+            610
+          ],
+          [
+            750,
+            310,
+            610
+          ],
+          [
+            1110,
+            95,
+            610
+          ]
+        ]
+      },
+      "robustness": [
+        {
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 835.444,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 1800
+        },
+        {
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 835.444,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "sweep-480-360-true",
+          "minHp": 100,
+          "kills": 12,
+          "ticks": 1800,
+          "route": [
+            [
+              0,
+              330,
+              480
+            ],
+            [
+              360,
+              84,
+              480
+            ],
+            [
+              720,
+              330,
+              480
+            ],
+            [
+              1080,
+              84,
+              480
+            ],
+            [
+              1440,
+              330,
+              480
+            ],
+            [
+              1800,
+              84,
+              480
+            ],
+            [
+              2160,
+              330,
+              480
+            ],
+            [
+              2520,
+              84,
+              480
+            ],
+            [
+              2880,
+              330,
+              480
+            ],
+            [
+              3240,
+              84,
+              480
+            ],
+            [
+              3600,
+              330,
+              480
+            ],
+            [
+              3960,
+              84,
+              480
+            ],
+            [
+              4320,
+              330,
+              480
+            ]
+          ]
+        },
+        {
+          "name": "sweep-590-360-true",
+          "minHp": 100,
+          "kills": 12,
+          "ticks": 1800,
+          "route": [
+            [
+              0,
+              330,
+              590
+            ],
+            [
+              360,
+              84,
+              590
+            ],
+            [
+              720,
+              330,
+              590
+            ],
+            [
+              1080,
+              84,
+              590
+            ],
+            [
+              1440,
+              330,
+              590
+            ],
+            [
+              1800,
+              84,
+              590
+            ],
+            [
+              2160,
+              330,
+              590
+            ],
+            [
+              2520,
+              84,
+              590
+            ],
+            [
+              2880,
+              330,
+              590
+            ],
+            [
+              3240,
+              84,
+              590
+            ],
+            [
+              3600,
+              330,
+              590
+            ],
+            [
+              3960,
+              84,
+              590
+            ],
+            [
+              4320,
+              330,
+              590
+            ]
+          ]
+        }
+      ],
+      "candidateSummary": [
+        {
+          "name": "idle",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 0,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 1066
+        },
+        {
+          "name": "authored",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 826.959,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800
+        },
+        {
+          "name": "hold-80-350",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 168,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 684
+        },
+        {
+          "name": "hold-80-500",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 566
+        },
+        {
+          "name": "hold-80-600",
+          "won": false,
+          "result": "lost",
+          "kills": 1,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 449
+        },
+        {
+          "name": "hold-138-350",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 751
+        },
+        {
+          "name": "hold-138-500",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 655
+        },
+        {
+          "name": "hold-138-600",
+          "won": false,
+          "result": "lost",
+          "kills": 1,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 522
+        },
+        {
+          "name": "hold-276-350",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 1036
+        },
+        {
+          "name": "hold-276-500",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 922
+        },
+        {
+          "name": "hold-276-600",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 797
+        },
+        {
+          "name": "hold-334-350",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 168,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 826
+        },
+        {
+          "name": "hold-334-500",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 851
+        },
+        {
+          "name": "hold-334-600",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 752
+        },
+        {
+          "name": "sweep-380-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1979.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1069
+        },
+        {
+          "name": "sweep-380-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1457.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 747
+        },
+        {
+          "name": "sweep-380-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 995.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1061
+        },
+        {
+          "name": "sweep-380-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 7,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 926.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1050
+        },
+        {
+          "name": "sweep-380-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 464.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 744
+        },
+        {
+          "name": "sweep-380-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 392.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 719
+        },
+        {
+          "name": "sweep-480-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1354.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 715
+        },
+        {
+          "name": "sweep-480-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1354.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 692
+        },
+        {
+          "name": "sweep-480-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 676
+        },
+        {
+          "name": "sweep-480-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 681
+        },
+        {
+          "name": "sweep-480-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 370.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 664
+        },
+        {
+          "name": "sweep-480-360-true",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1108.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 2,
+          "ticks": 1800
+        },
+        {
+          "name": "sweep-590-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 2,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 597
+        },
+        {
+          "name": "sweep-590-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 566
+        },
+        {
+          "name": "sweep-590-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 1,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 652.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 556
+        },
+        {
+          "name": "sweep-590-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 619.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 545
+        },
+        {
+          "name": "sweep-590-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 1,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 424.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 489
+        },
+        {
+          "name": "sweep-590-360-true",
+          "won": true,
+          "result": "won",
+          "kills": 12,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 1800
+        },
+        {
+          "name": "avoid-340-0",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 1087
+        },
+        {
+          "name": "avoid-340-1",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 1087
+        },
+        {
+          "name": "avoid-460-0",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 1024
+        },
+        {
+          "name": "avoid-460-1",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 1024
+        },
+        {
+          "name": "avoid-570-0",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 785
+        },
+        {
+          "name": "avoid-570-1",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 785
+        }
+      ],
+      "failureSummary": [
+        {
+          "name": "idle",
+          "result": "lost",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 4
+        },
+        {
+          "name": "authored",
           "result": "won",
           "playerOverlap": 0,
           "enemyOverlap": 0,
-          "kills": 10
+          "kills": 12
+        },
+        {
+          "name": "hold-80-350",
+          "result": "lost",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 3
         }
-      ]
+      ],
+      "probability": {
+        "model": "independent completion of pre-authored movement decisions; skipped decision retains previous target; actual combat, not literal projectile dodge percentage",
+        "actions": 4,
+        "method": "exact enumeration",
+        "trialsPerPoint": null,
+        "uniqueReplays": 16,
+        "points": [
+          {
+            "executionPercent": 0,
+            "winPercent": 0,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 10,
+            "winPercent": 0.1,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 20,
+            "winPercent": 0.8,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 30,
+            "winPercent": 2.7,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 40,
+            "winPercent": 6.4,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 50,
+            "winPercent": 12.5,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 60,
+            "winPercent": 21.6,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 70,
+            "winPercent": 34.3,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 80,
+            "winPercent": 51.2,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 90,
+            "winPercent": 72.9,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 100,
+            "winPercent": 100,
+            "meanEndHp": 100
+          }
+        ],
+        "byCompletedCount": [
+          {
+            "completed": 0,
+            "wins": 0,
+            "total": 1
+          },
+          {
+            "completed": 1,
+            "wins": 0,
+            "total": 4
+          },
+          {
+            "completed": 2,
+            "wins": 0,
+            "total": 6
+          },
+          {
+            "completed": 3,
+            "wins": 1,
+            "total": 4
+          },
+          {
+            "completed": 4,
+            "wins": 1,
+            "total": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "1-3",
+      "fingerprint": "a60e2950",
+      "passed": true,
+      "qualityPassed": true,
+      "baseline": "dual Lv1 pistols, no skills",
+      "candidateCount": 38,
+      "successfulCandidates": 1,
+      "idleClear": false,
+      "warnings": [
+        "FEW_FOUND_ROUTES"
+      ],
+      "solution": {
+        "name": "authored",
+        "won": true,
+        "result": "won",
+        "kills": 16,
+        "escaped": 0,
+        "hp": 100,
+        "minHp": 100,
+        "damage": 0,
+        "movement": 813.544,
+        "playerOverlap": 0,
+        "enemyOverlap": 0,
+        "peak": 4,
+        "ticks": 1800,
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            100,
+            610
+          ],
+          [
+            390,
+            310,
+            625
+          ],
+          [
+            750,
+            100,
+            600
+          ],
+          [
+            1110,
+            310,
+            610
+          ]
+        ]
+      },
+      "robustness": [
+        {
+          "won": true,
+          "result": "won",
+          "kills": 16,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 822.03,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 1800
+        },
+        {
+          "won": true,
+          "result": "won",
+          "kills": 16,
+          "escaped": 0,
+          "hp": 100,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 822.03,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 1800
+        }
+      ],
+      "alternatives": [],
+      "candidateSummary": [
+        {
+          "name": "idle",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 0,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 714
+        },
+        {
+          "name": "authored",
+          "won": true,
+          "result": "won",
+          "kills": 16,
+          "escaped": 0,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 813.544,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 1800
+        },
+        {
+          "name": "hold-80-350",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 198.467,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 839
+        },
+        {
+          "name": "hold-80-500",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 839
+        },
+        {
+          "name": "hold-80-600",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 809
+        },
+        {
+          "name": "hold-138-350",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 818
+        },
+        {
+          "name": "hold-138-500",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 796
+        },
+        {
+          "name": "hold-138-600",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 747
+        },
+        {
+          "name": "hold-276-350",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 129,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 682
+        },
+        {
+          "name": "hold-276-500",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 79.756,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 569
+        },
+        {
+          "name": "hold-276-600",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 156,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 443
+        },
+        {
+          "name": "hold-334-350",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 168,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 616
+        },
+        {
+          "name": "hold-334-500",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 133.15,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 496
+        },
+        {
+          "name": "hold-334-600",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 189,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 395
+        },
+        {
+          "name": "sweep-380-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1376.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 698
+        },
+        {
+          "name": "sweep-380-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1376.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 719
+        },
+        {
+          "name": "sweep-380-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 638.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 703
+        },
+        {
+          "name": "sweep-380-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 638.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 679
+        },
+        {
+          "name": "sweep-380-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 392.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 688
+        },
+        {
+          "name": "sweep-380-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 392.728,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 678
+        },
+        {
+          "name": "sweep-480-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1228.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 640
+        },
+        {
+          "name": "sweep-480-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1261.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 651
+        },
+        {
+          "name": "sweep-480-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 629
+        },
+        {
+          "name": "sweep-480-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 616.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 625
+        },
+        {
+          "name": "sweep-480-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 370.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 640
+        },
+        {
+          "name": "sweep-480-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 370.615,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 590
+        },
+        {
+          "name": "sweep-590-120-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 961.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 495
+        },
+        {
+          "name": "sweep-590-120-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1153.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 559
+        },
+        {
+          "name": "sweep-590-240-false",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 466.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 3,
+          "ticks": 494
+        },
+        {
+          "name": "sweep-590-240-true",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 631.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 5,
+          "ticks": 549
+        },
+        {
+          "name": "sweep-590-360-false",
+          "won": false,
+          "result": "lost",
+          "kills": 15,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 1162.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 1652
+        },
+        {
+          "name": "sweep-590-360-true",
+          "won": false,
+          "result": "lost",
+          "kills": 3,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 394.966,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 432
+        },
+        {
+          "name": "avoid-340-0",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 733
+        },
+        {
+          "name": "avoid-340-1",
+          "won": false,
+          "result": "lost",
+          "kills": 6,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 123,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 733
+        },
+        {
+          "name": "avoid-460-0",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 672
+        },
+        {
+          "name": "avoid-460-1",
+          "won": false,
+          "result": "lost",
+          "kills": 5,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 27,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 672
+        },
+        {
+          "name": "avoid-570-0",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 553
+        },
+        {
+          "name": "avoid-570-1",
+          "won": false,
+          "result": "lost",
+          "kills": 4,
+          "escaped": 1,
+          "minHp": 100,
+          "damage": 0,
+          "movement": 113.508,
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "peak": 4,
+          "ticks": 553
+        }
+      ],
+      "failureSummary": [
+        {
+          "name": "idle",
+          "result": "lost",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 6
+        },
+        {
+          "name": "authored",
+          "result": "won",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 16
+        },
+        {
+          "name": "hold-80-350",
+          "result": "lost",
+          "playerOverlap": 0,
+          "enemyOverlap": 0,
+          "kills": 5
+        }
+      ],
+      "probability": {
+        "model": "independent completion of pre-authored movement decisions; skipped decision retains previous target; actual combat, not literal projectile dodge percentage",
+        "actions": 4,
+        "method": "exact enumeration",
+        "trialsPerPoint": null,
+        "uniqueReplays": 16,
+        "points": [
+          {
+            "executionPercent": 0,
+            "winPercent": 0,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 10,
+            "winPercent": 0.01,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 20,
+            "winPercent": 0.16,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 30,
+            "winPercent": 0.81,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 40,
+            "winPercent": 2.56,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 50,
+            "winPercent": 6.25,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 60,
+            "winPercent": 12.96,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 70,
+            "winPercent": 24.01,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 80,
+            "winPercent": 40.96,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 90,
+            "winPercent": 65.61,
+            "meanEndHp": 100
+          },
+          {
+            "executionPercent": 100,
+            "winPercent": 100,
+            "meanEndHp": 100
+          }
+        ],
+        "byCompletedCount": [
+          {
+            "completed": 0,
+            "wins": 0,
+            "total": 1
+          },
+          {
+            "completed": 1,
+            "wins": 0,
+            "total": 4
+          },
+          {
+            "completed": 2,
+            "wins": 0,
+            "total": 6
+          },
+          {
+            "completed": 3,
+            "wins": 0,
+            "total": 4
+          },
+          {
+            "completed": 4,
+            "wins": 1,
+            "total": 1
+          }
+        ]
+      }
     }
   ]
 }
