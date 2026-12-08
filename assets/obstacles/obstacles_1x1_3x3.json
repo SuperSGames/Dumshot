@@ -1,0 +1,23 @@
+{
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "columns": 3,
+  "rows": 3,
+  "footprint": [
+    1,
+    1
+  ],
+  "blocksProjectiles": true,
+  "blocksMovement": true,
+  "items": [
+    "spiked_barricade",
+    "concrete_barrier",
+    "barrel",
+    "crate",
+    "rock",
+    "medical_cart",
+    "road_barrier",
+    "sandbags",
+    "generator"
+  ]
+}
