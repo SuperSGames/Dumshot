@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.20</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.21</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Do Hyeon is bundled locally, SIL OFL 1.1. Fixed 414x896 logical pixels. */
@@ -96,7 +96,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .battleView .rasterButton{border:0;background-color:transparent;color:#fff5df;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;text-shadow:1px 2px 2px #211816;font-size:28px;min-height:62px}
 .battleView .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.20";
+  const version="0.3.21";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -671,54 +671,72 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function backgroundKind(seed,block,spec){if(spec?.mode!=="segments")return terrainKind(seed,block);const seconds=Math.max(0,(340-(block*TERRAIN_ROWS+(TERRAIN_ROWS-1)/2)*69)/32),segments=spec.segments,p=segments.find(p=>p.start<=seconds&&seconds<p.end)||segments[segments.length-1];return p.kind==="asphalt"?"road":p.kind;}
 
  function terrainNoise(seed,x,y,sx,sy){const a=x/sx,b=y/sy,ix=Math.floor(a),iy=Math.floor(b),u=a-ix,v=b-iy,smooth=q=>q*q*(3-2*q),sample=(i,j)=>terrainUnit(seed+Math.imul(i,7919)+Math.imul(j,104729)),p=smooth(u),q=smooth(v);return (sample(ix,iy)*(1-p)+sample(ix+1,iy)*p)*(1-q)+(sample(ix,iy+1)*(1-p)+sample(ix+1,iy+1)*p)*q;}
+ // Atlas classifications: zero-based IDs, disjoint density tiers; 64 and 68 excluded.
  const dirtSets=[[0,1,2,3,4,5,6,7],[8,9,10,11,12,13,14,15],[16,17,18,19,20,21,22,23]];
- const stoneSets=[[24,26,27,28],[26,28,30],[25,29,30,31]];
- const grassSets=[[48,50,53],[49,52,53,55],[51,54,55]];
- const roadStoneSets=[[56,57],[58,59,60],[61,62,63]];
- // [tile index, N,E,S,W brick continuity, coverage]. Excludes gray-brown 64 and 68.
+ const stoneSets=[[24,27],[26,28,31],[25,29,30]];
+ const grassSets=[[48,50,53],[49,52,55],[51,54]];
+ const roadStoneSets=[[24,27],[26,28,31],[58,59,60,61,62,63]];
+ // [tile, north,east,south,west edge coverage, total coverage, grade]
  const brickTiles=[
-  [40,.5,0,.6,1,.55],[41,.65,.45,.1,.15,.4],[42,1,1,1,1,1],
-  [43,.15,.9,.65,0,.5],[44,.65,.75,1,1,.9],[45,0,0,0,0,.2],
-  [46,1,1,1,1,1],[47,.55,0,.5,1,.55],[65,1,1,1,1,1],
-  [66,1,1,1,1,1],[67,1,.25,.3,1,.65],[69,0,0,0,0,.2],
-  [70,.55,.45,.15,.05,.35],[71,.15,.35,.55,.15,.4]
+  [40,.5,0,.6,1,.55,2],[41,.65,.45,.1,.15,.4,2],[42,1,1,1,1,1,3],
+  [43,.15,.9,.65,0,.5,2],[44,.65,.75,1,1,.9,3],[45,0,0,0,0,.2,1],
+  [46,1,1,1,1,1,3],[47,.55,0,.5,1,.55,2],[65,1,1,1,1,1,3],
+  [66,1,1,1,1,1,3],[67,1,.25,.3,1,.65,2],[69,0,0,0,0,.2,1],
+  [70,.55,.45,.15,.05,.35,2],[71,.15,.35,.55,.15,.4,2]
  ];
+ const terrainDirections=[[0,-1],[1,0],[0,1],[-1,0]];
  function terrainKind(seed,block){const phase=artHash(seed+Math.imul(block,1103515245));const theme=seed%4;const list=[["stone","brick","grass","road","stone","brick"],["brick","grass","stone","brick","road","grass"],["grass","stone","brick","road","grass","stone"],["road","stone","brick","grass","stone","road"]][theme];return list[phase%list.length];}
  function terrainBlock(seed,block,spec){
   const kind=backgroundKind(seed,block,spec),key=seed+":"+block+":"+kind;if(terrainCache.has(key))return terrainCache.get(key);
-  const salt=artHash(seed^Math.imul(block,2654435761)),center=1.1+terrainUnit(salt+17)*3.8,mid=5.7+terrainUnit(salt+81)*1.6,bend=(terrainUnit(salt+129)-.5)*.85;
+  const salt=artHash(seed^Math.imul(block,2654435761)),road=kind==="road",maxGrade=road?4:3;
+  const center=road?(terrainUnit(salt+17)<.5?0:5):.35+terrainUnit(salt+17)*4.3,mid=4+Math.floor(terrainUnit(salt+81)*6),bend=(terrainUnit(salt+129)-.5)*1.3;
+  const cx=Math.round(center),cy=mid;
   const cells=[];
-  // Select a single irregular but compact material patch, never independent checkerboard tiles.
-  for(let y=0;y<TERRAIN_ROWS;y++)for(let x=0;x<TERRAIN_COLS;x++){
-   const cx=center+bend*Math.sin((y-mid)*.48);
-   const dx=(x-cx)/(kind==="road"?1.7:2.1),dy=(y-mid)/(kind==="road"?5.3:4.1);
-   const jitter=(terrainNoise(salt+91,x,y,2,3)-.5)*.22;
-   const score=1-dx*dx-dy*dy+jitter;
-   cells.push({x,y,score});
+  const valid=(x,y)=>x>=0&&x<6&&y>=0&&y<TERRAIN_ROWS;
+  const id=(x,y)=>y*6+x;
+  // Grow a connected irregular patch around one core (two for roads). The mandatory
+  // Manhattan neighborhood guarantees room for every intermediate ring; viewport sides
+  // are continuation edges, not artificial dirt boundaries. Blocks keep dirt at both ends.
+  for(let y=0;y<TERRAIN_ROWS;y++)for(let x=0;x<6;x++){
+   const dx=(x-center-bend*Math.sin((y-mid)*.55))/(road?2.2:1.9),dy=(y-mid)/(road?4.2:3.6);
+   const jitter=(terrainNoise(salt+91,x,y,2,3)-.5)*.42;
+   cells.push({x,y,i:id(x,y),score:1-dx*dx-dy*dy+jitter});
   }
   const eligible=cells.filter(p=>p.y>0&&p.y<TERRAIN_ROWS-1).sort((a,b)=>b.score-a.score||a.y-b.y||a.x-b.x);
-  const patch=new Set(eligible.slice(0,kind==="dirt"?0:TERRAIN_PATCH).map(p=>p.y*6+p.x));
-  const inPatch=(x,y)=>x>=0&&x<6&&y>=0&&y<TERRAIN_ROWS&&patch.has(y*6+x);
-  const levels=cells.map(p=>{if(!inPatch(p.x,p.y))return 0;const neighbors=[[0,-1],[1,0],[0,1],[-1,0]].filter(([dx,dy])=>inPatch(p.x+dx,p.y+dy)).length;return neighbors===4?3:neighbors>=3?2:1;});
+  const patch=new Set();
+  if(kind!=="dirt"){
+   for(const p of eligible){const d=Math.abs(p.x-cx)+Math.min(Math.abs(p.y-cy),road?Math.abs(p.y-(cy+1)):Infinity);if(d<maxGrade)patch.add(p.i);}
+   while(patch.size<TERRAIN_PATCH){const next=eligible.find(p=>!patch.has(p.i)&&terrainDirections.some(([dx,dy])=>valid(p.x+dx,p.y+dy)&&patch.has(id(p.x+dx,p.y+dy))));if(!next)throw Error("terrain patch disconnected");patch.add(next.i);}
+  }
+  // Multi-source distance from dirt: all orthogonal neighbors differ by <=1.
+  const levels=new Int8Array(cells.length);levels.fill(-1);const queue=[];
+  for(const p of cells)if(!patch.has(p.i)){levels[p.i]=0;queue.push(p);}
+  for(let j=0;j<queue.length;j++){const p=queue[j];for(const [dx,dy] of terrainDirections){const x=p.x+dx,y=p.y+dy;if(!valid(x,y))continue;const k=id(x,y);if(levels[k]<0){levels[k]=levels[p.i]+1;queue.push(cells[k]);}}}
+  const gradeAt=(x,y)=>valid(x,y)?Math.min(maxGrade,levels[id(x,y)]):0;
   const out=[];
-  for(const p of cells){const {x,y}=p,i=y*6+x,worldY=block*TERRAIN_ROWS+y,r=artHash(salt+Math.imul(i+1,2246822519)),left=x?out[i-1]:null,up=y?out[i-6]:null,level=levels[i];let tile,flip=!!(r&16),family="dirt",edges=null;
+  for(const p of cells){
+   const {x,y,i}=p,worldY=block*TERRAIN_ROWS+y,r=artHash(salt+Math.imul(i+1,2246822519)),left=x?out[i-1]:null,up=y?out[i-6]:null,level=gradeAt(x,y);
+   let tile,flip=!!(r&16),family="dirt",edges=null,tone=null;
    const choose=list=>{const available=list.filter(n=>n!==left?.tile&&n!==up?.tile);const options=available.length?available:list;return options[(r>>>5)%options.length];};
-   if(!level){const shade=terrainNoise(seed+301,x,worldY,5,9),band=shade<.36?0:shade>.64?2:1;tile=choose(dirtSets[band]);}
-   else if(kind==="brick"){
-    family="brick";const wants=[[0,-1],[1,0],[0,1],[-1,0]].map(([dx,dy])=>inPatch(x+dx,y+dy)?1:0);
+   if(!level){
+    // A single continuous world-space tone field, including across block boundaries.
+    // Smoothstep's maximum slope is 1.5/7 in X, 1.5/10 in Y, below the .28 band gap.
+    const shade=terrainNoise(seed+301,x,worldY,7,10);tone=shade<.36?0:shade>.64?2:1;tile=choose(dirtSets[tone]);
+   }else if(kind==="brick"){
+    family="brick";const wants=terrainDirections.map(([dx,dy])=>[0,.18,.62,1][gradeAt(x+dx,y+dy)]);
     if(left?.edges)wants[3]=left.edges[1];if(up?.edges)wants[0]=up.edges[2];
     let best=null;
-    for(const b of brickTiles)for(const mirror of [false,true]){const es=mirror?[b[1],b[4],b[3],b[2]]:b.slice(1,5),coverage=[0,.35,.65,.95][level],err=es.reduce((sum,v,j)=>sum+Math.abs(v-wants[j])*(j===0||j===3?1.25:1),0)+Math.abs(b[5]-coverage)*1.9+(b[0]===left?.tile||b[0]===up?.tile?1.05:0)+terrainUnit(r+b[0]*131+(mirror?719:0))*.52;if(!best||err<best.err)best={tile:b[0],flip:mirror,edges:es,err};}
+    for(const b of brickTiles)if(b[6]===level)for(const mirror of [false,true]){const es=mirror?[b[1],b[4],b[3],b[2]]:b.slice(1,5),coverage=[0,.2,.55,.95][level],err=es.reduce((sum,v,j)=>sum+Math.abs(v-wants[j])*(j===0||j===3?1.5:1),0)+Math.abs(b[5]-coverage)*1.4+(b[0]===left?.tile||b[0]===up?.tile?1.05:0)+terrainUnit(r+b[0]*131+(mirror?719:0))*.62;if(!best||err<best.err)best={tile:b[0],flip:mirror,edges:es,err};}
     tile=best.tile;flip=best.flip;edges=best.edges;
    }else if(kind==="stone"){family="stone";tile=choose(stoneSets[level-1]);}
    else if(kind==="grass"){family="grass";tile=choose(grassSets[level-1]);}
-   else {
-    // Asphalt occupies only the middle of a stone transition. Markings stay on a stable vertical lane.
-    const lane=Math.max(1,Math.min(4,Math.round(center))),isCore=(xx,yy)=>xx>=0&&xx<6&&yy>=0&&yy<TERRAIN_ROWS&&levels[yy*6+xx]===3&&Math.abs(xx-lane)<=1,roadCore=isCore(x,y);
-    if(roadCore){family="asphalt";const mark=((worldY+(salt%5))%5+5)%5;tile=x===lane&&mark<3?choose([32,33,38]):choose([34,35,36,37,39]);flip=false;}
-    else {family="roadStone";const nearCore=[[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>isCore(x+dx,y+dy));tile=choose(level>=2&&nearCore?[...roadStoneSets[1],...roadStoneSets[2]]:roadStoneSets[level-1]);}
+   else if(level===4){
+    family="asphalt";const marked=((worldY+(salt%5))%5+5)%5<3;
+    tile=x===cx&&marked?choose([32,33,38]):choose([34,35,36,37,39,56,57]);flip=false;
+   }else {
+    family="roadStone";tile=choose(roadStoneSets[level-1]);
    }
-   out.push({tile,flip,family,edges});
+   out.push({tile,flip,family,edges,grade:level,tone});
   }
   if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);
   terrainCache.set(key,out);return out;
@@ -738,7 +756,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   }
  }
 
- const background=Object.freeze({version:1,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
+ const background=Object.freeze({version:2,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
   return {version,background,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,TICK,stageData,stageDefinition,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,regionUnlocked,frontierRegion,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
