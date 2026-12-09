@@ -1,3 +1,3 @@
-# 프로젝트 시작
+# 시작
 
-별도 초기화 절차 없음. 작업 안내: [CHATGPT_PROJECT_INSTRUCTIONS.md](CHATGPT_PROJECT_INSTRUCTIONS.md).
+[작업 기준](CHATGPT_PROJECT_INSTRUCTIONS.md). 별도 초기화 없음.
