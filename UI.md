@@ -56,9 +56,9 @@
 | 종류 | 수량 | 제작 현황 |
 |---|---:|---|
 | 공통 버튼 원본(기본·눌림) | 2 | 저장 완료 |
-| 그림 버튼 아이콘 | 8 기능 / 7 원화 | 최종 색상 승인; 좌우 화살표 공통 원화 1개, PNG Git 업로드 미완 |
+| 그림 버튼 아이콘 | 8 기능 / 7 원화 | 최종 색상 승인, PNG·JSON Git 저장 완료; 좌우 화살표 공통 원화 1개 |
 | 스킬 아이콘 | 8 | 저장 완료 |
-| 정보 표시 아이콘 | 12 | 사용자 승인 완료, PNG의 Git 업로드 미완 |
+| 정보 표시 아이콘 | 12 | 사용자 승인 원화 PNG·JSON Git 저장 완료 |
 | 일반 스테이지 노드 | 1 | 사용자 승인 원화 저장 완료 |
 | 클리어·실패 엠블럼 | 2 | 사용자 승인 원화 저장 완료 |
 | 공통 팝업 판넬 | 1 | 저장 완료 |
@@ -72,12 +72,12 @@
 - 스킬: [PNG](assets/ui/dumshot_skill_icons_2x4.png), [JSON](assets/ui/dumshot_skill_icons_2x4.json), 2×4, 256px, 1024×512 RGBA. 행 순서 공격력/연사력/이동속도/최대체력, 방어력/추가탄환/회복/치명타.
 - 공용 UI: [PNG](assets/ui/common_ui_source.png), [JSON](assets/ui/common_ui_source.json), 1448×1086, normal/pressed/popup/panel/hud/bar.
 
-### 승인되었으나 Git PNG 업로드 미완
+### 정보·그림 버튼·통합 시트: Git 저장 완료
 
 - 정보 12종: 코인, HP, 보스, 잠금, 클리어, 저장지점, 할인, 위험, 현재 위치, 최고 기록, 강화 가능, 장착 완료. `dumshot_info_icons_muted_3x4.png`, 3×4, 256px, 1024×768 RGBA.
 - 그림 버튼: `dumshot_picture_buttons_final_2x4.png`, 2×4, 256px, 1024×512 RGBA. 1행 설정/일시정지/닫기/왼쪽 화살표. 2행 빈 셀/효과음/배경음(밝은 하늘색 음표)/진동. 다음 지역은 왼쪽 화살표 좌우 반전. 8기능, 7원화. 외곽·빈 셀 알파 검사 완료 기록 있음.
 - 게임용 통합 시트 `dumshot_ui_atlas.png` + JSON: 정보 12+버튼 7, 4×5, 128px, 640×512 RGBA, 마지막 셀 빈 칸. next_region은 back 좌표 공유, flipX=true. 이번 재정리본: 개별 PNG 1,374,883B → 통합 PNG 384,715B(약 72.0% 감소). 기존 스킬/지도 시트는 미포함. 실제 게임 연결·확대 선명도 검수 미완.
-- 2026-12-09 사용자 재첨부 원본 13022.webp / 13021.png로 3개 PNG 재정리 및 RGBA·정확한 크기·셀 외곽 2px alpha=0·빈 셀 검사 완료. 원본 보존본 포함 업로드용 ZIP 제작. 좌표 JSON 3개는 Git 저장, 원본 2개 및 PNG 3개는 바이너리 전달 제한으로 Git 미저장. 실제 게임 연결·선명도 검수 미완. JSON의 sha256은 대응 PNG 검증용.
+- 2026-12-09 사용자 재첨부 원본 13022.webp / 13021.png로 3개 PNG 재정리 및 RGBA·정확한 크기·셀 외곽 2px alpha=0·빈 셀 검사 완료. 원본 2개([정보 원본](assets/source/ui/dumshot_info_icons_approved_original.webp), [버튼 원본](assets/source/ui/dumshot_picture_buttons_approved_original.png)), 정리 PNG 3개 및 좌표 JSON 3개 Git 저장 완료. 이미지 5개는 로컬과 Git blob SHA 일치 확인. 실제 게임 연결·선명도 검수 미완. JSON의 sha256은 대응 PNG 검증용.
 
 ### 지도 노드·결과 엠블럼: Git 저장 완료 기록
 
@@ -88,8 +88,8 @@
 
 ### 다음 제작
 
-1. 정보·그림 버튼·통합 시트 및 PSD 참고 자료의 바이너리 Git 업로드.
-2. 지역 지도 배경, 메인 일러스트.
-3. 공통 슬롯과 HP/진행 바 재사용·제작 상태 확인, 최종 화면 적용/검수.
+1. 지역 지도 배경, 메인 일러스트.
+2. 공통 슬롯과 HP/진행 바 재사용·제작 상태 확인, 최종 화면 적용/검수.
+3. PSD 참고 자료 Git 업로드(별도 미완).
 
 과거 승인 기록, 원화 해시 및 PSD 세부 파일명: [정리 전 원문](https://github.com/SuperSGames/Dumshot/blob/7a615c1819ee7fd5ee06f8083e5a7f55e8dfa133/GAME_DESIGN.md). 공통 템플릿: [UI 참고](https://github.com/SuperSGames/SuperSGames/blob/main/PROJECT_TEMPLATES/UI.md).
