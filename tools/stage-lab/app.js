@@ -38,7 +38,7 @@ function renderBackgroundUI(){
  const mode=$("backgroundMode"),variant=$("backgroundVariant"),note=$("backgroundStatus");
  if(!draft||!mode)return;
  const spec=C.background.forDraft(draft);mode.value=spec.mode;variant.value=spec.variant;
- note.textContent="단계형 자동 조합 v"+C.background.version+" · 인접 등급 차이 최대 1 · 승인 원화 70종 · "+(spec.mode==="auto"?"흙 75% / 혼합 지형":"지형 구간 탭 설정 사용")+" · 배경 시드 "+C.background.seed({node:{depth:+draft.id.split("-")[0],lane:+draft.id.split("-")[1]}},spec.variant);
+ note.textContent="단계형 자동 조합 v"+C.background.version+" · 인접 등급 차이 최대 1 · 차선 선명/마모/흐림 자동 전이 · 승인 원화 70종 · "+(spec.mode==="auto"?"흙 75% / 혼합 지형":"지형 구간 탭 설정 사용")+" · 배경 시드 "+C.background.seed({node:{depth:+draft.id.split("-")[0],lane:+draft.id.split("-")[1]}},spec.variant);
 }
 function updateBackground(mode,variant){if(!draft||busy)return;const next={version:1,mode,variant};try{C.background.forDraft({...draft,background:next});}catch(e){msg(e.message);renderBackgroundUI();return;}
  draft.background=next;settings.background={...next};changed();renderEditor();renderBackgroundUI();msg("배경만 변경 · 전투 배치 및 정답 유지 · 새 리비전 저장 가능");
