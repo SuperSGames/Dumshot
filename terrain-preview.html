@@ -136,7 +136,7 @@ const B=(()=>{
 
 return background;})();
 const $=id=>document.getElementById(id),cv=$("field"),ctx=cv.getContext("2d"),img=new Image();
-let ready=false,playing=false,full=false,raf=0,last=0;
+let ready=false,playing=false,full=false,raf=0,last=0,playTime=0;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),number=(id,min,max)=>clamp(Math.trunc(Number($(id).value)||0),min,max);
 function config(){const depth=number("depth",1,1000),lane=number("lane",0,4),variant=number("variant",0,999999),theme=$("theme").value;
 return {node:{depth,lane},spec:B.spec({version:1,mode:theme==="auto"?"auto":"segments",variant,segments:theme==="auto"?[]:[{start:0,end:90,kind:theme}]}),theme};}
@@ -146,11 +146,11 @@ function draw(){if(!ready)return;const c=config(),t=clock(),seed=B.seed({node:c.
 if(full){const worldRow=Math.floor((340-t*32)/69),block=Math.floor(worldRow/14),first=Math.floor(block/2)*2;const rows=28;height=rows*69;if(cv.height!==height)cv.height=height;ctx.clearRect(0,0,414,height);for(let y=0;y<rows;y++)for(let x=0;x<6;x++)drawTile(B.cell(seed,x,first*14+y,c.spec),x*69,y*69);}else{if(cv.height!==height)cv.height=height;B.paint(ctx,img,{node:c.node,distance:t*32},c.spec);}
 $("info").textContent=(full?"28행 전체 구역":"실제 게임 화면 414×680")+" · 시드 "+seed+" · 원화 70종 · 자동 혼합 구역 평균 흙 75%";}
 function stop(){playing=false;cancelAnimationFrame(raf);$("play").textContent="스크롤 재생";}
-function tick(now){if(!playing)return;if(!last)last=now;const dt=Math.min(.1,(now-last)/1000);last=now;const t=Math.min(90,clock()+dt);$("time").value=String(t);draw();if(t>=90){stop();return;}raf=requestAnimationFrame(tick);}
+function tick(now){if(!playing)return;if(!last)last=now;const dt=Math.min(.1,(now-last)/1000);last=now;playTime=Math.min(90,playTime+dt);$("time").value=String(playTime);draw();if(playTime>=90){stop();return;}raf=requestAnimationFrame(tick);}
 function jump(){if(!ready)return;stop();const c=config(),seed=B.seed({node:c.node},c.spec.variant),target=c.theme==="asphalt"?"asphalt":c.theme;
 let best=null;for(let y=-44;y<=4;y++)for(let x=0;x<6;x++){const p=B.cell(seed,x,y,c.spec);const t=(340-(y+.5)*69)/32;if(t<0||t>90)continue;if(target!=="auto"&&p.family!==target)continue;const score=(p.grade||0)*10+(p.laneStrength||0)*4;if(!best||score>best.score)best={t,score};}
 if(best)$("time").value=String(best.t);draw();}
-$("play").onclick=()=>{if(playing){stop();return;}full=false;$("overview").textContent="전체 구역";if(clock()>=90)$("time").value="0";playing=true;last=0;$("play").textContent="정지";raf=requestAnimationFrame(tick);};
+$("play").onclick=()=>{if(playing){stop();return;}full=false;$("overview").textContent="전체 구역";if(clock()>=90)$("time").value="0";playing=true;last=0;playTime=clock();$("play").textContent="정지";raf=requestAnimationFrame(tick);};
 $("reset").onclick=()=>{stop();$("time").value="0";draw();};$("overview").onclick=()=>{stop();full=!full;$("overview").textContent=full?"전투 화면":"전체 구역";draw();};$("jump").onclick=jump;
 $("reroll").onclick=()=>{$("variant").value=String((number("variant",0,999999)+1)%1000000);jump();};$("theme").onchange=jump;
 for(const id of ["depth","lane","variant"])$(id).onchange=()=>{if(id==="depth")$(id).value=number(id,1,1000);if(id==="variant")$(id).value=number(id,0,999999);jump();};$("time").oninput=()=>{stop();draw();};
