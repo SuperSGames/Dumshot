@@ -1,7 +1,7 @@
 "use strict";
 (()=>{
 const dialog=$("playtestDialog"),cv=$("playtestView"),cx=cv.getContext("2d");let session=null,raf=0,drag=false;
-function draw(g){cx.fillStyle="#514737";cx.fillRect(0,0,414,680);const token=(text,x,y,color,size)=>{cx.fillStyle=color;cx.font="bold "+size+"px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(text,x,y);};const disk=(x,y,r,color)=>{cx.beginPath();cx.arc(x,y,r,0,Math.PI*2);cx.fillStyle=color;cx.fill();};
+function draw(g){C.background.paint(cx,imgs.terrain,g);const token=(text,x,y,color,size)=>{cx.fillStyle=color;cx.font="bold "+size+"px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(text,x,y);};const disk=(x,y,r,color)=>{cx.beginPath();cx.arc(x,y,r,0,Math.PI*2);cx.fillStyle=color;cx.fill();};
  for(const o of g.obstacles){const q=C.obstacleRect(g,o);cx.fillStyle="#746451";cx.fillRect(q.x,q.y,q.w,q.h);token(o.kind,q.x+q.w/2,q.y+q.h/2,"#e1c49c",10);}
  for(const t of g.turrets){const q=C.turretCenter(g,t);token(t.warning?"!":"T",q.x,q.y,t.warning?"#ffad66":"#ded1b2",18);if(t.warning){cx.strokeStyle="#ff9b60";cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(q.x+Math.cos(t.locked)*60,q.y+Math.sin(t.locked)*60);cx.stroke();}}
  for(const e of g.enemies){disk(e.x,e.y,e.type==="boss"?24:12,"#d26859");token(e.type,e.x,e.y-16,"#fff",10);if(e.locked!==null&&e.locked!==undefined||e.dashUntil>g.tick)token("!",e.x,e.y-28,"#ffad66",17);}
