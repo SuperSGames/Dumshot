@@ -27,7 +27,7 @@
 - 정보·버튼·통합 아틀라스 저장 완료: `dumshot_info_icons_muted_3x4.png`, `dumshot_picture_buttons_final_2x4.png`, `dumshot_ui_atlas.png` 및 JSON. 4×5, 128px 런타임 셀, 19원화, 마지막 빈 칸. next_region은 back 좌표 flipX. PNG 384,715B. 밝은 하늘색 음표 유지. 원본도 저장됨.
 - 노드/결과: `dumshot_stage_result_icons_approved_1x3.png` + JSON, 승인된 13020.png 기준. 빈 팔각형·금별 월계수·금 간 방패 해골. 원본 보존.
 - 지도: [828×1792 PNG](assets/ui/dumshot_stage_map_828x1792.png), [불도장 원본](assets/source/ui/dumshot_logo_stamp.png). 배경·나침반·로고 고정, 노드·연결선만 이동. 산/물/장애물/끝선/타일 반복 없음.
-- 메인 배경·합성 시안 승인(2026-12-09): `assets/ui/dumshot_main_background.webp` (414×896, 검수용 축소·손실압축본), `preview/dumshot-main-actual.png` (828×1792, 실제 기존 로고·캐릭터·버튼 합성). 고해상도 원본 Git 저장은 미완. 각진 붉은 드럼통 버전 유지.
+- 메인 배경·합성 시안 승인(2026-12-09): `assets/ui/dumshot_main_background.webp` (414×896, 검수용 축소·손실압축본), `preview/dumshot-main-actual.png` (828×1792, 실제 기존 로고·캐릭터·버튼 합성). 고해상도 원본 `assets/source/ui/dumshot_main_background_original.png` (941×1672, 원본 PNG 그대로) 저장 완료. 각진 붉은 드럼통 버전 유지. 실제 구현 시 고해상도 원본에서 런타임 배경 제작.
 - 그림자: 실제 게임 원화 연결 시 캐릭터·몬스터·장애물·포탑 등 오브젝트의 바닥 접점에 크기와 형태에 맞는 그림자를 별도 렌더링. 원화에 굽지 않고 이동·낙차·깊이 순서에 맞춰 적용. 현재 구현하지 않음.
 - 다음: 공통 슬롯 및 HP/진행 바 재사용·적합성 확인 → 실제 화면 적용. PSD와 8개 추출 참고 PNG는 Git 업로드 미완. 원화 저장과 실제 연결·모바일 검수 구분.
 
