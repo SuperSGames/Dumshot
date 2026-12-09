@@ -33,3 +33,5 @@
 - 다음: HP/진행 바 재사용·적합성 확인 및 공용 게이지 채움 원화 → 실제 화면 적용. PSD와 8개 추출 참고 PNG는 Git 업로드 미완. 원화 저장과 실제 연결·모바일 검수 구분.
 
 상세 배치·승인·파일명·해시·원화 수량(41개 목표): [상세 원문](https://github.com/SuperSGames/Dumshot/blob/859eba8a11b3e7f8a4d430d4af4eb30b9e80bb04/UI.md).
+
+- 한글 UI 서체 확정(2026-12-09): 도현체(Do Hyeon), SIL OFL 1.1, 공식 Google Fonts 원본을 `assets/fonts/DoHyeon-Regular.ttf`와 라이선스로 자체 제공. 고정 414×896 기준 일반 20px, 주요 메인 버튼 32px, 제목 26px, 보조 14~18px. 실제 화면별 줄바꿈·기기 가독성 검수는 후속. 기존 아트 배치 적용과는 별도.
