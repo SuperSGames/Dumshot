@@ -1,3 +1,3 @@
-# 프로젝트 시작 안내
+# 프로젝트 시작
 
-덤샷의 현재 소스와 에셋을 기준으로 작업한다. 별도의 초기화 절차나 전체 문서 검토는 필요하지 않다.
+별도 초기화 절차 없음. 작업 안내: [CHATGPT_PROJECT_INSTRUCTIONS.md](CHATGPT_PROJECT_INSTRUCTIONS.md).
