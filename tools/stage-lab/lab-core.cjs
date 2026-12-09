@@ -46,6 +46,7 @@ function legacyDraft(input={}){
 }
 function newDraft(input={}){
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
+ const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"auto",variant:0}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
  d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v1";d.experience=experience.policy(input.experience);
  d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});d.progression.policy=C.validateEconomy(d.progression.policy??C.economyPolicy);try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
  const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));d.rewards=copy(input.rewards??{clearCoins:C.defaultStageCoins(n.depth,d.tier,n.checkpoint,d.progression.policy),reward:n.reward,discount:n.discount,killCoins:copy(d.progression.policy.stage.killCoins)});
@@ -102,6 +103,7 @@ function compile(d){
  function validateSegments(items,key,validate){fail(Array.isArray(items)&&items.length>0&&items.length<=36,key+" count");let end=0;for(const p of items){fail(p&&finite(p.start,0,d.duration)&&finite(p.end,0,d.duration)&&p.start===end&&p.end>p.start&&validate(p),key+" must be ordered, contiguous, valid");end=p.end;}fail(end===d.duration,key+" must cover full duration");}
  validateSegments(d.phases,"phases",p=>typeof p.name==="string"&&p.name.length<=80&&typeof p.intent==="string"&&p.intent.length<=240&&integer(p.intensity,1,10));
  validateSegments(d.terrainSegments,"terrain",p=>THEMES.includes(p.kind));
+ const background=C.background.forDraft(d);
  fail(integer(d.revision,1,9999)&&integer(d.seed,0,2147483647)&&integer(d.attempt,0,99),"revision/seed");
  fail(d.criteria.requireMovement===true,"무조작 실패 필수: 해제 불가");
  if(d.criteria.targetEnabled!==undefined)fail(typeof d.criteria.targetEnabled==="boolean"&&integer(d.criteria.targetExecution,0,100)&&d.criteria.targetExecution%10===0&&finite(d.criteria.targetWin,0,100)&&finite(d.criteria.targetTolerance,0,100),"probability target");
@@ -138,7 +140,7 @@ function compile(d){
  const turrets=d.turrets.map((t,i)=>({...t,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
  const reward=d.rewards??{clearCoins:C.node(42,...d.id.split("-").map(Number)).coins,reward:"coin",discount:0,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}};
  fail(integer(reward.clearCoins,0,100000)&&["coin","skill","weapon"].includes(reward.reward)&&finite(reward.discount,0,.9)&&(reward.reward!=="coin"||reward.discount===0)&&TYPES.every(k=>integer(reward.killCoins?.[k],0,10000)),"reward settings");
- const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{})}};
+ const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
