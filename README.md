@@ -1,10 +1,9 @@
-# 덤샷 (Dumshot)
+# 덤샷
 
-SuperSGames 모바일 2D 좀비 슈팅. 개발 중.
+모바일 2D 좀비 슈팅. 현재 본체 v0.3.16.
+- 게임: index.html
+- 기획: GAME_DESIGN.md
+- 화면·원화·애니메이션: UI.md
+- 스테이지 제작: tools/stage-lab/STAGE_DESIGN_SPEC.md
 
-- [게임](index.html)
-- [게임 기획](GAME_DESIGN.md)
-- [UI·원화](UI.md)
-- [스테이지 랩 실행](tools/stage-lab/README.md)
-
-라이선스 별도 지정 없음.
+문서는 게임 정보이며 작업 절차가 아니다.
