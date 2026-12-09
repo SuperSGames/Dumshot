@@ -1,0 +1,30 @@
+{
+  "image": "dumshot_stage_result_icons_approved_1x3.png",
+  "width": 2172,
+  "height": 724,
+  "rows": 1,
+  "columns": 3,
+  "cellWidth": 724,
+  "cellHeight": 724,
+  "transparentBorder": 2,
+  "icons": {
+    "stage_node": {
+      "x": 0,
+      "y": 0,
+      "w": 724,
+      "h": 724
+    },
+    "clear_emblem": {
+      "x": 724,
+      "y": 0,
+      "w": 724,
+      "h": 724
+    },
+    "fail_emblem": {
+      "x": 1448,
+      "y": 0,
+      "w": 724,
+      "h": 724
+    }
+  }
+}
