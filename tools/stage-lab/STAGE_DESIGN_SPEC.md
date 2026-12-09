@@ -12,3 +12,5 @@
 - 구형 CLI: `node tools/design-stage.cjs 2-2 crossfire data/draft-2-2.json` (crossfire/corridor/ambush/mixed), `node tools/verify-stages.cjs --draft data/draft-2-2.json` 또는 `node tools/verify-stages.cjs`, --strict 품질 차단. 양손 Lv1 권총/스킬 없음, 랩 성장검사와 별개. fingerprint 변경은 입장 게이트에 영향, 엔진 변경 후 재검사. examples/qualified-2-2*는 과거 초안.
 
 - 배경 생성기 v1(v0.3.20): 신규 초안은 ID 기반 자동 혼합(흙 75%, 승인 70종, 다른 재질 덩어리·전이), 배경만 새로 구성/변형 번호/기본 배경/단독 보기. 선택적으로 기존 지형 구간 설정을 사용(14행 패치 중심 시간 기준). 배경 설정은 초안 JSON 및 컴파일 정의 design.background에 저장. 게임 본체·랩 미리보기·정답 재생·직접 플레이 동일 생성기. 기존 정의 변경 없음. 배경 변경은 전투 배치·공략 유사도와 별개, 새 리비전은 재검증. 5,000 ID 시드 충돌 0, 420,000칸 검사, 15개 렌더 명령 일치; 로컬 브라우저 실행 검수 미실시.
+
+- v0.3.21 공통 생성기 v2: 70종 등급 분류, 재질별 거리 기반 전이, 연속 흙 톤 필드. 자동 혼합 흙 75% 유지. 아스팔트 중심은 화면 좌우 중 한쪽에 두어 3단계 돌 전이 공간 확보. 상하좌우 등급 차이 1 이하. 회귀 검사 `node tools/stage-lab/test-terrain.cjs` (5,000 ID·126만 칸·228만 인접쌍·렌더 명령 5표본). 배경 JSON 스키마 v1 호환. 기존 스테이지 전투 정의 유지. 원화 경계는 유지, 브라우저 검수 미실시.
