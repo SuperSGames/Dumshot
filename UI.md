@@ -29,6 +29,7 @@
 - 지도: [828×1792 PNG](assets/ui/dumshot_stage_map_828x1792.png), [불도장 원본](assets/source/ui/dumshot_logo_stamp.png). 배경·나침반·로고 고정, 노드·연결선만 이동. 산/물/장애물/끝선/타일 반복 없음.
 - 메인 배경·합성 시안 승인(2026-12-09): `assets/ui/dumshot_main_background.webp` (414×896, 검수용 축소·손실압축본), `preview/dumshot-main-actual.png` (828×1792, 실제 기존 로고·캐릭터·버튼 합성). 고해상도 원본 `assets/source/ui/dumshot_main_background_original.png` (941×1672, 원본 PNG 그대로) 저장 완료. 각진 붉은 드럼통 버전 유지. 실제 구현 시 고해상도 원본에서 런타임 배경 제작.
 - 그림자: 실제 게임 원화 연결 시 캐릭터·몬스터·장애물·포탑 등 오브젝트의 바닥 접점에 크기와 형태에 맞는 그림자를 별도 렌더링. 원화에 굽지 않고 이동·낙차·깊이 순서에 맞춰 적용. 현재 구현하지 않음.
-- 다음: 공통 슬롯 및 HP/진행 바 재사용·적합성 확인 → 실제 화면 적용. PSD와 8개 추출 참고 PNG는 Git 업로드 미완. 원화 저장과 실제 연결·모바일 검수 구분.
+- 공통 슬롯 승인 원본: [PNG](assets/source/ui/dumshot_common_slot_original.png), 1254×1254 RGBA, 1,365,231B, SHA-256 `a6e3acb3caae3a43d62cff7bd4fbde2f379b675cd3e50b2ab830e5b7dbe1e959`. 수정된 얇은 금속 테두리·작은 볼트 버전. 캐릭터/무기/스킬 공용; 상태별 테두리만 색 변경(내부 유지). 원본 저장, 런타임용 알파 정리·테두리 마스크·실제 적용은 미완.
+- 다음: HP/진행 바 재사용·적합성 확인 및 공용 게이지 채움 원화 → 실제 화면 적용. PSD와 8개 추출 참고 PNG는 Git 업로드 미완. 원화 저장과 실제 연결·모바일 검수 구분.
 
 상세 배치·승인·파일명·해시·원화 수량(41개 목표): [상세 원문](https://github.com/SuperSGames/Dumshot/blob/859eba8a11b3e7f8a4d430d4af4eb30b9e80bb04/UI.md).
