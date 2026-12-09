@@ -1,0 +1,268 @@
+{
+  "version": 4,
+  "status": "approved_visual_reference_not_integrated",
+  "cell": 256,
+  "assets": {
+    "body": "dumshot_boss_torsos_v3_2x3.png",
+    "arms": "dumshot_boss_ranged_arms_final_4x3.png",
+    "head": "dumshot_boss_heads_2x4.png"
+  },
+  "bodyAnchors": [
+    [
+      128,
+      17,
+      43,
+      81,
+      219,
+      77
+    ],
+    [
+      128,
+      9,
+      43,
+      57,
+      224,
+      47
+    ],
+    [
+      132,
+      12,
+      52,
+      45,
+      218,
+      44
+    ],
+    [
+      137,
+      10,
+      50,
+      49,
+      220,
+      53
+    ],
+    [
+      130,
+      12,
+      45,
+      57,
+      222,
+      53
+    ],
+    [
+      126,
+      29,
+      61,
+      68,
+      209,
+      68
+    ]
+  ],
+  "bodyAnchorFields": [
+    "neckX",
+    "neckY",
+    "leftShoulderX",
+    "leftShoulderY",
+    "rightShoulderX",
+    "rightShoulderY"
+  ],
+  "armAnchors": [
+    [
+      210,
+      40,
+      64,
+      137
+    ],
+    [
+      216,
+      42,
+      47,
+      166
+    ],
+    [
+      211,
+      40,
+      48,
+      145
+    ],
+    [
+      210,
+      40,
+      97,
+      138
+    ],
+    [
+      212,
+      39,
+      78,
+      138
+    ],
+    [
+      212,
+      43,
+      65,
+      148
+    ],
+    [
+      231,
+      33,
+      95,
+      99
+    ],
+    [
+      231,
+      34,
+      56,
+      143
+    ],
+    [
+      232,
+      34,
+      35,
+      95
+    ],
+    [
+      231,
+      34,
+      71,
+      123
+    ],
+    [
+      231,
+      34,
+      70,
+      119
+    ],
+    [
+      231,
+      34,
+      109,
+      102
+    ]
+  ],
+  "armAnchorFields": [
+    "pivotX",
+    "pivotY",
+    "muzzleX",
+    "muzzleY"
+  ],
+  "headAnchors": [
+    [
+      101,
+      231
+    ],
+    [
+      126,
+      230
+    ],
+    [
+      129,
+      231
+    ],
+    [
+      107,
+      232
+    ],
+    [
+      120,
+      231
+    ],
+    [
+      124,
+      231
+    ],
+    [
+      105,
+      231
+    ],
+    [
+      132,
+      231
+    ]
+  ],
+  "bodyOrigin": [
+    128,
+    250
+  ],
+  "breathing": {
+    "amplitude": 0.023,
+    "angularFrequency": 2.6,
+    "axis": "y"
+  },
+  "head": {
+    "scale": 0.64,
+    "neckOverlap": 34,
+    "flipWhenTargetRight": true
+  },
+  "arms": {
+    "scale": 0.92,
+    "lengthMultiplier": 1.13,
+    "widthMultiplier": 1.55,
+    "shoulderOffsetY": -10,
+    "leftAimRadians": [
+      2.36,
+      2.96
+    ],
+    "rightAimRadians": [
+      0.18,
+      0.78
+    ],
+    "flipRight": true,
+    "independentAim": true,
+    "scaleAxes": "along aim and perpendicular"
+  },
+  "drawOrder": [
+    "body",
+    "leftArm",
+    "rightArm",
+    "head"
+  ],
+  "approvedPreview": {
+    "path": "preview/dumshot_boss_actual_v4.png",
+    "combos": [
+      [
+        0,
+        4,
+        1,
+        2
+      ],
+      [
+        1,
+        7,
+        10,
+        1
+      ],
+      [
+        2,
+        8,
+        0,
+        7
+      ],
+      [
+        3,
+        9,
+        5,
+        0
+      ],
+      [
+        4,
+        2,
+        6,
+        5
+      ],
+      [
+        5,
+        11,
+        3,
+        3
+      ]
+    ],
+    "comboFields": [
+      "body",
+      "leftArm",
+      "rightArm",
+      "head"
+    ],
+    "scale": 0.79,
+    "baseTime": 0.65
+  }
+}
