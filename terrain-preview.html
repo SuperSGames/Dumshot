@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>덤샷 배경 검수</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#201e1a;color:#f6ecdc;font:16px system-ui,sans-serif}main{max-width:460px;margin:auto;padding:12px}h1{font-size:24px;margin:0 0 4px}p{margin:6px 0;line-height:1.4}small{color:#c5b9aa}button,select,input{font:inherit;color:inherit}button,select,input[type=number]{min-height:42px;background:#37332c;border:1px solid #776a59;border-radius:8px;padding:6px 9px}button:active{background:#554734}button:disabled{opacity:.4}label{font-size:13px;color:#d7c8b4;display:flex;flex-direction:column;gap:4px}.row{display:flex;align-items:end;gap:8px;margin:8px 0}.row>*{flex:1;min-width:0}canvas{display:block;width:100%;height:auto;background:#67513f;touch-action:pan-y}#time{width:100%;accent-color:#e4b86e}#status{font-size:14px;min-height:20px}#atlasFile{max-width:100%;font-size:13px}details{margin-top:10px}output{font-variant-numeric:tabular-nums}
+</style></head><body><main><h1>덤샷 배경 검수</h1><small>실제 랩·게임 공통 생성기 v3 / 본체 v0.3.22</small>
+<div class="row"><label>스테이지<input id="depth" type="number" min="1" max="1000" value="1" inputmode="numeric"></label><label>경로<select id="lane"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option><option value="4">5</option></select></label><label>변형 번호<input id="variant" type="number" min="0" max="999999" value="0" inputmode="numeric"></label></div>
+<div class="row"><label>지형 구성<select id="theme"><option value="auto">자동 혼합</option><option value="dirt">흙</option><option value="stone">바위</option><option value="grass">풀</option><option value="brick">벽돌</option><option value="asphalt">아스팔트</option></select></label><button id="reroll">새 배경</button><button id="jump">구역 찾기</button></div>
+<p id="status" role="status">원화 불러오는 중</p><canvas id="field" width="414" height="680" aria-label="실제 전투 배경"></canvas>
+<div class="row"><button id="play">스크롤 재생</button><button id="reset">처음으로</button><button id="overview">전체 구역</button></div>
+<label>이동 거리 / 시간 <output id="timeText">0.0초</output><input id="time" type="range" min="0" max="90" step="0.05" value="0"></label>
+<p><small id="info">실제 원화 70종 · 69px 타일 · 자동 혼합 구역 평균 흙 75%</small></p>
+<details><summary>원화 로딩 실패 시</summary><p>저장소의 768×864 지형 PNG를 직접 선택할 수 있어요.</p><input id="atlasFile" type="file" accept="image/png"></details></main>
+<script>"use strict";
+const B=(()=>{
+ function artHash(n){n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0;}
+ // Terrain uses only approved atlas pixels. All visual RNG is independent of combat.
+ const TERRAIN_ROWS=14,TERRAIN_COLS=6,TERRAIN_PATCH=21;
+ const terrainCache=new Map();
+ const terrainUnit=n=>artHash(n)/4294967296;
+ function terrainSeed(game,variant=0){return artHash((game.node?game.node.depth*99991+(game.node.lane+1)*997:813703)+Math.imul(variant,15485863));}
+ const terrainModes=["auto","segments"],terrainThemes=["dirt","grass","stone","brick","asphalt"];
+ function backgroundSpec(raw){if(raw==null)return {version:1,mode:"auto",variant:0,segments:[]};if(raw.version!==1||!terrainModes.includes(raw.mode)||!Number.isInteger(raw.variant)||raw.variant<0||raw.variant>999999)throw Error("invalid background settings");const segments=raw.mode==="segments"?raw.segments:[];if(!Array.isArray(segments)||segments.length>36||raw.mode==="segments"&&!segments.length)throw Error("invalid background segments");let end=0;for(const p of segments){if(!p||p.start!==end||!Number.isFinite(p.end)||p.end<=p.start||p.end>90||!terrainThemes.includes(p.kind))throw Error("invalid background segment");end=p.end;}return {version:1,mode:raw.mode,variant:raw.variant,segments:segments.map(({start,end,kind})=>({start,end,kind}))};}
+ function backgroundForDraft(d){const p=d.background??{version:1,mode:"auto",variant:0};return backgroundSpec({...p,segments:p.mode==="segments"?d.terrainSegments:[]});}
+ function backgroundKind(seed,block,spec){if(spec?.mode!=="segments")return terrainKind(seed,block);const seconds=Math.max(0,(340-(block*TERRAIN_ROWS+(TERRAIN_ROWS-1)/2)*69)/32),segments=spec.segments,p=segments.find(p=>p.start<=seconds&&seconds<p.end)||segments[segments.length-1];return p.kind==="asphalt"?"road":p.kind;}
+
+ function terrainNoise(seed,x,y,sx,sy){const a=x/sx,b=y/sy,ix=Math.floor(a),iy=Math.floor(b),u=a-ix,v=b-iy,smooth=q=>q*q*(3-2*q),sample=(i,j)=>terrainUnit(seed+Math.imul(i,7919)+Math.imul(j,104729)),p=smooth(u),q=smooth(v);return (sample(ix,iy)*(1-p)+sample(ix+1,iy)*p)*(1-q)+(sample(ix,iy+1)*(1-p)+sample(ix+1,iy+1)*p)*q;}
+ // Atlas classifications: zero-based IDs, disjoint density tiers; 64 and 68 excluded.
+ const dirtSets=[[0,1,2,3,4,5,6,7],[8,9,10,11,12,13,14,15],[16,17,18,19,20,21,22,23]];
+ const stoneSets=[[24,27],[26,28,31],[25,29,30]];
+ const grassSets=[[48,50,53],[49,52,55],[51,54]];
+ const roadStoneSets=[[24,27],[26,28,31],[58,59,60,61,62,63]];
+ // [tile, north,east,south,west edge coverage, total coverage, grade]
+ const brickTiles=[
+  [40,.5,0,.6,1,.55,2],[41,.65,.45,.1,.15,.4,2],[42,1,1,1,1,1,3],
+  [43,.15,.9,.65,0,.5,2],[44,.65,.75,1,1,.9,3],[45,0,0,0,0,.2,1],
+  [46,1,1,1,1,1,3],[47,.55,0,.5,1,.55,2],[65,1,1,1,1,1,3],
+  [66,1,1,1,1,1,3],[67,1,.25,.3,1,.65,2],[69,0,0,0,0,.2,1],
+  [70,.55,.45,.15,.05,.35,2],[71,.15,.35,.55,.15,.4,2]
+ ];
+ const terrainDirections=[[0,-1],[1,0],[0,1],[-1,0]];
+ function terrainKind(seed,block){const phase=artHash(seed+Math.imul(block,1103515245));const theme=seed%4;const list=[["stone","brick","grass","road","stone","brick"],["brick","grass","stone","brick","road","grass"],["grass","stone","brick","road","grass","stone"],["road","stone","brick","grass","stone","road"]][theme];return list[phase%list.length];}
+ // Road sections span two blocks so there is room for unmarked, faint, chipped,
+ // clear and fading centerline tiles, without sacrificing the three stone rings.
+ const laneTiles=Object.freeze([[34,35,36,37,39,56,57],[38],[33],[32]]);
+ function roadGroup(seed,block,spec){
+  const first=Math.floor(block/2)*2,kind=backgroundKind(seed,first,spec);
+  const road=kind==="road"||(spec?.mode==="segments"&&backgroundKind(seed,first+1,spec)==="road");
+  if(road)return {first,kind:"road",height:28,budget:42};
+  let own=backgroundKind(seed,block,spec);
+  if(own==="road")own=["stone","brick","grass"][artHash(seed+block*7919)%3];
+  return {first:block,kind:own,height:14,budget:21};
+ }
+ function terrainBlock(seed,block,spec){
+  const area=roadGroup(seed,block,spec),key=seed+":"+area.first+":"+area.kind+":"+area.height;
+  let result=terrainCache.get(key);
+  if(!result){const tiles=buildTerrainArea(seed,area.first,area.kind,area.height,area.budget);result=area.height===28?[tiles.slice(0,84),tiles.slice(84,168)]:[tiles];if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);terrainCache.set(key,result);}
+  return result[block-area.first];
+ }
+ function buildTerrainArea(seed,block,kind,height,budget){
+  const salt=artHash(seed^Math.imul(block,2654435761)),road=kind==="road",maxGrade=road?4:3;
+  const center=road?(terrainUnit(salt+17)<.5?0:5):.35+terrainUnit(salt+17)*4.3;
+  const cy=road?4+Math.floor(terrainUnit(salt+81)*14):4+Math.floor(terrainUnit(salt+81)*6);
+  const mid=cy+(road?3:0),bend=(terrainUnit(salt+129)-.5)*1.3,cx=Math.round(center);
+  const cells=[];
+  const valid=(x,y)=>x>=0&&x<6&&y>=0&&y<height;
+  const id=(x,y)=>y*6+x;
+  // Grow a connected irregular patch around one core (two for roads). The mandatory
+  // Manhattan neighborhood guarantees room for every intermediate ring; viewport sides
+  // are continuation edges, not artificial dirt boundaries. Blocks keep dirt at both ends.
+  for(let y=0;y<height;y++)for(let x=0;x<6;x++){
+   const dx=(x-center-bend*Math.sin((y-mid)*.55))/(road?2.2:1.9),dy=(y-mid)/(road?4.2:3.6);
+   const jitter=(terrainNoise(salt+91,x,y,2,3)-.5)*.42;
+   cells.push({x,y,i:id(x,y),score:1-dx*dx-dy*dy+jitter});
+  }
+  const eligible=cells.filter(p=>p.y>0&&p.y<height-1).sort((a,b)=>b.score-a.score||a.y-b.y||a.x-b.x);
+  const patch=new Set();
+  if(kind!=="dirt"){
+   for(const p of eligible){const d=Math.abs(p.x-cx)+(road?Math.max(cy-p.y,0,p.y-(cy+6)):Math.abs(p.y-cy));if(d<maxGrade)patch.add(p.i);}
+   while(patch.size<budget){const next=eligible.find(p=>!patch.has(p.i)&&terrainDirections.some(([dx,dy])=>valid(p.x+dx,p.y+dy)&&patch.has(id(p.x+dx,p.y+dy))));if(!next)throw Error("terrain patch disconnected");patch.add(next.i);}
+  }
+  // Multi-source distance from dirt: all orthogonal neighbors differ by <=1.
+  const levels=new Int8Array(cells.length);levels.fill(-1);const queue=[];
+  for(const p of cells)if(!patch.has(p.i)){levels[p.i]=0;queue.push(p);}
+  for(let j=0;j<queue.length;j++){const p=queue[j];for(const [dx,dy] of terrainDirections){const x=p.x+dx,y=p.y+dy;if(!valid(x,y))continue;const k=id(x,y);if(levels[k]<0){levels[k]=levels[p.i]+1;queue.push(cells[k]);}}}
+  const gradeAt=(x,y)=>valid(x,y)?Math.min(maxGrade,levels[id(x,y)]):0;
+  if(patch.size!==(kind==="dirt"?0:budget))throw Error("terrain area budget");
+  const laneRows=road?cells.filter(p=>p.x===cx&&gradeAt(p.x,p.y)===4).map(p=>p.y):[];
+  const laneStart=laneRows[0],laneEnd=laneRows[laneRows.length-1];
+  const out=[];
+  for(const p of cells){
+   const {x,y,i}=p,worldY=block*TERRAIN_ROWS+y,r=artHash(salt+Math.imul(i+1,2246822519)),left=x?out[i-1]:null,up=y?out[i-6]:null,level=gradeAt(x,y);
+   let tile,flip=!!(r&16),family="dirt",edges=null,tone=null,laneStrength=0,laneAxis=null;
+   const choose=list=>{const available=list.filter(n=>n!==left?.tile&&n!==up?.tile);const options=available.length?available:list;return options[(r>>>5)%options.length];};
+   if(!level){
+    // A single continuous world-space tone field, including across block boundaries.
+    // Smoothstep's maximum slope is 1.5/7 in X, 1.5/10 in Y, below the .28 band gap.
+    const shade=terrainNoise(seed+301,x,worldY,7,10);tone=shade<.36?0:shade>.64?2:1;tile=choose(dirtSets[tone]);
+   }else if(kind==="brick"){
+    family="brick";const wants=terrainDirections.map(([dx,dy])=>[0,.18,.62,1][gradeAt(x+dx,y+dy)]);
+    if(left?.edges)wants[3]=left.edges[1];if(up?.edges)wants[0]=up.edges[2];
+    let best=null;
+    for(const b of brickTiles)if(b[6]===level)for(const mirror of [false,true]){const es=mirror?[b[1],b[4],b[3],b[2]]:b.slice(1,5),coverage=[0,.2,.55,.95][level],err=es.reduce((sum,v,j)=>sum+Math.abs(v-wants[j])*(j===0||j===3?1.5:1),0)+Math.abs(b[5]-coverage)*1.4+(b[0]===left?.tile||b[0]===up?.tile?1.05:0)+terrainUnit(r+b[0]*131+(mirror?719:0))*.62;if(!best||err<best.err)best={tile:b[0],flip:mirror,edges:es,err};}
+    tile=best.tile;flip=best.flip;edges=best.edges;
+   }else if(kind==="stone"){family="stone";tile=choose(stoneSets[level-1]);}
+   else if(kind==="grass"){family="grass";tile=choose(grassSets[level-1]);}
+   else if(level===4){
+    family="asphalt";laneAxis=cx;
+    // Only the centerline column can carry markings. Both ends of every run are
+    // blank; fade by one strength per row, peak at clear, then fade out again.
+    if(x===cx)laneStrength=Math.max(0,Math.min(3,y-laneStart,laneEnd-y));
+    tile=choose(laneTiles[laneStrength]);flip=false;
+   }else {
+    family="roadStone";tile=choose(roadStoneSets[level-1]);
+   }
+   out.push({tile,flip,family,edges,grade:level,tone,laneStrength,laneAxis});
+  }
+  return out;
+ }
+ function terrainCell(seed,x,y,spec){const block=Math.floor(y/TERRAIN_ROWS),local=y-block*TERRAIN_ROWS;return terrainBlock(seed,block,spec)[local*6+x];}
+ function paintBackground(ctx,image,game,rawSpec){
+  ctx.clearRect(0,0,414,680);if(!image||!image.complete||image.naturalWidth!==768||image.naturalHeight!==864)return;
+  const world=game.distance+(game.endless?game.endless.startTick/60*game.scrollSpeed:0),row=Math.floor(world/69),offset=world-row*69,spec=backgroundSpec(rawSpec??game.definition?.design?.background),seed=terrainSeed(game,spec.variant);
+  ctx.imageSmoothingEnabled=true;
+  // Rounded shared boundaries avoid fractional-pixel seams while scrolling. No zoom, rotation or vertical flip.
+  for(let j=-1;offset+j*69<680;j++){
+   const y=Math.round(offset+j*69),h=Math.round(offset+(j+1)*69)-y;
+   for(let x=0;x<6;x++){const a=terrainCell(seed,x,j-row,spec),sx=a.tile%8*96,sy=Math.floor(a.tile/8)*96;
+    if(a.flip){ctx.save();ctx.translate((x+1)*69,y);ctx.scale(-1,1);ctx.drawImage(image,sx,sy,96,96,0,0,69,h);ctx.restore();}
+    else ctx.drawImage(image,sx,sy,96,96,x*69,y,69,h);
+   }
+  }
+ }
+
+ const background=Object.freeze({version:3,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
+
+
+return background;})();
+const $=id=>document.getElementById(id),cv=$("field"),ctx=cv.getContext("2d"),img=new Image();
+let ready=false,playing=false,full=false,raf=0,last=0;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),number=(id,min,max)=>clamp(Math.trunc(Number($(id).value)||0),min,max);
+function config(){const depth=number("depth",1,1000),lane=number("lane",0,4),variant=number("variant",0,999999),theme=$("theme").value;
+return {node:{depth,lane},spec:B.spec({version:1,mode:theme==="auto"?"auto":"segments",variant,segments:theme==="auto"?[]:[{start:0,end:90,kind:theme}]}),theme};}
+function clock(){return Number($("time").value);}
+function drawTile(tile,x,y){const sx=tile.tile%8*96,sy=Math.floor(tile.tile/8)*96;ctx.save();if(tile.flip){ctx.translate(x+69,y);ctx.scale(-1,1);ctx.drawImage(img,sx,sy,96,96,0,0,69,69);}else ctx.drawImage(img,sx,sy,96,96,x,y,69,69);ctx.restore();}
+function draw(){if(!ready)return;const c=config(),t=clock(),seed=B.seed({node:c.node},c.spec.variant);$("timeText").textContent=t.toFixed(1)+"초 · "+Math.round(t*32)+"px";let height=680;
+if(full){const worldRow=Math.floor((340-t*32)/69),block=Math.floor(worldRow/14),first=Math.floor(block/2)*2;const rows=28;height=rows*69;if(cv.height!==height)cv.height=height;ctx.clearRect(0,0,414,height);for(let y=0;y<rows;y++)for(let x=0;x<6;x++)drawTile(B.cell(seed,x,first*14+y,c.spec),x*69,y*69);}else{if(cv.height!==height)cv.height=height;B.paint(ctx,img,{node:c.node,distance:t*32},c.spec);}
+$("info").textContent=(full?"28행 전체 구역":"실제 게임 화면 414×680")+" · 시드 "+seed+" · 원화 70종 · 자동 혼합 구역 평균 흙 75%";}
+function stop(){playing=false;cancelAnimationFrame(raf);$("play").textContent="스크롤 재생";}
+function tick(now){if(!playing)return;if(!last)last=now;const dt=Math.min(.1,(now-last)/1000);last=now;const t=Math.min(90,clock()+dt);$("time").value=String(t);draw();if(t>=90){stop();return;}raf=requestAnimationFrame(tick);}
+function jump(){if(!ready)return;stop();const c=config(),seed=B.seed({node:c.node},c.spec.variant),target=c.theme==="asphalt"?"asphalt":c.theme;
+let best=null;for(let y=-44;y<=4;y++)for(let x=0;x<6;x++){const p=B.cell(seed,x,y,c.spec);const t=(340-(y+.5)*69)/32;if(t<0||t>90)continue;if(target!=="auto"&&p.family!==target)continue;const score=(p.grade||0)*10+(p.laneStrength||0)*4;if(!best||score>best.score)best={t,score};}
+if(best)$("time").value=String(best.t);draw();}
+$("play").onclick=()=>{if(playing){stop();return;}full=false;$("overview").textContent="전체 구역";if(clock()>=90)$("time").value="0";playing=true;last=0;$("play").textContent="정지";raf=requestAnimationFrame(tick);};
+$("reset").onclick=()=>{stop();$("time").value="0";draw();};$("overview").onclick=()=>{stop();full=!full;$("overview").textContent=full?"전투 화면":"전체 구역";draw();};$("jump").onclick=jump;
+$("reroll").onclick=()=>{$("variant").value=String((number("variant",0,999999)+1)%1000000);jump();};$("theme").onchange=jump;
+for(const id of ["depth","lane","variant"])$(id).onchange=()=>{if(id==="depth")$(id).value=number(id,1,1000);if(id==="variant")$(id).value=number(id,0,999999);jump();};$("time").oninput=()=>{stop();draw();};
+function loaded(){if(img.naturalWidth!==768||img.naturalHeight!==864){ready=false;$("status").textContent="원화 크기 오류: 768×864 필요";return;}ready=true;$("status").textContent="원화 연결 완료 · 새 배경을 눌러 비교하세요.";draw();}
+img.onload=loaded;img.onerror=()=>{$("status").textContent="원화 로딩 실패 · 아래에서 PNG를 선택하세요.";};
+$("atlasFile").onchange=()=>{const f=$("atlasFile").files[0];if(!f)return;const u=URL.createObjectURL(f);img.addEventListener("load",()=>URL.revokeObjectURL(u),{once:true});img.src=u;};
+img.src=location.protocol==="file:"?"https://raw.githubusercontent.com/SuperSGames/Dumshot/main/assets/terrain/dumshot_terrain_72_runtime.png":"assets/terrain/dumshot_terrain_72_runtime.png";
+</script></body></html>
