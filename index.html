@@ -700,8 +700,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function terrainBlock(seed,block,spec){
   const area=roadGroup(seed,block,spec),key=seed+":"+area.first+":"+area.kind+":"+area.height;
   let result=terrainCache.get(key);
-  if(!result){result=buildTerrainArea(seed,area.first,area.kind,area.height,area.budget);if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);terrainCache.set(key,result);}
-  const offset=(block-area.first)*84;return result.slice(offset,offset+84);
+  if(!result){const tiles=buildTerrainArea(seed,area.first,area.kind,area.height,area.budget);result=area.height===28?[tiles.slice(0,84),tiles.slice(84,168)]:[tiles];if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);terrainCache.set(key,result);}
+  return result[block-area.first];
  }
  function buildTerrainArea(seed,block,kind,height,budget){
   const salt=artHash(seed^Math.imul(block,2654435761)),road=kind==="road",maxGrade=road?4:3;
