@@ -1,0 +1,62 @@
+{
+  "image": "dumshot_picture_buttons_final_2x4.png",
+  "width": 1024,
+  "height": 512,
+  "rows": 2,
+  "columns": 4,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "transparentBorder": 2,
+  "icons": {
+    "settings": {
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "pause": {
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "close": {
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "back": {
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "sfx": {
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "music": {
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "vibration": {
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "next_region": {
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "flipX": true
+    }
+  },
+  "sha256": "326895ac693ae79bc9b5337407ce187fae320a50f731c823d74c0d12a93a4a41"
+}
