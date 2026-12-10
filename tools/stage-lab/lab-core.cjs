@@ -74,15 +74,17 @@ function newDraft(input={}){
   wave(attack,"walker",side?310:104,680,group,side?-30:30,18);
   wave(attack-45,i%3===2?"runner":"walker",130,-16,group,38,20);
   wave(attack+55,"clown",side?310:104,100);
-  if(d.difficulty>=4&&i%2===1)wave(attack+100,"tank",207,680);
+  if(i===1||d.difficulty>=4&&i%2===1)wave(attack+100,"tank",207,680);
  }
  // Obstacles are placed outside the core movement corridor. Retry variants never modify the answer.
  const obTypes=d.terrain==="dirt"?["crate","rock"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier"]:["crate","barrel"];
  d.obstacles=[{col:d.attempt%2?5:0,row:-12,kind:obTypes[0]},{col:d.attempt%2?0:5,row:-18,kind:obTypes[1]}];
  if(d.tier===3){
   // Galaga role: one screen-relative ranged boss. No chase fallback.
-  const t=Math.round((d.duration-12)*60),modes=["stationary","zigzag","curve"],attacks=["fan","aimed","radial","cross"];
-  d.waves.push({tick:t,formation:"line",type:"boss",count:1,spacing:30,side:"front",motion:modes[d.attempt%modes.length],attack:attacks[d.attempt%attacks.length],offset:0,anchorX:207,anchorY:-16,stepX:0,stepY:0,intent:"boss-pattern",screenPattern:true,heading:90,speedFactor:2.5,amplitude:55,period:5,activeSeconds:15,windup:.9,cooldown:2.4,bulletCount:5,bulletSpread:65,bulletSpeed:100,bulletRadius:5,bulletLife:5,damageFactor:.55,aimMode:"track",attackRange:650});
+  const t=60,attacks=["fan","radial","cross"];
+  d.waves.push({tick:t,formation:"line",type:"boss",count:1,spacing:30,side:"front",motion:"stationary",attack:attacks[d.attempt%attacks.length],offset:0,anchorX:207,anchorY:84,stepX:0,stepY:0,intent:"boss-pattern",screenPattern:true,heading:90,speedFactor:2.5,amplitude:55,period:5,activeSeconds:15,windup:.9,cooldown:2.4,bulletCount:7,bulletSpread:85,bulletSpeed:95,bulletRadius:6,bulletLife:6,damageFactor:.55,aimMode:"track",attackRange:650});
+  // Reinforcements continue throughout the fixed boss encounter, including after the last authored movement.
+  for(let tick=240;tick<d.duration*60-90&&d.waves.length<36;tick+=360){wave(tick,"walker",207,-16,2,38,20);}
  }
  d.waves.sort((a,b)=>a.tick-b.tick);
  if(input.turretEnabled!==false){
@@ -274,7 +276,7 @@ function assess(d){
  const answerMatches=d.answerPlan?.method==="route-first"&&JSON.stringify(d.answerPlan.actions.map(a=>[a.tick,a.x,a.y]))===JSON.stringify(d.route.slice(1))&&d.route[0][0]===0&&d.route[0][1]===207&&d.route[0][2]===460;
  const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-"));
  const rate=simple.filter(x=>x.won).length/simple.length;
- const warnings=[...v.warnings];if(!built.definition.spawns.some(e=>e[1]==="clown")||!built.definition.spawns.some(e=>["walker","runner","tank","animal"].includes(e[1]))||!(built.definition.turrets||[]).some(t=>t.speed<=120&&t.count>=3&&t.radius>=4))warnings.push("MIXED_PRESSURE_REQUIRED");if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
+ const warnings=[...v.warnings];if(!built.definition.spawns.some(e=>e[1]==="tank"))warnings.push("LARGE_ZOMBIE_REQUIRED");if(d.tier===3&&!built.definition.spawns.some(e=>e[1]==="boss"&&e[4]?.motion==="stationary"&&e[4]?.screenPattern))warnings.push("FIXED_BOSS_REQUIRED");if(!built.definition.spawns.some(e=>e[1]==="clown")||!built.definition.spawns.some(e=>["walker","runner","tank","animal"].includes(e[1]))||!(built.definition.turrets||[]).some(t=>t.speed<=120&&t.count>=3&&t.radius>=4))warnings.push("MIXED_PRESSURE_REQUIRED");if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
  if(!answerMatches)warnings.push("MISSING_OR_CHANGED_PREAUTHORED_PLAN");
  let probability=null;if(v.passed&&answerMatches){probability=curve(d);if(d.criteria.targetEnabled){const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(Math.abs(at.winPercent-d.criteria.targetWin)>d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}}
  if(v.solution?.threats?.zoneHits)warnings.push("ZONE_DAMAGE_ON_ANSWER");
@@ -286,7 +288,7 @@ function assess(d){
  let precise=null;if(v.passed){if(d.route.length>40)warnings.push("PRECISION_ROUTE_TOO_LONG");else{precise=precision.analyze(d.id,built.definition,proof.state,{full:false});warnings.push(...precise.flags);}}
  let growthDetail=null;if(v.passed&&d.route.length<=40){growthDetail=growthPrecision(d);if(growthDetail.flags.length)warnings.push("GROWTH_PRECISION_FAIL");}
  let experienceResult=null;if(v.passed&&d.route.length<=40){experienceResult=experience.audit(d.id,built.definition,proof.state,d.experience,boss.state);warnings.push(...experienceResult.blocking);if(experienceResult.blocking.length)warnings.push("EXPERIENCE_GATE_FAIL");}
- const qualityPassed=v.passed&&!warnings.some(x=>["MIXED_PRESSURE_REQUIRED","EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
+ const qualityPassed=v.passed&&!warnings.some(x=>["LARGE_ZOMBIE_REQUIRED","FIXED_BOSS_REQUIRED","MIXED_PRESSURE_REQUIRED","EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
  return {...v,qualityPassed,probability,precision:precise,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
