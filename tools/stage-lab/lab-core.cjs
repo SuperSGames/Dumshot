@@ -114,11 +114,11 @@ function newDraft(input={}){
  // A new pressure packet every ~3 seconds, with long stages using larger waves rather than exceeding 36 slots.
  const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.ceil(d.duration*(1.45+(d.difficulty-1)*.045));
  const packetSize=Math.min(8,Math.max(3,Math.ceil((targetEnemies-packetCount*.22)/packetCount)));
- const phaseOffset=Math.floor(layout()*4),tankAt=Math.floor(packetCount*.42);
+ const phaseOffset=Math.floor(layout()*4),tankAt=Math.floor(packetCount*.70),intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  for(let i=0;i<packetCount;i++){
   const t=12+Math.round(i*(d.duration*60-210)/Math.max(1,packetCount-1)),side=(i+phaseOffset)%4;
-  const type=i===0?"walker":i===tankAt?"tank":i%6===4?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
-  if(type==="tank"){wave(t,"tank",d.tier===3?103:207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:"stationary",attack:"fan",heading:90,windup:.8,cooldown:2.1,bulletCount:4,bulletSpread:48,bulletSpeed:105,bulletRadius:5,bulletLife:5,damageFactor:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
+  const type=i===0?"walker":i===tankAt?"tank":i%6===4&&!intro?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
+  if(type==="tank"){wave(t,"tank",d.tier===3?103:207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:"stationary",attack:intro?"aimed":"fan",heading:90,windup:intro?1:.8,cooldown:intro?2.6:2.1,bulletCount:intro?1:4,bulletSpread:intro?0:48,bulletSpeed:intro?90:105,bulletRadius:5,bulletLife:5,damageFactor:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
   if(type==="clown"){wave(t,"clown",side%2?-16:430,160,1);wave(t+35,"walker",side%2?430:-16,470,packetSize,0,16);continue;}
   const n=packetSize+(i%4===3?1:0);
   if(side===0)wave(t,type,side===0?70:130,-16,n,Math.min(40,Math.floor(270/Math.max(1,n-1))),16);
@@ -138,9 +138,9 @@ function newDraft(input={}){
  if(input.turretEnabled!==false){
   const col=d.attempt%2?5:0,row=-8-arenaRow,angle=90;
   d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:12+d.difficulty,hp:100,destructible:false,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
-  const count=Number(input.turretCount??2);fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
+  const count=intro?1:Number(input.turretCount??2);if(intro)Object.assign(d.turrets[0],{fire:"aimed",count:1,spread:0,windup:1,cooldown:3.5,speed:90,damage:5,endTick:arenaTick-1});fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
   for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5-col:col,row:(i===1?-5:-7)-arenaRow,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:1.8,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
-  d.criteria.requireProjectileContrast=true;
+  d.criteria.requireProjectileContrast=!intro;
  }
  
  // Choose safe object cells along the whole scrolling route.
@@ -329,15 +329,32 @@ function pacingRepair(d){
  return {status:improved?"PACING_PREVIEW":"NO_IMPROVEMENT",before,best:improved?best.row:before,draft:chosen,history,routePreserved:JSON.stringify([chosen.route,chosen.answerPlan,chosen.progression,chosen.rewards])===fixed,scope:"bounded pacing adjustment, no enemy count or economy changes; full quality and human review required"};
 }
 function experienceAudit(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const proof=proven(d);const minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return experience.audit(d.id,b.definition,proof.state,d.experience,minimum.state);}
+
+function combatRhythm(d,definition,state){
+ const g=C.verificationStart(copy(state),d.id,definition),stop=C.arenaTick(definition),last=definition.spawns.at(-1)[0],intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
+ let i=0,minHp=g.hp,peakBullets=0,peakEnemies=0,early=0,late=0,earlyN=0,lateN=0,launchesBefore=0,launchesAfter=0,previousLaunches=0,quiet=0,longestQuiet=0;
+ for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];C.step(g,C.TICK);minHp=Math.min(minHp,g.hp);peakBullets=Math.max(peakBullets,g.hostile.length);
+  const visible=g.enemies.filter(e=>e.hp>0&&e.x>=0&&e.x<=414&&e.y>=0&&e.y<=680).length;peakEnemies=Math.max(peakEnemies,visible);
+  const delta=g.threats.launched-previousLaunches;previousLaunches=g.threats.launched;if(g.tick<stop)launchesBefore+=delta;else launchesAfter+=delta;
+  if(g.tick<=last){if(g.tick<stop){early+=visible;earlyN++;}else{late+=visible;lateN++;}quiet=visible?0:quiet+1;longestQuiet=Math.max(longestQuiet,quiet);}
+ }
+ const before=early/Math.max(1,earlyN),after=late/Math.max(1,lateN),flags=[];
+ if(g.result!=="won"||g.escaped||g.kills!==definition.spawns.length)flags.push("ALL_KILLS_PLAYTEST_FAILED");
+ if(minHp<g.maxHp*(intro?.4:.25))flags.push("PLAYTEST_HP_MARGIN");
+ if(intro&&(before<2.5||after>before*1.6+1||peakBullets>4||peakEnemies>16||longestQuiet>240))flags.push("INTRO_RHYTHM_FAILED");
+ if(intro&&launchesAfter<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");
+ return {passed:!flags.length,flags,result:g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60};
+}
 function assess(d){
  const built=compile(d);if(d.combatProfile!=="hybrid-v2")return {id:d.id,passed:false,qualityPassed:false,status:"LEGACY_COMBAT_PROFILE",strictWarnings:["Regenerate with hybrid-v2; legacy drafts remain replayable."]};if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
  let proof;try{proof=proven(d);}catch(e){return {id:d.id,passed:false,qualityPassed:false,status:"ECONOMY_UNPROVEN",strictWarnings:[e.message]};}
  const terrain=terrainQuality(d.id,d.duration,C.background.forDraft(d)),density=densityQuality(d,built.definition);if(!terrain.passed||!density.passed)return {id:d.id,passed:false,qualityPassed:false,status:"LAYOUT_QUALITY_FAILED",strictWarnings:[...terrain.flags,...density.flags],terrain,density};
+ const rhythm=combatRhythm(d,built.definition,proof.state);if(!rhythm.passed)return {id:d.id,passed:false,qualityPassed:false,status:"PLAYTEST_FAILED",strictWarnings:rhythm.flags,terrain,density,rhythm};
  const v=verifyStage(C,d.id,built.definition,proof.state);
  const answerMatches=d.answerPlan?.method==="route-first"&&JSON.stringify(d.answerPlan.actions.map(a=>[a.tick,a.x,a.y]))===JSON.stringify(d.route.slice(1))&&d.route[0][0]===0&&d.route[0][1]===207&&d.route[0][2]===460;
  const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-"));
  const rate=simple.filter(x=>x.won).length/simple.length;
- const warnings=[...v.warnings];if(!built.definition.spawns.some(e=>e[1]==="tank"))warnings.push("LARGE_ZOMBIE_REQUIRED");if(d.tier===3&&!built.definition.spawns.some(e=>e[1]==="boss"&&e[4]?.motion==="stationary"&&e[4]?.screenPattern))warnings.push("FIXED_BOSS_REQUIRED");if(!built.definition.spawns.some(e=>e[1]==="clown")||!built.definition.spawns.some(e=>["walker","runner","tank","animal"].includes(e[1]))||!(built.definition.turrets||[]).some(t=>t.speed<=120&&t.count>=3&&t.radius>=4))warnings.push("MIXED_PRESSURE_REQUIRED");if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
+ const warnings=[...v.warnings];if(!built.definition.spawns.some(e=>e[1]==="tank"))warnings.push("LARGE_ZOMBIE_REQUIRED");if(d.tier===3&&!built.definition.spawns.some(e=>e[1]==="boss"&&e[4]?.motion==="stationary"&&e[4]?.screenPattern))warnings.push("FIXED_BOSS_REQUIRED");if(Number(d.id.split("-")[0])>3||d.tier===3){if(!built.definition.spawns.some(e=>e[1]==="clown")||!built.definition.spawns.some(e=>["walker","runner","tank","animal"].includes(e[1]))||!(built.definition.turrets||[]).some(t=>t.speed<=120&&t.count>=3&&t.radius>=4))warnings.push("MIXED_PRESSURE_REQUIRED");}if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
  if(!answerMatches)warnings.push("MISSING_OR_CHANGED_PREAUTHORED_PLAN");
  let probability=null;if(v.passed&&answerMatches){probability=curve(d);if(d.criteria.targetEnabled){const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(Math.abs(at.winPercent-d.criteria.targetWin)>d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}}
  if(v.solution?.threats?.zoneHits)warnings.push("ZONE_DAMAGE_ON_ANSWER");
@@ -375,6 +392,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
