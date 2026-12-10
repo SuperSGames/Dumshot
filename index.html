@@ -840,13 +840,13 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function wardrobeBody(ctx,art){const w=art.wardrobe;if(!w)return false;
   // New body art is centered at x=128, top y=50 within its 256px cell.
   // All original heads and independent feet retain their existing v9 coordinates.
-  const i=wardrobeSelection,scale=.60;ctx.drawImage(w.body,(i%6)*256,Math.floor(i/6)*256,256,256,144-128*scale,156-50*scale,256*scale,256*scale);return true;
+  const i=wardrobeSelection,q=w.pieces[i].info,b=q.bodyAlphaBounds,top=Array.isArray(b)?b[1]:50,height=Array.isArray(b)&&b[3]>top?b[3]-top:125,scale=72/height;ctx.drawImage(w.body,(i%6)*256,Math.floor(i/6)*256,256,256,144-128*scale,156-top*scale,256*scale,256*scale);return true;
  }
  function wardrobeArm(ctx,art,side,shoulderY,angle,kick=0){
   const w=art.wardrobe;if(!w)return false;
   const q=w.pieces[wardrobeSelection],r=art.rig.characters.red,sh=r.shoulders[side],scale=.27;
   // Source arm extends down-left. Right arm is mirrored. Shoulder cap is buried under body.
-  const sx=side?1:-1,base=side?Math.PI/4:3*Math.PI/4;
+  const base=side?Math.atan2(150,90):Math.atan2(150,-90);
   ctx.save();ctx.translate(sh[0]-Math.cos(angle??base)*kick,shoulderY-Math.sin(angle??base)*kick);
   if(angle!=null)ctx.rotate(angle-base);
   ctx.scale(side?-scale:scale,scale);ctx.drawImage(q.arm,-172,-62);ctx.restore();return true;
@@ -857,7 +857,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function drawHomeHero(ctx,art,t){const r=art.rig.characters.red,phase=2*Math.PI*t/art.rig.breath.periodSeconds,sy=1+art.rig.breath.amplitude*Math.sin(phase),arm=3*Math.PI/180*Math.sin(phase),follow=y=>r.hip+(y-r.hip)*sy;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.setTransform(ctx.canvas.width/256,0,0,ctx.canvas.height/256,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   const part=(i)=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
   part(5);part(4);
-  for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side];if(wardrobeArm(ctx,art,side,follow(sh[1]+4),(side?Math.PI/4:3*Math.PI/4)+(side?-arm:arm)))continue;ctx.save();ctx.translate(sh[0],follow(sh[1]));ctx.rotate(side?-arm:arm);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
+  for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side];if(wardrobeArm(ctx,art,side,follow(sh[1]+4),(side?Math.atan2(150,90):Math.atan2(150,-90))+(side?-arm:arm)))continue;ctx.save();ctx.translate(sh[0],follow(sh[1]));ctx.rotate(side?-arm:arm);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
   ctx.save();ctx.translate(0,r.hip);ctx.scale(1,sy);ctx.translate(0,-r.hip);if(!wardrobeBody(ctx,art))part(1);ctx.restore();
   ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor-(art.rig.breath.headOverlapPixels?.red||0));part(0);ctx.restore();
  }
