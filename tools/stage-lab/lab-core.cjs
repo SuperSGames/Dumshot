@@ -158,7 +158,17 @@ function draftCandidate(input={}){
   if(!(depth===1&&lane===1)){const offset=(depth*2+lane+d.attempt)%profiles.length;
    d.turrets.forEach((q,i)=>{const profile=profiles[(offset+i*2)%profiles.length];Object.assign(q,profile,{startTick:i===0?90:Math.round(arenaTick*.48),endTick:i===0?Math.round(arenaTick*.53):arenaTick-1});});
   }
-  for(const q of d.turrets){q.damage=Math.min(100,q.damage*d.tuning.pressure);q.cooldown=Math.max(.15,q.cooldown/d.tuning.pressure);q.windup=Math.min(5,q.windup*d.tuning.windup);}
+  // Align every firing window to an actually visible turret and a fair, dodgeable telegraph.
+  for(const [i,q] of d.turrets.entries()){
+   const start=Math.round((.09+.40*i/Math.max(1,d.turrets.length-1))*arenaTick),end=Math.round((i===d.turrets.length-1?.96:.52)*arenaTick);
+   const targetY=150+(i%2)*62+d.tuning.turretOffset*24;
+   q.row=-Math.max(1,Math.round((680+distance(start)+34.5-targetY)/69));
+   q.startTick=Math.max(60,start);q.endTick=Math.max(q.startTick+60,end);
+   const damage=q.kind==="fortified_gun_turret"?22:q.fire==="cross"?7:q.count===2?9:q.count===3?9:15;
+   q.damage=Math.min(36,damage*d.tuning.pressure);
+   q.cooldown=Math.max(1.9,q.cooldown*.77/d.tuning.pressure);
+   q.windup=Math.max(.8,Math.min(5,q.windup*d.tuning.windup));
+  }
   d.criteria.requireProjectileContrast=!intro;
  }
  

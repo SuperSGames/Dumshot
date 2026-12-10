@@ -86,8 +86,8 @@
   },
   "budget": 100,
   "phase": "BUILD",
-  "cohort": 94,
-  "steps": 94,
+  "cohort": 138,
+  "steps": 138,
   "stages": [
     {
       "id": "1-1",
@@ -108,7 +108,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-1",
@@ -118,8 +118,8 @@
         "regionBoss": false,
         "pattern": "mixed",
         "terrain": "brick",
-        "routeStyle": "intercept",
-        "attempt": 4,
+        "routeStyle": "three-lane",
+        "attempt": 6,
         "turretCount": 1,
         "progression": {
           "mapSeed": 42,
@@ -209,11 +209,11 @@
           }
         },
         "tuning": {
-          "density": 1.2200000000000002,
-          "spacing": 11,
+          "density": 1.3400000000000003,
+          "spacing": 8,
           "clearance": 22,
           "entryClear": 12,
-          "pressure": 1.3600000000000003,
+          "pressure": 1.4,
           "windup": 1,
           "turretOffset": -1,
           "frontBias": 0,
@@ -225,7 +225,7 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "INTRO_RHYTHM_FAILED"
+        "IDLE_CLEAR"
       ],
       "history": [
         {
@@ -272,6 +272,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "SIMPLE_ROUTE_WIN_RATE"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": 0.3870967741935484
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -294,7 +316,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-2",
@@ -304,8 +326,8 @@
         "regionBoss": false,
         "pattern": "pincer",
         "terrain": "dirt",
-        "routeStyle": "depth-shift",
-        "attempt": 4,
+        "routeStyle": "diagonal",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -395,13 +417,13 @@
           }
         },
         "tuning": {
-          "density": 1.1800000000000002,
-          "spacing": 10,
-          "clearance": 24,
+          "density": 1.2400000000000002,
+          "spacing": 8,
+          "clearance": 22,
           "entryClear": 16,
-          "pressure": 1.3600000000000003,
+          "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -454,6 +476,28 @@
           ],
           "action": "INCREASE_TIMED_PRESSURE",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
           "detail": {
             "simpleWinRate": null
           }
@@ -480,7 +524,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-3",
@@ -490,8 +534,8 @@
         "regionBoss": false,
         "pattern": "gauntlet",
         "terrain": "stone",
-        "routeStyle": "three-lane",
-        "attempt": 4,
+        "routeStyle": "intercept",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -581,13 +625,13 @@
           }
         },
         "tuning": {
-          "density": 1.1800000000000002,
+          "density": 1.2400000000000002,
           "spacing": 10,
-          "clearance": 24,
+          "clearance": 27,
           "entryClear": 16,
-          "pressure": 1.3600000000000003,
-          "windup": 1,
-          "turretOffset": 0,
+          "pressure": 1.3900000000000001,
+          "windup": 1.08,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -597,7 +641,7 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "IDLE_CLEAR"
+        "SIMPLE_ROUTE_WIN_RATE"
       ],
       "history": [
         {
@@ -643,6 +687,29 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "INTRO_RHYTHM_FAILED"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "SIMPLE_ROUTE_WIN_RATE"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": 0.41935483870967744
+          }
         }
       ]
     },
@@ -666,7 +733,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-5",
@@ -676,8 +743,8 @@
         "regionBoss": false,
         "pattern": "ambush",
         "terrain": "grass",
-        "routeStyle": "diagonal",
-        "attempt": 4,
+        "routeStyle": "depth-shift",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -767,13 +834,13 @@
           }
         },
         "tuning": {
-          "density": 1.2200000000000002,
-          "spacing": 11,
+          "density": 1.3400000000000003,
+          "spacing": 8,
           "clearance": 22,
           "entryClear": 12,
-          "pressure": 1.3600000000000003,
+          "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 0,
           "arenaAt": 0.72
         }
@@ -829,6 +896,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -851,7 +940,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-6",
@@ -861,8 +950,216 @@
         "regionBoss": false,
         "pattern": "corridor",
         "terrain": "asphalt",
-        "routeStyle": "intercept",
-        "attempt": 4,
+        "routeStyle": "three-lane",
+        "attempt": 6,
+        "turretCount": 2,
+        "progression": {
+          "mapSeed": 42,
+          "shopSeed": 42,
+          "purchases": [],
+          "policy": {
+            "schema": 1,
+            "priceGrowth": 0.55,
+            "weaponLevelCap": 20,
+            "weaponStats": {
+              "pistol": {
+                "damage": 24,
+                "delay": 0.27,
+                "count": 1,
+                "spread": 0.12,
+                "damageGrowth": 0.28
+              },
+              "shotgun": {
+                "damage": 10,
+                "delay": 0.8,
+                "count": 4,
+                "spread": 0.22,
+                "damageGrowth": 0.28
+              },
+              "rifle": {
+                "damage": 9,
+                "delay": 0.19,
+                "count": 1,
+                "spread": 0.08,
+                "damageGrowth": 0.28
+              }
+            },
+            "skillStats": {
+              "power": 0.15,
+              "rapid": 0.17,
+              "speed": 0.08,
+              "health": 20,
+              "armor": 0.16,
+              "multi": 1,
+              "regen": 0.5,
+              "crit": 0.08
+            },
+            "weaponPrices": {
+              "pistol": 35,
+              "shotgun": 70,
+              "rifle": 80
+            },
+            "skillPrices": {
+              "power": 30,
+              "rapid": 35,
+              "speed": 25,
+              "health": 30,
+              "armor": 35,
+              "multi": 55,
+              "regen": 45,
+              "crit": 40
+            },
+            "stage": {
+              "base": 18,
+              "perDepth": 5,
+              "perTier": 25,
+              "bossMultiplier": 1.45,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              },
+              "failedKillPercent": 100
+            },
+            "endless": {
+              "checkpointMeters": 100,
+              "revisitPercent": 5,
+              "newPercent": 100,
+              "checkpointBonus": 100,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              }
+            }
+          }
+        },
+        "tuning": {
+          "density": 1.3600000000000003,
+          "spacing": 8,
+          "clearance": 22,
+          "entryClear": 12,
+          "pressure": 1.4,
+          "windup": 1,
+          "turretOffset": -1,
+          "frontBias": 0,
+          "arenaAt": 0.7
+        }
+      },
+      "draft": null,
+      "local": null,
+      "growth": null,
+      "strict": null,
+      "lastFlags": [
+        "IDLE_CLEAR"
+      ],
+      "history": [
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 1,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "SIMPLE_ROUTE_WIN_RATE"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 2,
+          "detail": {
+            "simpleWinRate": 0.41935483870967744
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 3,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "SIMPLE_ROUTE_WIN_RATE"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 4,
+          "detail": {
+            "simpleWinRate": 0.41935483870967744
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "4-1",
+      "displayId": "1-8",
+      "tier": 2,
+      "boss": false,
+      "links": [
+        "1-2",
+        "3-1",
+        "7-3",
+        "3-4"
+      ],
+      "duration": 38,
+      "difficulty": 3,
+      "reward": "coin",
+      "coins": 88,
+      "curveTarget": 130,
+      "curveBand": {
+        "min": 100,
+        "max": 200
+      },
+      "attempts": 6,
+      "phase": "LOCAL_ONLY",
+      "settings": {
+        "displayId": "1-8",
+        "seed": 39637,
+        "duration": 38,
+        "difficulty": 2,
+        "regionBoss": false,
+        "pattern": "rear",
+        "terrain": "brick",
+        "routeStyle": "three-lane",
+        "attempt": 5,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -954,102 +1251,522 @@
         "tuning": {
           "density": 1.2400000000000002,
           "spacing": 8,
-          "clearance": 22,
-          "entryClear": 12,
+          "clearance": 24,
+          "entryClear": 16,
           "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
-          "frontBias": 0,
+          "turretOffset": 1,
+          "frontBias": 1,
           "arenaAt": 0.7
         }
       },
-      "draft": null,
-      "local": null,
-      "growth": null,
-      "strict": null,
-      "lastFlags": [
-        "SIMPLE_ROUTE_WIN_RATE"
-      ],
-      "history": [
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 1,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "SIMPLE_ROUTE_WIN_RATE"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 2,
-          "detail": {
-            "simpleWinRate": 0.41935483870967744
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 3,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "SIMPLE_ROUTE_WIN_RATE"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 4,
-          "detail": {
-            "simpleWinRate": 0.41935483870967744
-          }
-        }
-      ]
-    },
-    {
-      "id": "4-1",
-      "displayId": "1-8",
-      "tier": 2,
-      "boss": false,
-      "links": [
-        "1-2",
-        "3-1",
-        "7-3",
-        "3-4"
-      ],
-      "duration": 38,
-      "difficulty": 3,
-      "reward": "coin",
-      "coins": 88,
-      "curveTarget": 130,
-      "curveBand": {
-        "min": 100,
-        "max": 200
-      },
-      "attempts": 4,
-      "phase": "BUILD",
-      "settings": {
-        "displayId": "1-8",
+      "draft": {
+        "schema": 2,
+        "id": "4-1",
         "seed": 39637,
+        "attempt": 5,
         "duration": 38,
+        "tier": 1,
         "difficulty": 2,
-        "regionBoss": false,
         "pattern": "rear",
         "terrain": "brick",
-        "routeStyle": "depth-shift",
-        "attempt": 4,
-        "turretCount": 2,
+        "notes": "Hybrid v2: dense pursuit waves, varied obstacles, fixed ranged boss and immediate clear after all enemies. Terrain and density quality gates run before certification.",
+        "loadout": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        },
+        "criteria": {
+          "minHp": 25,
+          "maxSimpleWinRate": 0.35,
+          "requireMovement": true,
+          "requireAlternative": false,
+          "targetEnabled": false,
+          "targetExecution": 50,
+          "targetWin": 50,
+          "targetTolerance": 25,
+          "requireProjectileContrast": true
+        },
+        "phases": [
+          {
+            "name": "intro",
+            "start": 0,
+            "end": 8,
+            "intensity": 2,
+            "intent": "observe"
+          },
+          {
+            "name": "teach",
+            "start": 8,
+            "end": 15,
+            "intensity": 4,
+            "intent": "choose-side"
+          },
+          {
+            "name": "pressure",
+            "start": 15,
+            "end": 23,
+            "intensity": 7,
+            "intent": "switch-lane"
+          },
+          {
+            "name": "relief",
+            "start": 23,
+            "end": 30,
+            "intensity": 3,
+            "intent": "recover"
+          },
+          {
+            "name": "finale",
+            "start": 30,
+            "end": 38,
+            "intensity": 9,
+            "intent": "combine"
+          }
+        ],
+        "waves": [
+          {
+            "tick": 12,
+            "formation": "line",
+            "type": "walker",
+            "count": 7,
+            "spacing": 8,
+            "side": "front",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 70,
+            "anchorY": -16,
+            "stepX": 40,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 219,
+            "formation": "line",
+            "type": "walker",
+            "count": 7,
+            "spacing": 8,
+            "side": "rear",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 330,
+            "anchorY": 680,
+            "stepX": -35,
+            "stepY": 0,
+            "intent": "intercept-before-escape"
+          },
+          {
+            "tick": 426,
+            "formation": "line",
+            "type": "runner",
+            "count": 7,
+            "spacing": 8,
+            "side": "left",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": -16,
+            "anchorY": 304,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 633,
+            "formation": "line",
+            "type": "walker",
+            "count": 8,
+            "spacing": 8,
+            "side": "rear",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 330,
+            "anchorY": 680,
+            "stepX": -35,
+            "stepY": 0,
+            "intent": "intercept-before-escape"
+          },
+          {
+            "tick": 840,
+            "formation": "line",
+            "type": "clown",
+            "count": 1,
+            "spacing": 30,
+            "side": "left",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": -16,
+            "anchorY": 160,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 875,
+            "formation": "line",
+            "type": "walker",
+            "count": 7,
+            "spacing": 8,
+            "side": "right",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 430,
+            "anchorY": 470,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 1047,
+            "formation": "line",
+            "type": "animal",
+            "count": 7,
+            "spacing": 8,
+            "side": "front",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 70,
+            "anchorY": -16,
+            "stepX": 40,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 1254,
+            "formation": "line",
+            "type": "runner",
+            "count": 7,
+            "spacing": 8,
+            "side": "front",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 70,
+            "anchorY": -16,
+            "stepX": 40,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 1461,
+            "formation": "line",
+            "type": "tank",
+            "count": 1,
+            "spacing": 30,
+            "side": "front",
+            "motion": "stationary",
+            "attack": "fan",
+            "offset": 0,
+            "anchorX": 207,
+            "anchorY": 84,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure",
+            "screenPattern": true,
+            "heading": 90,
+            "windup": 0.8,
+            "cooldown": 2.1,
+            "bulletCount": 4,
+            "bulletSpread": 48,
+            "bulletSpeed": 105,
+            "bulletRadius": 5,
+            "bulletLife": 5,
+            "damageFactor": 0.55,
+            "aimMode": "track",
+            "attackRange": 650
+          },
+          {
+            "tick": 1501,
+            "formation": "line",
+            "type": "walker",
+            "count": 7,
+            "spacing": 8,
+            "side": "right",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 430,
+            "anchorY": 260,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 1668,
+            "formation": "line",
+            "type": "walker",
+            "count": 7,
+            "spacing": 8,
+            "side": "left",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": -16,
+            "anchorY": 493,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 1875,
+            "formation": "line",
+            "type": "walker",
+            "count": 7,
+            "spacing": 8,
+            "side": "rear",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 330,
+            "anchorY": 680,
+            "stepX": -35,
+            "stepY": 0,
+            "intent": "intercept-before-escape"
+          },
+          {
+            "tick": 2082,
+            "formation": "line",
+            "type": "clown",
+            "count": 1,
+            "spacing": 30,
+            "side": "right",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": 430,
+            "anchorY": 160,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure"
+          },
+          {
+            "tick": 2117,
+            "formation": "line",
+            "type": "walker",
+            "count": 7,
+            "spacing": 8,
+            "side": "left",
+            "motion": "chase",
+            "attack": "native",
+            "offset": 0,
+            "anchorX": -16,
+            "anchorY": 470,
+            "stepX": 0,
+            "stepY": 0,
+            "intent": "front-pressure"
+          }
+        ],
+        "obstacles": [
+          {
+            "col": 0,
+            "row": -2,
+            "kind": "crate"
+          },
+          {
+            "col": 0,
+            "row": -3,
+            "kind": "road_barrier"
+          },
+          {
+            "col": 0,
+            "row": -4,
+            "kind": "barrel"
+          },
+          {
+            "col": 0,
+            "row": -5,
+            "kind": "rock"
+          },
+          {
+            "col": 0,
+            "row": -13,
+            "kind": "road_barrier"
+          },
+          {
+            "col": 5,
+            "row": -14,
+            "kind": "crate"
+          },
+          {
+            "col": 3,
+            "row": -14,
+            "kind": "sandbags"
+          },
+          {
+            "col": 4,
+            "row": -14,
+            "kind": "rock"
+          },
+          {
+            "col": 5,
+            "row": -16,
+            "kind": "road_barrier"
+          },
+          {
+            "col": 0,
+            "row": -17,
+            "kind": "road_barrier"
+          },
+          {
+            "col": 5,
+            "row": -17,
+            "kind": "road_barrier"
+          }
+        ],
+        "turrets": [
+          {
+            "col": 5,
+            "row": -9,
+            "kind": "dual_gun_turret",
+            "fire": "cross",
+            "angle": 90,
+            "rotation": 180,
+            "range": 520,
+            "windup": 1.2,
+            "cooldown": 2.2,
+            "count": 4,
+            "speed": 82,
+            "spread": 0,
+            "damage": 9.799999999999999,
+            "hp": 100,
+            "destructible": false,
+            "aimMode": "track",
+            "startTick": 131,
+            "endTick": 760,
+            "radius": 3,
+            "life": 5
+          },
+          {
+            "col": 0,
+            "row": -12,
+            "kind": "dual_gun_turret",
+            "fire": "fan",
+            "angle": 90,
+            "rotation": 180,
+            "range": 520,
+            "windup": 0.85,
+            "cooldown": 1.9,
+            "count": 2,
+            "speed": 112,
+            "spread": 30,
+            "damage": 12.6,
+            "hp": 100,
+            "destructible": false,
+            "aimMode": "track",
+            "startTick": 716,
+            "endTick": 1403,
+            "radius": 3,
+            "life": 5
+          }
+        ],
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            285,
+            420
+          ],
+          [
+            518,
+            207,
+            420
+          ],
+          [
+            1005,
+            129,
+            420
+          ],
+          [
+            1493,
+            207,
+            420
+          ],
+          [
+            1980,
+            285,
+            420
+          ]
+        ],
+        "terrainSegments": [
+          {
+            "start": 0,
+            "end": 38,
+            "kind": "brick"
+          }
+        ],
+        "revision": 1,
+        "tuning": {
+          "density": 1.2400000000000002,
+          "spacing": 8,
+          "clearance": 24,
+          "entryClear": 16,
+          "pressure": 1.4,
+          "windup": 1,
+          "turretOffset": 1,
+          "frontBias": 1,
+          "arenaAt": 0.7
+        },
+        "background": {
+          "version": 1,
+          "mode": "auto",
+          "variant": 34
+        },
+        "combatProfile": "hybrid-v2",
+        "experience": {
+          "schema": 1,
+          "profiles": [
+            {
+              "id": "learning",
+              "keep": 0.65,
+              "delay": 24,
+              "jitter": 24
+            },
+            {
+              "id": "regular",
+              "keep": 0.85,
+              "delay": 12,
+              "jitter": 12
+            },
+            {
+              "id": "skilled",
+              "keep": 0.97,
+              "delay": 6,
+              "jitter": 6
+            }
+          ],
+          "samples": 24,
+          "skilledMinWin": 0.75,
+          "minimumSkillGap": 0.15,
+          "maxQuietSeconds": 5,
+          "maxEmptyTailSeconds": 3,
+          "maxSustainedPressureSeconds": 10,
+          "minimumWarningSeconds": 0.3,
+          "unlock": {
+            "gun_turret": 1,
+            "dual_gun_turret": 1,
+            "fortified_gun_turret": 1,
+            "rocket_turret": 4,
+            "electric_coil": 4,
+            "toxic_turret": 6,
+            "flame_turret": 6,
+            "saw_turret": 6,
+            "flail_turret": 6
+          },
+          "enforceRhythm": false,
+          "enforceSkill": false
+        },
         "progression": {
           "mapSeed": 42,
           "shopSeed": 42,
@@ -1137,25 +1854,127 @@
             }
           }
         },
-        "tuning": {
-          "density": 1.1800000000000002,
-          "spacing": 10,
-          "clearance": 24,
-          "entryClear": 16,
-          "pressure": 1.3600000000000003,
-          "windup": 1,
-          "turretOffset": 0,
-          "frontBias": 1,
-          "arenaAt": 0.7
+        "displayId": "1-8",
+        "mapRegion": 1,
+        "rewards": {
+          "clearCoins": 63,
+          "reward": "coin",
+          "discount": 0,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          }
+        },
+        "routeStyle": "three-lane",
+        "answerPlan": {
+          "version": 1,
+          "method": "route-first",
+          "actions": [
+            {
+              "tick": 30,
+              "x": 285,
+              "y": 420,
+              "intent": "first authored tactical target"
+            },
+            {
+              "tick": 518,
+              "x": 207,
+              "y": 420,
+              "intent": "move to authored tactical target"
+            },
+            {
+              "tick": 1005,
+              "x": 129,
+              "y": 420,
+              "intent": "move to authored tactical target"
+            },
+            {
+              "tick": 1493,
+              "x": 207,
+              "y": 420,
+              "intent": "move to authored tactical target"
+            },
+            {
+              "tick": 1980,
+              "x": 285,
+              "y": 420,
+              "intent": "move to authored tactical target"
+            }
+          ]
+        },
+        "turretCount": 2,
+        "turretEnabled": true
+      },
+      "local": {
+        "passed": true,
+        "fingerprint": "1ab7f242",
+        "simpleWinRate": 0.3225806451612903,
+        "basic": {
+          "passed": true,
+          "primary": {
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 68,
+            "escaped": 0,
+            "seconds": 42.96666666666667,
+            "stuck": null,
+            "reason": null
+          },
+          "minimum": {
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 68,
+            "escaped": 0,
+            "seconds": 42.96666666666667,
+            "stuck": null,
+            "reason": null
+          },
+          "rhythm": {
+            "passed": true,
+            "flags": [],
+            "stuck": null,
+            "result": "won",
+            "kills": 81,
+            "hp": 44.80000000000001,
+            "minHp": 44.80000000000001,
+            "seconds": 38.96666666666667,
+            "earlyMeanEnemies": 4.0773972602739725,
+            "lateMeanEnemies": 4.239716312056737,
+            "peakBullets": 7,
+            "peakEnemies": 9,
+            "launchesBefore": 20,
+            "launchesAfter": 10,
+            "longestQuietSeconds": 0.8666666666666667
+          },
+          "minimumRhythm": {
+            "passed": true,
+            "flags": [],
+            "stuck": null,
+            "result": "won",
+            "kills": 81,
+            "hp": 44.80000000000001,
+            "minHp": 44.80000000000001,
+            "seconds": 38.96666666666667,
+            "earlyMeanEnemies": 4.0773972602739725,
+            "lateMeanEnemies": 4.239716312056737,
+            "peakBullets": 7,
+            "peakEnemies": 9,
+            "launchesBefore": 20,
+            "launchesAfter": 10,
+            "longestQuietSeconds": 0.8666666666666667
+          },
+          "flags": []
         }
       },
-      "draft": null,
-      "local": null,
       "growth": null,
       "strict": null,
-      "lastFlags": [
-        "IDLE_CLEAR"
-      ],
+      "lastFlags": [],
       "history": [
         {
           "phase": "BUILD",
@@ -1197,6 +2016,17 @@
           ],
           "action": "INCREASE_TIMED_PRESSURE",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
           "detail": {
             "simpleWinRate": null
           }
@@ -1224,7 +2054,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-9",
@@ -1234,8 +2064,8 @@
         "regionBoss": false,
         "pattern": "crossfire",
         "terrain": "dirt",
-        "routeStyle": "three-lane",
-        "attempt": 4,
+        "routeStyle": "intercept",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -1325,13 +2155,13 @@
           }
         },
         "tuning": {
-          "density": 1.1800000000000002,
+          "density": 1.2400000000000002,
           "spacing": 10,
-          "clearance": 24,
+          "clearance": 27,
           "entryClear": 16,
-          "pressure": 1.3600000000000003,
-          "windup": 1,
-          "turretOffset": 0,
+          "pressure": 1.3900000000000001,
+          "windup": 1.08,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -1384,6 +2214,28 @@
           ],
           "action": "INCREASE_TIMED_PRESSURE",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
           "detail": {
             "simpleWinRate": null
           }
@@ -1411,7 +2263,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-10",
@@ -1421,195 +2273,8 @@
         "regionBoss": false,
         "pattern": "mixed",
         "terrain": "stone",
-        "routeStyle": "diagonal",
-        "attempt": 4,
-        "turretCount": 2,
-        "progression": {
-          "mapSeed": 42,
-          "shopSeed": 42,
-          "purchases": [],
-          "policy": {
-            "schema": 1,
-            "priceGrowth": 0.55,
-            "weaponLevelCap": 20,
-            "weaponStats": {
-              "pistol": {
-                "damage": 24,
-                "delay": 0.27,
-                "count": 1,
-                "spread": 0.12,
-                "damageGrowth": 0.28
-              },
-              "shotgun": {
-                "damage": 10,
-                "delay": 0.8,
-                "count": 4,
-                "spread": 0.22,
-                "damageGrowth": 0.28
-              },
-              "rifle": {
-                "damage": 9,
-                "delay": 0.19,
-                "count": 1,
-                "spread": 0.08,
-                "damageGrowth": 0.28
-              }
-            },
-            "skillStats": {
-              "power": 0.15,
-              "rapid": 0.17,
-              "speed": 0.08,
-              "health": 20,
-              "armor": 0.16,
-              "multi": 1,
-              "regen": 0.5,
-              "crit": 0.08
-            },
-            "weaponPrices": {
-              "pistol": 35,
-              "shotgun": 70,
-              "rifle": 80
-            },
-            "skillPrices": {
-              "power": 30,
-              "rapid": 35,
-              "speed": 25,
-              "health": 30,
-              "armor": 35,
-              "multi": 55,
-              "regen": 45,
-              "crit": 40
-            },
-            "stage": {
-              "base": 18,
-              "perDepth": 5,
-              "perTier": 25,
-              "bossMultiplier": 1.45,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              },
-              "failedKillPercent": 100
-            },
-            "endless": {
-              "checkpointMeters": 100,
-              "revisitPercent": 5,
-              "newPercent": 100,
-              "checkpointBonus": 100,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              }
-            }
-          }
-        },
-        "tuning": {
-          "density": 1.1800000000000002,
-          "spacing": 10,
-          "clearance": 24,
-          "entryClear": 16,
-          "pressure": 1.3600000000000003,
-          "windup": 1,
-          "turretOffset": 0,
-          "frontBias": 1,
-          "arenaAt": 0.7
-        }
-      },
-      "draft": null,
-      "local": null,
-      "growth": null,
-      "strict": null,
-      "lastFlags": [
-        "IDLE_CLEAR"
-      ],
-      "history": [
-        {
-          "phase": "BUILD",
-          "flags": [
-            "MONSTER_STUCK"
-          ],
-          "action": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
-          "attempt": 1,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 2,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 3,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 4,
-          "detail": {
-            "simpleWinRate": null
-          }
-        }
-      ]
-    },
-    {
-      "id": "3-3",
-      "displayId": "1-11",
-      "tier": 2,
-      "boss": false,
-      "links": [
-        "5-3",
-        "7-0",
-        "7-4",
-        "10-2",
-        "4-3"
-      ],
-      "duration": 38,
-      "difficulty": 4,
-      "reward": "weapon",
-      "coins": 83,
-      "curveTarget": 143,
-      "curveBand": {
-        "min": 100,
-        "max": 200
-      },
-      "attempts": 4,
-      "phase": "BUILD",
-      "settings": {
-        "displayId": "1-11",
-        "seed": 63394,
-        "duration": 38,
-        "difficulty": 3,
-        "regionBoss": false,
-        "pattern": "pincer",
-        "terrain": "grass",
-        "routeStyle": "intercept",
-        "attempt": 4,
+        "routeStyle": "depth-shift",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -1702,11 +2367,11 @@
           "density": 1.2400000000000002,
           "spacing": 8,
           "clearance": 22,
-          "entryClear": 12,
+          "entryClear": 16,
           "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
-          "frontBias": 0,
+          "turretOffset": 1,
+          "frontBias": 1,
           "arenaAt": 0.7
         }
       },
@@ -1715,7 +2380,216 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "IDLE_SURVIVED"
+        "ARENA_OBJECT_LAYOUT"
+      ],
+      "history": [
+        {
+          "phase": "BUILD",
+          "flags": [
+            "MONSTER_STUCK"
+          ],
+          "action": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+          "attempt": 1,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 2,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 3,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "3-3",
+      "displayId": "1-11",
+      "tier": 2,
+      "boss": false,
+      "links": [
+        "5-3",
+        "7-0",
+        "7-4",
+        "10-2",
+        "4-3"
+      ],
+      "duration": 38,
+      "difficulty": 4,
+      "reward": "weapon",
+      "coins": 83,
+      "curveTarget": 143,
+      "curveBand": {
+        "min": 100,
+        "max": 200
+      },
+      "attempts": 6,
+      "phase": "BUILD",
+      "settings": {
+        "displayId": "1-11",
+        "seed": 63394,
+        "duration": 38,
+        "difficulty": 3,
+        "regionBoss": false,
+        "pattern": "pincer",
+        "terrain": "grass",
+        "routeStyle": "three-lane",
+        "attempt": 6,
+        "turretCount": 2,
+        "progression": {
+          "mapSeed": 42,
+          "shopSeed": 42,
+          "purchases": [],
+          "policy": {
+            "schema": 1,
+            "priceGrowth": 0.55,
+            "weaponLevelCap": 20,
+            "weaponStats": {
+              "pistol": {
+                "damage": 24,
+                "delay": 0.27,
+                "count": 1,
+                "spread": 0.12,
+                "damageGrowth": 0.28
+              },
+              "shotgun": {
+                "damage": 10,
+                "delay": 0.8,
+                "count": 4,
+                "spread": 0.22,
+                "damageGrowth": 0.28
+              },
+              "rifle": {
+                "damage": 9,
+                "delay": 0.19,
+                "count": 1,
+                "spread": 0.08,
+                "damageGrowth": 0.28
+              }
+            },
+            "skillStats": {
+              "power": 0.15,
+              "rapid": 0.17,
+              "speed": 0.08,
+              "health": 20,
+              "armor": 0.16,
+              "multi": 1,
+              "regen": 0.5,
+              "crit": 0.08
+            },
+            "weaponPrices": {
+              "pistol": 35,
+              "shotgun": 70,
+              "rifle": 80
+            },
+            "skillPrices": {
+              "power": 30,
+              "rapid": 35,
+              "speed": 25,
+              "health": 30,
+              "armor": 35,
+              "multi": 55,
+              "regen": 45,
+              "crit": 40
+            },
+            "stage": {
+              "base": 18,
+              "perDepth": 5,
+              "perTier": 25,
+              "bossMultiplier": 1.45,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              },
+              "failedKillPercent": 100
+            },
+            "endless": {
+              "checkpointMeters": 100,
+              "revisitPercent": 5,
+              "newPercent": 100,
+              "checkpointBonus": 100,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              }
+            }
+          }
+        },
+        "tuning": {
+          "density": 1.3400000000000003,
+          "spacing": 8,
+          "clearance": 22,
+          "entryClear": 12,
+          "pressure": 1.4,
+          "windup": 1,
+          "turretOffset": -1,
+          "frontBias": 0,
+          "arenaAt": 0.72
+        }
+      },
+      "draft": null,
+      "local": null,
+      "growth": null,
+      "strict": null,
+      "lastFlags": [
+        "IDLE_CLEAR"
       ],
       "history": [
         {
@@ -1761,6 +2635,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "INTRO_RHYTHM_FAILED"
+          ],
+          "action": "REBALANCE_COMBAT_RHYTHM",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -1782,7 +2678,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-18",
@@ -1792,8 +2688,8 @@
         "regionBoss": false,
         "pattern": "gauntlet",
         "terrain": "asphalt",
-        "routeStyle": "depth-shift",
-        "attempt": 4,
+        "routeStyle": "diagonal",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -1885,7 +2781,7 @@
         "tuning": {
           "density": 1,
           "spacing": 20,
-          "clearance": 32,
+          "clearance": 28,
           "entryClear": 20,
           "pressure": 0.8200000000000001,
           "windup": 1.1600000000000001,
@@ -1899,7 +2795,7 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "ALL_KILLS_PLAYTEST_FAILED"
+        "ARENA_OBJECT_LAYOUT"
       ],
       "history": [
         {
@@ -1946,6 +2842,29 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "DENSITY_TOO_FEW_OBJECTS",
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -1968,7 +2887,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-17",
@@ -1978,8 +2897,8 @@
         "regionBoss": false,
         "pattern": "ambush",
         "terrain": "brick",
-        "routeStyle": "three-lane",
-        "attempt": 4,
+        "routeStyle": "intercept",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -2069,13 +2988,13 @@
           }
         },
         "tuning": {
-          "density": 1.12,
-          "spacing": 14,
+          "density": 1.2400000000000002,
+          "spacing": 10,
           "clearance": 27,
           "entryClear": 16,
-          "pressure": 1.15,
+          "pressure": 1.3900000000000001,
           "windup": 1.08,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -2085,7 +3004,7 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "IDLE_SURVIVED"
+        "IDLE_CLEAR"
       ],
       "history": [
         {
@@ -2131,6 +3050,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -2153,7 +3094,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-7",
@@ -2163,8 +3104,8 @@
         "regionBoss": false,
         "pattern": "corridor",
         "terrain": "dirt",
-        "routeStyle": "diagonal",
-        "attempt": 4,
+        "routeStyle": "depth-shift",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -2254,13 +3195,13 @@
           }
         },
         "tuning": {
-          "density": 1.1800000000000002,
-          "spacing": 10,
+          "density": 1.3000000000000003,
+          "spacing": 8,
           "clearance": 24,
           "entryClear": 16,
-          "pressure": 1.3600000000000003,
+          "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -2313,6 +3254,28 @@
           ],
           "action": "INCREASE_TIMED_PRESSURE",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
           "detail": {
             "simpleWinRate": null
           }
@@ -2339,7 +3302,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-20",
@@ -2349,8 +3312,215 @@
         "regionBoss": false,
         "pattern": "rear",
         "terrain": "stone",
-        "routeStyle": "intercept",
-        "attempt": 4,
+        "routeStyle": "three-lane",
+        "attempt": 6,
+        "turretCount": 2,
+        "progression": {
+          "mapSeed": 42,
+          "shopSeed": 42,
+          "purchases": [],
+          "policy": {
+            "schema": 1,
+            "priceGrowth": 0.55,
+            "weaponLevelCap": 20,
+            "weaponStats": {
+              "pistol": {
+                "damage": 24,
+                "delay": 0.27,
+                "count": 1,
+                "spread": 0.12,
+                "damageGrowth": 0.28
+              },
+              "shotgun": {
+                "damage": 10,
+                "delay": 0.8,
+                "count": 4,
+                "spread": 0.22,
+                "damageGrowth": 0.28
+              },
+              "rifle": {
+                "damage": 9,
+                "delay": 0.19,
+                "count": 1,
+                "spread": 0.08,
+                "damageGrowth": 0.28
+              }
+            },
+            "skillStats": {
+              "power": 0.15,
+              "rapid": 0.17,
+              "speed": 0.08,
+              "health": 20,
+              "armor": 0.16,
+              "multi": 1,
+              "regen": 0.5,
+              "crit": 0.08
+            },
+            "weaponPrices": {
+              "pistol": 35,
+              "shotgun": 70,
+              "rifle": 80
+            },
+            "skillPrices": {
+              "power": 30,
+              "rapid": 35,
+              "speed": 25,
+              "health": 30,
+              "armor": 35,
+              "multi": 55,
+              "regen": 45,
+              "crit": 40
+            },
+            "stage": {
+              "base": 18,
+              "perDepth": 5,
+              "perTier": 25,
+              "bossMultiplier": 1.45,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              },
+              "failedKillPercent": 100
+            },
+            "endless": {
+              "checkpointMeters": 100,
+              "revisitPercent": 5,
+              "newPercent": 100,
+              "checkpointBonus": 100,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              }
+            }
+          }
+        },
+        "tuning": {
+          "density": 1.2400000000000002,
+          "spacing": 10,
+          "clearance": 27,
+          "entryClear": 16,
+          "pressure": 1.3900000000000001,
+          "windup": 1.08,
+          "turretOffset": -1,
+          "frontBias": 1,
+          "arenaAt": 0.7
+        }
+      },
+      "draft": null,
+      "local": null,
+      "growth": null,
+      "strict": null,
+      "lastFlags": [
+        "IDLE_CLEAR"
+      ],
+      "history": [
+        {
+          "phase": "BUILD",
+          "flags": [
+            "MONSTER_STUCK"
+          ],
+          "action": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+          "attempt": 1,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 2,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 3,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "8-3",
+      "displayId": "1-21",
+      "tier": 2,
+      "boss": false,
+      "links": [
+        "7-3",
+        "3-4"
+      ],
+      "duration": 42,
+      "difficulty": 5,
+      "reward": "weapon",
+      "coins": 133,
+      "curveTarget": 187,
+      "curveBand": {
+        "min": 100,
+        "max": 200
+      },
+      "attempts": 6,
+      "phase": "BUILD",
+      "settings": {
+        "displayId": "1-21",
+        "seed": 102989,
+        "duration": 42,
+        "difficulty": 4,
+        "regionBoss": false,
+        "pattern": "crossfire",
+        "terrain": "grass",
+        "routeStyle": "diagonal",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -2441,12 +3611,12 @@
         },
         "tuning": {
           "density": 1.1800000000000002,
-          "spacing": 10,
-          "clearance": 24,
+          "spacing": 12,
+          "clearance": 25,
           "entryClear": 16,
-          "pressure": 1.3600000000000003,
-          "windup": 1,
-          "turretOffset": 0,
+          "pressure": 1.27,
+          "windup": 1.08,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -2457,190 +3627,6 @@
       "strict": null,
       "lastFlags": [
         "IDLE_CLEAR"
-      ],
-      "history": [
-        {
-          "phase": "BUILD",
-          "flags": [
-            "MONSTER_STUCK"
-          ],
-          "action": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
-          "attempt": 1,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 2,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 3,
-          "detail": {
-            "simpleWinRate": null
-          }
-        },
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 4,
-          "detail": {
-            "simpleWinRate": null
-          }
-        }
-      ]
-    },
-    {
-      "id": "8-3",
-      "displayId": "1-21",
-      "tier": 2,
-      "boss": false,
-      "links": [
-        "7-3",
-        "3-4"
-      ],
-      "duration": 42,
-      "difficulty": 5,
-      "reward": "weapon",
-      "coins": 133,
-      "curveTarget": 187,
-      "curveBand": {
-        "min": 100,
-        "max": 200
-      },
-      "attempts": 4,
-      "phase": "BUILD",
-      "settings": {
-        "displayId": "1-21",
-        "seed": 102989,
-        "duration": 42,
-        "difficulty": 4,
-        "regionBoss": false,
-        "pattern": "crossfire",
-        "terrain": "grass",
-        "routeStyle": "depth-shift",
-        "attempt": 4,
-        "turretCount": 2,
-        "progression": {
-          "mapSeed": 42,
-          "shopSeed": 42,
-          "purchases": [],
-          "policy": {
-            "schema": 1,
-            "priceGrowth": 0.55,
-            "weaponLevelCap": 20,
-            "weaponStats": {
-              "pistol": {
-                "damage": 24,
-                "delay": 0.27,
-                "count": 1,
-                "spread": 0.12,
-                "damageGrowth": 0.28
-              },
-              "shotgun": {
-                "damage": 10,
-                "delay": 0.8,
-                "count": 4,
-                "spread": 0.22,
-                "damageGrowth": 0.28
-              },
-              "rifle": {
-                "damage": 9,
-                "delay": 0.19,
-                "count": 1,
-                "spread": 0.08,
-                "damageGrowth": 0.28
-              }
-            },
-            "skillStats": {
-              "power": 0.15,
-              "rapid": 0.17,
-              "speed": 0.08,
-              "health": 20,
-              "armor": 0.16,
-              "multi": 1,
-              "regen": 0.5,
-              "crit": 0.08
-            },
-            "weaponPrices": {
-              "pistol": 35,
-              "shotgun": 70,
-              "rifle": 80
-            },
-            "skillPrices": {
-              "power": 30,
-              "rapid": 35,
-              "speed": 25,
-              "health": 30,
-              "armor": 35,
-              "multi": 55,
-              "regen": 45,
-              "crit": 40
-            },
-            "stage": {
-              "base": 18,
-              "perDepth": 5,
-              "perTier": 25,
-              "bossMultiplier": 1.45,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              },
-              "failedKillPercent": 100
-            },
-            "endless": {
-              "checkpointMeters": 100,
-              "revisitPercent": 5,
-              "newPercent": 100,
-              "checkpointBonus": 100,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              }
-            }
-          }
-        },
-        "tuning": {
-          "density": 1.12,
-          "spacing": 14,
-          "clearance": 27,
-          "entryClear": 16,
-          "pressure": 1.15,
-          "windup": 1.08,
-          "turretOffset": 0,
-          "frontBias": 1,
-          "arenaAt": 0.7
-        }
-      },
-      "draft": null,
-      "local": null,
-      "growth": null,
-      "strict": null,
-      "lastFlags": [
-        "SIMPLE_ROUTE_WIN_RATE"
       ],
       "history": [
         {
@@ -2686,6 +3672,29 @@
           "detail": {
             "simpleWinRate": 0.45161290322580644
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "DENSITY_TOO_FEW_OBJECTS",
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -2708,7 +3717,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-22",
@@ -2718,8 +3727,8 @@
         "regionBoss": false,
         "pattern": "mixed",
         "terrain": "asphalt",
-        "routeStyle": "three-lane",
-        "attempt": 4,
+        "routeStyle": "intercept",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -2809,13 +3818,13 @@
           }
         },
         "tuning": {
-          "density": 1.12,
-          "spacing": 14,
+          "density": 1.2400000000000002,
+          "spacing": 10,
           "clearance": 27,
           "entryClear": 16,
-          "pressure": 1.15,
+          "pressure": 1.3900000000000001,
           "windup": 1.08,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -2872,6 +3881,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -2894,7 +3925,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-24",
@@ -2904,8 +3935,8 @@
         "regionBoss": false,
         "pattern": "pincer",
         "terrain": "brick",
-        "routeStyle": "diagonal",
-        "attempt": 4,
+        "routeStyle": "depth-shift",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -2995,13 +4026,13 @@
           }
         },
         "tuning": {
-          "density": 1.12,
-          "spacing": 12,
+          "density": 1.2400000000000002,
+          "spacing": 8,
           "clearance": 26,
           "entryClear": 20,
-          "pressure": 1.2400000000000002,
+          "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 2,
           "arenaAt": 0.7
         }
@@ -3057,6 +4088,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -3079,7 +4132,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-23",
@@ -3089,8 +4142,8 @@
         "regionBoss": false,
         "pattern": "gauntlet",
         "terrain": "dirt",
-        "routeStyle": "intercept",
-        "attempt": 4,
+        "routeStyle": "three-lane",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -3180,13 +4233,13 @@
           }
         },
         "tuning": {
-          "density": 1.12,
-          "spacing": 14,
+          "density": 1.2400000000000002,
+          "spacing": 10,
           "clearance": 27,
           "entryClear": 16,
-          "pressure": 1.15,
+          "pressure": 1.3900000000000001,
           "windup": 1.08,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -3240,6 +4293,28 @@
           ],
           "action": "INCREASE_TIMED_PRESSURE",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_SURVIVED"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
           "detail": {
             "simpleWinRate": null
           }
@@ -4271,7 +5346,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-19",
@@ -4281,8 +5356,8 @@
         "regionBoss": false,
         "pattern": "corridor",
         "terrain": "grass",
-        "routeStyle": "three-lane",
-        "attempt": 4,
+        "routeStyle": "intercept",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -4374,7 +5449,7 @@
         "tuning": {
           "density": 1.1800000000000002,
           "spacing": 10,
-          "clearance": 24,
+          "clearance": 22,
           "entryClear": 16,
           "pressure": 1.3600000000000003,
           "windup": 1,
@@ -4388,7 +5463,7 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "IDLE_CLEAR"
+        "ARENA_OBJECT_LAYOUT"
       ],
       "history": [
         {
@@ -4431,6 +5506,28 @@
           ],
           "action": "INCREASE_TIMED_PRESSURE",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 6,
           "detail": {
             "simpleWinRate": null
           }
@@ -4455,7 +5552,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-12",
@@ -4465,8 +5562,8 @@
         "regionBoss": false,
         "pattern": "rear",
         "terrain": "asphalt",
-        "routeStyle": "diagonal",
-        "attempt": 4,
+        "routeStyle": "depth-shift",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -4556,13 +5653,13 @@
           }
         },
         "tuning": {
-          "density": 1.1800000000000002,
-          "spacing": 10,
+          "density": 1.3000000000000003,
+          "spacing": 8,
           "clearance": 24,
           "entryClear": 16,
-          "pressure": 1.3600000000000003,
+          "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 1,
           "arenaAt": 0.7
         }
@@ -4615,6 +5712,28 @@
           ],
           "action": "INCREASE_TIMED_PRESSURE",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
           "detail": {
             "simpleWinRate": null
           }
@@ -5530,7 +6649,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-13",
@@ -5540,8 +6659,8 @@
         "regionBoss": false,
         "pattern": "mixed",
         "terrain": "dirt",
-        "routeStyle": "depth-shift",
-        "attempt": 4,
+        "routeStyle": "diagonal",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -5631,13 +6750,13 @@
           }
         },
         "tuning": {
-          "density": 1.12,
-          "spacing": 12,
-          "clearance": 26,
+          "density": 1.1800000000000002,
+          "spacing": 10,
+          "clearance": 24,
           "entryClear": 20,
-          "pressure": 1.2400000000000002,
+          "pressure": 1.3600000000000003,
           "windup": 1,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 2,
           "arenaAt": 0.7
         }
@@ -5647,7 +6766,7 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "IDLE_SURVIVED"
+        "IDLE_CLEAR"
       ],
       "history": [
         {
@@ -5693,6 +6812,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ARENA_OBJECT_LAYOUT"
+          ],
+          "action": "REBUILD_OBJECT_DENSITY",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -5714,7 +6855,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-14",
@@ -5724,8 +6865,8 @@
         "regionBoss": false,
         "pattern": "pincer",
         "terrain": "stone",
-        "routeStyle": "three-lane",
-        "attempt": 4,
+        "routeStyle": "intercept",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -5815,13 +6956,13 @@
           }
         },
         "tuning": {
-          "density": 1.12,
-          "spacing": 12,
+          "density": 1.2400000000000002,
+          "spacing": 8,
           "clearance": 26,
           "entryClear": 20,
-          "pressure": 1.2400000000000002,
+          "pressure": 1.4,
           "windup": 1,
-          "turretOffset": 0,
+          "turretOffset": -1,
           "frontBias": 2,
           "arenaAt": 0.7
         }
@@ -5877,6 +7018,28 @@
           "detail": {
             "simpleWinRate": null
           }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 6,
+          "detail": {
+            "simpleWinRate": null
+          }
         }
       ]
     },
@@ -5899,7 +7062,7 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 4,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-4",
@@ -5909,8 +7072,8 @@
         "regionBoss": true,
         "pattern": "boss",
         "terrain": "grass",
-        "routeStyle": "diagonal",
-        "attempt": 4,
+        "routeStyle": "depth-shift",
+        "attempt": 6,
         "turretCount": 2,
         "progression": {
           "mapSeed": 42,
@@ -6001,13 +7164,13 @@
         },
         "tuning": {
           "density": 1.06,
-          "spacing": 16,
-          "clearance": 29,
-          "entryClear": 20,
-          "pressure": 1.03,
-          "windup": 1.08,
+          "spacing": 18,
+          "clearance": 34,
+          "entryClear": 24,
+          "pressure": 0.9400000000000001,
+          "windup": 1.1600000000000001,
           "turretOffset": 1,
-          "frontBias": 2,
+          "frontBias": 3,
           "arenaAt": 0.7
         }
       },
@@ -6016,9 +7179,8 @@
       "growth": null,
       "strict": null,
       "lastFlags": [
-        "ALL_KILLS_PLAYTEST_FAILED",
-        "PLAYTEST_HP_MARGIN",
-        "BOSS_RHYTHM_FAILED"
+        "MONSTER_STUCK",
+        "ALL_KILLS_PLAYTEST_FAILED"
       ],
       "history": [
         {
@@ -6063,6 +7225,31 @@
           ],
           "action": "RECOVER_DODGE_WINDOW",
           "attempt": 4,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN",
+            "BOSS_RHYTHM_FAILED"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 5,
+          "detail": {
+            "simpleWinRate": null
+          }
+        },
+        {
+          "phase": "BUILD",
+          "flags": [
+            "MONSTER_STUCK",
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ],
+          "action": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+          "attempt": 6,
           "detail": {
             "simpleWinRate": null
           }
