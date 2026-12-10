@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.79</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.80</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -81,7 +81,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .mapGraph{position:absolute;inset:0;overflow:hidden;touch-action:none}.stageMap .mapOrigin{position:absolute;width:76px;text-align:center;font-size:18px;color:#fff3db;pointer-events:none}
 .stageMap .mapLinks{position:absolute;left:0;top:0;width:414px;height:720px;pointer-events:none;background:transparent;touch-action:none}
 .stageMap .stageNode{position:absolute;width:78px;height:86px;border:0;background:transparent;color:#51351d;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px #f0d49a;touch-action:none}
-.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=0.3.79");background-repeat:no-repeat;vertical-align:middle}
+.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=0.3.80");background-repeat:no-repeat;vertical-align:middle}
 .stageMap .stageNode .nodeArt{position:relative;flex:none}
 .stageMap .stageNode .nodePointer{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px #42280e)}
 .stageMap .stageNode.chosen .nodePointer{display:block}
@@ -129,7 +129,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.79";
+  const version="0.3.80";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -1087,6 +1087,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 
 
  const RADIAL_STEP=105,MAP_W=414,MAP_H=720,HEX_Y=Math.sqrt(3)/2;
+ function gameTextFont(size){return size+"px "+getComputedStyle(document.body).fontFamily;}
  function outlineText(ctx,text,x,y,size){ctx.strokeStyle="#201810";ctx.lineWidth=size*.3;ctx.lineJoin="round";ctx.strokeText(text,x,y);ctx.fillText(text,x,y);}
  function atlasPosition(p,seed){
   const j=p.n.depth===1?0:Math.sin(p.n.depth*12.9898+p.n.lane*78.233+(seed%997))*6;
@@ -1122,7 +1123,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     const center=screenPos({x:(zone.q+zone.r/2)*RADIAL_STEP,y:zone.r*RADIAL_STEP*HEX_Y}),verts=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
     ctx.beginPath();for(let i=0;i<verts.length;i++){const [q,r]=verts[i],x=center.x+(q+r/2)*RADIAL_STEP*3.47,y=center.y+r*RADIAL_STEP*HEX_Y*3.47;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.closePath();
     ctx.fillStyle=zone.chapter%2?"rgba(113,83,43,.045)":"rgba(160,110,44,.045)";ctx.fill();ctx.strokeStyle="rgba(91,58,31,.60)";ctx.lineWidth=2.3;ctx.setLineDash([8,6]);ctx.stroke();ctx.setLineDash([]);
-    ctx.save();ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.fillStyle="#fff3db";outlineText(ctx,"지역 "+(zone.chapter+1)+" · "+zone.name,center.x,center.y-RADIAL_STEP*HEX_Y*3.35-7,13);ctx.restore();
+    ctx.save();ctx.font=gameTextFont(13);ctx.textAlign="center";ctx.fillStyle="#fff3db";outlineText(ctx,"지역 "+(zone.chapter+1)+" · "+zone.name,center.x,center.y-RADIAL_STEP*HEX_Y*3.35-7,13);ctx.restore();
    }
    const keep=new Set(),edges=new Set();let closest=Infinity,nearest=records[0]?.n||C.map(s,1,1)[0][0];
    const selectedState=selected?C.status(s,selected,done):null;
@@ -1175,6 +1176,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",stop);viewport.addEventListener("lostpointercapture",e=>{if(e.target===viewport)stop(e);});
   viewport.addEventListener("wheel",e=>{e.preventDefault();camera.x+=e.deltaX;camera.y+=e.deltaY;schedule();},{passive:false});
   jumpProgress();
+  if(document.fonts){document.fonts.ready.then(()=>{if(root.isConnected)schedule();});}
   mainArt().then(a=>{if(root.isConnected){art=a;applyMainArt(root,a);}}).catch(()=>{});
  }
 
@@ -1217,7 +1219,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
      if((f.kind==="death"?"ground":"front")!==layer)continue;
      const p=Math.max(0,Math.min(.999,f.age/f.life)),fade=1-p,sz=f.size||24;
      ctx.save();ctx.translate(f.x,f.y);ctx.globalAlpha=Math.min(1,fade*1.7);
-     if(f.kind==="crit"){ctx.fillStyle="#ffda72";ctx.font='18px "RixYeoljeongdo","Do Hyeon",sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,18);}
+     if(f.kind==="crit"){ctx.fillStyle="#ffda72";ctx.font=gameTextFont(18);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,18);}
      else if(fxReady()&&row[f.kind]!==undefined){
        const frame=Math.min(3,Math.floor(p*4));if(f.kind==="muzzle"||f.kind==="hit"||f.kind==="hostile")ctx.rotate(f.angle||0);
        const scale=f.kind==="death"?.8+.65*p:f.kind==="muzzle"?1+.2*p:.75+.45*p;
@@ -1264,7 +1266,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    if(keys.size){const dx=Number(keys.has("ArrowRight")||keys.has("d"))-Number(keys.has("ArrowLeft")||keys.has("a")),dy=Number(keys.has("ArrowDown")||keys.has("s"))-Number(keys.has("ArrowUp")||keys.has("w"));g.targetX=g.x+dx*100;g.targetY=g.y+dy*100;}
    accumulator+=dt;while(accumulator+1e-9>=C.TICK&&!g.result){const saved=g.endless?.checkpointTick;C.step(g,C.TICK);if(g.endless&&(saved!==g.endless.checkpointTick||g.tick%60===0)){C.bankEndless(s,g);persist();}accumulator-=C.TICK;}
    paintGround(ctx,g);drawFX(ctx,g,"ground");
-   function token(text,x,y,color,size){ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color;ctx.font=size+'px "RixYeoljeongdo","Do Hyeon",sans-serif';outlineText(ctx,text,x,y,size);}
+   function token(text,x,y,color,size){ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color;ctx.font=gameTextFont(size);outlineText(ctx,text,x,y,size);}
    for(const o of g.obstacles){const q=C.obstacleRect(g,o);if(q.y<680&&q.y+q.h>0&&o.kind!=="turret_base"&&!drawObstacle(ctx,o,q))token("장애물",q.x+q.w/2,q.y+q.h/2,"#d9b499",14);}
    const actors=g.enemies.map(e=>({y:e.y,enemy:e}));actors.push({y:g.y});actors.sort((a,b)=>a.y-b.y);
    for(const a of actors){if(!a.enemy){if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;token({walker:"좀비",runner:"빠름",tank:"탱커",clown:"삐에로",animal:"동물",boss:"BOSS"}[e.type],e.x,e.y,e.flash>0?"#ffffff":e.type==="boss"?"#ff6868":"#ffc998",e.type==="boss"?24:14);if(e.locked!==null&&e.locked!==undefined)token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
