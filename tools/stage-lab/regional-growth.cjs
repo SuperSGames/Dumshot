@@ -44,7 +44,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];
    try{
     for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
-     const def=source.definition,k=id+"|"+economy.key(economy.build(s))+"|"+C.fingerprint(s.labEconomy);
+     const def=source.definition,k=id+"|"+C.fingerprint(def)+"|"+economy.key(economy.build(s))+"|"+C.fingerprint(s.labEconomy);
      let game=memo.get(k);if(!game){const g=C.verificationStart(cp(s),id,def);let i=0,overlap=0;
       while(!g.result&&g.tick<(def.duration+45)*60){while(i+1<def.route.length&&def.route[i+1][0]<=g.tick)i++;g.targetX=def.route[i][1];g.targetY=def.route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;}
       if(g.result!=="won"||g.kills!==def.spawns.length||g.escaped||overlap)throw Error("predecessor replay failed "+id);game={mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};memo.set(k,game);
@@ -56,7 +56,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
     }
     if(!C.pathOpen(s,C.node(seed,...d.id.split("-").map(Number))))throw Error("target not unlocked");
     states.push({mode,policy,shopSeed,route:route.slice(),build:economy.build(s),coins:s.coins,ledger,state:s});
-   }catch(e){errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",error:e.message,ledger});}
+   }catch(e){errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",predecessor:/predecessor replay failed ([0-9]+-[0-4])/.exec(e.message)?.[1]??null,error:e.message,ledger});}
   }
   const result={paths,states,errors,invalid};stateCache.set(cacheKey,result);return result;
  }

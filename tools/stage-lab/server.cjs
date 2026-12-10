@@ -1,6 +1,6 @@
 "use strict";
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path");
-const L=require("./lab-core.cjs");
+const L=require("./lab-core.cjs"),R=require("./region-batch.cjs").factory(L);
 const root=path.resolve(__dirname,"../.."),draftDir=path.join(__dirname,"drafts");
 const catalog=()=>Object.fromEntries(["TYPES","FORMATIONS","MOTIONS","TURRETS","FIRE","THEMES","PATTERNS","OBSTACLES","LIMITS"].map(k=>[k,L[k]]));
 function list(){if(!fs.existsSync(draftDir))return [];return fs.readdirSync(draftDir).filter(n=>/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.json$/.test(n)).sort();}
@@ -12,8 +12,22 @@ const policyFile=path.join(draftDir,"economy-policy.json");
 function getPolicy(){return fs.existsSync(policyFile)?L.policyPreview(JSON.parse(fs.readFileSync(policyFile,"utf8"))).policy:L.growthCatalog().policy;}
 function savePolicy(policy){const p=L.policyPreview(policy).policy;fs.mkdirSync(draftDir,{recursive:true});const tmp=policyFile+".tmp";fs.writeFileSync(tmp,JSON.stringify(p,null,2)+"\n");fs.renameSync(tmp,policyFile);return p;}
 function settingsWithPolicy(p){return {...p,progression:{...(p.progression??{}),policy:p.progression?.policy??getPolicy()}};}
+const batchDir=path.join(__dirname,"region-batches");
+function batchFile(p){const region=Number(p.region??1),seed=Number(p.mapSeed??42);if(!Number.isInteger(region)||region<1||region>100||!Number.isInteger(seed)||seed<0||seed>2147483647)throw Error("invalid region/map seed");return path.join(batchDir,"region-"+region+"-seed-"+seed+".json");}
+function checkpoint(f,b){fs.mkdirSync(batchDir,{recursive:true});fs.writeFileSync(f+".tmp",JSON.stringify(b,null,2)+"\n");fs.renameSync(f+".tmp",f);}
+function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):null;
+ if(p.action==="start"){if(!b){b=R.init({...p,policy:getPolicy()});checkpoint(f,b);}return R.summary(b);}
+ if(!b)throw Error("region batch has not been started");
+ if(p.action==="status")return R.summary(b);
+ if(p.action==="step"){const r=R.step(b);checkpoint(f,b);return r;}
+ if(p.action==="extend"){const r=R.extend(b,Number(p.more??100));checkpoint(f,b);return r;}
+ if(p.action==="export")return R.exportBundle(b);
+ throw Error("invalid batch action");
+}
 function dispatch(endpoint,p){
  if(endpoint==="catalog")return catalog();
+ if(endpoint==="regionbatch")return regionCommand(p);
+ if(endpoint==="editorseed"){const c=JSON.parse(fs.readFileSync(path.join(__dirname,"growth-catalog.json"),"utf8"));return JSON.parse(fs.readFileSync(path.join(__dirname,c.drafts[0]),"utf8"));}
  if(endpoint==="list")return list();
  if(endpoint==="load")return read(p.name);
  if(endpoint==="save")return save(p.draft);
