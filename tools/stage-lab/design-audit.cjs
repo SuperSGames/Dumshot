@@ -5,10 +5,10 @@ function designFactory(C,simulate){
  const cp=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function similarity(a,b){
   function features(d,mirror){const maps=[new Map(),new Map(),new Map(),new Map()];const add=(i,k)=>maps[i].set(k,(maps[i].get(k)||0)+1),x=v=>mirror?414-v:v,angle=v=>Math.round(((mirror?180-v:v)+720)%360/30)%12;
-   for(const [t,k,px,y,z] of d.spawns)add(0,[Math.round(t/60),k,Math.round(x(px)/69),Math.round(y/69),z?.motion??"chase",z?.attack??"native"].join(":"));
-   for(const [c,r,w,h] of d.obstacles)add(1,[mirror?6-c-w:c,r,w,h].join(":"));
+   for(const [t,k,px,y,z] of d.spawns)add(0,[Math.round(t/60),k,Math.round(x(px)/82.8),Math.round(y/82.8),z?.motion??"chase",z?.attack??"native"].join(":"));
+   for(const [c,r,w,h] of d.obstacles)add(1,[mirror?5-c-w:c,r,w,h].join(":"));
    for(const t of d.turrets??[])add(2,[mirror?5-t.col:t.col,t.row,t.kind,t.fire,angle(t.angle),Math.round(t.startTick/60)].join(":"));
-   for(const [t,px,y] of d.route.slice(1))add(3,[Math.round(t/60),Math.round(x(px)/69),Math.round(y/69)].join(":"));return maps;}
+   for(const [t,px,y] of d.route.slice(1))add(3,[Math.round(t/60),Math.round(x(px)/82.8),Math.round(y/82.8)].join(":"));return maps;}
   const compare=(x,y)=>{const keys=new Set([...x.keys(),...y.keys()]);let n=0,m=0;for(const k of keys){n+=Math.min(x.get(k)||0,y.get(k)||0);m+=Math.max(x.get(k)||0,y.get(k)||0);}return m?n/m:null;};
   const x=features(a,false),rows=[false,true].map(mirror=>{const y=features(b,mirror),parts=x.map((z,i)=>compare(z,y[i])),weights=[.45,.15,.2,.2];let sum=0,w=0;for(let i=0;i<4;i++)if(parts[i]!==null){sum+=parts[i]*weights[i];w+=weights[i];}return {mirror,score:w?sum/w:0,parts};});return rows.sort((a,b)=>b.score-a.score)[0];
  }

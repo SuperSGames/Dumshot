@@ -35,7 +35,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function buildStates(d,options={}){
   const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
   const seed=d.progression?.mapSeed??42,known=new Map(),invalid=[];
-  for(const raw of readDrafts()){if(!raw||raw.id===d.id||(raw.progression?.mapSeed??42)!==seed)continue;try{const b=compile(raw);if(b.unsupported.length||raw.combatProfile!=="hybrid-v2")continue;known.set(raw.id,{draft:raw,definition:b.definition});}catch(e){invalid.push({id:raw.id,error:e.message});}}
+  for(const raw of readDrafts()){if(!raw||raw.gridCols!==5||raw.id===d.id||(raw.progression?.mapSeed??42)!==seed)continue;try{const b=compile(raw);if(b.unsupported.length||raw.combatProfile!=="hybrid-v2")continue;known.set(raw.id,{draft:raw,definition:b.definition});}catch(e){invalid.push({id:raw.id,error:e.message});}}
   const paths=pathsFor(d,known,!!options.priorOnly),states=[],errors=[];
   if(!paths.reachable)return {paths,states,errors:[{reason:"GROWTH_PATH_UNPROVEN",missing:paths.missing}],invalid};
   const plans=[["shortest",paths.shortest],["extended",paths.extended]].filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));

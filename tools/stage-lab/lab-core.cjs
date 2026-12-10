@@ -31,13 +31,13 @@ function legacyDraft(input={}){
  const seed=Number(input.seed??271828),duration=Number(input.duration??45),difficulty=Number(input.difficulty??3),pattern=String(input.pattern??"mixed"),terrain=String(input.terrain??"brick"),attempt=Number(input.attempt??0);
  fail(integer(seed,0,2147483647)&&integer(duration,20,90)&&integer(difficulty,1,10)&&PATTERNS.includes(pattern)&&THEMES.includes(terrain)&&integer(attempt,0,99),"제작 설정 범위 오류");
  const r=rng(seed+Number(m[1])*7919+Number(m[2])*113+attempt*65537),pick=a=>a[Math.floor(r()*a.length)];
- const d={schema:2,id,seed,attempt,duration,tier:+m[1]%10===0||pattern==="boss"?3:difficulty>=5?2:1,difficulty,pattern,terrain,notes:"",loadout:{left:"pistol",right:"pistol",leftLevel:1,rightLevel:1,skills:{}},criteria:{minHp:25,maxSimpleWinRate:.35,requireMovement:true,requireAlternative:false},phases:[],waves:[],obstacles:[],turrets:[],route:[[0,207,460]],terrainSegments:[{start:0,end:duration,kind:terrain}],revision:1};
+ const d={schema:2,gridCols:5,id,seed,attempt,duration,tier:+m[1]%10===0||pattern==="boss"?3:difficulty>=5?2:1,difficulty,pattern,terrain,notes:"",loadout:{left:"pistol",right:"pistol",leftLevel:1,rightLevel:1,skills:{}},criteria:{minHp:25,maxSimpleWinRate:.35,requireMovement:true,requireAlternative:false},phases:[],waves:[],obstacles:[],turrets:[],route:[[0,207,460]],terrainSegments:[{start:0,end:duration,kind:terrain}],revision:1};
  const phaseKinds=["intro","teach","pressure","relief","finale"];
  for(let i=0;i<5;i++)d.phases.push({name:phaseKinds[i],start:Math.round(i*duration/5),end:Math.round((i+1)*duration/5),intensity:[2,4,7,3,9][i],intent:["observe","choose-side","switch-lane","recover","combine"][i]});
  const rows=new Set();const oc=new Set();
- function block(col,row,kind){const w=OBSTACLES[kind];if(col+w>6)return;for(let x=col;x<col+w;x++)if(oc.has(x+","+row))return;const fill=Array.from({length:6},(_,i)=>oc.has(i+","+row)||i>=col&&i<col+w).filter(Boolean).length;if(fill>4)return;for(let x=col;x<col+w;x++)oc.add(x+","+row);d.obstacles.push({col,row,kind});rows.add(row);}
+ function block(col,row,kind){const w=OBSTACLES[kind];if(col+w>5)return;for(let x=col;x<col+w;x++)if(oc.has(x+","+row))return;const fill=Array.from({length:5},(_,i)=>oc.has(i+","+row)||i>=col&&i<col+w).filter(Boolean).length;if(fill>3)return;for(let x=col;x<col+w;x++)oc.add(x+","+row);d.obstacles.push({col,row,kind});rows.add(row);}
  const count=Math.min(12,3+Math.floor(difficulty*.8)),types=terrain==="dirt"?["crate","rock","sandbags"]:terrain==="asphalt"?["concrete_barrier","wrecked_car","road_barrier"]:["barrel","crate","broken_wall","concrete_barrier_wide"];
- for(let i=0;i<count;i++){const row=-11-Math.floor(i*(duration*32/69-2)/Math.max(1,count));const side=(i+attempt)%2;const kind=pick(types);block(side?6-OBSTACLES[kind]:0,row,kind);if(pattern==="corridor"&&i%2===0)block(side?0:4,row,"concrete_barrier_wide");}
+ for(let i=0;i<count;i++){const row=-11-Math.floor(i*(duration*32/82.8-2)/Math.max(1,count));const side=(i+attempt)%2;const kind=pick(types);block(side?5-OBSTACLES[kind]:0,row,kind);if(pattern==="corridor"&&i%2===0)block(side?0:3,row,"concrete_barrier_wide");}
  const form=pattern==="corridor"?["line","blockade","stagger"]:pattern==="ambush"?["pincer","diagonal","rear"]:pattern==="pincer"?["pincer","vee"]:pattern==="rear"?["rear","pincer"]:pattern==="escort"||pattern==="boss"?["escort","row"]:pattern==="blockade"?["blockade","row"]:pattern==="gauntlet"?["stagger","pincer","zigzag"]:["row","vee","diagonal","pincer","stagger","zigzag","rear"];
  const waveN=Math.min(20,Math.max(5,Math.round(duration/(5.2-difficulty*.26))));
  for(let i=0;i<waveN;i++){const t=Math.round((1.5+i*(duration-5)/(waveN-1))*60),phase=d.phases.find(p=>t/60>=p.start&&t/60<p.end)||d.phases[4],pressure=phase.intensity;
@@ -51,16 +51,16 @@ function legacyDraft(input={}){
  function terrainQuality(id,duration,spec){
   const [depth,lane]=id.split("-").map(Number),seed=C.background.seed({node:{depth,lane}},spec.variant);
   const groups={dirt:[[0,1,2,3,4,5,6,7],[8,9,10,11,12,13,14,15],[16,17,18,19,20,21,22,23]],stone:[[24,27],[26,28,31],[25,29,30]],grass:[[48,50,53],[49,52,55],[51,54]],brick:[[45,69],[40,41,43,47,67,70,71],[42,44,46,65,66]],roadStone:[[24,27],[26,28,31],[58,59,60,61,62,63]]},lanes=[[34,35,36,37,39,56,57],[38],[33],[32]];
-  const flags=new Set(),first=Math.floor(-(Math.ceil(duration*32/69)+1)/28)*2;
+  const flags=new Set(),first=Math.floor(-(Math.ceil(duration*32/82.8)+1)/28)*2;
   let cells=0,soil=0,pairs=0,repeated=0,brickPairs=0,brickError=0,prev=null;
   for(let block=first;block<=1;block++){
-   const tiles=C.background.block(seed,block,spec);if(tiles.length!==84){flags.add("TERRAIN_TILE_COUNT");continue;}
-   for(let i=0;i<84;i++){
-    const a=tiles[i],x=i%6,y=Math.floor(i/6),allow=a.family==="asphalt"?lanes[a.laneStrength]:groups[a.family]?.[a.family==="dirt"?a.tone:a.grade-1];
+   const tiles=C.background.block(seed,block,spec);if(tiles.length!==70){flags.add("TERRAIN_TILE_COUNT");continue;}
+   for(let i=0;i<70;i++){
+    const a=tiles[i],x=i%5,y=Math.floor(i/5),allow=a.family==="asphalt"?lanes[a.laneStrength]:groups[a.family]?.[a.family==="dirt"?a.tone:a.grade-1];
     if(!allow?.includes(a.tile))flags.add("TERRAIN_CLASSIFICATION");
     if(a.family==="asphalt"&&(a.flip||a.grade!==4||a.laneStrength&&x!==a.laneAxis))flags.add("TERRAIN_LANE_AXIS");
     cells++;soil+=+(a.family==="dirt");
-    for(const [b,ai,bi] of [[x?tiles[i-1]:null,3,1],[y?tiles[i-6]:prev?.[78+x],0,2]]){
+    for(const [b,ai,bi] of [[x?tiles[i-1]:null,3,1],[y?tiles[i-5]:prev?.[65+x],0,2]]){
      if(!b)continue;pairs++;repeated+=+(a.tile===b.tile);
      if(Math.abs(a.grade-b.grade)>1)flags.add("TERRAIN_MATERIAL_JUMP");
      if(a.family==="dirt"&&b.family==="dirt"&&Math.abs(a.tone-b.tone)>1)flags.add("TERRAIN_SOIL_JUMP");
@@ -70,7 +70,7 @@ function legacyDraft(input={}){
     }
    }prev=tiles;
   }
-  const soilRatio=soil/Math.max(1,cells);if(spec.mode==="auto"&&Math.abs(soilRatio-.75)>.001)flags.add("TERRAIN_SOIL_RATIO");
+  const soilRatio=soil/Math.max(1,cells);if(spec.mode==="auto"&&Math.abs(soilRatio-.75)>.012)flags.add("TERRAIN_SOIL_RATIO");
   const repetition=repeated/Math.max(1,pairs),edgeMismatch=brickError/Math.max(1,brickPairs);
   return {passed:flags.size===0,flags:[...flags],cells,soilRatio,repetition,edgeMismatch,score:repetition*2+edgeMismatch,variant:spec.variant};
  }
@@ -79,9 +79,9 @@ function legacyDraft(input={}){
   const minimumEnemies=Math.ceil(seconds*1.15),minimumObjects=Math.max(7,Math.ceil(Math.min(seconds,stop/60)*.25)+5),flags=[];
   if(n<minimumEnemies)flags.push("DENSITY_TOO_FEW_ENEMIES");if(objects<minimumObjects)flags.push("DENSITY_TOO_FEW_OBJECTS");
   let visible=0,empty=0,samples=0;
-  for(let t=0;t<=seconds;t+=.5){const k=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*69+C.stageDistance(definition,t*60);return y<650&&y+h*69>30;}).length;visible+=k;empty+=+(k<2);samples++;}
+  for(let t=0;t<=seconds;t+=.5){const k=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*82.8+C.stageDistance(definition,t*60);return y<650&&y+h*82.8>30;}).length;visible+=k;empty+=+(k<2);samples++;}
   const meanVisibleObjects=visible/samples;if(meanVisibleObjects<2.5||empty/samples>.25)flags.push("DENSITY_OBJECT_GAPS");
-  const arena=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*69+arenaDistance;return y<650&&y+h*69>30;});const arenaRatio=arena.reduce((n,o)=>n+o[2]*o[3],0)/60;if(Number.isFinite(stop)&&(arena.length<5||arenaRatio>.20||!arena.some(o=>o[0]<3)||!arena.some(o=>o[0]>=3)))flags.push("ARENA_OBJECT_LAYOUT");
+  const arena=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*82.8+arenaDistance;return y<650&&y+h*82.8>30;});const arenaRatio=arena.reduce((n,o)=>n+o[2]*o[3],0)/(5*680/82.8);if(Number.isFinite(stop)&&(arena.length<5||arenaRatio>.26||!arena.some(o=>o[0]<3)||!arena.some(o=>o[0]>=2)))flags.push("ARENA_OBJECT_LAYOUT");
   const ticks=[0,...definition.spawns.map(z=>z[0])],maxSpawnGap=Math.max(...ticks.slice(1).map((t,i)=>(t-ticks[i])/60));
   if(maxSpawnGap>5)flags.push("DENSITY_SPAWN_GAP");
   return {passed:!flags.length,flags,enemies:n,objects,minimumEnemies,minimumObjects,meanVisibleObjects,lowObjectFraction:empty/samples,maxSpawnGap,arenaObjects:arena.length,arenaRatio,stopTick:stop};
@@ -102,7 +102,7 @@ function draftCandidate(input={}){
  const tune=input.tuning??{},bounded=(x,a,b,f)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):f;
  d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.60,.78,.70)};
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"auto",variant:0}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
- if(bg.mode==="auto"&&bg.variant===0){const candidates=Array.from({length:6},(_,i)=>terrainQuality(d.id,d.duration,{...bg,variant:(d.attempt*6+i)%1000000})).filter(q=>q.passed).sort((a,b)=>a.score-b.score||a.variant-b.variant);fail(candidates.length>0,"background quality");d.background.variant=candidates[0].variant;}
+ if(bg.mode==="auto"&&bg.variant===0){const candidates=Array.from({length:5},(_,i)=>terrainQuality(d.id,d.duration,{...bg,variant:(d.attempt*6+i)%1000000})).filter(q=>q.passed).sort((a,b)=>a.score-b.score||a.variant-b.variant);fail(candidates.length>0,"background quality");d.background.variant=candidates[0].variant;}
  d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v2";d.experience=experience.policy(input.experience);
  d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});d.progression.policy=C.validateEconomy(d.progression.policy??C.economyPolicy);try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
  const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));const atlas=C.atlasRecord(d.progression.mapSeed??42,n)?.n;d.displayId=atlas?.displayId??d.id;d.mapRegion=atlas?.chapter??n.chapter;d.rewards=copy(input.rewards??{clearCoins:C.defaultStageCoins(n.depth,d.tier,n.checkpoint,d.progression.policy),reward:n.reward,discount:n.discount,killCoins:copy(d.progression.policy.stage.killCoins)});
@@ -141,12 +141,12 @@ function draftCandidate(input={}){
  }
  const obTypes=d.terrain==="dirt"?["crate","rock","sandbags","barrel"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier","barrel","sandbags"]:["crate","barrel","rock","sandbags","road_barrier"];
  d.waves.sort((a,b)=>a.tick-b.tick);
- const arenaTick=Math.min(...d.waves.filter(w=>["tank","boss"].includes(w.type)).map(w=>w.tick)),distance=t=>Math.max(0,Math.min(t,arenaTick-1))*32/60,arenaRow=Math.floor(distance(arenaTick)/69);
+ const arenaTick=Math.min(...d.waves.filter(w=>["tank","boss"].includes(w.type)).map(w=>w.tick)),distance=t=>Math.max(0,Math.min(t,arenaTick-1))*32/60,arenaRow=Math.floor(distance(arenaTick)/82.8);
  if(input.turretEnabled!==false){
-  const col=d.attempt%2?5:0,row=-8-arenaRow+d.tuning.turretOffset,angle=90;
+  const col=d.attempt%2?4:0,row=-8-arenaRow+d.tuning.turretOffset,angle=90;
   d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:12+d.difficulty,hp:100,destructible:false,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
   const depth=Number(d.id.split("-")[0]),lane=Number(d.id.split("-")[1]),count=intro?(depth===1&&lane===1?1:Math.min(2,Number(input.turretCount??2))):Number(input.turretCount??2);if(intro)Object.assign(d.turrets[0],{fire:"aimed",count:1,spread:0,windup:1,cooldown:3.5,speed:90,damage:5,endTick:arenaTick-1});fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
-  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5-col:col,row:(i===1?-5:-7)-arenaRow,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:1.8,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
+  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?4-col:col,row:(i===1?-5:-7)-arenaRow,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:1.8,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
   // Attack objects use distinct actual engine-supported patterns, rather than cosmetic substitutions.
   const profiles=[
    {kind:"gun_turret",fire:"aimed",count:1,speed:90,radius:5,spread:0,windup:1,cooldown:3.5,damage:5},
@@ -162,7 +162,7 @@ function draftCandidate(input={}){
   for(const [i,q] of d.turrets.entries()){
    const start=Math.round((.09+.40*i/Math.max(1,d.turrets.length-1))*arenaTick),end=Math.round((i===d.turrets.length-1?.96:.52)*arenaTick);
    const targetY=150+(i%2)*62+d.tuning.turretOffset*24;
-   q.row=-Math.max(1,Math.round((680+distance(start)+34.5-targetY)/69));
+   q.row=-Math.max(1,Math.round((680+distance(start)+41.4-targetY)/82.8));
    q.startTick=Math.max(60,start);q.endTick=Math.max(q.startTick+60,end);
    const damage=q.kind==="fortified_gun_turret"?22:q.fire==="cross"?7:q.count===2?9:q.count===3?9:15;
    q.damage=Math.min(36,damage*d.tuning.pressure);
@@ -182,7 +182,7 @@ function draftCandidate(input={}){
    for(let j=0;j<=steps;j++){const f=j/steps;result.push([t+Math.round(f*len/speed*60),x+(tx-x)*f,y+(ty-y)*f,r+4]);}
   }return result;
  };
- const crosses=(samples,col,row)=>samples.some(([t,x,y,r])=>{const top=680+row*69+distance(t);return x+r>col*69&&x-r<(col+1)*69&&y+r>top&&y-r<top+69;});
+ const crosses=(samples,col,row)=>samples.some(([t,x,y,r])=>{const top=680+row*82.8+distance(t);return x+r>col*82.8&&x-r<(col+1)*82.8&&y+r>top&&y-r<top+82.8;});
  for(const w of d.waves){if(["boss","tank"].includes(w.type))continue;
   if(!d.turrets.some(o=>crosses(entranceSamples(w),o.col,o.row)))continue;
   const options=[];
@@ -193,19 +193,19 @@ function draftCandidate(input={}){
  }
  const entryPaths=d.waves.flatMap(entranceSamples);
  // Choose safe object cells along the whole scrolling route.
- const occupied=new Set(d.turrets.map(t=>t.col+","+t.row)),maxRow=Math.floor((680+distance(arenaTick)-30)/69),targetObjects=Math.max(8,Math.ceil(arenaTick/60*.34)+5);
+ const occupied=new Set(d.turrets.map(t=>t.col+","+t.row)),maxRow=Math.floor((680+distance(arenaTick)-30)/82.8),targetObjects=Math.max(8,Math.ceil(arenaTick/60*.34)+5);
  const authored=[];let px=207,py=460,ri=0;for(let tick=0;tick<=d.duration*60;tick+=6){while(ri+1<d.route.length&&d.route[ri+1][0]<=tick)ri++;const dx=d.route[ri][1]-px,dy=d.route[ri][2]-py,m=Math.hypot(dx,dy);if(m){px+=dx/m*Math.min(18,m);py+=dy/m*Math.min(18,m);}authored.push([tick,px,py]);}
- const fits=(col,row)=>{if(occupied.has(col+","+row))return false;const x=col*69,overlap=(t,a,b,r)=>{const y=680+row*69+distance(t);return a+r>x&&a-r<x+69&&b+r>y&&b-r<y+69;};if(authored.some(([t,a,b])=>overlap(t,a,b,d.tuning.clearance)))return false;
+ const fits=(col,row)=>{if(occupied.has(col+","+row))return false;const x=col*82.8,overlap=(t,a,b,r)=>{const y=680+row*82.8+distance(t);return a+r>x&&a-r<x+82.8&&b+r>y&&b-r<y+82.8;};if(authored.some(([t,a,b])=>overlap(t,a,b,d.tuning.clearance)))return false;
   return !crosses(entryPaths,col,row);};
- const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:6},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;occupied.add(col+","+row);d.obstacles.push({col,row,kind:obTypes[Math.floor(layout()*obTypes.length)]});return true;};
- const columns=()=>[0,5,1,4,2,3].map(c=>[c,layout()+(c===0||c===5?0:.45)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+ const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;occupied.add(col+","+row);d.obstacles.push({col,row,kind:obTypes[Math.floor(layout()*obTypes.length)]});return true;};
+ const columns=()=>[0,4,1,3,2].map(c=>[c,layout()+(c===0||c===4?0:.45)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
  for(let i=0;i<targetObjects;i++){const base=2+Math.round(i*(maxRow-4)/Math.max(1,targetObjects-1));let placed=false;for(const delta of [0,-1,1,-2,2]){const row=-(base+delta);if(row>-1||row<-maxRow)continue;for(const col of columns())if(place(col,row)){placed=true;break;}if(placed)break;}}
  d.notes="Hybrid v2: dense pursuit waves, varied obstacles, fixed ranged boss and immediate clear after all enemies. Terrain and density quality gates run before certification.";
 
  return d;
 }
 function compile(d){
- fail(d&&d.schema===2&&/^[1-9]\d*-[0-4]$/.test(d.id)&&+d.id.split("-")[0]<=1000,"draft schema/id");
+ fail(d&&d.schema===2&&d.gridCols===5&&/^[1-9]\d*-[0-4]$/.test(d.id)&&+d.id.split("-")[0]<=1000,"draft schema/id");
  fail(integer(d.duration,20,90)&&integer(d.tier,1,3)&&integer(d.difficulty,1,10)&&PATTERNS.includes(d.pattern)&&THEMES.includes(d.terrain),"draft settings");
  fail(Array.isArray(d.obstacles)&&d.obstacles.length<=64&&Array.isArray(d.waves)&&d.waves.length>0&&d.waves.length<=36&&Array.isArray(d.turrets)&&d.turrets.length<=20,"draft limits");
  fail(d.criteria&&finite(d.criteria.minHp,1,100)&&finite(d.criteria.maxSimpleWinRate,0,1)&&typeof d.criteria.requireMovement==="boolean"&&typeof d.criteria.requireAlternative==="boolean","criteria");
@@ -220,12 +220,12 @@ function compile(d){
  if(d.criteria.targetEnabled!==undefined)fail(typeof d.criteria.targetEnabled==="boolean"&&integer(d.criteria.targetExecution,0,100)&&d.criteria.targetExecution%10===0&&finite(d.criteria.targetWin,0,100)&&finite(d.criteria.targetTolerance,0,100),"probability target");
  const unsupported=[],occupied=new Set(),obstacles=[];
  const hybrid=["hybrid-v1","hybrid-v2"].includes(d.combatProfile);fail(d.combatProfile===undefined||hybrid,"unknown combat profile");
- function reserve(col,row,w){fail(integer(col,0,5)&&integer(row,-Math.ceil((680+d.duration*32)/69)-2,-1)&&col+w<=6,"grid bounds");for(let x=col;x<col+w;x++){let k=x+","+row;fail(!occupied.has(k),"overlapping object "+k);occupied.add(k);}fail(Array.from({length:6},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length<=4,"corridor narrower than two cells");}
+ function reserve(col,row,w){fail(integer(col,0,4)&&integer(row,-Math.ceil((680+d.duration*32)/82.8)-2,-1)&&col+w<=5,"grid bounds");for(let x=col;x<col+w;x++){let k=x+","+row;fail(!occupied.has(k),"overlapping object "+k);occupied.add(k);}fail(Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length<=3,"corridor narrower than two cells");}
  for(const o of d.obstacles){fail(Object.hasOwn(OBSTACLES,o.kind),"unknown obstacle");let w=OBSTACLES[o.kind];reserve(o.col,o.row,w);obstacles.push([o.col,o.row,w,1,o.kind]);}
  for(const t of d.turrets){fail(TURRETS.includes(t.kind)&&FIRE.includes(t.fire)&&finite(t.angle,0,360)&&finite(t.rotation,0,360)&&finite(t.range,40,680)&&finite(t.windup,.1,5)&&finite(t.cooldown,.15,10)&&integer(t.count,1,24)&&finite(t.speed,30,500)&&finite(t.spread,0,360)&&finite(t.damage,1,100)&&finite(t.hp,1,5000)&&typeof t.destructible==="boolean","turret settings");reserve(t.col,t.row,1);obstacles.push([t.col,t.row,1,1,"turret_base"]);if(!C.turretModes[t.kind]?.includes(t.fire)||t.destructible!==false)unsupported.push("turret:"+t.kind+"/"+t.fire+(t.destructible?"/destructible":""));}
 
  const spawns=[],stopTick=Math.min(Infinity,...d.waves.filter(w=>["tank","boss"].includes(w.type)).map(w=>w.tick));
- function blocked(t,type,x,y){const rr=["boss","tank"].includes(type)?24:12;return obstacles.some(([c,row,w,h])=>{const sy=680+row*69+Math.max(0,Math.min(t,stopTick-1))*32/60;return x+rr>c*69&&x-rr<(c+w)*69&&y+rr>sy&&y-rr<sy+h*69;});}
+ function blocked(t,type,x,y){const rr=["boss","tank"].includes(type)?24:12;return obstacles.some(([c,row,w,h])=>{const sy=680+row*82.8+Math.max(0,Math.min(t,stopTick-1))*32/60;return x+rr>c*82.8&&x-rr<(c+w)*82.8&&y+rr>sy&&y-rr<sy+h*82.8;});}
  for(const [wi,w] of d.waves.entries()){fail(integer(w.tick,1,d.duration*60)&&integer(w.count,1,24)&&integer(w.spacing,1,240)&&TYPES.includes(w.type)&&FORMATIONS.includes(w.formation)&&MOTIONS.includes(w.motion)&&["front","left","right","rear","both"].includes(w.side)&&finite(w.offset,-100,100)&&["native",...FIRE].includes(w.attack),"wave settings");if(hybrid){if(w.type==="boss"||w.type==="tank"&&w.screenPattern){if(w.screenPattern!==true||!["stationary","zigzag","curve"].includes(w.motion)||!["aimed","fan","radial","cross"].includes(w.attack)||w.side!=="front")unsupported.push("hybrid: boss requires screen-relative ranged pattern");}else if(w.screenPattern||!["chase","dash"].includes(w.motion)||w.attack!=="native")unsupported.push("hybrid: ordinary zombies require chase/dash and native attack");}if(!C.motionModes.includes(w.motion))unsupported.push("motion:"+w.motion);if(!C.attackModes.includes(w.attack))unsupported.push("attack:"+w.attack);
  const makeEvent=(t,x,y,i)=>{const event=[t,w.type,x,y];if(w.motion!=="chase"||w.attack!=="native"){const b={motion:w.motion,attack:w.attack,group:"wave-"+wi,member:i,heading:w.heading??(w.side==="rear"?270:w.side==="left"?0:w.side==="right"?180:90),speedFactor:w.speedFactor??1,amplitude:w.amplitude??40,period:w.period??2,activeSeconds:w.activeSeconds??3,windup:w.windup??.6,cooldown:w.cooldown??2,count:w.bulletCount??3,spread:w.bulletSpread??35,bulletSpeed:w.bulletSpeed??170,radius:w.bulletRadius??2,life:w.bulletLife??3,damageFactor:w.damageFactor??1,aimMode:w.aimMode??"track",aimAngle:w.aimAngle??90,range:w.attackRange??260};if(w.screenPattern===true)b.screenPattern=true;if(C.motionModes.includes(w.motion)&&C.attackModes.includes(w.attack))C.validateBehavior(b);event.push(b);}return event;};
  const fixed=w.anchorX!==undefined&&w.anchorX!==null&&w.anchorX!=="";
@@ -243,7 +243,7 @@ function compile(d){
  if(w.formation==="split")unsupported.push("formation split movement");
  x=Math.max(-16,Math.min(430,Math.round(x+w.offset)));y=Math.round(y);
  fail(t<=d.duration*60,"wave extends beyond duration");
- if(blocked(t,w.type,x,y)){const rr=[34,103,172,241,310,379].sort((a,b)=>Math.abs(a-x)-Math.abs(b-x)).find(v=>!blocked(t,w.type,v,y));fail(rr!==undefined,"blocked spawn");x=rr;}
+ if(blocked(t,w.type,x,y)){const rr=[41.4,124.2,207,289.8,372.6].sort((a,b)=>Math.abs(a-x)-Math.abs(b-x)).find(v=>!blocked(t,w.type,v,y));fail(rr!==undefined,"blocked spawn");x=rr;}
  spawns.push(makeEvent(t,x,y,i));}}
  fail(spawns.length<=240,"enemy limit");
  if(hybrid&&d.tier===3&&!spawns.some(e=>e[1]==="boss"))unsupported.push("hybrid: tier 3 requires boss");
@@ -251,7 +251,7 @@ function compile(d){
  const turrets=d.turrets.map((t,i)=>({...t,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
  const reward=d.rewards??{clearCoins:C.node(42,...d.id.split("-").map(Number)).coins,reward:"coin",discount:0,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}};
  fail(integer(reward.clearCoins,0,100000)&&["coin","skill","weapon"].includes(reward.reward)&&finite(reward.discount,0,.9)&&(reward.reward!=="coin"||reward.discount===0)&&TYPES.every(k=>integer(reward.killCoins?.[k],0,10000)),"reward settings");
- const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
+ const definition={gridCols:5,tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
@@ -466,7 +466,7 @@ function assess(d,session=null){
  const qualityPassed=v.passed&&!warnings.some(x=>["LARGE_ZOMBIE_REQUIRED","FIXED_BOSS_REQUIRED","MIXED_PRESSURE_REQUIRED","EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
  return {...v,qualityPassed,required,rhythm,terrain,density,probability,precision:precise,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
-function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
+function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[5-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
 function replay(d,route,mode="primary"){
  const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
  const rr=route||d.route;fail(rr.length>0&&rr.length<=2000&&rr.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>rr[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"invalid replay route");

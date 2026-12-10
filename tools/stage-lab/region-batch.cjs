@@ -24,14 +24,14 @@ function factory(L){
   if(!Number.isInteger(budget)||budget<1||budget>1000)throw Error("attempts 1..1000");
   const plan=L.regionPlan(region,mapSeed),policy=L.policyPreview(options.policy??L.growthCatalog().policy).policy,previous=options.previous??[],older=options.older??[];if(region>1&&!previous.length)throw Error("previous region evidence required");if(region>2&&!older.length)throw Error("two-back region evidence required");
   const stages=plan.map((p,i)=>({...p,attempts:0,phase:"BUILD",settings:{displayId:p.displayId,seed:(mapSeed+i*7919)%2147483648,duration:p.duration,difficulty:Math.max(1,Math.min(10,Math.round(1+((p.curveTarget??100)-(p.curveBand?.min??100))/25+(region-1)*.6))),regionBoss:p.boss,pattern:p.boss?"boss":patterns[i%patterns.length],terrain:terrains[i%terrains.length],routeStyle:styles[i%styles.length],attempt:0,turretCount:i===0?1:2,progression:{mapSeed,shopSeed:42,purchases:[],policy}},draft:null,local:null,growth:null,strict:null,lastFlags:[],history:[]}));
-  return {schema:2,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null,previous,older,curve:null};
+  return {schema:3,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null,previous,older,curve:null};
  }
  function session(b){const key=b.region+":"+b.mapSeed+":"+b.cohort+":"+JSON.stringify(b.stages.map(s=>s.draft));if(cached?.key!==key)cached={key,value:L.regionalGrowth(b.stages.map(s=>s.draft).filter(Boolean))};return cached.value;}
  function invalidate(b){b.cohort++;cached=null;b.curve=null;for(const s of b.stages){s.growth=null;s.strict=null;}}
  function failStage(b,s,flags,detail,phase){s.lastFlags=flags.length?flags:["UNKNOWN_FAILURE"];const next=repairSettings(s.settings,s.lastFlags,s.attempts);s.settings=next.settings;s.history.push({phase,flags:s.lastFlags,action:next.action,attempt:s.attempts,...(detail?{detail}: {})});if(s.history.length>30)s.history.shift();s.draft=null;s.local=null;s.phase="BUILD";invalidate(b);b.phase="BUILD";}
  function summary(b){return {region:b.region,mapSeed:b.mapSeed,phase:b.phase,cohort:b.cohort,steps:b.steps,budget:b.budget,blocker:b.blocker,counts:{total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length},stages:b.stages.map(s=>({id:s.id,displayId:s.displayId,boss:s.boss,attempts:s.attempts,status:s.strict?.passed?"QUALIFIED":s.growth?.passed?"GROWTH_PASSED":s.local?.passed?"LOCAL_ONLY":"PENDING",lastFlags:s.lastFlags,lastRepair:s.history.at(-1)?.action??null}))};}
  function step(b){
-  if(!b||b.schema!==2)throw Error("old batch requires rebuild for regional curve");if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
+  if(!b||b.schema!==3)throw Error("old batch requires rebuild for regional curve");if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
   if(b.phase==="BUILD"){
    const pending=b.stages.filter(q=>!q.local?.passed);
    if(!pending.length){b.phase="GROWTH";return summary(b);}
@@ -76,7 +76,7 @@ function factory(L){
   throw Error("unknown batch phase");
  }
  function extend(b,more=100){if(b.phase!=="BLOCKED"||b.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED")throw Error("not a budget blocker");if(!Number.isInteger(more)||more<1||b.budget+more>1000)throw Error("budget limit");b.budget+=more;b.phase="BUILD";b.blocker=null;return summary(b);}
- function exportBundle(b){if(b.phase!=="COMPLETE"||!b.curve?.passed||b.curve.cohort!==b.cohort||b.stages.some(s=>!s.strict?.passed||s.strict.fingerprint!==s.local?.fingerprint||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:2,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,curve:b.curve,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
+ function exportBundle(b){if(b.phase!=="COMPLETE"||!b.curve?.passed||b.curve.cohort!==b.cohort||b.stages.some(s=>!s.strict?.passed||s.strict.fingerprint!==s.local?.fingerprint||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:3,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,curve:b.curve,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
  return {init,step,summary,extend,exportBundle};
 }
 module.exports={factory,repairSettings};

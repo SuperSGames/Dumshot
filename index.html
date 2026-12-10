@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.10</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.11</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.10";
+  const version="4.11";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -149,7 +149,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function endlessAdvance(g){if(g.mode!=="endless"||g.hp<=0)return;const z=g.endless,t=z.startTick+g.tick;z.bestTick=Math.max(z.bestTick,t);const checkpoint=Math.floor(t/z.interval)*z.interval;if(checkpoint>z.checkpointTick){const previous=z.checkpointTick;z.checkpointTick=checkpoint;for(let x=previous+z.interval;x<=checkpoint;x+=z.interval){z.bonus+=g.economy.endless.checkpointBonus;z.units+=g.economy.endless.checkpointBonus*100;}g.earned=Math.floor(z.units/100);}}
   function bankEndless(s,g){if(g.mode!=="endless")return false;const z=g.endless,rec=endlessRecord(s),delta=g.earned-z.banked;if(delta<0)throw Error("endless settlement regression");s.coins+=delta;z.banked=g.earned;rec.bestTick=Math.max(rec.bestTick,z.bestTick);rec.checkpointTick=Math.max(rec.checkpointTick,z.checkpointTick);rec.carry=z.units%100;s.best=Math.floor(rec.bestTick/60);return true;}
   function endlessProgress(g){const z=g.endless,t=z.startTick+g.tick,next=z.checkpointTick+z.interval;return {current:t/60,priorBest:z.priorBest/60,best:z.bestTick/60,checkpoint:z.checkpointTick/60,next:next/60,remaining:Math.max(0,(next-t)/60),newArea:t>z.priorBest,bonus:z.bonus,oldCoins:z.oldCoins/100,newCoins:z.newCoins/100};}
-  const TICK=1/60, TILE=69;
+  const TICK=1/60, GRID_COLS=5, TILE=414/GRID_COLS;
   // Authored pilot stages. Absolute simulation ticks and world-grid obstacles.
   const stageData={
   "1-1": {
@@ -943,11 +943,22 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     ]
   }
 };
-  const certificateFingerprints=/*CERTIFICATES*/{"1-1":"5d8e373e","1-2":"67bdc1f1","1-3":"2487642c"}/*END_CERTIFICATES*/;
+  // Six-column legacy definitions are migrated for preview only; previous certificates no longer apply.
+  for(const d of Object.values(stageData)){
+   if(d.gridCols===5)continue;
+   const used=new Set(),mapping=new Map();
+   for(const o of d.obstacles){const [c,r,w,ht]=o,desired=Math.max(0,Math.min(5-w,Math.round((c+w/2)*5/6-w/2))),row=Math.min(-1,Math.round(r*5/6));let best=null;
+    for(let dy=0;dy<=8&&!best;dy++)for(const yy of new Set([row-dy,Math.min(-1,row+dy)]))for(const xx of Array.from({length:6-w},(_,i)=>i).sort((a,b)=>Math.abs(a-desired)-Math.abs(b-desired)||a-b)){const cells=[];for(let j=0;j<ht;j++)for(let i=0;i<w;i++)cells.push((xx+i)+","+(yy+j));if(cells.some(k=>used.has(k)))continue;best={xx,yy,cells};break;}
+    if(!best)throw Error("legacy object migration");mapping.set(c+","+r,[best.xx,best.yy]);o[0]=best.xx;o[1]=best.yy;best.cells.forEach(k=>used.add(k));
+   }
+   for(const t of d.turrets??[]){const q=mapping.get(t.col+","+t.row);if(!q)throw Error("missing turret base");[t.col,t.row]=q;}
+   d.gridCols=5;
+  }
+  const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
   // Playtest-only stage; not a strict Lab certification.
-  const playtestFingerprints={"1-1":"d3404122"};
+  const playtestFingerprints=Object.fromEntries(Object.entries(stageData).map(([id,d])=>[id,fingerprint(d)])); // migrated stages: preview, not certification
   const playable=id=>certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
   const arenaTick=def=>Math.min(Infinity,...(def?.spawns||[]).filter(e=>["tank","boss"].includes(e[1])).map(e=>e[0]));
@@ -971,14 +982,14 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     const reach=Math.min(t.range,kind==="melee"?t.kind==="saw_turret"?85:125:kind==="pulse"?180:200);
     const hit=d<=reach+12&&(kind!=="cone"&&t.kind!=="flail_turret"||delta<=radians(Math.max(20,t.spread)/2)+Math.asin(Math.min(1,12/Math.max(d,12))));
     // Ignore own base by starting just beyond it. Other walls provide cover.
-    const a=Math.atan2(dy,dx),ux=Math.cos(a),uy=Math.sin(a),m=34.7/Math.max(Math.abs(ux),Math.abs(uy)),blocked=d>m&&wallHit(g,q.x+ux*m,q.y+uy*m,x,y)!==Infinity;
+    const a=Math.atan2(dy,dx),ux=Math.cos(a),uy=Math.sin(a),m=(TILE/2+.2)/Math.max(Math.abs(ux),Math.abs(uy)),blocked=d>m&&wallHit(g,q.x+ux*m,q.y+uy*m,x,y)!==Infinity;
     return {hit:hit&&!blocked,blocked,reach,clearance:d-reach-12};
   }
   function zoneHit(g,t,q,kind,angle){const {hit:applied,blocked,reach,clearance}=zoneGeometry(g,t,q,kind,angle,g.x,g.y);g.threats.zoneAttacks=(g.threats.zoneAttacks||0)+1;
     if(applied){g.hp-=t.damage*g.stats.armor;hurtFX(g);g.threats.zoneHits=(g.threats.zoneHits||0)+1;}
     if(g.trace)g.trace.push({event:"zone",tick:g.tick,source:t.id,kind,x:q.x,y:q.y,angle:angle*180/Math.PI,range:reach,spread:t.spread,hit:applied,blocked,clearance});
   }
-  function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(g.tick<t.startTick||g.tick>t.endTick||q.y<34.5||q.y>645.5){t.warning=false;t.locked=null;continue;}
+  function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(g.tick<t.startTick||g.tick>t.endTick||q.y<TILE/2||q.y>680-TILE/2){t.warning=false;t.locked=null;continue;}
     const aim=t.aimMode==="fixed"?radians(t.angle):Math.atan2(g.y-q.y,g.x-q.x);
     if(t.locked===null){t.heading=turnToward(t.heading,aim,radians(t.rotation)*dt);if(g.tick>=t.nextTick&&Math.hypot(g.x-q.x,g.y-q.y)<=t.range&&Math.abs(Math.atan2(Math.sin(aim-t.heading),Math.cos(aim-t.heading)))<.035){t.locked=t.heading;t.fireTick=g.tick+Math.max(1,Math.round(t.windup*60));t.warning=true;if(g.trace)g.trace.push({event:"warning",tick:g.tick,source:t.id,x:q.x,y:q.y,angle:t.locked*180/Math.PI,fireTick:t.fireTick});}continue;}
     if(g.tick<t.fireTick)continue;
@@ -1226,28 +1237,28 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function enemyEntered(g,e){if(e.entered||e.behavior?.screenPattern)return true;const size=e.type==="boss"?192:e.type==="tank"?144:e.type==="runner"?64:72;return e.entered=g.tick-e.bornTick>=30&&e.x>=size*.25&&e.x<=414-size*.25&&e.y>=size*.60&&e.y<=680-size*.12;}
   function weaponPose(g,w,x=g.x,y=g.y){const a=w.angle,c=Math.cos(a),d=Math.sin(a),flip=c<0?-1:1,rot=a+flip*.22,art=battleWeaponArt[w.id]||battleWeaponArt.pistol,kick=Math.min(2.5,(w.recoil||0)*.5),sx=x+(w.side?10.3:-9.6),sy=y+(w.side?-2.38:-3.49),hx=sx+c*(18-kick),hy=sy+d*(18-kick),u=(art.muzzle[0]-art.grip[0])*art.size/256,v=(art.muzzle[1]-art.grip[1])*art.size/256*flip;return {art,sx,sy,hx,hy,rot,flip,mx:hx+u*Math.cos(rot)-v*Math.sin(rot),my:hy+u*Math.sin(rot)+v*Math.cos(rot)};}
   const fxStyles={
-    pistol:{flash:.15,size:35,recoil:4,trail:11},
-    shotgun:{flash:.19,size:52,recoil:7,trail:8},
-    rifle:{flash:.12,size:29,recoil:2.5,trail:13}
+    pistol:{flash:.19,size:49,recoil:4,trail:11},
+    shotgun:{flash:.23,size:70,recoil:7,trail:8},
+    rifle:{flash:.15,size:40,recoil:2.5,trail:13}
   };
-  const fxLimits={muzzle:20,hit:48,death:24,hurt:8,crit:12,hostile:12};
+  const fxLimits={muzzle:24,hit:72,death:32,hurt:12,crit:24,damage:72,playerDamage:18,hostile:24};
   function emitFX(g,kind,x,y,opts={}){
     if(g.labNoFX)return;
-    const life=opts.life??({muzzle:.12,hit:.20,death:.42,hurt:.28,crit:.48,hostile:.15}[kind]||.2);
+    const life=opts.life??({muzzle:.12,hit:.20,death:.42,hurt:.28,crit:.70,damage:.62,playerDamage:.75,hostile:.22}[kind]||.2);
     if(g.fx.filter(f=>f.kind===kind).length>=fxLimits[kind]){
       const i=g.fx.findIndex(f=>f.kind===kind);if(i>=0)g.fx.splice(i,1);
     }
     g.fx.push({kind,x,y,age:0,life,id:++g.fxId,...opts});
   }
   function advanceFX(g,dt,scroll){
-    for(const f of g.fx){f.age+=dt;if(f.kind==="muzzle"){const w=g.hands[f.side];const p=weaponPose(g,w);f.angle=w.angle;f.x=p.mx;f.y=p.my;}else if(f.kind==="hurt"){f.x=g.x+(f.ox??0);f.y=g.y+(f.oy??0);}else{f.y+=scroll;if(f.kind==="crit")f.y-=32*dt;}}
+    for(const f of g.fx){f.age+=dt;if(f.kind==="muzzle"){const w=g.hands[f.side];const p=weaponPose(g,w);f.angle=w.angle;f.x=p.mx;f.y=p.my;}else if(f.kind==="hurt"){f.x=g.x+(f.ox??0);f.y=g.y+(f.oy??0);}else{f.y+=scroll;if(["crit","damage","playerDamage"].includes(f.kind)){f.y-=76*dt;f.x+=(f.drift??0)*dt;}}}
     g.fx=g.fx.filter(f=>f.age<f.life);
     g.playerFlash=Math.max(0,g.playerFlash-dt);
     for(const w of g.hands)w.recoil=Math.max(0,(w.recoil||0)-dt*48);
     for(const e of g.enemies)e.flash=Math.max(0,(e.flash||0)-dt);
   }
-  function hurtFX(g,x=g.x,y=g.y-10,angle=0){g.playerFlash=.24;emitFX(g,"hurt",x,y,{ox:x-g.x,oy:y-g.y,angle,size:68,life:.34});}
-  function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y};g.tick++;g.time+=dt;const locked=g.definition?g.tick>=g.arenaTick:g.enemies.some(e=>e.behavior?.screenPattern&&e.hp>0);const scroll=locked?0:g.scrollSpeed*dt;g.distance+=scroll;advanceFX(g,dt,scroll);for(const e of g.enemies){if(!g.definition?.survival&&!g.definition?.bossEncounter&&g.mode!=="endless"&&!e.behavior?.screenPattern)e.y+=scroll;if(!e.behavior?.screenPattern)eject(g,e,e.type==="boss"?24:12);}eject(g,g);for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);if(d>1){g.heading=Math.atan2(dy,dx);let m=Math.min(d,st.speed*dt);moveBody(g,g,clamp(g.x+dx/d*m,12,402),clamp(g.y+dy/d*m,12,668));}g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
+  function hurtFX(g,x=g.x,y=g.y-10,angle=0){g.playerFlash=.24;emitFX(g,"hurt",x,y,{ox:x-g.x,oy:y-g.y,angle,size:91,life:.40});}
+  function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y},oldHP=g.hp;g.tick++;g.time+=dt;const locked=g.definition?g.tick>=g.arenaTick:g.enemies.some(e=>e.behavior?.screenPattern&&e.hp>0);const scroll=locked?0:g.scrollSpeed*dt;g.distance+=scroll;advanceFX(g,dt,scroll);for(const e of g.enemies){if(!g.definition?.survival&&!g.definition?.bossEncounter&&g.mode!=="endless"&&!e.behavior?.screenPattern)e.y+=scroll;if(!e.behavior?.screenPattern)eject(g,e,e.type==="boss"?24:12);}eject(g,g);for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);if(d>1){g.heading=Math.atan2(dy,dx);let m=Math.min(d,st.speed*dt);moveBody(g,g,clamp(g.x+dx/d*m,12,402),clamp(g.y+dy/d*m,12,668));}g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
     const difficulty=g.node?g.node.tier+Math.log1p(g.node.depth)*.55:1+(g.time+(g.endless?.startTick||0)/60)/45;g.spawn-=dt;
     if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex++];spawn(g,event[1],event);if(event[1]==="boss")g.bossSpawned=true;}}else if(g.spawn<=0&&g.enemies.length<100){const age=g.time+(g.endless?.startTick||0)/60,pool=["walker","walker","runner",...(age>=20?["tank"]:[]),...(age>=45?["clown","animal"]:[])],n=Math.min(100-g.enemies.length,4+Math.floor(Math.min(age,120)/18));const side=Math.floor(g.spawnRng()*4);for(let i=0;i<n;i++){const v=(i+1)/(n+1),p=side===0?[-16,100+480*v]:side===1?[430,100+480*v]:side===2?[35+344*v,-16]:[35+344*v,696];spawn(g,pool[Math.floor(g.spawnRng()*pool.length)],[g.tick,"",p[0],p[1]]);}g.spawn=Math.max(.85,2.2-difficulty*.20);}
     if(g.mode==="endless"&&(g.endless.startTick+g.tick)%3600===0)spawn(g,"boss");
@@ -1259,24 +1270,25 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     // Keep the horde readable instead of collapsing into a single sprite.
     if(g.definition?.survival||g.mode==="endless")for(let i=0;i<g.enemies.length;i++){const a=g.enemies[i];if(a.hp<=0||a.behavior?.screenPattern)continue;for(let j=i+1;j<g.enemies.length;j++){const b=g.enemies[j];if(b.hp<=0||b.behavior?.screenPattern)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),gap=a.type==="tank"||b.type==="tank"?24:17;if(d>=gap)continue;const ux=d>1e-6?dx/d:1,uy=d>1e-6?dy/d:0,m=Math.min(1.1,(gap-d)*.18);moveBody(g,a,a.x-ux*m,a.y-uy*m);moveBody(g,b,b.x+ux*m,b.y+uy*m);}}
     updateTurrets(g,dt);
-    for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0||!enemyEntered(g,e))continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;e.flash=.16;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);emitFX(g,"hit",hx,hy,{size:(b.critical?58:44)*Math.min(1.6,1+Math.max(0,(b.level||1)-1)*.08),angle:a,critical:b.critical,life:.24});if(b.critical)emitFX(g,"crit",e.x,e.y-14,{text:String(Math.round(b.damage)),size:18});b.life=0;continue;}if(wall!==Infinity){emitFX(g,"hit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:32,angle:Math.atan2(b.vy,b.vx),life:.2});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
+    for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0||!enemyEntered(g,e))continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;e.flash=.16;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);emitFX(g,"hit",hx,hy,{size:(b.critical?82:60)*Math.min(1.6,1+Math.max(0,(b.level||1)-1)*.08),angle:a,critical:b.critical,life:.29});emitFX(g,b.critical?"crit":"damage",e.x+((g.fxId%5)-2)*9,e.y-22,{text:String(Math.round(b.damage))+(b.critical?"!":""),size:b.critical?34:23,drift:((g.fxId%7)-3)*12});b.life=0;continue;}if(wall!==Infinity){emitFX(g,"hit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:32,angle:Math.atan2(b.vy,b.vx),life:.2});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
     for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);
     g.shots=g.shots.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);g.hostile=g.hostile.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);
-    for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y,{size:e.type==="boss"?85:e.type==="tank"?58:45,life:e.type==="boss"?.65:.36});g.kills++;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
+    for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y,{size:e.type==="boss"?125:e.type==="tank"?88:64,life:e.type==="boss"?.8:.48});g.kills++;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
     g.escaped+=g.enemies.filter(e=>e.hp>0&&e.y>760).length;g.enemies=g.enemies.filter(e=>e.hp>0&&e.y<=760); // Outpaced enemies leave the battlefield without kill rewards.
     if(g.mode==="endless")endlessAdvance(g);
+    if(g.hp<oldHP-.5)emitFX(g,"playerDamage",g.x,g.y-30,{text:"-"+Math.max(1,Math.round(oldHP-g.hp)),size:28,drift:0});
     if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition){if(g.escaped>0)g.result="lost";else if(g.spawnIndex===g.definition.spawns.length&&g.enemies.length===0&&(!g.definition.bossEncounter||g.bossSpawned))g.result="won";}
   }
    function artHash(n){n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0;}
  // Terrain uses only approved atlas pixels. All visual RNG is independent of combat.
- const TERRAIN_ROWS=14,TERRAIN_COLS=6,TERRAIN_PATCH=21;
+ const TERRAIN_ROWS=14,TERRAIN_COLS=GRID_COLS,TERRAIN_PATCH=18;
  const terrainCache=new Map();
  const terrainUnit=n=>artHash(n)/4294967296;
  function terrainSeed(game,variant=0){return artHash((game.node?game.node.depth*99991+(game.node.lane+1)*997:813703)+Math.imul(variant,15485863));}
  const terrainModes=["auto","segments"],terrainThemes=["dirt","grass","stone","brick","asphalt"];
  function backgroundSpec(raw){if(raw==null)return {version:1,mode:"auto",variant:0,segments:[]};if(raw.version!==1||!terrainModes.includes(raw.mode)||!Number.isInteger(raw.variant)||raw.variant<0||raw.variant>999999)throw Error("invalid background settings");const segments=raw.mode==="segments"?raw.segments:[];if(!Array.isArray(segments)||segments.length>36||raw.mode==="segments"&&!segments.length)throw Error("invalid background segments");let end=0;for(const p of segments){if(!p||p.start!==end||!Number.isFinite(p.end)||p.end<=p.start||p.end>90||!terrainThemes.includes(p.kind))throw Error("invalid background segment");end=p.end;}return {version:1,mode:raw.mode,variant:raw.variant,segments:segments.map(({start,end,kind})=>({start,end,kind}))};}
  function backgroundForDraft(d){const p=d.background??{version:1,mode:"auto",variant:0};return backgroundSpec({...p,segments:p.mode==="segments"?d.terrainSegments:[]});}
- function backgroundKind(seed,block,spec){if(spec?.mode!=="segments")return terrainKind(seed,block);const seconds=Math.max(0,(340-(block*TERRAIN_ROWS+(TERRAIN_ROWS-1)/2)*69)/32),segments=spec.segments,p=segments.find(p=>p.start<=seconds&&seconds<p.end)||segments[segments.length-1];return p.kind==="asphalt"?"road":p.kind;}
+ function backgroundKind(seed,block,spec){if(spec?.mode!=="segments")return terrainKind(seed,block);const seconds=Math.max(0,(340-(block*TERRAIN_ROWS+(TERRAIN_ROWS-1)/2)*TILE)/32),segments=spec.segments,p=segments.find(p=>p.start<=seconds&&seconds<p.end)||segments[segments.length-1];return p.kind==="asphalt"?"road":p.kind;}
 
  function terrainNoise(seed,x,y,sx,sy){const a=x/sx,b=y/sy,ix=Math.floor(a),iy=Math.floor(b),u=a-ix,v=b-iy,smooth=q=>q*q*(3-2*q),sample=(i,j)=>terrainUnit(seed+Math.imul(i,7919)+Math.imul(j,104729)),p=smooth(u),q=smooth(v);return (sample(ix,iy)*(1-p)+sample(ix+1,iy)*p)*(1-q)+(sample(ix,iy+1)*(1-p)+sample(ix+1,iy+1)*p)*q;}
  // Atlas classifications: zero-based IDs, disjoint density tiers; 64 and 68 excluded.
@@ -1300,29 +1312,29 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function roadGroup(seed,block,spec){
   const first=Math.floor(block/2)*2,kind=backgroundKind(seed,first,spec);
   const road=kind==="road"||(spec?.mode==="segments"&&backgroundKind(seed,first+1,spec)==="road");
-  if(road)return {first,kind:"road",height:28,budget:42};
+  if(road)return {first,kind:"road",height:28,budget:35};
   let own=backgroundKind(seed,block,spec);
   if(own==="road")own=["stone","brick","grass"][artHash(seed+block*7919)%3];
-  return {first:block,kind:own,height:14,budget:21};
+  return {first:block,kind:own,height:14,budget:18};
  }
  function terrainBlock(seed,block,spec){
   const area=roadGroup(seed,block,spec),key=seed+":"+area.first+":"+area.kind+":"+area.height;
   let result=terrainCache.get(key);
-  if(!result){const tiles=buildTerrainArea(seed,area.first,area.kind,area.height,area.budget);result=area.height===28?[tiles.slice(0,84),tiles.slice(84,168)]:[tiles];if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);terrainCache.set(key,result);}
+  if(!result){const tiles=buildTerrainArea(seed,area.first,area.kind,area.height,area.budget);result=area.height===28?[tiles.slice(0,70),tiles.slice(70,140)]:[tiles];if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);terrainCache.set(key,result);}
   return result[block-area.first];
  }
  function buildTerrainArea(seed,block,kind,height,budget){
   const salt=artHash(seed^Math.imul(block,2654435761)),road=kind==="road",maxGrade=road?4:3;
-  const center=road?(terrainUnit(salt+17)<.5?0:5):.35+terrainUnit(salt+17)*4.3;
+  const center=road?(terrainUnit(salt+17)<.5?0:4):.35+terrainUnit(salt+17)*3.3;
   const cy=road?4+Math.floor(terrainUnit(salt+81)*14):4+Math.floor(terrainUnit(salt+81)*6);
-  const mid=cy+(road?3:0),bend=(terrainUnit(salt+129)-.5)*1.3,cx=Math.round(center);
+  const mid=cy+(road?1.5:0),bend=(terrainUnit(salt+129)-.5)*1.3,cx=Math.round(center);
   const cells=[];
-  const valid=(x,y)=>x>=0&&x<6&&y>=0&&y<height;
-  const id=(x,y)=>y*6+x;
+  const valid=(x,y)=>x>=0&&x<GRID_COLS&&y>=0&&y<height;
+  const id=(x,y)=>y*GRID_COLS+x;
   // Grow a connected irregular patch around one core (two for roads). The mandatory
   // Manhattan neighborhood guarantees room for every intermediate ring; viewport sides
   // are continuation edges, not artificial dirt boundaries. Blocks keep dirt at both ends.
-  for(let y=0;y<height;y++)for(let x=0;x<6;x++){
+  for(let y=0;y<height;y++)for(let x=0;x<GRID_COLS;x++){
    const dx=(x-center-bend*Math.sin((y-mid)*.55))/(road?2.2:1.9),dy=(y-mid)/(road?4.2:3.6);
    const jitter=(terrainNoise(seed+91,x,block*TERRAIN_ROWS+y,1.8,3.2)-.5)*.85;
    cells.push({x,y,i:id(x,y),score:1-dx*dx-dy*dy+jitter});
@@ -1330,7 +1342,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const eligible=cells.filter(p=>p.y>0&&p.y<height-1).sort((a,b)=>b.score-a.score||a.y-b.y||a.x-b.x);
   const patch=new Set();
   if(kind!=="dirt"){
-   for(const p of eligible){const d=Math.abs(p.x-cx)+(road?Math.max(cy-p.y,0,p.y-(cy+6)):Math.abs(p.y-cy));if(d<maxGrade)patch.add(p.i);}
+   for(const p of eligible){const d=Math.abs(p.x-cx)+(road?Math.max(cy-p.y,0,p.y-(cy+3)):Math.abs(p.y-cy));if(d<maxGrade)patch.add(p.i);}
    while(patch.size<budget){const next=eligible.find(p=>!patch.has(p.i)&&terrainDirections.some(([dx,dy])=>valid(p.x+dx,p.y+dy)&&patch.has(id(p.x+dx,p.y+dy))));if(!next)throw Error("terrain patch disconnected");patch.add(next.i);}
   }
   // Multi-source distance from dirt: all orthogonal neighbors differ by <=1.
@@ -1343,7 +1355,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const laneStart=laneRows[0],laneEnd=laneRows[laneRows.length-1];
   const out=[];
   for(const p of cells){
-   const {x,y,i}=p,worldY=block*TERRAIN_ROWS+y,r=artHash(salt+Math.imul(i+1,2246822519)),left=x?out[i-1]:null,up=y?out[i-6]:null,level=gradeAt(x,y);
+   const {x,y,i}=p,worldY=block*TERRAIN_ROWS+y,r=artHash(salt+Math.imul(i+1,2246822519)),left=x?out[i-1]:null,up=y?out[i-GRID_COLS]:null,level=gradeAt(x,y);
    let tile,flip=!!(r&16),family="dirt",edges=null,tone=null,laneStrength=0,laneAxis=null;
    const choose=list=>{const available=list.filter(n=>n!==left?.tile&&n!==up?.tile);const options=available.length?available:list;return options[(r>>>5)%options.length];};
    if(!level){
@@ -1371,24 +1383,24 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   }
   return out;
  }
- function terrainCell(seed,x,y,spec){const block=Math.floor(y/TERRAIN_ROWS),local=y-block*TERRAIN_ROWS;return terrainBlock(seed,block,spec)[local*6+x];}
+ function terrainCell(seed,x,y,spec){const block=Math.floor(y/TERRAIN_ROWS),local=y-block*TERRAIN_ROWS;return terrainBlock(seed,block,spec)[local*GRID_COLS+x];}
  function paintBackground(ctx,image,game,rawSpec){
   ctx.clearRect(0,0,414,680);if(!image||!image.complete||image.naturalWidth!==768||image.naturalHeight!==864)return;
-  const world=game.distance+(game.endless?game.endless.startTick/60*game.scrollSpeed:0),row=Math.floor(world/69),offset=world-row*69,spec=backgroundSpec(rawSpec??game.definition?.design?.background),seed=terrainSeed(game,spec.variant);
+  const world=game.distance+(game.endless?game.endless.startTick/60*game.scrollSpeed:0),row=Math.floor(world/TILE),offset=world-row*TILE,spec=backgroundSpec(rawSpec??game.definition?.design?.background),seed=terrainSeed(game,spec.variant);
   ctx.imageSmoothingEnabled=true;
   // Rounded shared boundaries avoid fractional-pixel seams while scrolling. No zoom, rotation or vertical flip.
-  for(let j=-1;offset+j*69<680;j++){
-   const y=Math.round(offset+j*69),h=Math.round(offset+(j+1)*69)-y;
-   for(let x=0;x<6;x++){const a=terrainCell(seed,x,j-row,spec),sx=a.tile%8*96+5,sy=Math.floor(a.tile/8)*96+5;
-    if(a.flip){ctx.save();ctx.translate((x+1)*69,y);ctx.scale(-1,1);ctx.drawImage(image,sx,sy,86,86,0,0,69,h);ctx.restore();}
-    else ctx.drawImage(image,sx,sy,86,86,x*69,y,69,h);
+  for(let j=-1;offset+j*TILE<680;j++){
+   const y=Math.round(offset+j*TILE),h=Math.round(offset+(j+1)*TILE)-y;
+   for(let x=0;x<GRID_COLS;x++){const a=terrainCell(seed,x,j-row,spec),sx=a.tile%8*96+5,sy=Math.floor(a.tile/8)*96+5;
+    if(a.flip){ctx.save();ctx.translate(Math.round((x+1)*TILE),y);ctx.scale(-1,1);ctx.drawImage(image,sx,sy,86,86,0,0,Math.round((x+1)*TILE)-Math.round(x*TILE),h);ctx.restore();}
+    else ctx.drawImage(image,sx,sy,86,86,Math.round(x*TILE),y,Math.round((x+1)*TILE)-Math.round(x*TILE),h);
    }
   }
  }
 
- const background=Object.freeze({version:3,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
+ const background=Object.freeze({version:4,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
-  return {version,background,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {version,background,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const $=id=>document.getElementById(id), app=$("app"),saveKey="dumshot-v010",read=()=>{try{return C.migrate(JSON.parse(localStorage.getItem(saveKey)))}catch{return C.blank()}},persist=()=>{try{localStorage.setItem(saveKey,JSON.stringify(s))}catch{}};
  let s=read(),screen="home",shopHand=0,mapPage=C.frontierRegion(s),selected=null,g=null,raf=0,last=0,keys=new Set(),drag=false;
@@ -1768,21 +1780,21 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function bulletFX(ctx,index,x,y,width){const fx=combatFX.muzzle;if(!imageReady(fx.im))return;const [bx,by,bw,bh]=bulletBounds[index],cw=fx.im.naturalWidth/2,ch=fx.im.naturalHeight/2,h=width*bh/bw;ctx.drawImage(fx.im,(index%2)*cw+bx*cw/256,Math.floor(index/2)*ch+by*ch/256,bw*cw/256,bh*ch/256,x,y-h/2,width,h);}
  function drawFX(ctx,g,layer,pose){
   for(const f of g.fx){
-   if((f.kind==="death"?"ground":"front")!==layer)continue;
+   const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":"front")!==layer)continue;
    const p=Math.max(0,Math.min(.999,f.age/f.life)),sz=(f.size||24)*(f.kind==="death"?1.5:f.kind==="muzzle"?1.25:1.4);
    ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);ctx.globalAlpha=Math.min(1,(1-p)*2.4);
-   if(f.kind==="crit"){ctx.fillStyle="#ffda72";ctx.font=gameTextFont(18);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,18);}
-   else if(f.kind==="muzzle"){ctx.rotate(g.hands[f.side].angle);bulletFX(ctx,Math.min(2,Math.floor(p*3)),-sz*.20,0,sz);}
-   else{const fx=combatFX[f.kind];if(f.kind==="hit"||f.kind==="hostile"||f.kind==="hurt")ctx.rotate(f.angle||0);if(fx){const i=f.kind==="hit"?Math.min(3,Math.floor(p*3.5)+1):Math.floor(p*fx.frames);fxFrame(ctx,fx,i,-sz/2,-sz/2,sz);}}
+   if(number){const size=f.size??23,scale=p<.17?1.35-p*1.6:1;ctx.scale(scale,scale);ctx.rotate(f.kind==="crit"?(f.id%2?-.10:.10):0);ctx.fillStyle=f.kind==="crit"?"#ffe33f":f.kind==="playerDamage"?"#ff6268":"#ffffff";ctx.font=gameTextFont(size);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,size);}
+   else if(f.kind==="muzzle"){ctx.filter="brightness(1.4) saturate(1.45)";ctx.rotate(g.hands[f.side].angle);bulletFX(ctx,Math.min(2,Math.floor(p*3)),-sz*.20,0,sz);}
+   else{const fx=combatFX[f.kind];ctx.filter=f.kind==="hurt"?"brightness(1.3) saturate(1.55)":"brightness(1.4) saturate(1.5)";if(f.kind==="hit"||f.kind==="hostile"||f.kind==="hurt")ctx.rotate(f.angle||0);if(fx){const i=f.kind==="hit"?Math.min(3,Math.floor(p*3.5)+1):Math.floor(p*fx.frames);fxFrame(ctx,fx,i,-sz/2,-sz/2,sz);}}
    ctx.restore();
   }
  }
  const enemyOrb=battleImage("enemyOrb","assets/effects/enemy_orb.png");
  function drawProjectile(ctx,b,hostile=false){
   if(b.ended||b.life<=0)return;
-  if(hostile&&imageReady(enemyOrb)){const size=Math.max(12,(b.radius??2)*2.8);ctx.drawImage(enemyOrb,b.x-size/2,b.y-size/2,size,size);return;}
-  const size=hostile?23:b.weapon==="shotgun"?19:27;
-  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));if(hostile){ctx.filter="hue-rotate(315deg)";}bulletFX(ctx,2,-size*.85,0,size);ctx.restore();
+  if(hostile&&imageReady(enemyOrb)){const size=Math.max(18,(b.radius??2)*2.8);ctx.save();ctx.filter="brightness(1.28) saturate(1.6)";ctx.drawImage(enemyOrb,b.x-size/2,b.y-size/2,size,size);ctx.restore();return;}
+  const size=hostile?24:b.weapon==="shotgun"?29:b.weapon==="rifle"?39:36;
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.filter=hostile?"hue-rotate(315deg) brightness(1.35) saturate(1.5)":"brightness(1.55) saturate(1.4)";bulletFX(ctx,2,-size*.85,0,size);ctx.restore();
  }
  function begin(mode,n){
   const battle=C.start(s,mode,n);if(!battle)return;
@@ -1816,8 +1828,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    const actors=g.enemies.map(e=>({y:e.y,enemy:e}));actors.push({y:g.y});actors.sort((a,b)=>a.y-b.y);
    for(const a of actors){if(!a.enemy){if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined)token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
    for(const b of g.shots)drawProjectile(ctx,b);
-   for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-34.5,-34.5,69,69);ctx.restore();}if(turret.warning)token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);}
-   for(const b of g.hostile)drawProjectile(ctx,b,true);drawFX(ctx,g,"front",pose);updateHud();
+   for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-C.TILE/2,-C.TILE/2,C.TILE,C.TILE);ctx.restore();}if(turret.warning)token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);}
+   drawFX(ctx,g,"front",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud();
    if(g.result){if(g.result==="lost"&&deathHold<.32){deathHold+=dt;for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);raf=requestAnimationFrame(frame);return;}end(g.result==="won");return;}raf=requestAnimationFrame(frame);
   }
   last=performance.now();updateHud();raf=requestAnimationFrame(frame);

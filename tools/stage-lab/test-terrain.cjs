@@ -12,14 +12,14 @@ const asphalt=[32,33,34,35,36,37,38,39,56,57];
 const spec=B.spec();
 assert.equal(B.version,3);
 function check(a,prev){
- assert.equal(a.length,84);
+ assert.equal(a.length,70);
  for(let i=0;i<a.length;i++){
-  const p=a[i],x=i%6,y=Math.floor(i/6);tiles++;ids.add(p.tile);
+  const p=a[i],x=i%5,y=Math.floor(i/5);tiles++;ids.add(p.tile);
   const allowed=p.family==="dirt"?dirt[p.tone]:p.family==="stone"?stone[p.grade-1]:p.family==="grass"?grass[p.grade-1]:p.family==="brick"?brick[p.grade-1]:p.family==="roadStone"?road[p.grade-1]:asphalt;
   assert(allowed?.includes(p.tile),"tile classification");
   if(p.family==="asphalt"){assert.equal(p.grade,4);assert([[34,35,36,37,39,56,57],[38],[33],[32]][p.laneStrength].includes(p.tile));assert(!p.flip);if(p.laneStrength)assert.equal(x,p.laneAxis);}else assert.equal(p.laneStrength,0);
-  const above=y?a[i-6]:prev?.[78+x];if(above){assert(Math.abs(p.laneStrength-above.laneStrength)<=1,"lane strength jump");}
-  for(const q of [x?a[i-1]:null,y?a[i-6]:prev?.[78+x]]){
+  const above=y?a[i-5]:prev?.[65+x];if(above){assert(Math.abs(p.laneStrength-above.laneStrength)<=1,"lane strength jump");}
+  for(const q of [x?a[i-1]:null,y?a[i-5]:prev?.[65+x]]){
    if(!q)continue;pairs++;assert(Math.abs(p.grade-q.grade)<=1,"material grade jump");
    if(p.family==="dirt"&&q.family==="dirt"){tonePairs++;assert(Math.abs(p.tone-q.tone)<=1,"soil tone jump");}
    if(p.family==="asphalt")assert(q.grade>=3,"asphalt without stone transition");

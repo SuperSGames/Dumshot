@@ -16,7 +16,7 @@ const batchDir=path.join(__dirname,"region-batches");
 function batchFile(p){const region=Number(p.region??1),seed=Number(p.mapSeed??42);if(!Number.isInteger(region)||region<1||region>100||!Number.isInteger(seed)||seed<0||seed>2147483647)throw Error("invalid region/map seed");return path.join(batchDir,"region-"+region+"-seed-"+seed+".json");}
 function checkpoint(f,b){fs.mkdirSync(batchDir,{recursive:true});fs.writeFileSync(f+".tmp",JSON.stringify(b,null,2)+"\n");fs.renameSync(f+".tmp",f);}
 function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):null;
- if(p.action==="start"){if(b&&b.schema!==2){fs.renameSync(f,f+".pre-curve-"+Date.now());b=null;}if(!b){const region=Number(p.region??1);const priorDrafts=r=>{const prior=batchFile({...p,region:r});if(!fs.existsSync(prior))throw Error("이전 지역 제작부터 완료하세요");return R.exportBundle(JSON.parse(fs.readFileSync(prior,"utf8"))).stages.map(s=>s.draft);};b=R.init({...p,policy:getPolicy(),previous:region>1?priorDrafts(region-1):[],older:region>2?priorDrafts(region-2):[]});checkpoint(f,b);}return R.summary(b);}
+ if(p.action==="start"){if(b&&b.schema!==3){fs.renameSync(f,f+".pre-grid5-"+Date.now());b=null;}if(!b){const region=Number(p.region??1);const priorDrafts=r=>{const prior=batchFile({...p,region:r});if(!fs.existsSync(prior))throw Error("이전 지역 제작부터 완료하세요");return R.exportBundle(JSON.parse(fs.readFileSync(prior,"utf8"))).stages.map(s=>s.draft);};b=R.init({...p,policy:getPolicy(),previous:region>1?priorDrafts(region-1):[],older:region>2?priorDrafts(region-2):[]});checkpoint(f,b);}return R.summary(b);}
  if(!b)throw Error("region batch has not been started");
  if(p.action==="status")return R.summary(b);
  if(p.action==="step"){const r=R.step(b);checkpoint(f,b);return r;}
@@ -27,7 +27,7 @@ function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse
 function dispatch(endpoint,p){
  if(endpoint==="catalog")return catalog();
  if(endpoint==="regionbatch")return regionCommand(p);
- if(endpoint==="editorseed"){const c=JSON.parse(fs.readFileSync(path.join(__dirname,"growth-catalog.json"),"utf8"));return JSON.parse(fs.readFileSync(path.join(__dirname,c.drafts[0]),"utf8"));}
+ if(endpoint==="editorseed")return L.draftCandidate(settingsWithPolicy({displayId:"1-1",seed:42,duration:34,difficulty:3,turretCount:1}));
  if(endpoint==="list")return list();
  if(endpoint==="load")return read(p.name);
  if(endpoint==="save")return save(p.draft);
