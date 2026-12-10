@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 3.89</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 3.90</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -82,7 +82,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .mapGraph{position:absolute;inset:0;overflow:hidden;touch-action:none}.stageMap .mapOrigin{position:absolute;width:76px;text-align:center;font-size:18px;color:#fff3db;pointer-events:none}
 .stageMap .mapLinks{position:absolute;left:0;top:0;width:414px;height:720px;pointer-events:none;background:transparent;touch-action:none}
 .stageMap .stageNode{position:absolute;width:78px;height:86px;border:0;background:transparent;color:#51351d;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px #f0d49a;touch-action:none}
-.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=3.89");background-repeat:no-repeat;vertical-align:middle}
+.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=3.90");background-repeat:no-repeat;vertical-align:middle}
 .stageMap .stageNode .nodeArt{position:relative;flex:none}
 .stageMap .stageNode .nodePointer{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px #42280e)}
 .stageMap .stageNode.chosen .nodePointer{display:block}
@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="3.89";
+  const version="3.90";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -675,29 +675,38 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     if(records.some(p=>find(p.n.id)!==find(bp.n.id)))throw Error("disconnected territory "+chapter);
     const loopChance=[.10,.25,.48,.18,.35][style];
     for(const {p,q} of candidatesEdges)if(p.links.length<4&&q.links.length<4&&!p.links.includes(q.n.id)&&rng()<loopChance)link(p,q);
-    // Keep existing routes and node coordinates; enrich the sparse spanning tree
-    // with local branches so clearing one node usually offers two onward choices.
-    const start=at(0,0);
-    const localEdges=p=>candidatesEdges.filter(e=>e.p===p||e.q===p);
-    const neighbor=(e,p)=>e.p===p?e.q:e.p;
-    const hasEdge=(p,q)=>p.links.includes(q.n.id);
-    // Start with three to four nearby routes where the territory has capacity.
-    const startEdges=localEdges(start).sort((a,b)=>Number(certified.has(neighbor(b,start).n.id))-Number(certified.has(neighbor(a,start).n.id))||a.rank-b.rank);
-    for(const e of startEdges){if(start.links.length>=4)break;link(e.p,e.q);}
-    // All three currently playable opening battles must be reachable from the start.
-    // Normally these are neighboring cells; retain the existing layout even for sparse seeds.
+    // Expand local routes without changing territory positions or internal stage IDs.
+    const start=at(0,0),hasEdge=(p,q)=>p.links.includes(q.n.id);
+    // Neighboring stages should be connected unless both already offer ample choice.
+    for(const {p,q} of candidatesEdges)if(!hasEdge(p,q)&&
+     (p===start||q===start||Math.min(p.links.length,q.links.length)<4))link(p,q);
+    // Guarantee both opening battles are selectable after the first clear.
     if(chapter===0)for(const p of records)if(p!==start&&p.n.depth===first&&certified.has(p.n.id))link(start,p);
-    // Fill degree deficits first; do not turn the entire map into a dense grid.
-    const target=p=>gateKeys.has(atlasKey(p.q-cq,p.r-cr))?2:3;
-    const spare=candidatesEdges.filter(e=>!hasEdge(e.p,e.q));
-    while(spare.length){
-     spare.sort((a,b)=>{
-      const score=e=>Math.max(0,target(e.p)-e.p.links.length)+Math.max(0,target(e.q)-e.q.links.length);
-      return score(b)-score(a)||a.rank-b.rank;
-     });
-     const e=spare.shift();
-     if((e.p.links.length>=target(e.p)&&e.q.links.length>=target(e.q))||e.p.links.length>=5||e.q.links.length>=5)continue;
-     link(e.p,e.q);
+    // Bridge small gaps only where the straight path avoids other stage icons.
+    const xy=p=>[p.q+p.r*.5,p.r*Math.sqrt(3)/2];
+    const gap=(p,q)=>{const [x,y]=xy(p),[u,v]=xy(q);return Math.hypot(u-x,v-y);};
+    const clearLine=(p,q)=>{
+     const [x,y]=xy(p),[u,v]=xy(q),dx=u-x,dy=v-y,dd=dx*dx+dy*dy;
+     return !records.some(z=>{if(z===p||z===q)return false;const [a,b]=xy(z),t=((a-x)*dx+(b-y)*dy)/dd;return t>0&&t<1&&Math.hypot(a-x-t*dx,b-y-t*dy)<.58;});
+    };
+    const minLinks=p=>p===start?3:p===bp?3:2;
+    const desired=p=>p===start?4:3;
+    const options=p=>records.filter(q=>q!==p&&!hasEdge(p,q)&&clearLine(p,q)).map(q=>({q,d:gap(p,q)})).sort((a,b)=>a.d-b.d||a.q.links.length-b.q.links.length||a.q.order-b.q.order);
+    // Sparse corridors get a second route, including gates and the regional boss.
+    // If no immediate neighbor exists, use the nearest unobstructed short bridge.
+    for(const p of records){
+     while(p.links.length<minLinks(p)){
+      const e=options(p)[0];
+      if(!e)throw Error("no alternative route "+p.n.id);
+      link(p,e.q);
+     }
+    }
+    for(const p of records){
+     while(p.links.length<desired(p)){
+      const e=options(p).find(e=>e.d<=Math.sqrt(3)+.001&&e.q.links.length<5);
+      if(!e)break;
+      link(p,e.q);
+     }
     }
     const gates=gateSlots.map((point,i)=>{
      const p=at(point.q,point.r);if(!p||p===bp||p.n.depth===first)throw Error("invalid gateway");
