@@ -123,7 +123,7 @@ function draftCandidate(input={}){
  const group=Math.min(5,2+Math.floor(d.difficulty/3));
  function wave(t,type,x,y,n=1,step=0,spacing=30){d.waves.push({tick:t,formation:"line",type,count:n,spacing,side:y>=680?"rear":x<0?"left":x>414?"right":"front",motion:"chase",attack:"native",offset:0,anchorX:x,anchorY:y,stepX:step,stepY:0,intent:y>=680?"intercept-before-escape":"front-pressure"});}
  // A new pressure packet every ~3 seconds, with long stages using larger waves rather than exceeding 36 slots.
- const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.ceil(d.duration*(1.45+(d.difficulty-1)*.045));
+ const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.ceil(d.duration*(d.tier===3?1.20+(d.difficulty-1)*.025:1.45+(d.difficulty-1)*.045));
  const packetSize=Math.min(8,Math.max(3,Math.ceil((targetEnemies-packetCount*.22)/packetCount)));
  const phaseOffset=Math.floor(layout()*4),tankAt=Math.floor(packetCount*.70),intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  for(let i=0;i<packetCount;i++){

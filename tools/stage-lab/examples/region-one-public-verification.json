@@ -1,7 +1,7 @@
 {
   "engine": "4.08",
   "mapSeed": 42,
-  "scope": "Mandatory replay and layout checks; candidates not full-certified. Previous simple-route threshold not met. Public 1-4 boss pending.",
+  "scope": "All five mandatory and layout replay tests; full route and growth certification pending.",
   "rows": [
     {
       "displayId": "1-1",
@@ -230,6 +230,68 @@
         "score": 0,
         "variant": 44
       }
+    },
+    {
+      "displayId": "1-4",
+      "internalId": "10-2",
+      "mandatory": true,
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 25,
+        "escaped": 0,
+        "seconds": 23.866666666666667,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 53,
+        "hp": 67.28,
+        "minHp": 67.28,
+        "seconds": 40.016666666666666,
+        "earlyMeanEnemies": 3.7833769633507854,
+        "lateMeanEnemies": 4.102409638554217,
+        "peakBullets": 4,
+        "peakEnemies": 8,
+        "launchesBefore": 4,
+        "launchesAfter": 12,
+        "longestQuietSeconds": 0.6833333333333333
+      },
+      "terrain": {
+        "passed": true,
+        "flags": [],
+        "cells": 336,
+        "soilRatio": 0.75,
+        "repetition": 0.001639344262295082,
+        "edgeMismatch": 0,
+        "score": 0.003278688524590164,
+        "variant": 38
+      },
+      "density": {
+        "passed": true,
+        "flags": [],
+        "enemies": 53,
+        "objects": 16,
+        "minimumEnemies": 42,
+        "minimumObjects": 12,
+        "meanVisibleObjects": 7.8493150684931505,
+        "lowObjectFraction": 0,
+        "maxSpawnGap": 2.55,
+        "arenaObjects": 7,
+        "arenaRatio": 0.11666666666666667,
+        "stopTick": 1529
+      },
+      "fixed": [
+        {
+          "type": "boss",
+          "seconds": 25.483333333333334
+        }
+      ]
     },
     {
       "displayId": "1-5",
