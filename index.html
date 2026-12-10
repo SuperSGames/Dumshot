@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.23</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.24</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Do Hyeon is bundled locally, SIL OFL 1.1. Fixed 414x896 logical pixels. */
@@ -96,7 +96,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .battleView .rasterButton{border:0;background-color:transparent;color:#fff5df;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;text-shadow:1px 2px 2px #211816;font-size:28px;min-height:62px}
 .battleView .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}
 
-/* v0.3.23: shared raster-art outline tone; stroke behind fill preserves glyph counters. */
+/* v0.3.24: shared raster-art outline tone; stroke behind fill preserves glyph counters. */
 :root{--art-ink:#201810}
 #app,#app button,#app input,#app select,#app textarea{paint-order:stroke fill;-webkit-text-stroke:2.4px var(--art-ink);text-shadow:none}
 #app button,#app h1,#app h2,#app h3,#app header b,#app .mainHome .coinPlate,#app .combatTitle,#app .mapTitle{ -webkit-text-stroke-width:3.2px}
@@ -107,7 +107,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.23";
+  const version="0.3.24";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -811,13 +811,54 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function mainIcon(name,size){const q=MAIN_ICONS[name],k=size/128;return '<span aria-hidden="true" class="mainIcon" style="width:'+size+'px;height:'+size+'px;background-size:'+(640*k)+'px '+(512*k)+'px;background-position:'+(-q.x*k)+'px '+(-q.y*k)+'px"></span>';}
  function mainLoadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error(src));im.src=src;});}
  function mainCrop(image,rect,tint){const c=document.createElement("canvas");c.width=rect[2];c.height=rect[3];const x=c.getContext("2d");x.drawImage(image,...rect,0,0,c.width,c.height);if(tint){const p=x.getImageData(0,0,c.width,c.height),d=p.data;for(let i=0;i<d.length;i+=4){const l=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255;d[i]=10+(tint[0]-10)*l;d[i+1]=8+(tint[1]-8)*l;d[i+2]=8+(tint[2]-8)*l;}x.putImageData(p,0,0);}return "url("+c.toDataURL("image/png")+")";}
- function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png"),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();})]).then(([common,atlas,rig])=>{if(atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red)throw Error("hero atlas mismatch");const buttons={};for(const [key,color] of Object.entries(mainColors)){buttons[key]={normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)};}return {buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig};}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
+
+ // Outfit rendering is optional: old v9 art stays available when the new files are absent.
+ let wardrobePromise=null,wardrobeSelection=0;
+ try{wardrobeSelection=Math.max(0,Math.min(47,Number(localStorage.getItem("dumshot.outfit"))||0))|0;}catch{}
+ function wardrobeLoad(){
+  if(!wardrobePromise)wardrobePromise=Promise.all([
+   mainLoadImage("assets/characters/dumshot_outfits48_original_black_joint.png"),
+   mainLoadImage("assets/characters/dumshot_arms_8_dye.png"),
+   fetch("assets/characters/dumshot_outfit48_mapping.json").then(r=>{if(!r.ok)throw Error("outfit mapping");return r.json()})
+  ]).then(([b,a,m])=>{
+   if(b.naturalWidth!==1536||b.naturalHeight!==2048||a.naturalWidth!==1024||a.naturalHeight!==512||!Array.isArray(m.outfits)||m.outfits.length!==48)throw Error("wardrobe dimensions");
+   const pieces=m.outfits.map((q,i)=>{
+    if(q.id!==i+1||!Number.isInteger(q.armType)||q.armType<0||q.armType>7)throw Error("wardrobe mapping");
+    const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
+    x.drawImage(a,(q.armType%4)*256,Math.floor(q.armType/4)*256,256,256,0,0,256,256);
+    if(q.armType&&/^#[0-9a-f]{6}$/i.test(q.sleeveColor||"")){
+     const rgb=[1,3,5].map(j=>parseInt(q.sleeveColor.slice(j,j+2),16)),p=x.getImageData(0,0,256,256),d=p.data,gray=[];
+     for(let k=0;k<d.length;k+=4)if(d[k+3]>200&&Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])<22&&(d[k]+d[k+1]+d[k+2])/3>48)gray.push((d[k]+d[k+1]+d[k+2])/3);
+     gray.sort((a,b)=>a-b);const mid=gray[gray.length>>1]||150;
+     for(let k=0;k<d.length;k+=4){const l=(d[k]+d[k+1]+d[k+2])/3;if(!d[k+3]||l<=48||Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])>=22)continue;for(let j=0;j<3;j++)d[k+j]=Math.round(Math.min(255,rgb[j]*Math.pow(l/mid,1.05)));}
+     x.putImageData(p,0,0);
+    }
+    return {arm:c,info:q};
+   });return {body:b,pieces};
+  }).catch(()=>null);return wardrobePromise;
+ }
+ function wardrobeBody(ctx,art){const w=art.wardrobe;if(!w)return false;
+  // New body art is centered at x=128, top y=50 within its 256px cell.
+  // All original heads and independent feet retain their existing v9 coordinates.
+  const i=wardrobeSelection,scale=.60;ctx.drawImage(w.body,(i%6)*256,Math.floor(i/6)*256,256,256,144-128*scale,156-50*scale,256*scale,256*scale);return true;
+ }
+ function wardrobeArm(ctx,art,side,shoulderY,angle,kick=0){
+  const w=art.wardrobe;if(!w)return false;
+  const q=w.pieces[wardrobeSelection],r=art.rig.characters.red,sh=r.shoulders[side],scale=.27;
+  // Source arm extends down-left. Right arm is mirrored. Shoulder cap is buried under body.
+  const sx=side?1:-1,base=side?Math.PI/4:3*Math.PI/4;
+  ctx.save();ctx.translate(sh[0]-Math.cos(angle??base)*kick,shoulderY-Math.sin(angle??base)*kick);
+  if(angle!=null)ctx.rotate(angle-base);
+  ctx.scale(side?-scale:scale,scale);ctx.drawImage(q.arm,-172,-62);ctx.restore();return true;
+ }
+
+ function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png"),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();})]).then(([common,atlas,rig])=>{if(atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red)throw Error("hero atlas mismatch");const buttons={};for(const [key,color] of Object.entries(mainColors)){buttons[key]={normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)};}const art={buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig,wardrobe:null};wardrobeLoad().then(w=>{art.wardrobe=w;});return art;}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
  function applyMainArt(root,art){for(const e of root.querySelectorAll("[data-art]")){const b=art.buttons[e.dataset.art]||art.buttons.neutral;e.style.setProperty("--art-normal",b.normal);e.style.setProperty("--art-pressed",b.pressed);}root.style.setProperty("--popup-art",art.popup);}
  function drawHomeHero(ctx,art,t){const r=art.rig.characters.red,phase=2*Math.PI*t/art.rig.breath.periodSeconds,sy=1+art.rig.breath.amplitude*Math.sin(phase),arm=3*Math.PI/180*Math.sin(phase),follow=y=>r.hip+(y-r.hip)*sy;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.setTransform(ctx.canvas.width/256,0,0,ctx.canvas.height/256,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   const part=(i)=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
   part(5);part(4);
-  for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side];ctx.save();ctx.translate(sh[0],follow(sh[1]));ctx.rotate(side?-arm:arm);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
-  ctx.save();ctx.translate(0,r.hip);ctx.scale(1,sy);ctx.translate(0,-r.hip);part(1);ctx.restore();
+  for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side];if(wardrobeArm(ctx,art,side,follow(sh[1]+4),(side?Math.PI/4:3*Math.PI/4)+(side?-arm:arm)))continue;ctx.save();ctx.translate(sh[0],follow(sh[1]));ctx.rotate(side?-arm:arm);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
+  ctx.save();ctx.translate(0,r.hip);ctx.scale(1,sy);ctx.translate(0,-r.hip);if(!wardrobeBody(ctx,art))part(1);ctx.restore();
   ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor-(art.rig.breath.headOverlapPixels?.red||0));part(0);ctx.restore();
  }
  function mainSettings(root,art){const panel=root.querySelector("#settingsShade");const gear=root.querySelector("#settings");const toggle=(open)=>{panel.hidden=!open;gear.setAttribute("aria-expanded",String(open));if(open)root.querySelector("#settingsClose").focus();else gear.focus();};gear.onclick=()=>toggle(true);root.querySelector("#settingsClose").onclick=()=>toggle(false);panel.onclick=e=>{if(e.target===panel)toggle(false);};panel.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();toggle(false);}};
@@ -826,7 +867,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function mainUpgrade(){app.innerHTML=header("강화 · 장비")+ '<section class="mainUpgrade"><div class="handTabs"><button class="rasterButton" id="upLeft" data-art="neutral">왼손</button><button class="rasterButton" id="upRight" data-art="neutral">오른손</button></div><div class="shopScroll"><h2>보유 무기</h2>'+C.weapons.map(w=>{const h=s.hands[shopHand],lv=h.owned[w.id]||0,eq=h.equipped===w.id;return '<div class="offer"><div><b>'+w.name+' Lv.'+lv+'</b><small>'+(lv?(eq?"장착 중":"보유"):"미보유")+'</small></div><button class="rasterButton" data-art="upgrade" data-main-equip="'+w.id+'" '+(!lv||eq?"disabled":"")+'>'+(eq?"장착 중":"장착")+'</button></div>';}).join("")+'<h2>보유 스킬</h2><div class="skillList">'+C.skills.map(k=>'<p>'+k.name+' Lv.'+(s.skills[k.id]||0)+'</p>').join("")+'</div><p>무기 구매·강화 및 랜덤 스킬 구매는 전투 종료 후 상점에서 할 수 있어요.</p></div><button class="rasterButton" id="upDone" data-art="stage">완료</button></section>';const root=app.querySelector(".mainUpgrade");bind("home",()=>go("home"));bind("upDone",()=>go("home"));bind("upLeft",()=>{shopHand=0;mainUpgrade();});bind("upRight",()=>{shopHand=1;mainUpgrade();});$("upLeft").disabled=shopHand===0;$("upRight").disabled=shopHand===1;for(const b of root.querySelectorAll("[data-main-equip]"))b.onclick=()=>{if(C.equip(s,shopHand,b.dataset.mainEquip)){persist();mainUpgrade();}};mainArt().then(art=>{if(root.isConnected)applyMainArt(root,art);}).catch(()=>{});}
  function home(){app.innerHTML='<main class="mainHome" aria-label="덤샷 메인 화면"><div class="coinPlate" data-art="neutral" aria-label="보유 코인">'+mainIcon("coin",48)+'<span>'+s.coins.toLocaleString("ko-KR")+'</span></div><button id="settings" class="gearButton" aria-label="설정" aria-expanded="false">'+mainIcon("settings",52)+'</button><img class="mainLogo" src="assets/ui/dumbshot_logo.webp" alt="덤샷"><canvas class="hero" id="mainHero" width="668" height="668" aria-label="생존자 호흡 애니메이션"></canvas><div class="mainNotice" id="mainNotice" role="status"></div><button id="stage" class="mainAction rasterButton" data-art="stage">스테이지</button><button id="endless" class="mainAction rasterButton" data-art="endless">무한 모드</button><button id="upgrade" class="mainAction rasterButton" data-art="upgrade">강화</button><small class="mainVersion">v'+C.version+'</small><div id="settingsShade" class="settingsShade" hidden><section class="settingsPanel" role="dialog" aria-modal="true" aria-label="설정"><button id="settingsClose" class="closeSettings" aria-label="닫기">'+mainIcon("close",46)+'</button><h2>설정</h2>'+[["sfx","효과음"],["music","배경음악"],["vibration","진동"]].map(([k,n])=>'<div class="settingRow">'+mainIcon(k,38)+'<span>'+n+'</span><button class="settingToggle rasterButton" aria-label="'+n+'" data-pref="'+k+'"></button></div>').join("")+'<p class="settingsNote">설정 저장 · 사운드/진동 엔진 연결 예정</p></section></div></main>';
   const root=app.querySelector(".mainHome"),artRef={value:null};bind("stage",()=>go("map"));bind("endless",()=>{cancelAnimationFrame(raf);begin("endless");});bind("upgrade",()=>{shopHand=0;go("upgrade");});mainSettings(root,artRef);
-  mainArt().then(art=>{if(screen!=="home"||!root.isConnected)return;artRef.value=art;applyMainArt(root,art);const ctx=root.querySelector("#mainHero").getContext("2d"),start=performance.now();const reduce=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;function frame(t){if(screen!=="home"||!root.isConnected)return;drawHomeHero(ctx,art,reduce?0:(t-start)/1000);if(!reduce)raf=requestAnimationFrame(frame);}frame(start);}).catch(()=>{if(root.isConnected)root.querySelector("#mainNotice").textContent="메인 원화 로딩 실패 · 메뉴는 이용할 수 있어요.";});
+  mainArt().then(art=>{if(screen!=="home"||!root.isConnected)return;artRef.value=art;applyMainArt(root,art);const ctx=root.querySelector("#mainHero").getContext("2d"),start=performance.now();const reduce=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;wardrobeLoad().then(w=>{if(!w||!root.isConnected)return;const hero=root.querySelector("#mainHero"),notice=root.querySelector("#mainNotice");hero.style.pointerEvents="auto";hero.style.cursor="pointer";hero.tabIndex=0;hero.setAttribute("role","button");hero.setAttribute("aria-label","의상 바꾸기");const label=()=>{notice.textContent="의상 "+(wardrobeSelection+1)+"/48 · 캐릭터를 눌러 변경";};const next=()=>{wardrobeSelection=(wardrobeSelection+1)%48;try{localStorage.setItem("dumshot.outfit",String(wardrobeSelection));}catch{}label();if(reduce)drawHomeHero(ctx,art,0);};hero.onclick=next;hero.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();next();}};label();if(reduce)drawHomeHero(ctx,art,0);});function frame(t){if(screen!=="home"||!root.isConnected)return;drawHomeHero(ctx,art,reduce?0:(t-start)/1000);if(!reduce)raf=requestAnimationFrame(frame);}frame(start);}).catch(()=>{if(root.isConnected)root.querySelector("#mainNotice").textContent="메인 원화 로딩 실패 · 메뉴는 이용할 수 있어요.";});
  }
 
 
@@ -889,8 +930,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    if(game.playerFlash>0)ctx.filter="brightness(1.35)";
    const part=i=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
    for(const side of [1,0]){const p=r.piv[side];ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(side?-swing:swing);ctx.translate(-p[0],-p[1]);part(4+side);ctx.restore();}
-   for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side],grip=r.grip[side],hand=game.hands[side],a=hand.angle-Math.atan2(grip[1]-p[1],grip[0]-p[0]),kick=Math.min(2.5,hand.recoil*.5)/scale;ctx.save();ctx.translate(sh[0]-Math.cos(hand.angle)*kick,follow(sh[1])-Math.sin(hand.angle)*kick);ctx.rotate(a);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
-   ctx.save();ctx.translate(0,r.hip);ctx.scale(1,sy);ctx.translate(0,-r.hip);part(1);ctx.restore();
+   for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side],grip=r.grip[side],hand=game.hands[side],a=hand.angle-Math.atan2(grip[1]-p[1],grip[0]-p[0]),kick=Math.min(2.5,hand.recoil*.5)/scale;if(wardrobeArm(ctx,art,side,follow(sh[1]+4),hand.angle,kick))continue;ctx.save();ctx.translate(sh[0]-Math.cos(hand.angle)*kick,follow(sh[1])-Math.sin(hand.angle)*kick);ctx.rotate(a);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
+   ctx.save();ctx.translate(0,r.hip);ctx.scale(1,sy);ctx.translate(0,-r.hip);if(!wardrobeBody(ctx,art))part(1);ctx.restore();
    ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor-(br.headOverlapPixels?.red||0));part(0);ctx.restore();ctx.restore();return true;
  }
  // Optional hand-drawn 4x4 RGBA FX atlas (256px cells). Rows: muzzle, hit, death, hurt/hostile.
