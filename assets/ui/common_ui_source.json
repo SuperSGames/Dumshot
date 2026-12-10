@@ -1,7 +1,7 @@
 {
   "image": "common_ui_source.png",
   "size": [
-    1448,
+    1736,
     1086
   ],
   "assets": {
@@ -40,7 +40,19 @@
       984,
       1351,
       81
+    ],
+    "square_normal": [
+      1464,
+      116,
+      256,
+      256
+    ],
+    "square_pressed": [
+      1464,
+      400,
+      256,
+      256
     ]
   },
-  "note": "Original transparent source sheet; bounds approximate at alpha >30; duplicate small button pair unused. Button color tint only; panel colors preserved."
+  "note": "Original transparent source sheet; bounds approximate at alpha >30; duplicate small button pair unused. Button color tint only; panel colors preserved. Expanded on the right; all original RGBA pixels and coordinates are unchanged. Square normal/pressed use fixed 256x256 crops."
 }
