@@ -1,0 +1,73 @@
+"use strict";
+// Regional growth uses real map adjacency, real predecessor clears and real shop transactions.
+// Candidate definitions are read-only evidence, never installed as certified stages.
+const cp=x=>JSON.parse(JSON.stringify(x));
+const policies=["save","weapon","shotgun","rifle","split","skill","mixed"];
+function factory(C,economy,compile,runIdle,runNormal,readDrafts){
+ function pathsFor(d,known){
+  const seed=d.progression?.mapSeed??42,target=C.node(seed,...d.id.split("-").map(Number)),atlas=C.atlasGrow(seed,0,0,target.chapter),records=atlas.byId,start=atlas.regions[0].start.n.id;
+  if(d.id===start)return {shortest:[],extended:[],missing:[],reachable:true};
+  const reached=new Set([start]),queue=[[start]],prev=new Map(),allowed=id=>id===d.id||known.has(id);
+  if(!allowed(start))return {reachable:false,shortest:[],extended:[],missing:[start]};
+  for(let i=0;i<queue.length;i++){const chain=queue[i],last=chain.at(-1),r=records.get(last);
+   for(const next of r?.links??[]){const q=records.get(next);if(!q||q.n.chapter>target.chapter||reached.has(next)||!allowed(next))continue;
+    reached.add(next);prev.set(next,last);if(next!==d.id)queue.push([...chain,next]);
+   }
+  }
+  if(!reached.has(d.id))return {reachable:false,shortest:[],extended:[],missing:[...new Set(queue.flatMap(chain=>(records.get(chain.at(-1))?.links??[]).filter(id=>!allowed(id)&&records.get(id)?.n.chapter<=target.chapter)))]};
+  const shortest=[];for(let p=prev.get(d.id);p;p=prev.get(p))shortest.unshift(p);
+  const extended=queue.map(q=>q.at(-1)); // BFS ordering ensures each new stage has a cleared neighbor.
+  const missing=[...new Set(extended.flatMap(id=>(records.get(id)?.links??[]).filter(q=>!allowed(q)&&records.get(q)?.n.chapter<=target.chapter)))];
+  return {reachable:true,shortest,extended,missing};
+ }
+ function purchase(s,policy){
+  const bought=[];
+  function buy(kind,id,side){const before=s.coins;const ok=kind==="skill"?C.buySkill(s,id):C.buyWeapon(s,side,id,true);if(ok)bought.push({kind,id,...(kind==="weapon"?{side,level:s.hands[side].owned[id]}:{level:s.skills[id]}),price:before-s.coins});return ok;}
+  if(policy==="mixed"||policy==="skill"){
+   const offers=(s.shop?.offers??[]).slice().sort((a,b)=>["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(a)-["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(b));
+   for(const id of offers){if(C.skillPrice(s,id)<=s.coins&&buy("skill",id)&&policy==="mixed")break;}
+  }
+  if(["weapon","shotgun","rifle","split","mixed"].includes(policy)){
+   for(let n=0;n<40;n++){const choices=[0,1].map(side=>({side,id:policy==="shotgun"?"shotgun":policy==="rifle"?"rifle":policy==="split"?(side===0?"shotgun":"rifle"):s.hands[side].equipped})).filter(q=>(s.hands[q.side].owned[q.id]??0)<s.labEconomy.weaponLevelCap&&C.weaponPrice(s,q.side,q.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side);if(!choices.length||!buy("weapon",choices[0].id,choices[0].side)||policy==="mixed")break;}
+  }return bought;
+ }
+ function buildStates(d){
+  const seed=d.progression?.mapSeed??42,known=new Map(),invalid=[];
+  for(const raw of readDrafts()){if(!raw||raw.id===d.id||(raw.progression?.mapSeed??42)!==seed)continue;try{const b=compile(raw);if(b.unsupported.length||raw.combatProfile!=="hybrid-v2")continue;known.set(raw.id,{draft:raw,definition:b.definition});}catch(e){invalid.push({id:raw.id,error:e.message});}}
+  const paths=pathsFor(d,known),states=[],errors=[];
+  if(!paths.reachable)return {paths,states,errors:[{reason:"GROWTH_PATH_UNPROVEN",missing:paths.missing}],invalid};
+  const plans=[["shortest",paths.shortest],["extended",paths.extended]].filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));
+  const memo=new Map();
+  for(const [mode,route] of plans)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
+   const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];
+   try{
+    for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
+     const def=source.definition,k=id+"|"+economy.key(economy.build(s))+"|"+C.fingerprint(s.labEconomy);
+     let game=memo.get(k);if(!game){const g=C.verificationStart(cp(s),id,def);let i=0,overlap=0;
+      while(!g.result&&g.tick<(def.duration+45)*60){while(i+1<def.route.length&&def.route[i+1][0]<=g.tick)i++;g.targetX=def.route[i][1];g.targetY=def.route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;}
+      if(g.result!=="won"||g.kills!==def.spawns.length||g.escaped||overlap)throw Error("predecessor replay failed "+id);game={mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};memo.set(k,game);
+     }
+     // finish() obtains the first-clear reward from stageData; expose only this candidate during settlement.
+     const original=C.stageData[id],before=s.coins;C.stageData[id]=def;
+     try{if(!C.finish(s,cp(game),true))throw Error("settlement failed "+id);}finally{if(original===undefined)delete C.stageData[id];else C.stageData[id]=original;}
+     C.offers(s,random);const earned=s.coins-before,offers=s.shop.offers.slice(),discount=cp(s.discount),purchases=purchase(s,policy);ledger.push({id,earned,killCoins:game.earned,clearCoins:earned-game.earned,offers,discount,purchases,remaining:s.coins,build:economy.build(s)});s.shop=null;s.discount=null;
+    }
+    if(!C.pathOpen(s,C.node(seed,...d.id.split("-").map(Number))))throw Error("target not unlocked");
+    states.push({mode,policy,shopSeed,route:route.slice(),build:economy.build(s),coins:s.coins,ledger,state:s});
+   }catch(e){errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",error:e.message,ledger});}
+  }
+  return {paths,states,errors,invalid};
+ }
+ function audit(d,definition){
+  const pack=buildStates(d),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);
+  for(const {state,...proof} of pack.states){const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy);
+   if(!cache.has(k)){const idle=runIdle(d,definition,state),answer=runNormal(d,definition,state,{growth:true});cache.set(k,{idle,answer});}
+   const {idle,answer}=cache.get(k);if(!idle.passed)flags.push(idle.reason==="IDLE_CLEAR"?"UPGRADED_IDLE_CLEAR":idle.reason==="MONSTER_STUCK"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");if(!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
+   rows.push({...proof,idle,answer,passed:idle.passed&&answer.passed});
+  }
+  if(!rows.length)flags.push("GROWTH_PATH_UNPROVEN");
+  return {passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,uniqueBuilds:cache.size,rows,scope:"actual connected first-clear paths: shortest and all currently available connected candidate stages, 7 purchase strategies, 2 skill shop seeds; unbounded farming excluded"};
+ }
+ return {buildStates,audit};
+}
+module.exports={factory};

@@ -1,0 +1,430 @@
+{
+  "version": "4.08",
+  "mapSeed": 42,
+  "scope": "real engine replay of reachable first-clear growth cases",
+  "summaries": [
+    {
+      "display": "1-1",
+      "passed": true,
+      "paths": {
+        "shortest": [],
+        "extended": [],
+        "missing": [],
+        "reachable": true
+      },
+      "uniqueBuilds": 1,
+      "rows": 9,
+      "errors": [],
+      "flags": [],
+      "failed": []
+    },
+    {
+      "display": "1-2",
+      "passed": false,
+      "paths": {
+        "reachable": true,
+        "shortest": [
+          "1-1"
+        ],
+        "extended": [
+          "1-1",
+          "1-2",
+          "10-2"
+        ],
+        "missing": [
+          "4-1",
+          "3-4",
+          "4-3",
+          "3-3"
+        ]
+      },
+      "uniqueBuilds": 13,
+      "rows": 15,
+      "errors": [
+        {
+          "mode": "extended",
+          "policy": "shotgun",
+          "error": "predecessor replay failed 1-2"
+        },
+        {
+          "mode": "extended",
+          "policy": "rifle",
+          "error": "predecessor replay failed 10-2"
+        },
+        {
+          "mode": "extended",
+          "policy": "split",
+          "error": "predecessor replay failed 1-2"
+        }
+      ],
+      "flags": [
+        "GROWTH_PATH_REPLAY_FAILED",
+        "UPGRADED_IDLE_CLEAR",
+        "GROWTH_ANSWER_FAIL"
+      ],
+      "failed": [
+        {
+          "mode": "shortest",
+          "policy": "weapon",
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 2,
+            "rightLevel": 2,
+            "skills": {}
+          },
+          "coins": 24,
+          "idle": "won",
+          "hp": 82.67500000000001,
+          "answer": "won"
+        },
+        {
+          "mode": "shortest",
+          "policy": "shotgun",
+          "build": {
+            "left": "shotgun",
+            "right": "shotgun",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 0,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        },
+        {
+          "mode": "shortest",
+          "policy": "rifle",
+          "build": {
+            "left": "rifle",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 48,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        },
+        {
+          "mode": "shortest",
+          "policy": "split",
+          "build": {
+            "left": "shotgun",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 56,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        }
+      ]
+    },
+    {
+      "display": "1-3",
+      "passed": false,
+      "paths": {
+        "reachable": true,
+        "shortest": [
+          "1-1"
+        ],
+        "extended": [
+          "1-1",
+          "1-3",
+          "10-2",
+          "2-2"
+        ],
+        "missing": [
+          "2-1",
+          "3-3",
+          "4-3",
+          "9-1",
+          "6-3"
+        ]
+      },
+      "uniqueBuilds": 13,
+      "rows": 15,
+      "errors": [
+        {
+          "mode": "extended",
+          "policy": "shotgun",
+          "error": "predecessor replay failed 1-3"
+        },
+        {
+          "mode": "extended",
+          "policy": "rifle",
+          "error": "predecessor replay failed 1-3"
+        },
+        {
+          "mode": "extended",
+          "policy": "split",
+          "error": "predecessor replay failed 1-3"
+        }
+      ],
+      "flags": [
+        "GROWTH_PATH_REPLAY_FAILED",
+        "UPGRADED_IDLE_CLEAR",
+        "GROWTH_ANSWER_FAIL"
+      ],
+      "failed": [
+        {
+          "mode": "shortest",
+          "policy": "weapon",
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 2,
+            "rightLevel": 2,
+            "skills": {}
+          },
+          "coins": 24,
+          "idle": "won",
+          "hp": 72.6825,
+          "answer": "won"
+        },
+        {
+          "mode": "shortest",
+          "policy": "shotgun",
+          "build": {
+            "left": "shotgun",
+            "right": "shotgun",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 0,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        },
+        {
+          "mode": "shortest",
+          "policy": "split",
+          "build": {
+            "left": "shotgun",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 56,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        },
+        {
+          "mode": "shortest",
+          "policy": "skill",
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {
+              "power": 1,
+              "multi": 1,
+              "speed": 1
+            }
+          },
+          "coins": 2,
+          "idle": "won",
+          "hp": 82.4825,
+          "answer": "won"
+        }
+      ]
+    },
+    {
+      "display": "1-4",
+      "passed": false,
+      "paths": {
+        "reachable": true,
+        "shortest": [
+          "1-1"
+        ],
+        "extended": [
+          "1-1",
+          "1-3",
+          "1-2",
+          "2-2"
+        ],
+        "missing": [
+          "2-1",
+          "4-1",
+          "3-4",
+          "4-3",
+          "9-1",
+          "6-3"
+        ]
+      },
+      "uniqueBuilds": 13,
+      "rows": 15,
+      "errors": [
+        {
+          "mode": "extended",
+          "policy": "shotgun",
+          "error": "predecessor replay failed 1-3"
+        },
+        {
+          "mode": "extended",
+          "policy": "rifle",
+          "error": "predecessor replay failed 1-3"
+        },
+        {
+          "mode": "extended",
+          "policy": "split",
+          "error": "predecessor replay failed 1-3"
+        }
+      ],
+      "flags": [
+        "GROWTH_PATH_REPLAY_FAILED",
+        "GROWTH_ANSWER_FAIL"
+      ],
+      "failed": [
+        {
+          "mode": "shortest",
+          "policy": "shotgun",
+          "build": {
+            "left": "shotgun",
+            "right": "shotgun",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 0,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        },
+        {
+          "mode": "shortest",
+          "policy": "rifle",
+          "build": {
+            "left": "rifle",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 48,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        },
+        {
+          "mode": "shortest",
+          "policy": "split",
+          "build": {
+            "left": "shotgun",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 56,
+          "idle": "lost",
+          "hp": 0,
+          "answer": "lost"
+        }
+      ]
+    },
+    {
+      "display": "1-5",
+      "passed": false,
+      "paths": {
+        "reachable": true,
+        "shortest": [
+          "1-1",
+          "1-3"
+        ],
+        "extended": [
+          "1-1",
+          "1-3",
+          "1-2",
+          "10-2"
+        ],
+        "missing": [
+          "2-1",
+          "4-1",
+          "3-4",
+          "4-3",
+          "3-3"
+        ]
+      },
+      "uniqueBuilds": 10,
+      "rows": 12,
+      "errors": [
+        {
+          "mode": "shortest",
+          "policy": "shotgun",
+          "error": "predecessor replay failed 1-3"
+        },
+        {
+          "mode": "shortest",
+          "policy": "rifle",
+          "error": "predecessor replay failed 1-3"
+        },
+        {
+          "mode": "shortest",
+          "policy": "split",
+          "error": "predecessor replay failed 1-3"
+        },
+        {
+          "mode": "extended",
+          "policy": "shotgun",
+          "error": "predecessor replay failed 1-3"
+        }
+      ],
+      "flags": [
+        "GROWTH_PATH_REPLAY_FAILED",
+        "UPGRADED_IDLE_CLEAR"
+      ],
+      "failed": [
+        {
+          "mode": "extended",
+          "policy": "skill",
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {
+              "power": 3,
+              "multi": 2,
+              "speed": 2,
+              "rapid": 1,
+              "health": 2,
+              "crit": 2
+            }
+          },
+          "coins": 164,
+          "idle": "won",
+          "hp": 116.80000000000001,
+          "answer": "won"
+        },
+        {
+          "mode": "extended",
+          "policy": "mixed",
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 3,
+            "rightLevel": 3,
+            "skills": {
+              "power": 3,
+              "multi": 1
+            }
+          },
+          "coins": 219,
+          "idle": "won",
+          "hp": 65.20000000000002,
+          "answer": "won"
+        }
+      ]
+    }
+  ]
+}

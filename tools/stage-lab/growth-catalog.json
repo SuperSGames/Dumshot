@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "drafts": [
+    "examples/region-one-public-1-1.json",
+    "examples/region-one-public-1-2.json",
+    "examples/region-one-public-1-3.json",
+    "examples/region-one-public-1-4.json",
+    "examples/region-one-public-1-5.json"
+  ]
+}
