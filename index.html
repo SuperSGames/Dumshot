@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.01";
+  const version="4.02";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -827,14 +827,15 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
      launchHostile(g,{x,y,vx:dx*t.speed,vy:dy*t.speed,life:t.life??3,radius,damage:t.damage,source:t.id,homing:t.fire==="homing"?Math.min(180,t.rotation):0,poison:t.kind==="toxic_turret"?Math.max(1,Math.round(t.damage*.25)):0});
     }t.warning=false;t.heading=t.locked;t.locked=null;t.shotIndex++;t.nextTick=g.tick+Math.max(1,Math.round(t.cooldown*60));
   }}
-  function moveHostile(g,b,dt,oldPlayer){const radius=b.radius??2,px=b.prevX??b.x,py=b.prevY??b.y,old=b.prevX===undefined?{x:g.x,y:g.y}:oldPlayer;
+  function moveHostile(g,b,dt,oldPlayer){if(b.ended||b.life<=0)return;const radius=b.radius??2,px=b.prevX??b.x,py=b.prevY??b.y,old=b.prevX===undefined?{x:g.x,y:g.y}:oldPlayer;
     if(b.homing){const speed=Math.hypot(b.vx,b.vy),a=turnToward(Math.atan2(b.vy,b.vx),Math.atan2(g.y-b.y,g.x-b.x),radians(b.homing)*dt);b.vx=Math.cos(a)*speed;b.vy=Math.sin(a)*speed;}
     const duration=Math.min(dt,Math.max(0,b.life)),nx=b.x+b.vx*duration,ny=b.y+b.vy*duration;
-    const wx=wallHit(g,b.x,b.y,nx,ny,radius),hx=circleSweep(px-old.x,py-old.y,nx-g.x,ny-g.y,12+radius);
+    const wx=wallHit(g,b.x,b.y,nx,ny,radius),hitZones=[[0,0,12],[0,-20,15]];let hx=Infinity;
+    for(const [ox,oy,r] of hitZones)hx=Math.min(hx,circleSweep(px-old.x-ox,py-old.y-oy,nx-g.x-ox,ny-g.y-oy,r+radius));
     const end=Math.min(1,wx,hx),rx=px-old.x,ry=py-old.y,ex=rx+(nx-g.x-rx)*end,ey=ry+(ny-g.y-ry)*end;
-    const clear=segmentClearance(rx,ry,ex,ey,12+radius);if(clear<(b.minClearance??Infinity)){b.minClearance=clear;b.closestTick=g.tick;}g.threats.minClearance=Math.min(g.threats.minClearance,clear);
+    const clear=Math.min(...hitZones.map(([ox,oy,r])=>segmentClearance(rx-ox,ry-oy,ex-ox,ey-oy,r+radius)));if(clear<(b.minClearance??Infinity)){b.minClearance=clear;b.closestTick=g.tick;}g.threats.minClearance=Math.min(g.threats.minClearance,clear);
     if(wx!==Infinity&&wx<=hx){endHostile(g,b,"blocked",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx);return;}
-    if(hx!==Infinity){g.hp-=b.damage*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g);endHostile(g,b,"hit",b.x+(nx-b.x)*hx,b.y+(ny-b.y)*hx);return;}
+    if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);g.hp-=b.damage*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
     b.x=nx;b.y=ny;b.life-=dt;delete b.prevX;delete b.prevY;if(b.life<=0)endHostile(g,b,"expired");else if(b.x<-48||b.x>462||b.y<-48||b.y>728)endHostile(g,b,"offscreen");
   }
   function moveEnemy(g,e,x,y,dt){let d=Math.hypot(x,y)||1,m=e.speed*dt,r=e.type==="boss"?24:12;let ox=e.x,oy=e.y;moveBody(g,e,e.x+x/d*m,e.y+y/d*m,r);if(Math.hypot(e.x-ox,e.y-oy)<m*.15){for(const sign of [1,-1]){moveBody(g,e,e.x-y/d*m*sign,e.y+x/d*m*sign,r);if(Math.hypot(e.x-ox,e.y-oy)>m*.15)break;}}}
@@ -1046,13 +1047,13 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     g.fx.push({kind,x,y,age:0,life,id:++g.fxId,...opts});
   }
   function advanceFX(g,dt,scroll){
-    for(const f of g.fx){f.age+=dt;if(f.kind==="muzzle"){const w=g.hands[f.side];const p=weaponPose(g,w);f.angle=w.angle;f.x=p.mx;f.y=p.my;}else if(f.kind==="hurt"){f.x=g.x;f.y=g.y;}else{f.y+=scroll;if(f.kind==="crit")f.y-=32*dt;}}
+    for(const f of g.fx){f.age+=dt;if(f.kind==="muzzle"){const w=g.hands[f.side];const p=weaponPose(g,w);f.angle=w.angle;f.x=p.mx;f.y=p.my;}else if(f.kind==="hurt"){f.x=g.x+(f.ox??0);f.y=g.y+(f.oy??0);}else{f.y+=scroll;if(f.kind==="crit")f.y-=32*dt;}}
     g.fx=g.fx.filter(f=>f.age<f.life);
     g.playerFlash=Math.max(0,g.playerFlash-dt);
     for(const w of g.hands)w.recoil=Math.max(0,(w.recoil||0)-dt*48);
     for(const e of g.enemies)e.flash=Math.max(0,(e.flash||0)-dt);
   }
-  function hurtFX(g){g.playerFlash=.18;emitFX(g,"hurt",g.x,g.y,{size:40});}
+  function hurtFX(g,x=g.x,y=g.y-10,angle=0){g.playerFlash=.24;emitFX(g,"hurt",x,y,{ox:x-g.x,oy:y-g.y,angle,size:68,life:.34});}
   function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y};g.tick++;g.time+=dt;const scroll=g.scrollSpeed*dt;g.distance+=scroll;advanceFX(g,dt,scroll);for(const e of g.enemies){if(!g.definition?.survival&&!g.definition?.bossEncounter&&g.mode!=="endless"&&!(e.type==="boss"&&e.behavior?.screenPattern))e.y+=scroll;eject(g,e,e.type==="boss"?24:12);}eject(g,g);for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);if(d>1){g.heading=Math.atan2(dy,dx);let m=Math.min(d,st.speed*dt);moveBody(g,g,clamp(g.x+dx/d*m,12,402),clamp(g.y+dy/d*m,12,668));}g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
     const difficulty=g.node?g.node.tier+Math.log1p(g.node.depth)*.55:1+(g.time+(g.endless?.startTick||0)/60)/45,elapsed=g.definition?g.tick>=Math.round(g.definition.duration/TICK):false;g.spawn-=dt;
     if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex++];spawn(g,event[1],event);if(event[1]==="boss")g.bossSpawned=true;}if(g.definition.bossEncounter&&g.bossSpawned&&g.enemies.some(e=>e.type==="boss"&&e.hp>0)&&g.tick>g.definition.duration*60&&g.tick%240===0&&g.enemies.length<96){const side=Math.floor(g.tick/240)%4;for(let i=0;i<3;i++){const x=side===0?-16:side===1?430:145+i*62,y=side===0||side===1?260+i*70:side===2?-16:696;spawn(g,i===1?"runner":"walker",[g.tick,"",x,y]);}}}else if(g.spawn<=0&&g.enemies.length<100){const age=g.time+(g.endless?.startTick||0)/60,pool=["walker","walker","runner",...(age>=20?["tank"]:[]),...(age>=45?["clown","animal"]:[])],n=Math.min(100-g.enemies.length,4+Math.floor(Math.min(age,120)/18));const side=Math.floor(g.spawnRng()*4);for(let i=0;i<n;i++){const v=(i+1)/(n+1),p=side===0?[-16,100+480*v]:side===1?[430,100+480*v]:side===2?[35+344*v,-16]:[35+344*v,696];spawn(g,pool[Math.floor(g.spawnRng()*pool.length)],[g.tick,"",p[0],p[1]]);}g.spawn=Math.max(.85,2.2-difficulty*.20);}
@@ -1528,7 +1529,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const variants=monsterArt[e.type]||monsterArt.walker,id=Number((e.uid||"").split("-").at(-1))||0,[sheet,cell]=variants[id%variants.length],im=zombieSheets[sheet];
   if(!imageReady(im))return false;
   const cw=im.naturalWidth/3,ch=im.naturalHeight/2;
-  const size=e.type==="boss"?144:e.type==="tank"?108:e.type==="runner"?45:54;
+  const size=e.type==="boss"?192:e.type==="tank"?144:e.type==="runner"?64:72;
   const sway=Math.sin(g.time*8+id*2)*.025;
   ctx.save();ctx.translate(e.x,e.y+size*.25);ctx.rotate(sway);if(g.x<e.x)ctx.scale(-1,1);if(e.flash>0)ctx.filter="brightness(1.45)";
   ctx.drawImage(im,(cell%3)*cw,Math.floor(cell/3)*ch,cw,ch,-size/2,-size,size,size);ctx.restore();return true;
@@ -1545,7 +1546,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    const swing=Math.sin(pose.phase)*pose.mix*13*Math.PI/180,sy=1+.025*(1-pose.mix)*Math.sin(game.time*2*Math.PI/br.periodSeconds),bob=0,follow=y=>r.hip+(y-r.hip)*sy;
    ctx.save();ctx.translate(pose.renderX??game.x,(pose.renderY??game.y)-bob);ctx.scale(scale,scale);ctx.translate(-144,-178);
    drawHeroGroundShadow(ctx,art,bob/scale);
-   if(game.playerFlash>0)ctx.filter="brightness(1.35)";
+   if(game.playerFlash>0)ctx.filter="brightness(1.75) saturate(1.3)";
    const part=i=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
    for(const side of [1,0])drawHeroFoot(ctx,art,side,swing,part);
    ctx.save();if(art.wardrobe)ctx.translate(0,-7);
@@ -1579,12 +1580,13 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);ctx.globalAlpha=Math.min(1,(1-p)*2.4);
    if(f.kind==="crit"){ctx.fillStyle="#ffda72";ctx.font=gameTextFont(18);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,18);}
    else if(f.kind==="muzzle"){ctx.rotate(g.hands[f.side].angle);bulletFX(ctx,Math.min(2,Math.floor(p*3)),-sz*.20,0,sz);}
-   else{const fx=combatFX[f.kind];if(f.kind==="hit"||f.kind==="hostile")ctx.rotate(f.angle||0);if(fx){const i=f.kind==="hit"?Math.min(3,Math.floor(p*3.5)+1):Math.floor(p*fx.frames);fxFrame(ctx,fx,i,-sz/2,-sz/2,sz);}}
+   else{const fx=combatFX[f.kind];if(f.kind==="hit"||f.kind==="hostile"||f.kind==="hurt")ctx.rotate(f.angle||0);if(fx){const i=f.kind==="hit"?Math.min(3,Math.floor(p*3.5)+1):Math.floor(p*fx.frames);fxFrame(ctx,fx,i,-sz/2,-sz/2,sz);}}
    ctx.restore();
   }
  }
  const enemyOrb=battleImage("enemyOrb","assets/effects/enemy_orb.png");
  function drawProjectile(ctx,b,hostile=false){
+  if(b.ended||b.life<=0)return;
   if(hostile&&imageReady(enemyOrb)){const size=Math.max(12,(b.radius??2)*2.8);ctx.drawImage(enemyOrb,b.x-size/2,b.y-size/2,size,size);return;}
   const size=hostile?23:b.weapon==="shotgun"?19:27;
   ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));if(hostile){ctx.filter="hue-rotate(315deg)";}bulletFX(ctx,2,-size*.85,0,size);ctx.restore();
@@ -1595,7 +1597,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const title=mode==="stage"?"스테이지 "+battle.node.displayId:"무한 모드";
   app.innerHTML='<main class="battleView" aria-label="전투"><section class="combatHud"><div class="combatTitle">'+title+'</div><button class="pauseButton" id="pause" aria-label="일시정지">'+mainIcon("pause",48)+'</button><div class="combatCoins">'+mainIcon("coin",31)+'<span id="battleCoins">0</span></div><div class="combatHealth">'+mainIcon("hp",28)+'<meter id="battleHealth" min="0" max="'+g.maxHp+'" value="'+g.hp+'"></meter><span id="healthText"></span></div></section><canvas id="field" width="828" height="1360" aria-label="전투 필드"></canvas><section class="combatBottom"><div class="combatProgressLabel"><span id="progressText"></span><span id="progressRight"></span></div><div class="combatProgress"><div class="combatFill" id="combatFill"></div><span id="bestMarker">'+mainIcon("best_record",23)+'</span></div><div class="combatStats"><span id="combatStats"></span><span>'+C.version+'</span></div></section><div class="pauseShade" id="pauseShade" hidden><section class="pausePanel" role="dialog" aria-modal="true" aria-label="일시정지"><h2>일시정지</h2><button id="resume" class="rasterButton" data-art="upgrade">계속하기</button><button id="quit" class="rasterButton" data-art="off">전투 종료</button></section></div></main>';
   const root=app.querySelector(".battleView"),cv=$("field"),ctx=cv.getContext("2d"),pose={x:g.x,y:g.y,renderX:g.x,renderY:g.y,mix:0,phase:0,speed:0};
-  let art=null,paused=false,accumulator=0,prevX=g.x,prevY=g.y;
+  let art=null,paused=false,accumulator=0,prevX=g.x,prevY=g.y,deathHold=0;
   mainArt().then(a=>{if(screen!=="battle"||!root.isConnected)return;art=a;applyMainArt(root,a);root.style.setProperty("--hud-art",a.hud);root.style.setProperty("--bar-art",a.bar);}).catch(()=>{});
   function move(e){const r=cv.getBoundingClientRect();g.targetX=(e.clientX-r.left)*414/r.width;g.targetY=(e.clientY-r.top)*680/r.height;}
   cv.onpointerdown=e=>{if(paused||drag)return;drag=true;cv.setPointerCapture(e.pointerId);move(e);};
@@ -1623,7 +1625,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    for(const b of g.shots)drawProjectile(ctx,b);
    for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-34.5,-34.5,69,69);ctx.restore();}if(turret.warning)token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);}
    for(const b of g.hostile)drawProjectile(ctx,b,true);drawFX(ctx,g,"front",pose);updateHud();
-   if(g.result){end(g.result==="won");return;}raf=requestAnimationFrame(frame);
+   if(g.result){if(g.result==="lost"&&deathHold<.32){deathHold+=dt;for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);raf=requestAnimationFrame(frame);return;}end(g.result==="won");return;}raf=requestAnimationFrame(frame);
   }
   last=performance.now();updateHud();raf=requestAnimationFrame(frame);
  }
