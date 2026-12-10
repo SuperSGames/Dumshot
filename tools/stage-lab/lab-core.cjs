@@ -71,9 +71,9 @@ function newDraft(input={}){
  function wave(t,type,x,y,n=1,step=0,spacing=30){d.waves.push({tick:t,formation:"line",type,count:n,spacing,side:y>=680?"rear":"front",motion:"chase",attack:"native",offset:0,anchorX:x,anchorY:y,stepX:step,stepY:0,intent:y>=680?"intercept-before-escape":"front-pressure"});}
  // Mixed pressure: side/rear pursuit, ranged support and slow world-object barrages.
  for(let i=0;i<d.route.length-1;i++){const [t,x,y]=d.route[i+1],attack=t+90,side=(i+d.attempt)%2;
-  wave(attack,"walker",side?315:70,680,group,side?-30:30,18);
+  wave(attack,"walker",side?310:104,680,group,side?-30:30,18);
   wave(attack-45,i%3===2?"runner":"walker",130,-16,group,38,20);
-  wave(attack+55,"clown",side?340:74,100);
+  wave(attack+55,"clown",side?310:104,100);
   if(d.difficulty>=4&&i%2===1)wave(attack+100,"tank",207,680);
  }
  // Obstacles are placed outside the core movement corridor. Retry variants never modify the answer.
