@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.24</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.25</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Do Hyeon is bundled locally, SIL OFL 1.1. Fixed 414x896 logical pixels. */
@@ -96,7 +96,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .battleView .rasterButton{border:0;background-color:transparent;color:#fff5df;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;text-shadow:1px 2px 2px #211816;font-size:28px;min-height:62px}
 .battleView .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}
 
-/* v0.3.24: shared raster-art outline tone; stroke behind fill preserves glyph counters. */
+/* v0.3.25: shared raster-art outline tone; stroke behind fill preserves glyph counters. */
 :root{--art-ink:#201810}
 #app,#app button,#app input,#app select,#app textarea{paint-order:stroke fill;-webkit-text-stroke:2.4px var(--art-ink);text-shadow:none}
 #app button,#app h1,#app h2,#app h3,#app header b,#app .mainHome .coinPlate,#app .combatTitle,#app .mapTitle{ -webkit-text-stroke-width:3.2px}
@@ -107,7 +107,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.24";
+  const version="0.3.25";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -815,6 +815,31 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  // Outfit rendering is optional: old v9 art stays available when the new files are absent.
  let wardrobePromise=null,wardrobeSelection=0;
  try{wardrobeSelection=Math.max(0,Math.min(47,Number(localStorage.getItem("dumshot.outfit"))||0))|0;}catch{}
+ const wardrobeLum=(r,g,b)=>.299*r+.587*g+.114*b;
+ function wardrobeHue(r,g,b){const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;let h=0;if(d){h=hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d;h=(h/6+1)%1;}return [h,hi?d/hi:0];}
+ function wardrobePalette(image,q){
+  const ref=[1,3,5].map(j=>parseInt(q.sleeveColor.slice(j,j+2),16)),[h,s]=wardrobeHue(...ref),targetL=wardrobeLum(...ref);
+  const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(image,...q.bodySourceRect,0,0,256,256);
+  const d=x.getImageData(0,0,256,256).data,b=q.bodyAlphaBounds,colors=[];
+  for(let y=b[1]+3;y<b[1]+(b[3]-b[1])*.69;y++)for(let xx=b[0]+3;xx<b[2]-3;xx++){
+   if(Math.abs(xx-128)<13)continue;const i=(y*256+xx)*4,r=d[i],g=d[i+1],v=d[i+2];if(d[i+3]<240)continue;
+   const l=wardrobeLum(r,g,v),[hh,ss]=wardrobeHue(r,g,v),hd=Math.min(Math.abs(h-hh),1-Math.abs(h-hh));
+   if(l<Math.max(42,targetL*.46)||l>Math.min(252,targetL*1.75+12))continue;
+   if(s>.22?(hd>.065||ss<Math.max(.24,s*.60)||Math.abs(ss-s)>.47):(ss>.22||Math.abs(l-targetL)>55))continue;colors.push([r,g,v,l]);
+  }
+  colors.sort((a,b)=>a[3]-b[3]);if(colors.length<24)return [.72,1,1.22].map(k=>ref.map(v=>Math.min(255,Math.round(v*k))));
+  return [.20,.52,.84].map(p=>colors[Math.floor((colors.length-1)*p)].slice(0,3));
+ }
+ function wardrobeDye(ctx,q,body){
+  if(!q.armType||!/^#[0-9a-f]{6}$/i.test(q.sleeveColor||""))return;
+  const p=ctx.getImageData(0,0,256,256),d=p.data,gray=[],palette=wardrobePalette(body,q);
+  const fabric=i=>d[i+3]>0&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<22&&wardrobeLum(d[i],d[i+1],d[i+2])>62;
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>220&&fabric(i))gray.push(wardrobeLum(d[i],d[i+1],d[i+2]));
+  gray.sort((a,b)=>a-b);if(!gray.length)return;
+  const lo=gray[Math.floor((gray.length-1)*.15)],mid=gray[Math.floor((gray.length-1)*.50)],hi=gray[Math.floor((gray.length-1)*.85)];
+  for(let i=0;i<d.length;i+=4){if(!fabric(i))continue;const l=wardrobeLum(d[i],d[i+1],d[i+2]),k=l<mid?0:1,a=k?mid:lo,b=k?hi:mid,t=Math.max(0,Math.min(1,(l-a)/Math.max(1,b-a)));for(let j=0;j<3;j++)d[i+j]=Math.round(palette[k][j]*(1-t)+palette[k+1][j]*t);}
+  ctx.putImageData(p,0,0);
+ }
  function wardrobeLoad(){
   if(!wardrobePromise)wardrobePromise=Promise.all([
    mainLoadImage("assets/characters/dumshot_outfits48_original_black_joint.png"),
@@ -826,13 +851,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     if(q.id!==i+1||!Number.isInteger(q.armType)||q.armType<0||q.armType>7)throw Error("wardrobe mapping");
     const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
     x.drawImage(a,(q.armType%4)*256,Math.floor(q.armType/4)*256,256,256,0,0,256,256);
-    if(q.armType&&/^#[0-9a-f]{6}$/i.test(q.sleeveColor||"")){
-     const rgb=[1,3,5].map(j=>parseInt(q.sleeveColor.slice(j,j+2),16)),p=x.getImageData(0,0,256,256),d=p.data,gray=[];
-     for(let k=0;k<d.length;k+=4)if(d[k+3]>200&&Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])<22&&(d[k]+d[k+1]+d[k+2])/3>48)gray.push((d[k]+d[k+1]+d[k+2])/3);
-     gray.sort((a,b)=>a-b);const mid=gray[gray.length>>1]||150;
-     for(let k=0;k<d.length;k+=4){const l=(d[k]+d[k+1]+d[k+2])/3;if(!d[k+3]||l<=48||Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])>=22)continue;for(let j=0;j<3;j++)d[k+j]=Math.round(Math.min(255,rgb[j]*Math.pow(l/mid,1.05)));}
-     x.putImageData(p,0,0);
-    }
+    wardrobeDye(x,q,b);
     return {arm:c,info:q};
    });return {body:b,pieces};
   }).catch(()=>null);return wardrobePromise;
@@ -847,19 +866,44 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const q=w.pieces[wardrobeSelection],r=art.rig.characters.red,sh=r.shoulders[side],scale=.27;
   // Source arm extends down-left. Right arm is mirrored. Shoulder cap is buried under body.
   const base=side?Math.atan2(150,90):Math.atan2(150,-90);
-  ctx.save();ctx.translate(sh[0]-Math.cos(angle??base)*kick,shoulderY-Math.sin(angle??base)*kick);
+  ctx.save();ctx.translate(sh[0]+(side?-11:4)-Math.cos(angle??base)*kick,shoulderY-Math.sin(angle??base)*kick);
   if(angle!=null)ctx.rotate(angle-base);
   ctx.scale(side?-scale:scale,scale);ctx.drawImage(q.arm,-172,-62);ctx.restore();return true;
  }
 
- function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png"),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();})]).then(([common,atlas,rig])=>{if(atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red)throw Error("hero atlas mismatch");const buttons={};for(const [key,color] of Object.entries(mainColors)){buttons[key]={normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)};}const art={buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig,wardrobe:null};wardrobeLoad().then(w=>{art.wardrobe=w;});return art;}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
+ function wardrobeHead(atlas){
+  const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(atlas,0,0,256,256,0,0,256,256);
+  const p=x.getImageData(0,0,256,256),d=p.data,n=65536,seen=new Uint8Array(n),queue=new Int32Array(n);let largest=[];
+  for(let i=0;i<n;i++){if(seen[i]||!d[i*4+3])continue;let read=0,write=1;queue[0]=i;seen[i]=1;
+   while(read<write){const a=queue[read++],xx=a%256,yy=a>>8;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=xx+dx,ny=yy+dy;if(nx<0||nx>255||ny<0||ny>255)continue;const j=ny*256+nx;if(!seen[j]&&d[j*4+3]){seen[j]=1;queue[write++]=j;}}}
+   if(write>largest.length)largest=Array.from(queue.subarray(0,write));
+  }
+  if(largest.length){seen.fill(0);for(const i of largest)seen[i]=1;for(let i=0;i<n;i++)if(!seen[i])d[i*4+3]=0;x.putImageData(p,0,0);}return c;
+ }
+ function wardrobeFeet(atlas,rig){
+  return [0,1].map(side=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(atlas,(4+side)*256,0,256,256,0,0,256,256);
+   const d=x.getImageData(0,0,256,256).data,p=rig.characters.red.piv[side];let width=0;
+   for(let y=Math.max(0,p[1]-13);y<=p[1]+2;y++){let l=256,r=-1;for(let xx=0;xx<256;xx++)if(d[(y*256+xx)*4+3]>128){l=Math.min(l,xx);r=Math.max(r,xx);}width=Math.max(width,r-l+1);}
+   return {image:c,p,scaleX:width>0?32/width:1};
+  });
+ }
+ function drawHeroFoot(ctx,art,side,swing,part){
+  if(!art.wardrobe||!art.feet){const p=art.rig.characters.red.piv[side];ctx.save();ctx.translate(...p);ctx.rotate(side?-swing:swing);ctx.translate(-p[0],-p[1]);part(4+side);ctx.restore();return;}
+  const f=art.feet[side];ctx.save();ctx.translate(side?161:125,220);ctx.rotate(side?-swing:swing);ctx.scale(f.scaleX,1);ctx.drawImage(f.image,-f.p[0],-f.p[1]);ctx.restore();
+ }
+ function drawHeroHead(ctx,art,follow,part){
+  const r=art.rig.characters.red,overlap=art.rig.breath.headOverlapPixels?.red||0;ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor+(art.wardrobe?4:-overlap));
+  if(art.wardrobe&&art.head)ctx.drawImage(art.head,0,0);else part(0);ctx.restore();
+ }
+
+ function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png"),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();})]).then(([common,atlas,rig])=>{if(atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red)throw Error("hero atlas mismatch");const buttons={};for(const [key,color] of Object.entries(mainColors)){buttons[key]={normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)};}const art={buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig,wardrobe:null,head:wardrobeHead(atlas),feet:wardrobeFeet(atlas,rig)};wardrobeLoad().then(w=>{art.wardrobe=w;});return art;}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
  function applyMainArt(root,art){for(const e of root.querySelectorAll("[data-art]")){const b=art.buttons[e.dataset.art]||art.buttons.neutral;e.style.setProperty("--art-normal",b.normal);e.style.setProperty("--art-pressed",b.pressed);}root.style.setProperty("--popup-art",art.popup);}
  function drawHomeHero(ctx,art,t){const r=art.rig.characters.red,phase=2*Math.PI*t/art.rig.breath.periodSeconds,sy=1+art.rig.breath.amplitude*Math.sin(phase),arm=3*Math.PI/180*Math.sin(phase),follow=y=>r.hip+(y-r.hip)*sy;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.setTransform(ctx.canvas.width/256,0,0,ctx.canvas.height/256,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   const part=(i)=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
-  part(5);part(4);
-  for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side];if(wardrobeArm(ctx,art,side,follow(sh[1]+4),(side?Math.atan2(150,90):Math.atan2(150,-90))+(side?-arm:arm)))continue;ctx.save();ctx.translate(sh[0],follow(sh[1]));ctx.rotate(side?-arm:arm);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
+  for(const side of [1,0])drawHeroFoot(ctx,art,side,0,part);
+  for(const side of [1,0]){const sh=r.shoulders[side],p=r.armPiv[side];if(wardrobeArm(ctx,art,side,follow(sh[1]+(side?0:1)),(side?Math.atan2(150,90):Math.atan2(150,-90))+(side?-arm:arm)))continue;ctx.save();ctx.translate(sh[0],follow(sh[1]));ctx.rotate(side?-arm:arm);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
   ctx.save();ctx.translate(0,r.hip);ctx.scale(1,sy);ctx.translate(0,-r.hip);if(!wardrobeBody(ctx,art))part(1);ctx.restore();
-  ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor-(art.rig.breath.headOverlapPixels?.red||0));part(0);ctx.restore();
+  drawHeroHead(ctx,art,follow,part);
  }
  function mainSettings(root,art){const panel=root.querySelector("#settingsShade");const gear=root.querySelector("#settings");const toggle=(open)=>{panel.hidden=!open;gear.setAttribute("aria-expanded",String(open));if(open)root.querySelector("#settingsClose").focus();else gear.focus();};gear.onclick=()=>toggle(true);root.querySelector("#settingsClose").onclick=()=>toggle(false);panel.onclick=e=>{if(e.target===panel)toggle(false);};panel.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();toggle(false);}};
   for(const el of panel.querySelectorAll("[data-pref]")){const key=el.dataset.pref;const refresh=()=>{el.textContent=prefs[key]?"ON":"OFF";el.setAttribute("aria-pressed",String(prefs[key]));el.dataset.art=prefs[key]?"on":"off";if(art.value)applyMainArt(root,art.value);};el.onclick=()=>{prefs[key]=!prefs[key];savePrefs();refresh();};refresh();}
@@ -929,10 +973,10 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    ctx.save();ctx.translate(game.x,game.y-bob);ctx.scale(scale,scale);ctx.translate(-144,-178);
    if(game.playerFlash>0)ctx.filter="brightness(1.35)";
    const part=i=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
-   for(const side of [1,0]){const p=r.piv[side];ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(side?-swing:swing);ctx.translate(-p[0],-p[1]);part(4+side);ctx.restore();}
-   for(let side=0;side<2;side++){const sh=r.shoulders[side],p=r.armPiv[side],grip=r.grip[side],hand=game.hands[side],a=hand.angle-Math.atan2(grip[1]-p[1],grip[0]-p[0]),kick=Math.min(2.5,hand.recoil*.5)/scale;if(wardrobeArm(ctx,art,side,follow(sh[1]+4),hand.angle,kick))continue;ctx.save();ctx.translate(sh[0]-Math.cos(hand.angle)*kick,follow(sh[1])-Math.sin(hand.angle)*kick);ctx.rotate(a);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
+   for(const side of [1,0])drawHeroFoot(ctx,art,side,swing,part);
+   for(const side of [1,0]){const sh=r.shoulders[side],p=r.armPiv[side],grip=r.grip[side],hand=game.hands[side],a=hand.angle-Math.atan2(grip[1]-p[1],grip[0]-p[0]),kick=Math.min(2.5,hand.recoil*.5)/scale;if(wardrobeArm(ctx,art,side,follow(sh[1]+(side?0:1)),hand.angle,kick))continue;ctx.save();ctx.translate(sh[0]-Math.cos(hand.angle)*kick,follow(sh[1])-Math.sin(hand.angle)*kick);ctx.rotate(a);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();}
    ctx.save();ctx.translate(0,r.hip);ctx.scale(1,sy);ctx.translate(0,-r.hip);if(!wardrobeBody(ctx,art))part(1);ctx.restore();
-   ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor-(br.headOverlapPixels?.red||0));part(0);ctx.restore();ctx.restore();return true;
+   drawHeroHead(ctx,art,follow,part);ctx.restore();return true;
  }
  // Optional hand-drawn 4x4 RGBA FX atlas (256px cells). Rows: muzzle, hit, death, hurt/hostile.
  // Missing or invalid atlas uses clearly marked temporary glyphs. No generated shape art.
