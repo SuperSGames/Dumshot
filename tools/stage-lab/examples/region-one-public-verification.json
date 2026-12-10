@@ -1,0 +1,317 @@
+{
+  "engine": "4.08",
+  "mapSeed": 42,
+  "scope": "Mandatory replay and layout checks; candidates not full-certified. Previous simple-route threshold not met. Public 1-4 boss pending.",
+  "rows": [
+    {
+      "displayId": "1-1",
+      "internalId": "1-1",
+      "mandatory": true,
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 45,
+        "escaped": 0,
+        "seconds": 32.68333333333333,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 62,
+        "hp": 87.2825,
+        "minHp": 87.2825,
+        "seconds": 33.81666666666667,
+        "earlyMeanEnemies": 2.8563458856345885,
+        "lateMeanEnemies": 2.8094262295081966,
+        "peakBullets": 1,
+        "peakEnemies": 7,
+        "launchesBefore": 1,
+        "launchesAfter": 1,
+        "longestQuietSeconds": 1.2
+      },
+      "fixed": [
+        {
+          "type": "tank",
+          "seconds": 23.916666666666668
+        }
+      ],
+      "attack": [
+        {
+          "kind": "gun_turret",
+          "fire": "aimed",
+          "count": 1,
+          "radius": 5,
+          "speed": 90,
+          "windup": 1,
+          "cooldown": 3.5
+        }
+      ],
+      "density": {
+        "passed": true,
+        "flags": [],
+        "enemies": 62,
+        "objects": 15,
+        "minimumEnemies": 40,
+        "minimumObjects": 11,
+        "meanVisibleObjects": 7.594202898550725,
+        "lowObjectFraction": 0,
+        "maxSpawnGap": 2.066666666666667,
+        "arenaObjects": 7,
+        "arenaRatio": 0.11666666666666667,
+        "stopTick": 1435
+      },
+      "terrain": {
+        "passed": true,
+        "flags": [],
+        "cells": 336,
+        "soilRatio": 0.75,
+        "repetition": 0,
+        "edgeMismatch": 0,
+        "score": 0,
+        "variant": 37
+      }
+    },
+    {
+      "displayId": "1-2",
+      "internalId": "1-3",
+      "mandatory": true,
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 42,
+        "escaped": 0,
+        "seconds": 33.35,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 57,
+        "hp": 87.3375,
+        "minHp": 87.3375,
+        "seconds": 35.833333333333336,
+        "earlyMeanEnemies": 4.856259659969088,
+        "lateMeanEnemies": 2.8346456692913384,
+        "peakBullets": 3,
+        "peakEnemies": 9,
+        "launchesBefore": 6,
+        "launchesAfter": 2,
+        "longestQuietSeconds": 1.0333333333333334
+      },
+      "fixed": [
+        {
+          "type": "tank",
+          "seconds": 21.583333333333332
+        }
+      ],
+      "attack": [
+        {
+          "kind": "dual_gun_turret",
+          "fire": "cross",
+          "count": 4,
+          "radius": 3,
+          "speed": 82,
+          "windup": 1.2,
+          "cooldown": 4
+        },
+        {
+          "kind": "dual_gun_turret",
+          "fire": "fan",
+          "count": 2,
+          "radius": 3,
+          "speed": 112,
+          "windup": 0.85,
+          "cooldown": 2.8
+        }
+      ],
+      "density": {
+        "passed": true,
+        "flags": [],
+        "enemies": 57,
+        "objects": 15,
+        "minimumEnemies": 37,
+        "minimumObjects": 11,
+        "meanVisibleObjects": 8.276923076923078,
+        "lowObjectFraction": 0,
+        "maxSpawnGap": 2.2333333333333334,
+        "arenaObjects": 8,
+        "arenaRatio": 0.13333333333333333,
+        "stopTick": 1295
+      },
+      "terrain": {
+        "passed": true,
+        "flags": [],
+        "cells": 336,
+        "soilRatio": 0.75,
+        "repetition": 0.001639344262295082,
+        "edgeMismatch": 0,
+        "score": 0.003278688524590164,
+        "variant": 26
+      }
+    },
+    {
+      "displayId": "1-3",
+      "internalId": "1-2",
+      "mandatory": true,
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 36,
+        "escaped": 0,
+        "seconds": 28.9,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 57,
+        "hp": 92.2825,
+        "minHp": 92.2825,
+        "seconds": 30.916666666666668,
+        "earlyMeanEnemies": 3.5166112956810633,
+        "lateMeanEnemies": 3.1150627615062763,
+        "peakBullets": 1,
+        "peakEnemies": 8,
+        "launchesBefore": 0,
+        "launchesAfter": 1,
+        "longestQuietSeconds": 1.1
+      },
+      "fixed": [
+        {
+          "type": "tank",
+          "seconds": 20.083333333333332
+        }
+      ],
+      "attack": [
+        {
+          "kind": "dual_gun_turret",
+          "fire": "fan",
+          "count": 2,
+          "radius": 3,
+          "speed": 112,
+          "windup": 0.85,
+          "cooldown": 2.8
+        }
+      ],
+      "density": {
+        "passed": true,
+        "flags": [],
+        "enemies": 57,
+        "objects": 13,
+        "minimumEnemies": 35,
+        "minimumObjects": 11,
+        "meanVisibleObjects": 7.475409836065574,
+        "lowObjectFraction": 0,
+        "maxSpawnGap": 1.9833333333333334,
+        "arenaObjects": 7,
+        "arenaRatio": 0.11666666666666667,
+        "stopTick": 1205
+      },
+      "terrain": {
+        "passed": true,
+        "flags": [],
+        "cells": 336,
+        "soilRatio": 0.75,
+        "repetition": 0,
+        "edgeMismatch": 0,
+        "score": 0,
+        "variant": 44
+      }
+    },
+    {
+      "displayId": "1-5",
+      "internalId": "2-2",
+      "mandatory": true,
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 34,
+        "escaped": 0,
+        "seconds": 27.516666666666666,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 68,
+        "hp": 56.65000000000001,
+        "minHp": 56.65000000000001,
+        "seconds": 37.25,
+        "earlyMeanEnemies": 5.182876712328767,
+        "lateMeanEnemies": 5.380341880341881,
+        "peakBullets": 2,
+        "peakEnemies": 13,
+        "launchesBefore": 2,
+        "launchesAfter": 3,
+        "longestQuietSeconds": 1.5166666666666666
+      },
+      "fixed": [
+        {
+          "type": "tank",
+          "seconds": 24.35
+        }
+      ],
+      "attack": [
+        {
+          "kind": "gun_turret",
+          "fire": "aimed",
+          "count": 1,
+          "radius": 5,
+          "speed": 90,
+          "windup": 1,
+          "cooldown": 3.5
+        },
+        {
+          "kind": "fortified_gun_turret",
+          "fire": "aimed",
+          "count": 1,
+          "radius": 8,
+          "speed": 75,
+          "windup": 1.3,
+          "cooldown": 3.8
+        }
+      ],
+      "density": {
+        "passed": true,
+        "flags": [],
+        "enemies": 68,
+        "objects": 16,
+        "minimumEnemies": 44,
+        "minimumObjects": 12,
+        "meanVisibleObjects": 8.207792207792208,
+        "lowObjectFraction": 0,
+        "maxSpawnGap": 2.1166666666666667,
+        "arenaObjects": 8,
+        "arenaRatio": 0.13333333333333333,
+        "stopTick": 1461
+      },
+      "terrain": {
+        "passed": true,
+        "flags": [],
+        "cells": 336,
+        "soilRatio": 0.75,
+        "repetition": 0.001639344262295082,
+        "edgeMismatch": 0,
+        "score": 0.003278688524590164,
+        "variant": 59
+      }
+    }
+  ]
+}
