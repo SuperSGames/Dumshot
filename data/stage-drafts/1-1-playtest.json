@@ -365,7 +365,7 @@
         "count": 5,
         "speed": 100,
         "spread": 55,
-        "damage": 16,
+        "damage": 9,
         "hp": 100,
         "destructible": false,
         "aimMode": "track",
@@ -387,7 +387,7 @@
         "count": 5,
         "speed": 95,
         "spread": 55,
-        "damage": 16,
+        "damage": 9,
         "hp": 100,
         "destructible": false,
         "aimMode": "track",
@@ -897,7 +897,7 @@
         "count": 5,
         "speed": 100,
         "spread": 55,
-        "damage": 16,
+        "damage": 9,
         "hp": 100,
         "destructible": false,
         "aimMode": "track",
@@ -920,7 +920,7 @@
         "count": 5,
         "speed": 95,
         "spread": 55,
-        "damage": 16,
+        "damage": 9,
         "hp": 100,
         "destructible": false,
         "aimMode": "track",
@@ -992,46 +992,10 @@
   },
   "verification": {
     "status": "PLAYTEST_ONLY",
-    "basicPassed": true,
+    "basicPassed": false,
     "idleClear": false,
-    "solutionHp": 36,
-    "staticWins": [
-      [
-        138,
-        30,
-        7
-      ],
-      [
-        207,
-        30,
-        36
-      ],
-      [
-        207,
-        115,
-        20
-      ],
-      [
-        207,
-        475,
-        20
-      ],
-      [
-        276,
-        30,
-        24
-      ],
-      [
-        276,
-        115,
-        8
-      ],
-      [
-        276,
-        565,
-        4
-      ]
-    ],
-    "fullQualification": false
+    "solutionHp": 4.3,
+    "fullQualification": false,
+    "version": "4.03"
   }
 }
