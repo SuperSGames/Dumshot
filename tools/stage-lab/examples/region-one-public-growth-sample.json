@@ -1,0 +1,226 @@
+{
+  "engine": "4.08",
+  "mapSeed": 42,
+  "scope": "one sample of actual first-clear settlements and alternating pistol purchases in lab; not all growth paths",
+  "rows": [
+    {
+      "display": "1-1",
+      "internalId": "1-1",
+      "coinsBefore": 0,
+      "build": {
+        "hands": [
+          {
+            "owned": {
+              "pistol": 1
+            },
+            "equipped": "pistol"
+          },
+          {
+            "owned": {
+              "pistol": 1
+            },
+            "equipped": "pistol"
+          }
+        ],
+        "skills": {}
+      },
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 45,
+        "escaped": 0,
+        "seconds": 32.68333333333333,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 62,
+        "hp": 87.2825,
+        "minHp": 87.2825,
+        "seconds": 33.81666666666667,
+        "earlyMeanEnemies": 2.8563458856345885,
+        "lateMeanEnemies": 2.8094262295081966,
+        "peakBullets": 1,
+        "peakEnemies": 7,
+        "launchesBefore": 1,
+        "launchesAfter": 1,
+        "longestQuietSeconds": 1.2
+      },
+      "coinsAfterClear": 112,
+      "purchased": {
+        "side": 0,
+        "type": "pistol",
+        "level": 2
+      },
+      "coinsAfterPurchase": 68
+    },
+    {
+      "display": "1-3",
+      "internalId": "1-2",
+      "coinsBefore": 68,
+      "build": {
+        "hands": [
+          {
+            "owned": {
+              "pistol": 2
+            },
+            "equipped": "pistol"
+          },
+          {
+            "owned": {
+              "pistol": 1
+            },
+            "equipped": "pistol"
+          }
+        ],
+        "skills": {}
+      },
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 52,
+        "escaped": 0,
+        "seconds": 32.28333333333333,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 57,
+        "hp": 92.2825,
+        "minHp": 92.2825,
+        "seconds": 30.916666666666668,
+        "earlyMeanEnemies": 3.462624584717608,
+        "lateMeanEnemies": 3.0313807531380754,
+        "peakBullets": 1,
+        "peakEnemies": 8,
+        "launchesBefore": 0,
+        "launchesAfter": 1,
+        "longestQuietSeconds": 1.1
+      },
+      "coinsAfterClear": 175,
+      "purchased": {
+        "side": 1,
+        "type": "pistol",
+        "level": 2
+      },
+      "coinsAfterPurchase": 120
+    },
+    {
+      "display": "1-2",
+      "internalId": "1-3",
+      "coinsBefore": 120,
+      "build": {
+        "hands": [
+          {
+            "owned": {
+              "pistol": 2
+            },
+            "equipped": "pistol"
+          },
+          {
+            "owned": {
+              "pistol": 2
+            },
+            "equipped": "pistol"
+          }
+        ],
+        "skills": {}
+      },
+      "idle": {
+        "passed": false,
+        "result": "won",
+        "hp": 82.67500000000001,
+        "kills": 57,
+        "escaped": 0,
+        "seconds": 33.166666666666664,
+        "stuck": null,
+        "reason": "IDLE_CLEAR"
+      },
+      "normal": {
+        "passed": true,
+        "flags": [],
+        "stuck": null,
+        "result": "won",
+        "kills": 57,
+        "hp": 87.3375,
+        "minHp": 87.3375,
+        "seconds": 35.833333333333336,
+        "earlyMeanEnemies": 4.662287480680062,
+        "lateMeanEnemies": 1.9094488188976377,
+        "peakBullets": 3,
+        "peakEnemies": 9,
+        "launchesBefore": 6,
+        "launchesAfter": 1,
+        "longestQuietSeconds": 1.0333333333333334
+      },
+      "coinsAfterClear": 252,
+      "purchased": {
+        "side": 0,
+        "type": "pistol",
+        "level": 3
+      },
+      "coinsAfterPurchase": 178
+    },
+    {
+      "display": "1-5",
+      "internalId": "2-2",
+      "coinsBefore": 178,
+      "build": {
+        "hands": [
+          {
+            "owned": {
+              "pistol": 3
+            },
+            "equipped": "pistol"
+          },
+          {
+            "owned": {
+              "pistol": 2
+            },
+            "equipped": "pistol"
+          }
+        ],
+        "skills": {}
+      },
+      "idle": {
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 30,
+        "escaped": 0,
+        "seconds": 26.716666666666665,
+        "stuck": null,
+        "reason": null
+      },
+      "normal": {
+        "passed": false,
+        "flags": [
+          "INTRO_BOSS_DID_NOT_FIRE"
+        ],
+        "stuck": null,
+        "result": "won",
+        "kills": 68,
+        "hp": 90,
+        "minHp": 90,
+        "seconds": 37.25,
+        "earlyMeanEnemies": 4.647945205479452,
+        "lateMeanEnemies": 2.4857549857549857,
+        "peakBullets": 1,
+        "peakEnemies": 13,
+        "launchesBefore": 2,
+        "launchesAfter": 0,
+        "longestQuietSeconds": 1.5166666666666666
+      }
+    }
+  ]
+}
