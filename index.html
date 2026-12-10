@@ -1706,7 +1706,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  const battleImages={};
  function battleImage(key,src){if(!battleImages[key]){const im=new Image();im.src=src+"?v="+C.version;battleImages[key]=im;}return battleImages[key];}
  const imageReady=im=>!!(im&&im.complete&&im.naturalWidth>0);
- const terrain=battleImage("terrain","assets/terrain/dumshot_terrain_72_runtime.png?v=410");
+ const terrain=battleImage("terrain","assets/terrain/dumshot_terrain_72_runtime.png");
  const obstaclesSmall=battleImage("small","assets/obstacles/obstacles_1x1_3x3.png");
  const obstaclesWide=battleImage("wide","assets/obstacles/obstacles_2x1_3x2.png");
  const turretArt=battleImage("turrets","assets/obstacles/attack_turrets_3x3.png");
