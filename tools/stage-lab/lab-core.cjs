@@ -162,16 +162,34 @@ function draftCandidate(input={}){
   d.criteria.requireProjectileContrast=!intro;
  }
  
+ // Reserve the full entrance trajectory, not just the spawn point outside the screen.
+ const entranceSamples=w=>{
+  if(["boss","tank"].includes(w.type))return [[w.tick,w.anchorX,w.anchorY,24]];
+  const result=[],r=Math.max(14,d.tuning.entryClear),speed= w.type==="runner"?82:w.type==="animal"?70:57;
+  for(let i=0;i<w.count;i++){const t=w.tick+i*w.spacing,x=w.anchorX+i*(w.stepX||0),y=w.anchorY+i*(w.stepY||0);
+   const tx=x<0?70:x>414?344:x,ty=y<0?80:y>=680?596:y;
+   const len=Math.hypot(tx-x,ty-y),steps=Math.max(1,Math.ceil(len/speed*60/8));
+   for(let j=0;j<=steps;j++){const f=j/steps;result.push([t+Math.round(f*len/speed*60),x+(tx-x)*f,y+(ty-y)*f,r+4]);}
+  }return result;
+ };
+ const crosses=(samples,col,row)=>samples.some(([t,x,y,r])=>{const top=680+row*69+distance(t);return x+r>col*69&&x-r<(col+1)*69&&y+r>top&&y-r<top+69;});
+ for(const w of d.waves){if(["boss","tank"].includes(w.type))continue;
+  if(!d.turrets.some(o=>crosses(entranceSamples(w),o.col,o.row)))continue;
+  const options=[];
+  if(w.side==="left"||w.side==="right"){for(const y of [w.anchorY,90,180,270,360,450,540,610])for(const x of [w.anchorX,w.anchorX<0?430:-16])options.push({anchorX:x,anchorY:y,stepX:0,side:x<0?"left":"right"});}
+  else {for(const dy of [0,1])for(const dx of [0,-35,35,-70,70]){const x=w.anchorX+dx;if(x<20||x>394||x+(w.count-1)*(w.stepX||0)<20||x+(w.count-1)*(w.stepX||0)>394)continue;const y=dy?(w.anchorY<0?680:-16):w.anchorY;options.push({anchorX:x,anchorY:y,side:y<0?"front":"rear"});}for(const y of [90,180,270,360,450,540,610])for(const x of [-16,430])options.push({anchorX:x,anchorY:y,stepX:0,side:x<0?"left":"right"});}
+  const option=options.find(q=>!d.turrets.some(o=>crosses(entranceSamples({...w,...q}),o.col,o.row)));
+  fail(option,"entrance blocked by turret");Object.assign(w,option);
+ }
+ const entryPaths=d.waves.flatMap(entranceSamples);
  // Choose safe object cells along the whole scrolling route.
  const occupied=new Set(d.turrets.map(t=>t.col+","+t.row)),maxRow=Math.floor((680+distance(arenaTick)-30)/69),targetObjects=Math.max(8,Math.ceil(arenaTick/60*.34)+5);
  const authored=[];let px=207,py=460,ri=0;for(let tick=0;tick<=d.duration*60;tick+=6){while(ri+1<d.route.length&&d.route[ri+1][0]<=tick)ri++;const dx=d.route[ri][1]-px,dy=d.route[ri][2]-py,m=Math.hypot(dx,dy);if(m){px+=dx/m*Math.min(18,m);py+=dy/m*Math.min(18,m);}authored.push([tick,px,py]);}
  const fits=(col,row)=>{if(occupied.has(col+","+row))return false;const x=col*69,overlap=(t,a,b,r)=>{const y=680+row*69+distance(t);return a+r>x&&a-r<x+69&&b+r>y&&b-r<y+69;};if(authored.some(([t,a,b])=>overlap(t,a,b,d.tuning.clearance)))return false;
-  return !d.waves.some(w=>Array.from({length:w.count},(_,i)=>i).some(i=>overlap(w.tick+i*w.spacing,w.anchorX+i*(w.stepX||0),w.anchorY+i*(w.stepY||0),["boss","tank"].includes(w.type)?24:d.tuning.entryClear)));};
+  return !crosses(entryPaths,col,row);};
  const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:6},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;occupied.add(col+","+row);d.obstacles.push({col,row,kind:obTypes[Math.floor(layout()*obTypes.length)]});return true;};
  const columns=()=>[0,5,1,4,2,3].map(c=>[c,layout()+(c===0||c===5?0:.45)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
  for(let i=0;i<targetObjects;i++){const base=2+Math.round(i*(maxRow-4)/Math.max(1,targetObjects-1));let placed=false;for(const delta of [0,-1,1,-2,2]){const row=-(base+delta);if(row>-1||row<-maxRow)continue;for(const col of columns())if(place(col,row)){placed=true;break;}if(placed)break;}}
- // Existing fixed turrets may cover a rear/front entry; relocate that event sideways if necessary.
- for(const w of d.waves){if(["boss","tank"].includes(w.type))continue;const blocked=d.turrets.some(o=>Array.from({length:w.count},(_,i)=>i).some(i=>{const x=w.anchorX+i*(w.stepX||0),y=w.anchorY+i*(w.stepY||0),sy=680+o.row*69+distance(w.tick+i*w.spacing);return x+12>o.col*69&&x-12<(o.col+1)*69&&y+12>sy&&y-12<sy+69;}));if(blocked){w.anchorX=layout()<.5?-16:430;w.anchorY=270;w.stepX=0;w.side=w.anchorX<0?"left":"right";}}
  d.notes="Hybrid v2: dense pursuit waves, varied obstacles, fixed ranged boss and immediate clear after all enemies. Terrain and density quality gates run before certification.";
 
  return d;
