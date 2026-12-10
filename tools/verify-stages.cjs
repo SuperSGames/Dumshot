@@ -25,7 +25,7 @@ function verifyStage(C,id,d,state=null){
       peak=Math.max(peak,g.enemies.length);
     }
     const round=v=>Math.round(v*1000)/1000;
-    return {won:g.result==="won"&&(d.survival||g.kills===d.spawns.length&&!g.escaped)&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),maxHp:g.maxHp,minHp:round(minHp),minHpPercent:round(100*minHp/g.maxHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
+    return {won:g.result==="won"&&(d.survival||d.bossEncounter||g.kills===d.spawns.length&&!g.escaped)&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),maxHp:g.maxHp,minHp:round(minHp),minHpPercent:round(100*minHp/g.maxHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
   }
   const center=[[0,207,460]],candidates=[];
   function add(name,route,policy=null){candidates.push({name,...run(route,policy)});}

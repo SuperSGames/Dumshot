@@ -82,7 +82,7 @@ function newDraft(input={}){
  if(d.tier===3){
   // Galaga role: one screen-relative ranged boss. No chase fallback.
   const t=60,attacks=["fan","radial","cross"];
-  d.waves.push({tick:t,formation:"line",type:"boss",count:1,spacing:30,side:"front",motion:"stationary",attack:attacks[d.attempt%attacks.length],offset:0,anchorX:207,anchorY:84,stepX:0,stepY:0,intent:"boss-pattern",screenPattern:true,heading:90,speedFactor:2.5,amplitude:55,period:5,activeSeconds:15,windup:.9,cooldown:2.4,bulletCount:7,bulletSpread:85,bulletSpeed:95,bulletRadius:6,bulletLife:6,damageFactor:.55,aimMode:"track",attackRange:650});
+  d.waves.push({tick:t,formation:"line",type:"boss",count:1,spacing:30,side:"front",motion:"stationary",attack:attacks[d.attempt%attacks.length],offset:0,anchorX:207,anchorY:84,stepX:0,stepY:0,intent:"boss-pattern",screenPattern:true,heading:90,speedFactor:2.5,amplitude:55,period:5,activeSeconds:15,windup:.9,cooldown:2.4,bulletCount:7,bulletSpread:85,bulletSpeed:95,bulletRadius:6,bulletLife:5,damageFactor:.55,aimMode:"track",attackRange:650});
   // Reinforcements continue throughout the fixed boss encounter, including after the last authored movement.
   for(let tick=240;tick<d.duration*60-90&&d.waves.length<36;tick+=360){wave(tick,"walker",207,-16,2,38,20);}
  }
@@ -144,7 +144,7 @@ function compile(d){
  const turrets=d.turrets.map((t,i)=>({...t,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
  const reward=d.rewards??{clearCoins:C.node(42,...d.id.split("-").map(Number)).coins,reward:"coin",discount:0,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}};
  fail(integer(reward.clearCoins,0,100000)&&["coin","skill","weapon"].includes(reward.reward)&&finite(reward.discount,0,.9)&&(reward.reward!=="coin"||reward.discount===0)&&TYPES.every(k=>integer(reward.killCoins?.[k],0,10000)),"reward settings");
- const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"&&d.tier!==3?{survival:true}:{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
+ const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
@@ -226,7 +226,7 @@ function reactionAudit(d){
      if(!best||score>best.score)best={x,y,score};}
     g.targetX=best?.x??tx;g.targetY=best?.y??ty;
    }C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(z=>C.blocked(g,z.x,z.y,z.type==="boss"?24:12)))overlap++;
-  }reactive.push({delayTicks:delay,seconds:delay/60,won:g.result==="won"&&(def.survival||g.kills===def.spawns.length&&!g.escaped)&&!overlap,hp:g.hp,hits:g.threats.hit,escaped:g.escaped});
+  }reactive.push({delayTicks:delay,seconds:delay/60,won:g.result==="won"&&(def.survival||def.bossEncounter||g.kills===def.spawns.length&&!g.escaped)&&!overlap,hp:g.hp,hits:g.threats.hit,escaped:g.escaped});
  }
  return {projectiles,delays,reactive,unwarned:projectiles.filter(q=>q.warningTick===null).length,scope:"actual route-delay and causal delayed-observation controller; controller knows authored targets; not human reaction statistics"};
 }
@@ -244,7 +244,7 @@ function playtestReview(d,mode,route,stopTick,claimed){
  }
  const result={tick:g.tick,result:g.result??"stopped",hp:g.hp,kills:g.kills,escaped:g.escaped,earned:g.earned,hits:g.threats.hit,zoneHits:g.threats.zoneHits??0};
  const match=!!claimed&&Object.keys(result).every(k=>typeof result[k]==="number"?Number.isFinite(claimed[k])&&Math.abs(result[k]-claimed[k])<1e-7:result[k]===claimed[k]);
- const rewards=def.economy,clear=g.result==="won"&&(def.survival||g.kills===def.spawns.length&&!g.escaped)&&!overlap;
+ const rewards=def.economy,clear=g.result==="won"&&(def.survival||def.bossEncounter||g.kills===def.spawns.length&&!g.escaped)&&!overlap;
  return {version:prep.version,fingerprint:prep.fingerprint,id:d.id,mode,build:prep.build,match,result,clear,seconds:g.tick/60,minHpPercent:100*minHp/g.maxHp,movement,overlap,firstDamage,lastDamage,lastKillSeconds:lastKill===null?null:lastKill/60,events,projectileNearMisses:g.trace.filter(x=>x.event!=="hit"&&x.minClearance!==null&&x.minClearance!==undefined&&x.minClearance>=0&&x.minClearance<=20).map(x=>({id:x.id,source:x.source,tick:x.closestTick,clearance:x.minClearance})),draftCoins:clear?g.earned+rewards.clearCoins:Math.floor(g.earned*(prep.state.labEconomy??C.economyPolicy).stage.failedKillPercent/100),scope:"recorded inputs replayed from tick zero by the same core; ratings are supplied by human, no automatic publication or live coins"};
 }
 function pacingRepair(d){

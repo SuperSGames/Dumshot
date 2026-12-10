@@ -7,7 +7,7 @@ function simulate(C,id,d,route,state=null){
   minHp=Math.min(minHp,g.hp);damage+=Math.max(0,hp-g.hp);movement+=Math.hypot(g.x-x,g.y-y);
   if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlaps++;
  }
- return {won:g.result==="won"&&(d.survival||g.kills===d.spawns.length&&g.escaped===0)&&!overlaps,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:g.hp,maxHp:g.maxHp,minHp,minHpPercent:100*minHp/g.maxHp,earned:g.earned,damage,movement,overlaps,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
+ return {won:g.result==="won"&&(d.survival||d.bossEncounter||g.kills===d.spawns.length&&g.escaped===0)&&!overlaps,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:g.hp,maxHp:g.maxHp,minHp,minHpPercent:100*minHp/g.maxHp,earned:g.earned,damage,movement,overlaps,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
 }
 function probabilityCurve(C,id,d,trials=100,state=null){
  if(!Number.isInteger(trials)||trials<20||trials>300)throw Error("sample count must be 20..300");
