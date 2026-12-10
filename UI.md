@@ -19,7 +19,7 @@
 - 보유: 생존자 6·좀비 24·무기 36·장애물 15·포탑 9·지형 72·전투 FX(4~6프레임). 로고 assets/ui/dumbshot_logo.webp. 원본은 assets/source/ui/ 및 각 분야 폴더.
 - assets/ui/: common_ui_source.png+JSON(공용 버튼/팝업/패널/HUD/바), dumshot_skill_icons_2x4.png+JSON(공격·연사·이동·최대HP·방어·추가탄·회복·치명타).
 - 정보 12·그림 버튼 7: dumshot_info_icons_muted_3x4.png, dumshot_picture_buttons_final_2x4.png, dumshot_ui_atlas.png+JSON(4×5, 128px, 19원화, 마지막 빈 셀). 다음 지역은 back flipX, 하늘색 음표.
-- 지도 노드: stage_icons_3x3.png (미개방 물음표, 완료 체크, 무기/스킬/코인 보상, 지역 보스, 선택 화살표, 뒤로, 코인).
+- 지도 노드: stage_icons_3x3.png (미개방도 보상 아이콘(어둡게), 완료 체크, 무기/스킬/코인 보상, 지역 보스, 선택 화살표, 뒤로, 코인).
 - 지도: dumshot_stage_map_828x1792.png, 고정 배경·나침반·불도장, 노드·선만 이동. dumshot_stage_result_icons_approved_1x3.png+JSON: 빈 팔각형·금별 월계수·금 간 방패 해골.
 - 메인 배경 원본 assets/source/ui/dumshot_main_background_original.png(941×1672, 각진 붉은 드럼통), 검수용 dumshot_main_background.webp, 실제 합성 preview/dumshot-main-actual.png.
 - 공용 슬롯 원본 assets/source/ui/dumshot_common_slot_original.png(얇은 금속 테두리·작은 볼트, 캐릭터/무기/스킬 공용, 상태는 테두리 색만). 런타임 마스크·적용 미완. 게이지 채움 assets/ui/dumshot_gauge_fill.png 존재, HP/진행 바 적합성 미검수. PSD 참고 원본 미등록.
@@ -52,3 +52,5 @@ v0.3.22 공통 생성기 v3: 차선 타일 32(선명), 33(마모), 38(흐림), �
 - v0.3.58 지도: POE2식 인접 지점만 연결하는 희소 방사형 그래프. 시작점에서 세 길, 지역 보스 다음 구역 연결 유지, 클리어 노드와 실제 연결된 검증 완료 스테이지만 입장 가능. 기존 스테이지 ID와 인증 유지. 상단 이동 버튼 세 개를 현재 진행 하나로 대체. 모바일 화면 검수 전.
 
 - v0.3.59: POE2 아틀라스 지역 중심 특수 지점 참고. 지역별 독립 공간(10단계, 19~37개 노드)과 중앙 대표 보스 정확히 하나. 인접 일반 스테이지 및 지역 간 관문 연결, 기존 보스 클리어/스테이지 인증 조건 유지. 구역 경계 및 이름 표시. 현재 진행 버튼 유지. 모바일 화면 검수 전.
+
+- v0.3.60: 미개방 물음표 표시 제거. 미개방 일반 스테이지도 실제 보상 아이콘을 색상 유지 및 밝기/투명도 감소로 표시. 입장 가능 조건, 보스, 연결선, 지역 공개 범위는 변경 없음.
