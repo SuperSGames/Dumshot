@@ -1,0 +1,23 @@
+{
+  "version":"1.0.0",
+  "status":"design-draft",
+  "rules":{"count":8,"arena":"upper_screen_boss_lane","pattern_goal":"readable_windows","hard_counter":false,"melee_clearable":true},
+  "bosses":[
+    {"id":"grave_keeper","name":"무덤지기","hp":1800,"speed":24,"phases":2,"pattern":["summon_line","ground_slam","open_window"],"weak_window":"slam_recovery","melee_risk":"high","ranged_risk":"medium"},
+    {"id":"red_clown","name":"붉은 광대","hp":1650,"speed":34,"phases":3,"pattern":["fake_dash","bomb_arc","split_decoy","open_window"],"weak_window":"after_fake_dash","melee_risk":"medium","ranged_risk":"medium"},
+    {"id":"zombie_tank","name":"좀비 전차","hp":2600,"speed":18,"phases":2,"pattern":["front_shell","side_shot","charge","open_window"],"weak_window":"charge_wall_hit","melee_risk":"high","ranged_risk":"low"},
+    {"id":"witch_mother","name":"마녀 대모","hp":1900,"speed":20,"phases":3,"pattern":["curse_zone","orb_fan","heal_totem","open_window"],"weak_window":"totem_cast","melee_risk":"medium","ranged_risk":"medium"},
+    {"id":"beast_king","name":"짐승왕","hp":2300,"speed":45,"phases":3,"pattern":["pounce","roar_stun","minion_call","open_window"],"weak_window":"roar_recovery","melee_risk":"high","ranged_risk":"medium"},
+    {"id":"iron_doctor","name":"철의사","hp":2100,"speed":22,"phases":2,"pattern":["syringe_shot","armor_drone","heal_field","open_window"],"weak_window":"heal_field_break","melee_risk":"medium","ranged_risk":"medium"},
+    {"id":"crow_queen","name":"까마귀 여왕","hp":1750,"speed":50,"phases":3,"pattern":["dive_sweep","feather_rain","clone_flock","open_window"],"weak_window":"dive_miss","melee_risk":"high","ranged_risk":"medium"},
+    {"id":"dumb_shot","name":"덤샷","hp":3200,"speed":28,"phases":3,"pattern":["dual_weapon_fire","arena_shift","elite_summon","rage_burst","open_window"],"weak_window":"weapon_swap_recovery","melee_risk":"high","ranged_risk":"high"}
+  ],
+  "boss_balance": {
+    "phase_hp_ratio":[0.55,0.3,0.15],
+    "telegraph_seconds":0.7,
+    "damage_fairness":"one_mistake_is_dangerous_but_not_instant_death",
+    "clear_time_target_seconds":"35-65",
+    "swap_advantage_target":"10-25_percent_easier_or_faster",
+    "mandatory_weapon_swap":false
+  }
+}
