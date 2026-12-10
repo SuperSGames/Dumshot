@@ -2,13 +2,13 @@
   "region": 1,
   "mapSeed": 42,
   "phase": "BUILD",
-  "cohort": 48,
-  "steps": 48,
+  "cohort": 94,
+  "steps": 94,
   "budget": 100,
   "blocker": null,
   "counts": {
     "total": 24,
-    "local": 1,
+    "local": 2,
     "growth": 0,
     "strict": 0
   },
@@ -17,19 +17,18 @@
       "id": "1-1",
       "displayId": "1-1",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
-        "INPUT_SENSITIVE",
-        "SIMPLE_ROUTE_WIN_RATE"
+        "INTRO_RHYTHM_FAILED"
       ],
-      "lastRepair": "INCREASE_TIMED_PRESSURE"
+      "lastRepair": "REBALANCE_COMBAT_RHYTHM"
     },
     {
       "id": "1-3",
       "displayId": "1-2",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -40,7 +39,7 @@
       "id": "1-2",
       "displayId": "1-3",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -51,18 +50,18 @@
       "id": "2-2",
       "displayId": "1-5",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
-        "INTRO_RHYTHM_FAILED"
+        "IDLE_CLEAR"
       ],
-      "lastRepair": "REBALANCE_COMBAT_RHYTHM"
+      "lastRepair": "INCREASE_TIMED_PRESSURE"
     },
     {
       "id": "2-1",
       "displayId": "1-6",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "SIMPLE_ROUTE_WIN_RATE"
@@ -73,7 +72,7 @@
       "id": "4-1",
       "displayId": "1-8",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -84,7 +83,7 @@
       "id": "3-4",
       "displayId": "1-9",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -95,7 +94,7 @@
       "id": "4-3",
       "displayId": "1-10",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -106,10 +105,10 @@
       "id": "3-3",
       "displayId": "1-11",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
-        "IDLE_CLEAR"
+        "IDLE_SURVIVED"
       ],
       "lastRepair": "INCREASE_TIMED_PRESSURE"
     },
@@ -117,19 +116,7 @@
       "id": "9-1",
       "displayId": "1-18",
       "boss": false,
-      "attempts": 2,
-      "status": "PENDING",
-      "lastFlags": [
-        "ALL_KILLS_PLAYTEST_FAILED",
-        "PLAYTEST_HP_MARGIN"
-      ],
-      "lastRepair": "RECOVER_DODGE_WINDOW"
-    },
-    {
-      "id": "6-3",
-      "displayId": "1-17",
-      "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "ALL_KILLS_PLAYTEST_FAILED"
@@ -137,10 +124,21 @@
       "lastRepair": "RECOVER_DODGE_WINDOW"
     },
     {
+      "id": "6-3",
+      "displayId": "1-17",
+      "boss": false,
+      "attempts": 4,
+      "status": "PENDING",
+      "lastFlags": [
+        "IDLE_SURVIVED"
+      ],
+      "lastRepair": "INCREASE_TIMED_PRESSURE"
+    },
+    {
       "id": "3-1",
       "displayId": "1-7",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -151,7 +149,7 @@
       "id": "7-3",
       "displayId": "1-20",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -162,10 +160,10 @@
       "id": "8-3",
       "displayId": "1-21",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
-        "IDLE_CLEAR"
+        "SIMPLE_ROUTE_WIN_RATE"
       ],
       "lastRepair": "INCREASE_TIMED_PRESSURE"
     },
@@ -173,7 +171,7 @@
       "id": "5-3",
       "displayId": "1-22",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -184,7 +182,7 @@
       "id": "7-0",
       "displayId": "1-24",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -195,13 +193,12 @@
       "id": "7-4",
       "displayId": "1-23",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
-        "ALL_KILLS_PLAYTEST_FAILED",
-        "PLAYTEST_HP_MARGIN"
+        "IDLE_CLEAR"
       ],
-      "lastRepair": "RECOVER_DODGE_WINDOW"
+      "lastRepair": "INCREASE_TIMED_PRESSURE"
     },
     {
       "id": "9-2",
@@ -216,7 +213,7 @@
       "id": "8-4",
       "displayId": "1-19",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -227,7 +224,7 @@
       "id": "7-2",
       "displayId": "1-12",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -238,29 +235,27 @@
       "id": "6-0",
       "displayId": "1-15",
       "boss": false,
-      "attempts": 2,
-      "status": "PENDING",
-      "lastFlags": [
-        "SIMPLE_ROUTE_WIN_RATE"
-      ],
+      "attempts": 4,
+      "status": "LOCAL_ONLY",
+      "lastFlags": [],
       "lastRepair": "INCREASE_TIMED_PRESSURE"
     },
     {
       "id": "9-3",
       "displayId": "1-13",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
-        "MONSTER_STUCK"
+        "IDLE_SURVIVED"
       ],
-      "lastRepair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      "lastRepair": "INCREASE_TIMED_PRESSURE"
     },
     {
       "id": "5-1",
       "displayId": "1-14",
       "boss": false,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
         "IDLE_CLEAR"
@@ -271,25 +266,23 @@
       "id": "10-2",
       "displayId": "1-4",
       "boss": true,
-      "attempts": 2,
+      "attempts": 4,
       "status": "PENDING",
       "lastFlags": [
-        "IDLE_CLEAR"
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "BOSS_RHYTHM_FAILED"
       ],
-      "lastRepair": "INCREASE_TIMED_PRESSURE"
+      "lastRepair": "RECOVER_DODGE_WINDOW"
     }
   ],
-  "firstRound": {
-    "IDLE_CLEAR": 5,
-    "MONSTER_STUCK": 19
-  },
-  "latestRound": {
-    "INPUT_SENSITIVE": 1,
-    "SIMPLE_ROUTE_WIN_RATE": 3,
-    "IDLE_CLEAR": 15,
+  "latestFailures": {
     "INTRO_RHYTHM_FAILED": 1,
-    "ALL_KILLS_PLAYTEST_FAILED": 3,
-    "PLAYTEST_HP_MARGIN": 2,
-    "MONSTER_STUCK": 1
+    "IDLE_CLEAR": 14,
+    "SIMPLE_ROUTE_WIN_RATE": 2,
+    "IDLE_SURVIVED": 3,
+    "ALL_KILLS_PLAYTEST_FAILED": 2,
+    "PLAYTEST_HP_MARGIN": 1,
+    "BOSS_RHYTHM_FAILED": 1
   }
 }
