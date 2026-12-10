@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.68</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.69</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -27,21 +27,20 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .mainHome .mainMenu{position:absolute;left:12px;right:12px;top:763px;height:120px;display:flex;justify-content:center;gap:9px}
 .mainHome .mainMenu button{position:relative;isolation:isolate;flex:0 0 120px;width:120px;height:120px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:30px;line-height:1;box-sizing:border-box;padding:8px 3px 5px}
 .mainHome .mainMenu .rasterButton,.mainHome .mainMenu .rasterButton:active{background-image:none}
-.mainHome .mainMenu .rasterButton::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/ui/dumshot_square_button_gray.png?v=0.3.68") center/100% 100% no-repeat;filter:var(--menu-tint)}
-.mainHome .mainMenu .rasterButton:active::before{background-image:url("assets/ui/dumshot_square_button_gray_pressed.png?v=0.3.68")}
+.mainHome .mainMenu .rasterButton::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/ui/dumshot_square_button_gray.png?v=0.3.69") center/100% 100% no-repeat;filter:var(--menu-tint)}
+.mainHome .mainMenu .rasterButton:active::before{background-image:url("assets/ui/dumshot_square_button_gray_pressed.png?v=0.3.69")}
 .mainHome .mainMenu #character{--menu-tint:sepia(.9) saturate(1.8) hue-rotate(325deg)}
 .mainHome .mainMenu #mainShop{--menu-tint:sepia(.85) saturate(1.7) hue-rotate(47deg)}
 .mainHome .mainMenu #upgrade{--menu-tint:sepia(.85) saturate(1.7) hue-rotate(155deg)}
-.menuSprite{display:inline-block;flex:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.68");background-repeat:no-repeat;vertical-align:middle}
+.menuSprite{display:inline-block;flex:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.69");background-repeat:no-repeat;vertical-align:middle}
 .mainMenu .menuSprite{display:inline-block}
-.mainHome .mainMenu .homeMenuIcon{display:block;flex:none;overflow:hidden;pointer-events:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.68");background-repeat:no-repeat}
-.mainHome .mainMenu .homeMenuLabel{display:block;flex:none;width:100%;white-space:nowrap;text-align:center;line-height:30px;font-size:30px;paint-order:stroke fill;-webkit-text-stroke:9.6px var(--art-ink)}
-.mainHome .mainMenu #mainShop .homeMenuLabel{font-size:35px;letter-spacing:3px}
+.mainHome .mainMenu .homeMenuIcon{display:block;flex:none;overflow:hidden;pointer-events:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.69");background-repeat:no-repeat}
+.mainHome .mainMenu .homeMenuLabel{display:block;flex:none;width:100%;white-space:nowrap;text-align:center;line-height:30px;font-size:30px;letter-spacing:normal;paint-order:stroke fill;-webkit-text-stroke:0.3em var(--art-ink)}
 .mainUpgrade .characterPreview{width:220px;height:220px;background:transparent;flex:none;touch-action:auto}
 .mainUpgrade .outfitGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .mainUpgrade .outfitChoice{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px;padding:3px;font-size:17px}
 .mainUpgrade .outfitChoice[aria-pressed="true"]{outline:2px solid #f3df91;outline-offset:-3px}
-.outfitSprite{display:block;width:72px;height:72px;background-image:url("assets/characters/dumshot_outfits6_2x3.png?v=0.3.68");background-size:216px 144px;background-repeat:no-repeat}
+.outfitSprite{display:block;width:72px;height:72px;background-image:url("assets/characters/dumshot_outfits6_2x3.png?v=0.3.69");background-size:216px 144px;background-repeat:no-repeat}
 .mainUpgrade .menuHeading{display:flex;align-items:center;gap:8px}.mainUpgrade .menuHeading h2{margin:0;font-size:26px}
 .mainUpgrade .menuNote{font-size:17px;line-height:1.3;color:#d7d6c7}
 .mainUpgrade .shopScroll{overflow-y:auto;overscroll-behavior:contain}
@@ -134,7 +133,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.68";
+  const version="0.3.69";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
