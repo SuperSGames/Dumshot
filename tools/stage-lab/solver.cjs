@@ -48,8 +48,8 @@ function solverFactory(C,simulate){
    depth++;const pool=[];
    for(const n of beam){for(const target of goals(n.g)){if(expanded>=budget)break;expanded++;const {q,valid}=advance(n,target);if(!valid){overlapRejected++;continue;}
     if(q.g.tick>best.g.tick||q.g.tick===best.g.tick&&rank(q,best)<0)best=q;
-    if(q.g.result==="won"&&q.g.kills===def.spawns.length&&!q.g.escaped){if(!won||rank(q,won)<0)won=q;continue;}
-    if(q.g.result||q.g.escaped){dead++;continue;}pool.push(q);
+    if(q.g.result==="won"&&(def.survival||q.g.kills===def.spawns.length&&!q.g.escaped)){if(!won||rank(q,won)<0)won=q;continue;}
+    if(q.g.result||(!def.survival&&q.g.escaped)){dead++;continue;}pool.push(q);
    }if(expanded>=budget)break;}
    if(won){reason="FOUND";break;}
    pool.sort(rank);const groups=new Map(),selected=[];

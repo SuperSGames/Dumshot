@@ -47,32 +47,34 @@ function legacyDraft(input={}){
 function newDraft(input={}){
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"auto",variant:0}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
- d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v1";d.experience=experience.policy(input.experience);
+ d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v2";d.experience=experience.policy(input.experience);
  d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});d.progression.policy=C.validateEconomy(d.progression.policy??C.economyPolicy);try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
  const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));d.rewards=copy(input.rewards??{clearCoins:C.defaultStageCoins(n.depth,d.tier,n.checkpoint,d.progression.policy),reward:n.reward,discount:n.discount,killCoins:copy(d.progression.policy.stage.killCoins)});
  const count=Math.max(2,Math.min(8,Math.floor((d.duration-3)/6)));
  const rng2=rng(d.seed+Number(d.id.split("-")[0])*7919+Number(d.id.split("-")[1])*113);
- const flip=rng2()<.5,first=flip?310:100,second=flip?100:310;
+ const flip=rng2()<.5,first=flip?285:129,second=flip?129:285;
  // This route is established before any combat placement and is invariant across retry attempts.
  d.route=[[0,207,460]];
  const style=input.routeStyle??"intercept";
  fail(["intercept","depth-shift","three-lane","diagonal","custom"].includes(style),"route style");d.routeStyle=style;
  if(style==="custom"){fail(Array.isArray(input.authoredRoute)&&input.authoredRoute.length>=2&&input.authoredRoute.length<=20,"custom route required");d.route=copy(input.authoredRoute);fail(JSON.stringify(d.route[0])==="[0,207,460]"&&d.route.every((q,i)=>Array.isArray(q)&&q.length===3&&integer(q[0],0,d.duration*60-180)&&(!i||q[0]-d.route[i-1][0]>=30)&&finite(q[1],45,369)&&finite(q[2],100,650)||i===0&&JSON.stringify(q)==="[0,207,460]"),"custom route bounds");}
- else for(let i=0;i<count;i++){let x=i%2?second:first,y=d.pattern==="gauntlet"&&i%2?625:610;
- if(style==="depth-shift")y=[610,500,625,530][i%4];
+ else for(let i=0;i<count;i++){let x=i%2?second:first,y=d.pattern==="gauntlet"&&i%2?520:420;
+ if(style==="depth-shift")y=[420,500,350,530][i%4];
  if(style==="three-lane")x=[first,207,second,207][i%4];
- if(style==="diagonal"){x=[first,second,first,second][i%4];y=[600,495,565,625][i%4];}
+ if(style==="diagonal"){x=[first,second,first,second][i%4];y=[420,495,350,520][i%4];}
  d.route.push([30+i*360,x,y]);}
  d.answerPlan={version:1,method:"route-first",actions:d.route.slice(1).map(([tick,x,y],i)=>({tick,x,y,intent:i?"move to authored tactical target":"first authored tactical target"}))};
  const p=Number(input.targetExecution??50),target=Number(input.targetWin??50),tol=Number(input.targetTolerance??25);
  fail(integer(p,0,100)&&p%10===0&&finite(target,0,100)&&finite(tol,0,100),"probability target");
  d.criteria.targetEnabled=input.targetEnabled===true;d.criteria.targetExecution=p;d.criteria.targetWin=target;d.criteria.targetTolerance=tol;
- const frontCount=Math.min(3,Math.max(0,Math.floor((d.difficulty-1)/2))),pair=d.difficulty>=1?2:1;
+ const group=Math.min(5,2+Math.floor(d.difficulty/3));
  function wave(t,type,x,y,n=1,step=0,spacing=30){d.waves.push({tick:t,formation:"line",type,count:n,spacing,side:y>=680?"rear":"front",motion:"chase",attack:"native",offset:0,anchorX:x,anchorY:y,stepX:step,stepY:0,intent:y>=680?"intercept-before-escape":"front-pressure"});}
- // Two rear tanks pressure each predetermined movement window; front waves are configurable.
- for(let i=0;i<d.route.length-1;i++){const [t,x,y]=d.route[i+1],attack=t+120;
-  wave(attack,"tank",x-30,680,pair,30,30);
-  for(let j=0;j<frontCount;j++)wave(attack-65+j*20,j===2?"runner":"walker",132+j*75,-16);
+ // Mixed pressure: side/rear pursuit, ranged support and slow world-object barrages.
+ for(let i=0;i<d.route.length-1;i++){const [t,x,y]=d.route[i+1],attack=t+90,side=(i+d.attempt)%2;
+  wave(attack,"walker",side?315:70,680,group,side?-30:30,18);
+  wave(attack-45,i%3===2?"runner":"walker",130,-16,group,38,20);
+  wave(attack+55,"clown",side?340:74,100);
+  if(d.difficulty>=4&&i%2===1)wave(attack+100,"tank",207,680);
  }
  // Obstacles are placed outside the core movement corridor. Retry variants never modify the answer.
  const obTypes=d.terrain==="dirt"?["crate","rock"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier"]:["crate","barrel"];
@@ -80,17 +82,17 @@ function newDraft(input={}){
  if(d.tier===3){
   // Galaga role: one screen-relative ranged boss. No chase fallback.
   const t=Math.round((d.duration-12)*60),modes=["stationary","zigzag","curve"],attacks=["fan","aimed","radial","cross"];
-  d.waves.push({tick:t,formation:"line",type:"boss",count:1,spacing:30,side:"front",motion:modes[d.attempt%modes.length],attack:attacks[d.attempt%attacks.length],offset:0,anchorX:207,anchorY:-16,stepX:0,stepY:0,intent:"boss-pattern",screenPattern:true,heading:90,speedFactor:2.5,amplitude:55,period:5,activeSeconds:15,windup:.9,cooldown:2.4,bulletCount:5,bulletSpread:65,bulletSpeed:150,bulletRadius:2,bulletLife:4,damageFactor:.55,aimMode:"track",attackRange:650});
+  d.waves.push({tick:t,formation:"line",type:"boss",count:1,spacing:30,side:"front",motion:modes[d.attempt%modes.length],attack:attacks[d.attempt%attacks.length],offset:0,anchorX:207,anchorY:-16,stepX:0,stepY:0,intent:"boss-pattern",screenPattern:true,heading:90,speedFactor:2.5,amplitude:55,period:5,activeSeconds:15,windup:.9,cooldown:2.4,bulletCount:5,bulletSpread:65,bulletSpeed:100,bulletRadius:5,bulletLife:5,damageFactor:.55,aimMode:"track",attackRange:650});
  }
  d.waves.sort((a,b)=>a.tick-b.tick);
  if(input.turretEnabled!==false){
-  const col=d.attempt%2?2:3,row=[-14,-12,-10][Math.floor(d.attempt/2)%3],angle=[115,90,65][Math.floor(d.attempt/6)%3];
-  d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:680,windup:.6,cooldown:1.8,count:3,speed:220,spread:35,damage:24,hp:100,destructible:false,aimMode:"fixed",startTick:90,endTick:Math.min(d.duration*60-120,1300),radius:2,life:3});
-  const count=Number(input.turretCount??1);fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
-  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5:0,row:i===1?-16:-17,angle:i===1?180:0,fire:i===1?"fan":"radial",count:i===1?3:4,spread:24,speed:160,windup:.8,cooldown:2.6,startTick:180+i*90,endTick:Math.min(d.duration*60-120,1300)});d.turrets.push(q);}
-  d.criteria.minClearance=8;d.criteria.requireProjectileContrast=true;
+  const col=d.attempt%2?5:0,row=-9,angle=90;
+  d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:6+d.difficulty,hp:100,destructible:false,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
+  const count=Number(input.turretCount??2);fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
+  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5-col:col,row:i===1?-13:-16,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:2.1,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
+  d.criteria.requireProjectileContrast=true;
  }
- d.notes="Hybrid v1: native chasing zombies; scrolling fixed objects and pattern turrets; screen-relative ranged boss. Authored route remains fixed; unsupported attacks cannot qualify.";
+ d.notes="Hybrid v2: pursuit zombies, ranged support and slow multi-shot ground turrets in the same waves; survival for regular stages, boss kill for boss stages. Idle and simple-path clears are rejected.";
  return d;
 }
 function compile(d){
@@ -108,7 +110,7 @@ function compile(d){
  fail(d.criteria.requireMovement===true,"무조작 실패 필수: 해제 불가");
  if(d.criteria.targetEnabled!==undefined)fail(typeof d.criteria.targetEnabled==="boolean"&&integer(d.criteria.targetExecution,0,100)&&d.criteria.targetExecution%10===0&&finite(d.criteria.targetWin,0,100)&&finite(d.criteria.targetTolerance,0,100),"probability target");
  const unsupported=[],occupied=new Set(),obstacles=[];
- const hybrid=d.combatProfile==="hybrid-v1";fail(d.combatProfile===undefined||hybrid,"unknown combat profile");
+ const hybrid=["hybrid-v1","hybrid-v2"].includes(d.combatProfile);fail(d.combatProfile===undefined||hybrid,"unknown combat profile");
  function reserve(col,row,w){fail(integer(col,0,5)&&integer(row,-Math.ceil((680+d.duration*32)/69)-2,-1)&&col+w<=6,"grid bounds");for(let x=col;x<col+w;x++){let k=x+","+row;fail(!occupied.has(k),"overlapping object "+k);occupied.add(k);}fail(Array.from({length:6},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length<=4,"corridor narrower than two cells");}
  for(const o of d.obstacles){fail(Object.hasOwn(OBSTACLES,o.kind),"unknown obstacle");let w=OBSTACLES[o.kind];reserve(o.col,o.row,w);obstacles.push([o.col,o.row,w,1,o.kind]);}
  for(const t of d.turrets){fail(TURRETS.includes(t.kind)&&FIRE.includes(t.fire)&&finite(t.angle,0,360)&&finite(t.rotation,0,360)&&finite(t.range,40,680)&&finite(t.windup,.1,5)&&finite(t.cooldown,.15,10)&&integer(t.count,1,24)&&finite(t.speed,30,500)&&finite(t.spread,0,360)&&finite(t.damage,1,100)&&finite(t.hp,1,5000)&&typeof t.destructible==="boolean","turret settings");reserve(t.col,t.row,1);obstacles.push([t.col,t.row,1,1,"turret_base"]);if(!C.turretModes[t.kind]?.includes(t.fire)||t.destructible!==false)unsupported.push("turret:"+t.kind+"/"+t.fire+(t.destructible?"/destructible":""));}
@@ -140,7 +142,7 @@ function compile(d){
  const turrets=d.turrets.map((t,i)=>({...t,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
  const reward=d.rewards??{clearCoins:C.node(42,...d.id.split("-").map(Number)).coins,reward:"coin",discount:0,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}};
  fail(integer(reward.clearCoins,0,100000)&&["coin","skill","weapon"].includes(reward.reward)&&finite(reward.discount,0,.9)&&(reward.reward!=="coin"||reward.discount===0)&&TYPES.every(k=>integer(reward.killCoins?.[k],0,10000)),"reward settings");
- const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
+ const definition={tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"&&d.tier!==3?{survival:true}:{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
@@ -222,7 +224,7 @@ function reactionAudit(d){
      if(!best||score>best.score)best={x,y,score};}
     g.targetX=best?.x??tx;g.targetY=best?.y??ty;
    }C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(z=>C.blocked(g,z.x,z.y,z.type==="boss"?24:12)))overlap++;
-  }reactive.push({delayTicks:delay,seconds:delay/60,won:g.result==="won"&&g.kills===def.spawns.length&&!g.escaped&&!overlap,hp:g.hp,hits:g.threats.hit,escaped:g.escaped});
+  }reactive.push({delayTicks:delay,seconds:delay/60,won:g.result==="won"&&(def.survival||g.kills===def.spawns.length&&!g.escaped)&&!overlap,hp:g.hp,hits:g.threats.hit,escaped:g.escaped});
  }
  return {projectiles,delays,reactive,unwarned:projectiles.filter(q=>q.warningTick===null).length,scope:"actual route-delay and causal delayed-observation controller; controller knows authored targets; not human reaction statistics"};
 }
@@ -240,7 +242,7 @@ function playtestReview(d,mode,route,stopTick,claimed){
  }
  const result={tick:g.tick,result:g.result??"stopped",hp:g.hp,kills:g.kills,escaped:g.escaped,earned:g.earned,hits:g.threats.hit,zoneHits:g.threats.zoneHits??0};
  const match=!!claimed&&Object.keys(result).every(k=>typeof result[k]==="number"?Number.isFinite(claimed[k])&&Math.abs(result[k]-claimed[k])<1e-7:result[k]===claimed[k]);
- const rewards=def.economy,clear=g.result==="won"&&g.kills===def.spawns.length&&!g.escaped&&!overlap;
+ const rewards=def.economy,clear=g.result==="won"&&(def.survival||g.kills===def.spawns.length&&!g.escaped)&&!overlap;
  return {version:prep.version,fingerprint:prep.fingerprint,id:d.id,mode,build:prep.build,match,result,clear,seconds:g.tick/60,minHpPercent:100*minHp/g.maxHp,movement,overlap,firstDamage,lastDamage,lastKillSeconds:lastKill===null?null:lastKill/60,events,projectileNearMisses:g.trace.filter(x=>x.event!=="hit"&&x.minClearance!==null&&x.minClearance!==undefined&&x.minClearance>=0&&x.minClearance<=20).map(x=>({id:x.id,source:x.source,tick:x.closestTick,clearance:x.minClearance})),draftCoins:clear?g.earned+rewards.clearCoins:Math.floor(g.earned*(prep.state.labEconomy??C.economyPolicy).stage.failedKillPercent/100),scope:"recorded inputs replayed from tick zero by the same core; ratings are supplied by human, no automatic publication or live coins"};
 }
 function pacingRepair(d){
@@ -266,13 +268,13 @@ function pacingRepair(d){
 }
 function experienceAudit(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const proof=proven(d);const minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return experience.audit(d.id,b.definition,proof.state,d.experience,minimum.state);}
 function assess(d){
- const built=compile(d);if(d.combatProfile!=="hybrid-v1")return {id:d.id,passed:false,qualityPassed:false,status:"LEGACY_COMBAT_PROFILE",strictWarnings:["Regenerate with hybrid-v1; legacy drafts remain replayable."]};if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
+ const built=compile(d);if(d.combatProfile!=="hybrid-v2")return {id:d.id,passed:false,qualityPassed:false,status:"LEGACY_COMBAT_PROFILE",strictWarnings:["Regenerate with hybrid-v2; legacy drafts remain replayable."]};if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
  let proof;try{proof=proven(d);}catch(e){return {id:d.id,passed:false,qualityPassed:false,status:"ECONOMY_UNPROVEN",strictWarnings:[e.message]};}
  const v=verifyStage(C,d.id,built.definition,proof.state);
  const answerMatches=d.answerPlan?.method==="route-first"&&JSON.stringify(d.answerPlan.actions.map(a=>[a.tick,a.x,a.y]))===JSON.stringify(d.route.slice(1))&&d.route[0][0]===0&&d.route[0][1]===207&&d.route[0][2]===460;
  const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-"));
  const rate=simple.filter(x=>x.won).length/simple.length;
- const warnings=[...v.warnings];if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
+ const warnings=[...v.warnings];if(!built.definition.spawns.some(e=>e[1]==="clown")||!built.definition.spawns.some(e=>["walker","runner","tank","animal"].includes(e[1]))||!(built.definition.turrets||[]).some(t=>t.speed<=120&&t.count>=3&&t.radius>=4))warnings.push("MIXED_PRESSURE_REQUIRED");if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
  if(!answerMatches)warnings.push("MISSING_OR_CHANGED_PREAUTHORED_PLAN");
  let probability=null;if(v.passed&&answerMatches){probability=curve(d);if(d.criteria.targetEnabled){const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(Math.abs(at.winPercent-d.criteria.targetWin)>d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}}
  if(v.solution?.threats?.zoneHits)warnings.push("ZONE_DAMAGE_ON_ANSWER");
@@ -284,7 +286,7 @@ function assess(d){
  let precise=null;if(v.passed){if(d.route.length>40)warnings.push("PRECISION_ROUTE_TOO_LONG");else{precise=precision.analyze(d.id,built.definition,proof.state,{full:false});warnings.push(...precise.flags);}}
  let growthDetail=null;if(v.passed&&d.route.length<=40){growthDetail=growthPrecision(d);if(growthDetail.flags.length)warnings.push("GROWTH_PRECISION_FAIL");}
  let experienceResult=null;if(v.passed&&d.route.length<=40){experienceResult=experience.audit(d.id,built.definition,proof.state,d.experience,boss.state);warnings.push(...experienceResult.blocking);if(experienceResult.blocking.length)warnings.push("EXPERIENCE_GATE_FAIL");}
- const qualityPassed=v.passed&&!warnings.some(x=>["EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
+ const qualityPassed=v.passed&&!warnings.some(x=>["MIXED_PRESSURE_REQUIRED","EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
  return {...v,qualityPassed,probability,precision:precise,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[6-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
