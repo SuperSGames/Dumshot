@@ -108,7 +108,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.40";
+  const version="0.3.41";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -845,7 +845,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   if(!wardrobePromise)wardrobePromise=Promise.all([
    mainLoadImage("assets/characters/dumshot_outfits6_2x3.png?v="+C.version),
    mainLoadImage("assets/characters/dumshot_arms_gray_v4.png?v="+C.version),
-   Promise.resolve({outfits:[["빨간 재킷",1,"#C34637"],["노란 스카프",1,"#F1B73E"],["갈색 프린지",2,"#A66A44"],["보라 두건",4,"#884B7F"],["검은 재킷",4,"#4D3C3B"],["의무복",1,"#E6D9D0"]].map(([name,armType,sleeveColor],i)=>({id:i+1,name,armType,sleeveColor,bodySourceRect:[(i%3)*256,Math.floor(i/3)*256,256,256],bodyAlphaBounds:[[56,50,203,174],[27,50,203,175],[48,50,203,177],[20,50,197,173],[56,50,199,176],[60,50,208,178]][i]}))})
+   Promise.resolve({outfits:[["빨간 재킷",1,"#C34637"],["노란 스카프",1,"#F1B73E"],["갈색 프린지",2,"#A66A44"],["보라 두건",4,"#884B7F"],["검은 재킷",4,"#4D3C3B"],["의무복",1,"#E6D9D0"]].map(([name,armType,sleeveColor],i)=>({id:i+1,name,armType,sleeveColor,bodySourceRect:[(i%3)*256,Math.floor(i/3)*256,256,256],bodyAlphaBounds:[[58,50,203,174],[7,50,203,175],[45,50,203,177],[16,50,197,173],[50,50,199,176],[56,50,208,178]][i]}))})
   ]).then(([b,a,m])=>{
    if(b.naturalWidth!==768||b.naturalHeight!==512||a.naturalWidth!==1024||a.naturalHeight!==512||!Array.isArray(m.outfits)||m.outfits.length!==6)throw Error("wardrobe dimensions");
    const pieces=m.outfits.map((q,i)=>{
