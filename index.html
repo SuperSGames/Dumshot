@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.40</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.59</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -112,7 +112,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.58";
+  const version="0.3.59";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -589,47 +589,49 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function map(s,rows=10,first=1){return Array.from({length:rows},(_,i)=>{let d=first+i;return lanes(s.seed,d).map(l=>node(s.seed,d,l));});}
   function regionUnlocked(s,chapter,done=new Set(s.cleared)){for(let i=1;i<chapter;i++)if(!done.has((i*10)+"-2"))return false;return true;}
   function frontierRegion(s){let i=1;while(s.cleared.includes((i*10)+"-2"))i++;return i-1;}
-  // Atlas routes use local hex neighbours, not the old row-to-row graph.
-  const atlasDirs=[[0,-1],[-1,0],[-1,1],[0,1],[1,0],[1,-1]];
+  // Compact territories: exactly one representative boss at each center.
+  const atlasDirs=[[0,-1],[-1,0],[-1,1],[0,1],[1,0],[1,-1]],atlasKey=(q,r)=>q+","+r,atlasDistance=(q,r)=>Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r));
   let atlasCache=null;
   function atlasCell(i){
    if(i===0)return {q:0,r:0};const k=Math.ceil((Math.sqrt(12*i+9)-3)/6),first=1+3*k*(k-1),off=((i-first-(k-1))%(6*k)+6*k)%(6*k);
    const side=Math.floor(off/k),t=off%k;let q=k,r=0;for(let j=0;j<side;j++){q+=atlasDirs[j][0]*k;r+=atlasDirs[j][1]*k;}return {q:q+atlasDirs[side][0]*t,r:r+atlasDirs[side][1]*t};
   }
-  function atlasData(seed){
-   if(!atlasCache||atlasCache.seed!==seed)atlasCache={seed,depth:0,items:[],byId:new Map(),byCell:new Map()};return atlasCache;
-  }
-  function atlasGrow(seed,depth=0,count=0){
-   const a=atlasData(seed),key=(q,r)=>q+","+r;
-   while(a.depth<depth||a.items.length<count){
-    const d=++a.depth;
-    for(const lane of lanes(seed,d)){
-     const n=node(seed,d,lane),order=a.items.length,slot=order<6?[1,3,5,2,4,6][order]:order+1,{q,r}=atlasCell(slot),p={n,q,r,slot,order,links:[]};
-     const nearby=atlasDirs.map(([x,y])=>a.byCell.get(key(q+x,r+y))).filter(Boolean);
-     const prev=a.items[order-1],boss=order&&prev.n.checkpoint?prev:null,same=nearby.filter(v=>v.n.chapter===n.chapter);
-     const choices=same.length?same:nearby;
-     const rng=random(seed+d*7133+lane*8191);
-     const link=v=>{if(!v||p.links.includes(v.n.id))return;p.links.push(v.n.id);v.links.push(n.id);};
-     if(d>1){
-      if(boss&&nearby.includes(boss))link(boss);
-      else if(choices.length){const ranked=choices.slice().sort((x,y)=>Math.abs(x.n.depth-d)-Math.abs(y.n.depth-d)||x.links.length-y.links.length||x.order-y.order);link(ranked[0]);}
-      else throw Error("atlas disconnected "+n.id);
-      // Sparse optional alternate paths only between adjacent sites.
-      const extra=same.filter(v=>!p.links.includes(v.n.id)&&v.links.length<4&&v.n.depth!==1);
-      if(extra.length&&rng()<.30)link(extra[Math.floor(rng()*extra.length)]);
-     }
-     a.items.push(p);a.byId.set(n.id,p);a.byCell.set(key(q,r),p);
-    }
+  function atlasData(seed){if(!atlasCache||atlasCache.seed!==seed)atlasCache={seed,depth:0,items:[],byId:new Map(),byCell:new Map(),regions:[],origin:{q:0,r:3}};return atlasCache;}
+  function atlasGrow(seed,depth=0,count=0,regionCount=0){
+   const a=atlasData(seed);
+   while(a.depth<depth||a.items.length<count||a.regions.length<regionCount){
+    const chapter=a.regions.length,center=atlasCell(chapter),next=atlasCell(chapter+1),prev=chapter?atlasCell(chapter-1):null,cq=center.q*7,cr=center.r*7,exit={q:3*(next.q-center.q),r:3*(next.r-center.r)},entry=prev?{q:3*(prev.q-center.q),r:3*(prev.r-center.r)}:null;
+    if(atlasDistance(exit.q,exit.r)!==3||entry&&atlasDistance(entry.q,entry.r)!==3)throw Error("nonlocal gateway");
+    const normal=[],first=chapter*10+1;for(let d=first;d<first+9;d++)for(const lane of lanes(seed,d))normal.push(node(seed,d,lane));
+    const boss=node(seed,first+9,2),rng=random(seed+chapter*39133+1921),slots=[],used=new Set(["0,0"]);
+    if(!chapter)used.add("0,3");
+    const put=p=>{const k=atlasKey(p.q,p.r);if(!used.has(k)){used.add(k);slots.push(p);}};
+    if(!chapter){put({q:0,r:2});put({q:-1,r:3});put({q:1,r:2});}else put(entry);
+    put(exit);
+    for(const g of [entry,exit].filter(Boolean)){put({q:g.q*2/3,r:g.r*2/3});put({q:g.q/3,r:g.r/3});}
+    // Fill the inner territory first, then its irregular outer rim.
+    const candidates=[];for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(atlasDistance(q,r)<=3&&!used.has(atlasKey(q,r)))candidates.push({q,r,rank:atlasDistance(q,r)*10+rng()});
+    candidates.sort((x,y)=>x.rank-y.rank);for(const p of candidates)if(slots.length<normal.length)put(p);
+    if(slots.length!==normal.length)throw Error("region capacity");
+    const records=normal.map((n,i)=>({n,q:cq+slots[i].q,r:cr+slots[i].r,order:a.items.length+i,links:[]}));
+    const bp={n:boss,q:cq,r:cr,order:a.items.length+normal.length,links:[]};records.push(bp);
+    const local=new Map(records.map(p=>[atlasKey(p.q,p.r),p])),link=(p,q)=>{if(!p.links.includes(q.n.id)){p.links.push(q.n.id);q.links.push(p.n.id);}};
+    const candidatesEdges=[];for(const p of records)for(const [dq,dr] of atlasDirs){const q=local.get(atlasKey(p.q+dq,p.r+dr));if(q&&p.order<q.order)candidatesEdges.push({p,q,rank:(p===bp||q===bp?100:0)+rng()});}
+    candidatesEdges.sort((x,y)=>x.rank-y.rank);
+    const parents=new Map(records.map(p=>[p.n.id,p.n.id]));
+    const find=id=>{while(parents.get(id)!==id){parents.set(id,parents.get(parents.get(id)));id=parents.get(id);}return id;};
+    for(const {p,q} of candidatesEdges){const x=find(p.n.id),y=find(q.n.id);if(x!==y){parents.set(x,y);link(p,q);}}
+    if(records.some(p=>find(p.n.id)!==find(bp.n.id)))throw Error("disconnected territory "+chapter);
+    for(const {p,q} of candidatesEdges)if(p!==bp&&q!==bp&&p.links.length<3&&q.links.length<3&&!p.links.includes(q.n.id)&&rng()<.13)link(p,q);
+    const outgoing=local.get(atlasKey(cq+exit.q,cr+exit.r)),incoming=entry&&local.get(atlasKey(cq+entry.q,cr+entry.r));
+    if(chapter){const last=a.regions[chapter-1];if(!incoming||!last.outgoing||atlasDistance(incoming.q-last.outgoing.q,incoming.r-last.outgoing.r)!==1)throw Error("invalid territory bridge");link(last.outgoing,incoming);}
+    for(const p of records){const k=atlasKey(p.q,p.r);if(a.byCell.has(k))throw Error("territory overlap");a.items.push(p);a.byId.set(p.n.id,p);a.byCell.set(k,p);}
+    a.regions.push({chapter,q:cq,r:cr,name:boss.region,boss:bp,records,outgoing,incoming});a.depth=first+9;
    }
    return a;
   }
   function atlasRecord(seed,n){return atlasGrow(seed,n.depth).byId.get(n.id);}
-  function atlasAdjacent(seed,n){
-   const p=atlasRecord(seed,n);if(!p)return [];
-   const ring=Math.max(Math.abs(p.q),Math.abs(p.r),Math.abs(p.q+p.r))+1;
-   atlasGrow(seed,0,3*ring*(ring+1));
-   return p.links.slice();
-  }
+  function atlasAdjacent(seed,n){const p=atlasRecord(seed,n);if(!p)return [];atlasGrow(seed,0,0,n.chapter+1);return p.links.slice();}
   function status(s,n,done=new Set(s.cleared)){if(!n||!Number.isSafeInteger(n.depth)||n.depth<1||!lanes(s.seed,n.depth).includes(n.lane)||n.id!==n.depth+"-"+n.lane)return "locked";if(done.has(n.id))return "cleared";if(!certified.has(n.id))return "locked";if(regionUnlocked(s,n.chapter,done)&&(n.depth===1||atlasAdjacent(s.seed,n).some(id=>done.has(id))))return "open";return "locked";}
   const selectable=(s,n)=>status(s,n)==="open";
   function stageReward(s,n){const replay=s.cleared.includes(n.id);return {coins:replay?0:(stageData[n.id]?.economy?.clearCoins??defaultStageCoins(n.depth,n.tier,n.checkpoint,rules(s))),replay,discount:replay||n.reward==="coin"?null:{kind:n.reward,amount:n.discount}};}
@@ -1008,17 +1010,17 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  }
  function atlasVisible(seed,camera,margin=145){
   const left=camera.x-MAP_W/2-margin,right=camera.x+MAP_W/2+margin,top=camera.y-MAP_H/2-margin,bottom=camera.y+MAP_H/2+margin;
-  const r0=Math.floor(top/(RADIAL_STEP*HEX_Y)),r1=Math.ceil(bottom/(RADIAL_STEP*HEX_Y));let ring=1;
-  const cells=[];
+  const r0=Math.floor(top/(RADIAL_STEP*HEX_Y)),r1=Math.ceil(bottom/(RADIAL_STEP*HEX_Y));let ring=0;const cells=[];
   for(let r=r0;r<=r1;r++){const q0=Math.floor(left/RADIAL_STEP-r/2),q1=Math.ceil(right/RADIAL_STEP-r/2);for(let q=q0;q<=q1;q++){cells.push(q+","+r);ring=Math.max(ring,Math.abs(q),Math.abs(r),Math.abs(q+r));}}
-  const a=C.atlasGrow(seed,0,3*(ring+1)*(ring+2));return {a,records:cells.map(k=>a.byCell.get(k)).filter(Boolean)};
+  const k=Math.ceil((ring+3)/7),a=C.atlasGrow(seed,0,0,1+3*k*(k+1));
+  const records=cells.map(key=>a.byCell.get(key)).filter(Boolean),regions=[...new Set(records.map(p=>p.n.chapter-1))].map(i=>a.regions[i]);return {a,records,regions};
  }
  function stageMapIcon(cell,size,extra=""){
   // Square crop includes all nontransparent source pixels plus breathing room.
   const crop=cell<6?200:cell===7?146:122,offset=(256-crop)/2,k=size/crop,x=-((cell%3)*256+offset)*k,y=-(Math.floor(cell/3)*256+offset)*k;
   return '<span aria-hidden="true" class="stageIcon '+extra+'" style="width:'+size+'px;height:'+size+'px;background-size:'+(768*k)+'px '+(768*k)+'px;background-position:'+x+'px '+y+'px"></span>';
  }
- function stageNodeArt(n,state){const size=n.checkpoint?69:[0,43,53,64][n.tier],cell=state==="cleared"?1:n.checkpoint?5:state==="locked"?0:n.reward==="weapon"?2:n.reward==="skill"?3:4;return '<span class="nodeArt" style="width:'+size+'px;height:'+size+'px">'+stageMapIcon(cell,size)+stageMapIcon(6,30,"nodePointer")+'</span>';}
+ function stageNodeArt(n,state){const size=n.checkpoint?78:[0,43,53,64][n.tier],cell=n.checkpoint?5:state==="cleared"?1:state==="locked"?0:n.reward==="weapon"?2:n.reward==="skill"?3:4;return '<span class="nodeArt" style="width:'+size+'px;height:'+size+'px">'+stageMapIcon(cell,size)+(n.checkpoint&&state==="cleared"?stageMapIcon(1,25,"nodeBadge"):"")+stageMapIcon(6,30,"nodePointer")+'</span>';}
 
  function map(){
   const done=new Set(s.cleared),statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"},visible=new Map();
@@ -1031,7 +1033,13 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function setRegion(n){const chapter=n.chapter-1;if(mapPage===chapter&&region.textContent)return;mapPage=chapter;region.textContent=n.region;const small=document.createElement("small");small.textContent="지역 "+(chapter+1)+" · "+(chapter*10+1)+"~"+((chapter+1)*10)+"단계";region.appendChild(small);}
   function render(){
    if(!root.isConnected)return;
-   const {a,records}=atlasVisible(s.seed,camera),ctx=canvas.getContext("2d");ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,MAP_W,MAP_H);ctx.lineCap="round";
+   const {a,records,regions}=atlasVisible(s.seed,camera),ctx=canvas.getContext("2d");ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,MAP_W,MAP_H);ctx.lineCap="round";
+   for(const zone of regions){
+    const center=screenPos({x:(zone.q+zone.r/2)*RADIAL_STEP,y:zone.r*RADIAL_STEP*HEX_Y}),verts=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+    ctx.beginPath();for(let i=0;i<verts.length;i++){const [q,r]=verts[i],x=center.x+(q+r/2)*RADIAL_STEP*3.47,y=center.y+r*RADIAL_STEP*HEX_Y*3.47;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.closePath();
+    ctx.fillStyle=zone.chapter%2?"rgba(113,83,43,.045)":"rgba(160,110,44,.045)";ctx.fill();ctx.strokeStyle="rgba(112,75,39,.38)";ctx.lineWidth=1.7;ctx.setLineDash([8,6]);ctx.stroke();ctx.setLineDash([]);
+    ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.fillStyle="#77522f";ctx.fillText("지역 "+(zone.chapter+1)+" · "+zone.name,center.x,center.y-RADIAL_STEP*HEX_Y*3.35-7);
+   }
    const keep=new Set(),edges=new Set();let closest=Infinity,nearest=records[0]?.n||C.map(s,1,1)[0][0];
    function line(p,q,from,to){
     const x=screenPos(p),y=screenPos(q),active=selected&&(selected.id===from?.id||selected.id===to.id),cleared=from&&done.has(from.id)&&done.has(to.id),reachable=!from||done.has(from.id)||done.has(to.id);
@@ -1040,7 +1048,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    for(const p of records){
     const n=p.n,pos=position(p),screenP=screenPos(pos),distance=Math.hypot(pos.x-camera.x,pos.y-camera.y);
     if(distance<closest){closest=distance;nearest=n;}
-    if(n.depth===1)line({x:0,y:0},pos,null,n);
+    if(n.depth===1)line({x:(a.origin.q+a.origin.r/2)*RADIAL_STEP,y:a.origin.r*RADIAL_STEP*HEX_Y},pos,null,n);
     for(const id of p.links){const q=a.byId.get(id);if(!q)continue;const key=[n.id,id].sort().join("|");if(edges.has(key))continue;edges.add(key);line(pos,position(q),n,q.n);}
     if(screenP.x< -45||screenP.x>MAP_W+45||screenP.y< -50||screenP.y>MAP_H+50)continue;
     keep.add(n.id);let item=visible.get(n.id),state=C.status(s,n,done);
@@ -1048,11 +1056,11 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     const on=selected?.id===n.id;item.button.className="stageNode "+state+(on?" chosen":"");item.button.style.left=(screenP.x-39)+"px";item.button.style.top=(screenP.y-36)+"px";item.button.setAttribute("aria-pressed",String(on));
    }
    for(const [id,item] of visible)if(!keep.has(id)){item.button.remove();visible.delete(id);}
-   ctx.setLineDash([]);const o=screenPos({x:0,y:0});origin.style.left=(o.x-38)+"px";origin.style.top=(o.y-10)+"px";origin.hidden=o.x< -80||o.x>MAP_W+80||o.y< -40||o.y>MAP_H+40;
+   ctx.setLineDash([]);const o=screenPos({x:(a.origin.q+a.origin.r/2)*RADIAL_STEP,y:a.origin.r*RADIAL_STEP*HEX_Y});origin.style.left=(o.x-38)+"px";origin.style.top=(o.y-10)+"px";origin.hidden=o.x< -80||o.x>MAP_W+80||o.y< -40||o.y>MAP_H+40;
    setRegion(nearest);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render();});}
-  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){camera=position(p);render();select(n);return;}}camera={x:0,y:0};render();}
+  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){camera=position(p);render();select(n);return;}}const a=C.atlasGrow(s.seed,10);camera={x:(a.origin.q+a.origin.r/2)*RADIAL_STEP,y:(a.origin.r-1.3)*RADIAL_STEP*HEX_Y};render();}
   function select(n){
    if(!n)return;selected=n;const state=C.status(s,n,done),data=C.stageData[n.id],r=C.stageReward(s,n),difficulty=["","쉬움","보통","위험"][n.tier];
    render();
