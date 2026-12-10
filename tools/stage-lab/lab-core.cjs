@@ -87,9 +87,9 @@ function newDraft(input={}){
  d.waves.sort((a,b)=>a.tick-b.tick);
  if(input.turretEnabled!==false){
   const col=d.attempt%2?5:0,row=-9,angle=90;
-  d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:6+d.difficulty,hp:100,destructible:false,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
+  d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:12+d.difficulty,hp:100,destructible:false,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
   const count=Number(input.turretCount??2);fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
-  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5-col:col,row:i===1?-13:-16,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:2.1,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
+  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5-col:col,row:i===1?-13:-16,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:1.8,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
   d.criteria.requireProjectileContrast=true;
  }
  d.notes="Hybrid v2: pursuit zombies, ranged support and slow multi-shot ground turrets in the same waves; survival for regular stages, boss kill for boss stages. Idle and simple-path clears are rejected.";
@@ -306,7 +306,7 @@ function search(input,attempts=3){
   history.push({attempt:d.attempt,difficulty,reason,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});
   if(!best||better(v,best.report))best={draft:d,report:v};
   if(v.qualityPassed)break;
-  if(!v.passed){difficulty=Math.max(1,difficulty-1);reason="preserve answer; reduce pressure and change layout";}
+  if(!v.passed){if(v.idleClear){difficulty=Math.min(10,difficulty+1);reason="idle clear: increase pressure and change layout";}else{reason="preserve answer; change layout before reducing pressure";if(i%2===1)difficulty=Math.max(1,difficulty-1);}}
   else if(v.strictWarnings.includes("PROBABILITY_TARGET_MISS")){const actual=v.probability.points.find(p=>p.executionPercent===d.criteria.targetExecution).winPercent;difficulty=Math.max(1,Math.min(10,difficulty+(actual>d.criteria.targetWin?1:-1)));reason="adjust threat pressure toward probability target; preserve answer";}
   else{difficulty=Math.min(10,difficulty+1);reason="too many simple clears: raise pressure and change layout; preserve answer";}
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
