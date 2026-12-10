@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.76</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.77</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -76,12 +76,12 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .rasterButton{border:0;color:#fff5df;background-color:transparent;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;text-shadow:1px 2px 2px #211816}
 .stageMap .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}
 .stageMap .rasterButton:disabled{opacity:.5;cursor:default}
-.stageMap .mapViewport{position:absolute;left:0;right:0;top:70px;height:618px;overflow:hidden;touch-action:none;overscroll-behavior:contain;user-select:none;cursor:grab}.stageMap .mapViewport.panning{cursor:grabbing}
+.stageMap .mapViewport{position:absolute;left:0;right:0;top:70px;height:720px;overflow:hidden;touch-action:none;overscroll-behavior:contain;user-select:none;cursor:grab}.stageMap .mapViewport.panning{cursor:grabbing}
 .stageMap .mapViewport::-webkit-scrollbar{display:none}
 .stageMap .mapGraph{position:absolute;inset:0;overflow:hidden;touch-action:none}.stageMap .mapOrigin{position:absolute;width:76px;text-align:center;font-size:18px;color:#fff3db;pointer-events:none}
-.stageMap .mapLinks{position:absolute;left:0;top:0;width:414px;height:618px;pointer-events:none;background:transparent;touch-action:none}
+.stageMap .mapLinks{position:absolute;left:0;top:0;width:414px;height:720px;pointer-events:none;background:transparent;touch-action:none}
 .stageMap .stageNode{position:absolute;width:78px;height:86px;border:0;background:transparent;color:#51351d;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px #f0d49a;touch-action:none}
-.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=0.3.76");background-repeat:no-repeat;vertical-align:middle}
+.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=0.3.77");background-repeat:no-repeat;vertical-align:middle}
 .stageMap .stageNode .nodeArt{position:relative;flex:none}
 .stageMap .stageNode .nodePointer{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px #42280e)}
 .stageMap .stageNode.chosen .nodePointer{display:block}
@@ -92,11 +92,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .stageNode.open .nodeArt{filter:drop-shadow(0 0 5px #fff1a7)}
 .stageMap .stageNode.chosen .nodeArt{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #bd6c22)}
 .stageMap .stageNode.chosen .nodeLabel{color:#8c3818;text-decoration:underline}
-.stageMap .mapInfo{position:absolute;left:16px;right:16px;top:695px;height:126px;overflow:auto;font-size:19px;line-height:1.15;text-align:left}
-.stageMap .mapInfo h2{font-size:25px;line-height:1.1;margin:0 0 4px}
-.stageMap .mapInfo p{margin:3px 0}
-.stageMap .mapInfo .mapReward{display:flex;align-items:center;gap:4px;font-size:21px}
-.stageMap .mapInfo .mapStatus{font-size:17px}
+.stageMap .mapInfo{position:absolute;left:12px;right:12px;top:792px;height:30px;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;white-space:nowrap;font-size:18px;line-height:1;text-align:center}
+.stageMap .mapInfo .mapReward{display:inline-flex;align-items:center;gap:4px;flex:none}
 .stageMap #enter{position:absolute;left:79px;top:823px;width:256px;height:62px;font-size:29px;line-height:1}
 .stageMap .mapVersion{position:absolute;right:8px;bottom:3px;font-size:12px}
 
@@ -131,7 +128,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.76";
+  const version="0.3.77";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -1088,7 +1085,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  }
 
 
- const RADIAL_STEP=105,MAP_W=414,MAP_H=618,HEX_Y=Math.sqrt(3)/2;
+ const RADIAL_STEP=105,MAP_W=414,MAP_H=720,HEX_Y=Math.sqrt(3)/2;
  function outlineText(ctx,text,x,y,size){ctx.strokeStyle="#201810";ctx.lineWidth=size*.3;ctx.lineJoin="round";ctx.strokeText(text,x,y);ctx.fillText(text,x,y);}
  function atlasPosition(p,seed){
   const j=p.n.depth===1?0:Math.sin(p.n.depth*12.9898+p.n.lane*78.233+(seed%997))*6;
@@ -1111,7 +1108,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function map(){
   const done=new Set(s.cleared),statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"},visible=new Map();
   let art=null,pan=null,frame=0,skipClickUntil=0,camera={x:0,y:0};
-  app.innerHTML='<main class="stageMap" aria-label="스테이지 선택"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+stageMapIcon(7,58)+'</button><div class="mapTitle" id="mapRegion"></div><div class="mapCoin" aria-label="보유 코인">'+stageMapIcon(8,46)+s.coins.toLocaleString("ko-KR")+'</div></div><div class="mapViewport" id="mapScroll" aria-label="사방으로 펼쳐지는 스테이지 지도"><div class="mapGraph" id="mapGraph"><canvas class="mapLinks" id="mapLinks" width="828" height="1236" aria-hidden="true"></canvas><div class="mapOrigin" id="mapOrigin">시작</div></div></div><button id="progressMap" class="rasterButton" data-art="endless">현재 진행</button><section id="detail" class="mapInfo" aria-live="polite"><h2>스테이지 선택</h2><p>사방으로 지도를 이동할 수 있습니다.</p><p>스테이지를 선택하세요.</p></section><button id="enter" class="rasterButton" data-art="stage" disabled>입장</button><small class="mapVersion">v'+C.version+'</small></main>';
+  app.innerHTML='<main class="stageMap" aria-label="스테이지 선택"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+stageMapIcon(7,58)+'</button><div class="mapTitle" id="mapRegion"></div><div class="mapCoin" aria-label="보유 코인">'+stageMapIcon(8,46)+s.coins.toLocaleString("ko-KR")+'</div></div><div class="mapViewport" id="mapScroll" aria-label="사방으로 펼쳐지는 스테이지 지도"><div class="mapGraph" id="mapGraph"><canvas class="mapLinks" id="mapLinks" width="828" height="1440" aria-hidden="true"></canvas><div class="mapOrigin" id="mapOrigin">시작</div></div></div><button id="progressMap" class="rasterButton" data-art="endless">현재 진행</button><section id="detail" class="mapInfo" aria-live="polite"></section><button id="enter" class="rasterButton" data-art="stage" disabled>입장</button><small class="mapVersion">v'+C.version+'</small></main>';
   const root=app.querySelector(".stageMap"),viewport=$("mapScroll"),graphRoot=$("mapGraph"),region=$("mapRegion"),canvas=$("mapLinks"),origin=$("mapOrigin");
   selected=null;
   function position(p){return atlasPosition(p,s.seed);}
@@ -1158,11 +1155,9 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render();});}
   function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){camera=position(p);render();select(p.n);return;}}const a=C.atlasGrow(s.seed,10);camera={x:0,y:0};render();}
   function select(n){
-   if(!n)return;n=C.atlasRecord(s.seed,n)?.n||n;selected=n;const state=C.status(s,n,done),data=C.stageData[n.id],r=C.stageReward(s,n),difficulty=n.gate?"관문 · 난이도 "+n.gateDifficulty:["","쉬움","보통","위험"][n.tier];
+   if(!n)return;n=C.atlasRecord(s.seed,n)?.n||n;selected=n;const state=C.status(s,n,done),r=C.stageReward(s,n);
    render();
-   const hazards=(data?((data.turrets?.length||0)+" 포탑 / "+(data.obstacles?.filter(o=>o[4]!=="turret_base").length||0)+" 장애물"):"전투 데이터 미확정")+(n.gate?" · 클리어 시 인접 지역 개방":"");
-   const enemies=n.types.map(enemyName).join(" · ");
-   $("detail").innerHTML='<h2>'+n.displayId+' · '+(n.checkpoint?"지역 보스":difficulty)+' · '+n.duration+'초</h2><p>출현: '+enemies+'</p><p>'+hazards+'</p><div class="mapReward">'+stageMapIcon(8,32)+' '+(r.replay?"보상 수령 완료":r.coins+' 코인')+(r.discount?' · '+(r.discount.kind==="skill"?"스킬":"무기")+' '+Math.round(r.discount.amount*100)+'% 할인':"")+'</div><p class="mapStatus">'+(state==="open"?"입장 가능":state==="cleared"?"공략 완료 · 재입장 불가":data?(C.regionUnlocked(s,n.chapter,done)?"연결된 스테이지 클리어 필요":"인접 지역 관문 클리어 필요"):"미개방 · 제작/검증 대기")+'</p>';
+   $("detail").innerHTML='<span>'+n.displayId+'</span>'+(r.replay?'<span>완료</span>':'<span class="mapReward">'+stageMapIcon(8,24)+r.coins+'</span>'+(r.discount?'<span class="mapReward">'+stageMapIcon(r.discount.kind==="weapon"?2:3,24)+Math.round(r.discount.amount*100)+'% 할인</span>':''));
    const enter=$("enter");enter.disabled=state!=="open";enter.textContent=state==="open"?"입장":state==="cleared"?"공략 완료":"미개방";enter.dataset.art=state==="open"?"stage":"neutral";if(art)applyMainArt(root,art);
   }
 
