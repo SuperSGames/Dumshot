@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "file": "dumshot_icons_2x3_final.png",
+  "width": 768,
+  "height": 512,
+  "rows": 2,
+  "columns": 3,
+  "cell": 256,
+  "transparentBorder": 2,
+  "icons": {
+    "character": [
+      0,
+      0
+    ],
+    "money": [
+      1,
+      0
+    ],
+    "armory": [
+      2,
+      0
+    ],
+    "shop": [
+      0,
+      1
+    ],
+    "reward": [
+      1,
+      1
+    ]
+  },
+  "empty": [
+    [
+      2,
+      1
+    ]
+  ],
+  "approvedGitBlobSha": "76bce52a9e0692c6139ee0167c317c7b87361b0e"
+}
