@@ -6,7 +6,7 @@ const catalog=()=>Object.fromEntries(["TYPES","FORMATIONS","MOTIONS","TURRETS","
 function list(){if(!fs.existsSync(draftDir))return [];return fs.readdirSync(draftDir).filter(n=>/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.json$/.test(n)).sort();}
 function fileName(n){if(typeof n!=="string"||!/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.json$/.test(n))throw Error("invalid draft filename");return path.join(draftDir,n);}
 function read(n){return JSON.parse(fs.readFileSync(fileName(n),"utf8"));}
-function save(d){L.compile(d);if(!Number.isInteger(d.revision)||d.revision<1||d.revision>9999)throw Error("invalid revision");fs.mkdirSync(draftDir,{recursive:true});const n=d.id+"-r"+d.revision+".json";fs.writeFileSync(fileName(n),JSON.stringify(d,null,2)+"\n",{flag:"wx"});return {name:n};}
+function save(d){const q=L.mandatoryGate(d);if(!q.passed)throw Error("필수 검증 탈락: "+q.flags.join(", "));if(!Number.isInteger(d.revision)||d.revision<1||d.revision>9999)throw Error("invalid revision");fs.mkdirSync(draftDir,{recursive:true});const n=d.id+"-r"+d.revision+".json";fs.writeFileSync(fileName(n),JSON.stringify(d,null,2)+"\n",{flag:"wx"});return {name:n};}
 function duplicates(d){const s=L.signature(d),out=[];for(const n of list()){try{const other=read(n);if(other.id!==d.id&&L.signature(other)===s)out.push(n);}catch{}}return out;}
 const policyFile=path.join(draftDir,"economy-policy.json");
 function getPolicy(){return fs.existsSync(policyFile)?L.policyPreview(JSON.parse(fs.readFileSync(policyFile,"utf8"))).policy:L.growthCatalog().policy;}

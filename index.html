@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.06</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.07</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.06";
+  const version="4.07";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -1000,7 +1000,33 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);g.hp-=b.damage*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
     b.x=nx;b.y=ny;b.life-=dt;delete b.prevX;delete b.prevY;if(b.life<=0)endHostile(g,b,"expired");else if(b.x<-48||b.x>462||b.y<-48||b.y>728)endHostile(g,b,"offscreen");
   }
-  function moveEnemy(g,e,x,y,dt){let d=Math.hypot(x,y)||1,m=e.speed*dt,r=e.type==="boss"?24:12;let ox=e.x,oy=e.y;moveBody(g,e,e.x+x/d*m,e.y+y/d*m,r);if(Math.hypot(e.x-ox,e.y-oy)<m*.15){for(const sign of [1,-1]){moveBody(g,e,e.x-y/d*m*sign,e.y+x/d*m*sign,r);if(Math.hypot(e.x-ox,e.y-oy)>m*.15)break;}}}
+  function enemyDetour(g,e,r){
+    // Visibility graph of inflated obstacle corners. Every edge is collision-tested.
+    const nodes=[[e.x,e.y],[g.x,g.y]],seen=new Set(),margin=r+2;
+    for(const o of g.obstacles){const q=obstacleRect(g,o);if(q.y+q.h<-45||q.y>725)continue;
+      for(const x of [q.x-margin,q.x+q.w+margin])for(const y of [q.y-margin,q.y+q.h+margin]){
+        if(x<-22||x>436||y<-22||y>702||blocked(g,x,y,r))continue;
+        const k=x+":"+y;if(!seen.has(k)){seen.add(k);nodes.push([x,y]);}
+      }
+    }
+    const n=nodes.length,dist=Array(n).fill(Infinity),prev=Array(n).fill(-1),done=Array(n).fill(false);dist[0]=0;
+    for(let k=0;k<n;k++){let u=-1;for(let j=0;j<n;j++)if(!done[j]&&(u<0||dist[j]<dist[u]))u=j;
+      if(u<0||!Number.isFinite(dist[u])||u===1)break;done[u]=true;
+      for(let j=1;j<n;j++){if(done[j]||j===u)continue;const a=nodes[u],b=nodes[j],cost=dist[u]+Math.hypot(b[0]-a[0],b[1]-a[1]);if(cost>=dist[j])continue;
+        if(wallHit(g,a[0],a[1],b[0],b[1],r)!==Infinity)continue;dist[j]=cost;prev[j]=u;}
+    }
+    if(!Number.isFinite(dist[1]))return [];
+    const route=[];for(let j=1;j>0;j=prev[j]){route.unshift(nodes[j]);if(prev[j]<0)return [];}return route;
+  }
+  function moveEnemy(g,e,x,y,dt){
+    const m=e.speed*dt,r=e.type==="boss"?24:12,dist=Math.hypot(x,y)||1;
+    if((e.navCheck??0)<=g.tick){e.navCheck=g.tick+24+(e.bornTick%11);const direct=wallHit(g,e.x,e.y,g.x,g.y,r)===Infinity;
+      e.navRoute=direct?[]:enemyDetour(g,e,r);}
+    let tx=g.x,ty=g.y;if(e.navRoute?.length){while(e.navRoute.length&&Math.hypot(e.navRoute[0][0]-e.x,e.navRoute[0][1]-e.y)<Math.max(2,m))e.navRoute.shift();if(e.navRoute.length)[tx,ty]=e.navRoute[0];}
+    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy)||1,ox=e.x,oy=e.y;
+    moveBody(g,e,e.x+dx/d*Math.min(m,d),e.y+dy/d*Math.min(m,d),r);
+    if(Math.hypot(e.x-ox,e.y-oy)<m*.15){e.navCheck=Math.min(e.navCheck,g.tick+6);for(const sign of [1,-1]){moveBody(g,e,e.x-dy/d*m*sign,e.y+dx/d*m*sign,r);if(Math.hypot(e.x-ox,e.y-oy)>m*.15)break;}}
+  }
 
   const hand=()=>({owned:{pistol:1},equipped:"pistol"});
   const blank=()=>({coins:0,skills:{},hands:[hand(),hand()],depth:0,lane:2,seed:Math.floor(Math.random()*2147483647),cleared:[],best:0,endless:endlessBlank(),discount:null,shop:null,lastStage:null,mapVersion:3});
