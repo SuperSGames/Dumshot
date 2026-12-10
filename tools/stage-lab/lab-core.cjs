@@ -20,7 +20,7 @@ const FIRE=["aimed","fan","radial","spiral","cross","sweep","burst","homing","co
 const THEMES=["dirt","grass","stone","brick","asphalt"];
 const PATTERNS=["crossfire","corridor","ambush","mixed","pincer","rear","escort","blockade","gauntlet","boss"];
 const OBSTACLES={spiked_barricade:1,concrete_barrier:1,barrel:1,crate:1,rock:1,medical_cart:1,road_barrier:1,sandbags:1,generator:1,wrecked_car:2,broken_wall:2,concrete_barrier_wide:2,barrel_group:2,crate_wide:2,sandbags_wide:2};
-const LIMITS={depth:1000,seconds:90,enemies:240,waves:36,obstacles:64,turrets:20,route:400,searchAttempts:8};
+const LIMITS={depth:1000,seconds:90,enemies:240,waves:36,obstacles:64,turrets:20,route:400,searchAttempts:100};
 const fail=(b,m)=>{if(!b)throw Error(m)};
 const finite=(v,a,b)=>typeof v==="number"&&Number.isFinite(v)&&v>=a&&v<=b;
 const integer=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
@@ -381,7 +381,7 @@ function regionalGrowth(){
  return require("./regional-growth.cjs").factory(C,economy,compile,idleDeathTest,combatRhythm,readDrafts);
 }
 function regionalGrowthAudit(d){readRequiredRules();const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return regionalGrowth().audit(d,b.definition);}
-function mandatoryGate(d,built=compile(d),primary=proven(d)){
+function mandatoryGate(d,built=compile(d),primary=proven(d),session=null){
  readRequiredRules();fail(!built.unsupported.length,"unsupported combat");
  const minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");
  const same=JSON.stringify(primary.build)===JSON.stringify(minimum.build);
@@ -389,7 +389,7 @@ function mandatoryGate(d,built=compile(d),primary=proven(d)){
  const flags=[...new Set([a.reason,b.reason].filter(Boolean))];
  if(flags.length)return {passed:false,primary:a,minimum:b,flags};
  const rhythm=combatRhythm(d,built.definition,primary.state),low=same?rhythm:combatRhythm(d,built.definition,minimum.state);
- const basicFlags=[...new Set([...rhythm.flags,...low.flags])];if(basicFlags.length)return {passed:false,primary:a,minimum:b,rhythm,minimumRhythm:low,flags:basicFlags};const growth=regionalGrowth().audit(d,built.definition);return {passed:growth.passed,primary:a,minimum:b,rhythm,minimumRhythm:low,growth,flags:growth.flags};
+ const basicFlags=[...new Set([...rhythm.flags,...low.flags])];if(basicFlags.length)return {passed:false,primary:a,minimum:b,rhythm,minimumRhythm:low,flags:basicFlags};const growth=(session??regionalGrowth()).audit(d,built.definition,{fast:!!session});return {passed:growth.passed,primary:a,minimum:b,rhythm,minimumRhythm:low,growth,flags:growth.flags};
 }
 function newDraft(input={}){
  const d=draftCandidate(input),q=mandatoryGate(d);fail(q.passed,"필수 검증 탈락: "+q.flags.join(", "));return d;
@@ -409,11 +409,11 @@ function combatRhythm(d,definition,state,options={}){
  if(!options.growth&&intro&&launchesAfter<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(!options.growth&&d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
  return {passed:!flags.length,flags,stuck,result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60};
 }
-function assess(d){
+function assess(d,session=null){
  readRequiredRules();const built=compile(d);if(d.combatProfile!=="hybrid-v2")return {id:d.id,passed:false,qualityPassed:false,status:"LEGACY_COMBAT_PROFILE",strictWarnings:["Regenerate with hybrid-v2; legacy drafts remain replayable."]};if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
  let proof;try{proof=proven(d);}catch(e){return {id:d.id,passed:false,qualityPassed:false,status:"ECONOMY_UNPROVEN",strictWarnings:[e.message]};}
- const required=mandatoryGate(d,built,proof);if(!required.passed)return {id:d.id,passed:false,qualityPassed:false,status:"MANDATORY_GATE_FAILED",required,idleClear:required.flags.includes("IDLE_CLEAR"),strictWarnings:required.flags};
  const terrain=terrainQuality(d.id,d.duration,C.background.forDraft(d)),density=densityQuality(d,built.definition);if(!terrain.passed||!density.passed)return {id:d.id,passed:false,qualityPassed:false,status:"LAYOUT_QUALITY_FAILED",strictWarnings:[...terrain.flags,...density.flags],terrain,density};
+ const required=mandatoryGate(d,built,proof,session);if(!required.passed)return {id:d.id,passed:false,qualityPassed:false,status:"MANDATORY_GATE_FAILED",required,idleClear:required.flags.includes("IDLE_CLEAR"),strictWarnings:required.flags};
  const rhythm=required.rhythm;
  const v=verifyStage(C,d.id,built.definition,proof.state);
  const answerMatches=d.answerPlan?.method==="route-first"&&JSON.stringify(d.answerPlan.actions.map(a=>[a.tick,a.x,a.y]))===JSON.stringify(d.route.slice(1))&&d.route[0][0]===0&&d.route[0][1]===207&&d.route[0][2]===460;
@@ -443,11 +443,11 @@ function replay(d,route,mode="primary"){
  return {result:g.result||"timeout",frames,trace:g.trace,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
 }
 function search(input,attempts=3){
- fail(integer(attempts,1,8),"attempts 1..8");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial";
+ fail(integer(attempts,1,100),"attempts 1..100");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial";const session=regionalGrowth();
  const compare=v=>[Number(!!v.qualityPassed),Number(!!v.passed),-(v.simpleWinRate??1),v.solution?.minHp??0];
  const better=(a,b)=>{const aa=compare(a),bb=compare(b);for(let i=0;i<aa.length;i++)if(aa[i]!==bb[i])return aa[i]>bb[i];return false;};
  for(let i=0;i<attempts;i++){try{
-  const d=draftCandidate({...input,difficulty,attempt:Number(input.attempt||0)+i});const v=assess(d);
+  const variant=Number(input.attempt||0)+i;const d=draftCandidate({...input,difficulty,seed:(Number(input.seed??271828)+Math.floor(variant/100)*65537)%2147483648,attempt:variant%100});const v=assess(d,session);
   history.push({attempt:d.attempt,difficulty,reason,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});
   if(v.qualityPassed&&(!best||better(v,best.report)))best={draft:d,report:v};
   if(v.qualityPassed)break;
@@ -456,7 +456,7 @@ function search(input,attempts=3){
   else if(v.strictWarnings.includes("PROBABILITY_TARGET_MISS")){const actual=v.probability.points.find(p=>p.executionPercent===d.criteria.targetExecution).winPercent;difficulty=Math.max(1,Math.min(10,difficulty+(actual>d.criteria.targetWin?1:-1)));reason="adjust threat pressure toward probability target; preserve answer";}
   else{difficulty=Math.min(10,difficulty+1);reason="too many simple clears: raise pressure and change layout; preserve answer";}
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
- return {best,history};
+ return {best,history,cache:session.stats()};
 }
 return {regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
