@@ -45,21 +45,21 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .mapIconButton{border:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
 .stageMap .mapIconButton:disabled{opacity:.35}
 .stageMap .mapIconButton:focus-visible,.stageMap .stageNode:focus-visible{outline:2px solid #68492b;outline-offset:2px}
-.stageMap .mapHead{position:absolute;left:12px;right:12px;top:8px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.stageMap .mapHead{position:absolute;left:9px;right:9px;top:5px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:4px}.stageMap .mapHead #home{width:60px;height:60px;flex:none}
 .stageMap .mapTitle{flex:1;text-align:center;font-size:26px;line-height:1.05;min-width:0}
 .stageMap .mapTitle small{display:block;font-size:17px}
-.stageMap .mapCoin{display:flex;align-items:center;font-size:23px;white-space:nowrap}
-.stageMap .mapNav{position:absolute;left:12px;right:12px;top:65px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.stageMap .mapNav .rasterButton{font-size:19px;height:40px;min-width:92px;padding:0 6px}
+.stageMap .mapCoin{display:flex;align-items:center;gap:3px;font-size:23px;white-space:nowrap;flex:none}
+.stageMap .mapNav{position:absolute;left:20px;right:20px;top:65px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stageMap .mapNav .rasterButton{font-size:19px;height:40px;min-width:0;flex:1;padding:0 6px}
 .stageMap .mapNav .flipIcon .mainIcon{transform:scaleX(-1)}
 .stageMap .rasterButton{border:0;color:#fff5df;background-color:transparent;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;text-shadow:1px 2px 2px #211816}
 .stageMap .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}
 .stageMap .rasterButton:disabled{opacity:.5;cursor:default}
-.stageMap .mapViewport{position:absolute;left:0;right:0;top:112px;height:576px;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:none}
+.stageMap .mapViewport{position:absolute;left:0;right:0;top:112px;height:576px;overflow-x:hidden;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
 .stageMap .mapViewport::-webkit-scrollbar{display:none}
-.stageMap .mapGraph{position:relative;width:460px;height:962px}
-.stageMap .mapLinks{position:absolute;left:0;top:0;width:460px;height:962px;pointer-events:none;background:transparent;touch-action:auto}
-.stageMap .stageNode{position:absolute;width:78px;height:86px;border:0;background:transparent;color:#51351d;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px #f0d49a;touch-action:pan-x pan-y}
+.stageMap .mapGraph{position:relative;width:414px}.stageMap .mapChunk{position:relative;width:414px;height:940px;overflow:visible}.stageMap .regionMarker{position:absolute;top:7px;left:10px;font-size:14px;color:#fff3db;pointer-events:none}
+.stageMap .mapLinks{position:absolute;left:0;top:0;width:414px;height:940px;pointer-events:none;background:transparent;touch-action:auto}
+.stageMap .stageNode{position:absolute;width:78px;height:86px;border:0;background:transparent;color:#51351d;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px #f0d49a;touch-action:pan-y}
 .stageMap .stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png");background-repeat:no-repeat}
 .stageMap .stageNode .nodeArt{position:relative;flex:none}
 .stageMap .stageNode .nodePointer{display:none;position:absolute;top:-13px;left:50%;transform:translateX(-50%);pointer-events:none}
@@ -112,7 +112,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.54";
+  const version="0.3.55";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -960,42 +960,81 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  }
 
 
- function stageGraph(rows,seed){
-  const pos=n=>({x:52+n.lane*89,y:55+(rows[rows.length-1][0].depth-n.depth)*94});
-  const edges=[];for(let i=0;i<rows.length-1;i++){for(const n of rows[i])for(const lane of C.nextLanes(seed,n.depth,n.lane)){const target=rows[i+1].find(q=>q.lane===lane);if(target)edges.push([n.id,target.id,pos(n),pos(target)]);}}
+ const MAP_CHUNK_H=940,MAP_ROWS=10;
+ function stagePosition(n,chapter){return {x:43+n.lane*82,y:55+((chapter+1)*MAP_ROWS-n.depth)*94};}
+ function stageGraph(rows,seed,chapter){
+  const pos=n=>stagePosition(n,chapter),edges=[];
+  for(let i=0;i<rows.length-1;i++)for(const n of rows[i])for(const lane of C.nextLanes(seed,n.depth,n.lane)){const target=rows[i+1].find(q=>q.lane===lane);if(target)edges.push([n.id,target.id,pos(n),pos(target)]);}
   return {pos,edges};
  }
  function drawStageLinks(canvas,graph,states,chosen){
-  const ctx=canvas.getContext("2d");if(!ctx)return;ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,460,962);ctx.lineCap="round";
+  if(canvas.width!==828)canvas.width=828;if(canvas.height!==1880)canvas.height=1880;
+  const ctx=canvas.getContext("2d");if(!ctx)return;ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,414,MAP_CHUNK_H);ctx.lineCap="round";
   for(const [from,to,a,b] of graph.edges){const active=from===chosen||to===chosen,cleared=states.get(from)==="cleared"&&states.get(to)==="cleared";ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=active?"#8b4a24":cleared?"#716032":"rgba(104,69,37,.52)";ctx.lineWidth=active?4:cleared?3:2;ctx.setLineDash(active||cleared?[]:[5,5]);ctx.stroke();}
   ctx.setLineDash([]);
  }
- function stageMapIcon(cell,size,extra=""){const k=size/196,offset=30,x=-((cell%3)*256+offset)*k,y=-(Math.floor(cell/3)*256+offset)*k;return '<span aria-hidden="true" class="stageIcon '+extra+'" style="width:'+size+'px;height:'+size+'px;background-size:'+(768*k)+'px '+(768*k)+'px;background-position:'+x+'px '+y+'px"></span>';}
+ function stageMapIcon(cell,size,extra=""){
+  // Square crop includes all nontransparent source pixels plus breathing room.
+  const crop=cell<6?200:cell===7?146:122,offset=(256-crop)/2,k=size/crop,x=-((cell%3)*256+offset)*k,y=-(Math.floor(cell/3)*256+offset)*k;
+  return '<span aria-hidden="true" class="stageIcon '+extra+'" style="width:'+size+'px;height:'+size+'px;background-size:'+(768*k)+'px '+(768*k)+'px;background-position:'+x+'px '+y+'px"></span>';
+ }
  function stageNodeArt(n,state){const size=n.checkpoint?69:[0,43,53,64][n.tier],cell=state==="cleared"?1:n.checkpoint?5:state==="locked"?0:n.reward==="weapon"?2:n.reward==="skill"?3:4;return '<span class="nodeArt" style="width:'+size+'px;height:'+size+'px">'+stageMapIcon(cell,size)+stageMapIcon(6,20,"nodePointer")+'</span>';}
  function map(){
-  const first=mapPage*10+1,rows=C.map(s,10,first),nodes=rows.flat(),done=new Set(s.cleared),lastPage=C.frontierRegion(s),states=new Map(nodes.map(n=>[n.id,C.status(s,n,done)])),graph=stageGraph(rows,s.seed);
-  const count=nodes.filter(n=>states.get(n.id)==="open").length;
-  const statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"};
-  app.innerHTML='<main class="stageMap" aria-label="스테이지 선택"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+stageMapIcon(7,48)+'</button><div class="mapTitle">'+rows[0][0].region+'<small>지역 '+(mapPage+1)+' · '+first+'~'+(first+9)+'단계</small></div><div class="mapCoin" aria-label="보유 코인">'+stageMapIcon(8,34)+s.coins.toLocaleString("ko-KR")+'</div></div><div class="mapNav"><button class="mapIconButton" id="prev" aria-label="이전 지역" '+(mapPage===0?"disabled":"")+'>'+stageMapIcon(7,36)+'</button><button class="rasterButton" id="firstMap" data-art="neutral">처음</button><button class="rasterButton" id="frontier" data-art="endless">최전선</button><button class="rasterButton" id="lastMap" data-art="neutral" '+(!s.lastStage?"disabled":"")+'>최근</button><button class="mapIconButton flipIcon" id="more" aria-label="다음 지역" '+(mapPage>=lastPage?"disabled":"")+'>'+stageMapIcon(7,36)+'</button></div><div class="mapViewport" id="mapScroll" aria-label="드래그하여 지도 이동"><div class="mapGraph"><canvas id="mapLinks" class="mapLinks" width="920" height="1924" aria-hidden="true"></canvas>'+nodes.map(n=>{const p=graph.pos(n),state=states.get(n.id),label=n.depth+"-"+(n.lane+1);return '<button class="stageNode '+state+'" style="left:'+(p.x-39)+'px;top:'+(p.y-36)+'px" data-node="'+n.id+'" aria-label="'+label+' '+(n.checkpoint?"지역 보스":statusLabel[state])+'" aria-pressed="false">'+stageNodeArt(n,state)+'<span class="nodeLabel">'+(n.checkpoint?"지역 보스":label)+'</span></button>';}).join("")+'</div></div><section id="detail" class="mapInfo" aria-live="polite"><h2>스테이지 선택</h2><p>입장 가능 '+count+'개 · 공략 '+nodes.filter(n=>states.get(n.id)==="cleared").length+'개</p><p>지도에서 스테이지를 선택하세요.</p></section><button id="enter" class="rasterButton" data-art="stage" disabled>입장</button><small class="mapVersion">v'+C.version+'</small></main>';
-  const root=app.querySelector(".stageMap"),viewport=$("mapScroll"),canvas=$("mapLinks"),buttons=Array.from(root.querySelectorAll("[data-node]"));let art=null,skipClickUntil=0;
-  selected=null;drawStageLinks(canvas,graph,states,null);
-  function select(n,scroll=false){
+  const done=new Set(s.cleared),statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"},nodes=new Map(),states=new Map(),chunks=new Map();
+  let firstChapter=0,lastChapter=-1,art=null,skipClickUntil=0,scrollFrame=0,scrollBusy=false;
+  app.innerHTML='<main class="stageMap" aria-label="스테이지 선택"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+stageMapIcon(7,58)+'</button><div class="mapTitle" id="mapRegion"></div><div class="mapCoin" aria-label="보유 코인">'+stageMapIcon(8,46)+s.coins.toLocaleString("ko-KR")+'</div></div><div class="mapNav"><button class="rasterButton" id="firstMap" data-art="neutral">처음</button><button class="rasterButton" id="frontier" data-art="endless">최전선</button><button class="rasterButton" id="lastMap" data-art="neutral" '+(!s.lastStage?"disabled":"")+'>최근</button></div><div class="mapViewport" id="mapScroll" aria-label="위아래로 이어지는 스테이지 지도"><div class="mapGraph" id="mapGraph"></div></div><section id="detail" class="mapInfo" aria-live="polite"><h2>스테이지 선택</h2><p>지도에서 스테이지를 선택하세요.</p><p>위로 이동하면 다음 지역이 이어집니다.</p></section><button id="enter" class="rasterButton" data-art="stage" disabled>입장</button><small class="mapVersion">v'+C.version+'</small></main>';
+  const root=app.querySelector(".stageMap"),viewport=$("mapScroll"),graphRoot=$("mapGraph"),region=$("mapRegion");
+  selected=null;
+  function setRegion(chapter){const row=chunks.get(chapter);if(!row)return;mapPage=chapter;region.textContent=row.region;const small=document.createElement("small");small.textContent="지역 "+(chapter+1)+" · "+(chapter*10+1)+"~"+((chapter+1)*10)+"단계";region.appendChild(small);}
+  function addChapter(chapter,prepend){
+   if(chapter<0||chunks.has(chapter))return;
+   const first=chapter*10+1,rows=C.map(s,10,first),own=rows.flat(),extended=C.map(s,chapter===0?11:12,chapter===0?1:first-1),graph=stageGraph(extended,s.seed,chapter);
+   for(const n of extended.flat())states.set(n.id,C.status(s,n,done));for(const n of own)nodes.set(n.id,n);
+   const section=document.createElement("section");section.className="mapChunk";section.dataset.chapter=String(chapter);
+   section.innerHTML='<canvas class="mapLinks" width="1" height="1" aria-hidden="true"></canvas><div class="regionMarker">지역 '+(chapter+1)+'</div>'+own.map(n=>{const p=graph.pos(n),state=states.get(n.id),label=n.depth+"-"+(n.lane+1);return '<button class="stageNode '+state+(selected?.id===n.id?' chosen':'')+'" style="left:'+(p.x-39)+'px;top:'+(p.y-36)+'px" data-node="'+n.id+'" aria-label="'+label+' '+(n.checkpoint?"지역 보스":statusLabel[state])+'" aria-pressed="'+(selected?.id===n.id)+'">'+stageNodeArt(n,state)+'<span class="nodeLabel">'+(n.checkpoint?"지역 보스":label)+'</span></button>';}).join("");
+   const item={section,canvas:section.querySelector("canvas"),graph,region:own[0].region,painted:false};chunks.set(chapter,item);
+   if(prepend)graphRoot.prepend(section);else graphRoot.append(section);
+   firstChapter=chunks.size===1?chapter:Math.min(firstChapter,chapter);lastChapter=Math.max(lastChapter,chapter);
+  }
+  function paintVisible(force=false){
+   const top=viewport.scrollTop,bottom=top+viewport.clientHeight;
+   for(const [chapter,q] of chunks){const y=(lastChapter-chapter)*MAP_CHUNK_H,visible=y+MAP_CHUNK_H>=top-100&&y<=bottom+100;
+    if(visible){if(force||!q.painted){drawStageLinks(q.canvas,q.graph,states,selected?.id??null);q.painted=true;}}
+    else if(q.painted){q.canvas.width=q.canvas.height=1;q.painted=false;}
+   }
+   const visibleChapter=Math.max(firstChapter,Math.min(lastChapter,lastChapter-Math.floor((top+viewport.clientHeight/2)/MAP_CHUNK_H)));if(mapPage!==visibleChapter||!region.textContent)setRegion(visibleChapter);
+  }
+  function resetAround(chapter){graphRoot.replaceChildren();chunks.clear();nodes.clear();states.clear();firstChapter=0;lastChapter=-1;for(let c=chapter+2;c>=Math.max(0,chapter-2);c--)addChapter(c,false);}
+  function jump(depth,chooseId=null){
+   const chapter=Math.max(0,Math.floor((depth-1)/10));scrollBusy=true;
+   if(!chunks.has(chapter))resetAround(chapter);
+   const y=(lastChapter-chapter)*MAP_CHUNK_H+stagePosition({depth,lane:2},chapter).y;
+   viewport.scrollTop=Math.max(0,y-viewport.clientHeight+95);scrollBusy=false;paintVisible(true);
+   if(chooseId&&nodes.has(chooseId))select(nodes.get(chooseId));
+  }
+  function extendScroll(){
+   scrollFrame=0;if(!root.isConnected||scrollBusy)return;
+   if(viewport.scrollTop<120){const old=viewport.scrollTop;addChapter(lastChapter+1,true);viewport.scrollTop=old+MAP_CHUNK_H;}
+   if(firstChapter>0&&viewport.scrollHeight-viewport.clientHeight-viewport.scrollTop<120)addChapter(firstChapter-1,false);
+   paintVisible();
+  }
+  viewport.addEventListener("scroll",()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(extendScroll);},{passive:true});
+  function select(n){
    if(!n)return;selected=n;const state=states.get(n.id),data=C.stageData[n.id],r=C.stageReward(s,n),difficulty=["","쉬움","보통","위험"][n.tier];
-   for(const b of buttons){const on=b.dataset.node===n.id;b.classList.toggle("chosen",on);b.setAttribute("aria-pressed",String(on));}
-   drawStageLinks(canvas,graph,states,n.id);
+   for(const b of graphRoot.querySelectorAll("[data-node]")){const on=b.dataset.node===n.id;b.classList.toggle("chosen",on);b.setAttribute("aria-pressed",String(on));}
+   paintVisible(true);
    const hazards=data?((data.turrets?.length||0)+" 포탑 / "+(data.obstacles?.filter(o=>o[4]!=="turret_base").length||0)+" 장애물"):"전투 데이터 미확정";
    const enemies=n.types.map(enemyName).join(" · ");
-   $("detail").innerHTML='<h2>'+n.depth+'-'+(n.lane+1)+' · '+(n.checkpoint?"지역 보스":difficulty)+' · '+n.duration+'초</h2><p>출현: '+enemies+'</p><p>'+hazards+'</p><div class="mapReward">'+stageMapIcon(8,25)+' '+(r.replay?"보상 수령 완료":r.coins+' 코인')+(r.discount?' · '+(r.discount.kind==="skill"?"스킬":"무기")+' '+Math.round(r.discount.amount*100)+'% 할인':"")+'</div><p class="mapStatus">'+(state==="open"?"입장 가능":state==="cleared"?"공략 완료 · 재입장 불가":data?"이전 지역 보스 클리어 필요":"미개방 · 제작/검증 대기")+'</p>';
+   $("detail").innerHTML='<h2>'+n.depth+'-'+(n.lane+1)+' · '+(n.checkpoint?"지역 보스":difficulty)+' · '+n.duration+'초</h2><p>출현: '+enemies+'</p><p>'+hazards+'</p><div class="mapReward">'+stageMapIcon(8,32)+' '+(r.replay?"보상 수령 완료":r.coins+' 코인')+(r.discount?' · '+(r.discount.kind==="skill"?"스킬":"무기")+' '+Math.round(r.discount.amount*100)+'% 할인':"")+'</div><p class="mapStatus">'+(state==="open"?"입장 가능":state==="cleared"?"공략 완료 · 재입장 불가":data?"이전 지역 보스 클리어 필요":"미개방 · 제작/검증 대기")+'</p>';
    const enter=$("enter");enter.disabled=state!=="open";enter.textContent=state==="open"?"입장":state==="cleared"?"공략 완료":"미개방";enter.dataset.art=state==="open"?"stage":"neutral";if(art)applyMainArt(root,art);
-   if(scroll){const p=graph.pos(n);viewport.scrollLeft=Math.max(0,p.x-viewport.clientWidth/2);viewport.scrollTop=Math.max(0,p.y-viewport.clientHeight/2);}
   }
-  for(const b of buttons)b.onclick=()=>{if(performance.now()<skipClickUntil)return;select(nodes.find(n=>n.id===b.dataset.node));};
-  bind("home",()=>go("home"));bind("prev",()=>{mapPage=Math.max(0,mapPage-1);map();});bind("more",()=>{mapPage=Math.min(lastPage,mapPage+1);map();});bind("firstMap",()=>{mapPage=0;map();});bind("frontier",()=>{mapPage=C.frontierRegion(s);map();});bind("lastMap",()=>{if(s.lastStage){mapPage=Math.floor((Number(s.lastStage.split("-")[0])-1)/10);map();const b=Array.from(app.querySelectorAll("[data-node]")).find(q=>q.dataset.node===s.lastStage);if(b){b.click();b.scrollIntoView({block:"center",inline:"center"});}}});bind("enter",()=>{if(selected&&C.status(s,selected)==="open")begin("stage",selected);});
-  // Native touch scrolling; desktop mouse drag, threshold avoids accidental stage selection.
-  let pan=null;viewport.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,drag:false,scale:Math.max(.01,app.getBoundingClientRect().width/414)};});
-  viewport.addEventListener("pointermove",e=>{if(!pan||e.pointerId!==pan.id)return;if(!(e.buttons&1)){pan=null;return;}const dx=(e.clientX-pan.x)/pan.scale,dy=(e.clientY-pan.y)/pan.scale;if(!pan.drag&&Math.hypot(dx,dy)>7){pan.drag=true;viewport.setPointerCapture(e.pointerId);}if(pan.drag){e.preventDefault();viewport.scrollLeft=pan.left-dx;viewport.scrollTop=pan.top-dy;}});
+  graphRoot.addEventListener("click",e=>{const b=e.target.closest("[data-node]");if(b&&performance.now()>=skipClickUntil)select(nodes.get(b.dataset.node));});
+  bind("home",()=>go("home"));bind("firstMap",()=>jump(1));bind("frontier",()=>jump(C.frontierRegion(s)*10+1));bind("lastMap",()=>{if(s.lastStage)jump(Number(s.lastStage.split("-")[0]),s.lastStage);});bind("enter",()=>{if(selected&&C.status(s,selected)==="open")begin("stage",selected);});
+  // Native touch scrolling, plus mouse drag for desktop tests.
+  let pan=null;viewport.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;pan={id:e.pointerId,y:e.clientY,top:viewport.scrollTop,drag:false,scale:Math.max(.01,app.getBoundingClientRect().width/414)};});
+  viewport.addEventListener("pointermove",e=>{if(!pan||e.pointerId!==pan.id)return;if(!(e.buttons&1)){pan=null;return;}const dy=(e.clientY-pan.y)/pan.scale;if(!pan.drag&&Math.abs(dy)>7){pan.drag=true;viewport.setPointerCapture(e.pointerId);}if(pan.drag){e.preventDefault();viewport.scrollTop=pan.top-dy;}});
   const stop=e=>{if(pan&&e.pointerId===pan.id){if(pan.drag)skipClickUntil=performance.now()+300;pan=null;}};viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",stop);viewport.addEventListener("lostpointercapture",stop);viewport.addEventListener("pointerleave",e=>{if(pan&&!pan.drag)stop(e);});
-  viewport.scrollLeft=23;viewport.scrollTop=viewport.scrollHeight-viewport.clientHeight;
+  const initial=Math.max(0,mapPage);resetAround(initial);jump(initial*10+1);
   mainArt().then(a=>{if(root.isConnected){art=a;applyMainArt(root,a);}}).catch(()=>{});
  }
 
