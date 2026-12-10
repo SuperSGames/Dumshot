@@ -108,7 +108,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.44";
+  const version="0.3.45";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -917,9 +917,16 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    return {image:joint,p,scaleX:width>0?32/width:1};
   });
  }
+ function drawHeroGroundShadow(ctx,art,groundOffset=0){
+  // Ground-contact lighting effect only; original character sprite art stays unchanged.
+  ctx.save();ctx.translate(144,246+groundOffset);ctx.scale(65,7);
+  const g=ctx.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,"rgba(34,19,13,0.42)");g.addColorStop(.68,"rgba(34,19,13,0.29)");g.addColorStop(1,"rgba(34,19,13,0)");
+  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+ }
  function drawHeroFoot(ctx,art,side,swing,part){
   if(!art.wardrobe||!art.feet){const p=art.rig.characters.red.piv[side];ctx.save();ctx.translate(...p);ctx.rotate(side?-swing:swing);ctx.translate(-p[0],-p[1]);part(4+side);ctx.restore();return;}
-  const f=art.feet[side];ctx.save();ctx.translate(side?162:126,216);ctx.rotate(side?-swing:swing);ctx.scale(f.scaleX*.94,.84);ctx.drawImage(f.image,-f.p[0],-f.p[1]);ctx.restore();
+  const f=art.feet[side];ctx.save();ctx.translate(side?162:126,214);ctx.rotate(side?-swing:swing);ctx.scale(f.scaleX*1.16,1.02);ctx.drawImage(f.image,-f.p[0],-f.p[1]);ctx.restore();
  }
  function drawHeroHead(ctx,art,follow,part){
   const r=art.rig.characters.red,overlap=art.rig.breath.headOverlapPixels?.red||0;ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor+(art.wardrobe?4:-overlap));
@@ -930,6 +937,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function applyMainArt(root,art){for(const e of root.querySelectorAll("[data-art]")){const b=art.buttons[e.dataset.art]||art.buttons.neutral;e.style.setProperty("--art-normal",b.normal);e.style.setProperty("--art-pressed",b.pressed);}root.style.setProperty("--popup-art",art.popup);}
  function drawHomeHero(ctx,art,t){const r=art.rig.characters.red,phase=2*Math.PI*t/art.rig.breath.periodSeconds,sy=1+art.rig.breath.amplitude*Math.sin(phase),arm=3*Math.PI/180*Math.sin(phase),follow=y=>r.hip+(y-r.hip)*sy;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.setTransform(ctx.canvas.width/256,0,0,ctx.canvas.height/256,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   const part=(i)=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
+  drawHeroGroundShadow(ctx,art);
   for(const side of [1,0])drawHeroFoot(ctx,art,side,0,part);
   ctx.save();if(art.wardrobe)ctx.translate(0,-10);
   const drawArm=side=>{const sh=r.shoulders[side],p=r.armPiv[side];if(wardrobeArm(ctx,art,side,follow(sh[1]+(side?0:1)),(side?Math.atan2(85,170):Math.atan2(85,-170))+(side?-arm:arm)))return;ctx.save();ctx.translate(sh[0],follow(sh[1]));ctx.rotate(side?-arm:arm);ctx.translate(-p[0],-p[1]);part(2+side);ctx.restore();};
@@ -1004,6 +1012,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    if(pose.mix>.001)pose.phase+=dt*run.cyclesPerSecond*2*Math.PI;
    const swing=Math.sin(pose.phase)*pose.mix*run.maxAngleDegrees*Math.PI/180,sy=1+br.amplitude*Math.sin(game.time*2*Math.PI/br.periodSeconds),bob=Math.abs(Math.sin(pose.phase))*pose.mix*3,follow=y=>r.hip+(y-r.hip)*sy;
    ctx.save();ctx.translate(game.x,game.y-bob);ctx.scale(scale,scale);ctx.translate(-144,-178);
+   drawHeroGroundShadow(ctx,art,bob/scale);
    if(game.playerFlash>0)ctx.filter="brightness(1.35)";
    const part=i=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
    for(const side of [1,0])drawHeroFoot(ctx,art,side,swing,part);
