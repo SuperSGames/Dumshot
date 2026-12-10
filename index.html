@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 3.84</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 3.85</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -17,7 +17,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .mainHome .rasterButton,.mainUpgrade .rasterButton{background-image:var(--art-normal,none);background-repeat:no-repeat;background-size:100% 100%;background-position:center}
 .mainHome .rasterButton:active,.mainUpgrade .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}
 .mainHome .rasterButton:disabled,.mainUpgrade button:disabled{opacity:1;cursor:default}
-.mainHome .coinPlate{position:absolute;left:15px;top:13px;width:auto;min-width:128px;height:52px;display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:0 3px;font-size:27px;white-space:nowrap;background:none;border:10px solid transparent;border-image:var(--hud-art,none) 45 65 fill / 10px 15px stretch;cursor:default;pointer-events:none}
+.mainHome .coinPlate{position:absolute;left:15px;top:13px;width:auto;min-width:128px;height:52px;display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:0 3px;font-size:27px;white-space:nowrap;background:none;border:10px solid transparent;border-image:var(--coin-hud-art,none) 45 65 fill / 10px 15px stretch;cursor:default;pointer-events:none}
 .mainHome .coinPlate .mainIcon,.mainHome .coinPlate .stageIcon{position:static;flex:none}
 .mainHome .gearButton{position:absolute;right:13px;top:12px;width:52px;height:52px}
 .mainIcon{display:inline-block;flex:none;background-image:url("assets/ui/dumshot_ui_atlas.png");background-repeat:no-repeat;vertical-align:middle}
@@ -28,7 +28,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .mainHome .mainMenu{position:absolute;left:12px;right:12px;top:763px;height:120px;display:flex;justify-content:center;gap:9px}
 .mainHome .mainMenu button{position:relative;isolation:isolate;flex:0 0 120px;width:120px;height:120px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:30px;line-height:1;box-sizing:border-box;padding:8px 3px 5px}
 .mainHome .mainMenu .rasterButton,.mainHome .mainMenu .rasterButton:active{background-image:none}
-.mainHome .mainMenu .rasterButton::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/ui/dumshot_square_button_gray.png?v=0.3.75") center/100% 100% no-repeat;filter:var(--menu-tint)}
+.mainHome .mainMenu .rasterButton::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/ui/dumshot_square_button_gray.png?v=0.3.75") center/100% 100% no-repeat;filter:var(--menu-tint) brightness(1.18)}
 .mainHome .mainMenu .rasterButton:active::before{background-image:url("assets/ui/dumshot_square_button_gray_pressed.png?v=0.3.75")}
 .mainHome .mainMenu #character{--menu-tint:sepia(.9) saturate(1.8) hue-rotate(325deg)}
 .mainHome .mainMenu #mainShop{--menu-tint:sepia(.85) saturate(1.7) hue-rotate(47deg)}
@@ -82,7 +82,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .mapGraph{position:absolute;inset:0;overflow:hidden;touch-action:none}.stageMap .mapOrigin{position:absolute;width:76px;text-align:center;font-size:18px;color:#fff3db;pointer-events:none}
 .stageMap .mapLinks{position:absolute;left:0;top:0;width:414px;height:720px;pointer-events:none;background:transparent;touch-action:none}
 .stageMap .stageNode{position:absolute;width:78px;height:86px;border:0;background:transparent;color:#51351d;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px #f0d49a;touch-action:none}
-.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=3.84");background-repeat:no-repeat;vertical-align:middle}
+.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=3.85");background-repeat:no-repeat;vertical-align:middle}
 .stageMap .stageNode .nodeArt{position:relative;flex:none}
 .stageMap .stageNode .nodePointer{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px #42280e)}
 .stageMap .stageNode.chosen .nodePointer{display:block}
@@ -91,9 +91,10 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .stageNode .nodeLabel{font-size:18px;line-height:19px;white-space:nowrap}
 .stageMap .stageNode.locked .nodeArt,.stageMap .stageNode.pending .nodeArt{opacity:1;filter:none}
 .stageMap .stageNode.locked .nodeArt>.stageIcon:not(.nodePointer),.stageMap .stageNode.pending .nodeArt>.stageIcon:not(.nodePointer){filter:grayscale(.82) brightness(.76)}
-.stageMap .stageNode.open .nodeArt{filter:drop-shadow(0 0 5px #fff1a7)}
-.stageMap .stageNode.chosen.open .nodeArt,.stageMap .stageNode.chosen.cleared .nodeArt{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #bd6c22)}
-.stageMap .stageNode.chosen .nodeLabel{color:#8c3818;text-decoration:underline}
+.stageMap .stageNode.open .nodeArt{filter:brightness(1.10) drop-shadow(0 0 5px #fff1a7)}
+.stageMap .stageNode.chosen.open .nodeArt,.stageMap .stageNode.chosen.cleared .nodeArt{filter:brightness(1.10) drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #bd6c22)}
+.stageMap .mapIconButton:not(:disabled) .stageIcon,.mainHome .gearButton:not(:disabled) .mainIcon{filter:brightness(1.13)}
+.stageMap .stageNode.chosen .nodeLabel{color:#8c3818;text-decoration:none}
 .stageMap .mapInfo{position:absolute;left:12px;right:12px;top:792px;height:30px;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;white-space:nowrap;font-size:18px;line-height:1;text-align:center}
 .stageMap .mapInfo .mapReward{display:inline-flex;align-items:center;gap:4px;flex:none}
 .stageMap #enter{position:absolute;left:79px;top:823px;width:256px;height:62px;font-size:29px;line-height:1}
@@ -130,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="3.84";
+  const version="3.85";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -925,29 +926,27 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify(prefs));}catch{}}
  function mainIcon(name,size){if(name==="coin")return stageMapIcon(8,size);const q=MAIN_ICONS[name],k=size/128;return '<span aria-hidden="true" class="mainIcon" style="width:'+size+'px;height:'+size+'px;background-size:'+(640*k)+'px '+(512*k)+'px;background-position:'+(-q.x*k)+'px '+(-q.y*k)+'px"></span>';}
  function mainLoadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error(src));im.src=src;});}
- function mainCrop(image,rect,tint){const c=document.createElement("canvas");c.width=rect[2];c.height=rect[3];const x=c.getContext("2d");x.drawImage(image,...rect,0,0,c.width,c.height);if(tint){const p=x.getImageData(0,0,c.width,c.height),d=p.data;for(let i=0;i<d.length;i+=4){const l=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255;d[i]=10+(tint[0]-10)*l;d[i+1]=8+(tint[1]-8)*l;d[i+2]=8+(tint[2]-8)*l;}x.putImageData(p,0,0);}return "url("+c.toDataURL("image/png")+")";}
+ function mainCrop(image,rect,tint){const c=document.createElement("canvas");c.width=rect[2];c.height=rect[3];const x=c.getContext("2d");x.drawImage(image,...rect,0,0,c.width,c.height);if(tint){const p=x.getImageData(0,0,c.width,c.height),d=p.data;for(let i=0;i<d.length;i+=4){const raw=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255,l=raw<.12?raw:.12+.88*Math.pow((raw-.12)/.88,.70);d[i]=10+(tint[0]-10)*l;d[i+1]=8+(tint[1]-8)*l;d[i+2]=8+(tint[2]-8)*l;}x.putImageData(p,0,0);}return "url("+c.toDataURL("image/png")+")";}
+ function mainSandHud(image){const rect=MAIN_COMMON.hud,c=document.createElement("canvas");c.width=rect[2];c.height=rect[3];const x=c.getContext("2d");x.drawImage(image,...rect,0,0,c.width,c.height);const p=x.getImageData(0,0,c.width,c.height),d=p.data,stops=[[0,22,17,13],[18,34,25,19],[35,116,87,59],[55,191,157,110],[100,207,176,129],[160,228,201,159],[255,255,239,205]];for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=.299*d[i]+.587*d[i+1]+.114*d[i+2];let k=1;while(k<stops.length-1&&l>stops[k][0])k++;const a=stops[k-1],b=stops[k],t=Math.max(0,Math.min(1,(l-a[0])/(b[0]-a[0])));for(let j=0;j<3;j++)d[i+j]=Math.round(a[j+1]+(b[j+1]-a[j+1])*t);}x.putImageData(p,0,0);return "url("+c.toDataURL("image/png")+")";}
 
  // Use the six standalone costume sprites; keep the approved v4 arm art and v9 head/legs.
  let wardrobePromise=null,wardrobeSelection=0;
  try{wardrobeSelection=Math.max(0,Math.min(5,Number(localStorage.getItem("dumshot.outfit"))||0))|0;}catch{}
  const wardrobeLum=(r,g,b)=>.299*r+.587*g+.114*b;
  function wardrobeHue(r,g,b){const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;let h=0;if(d){h=hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d;h=(h/6+1)%1;}return [h,hi?d/hi:0];}
- function wardrobePalette(image,q){
-  const ref=[1,3,5].map(j=>parseInt(q.sleeveColor.slice(j,j+2),16)),[h,s]=wardrobeHue(...ref),targetL=wardrobeLum(...ref);
-  const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(image,...q.bodySourceRect,0,0,256,256);
-  const d=x.getImageData(0,0,256,256).data,b=q.bodyAlphaBounds,colors=[];
-  for(let y=b[1]+3;y<b[1]+(b[3]-b[1])*.62;y++)for(let xx=b[0]+3;xx<b[2]-3;xx++){
-   if(Math.abs(xx-128)<13)continue;const i=(y*256+xx)*4,r=d[i],g=d[i+1],v=d[i+2];if(d[i+3]<240)continue;
-   const l=wardrobeLum(r,g,v),[hh,ss]=wardrobeHue(r,g,v),hd=Math.min(Math.abs(h-hh),1-Math.abs(h-hh));
-   if(l<Math.max(42,targetL*.46)||l>Math.min(252,targetL*1.75+12))continue;
-   if(s>.22?(hd>.065||ss<Math.max(.24,s*.60)||Math.abs(ss-s)>.47):(ss>.22||Math.abs(l-targetL)>55))continue;colors.push([r,g,v,l]);
-  }
-  colors.sort((a,b)=>a[3]-b[3]);if(colors.length<24)return [.72,1,1.22].map(k=>ref.map(v=>Math.min(255,Math.round(v*k))));
-  return [.20,.52,.84].map(p=>colors[Math.floor((colors.length-1)*p)].slice(0,3));
- }
- function wardrobeDye(ctx,q,body){
+ // Fixed fabric swatches per outfit; never sample skin, scarf, belt or dark trousers.
+ const wardrobeFabricPalettes=[
+  [[135,41,35],[188,65,51],[211,83,62]],
+  [[178,116,34],[235,169,53],[250,196,82]],
+  [[104,60,36],[155,96,61],[180,119,76]],
+  [[77,40,75],[135,73,125],[161,92,145]],
+  [[49,39,37],[77,60,58],[103,82,79]],
+  [[168,147,137],[224,209,199],[245,234,222]]
+ ];
+ function wardrobePalette(q){return wardrobeFabricPalettes[q.id-1];}
+ function wardrobeDye(ctx,q){
   if(!q.armType||!/^#[0-9a-f]{6}$/i.test(q.sleeveColor||""))return;
-  const p=ctx.getImageData(0,0,256,256),d=p.data,gray=[],palette=wardrobePalette(body,q);
+  const p=ctx.getImageData(0,0,256,256),d=p.data,gray=[],palette=wardrobePalette(q);
   const fabric=i=>d[i+3]>0&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<22&&wardrobeLum(d[i],d[i+1],d[i+2])>62;
   for(let i=0;i<d.length;i+=4)if(d[i+3]>220&&fabric(i))gray.push(wardrobeLum(d[i],d[i+1],d[i+2]));
   gray.sort((a,b)=>a-b);if(!gray.length)return;
@@ -984,7 +983,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     const pivots=[[214,83],[212,82],[208,87],[210,83],[210,83],[222,81],[223,81],[223,81]];
     x.drawImage(a,(type%4)*256,Math.floor(type/4)*256,256,256,0,0,256,256);
     wardrobeArmFinish(x,q);
-    wardrobeDye(x,q,b);
+    wardrobeDye(x,q);
     return {arm:c,info:q,pivot:pivots[type]};
    });return {body:b,pieces};
   }).catch(e=>{console.error("의상 6종 로딩 실패",e);wardrobePromise=null;return null;});return wardrobePromise;
@@ -1047,8 +1046,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   if(art.wardrobe&&art.head)ctx.drawImage(art.head,0,0);else part(0);ctx.restore();
  }
 
- function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png?v="+C.version),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();}),wardrobeLoad()]).then(([common,atlas,rig,wardrobe])=>{if(atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red)throw Error("hero atlas mismatch");const buttons={};for(const [key,color] of Object.entries(mainColors)){buttons[key]={normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)};}const art={buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig,wardrobe,head:wardrobeHead(atlas),feet:wardrobeFeet(atlas,rig)};return art;}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
- function applyMainArt(root,art){for(const e of root.querySelectorAll("[data-art]")){const b=art.buttons[e.dataset.art]||art.buttons.neutral;e.style.setProperty("--art-normal",b.normal);e.style.setProperty("--art-pressed",b.pressed);}root.style.setProperty("--popup-art",art.popup);root.style.setProperty("--hud-art",art.hud);}
+ function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png?v="+C.version),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();}),wardrobeLoad()]).then(([common,atlas,rig,wardrobe])=>{if(atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red)throw Error("hero atlas mismatch");const buttons={};for(const [key,color] of Object.entries(mainColors)){buttons[key]={normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)};}const art={buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),coinHud:mainSandHud(common),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig,wardrobe,head:wardrobeHead(atlas),feet:wardrobeFeet(atlas,rig)};return art;}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
+ function applyMainArt(root,art){for(const e of root.querySelectorAll("[data-art]")){const b=art.buttons[e.dataset.art]||art.buttons.neutral;e.style.setProperty("--art-normal",b.normal);e.style.setProperty("--art-pressed",b.pressed);}root.style.setProperty("--popup-art",art.popup);root.style.setProperty("--hud-art",art.hud);root.style.setProperty("--coin-hud-art",art.coinHud);}
  function drawHomeHero(ctx,art,t){const r=art.rig.characters.red,phase=2*Math.PI*t/art.rig.breath.periodSeconds,sy=1+art.rig.breath.amplitude*Math.sin(phase),arm=3*Math.PI/180*Math.sin(phase),follow=y=>r.hip+(y-r.hip)*sy;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);if(!art.wardrobe)return;ctx.setTransform(ctx.canvas.width/256,0,0,ctx.canvas.height/256,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   const part=(i)=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
   drawHeroGroundShadow(ctx,art);
@@ -1070,9 +1069,9 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const names=["빨간 재킷","노란 스카프","갈색 프린지","보라 두건","검은 재킷","의무복"];
   app.innerHTML=header("캐릭터")+'<section class="mainUpgrade"><div class="menuHeading"><h2>생존자</h2></div><canvas class="characterPreview" id="characterPreview" width="440" height="440" aria-label="현재 생존자"></canvas><div class="shopScroll"><h2>기본 의상</h2><div class="outfitGrid">'+names.map((name,i)=>'<button class="rasterButton outfitChoice" data-art="neutral" data-outfit="'+i+'" aria-pressed="'+(i===wardrobeSelection)+'"><span class="outfitSprite" aria-hidden="true" style="background-position:'+(-(i%3)*72)+'px '+(-Math.floor(i/3)*72)+'px"></span>'+name+'</button>').join("")+'</div><p class="menuNote">현재 플레이 가능한 생존자의 기본 의상입니다.</p></div><button id="characterDone" class="rasterButton" data-art="stage">완료</button></section>';
   const root=app.querySelector(".mainUpgrade");bind("home",()=>go("home"));bind("characterDone",()=>go("home"));
-  const redraw=art=>{if(root.isConnected){applyMainArt(root,art);drawHomeHero(root.querySelector("#characterPreview").getContext("2d"),art,0);}};
-  mainArt().then(redraw).catch(()=>{});
-  for(const b of root.querySelectorAll("[data-outfit]"))b.onclick=()=>{wardrobeSelection=Number(b.dataset.outfit);try{localStorage.setItem("dumshot.outfit",String(wardrobeSelection));}catch{}for(const e of root.querySelectorAll("[data-outfit]"))e.setAttribute("aria-pressed",String(Number(e.dataset.outfit)===wardrobeSelection));mainArt().then(redraw).catch(()=>{});};
+  let previewArt=null;const previewCtx=root.querySelector("#characterPreview").getContext("2d"),reduce=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  mainArt().then(art=>{if(screen!=="character"||!root.isConnected)return;previewArt=art;applyMainArt(root,art);const start=performance.now();function frame(t){if(screen!=="character"||!root.isConnected)return;drawHomeHero(previewCtx,art,reduce?0:(t-start)/1000);if(!reduce)raf=requestAnimationFrame(frame);}frame(start);}).catch(()=>{});
+  for(const b of root.querySelectorAll("[data-outfit]"))b.onclick=()=>{wardrobeSelection=Number(b.dataset.outfit);try{localStorage.setItem("dumshot.outfit",String(wardrobeSelection));}catch{}for(const e of root.querySelectorAll("[data-outfit]"))e.setAttribute("aria-pressed",String(Number(e.dataset.outfit)===wardrobeSelection));if(reduce&&previewArt)drawHomeHero(previewCtx,previewArt,0);};
  }
  function mainShop(){
   const h=s.hands[shopHand],cap=C.economyPolicy.weaponLevelCap;
