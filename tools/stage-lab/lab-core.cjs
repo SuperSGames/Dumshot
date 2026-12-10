@@ -87,14 +87,22 @@ function legacyDraft(input={}){
   return {passed:!flags.length,flags,enemies:n,objects,minimumEnemies,minimumObjects,meanVisibleObjects,lowObjectFraction:empty/samples,maxSpawnGap,arenaObjects:arena.length,arenaRatio,stopTick:stop};
  }
 
+function regionalStage(seed,displayId){
+ const m=/^([1-9]\d*)-([1-9]\d*)$/.exec(String(displayId));fail(m&&Number(m[1])<=100,"지역-스테이지 번호");
+ const zone=C.atlasGrow(seed,0,0,Number(m[1])).regions[Number(m[1])-1];
+ const record=zone.records.find(p=>p.n.displayId===displayId);fail(record,"해당 지도에 없는 스테이지: "+displayId);return record.n;
+}
 function draftCandidate(input={}){
  readRequiredRules();
+ const mapSeed=input.progression?.mapSeed??42;
+ if(input.displayId){const n=regionalStage(mapSeed,input.displayId);input={...input,id:n.id};}
+
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"auto",variant:0}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
  if(bg.mode==="auto"&&bg.variant===0){const candidates=Array.from({length:6},(_,i)=>terrainQuality(d.id,d.duration,{...bg,variant:(d.attempt*6+i)%1000000})).filter(q=>q.passed).sort((a,b)=>a.score-b.score||a.variant-b.variant);fail(candidates.length>0,"background quality");d.background.variant=candidates[0].variant;}
  d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v2";d.experience=experience.policy(input.experience);
  d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});d.progression.policy=C.validateEconomy(d.progression.policy??C.economyPolicy);try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
- const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));d.rewards=copy(input.rewards??{clearCoins:C.defaultStageCoins(n.depth,d.tier,n.checkpoint,d.progression.policy),reward:n.reward,discount:n.discount,killCoins:copy(d.progression.policy.stage.killCoins)});
+ const n=C.node(d.progression.mapSeed??42,...d.id.split("-").map(Number));const atlas=C.atlasRecord(d.progression.mapSeed??42,n)?.n;d.displayId=atlas?.displayId??d.id;d.mapRegion=atlas?.chapter??n.chapter;d.rewards=copy(input.rewards??{clearCoins:C.defaultStageCoins(n.depth,d.tier,n.checkpoint,d.progression.policy),reward:n.reward,discount:n.discount,killCoins:copy(d.progression.policy.stage.killCoins)});
  const count=Math.max(2,Math.min(8,Math.floor((d.duration-3)/6)));
  const rng2=rng(d.seed+Number(d.id.split("-")[0])*7919+Number(d.id.split("-")[1])*113),layout=rng(d.seed+Number(d.id.split("-")[0])*104729+Number(d.id.split("-")[1])*8191+d.attempt*65537);
  const flip=rng2()<.5,first=flip?285:129,second=flip?129:285;
@@ -447,6 +455,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
