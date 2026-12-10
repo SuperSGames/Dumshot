@@ -141,8 +141,19 @@ function draftCandidate(input={}){
  if(input.turretEnabled!==false){
   const col=d.attempt%2?5:0,row=-8-arenaRow,angle=90;
   d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:12+d.difficulty,hp:100,destructible:false,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
-  const count=intro?1:Number(input.turretCount??2);if(intro)Object.assign(d.turrets[0],{fire:"aimed",count:1,spread:0,windup:1,cooldown:3.5,speed:90,damage:5,endTick:arenaTick-1});fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
+  const depth=Number(d.id.split("-")[0]),lane=Number(d.id.split("-")[1]),count=intro?(depth===1&&lane===1?1:Math.min(2,Number(input.turretCount??2))):Number(input.turretCount??2);if(intro)Object.assign(d.turrets[0],{fire:"aimed",count:1,spread:0,windup:1,cooldown:3.5,speed:90,damage:5,endTick:arenaTick-1});fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
   for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?5-col:col,row:(i===1?-5:-7)-arenaRow,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:1.8,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
+  // Attack objects use distinct actual engine-supported patterns, rather than cosmetic substitutions.
+  const profiles=[
+   {kind:"gun_turret",fire:"aimed",count:1,speed:90,radius:5,spread:0,windup:1,cooldown:3.5,damage:5},
+   {kind:"dual_gun_turret",fire:"fan",count:2,speed:112,radius:3,spread:30,windup:.85,cooldown:2.8,damage:4},
+   {kind:"fortified_gun_turret",fire:"aimed",count:1,speed:75,radius:8,spread:0,windup:1.3,cooldown:3.8,damage:10},
+   {kind:"gun_turret",fire:"fan",count:3,speed:100,radius:4,spread:58,windup:1,cooldown:3.2,damage:5},
+   {kind:"dual_gun_turret",fire:"cross",count:4,speed:82,radius:3,spread:0,windup:1.2,cooldown:4,damage:4}
+  ];
+  if(!(depth===1&&lane===1)){const offset=(depth*2+lane+d.attempt)%profiles.length;
+   d.turrets.forEach((q,i)=>{const profile=profiles[(offset+i*2)%profiles.length];Object.assign(q,profile,{startTick:i===0?90:Math.round(arenaTick*.48),endTick:i===0?Math.round(arenaTick*.53):arenaTick-1});});
+  }
   d.criteria.requireProjectileContrast=!intro;
  }
  
