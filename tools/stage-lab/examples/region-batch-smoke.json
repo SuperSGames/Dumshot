@@ -1,0 +1,177 @@
+{
+  "engine": "4.08",
+  "mapSeed": 42,
+  "region": 1,
+  "scope": "real engine round-robin first eight candidates, not completed region",
+  "total": 24,
+  "results": [
+    {
+      "step": 1,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "1-1",
+        "displayId": "1-1",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "IDLE_CLEAR"
+        ],
+        "lastRepair": "INCREASE_TIMED_PRESSURE"
+      }
+    },
+    {
+      "step": 2,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "1-3",
+        "displayId": "1-2",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "MONSTER_STUCK"
+        ],
+        "lastRepair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      }
+    },
+    {
+      "step": 3,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "1-2",
+        "displayId": "1-3",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "MONSTER_STUCK"
+        ],
+        "lastRepair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      }
+    },
+    {
+      "step": 4,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "2-2",
+        "displayId": "1-5",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "IDLE_CLEAR"
+        ],
+        "lastRepair": "INCREASE_TIMED_PRESSURE"
+      }
+    },
+    {
+      "step": 5,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "2-1",
+        "displayId": "1-6",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "MONSTER_STUCK"
+        ],
+        "lastRepair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      }
+    },
+    {
+      "step": 6,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "4-1",
+        "displayId": "1-8",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "MONSTER_STUCK"
+        ],
+        "lastRepair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      }
+    },
+    {
+      "step": 7,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "3-4",
+        "displayId": "1-9",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "MONSTER_STUCK"
+        ],
+        "lastRepair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      }
+    },
+    {
+      "step": 8,
+      "counts": {
+        "total": 24,
+        "local": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "stage": {
+        "id": "4-3",
+        "displayId": "1-10",
+        "boss": false,
+        "attempts": 1,
+        "status": "PENDING",
+        "lastFlags": [
+          "MONSTER_STUCK"
+        ],
+        "lastRepair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      }
+    }
+  ],
+  "counts": {
+    "total": 24,
+    "local": 0,
+    "growth": 0,
+    "strict": 0
+  },
+  "oneRegionalBoss": true,
+  "roundRobin": true
+}

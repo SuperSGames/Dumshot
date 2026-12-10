@@ -98,6 +98,7 @@ function draftCandidate(input={}){
  if(input.displayId){const n=regionalStage(mapSeed,input.displayId);input={...input,id:n.id};}
 
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
+ if(typeof input.regionBoss==="boolean")d.tier=input.regionBoss?3:Math.min(2,d.tier);
  const tune=input.tuning??{},bounded=(x,a,b,f)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):f;
  d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.60,.78,.70)};
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"auto",variant:0}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
@@ -127,9 +128,9 @@ function draftCandidate(input={}){
  // A new pressure packet every ~3 seconds, with long stages using larger waves rather than exceeding 36 slots.
  const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.ceil(d.duration*(d.tier===3?1.20+(d.difficulty-1)*.025:1.45+(d.difficulty-1)*.045)*d.tuning.density);
  const packetSize=Math.min(8,Math.max(3,Math.ceil((targetEnemies-packetCount*.22)/packetCount)));
- const phaseOffset=Math.floor(layout()*4),tankAt=Math.floor(packetCount*d.tuning.arenaAt),intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
+ const phaseOffset=Math.floor(layout()*4),sidePatterns={pincer:[1,3,1,0,3,2],corridor:[0,1,0,3,0,2],gauntlet:[0,2,1,3,0,2],ambush:[0,1,3,2,3,1],rear:[0,2,1,2,3,2],crossfire:[1,0,3,0,2,1]},sideOrder=sidePatterns[d.pattern]??[0,1,2,3],tankAt=Math.floor(packetCount*d.tuning.arenaAt),intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  for(let i=0;i<packetCount;i++){
-  const t=12+Math.round(i*(d.duration*60-210)/Math.max(1,packetCount-1)),side=d.tuning.frontBias>0&&i%5<d.tuning.frontBias?0:(i+phaseOffset)%4;
+  const t=12+Math.round(i*(d.duration*60-210)/Math.max(1,packetCount-1)),side=d.tuning.frontBias>0&&i%5<d.tuning.frontBias?0:sideOrder[(i+phaseOffset)%sideOrder.length];
   const type=i===0?"walker":i===tankAt?"tank":i%6===4&&!intro?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
   if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:"stationary",attack:boss?"fan":intro?"aimed":"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:boss?2.8:intro?2.6:2.1,bulletCount:boss?3:intro?1:4,bulletSpread:boss?62:intro?0:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
   if(type==="clown"){wave(t,"clown",side%2?-16:430,160,1);wave(t+35,"walker",side%2?430:-16,470,packetSize,0,16);continue;}
@@ -377,7 +378,7 @@ function regionalGrowth(extraDrafts=[]){
   const base=JSON.parse(fs.readFileSync(path.join(__dirname,"growth-catalog.json"),"utf8"));fail(base.schema===1&&Array.isArray(base.drafts),"growth catalog");
   const names=base.drafts.filter(x=>typeof x==="string"&&/^examples\/[a-z0-9-]+\.json$/.test(x)),dir=path.join(__dirname,"drafts");
   if(fs.existsSync(dir))names.push(...fs.readdirSync(dir).filter(x=>/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.json$/.test(x)).sort((a,b)=>Number(a.match(/-r(\d+)/)[1])-Number(b.match(/-r(\d+)/)[1])).map(x=>"drafts/"+x));
-  return [...names.map(x=>JSON.parse(fs.readFileSync(path.join(__dirname,x),"utf8"))),...extraDrafts];
+  const batches=path.join(__dirname,"region-batches"),certified=[];if(fs.existsSync(batches))for(const name of fs.readdirSync(batches).filter(x=>/^region-[1-9][0-9]*-seed-[0-9]+\.json$/.test(x))){const q=JSON.parse(fs.readFileSync(path.join(batches,name),"utf8"));if(q.phase==="COMPLETE"&&q.stages?.length&&q.stages.every(s=>s.strict?.passed&&s.strict.cohort===q.cohort&&s.growth?.passed&&s.growth.cohort===q.cohort&&s.strict.fingerprint===s.local?.fingerprint))certified.push(...q.stages.map(s=>s.draft));}return [...names.map(x=>JSON.parse(fs.readFileSync(path.join(__dirname,x),"utf8"))),...certified,...extraDrafts];
  };
  const snapshot=readDrafts();return require("./regional-growth.cjs").factory(C,economy,compile,idleDeathTest,combatRhythm,()=>snapshot);
 }
@@ -452,7 +453,7 @@ function regionPlan(region,mapSeed=42){
  for(let i=0;i<queue.length;i++){const id=queue[i];if(visited.has(id)||!allowed.has(id))continue;visited.add(id);const p=a.byId.get(id);ordered.push(p);queue.push(...p.links.filter(q=>allowed.has(q)&&!visited.has(q)));}
  fail(ordered.length===z.records.length,"disconnected region");
  const normal=ordered.filter(p=>!p.n.checkpoint),boss=ordered.filter(p=>p.n.checkpoint);
- return [...normal,...boss].map((p,i)=>({id:p.n.id,displayId:p.n.displayId,tier:p.n.tier,boss:p.n.checkpoint,links:p.links.filter(q=>allowed.has(q)),duration:Math.max(24,Math.min(60,p.n.duration)),difficulty:p.n.checkpoint?Math.min(10,3+region):Math.min(10,Math.max(1,region+Math.floor(i/6)+(p.n.tier===2?2:0))),reward:p.n.reward,coins:p.n.coins}));
+ return [...normal,...boss].map((p,i)=>({id:p.n.id,displayId:p.n.displayId,tier:p.n.tier,boss:p.n.checkpoint,links:p.links.filter(q=>allowed.has(q)),duration:Math.max(24,Math.min(60,p.n.duration)),difficulty:p.n.checkpoint?Math.min(10,3+region):Math.min(10,Math.max(1,region+Math.floor(i/6)+(p.n.tier>=2?2:0))),reward:p.n.reward,coins:p.n.coins}));
 }
 function screenCandidate(d,others=[]){
  const b=compile(d);if(b.unsupported.length)return {passed:false,flags:b.unsupported};

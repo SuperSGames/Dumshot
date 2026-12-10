@@ -16,7 +16,7 @@ const batchDir=path.join(__dirname,"region-batches");
 function batchFile(p){const region=Number(p.region??1),seed=Number(p.mapSeed??42);if(!Number.isInteger(region)||region<1||region>100||!Number.isInteger(seed)||seed<0||seed>2147483647)throw Error("invalid region/map seed");return path.join(batchDir,"region-"+region+"-seed-"+seed+".json");}
 function checkpoint(f,b){fs.mkdirSync(batchDir,{recursive:true});fs.writeFileSync(f+".tmp",JSON.stringify(b,null,2)+"\n");fs.renameSync(f+".tmp",f);}
 function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):null;
- if(p.action==="start"){if(!b){b=R.init({...p,policy:getPolicy()});checkpoint(f,b);}return R.summary(b);}
+ if(p.action==="start"){if(!b){const region=Number(p.region??1);if(region>1){const prior=batchFile({...p,region:region-1});if(!fs.existsSync(prior))throw Error("이전 지역 제작부터 완료하세요");R.exportBundle(JSON.parse(fs.readFileSync(prior,"utf8")));}b=R.init({...p,policy:getPolicy()});checkpoint(f,b);}return R.summary(b);}
  if(!b)throw Error("region batch has not been started");
  if(p.action==="status")return R.summary(b);
  if(p.action==="step"){const r=R.step(b);checkpoint(f,b);return r;}

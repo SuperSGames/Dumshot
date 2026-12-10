@@ -23,7 +23,7 @@ function factory(L){
   const region=Number(options.region??1),mapSeed=Number(options.mapSeed??42),budget=Number(options.attempts??100);
   if(!Number.isInteger(budget)||budget<1||budget>1000)throw Error("attempts 1..1000");
   const plan=L.regionPlan(region,mapSeed),policy=L.policyPreview(options.policy??L.growthCatalog().policy).policy;
-  const stages=plan.map((p,i)=>({...p,attempts:0,phase:"BUILD",settings:{displayId:p.displayId,seed:(mapSeed+i*7919)%2147483648,duration:p.duration,difficulty:p.difficulty,pattern:p.tier===3?"boss":patterns[i%patterns.length],terrain:terrains[i%terrains.length],routeStyle:styles[i%styles.length],attempt:0,turretCount:i===0?1:2,progression:{mapSeed,shopSeed:42,purchases:[],policy}},draft:null,local:null,growth:null,strict:null,lastFlags:[],history:[]}));
+  const stages=plan.map((p,i)=>({...p,attempts:0,phase:"BUILD",settings:{displayId:p.displayId,seed:(mapSeed+i*7919)%2147483648,duration:p.duration,difficulty:p.difficulty,regionBoss:p.boss,pattern:p.boss?"boss":patterns[i%patterns.length],terrain:terrains[i%terrains.length],routeStyle:styles[i%styles.length],attempt:0,turretCount:i===0?1:2,progression:{mapSeed,shopSeed:42,purchases:[],policy}},draft:null,local:null,growth:null,strict:null,lastFlags:[],history:[]}));
   return {schema:1,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null};
  }
  function session(b){const key=b.region+":"+b.mapSeed+":"+b.cohort+":"+JSON.stringify(b.stages.map(s=>s.draft));if(cached?.key!==key)cached={key,value:L.regionalGrowth(b.stages.map(s=>s.draft).filter(Boolean))};return cached.value;}
@@ -33,9 +33,10 @@ function factory(L){
  function step(b){
   if(!b||b.schema!==1)throw Error("invalid batch");if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
   if(b.phase==="BUILD"){
-   const s=b.stages.find(q=>!q.local?.passed);
-   if(!s){b.phase="GROWTH";return summary(b);}
-   if(s.attempts>=b.budget){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"CANDIDATE_BUDGET_EXHAUSTED",flags:s.lastFlags};return summary(b);}
+   const pending=b.stages.filter(q=>!q.local?.passed);
+   if(!pending.length){b.phase="GROWTH";return summary(b);}
+   const s=pending.filter(q=>q.attempts<b.budget).sort((a,z)=>a.attempts-z.attempts)[0];
+   if(!s){b.phase="BLOCKED";b.blocker={displayId:pending[0].displayId,reason:"CANDIDATE_BUDGET_EXHAUSTED",remaining:pending.map(q=>({displayId:q.displayId,flags:q.lastFlags}))};return summary(b);}
    s.attempts++;try{const d=L.draftCandidate(s.settings),r=L.screenCandidate(d,b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft));
     if(!r.passed){failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null},"BUILD");}
     else{s.draft=d;s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic};s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}
@@ -58,14 +59,14 @@ function factory(L){
    const s=b.stages.find(q=>!q.strict?.passed);if(!s){b.phase="COMPLETE";return summary(b);}
    try{const q=L.assess(s.draft,session(b)),similar=L.similarities(s.draft,b.stages.filter(x=>x!==s).map(x=>x.draft)).filter(x=>x.score>=.85);
     if(!q.qualityPassed||similar.length){const flags=[...(q.strictWarnings??q.unsupported??[]),...(similar.length?["DUPLICATE"]:[])];if(flags.includes("GROWTH_COVERAGE_INCOMPLETE")){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_COVERAGE_INCOMPLETE",flags};}else failStage(b,s,flags,{status:q.status,simpleWinRate:q.simpleWinRate??null},"STRICT");}
-    else{s.strict={passed:true,cohort:b.cohort,fingerprint:L.compile(s.draft).definition? q.fingerprint??s.local.fingerprint:s.local.fingerprint,flags:[]};s.phase="QUALIFIED";}
+    else{s.strict={passed:true,cohort:b.cohort,fingerprint:q.fingerprint??s.local.fingerprint,flags:[]};s.phase="QUALIFIED";}
    }catch(e){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"STRICT_ERROR",error:e.message};}
    return summary(b);
   }
   throw Error("unknown batch phase");
  }
  function extend(b,more=100){if(b.phase!=="BLOCKED"||b.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED")throw Error("not a budget blocker");if(!Number.isInteger(more)||more<1||b.budget+more>1000)throw Error("budget limit");b.budget+=more;b.phase="BUILD";b.blocker=null;return summary(b);}
- function exportBundle(b){if(b.phase!=="COMPLETE"||b.stages.some(s=>!s.strict?.passed||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:1,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
+ function exportBundle(b){if(b.phase!=="COMPLETE"||b.stages.some(s=>!s.strict?.passed||s.strict.fingerprint!==s.local?.fingerprint||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:1,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
  return {init,step,summary,extend,exportBundle};
 }
 module.exports={factory,repairSettings};
