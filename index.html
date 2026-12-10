@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.72</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.73</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -27,20 +27,20 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .mainHome .mainMenu{position:absolute;left:12px;right:12px;top:763px;height:120px;display:flex;justify-content:center;gap:9px}
 .mainHome .mainMenu button{position:relative;isolation:isolate;flex:0 0 120px;width:120px;height:120px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:30px;line-height:1;box-sizing:border-box;padding:8px 3px 5px}
 .mainHome .mainMenu .rasterButton,.mainHome .mainMenu .rasterButton:active{background-image:none}
-.mainHome .mainMenu .rasterButton::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/ui/dumshot_square_button_gray.png?v=0.3.72") center/100% 100% no-repeat;filter:var(--menu-tint)}
-.mainHome .mainMenu .rasterButton:active::before{background-image:url("assets/ui/dumshot_square_button_gray_pressed.png?v=0.3.72")}
+.mainHome .mainMenu .rasterButton::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/ui/dumshot_square_button_gray.png?v=0.3.73") center/100% 100% no-repeat;filter:var(--menu-tint)}
+.mainHome .mainMenu .rasterButton:active::before{background-image:url("assets/ui/dumshot_square_button_gray_pressed.png?v=0.3.73")}
 .mainHome .mainMenu #character{--menu-tint:sepia(.9) saturate(1.8) hue-rotate(325deg)}
 .mainHome .mainMenu #mainShop{--menu-tint:sepia(.85) saturate(1.7) hue-rotate(47deg)}
 .mainHome .mainMenu #upgrade{--menu-tint:sepia(.85) saturate(1.7) hue-rotate(155deg)}
-.menuSprite{display:inline-block;flex:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.72");background-repeat:no-repeat;vertical-align:middle}
+.menuSprite{display:inline-block;flex:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.73");background-repeat:no-repeat;vertical-align:middle}
 .mainMenu .menuSprite{display:inline-block}
-.mainHome .mainMenu .homeMenuIcon{display:block;flex:none;overflow:hidden;pointer-events:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.72");background-repeat:no-repeat}
+.mainHome .mainMenu .homeMenuIcon{display:block;flex:none;overflow:hidden;pointer-events:none;background-image:url("assets/ui/dumshot_icons_2x3_final.png?v=0.3.73");background-repeat:no-repeat}
 .mainHome .mainMenu .homeMenuLabel{display:block;flex:none;width:100%;white-space:nowrap;text-align:center;line-height:30px;font-size:30px;letter-spacing:normal;paint-order:stroke fill;-webkit-text-stroke:0.3em var(--art-ink)}
 .mainUpgrade .characterPreview{width:220px;height:220px;background:transparent;flex:none;touch-action:auto}
 .mainUpgrade .outfitGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .mainUpgrade .outfitChoice{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px;padding:3px;font-size:17px}
 .mainUpgrade .outfitChoice[aria-pressed="true"]{outline:2px solid #f3df91;outline-offset:-3px}
-.outfitSprite{display:block;width:72px;height:72px;background-image:url("assets/characters/dumshot_outfits6_2x3.png?v=0.3.72");background-size:216px 144px;background-repeat:no-repeat}
+.outfitSprite{display:block;width:72px;height:72px;background-image:url("assets/characters/dumshot_outfits6_2x3.png?v=0.3.73");background-size:216px 144px;background-repeat:no-repeat}
 .mainUpgrade .menuHeading{display:flex;align-items:center;gap:8px}.mainUpgrade .menuHeading h2{margin:0;font-size:26px}
 .mainUpgrade .menuNote{font-size:17px;line-height:1.3;color:#d7d6c7}
 .mainUpgrade .shopScroll{overflow-y:auto;overscroll-behavior:contain}
@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.72";
+  const version="0.3.73";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -606,8 +606,15 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function previousLanes(seed,d,l){if(d<=0)return [];return lanes(seed,d-1).filter(p=>nextLanes(seed,d-1,p).includes(l));}
   function node(seed,depth,lane){const r=random(78127+depth*9817+lane*1831),chapter=Math.floor((depth-1)/10)+1,checkpoint=depth%10===0,tier=stageData[depth+"-"+lane]?.tier??(checkpoint?3:r()<.24?3:r()<.54?2:1),pool=["walker","runner","tank","clown","animal"],pi=Math.floor(r()*patterns.length),first=pi===1?"runner":pi===2?"tank":pi===3?"clown":pool[Math.floor(r()*5)],second=pool[(pool.indexOf(first)+1+Math.floor(r()*4))%5],reward=r()<.28?"skill":r()<.4?"weapon":"coin";return {id:depth+"-"+lane,depth,lane,tier,chapter,region:regions[(chapter-1)%regions.length],pattern:patterns[pi],checkpoint,types:stageData[depth+"-"+lane]?[...new Set(stageData[depth+"-"+lane].spawns.map(e=>e[1]))]:tier===3?[first,second,"boss"]:[first,second],duration:stageData[depth+"-"+lane]?.duration??Math.min(65,22+tier*8+Math.floor(chapter/3)*2),coins:stageData[depth+"-"+lane]?.economy?.clearCoins??defaultStageCoins(depth,tier,checkpoint),reward:stageData[depth+"-"+lane]?.economy?.reward??reward,discount:stageData[depth+"-"+lane]?.economy?.discount??(reward==="coin"?0:tier===3?.35:.20)};}
   function map(s,rows=10,first=1){return Array.from({length:rows},(_,i)=>{let d=first+i;return lanes(s.seed,d).map(l=>node(s.seed,d,l));});}
-  function regionUnlocked(s,chapter,done=new Set(s.cleared)){for(let i=1;i<chapter;i++)if(!done.has((i*10)+"-2"))return false;return true;}
-  function frontierRegion(s){let i=1;while(s.cleared.includes((i*10)+"-2"))i++;return i-1;}
+  function regionUnlocked(s,chapter,done=new Set(s.cleared)){
+   if(chapter===1)return true;
+   if(!Number.isSafeInteger(chapter)||chapter<1)return false;
+   if([...done].some(id=>Math.ceil(Number(id.split("-")[0])/10)===chapter))return true;
+   const a=atlasGrow(s.seed,0,0,chapter),z=a.regions[chapter-1],k=atlasDistance(z.q/7,z.r/7)+1;
+   atlasGrow(s.seed,0,0,1+3*k*(k+1));
+   return z.gates.some(p=>p.links.some(id=>{const q=a.byId.get(id);return q&&q.n.chapter!==chapter&&done.has(id);}));
+  }
+  function frontierRegion(s){return s.lastStage?Math.max(0,Math.ceil(Number(s.lastStage.split("-")[0])/10)-1):0;}
   // Compact territories: exactly one representative boss at each center.
   const atlasDirs=[[0,-1],[-1,0],[-1,1],[0,1],[1,0],[1,-1]],atlasKey=(q,r)=>q+","+r,atlasDistance=(q,r)=>Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r));
   let atlasCache=null;
@@ -615,62 +622,60 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    if(i===0)return {q:0,r:0};const k=Math.ceil((Math.sqrt(12*i+9)-3)/6),first=1+3*k*(k-1),off=((i-first-(k-1))%(6*k)+6*k)%(6*k);
    const side=Math.floor(off/k),t=off%k;let q=k,r=0;for(let j=0;j<side;j++){q+=atlasDirs[j][0]*k;r+=atlasDirs[j][1]*k;}return {q:q+atlasDirs[side][0]*t,r:r+atlasDirs[side][1]*t};
   }
-  function atlasData(seed){if(!atlasCache||atlasCache.seed!==seed)atlasCache={seed,depth:0,items:[],byId:new Map(),byCell:new Map(),regions:[],origin:{q:0,r:3}};return atlasCache;}
+  function atlasData(seed){if(!atlasCache||atlasCache.seed!==seed)atlasCache={seed,depth:0,items:[],byId:new Map(),byCell:new Map(),regions:[],regionCells:new Map(),origin:{q:0,r:0}};return atlasCache;}
   function atlasGrow(seed,depth=0,count=0,regionCount=0){
    const a=atlasData(seed);
    while(a.depth<depth||a.items.length<count||a.regions.length<regionCount){
-    const chapter=a.regions.length,center=atlasCell(chapter),next=atlasCell(chapter+1),prev=chapter?atlasCell(chapter-1):null,cq=center.q*7,cr=center.r*7,exit={q:3*(next.q-center.q),r:3*(next.r-center.r)},entry=prev?{q:3*(prev.q-center.q),r:3*(prev.r-center.r)}:null;
-    if(atlasDistance(exit.q,exit.r)!==3||entry&&atlasDistance(entry.q,entry.r)!==3)throw Error("nonlocal gateway");
+    const chapter=a.regions.length,center=atlasCell(chapter),cq=center.q*7,cr=center.r*7;
     const normal=[],first=chapter*10+1;for(let d=first;d<first+9;d++)for(const lane of lanes(seed,d))normal.push(node(seed,d,lane));
-    const boss=node(seed,first+9,2),rng=random(seed+chapter*39133+1921),slots=[],used=new Set(["0,0"]);
-    if(!chapter)used.add("0,3");
-    const put=p=>{const k=atlasKey(p.q,p.r);if(!used.has(k)){used.add(k);slots.push(p);}};
-    if(!chapter){put({q:0,r:2});put({q:-1,r:3});put({q:1,r:2});}else put(entry);
-    put(exit);
-    for(const g of [entry,exit].filter(Boolean)){put({q:g.q*2/3,r:g.r*2/3});put({q:g.q/3,r:g.r/3});}
-    // Reserve three independent approaches to the boss before filling optional sites.
-    // In the first territory the three starting nodes are the three entrances.
-    const p=(q,r)=>({q,r});let bossRoutes;
-    if(!chapter)bossRoutes=[[p(0,2),p(0,1),p(0,0)],[p(-1,3),p(-1,2),p(-1,1),p(0,0)],[p(1,2),p(1,1),p(1,0),p(0,0)]];
-    else{
-     const e=p(entry.q/3,entry.r/3),i=atlasDirs.findIndex(([q,r])=>q===e.q&&r===e.r);
-     if(i<0)throw Error("invalid entry direction");
-     bossRoutes=[[entry,p(2*e.q,2*e.r),e,p(0,0)]];
-     for(const side of [-1,1]){const [fq,fr]=atlasDirs[(i+side+6)%6];bossRoutes.push([entry,p(2*e.q+fq,2*e.r+fr),p(e.q+fq,e.r+fr),p(fq,fr),p(0,0)]);}
-    }
-    for(const route of bossRoutes)for(const point of route)put(point);
-    // Fill the inner territory first, then its irregular outer rim.
-    const candidates=[];for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(atlasDistance(q,r)<=3&&!used.has(atlasKey(q,r)))candidates.push({q,r,rank:atlasDistance(q,r)*10+rng()});
-    candidates.sort((x,y)=>x.rank-y.rank);for(const p of candidates)if(slots.length<normal.length)put(p);
-    if(slots.length!==normal.length)throw Error("region capacity");
+    const boss=node(seed,first+9,2),rng=random(seed+chapter*39133+1921),slots=[],used=new Set(["1,1"]);
+    const put=(q,r)=>{const key=atlasKey(q,r);if(!used.has(key)){used.add(key);slots.push({q,r});}};
+    // First stage at the territory center, with six radial routes to six distinct outer gateways.
+    const orderedDirs=[atlasDirs[3],atlasDirs[4],atlasDirs[0],atlasDirs[1],atlasDirs[2],atlasDirs[5]];
+    put(0,0);for(const [q,r] of orderedDirs)put(q,r);
+    for(const [q,r] of orderedDirs)put(2*q,2*r);
+    const gateSlots=atlasDirs.map(([q,r])=>({q:3*q,r:3*r}));
+    const extras=[];for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(atlasDistance(q,r)<=3&&!used.has(atlasKey(q,r))&&!gateSlots.some(p=>p.q===q&&p.r===r))extras.push({q,r,rank:atlasDistance(q,r)*10+rng()});
+    extras.sort((x,y)=>x.rank-y.rank);
+    for(const p of extras)if(slots.length<normal.length-6)put(p.q,p.r);
+    for(const p of gateSlots)put(p.q,p.r);
+    if(slots.length!==normal.length)throw Error("region capacity "+chapter);
     const records=normal.map((n,i)=>({n,q:cq+slots[i].q,r:cr+slots[i].r,order:a.items.length+i,links:[]}));
-    const bp={n:boss,q:cq,r:cr,order:a.items.length+normal.length,links:[]};records.push(bp);
-    const local=new Map(records.map(p=>[atlasKey(p.q,p.r),p])),link=(p,q)=>{if(!p.links.includes(q.n.id)){p.links.push(q.n.id);q.links.push(p.n.id);}};
-    const candidatesEdges=[];for(const p of records)for(const [dq,dr] of atlasDirs){const q=local.get(atlasKey(p.q+dq,p.r+dr));if(q&&p.order<q.order)candidatesEdges.push({p,q,rank:(p===bp||q===bp?100:0)+rng()});}
-    candidatesEdges.sort((x,y)=>x.rank-y.rank);
+    const bp={n:boss,q:cq+1,r:cr+1,order:a.items.length+normal.length,links:[]};records.push(bp);
+    const local=new Map(records.map(p=>[atlasKey(p.q,p.r),p])),at=(q,r)=>local.get(atlasKey(cq+q,cr+r)),link=(p,q)=>{if(!p.links.includes(q.n.id)){p.links.push(q.n.id);q.links.push(p.n.id);}};
     const parents=new Map(records.map(p=>[p.n.id,p.n.id]));
     const find=id=>{while(parents.get(id)!==id){parents.set(id,parents.get(parents.get(id)));id=parents.get(id);}return id;};
-    // Keep the reserved routes even when they create cycles: the player can
-    // approach the same boss through different normal stages.
     const merge=(p,q)=>{const x=find(p.n.id),y=find(q.n.id);if(x!==y)parents.set(x,y);};
-    for(const route of bossRoutes)for(let i=1;i<route.length;i++){
-     const a0=route[i-1],a1=route[i],p=local.get(atlasKey(cq+a0.q,cr+a0.r)),q=local.get(atlasKey(cq+a1.q,cr+a1.r));
-     if(!p||!q||atlasDistance(p.q-q.q,p.r-q.r)!==1)throw Error("invalid boss approach");
-     link(p,q);merge(p,q);
-    }
-    for(const {p,q} of candidatesEdges){const x=find(p.n.id),y=find(q.n.id);if(x!==y){merge(p,q);link(p,q);}}
+    const connect=(p,q)=>{if(!p||!q)throw Error("missing reserved route");link(p,q);merge(p,q);};
+    for(const [q,r] of atlasDirs){connect(at(0,0),at(q,r));connect(at(q,r),at(2*q,2*r));connect(at(2*q,2*r),at(3*q,3*r));}
+    const candidatesEdges=[];for(const p of records)if(p!==bp)for(const [dq,dr] of atlasDirs){const q=local.get(atlasKey(p.q+dq,p.r+dr));if(q&&q!==bp&&p.order<q.order)candidatesEdges.push({p,q,rank:rng()});}
+    candidatesEdges.sort((x,y)=>x.rank-y.rank);
+    for(const {p,q} of candidatesEdges)if(find(p.n.id)!==find(q.n.id))connect(p,q);
+    // Boss has three local approaches, but is not a gate prerequisite.
+    for(const [q,r] of [[1,0],[0,1],[2,0]])connect(bp,at(q,r));
     if(records.some(p=>find(p.n.id)!==find(bp.n.id)))throw Error("disconnected territory "+chapter);
-    for(const {p,q} of candidatesEdges)if(p!==bp&&q!==bp&&p.links.length<3&&q.links.length<3&&!p.links.includes(q.n.id)&&rng()<.13)link(p,q);
-    const outgoing=local.get(atlasKey(cq+exit.q,cr+exit.r)),incoming=entry&&local.get(atlasKey(cq+entry.q,cr+entry.r));
-    if(chapter){const last=a.regions[chapter-1];if(!incoming||!last.outgoing||atlasDistance(incoming.q-last.outgoing.q,incoming.r-last.outgoing.r)!==1)throw Error("invalid territory bridge");link(last.outgoing,incoming);}
+    for(const {p,q} of candidatesEdges)if(p.links.length<3&&q.links.length<3&&!p.links.includes(q.n.id)&&rng()<.13)link(p,q);
+    const gates=gateSlots.map((point,i)=>{
+     const p=at(point.q,point.r);if(!p||p===bp||p.n.depth===first)throw Error("invalid gateway");
+     const difficulty=(i+chapter)%6+1,tier=difficulty<=2?2:3;
+     p.n={...p.n,gate:true,gateDifficulty:difficulty,gateDirection:i,tier:stageData[p.n.id]?.tier??tier,duration:stageData[p.n.id]?.duration??(32+5*difficulty+Math.floor(chapter/3)*2)};
+     return p;
+    });
+    for(let i=0;i<6;i++){const [dq,dr]=atlasDirs[i],other=a.regionCells.get(atlasKey(cq+7*dq,cr+7*dr));if(other)link(gates[i],other.gates[(i+3)%6]);}
     for(const p of records){const k=atlasKey(p.q,p.r);if(a.byCell.has(k))throw Error("territory overlap");a.items.push(p);a.byId.set(p.n.id,p);a.byCell.set(k,p);}
-    a.regions.push({chapter,q:cq,r:cr,name:boss.region,boss:bp,records,outgoing,incoming});a.depth=first+9;
+    const zone={chapter,q:cq,r:cr,name:boss.region,boss:bp,records,gates,start:at(0,0)};a.regions.push(zone);a.regionCells.set(atlasKey(cq,cr),zone);a.depth=first+9;
    }
    return a;
   }
   function atlasRecord(seed,n){return atlasGrow(seed,n.depth).byId.get(n.id);}
-  function atlasAdjacent(seed,n){const p=atlasRecord(seed,n);if(!p)return [];atlasGrow(seed,0,0,n.chapter+1);return p.links.slice();}
-  function status(s,n,done=new Set(s.cleared)){if(!n||!Number.isSafeInteger(n.depth)||n.depth<1||!lanes(s.seed,n.depth).includes(n.lane)||n.id!==n.depth+"-"+n.lane)return "locked";if(done.has(n.id))return "cleared";if(!certified.has(n.id))return "locked";if(regionUnlocked(s,n.chapter,done)&&(n.depth===1||atlasAdjacent(s.seed,n).some(id=>done.has(id))))return "open";return "locked";}
+  function atlasAdjacent(seed,n){const p=atlasRecord(seed,n);if(!p)return [];if(p.n.gate){const z=atlasData(seed).regions[p.n.chapter-1],k=atlasDistance(z.q/7,z.r/7)+1;atlasGrow(seed,0,0,1+3*k*(k+1));}return p.links.slice();}
+  function pathOpen(s,n,done=new Set(s.cleared)){
+   if(!n||!Number.isSafeInteger(n.depth)||n.depth<1||!lanes(s.seed,n.depth).includes(n.lane)||n.id!==n.depth+"-"+n.lane)return false;
+   const p=atlasRecord(s.seed,n);if(!p)return false;
+   if(p.n.chapter>1)return regionUnlocked(s,p.n.chapter,done);
+   return (p.q===0&&p.r===0)||p.links.some(id=>done.has(id));
+  }
+  function status(s,n,done=new Set(s.cleared)){if(!n||!Number.isSafeInteger(n.depth)||n.depth<1||!lanes(s.seed,n.depth).includes(n.lane)||n.id!==n.depth+"-"+n.lane)return "locked";if(done.has(n.id))return "cleared";return certified.has(n.id)&&pathOpen(s,n,done)?"open":"locked";}
   const selectable=(s,n)=>status(s,n)==="open";
   function stageReward(s,n){const replay=s.cleared.includes(n.id);return {coins:replay?0:(stageData[n.id]?.economy?.clearCoins??defaultStageCoins(n.depth,n.tier,n.checkpoint,rules(s))),replay,discount:replay||n.reward==="coin"?null:{kind:n.reward,amount:n.discount}};}
   const cost=(base,level,discount,p)=>Math.max(1,Math.ceil(base*(1+level*p.priceGrowth)*(1-(discount||0))));
@@ -681,7 +686,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function buySkill(s,id){if(!s.shop||!s.shop.offers.includes(id)||s.shop.sold.includes(id)||(s.skills[id]||0)>=cap)return false;const p=skillPrice(s,id);if(s.coins<p)return false;s.coins-=p;s.skills[id]=(s.skills[id]||0)+1;s.shop.sold.push(id);return true;}
   function buyWeapon(s,side,id,fromMainShop=false){if((!s.shop&&!fromMainShop)||!s.hands[side]||!weapons.some(x=>x.id===id)||(s.hands[side].owned[id]||0)>=rules(s).weaponLevelCap)return false;const p=weaponPrice(s,side,id);if(s.coins<p)return false;s.coins-=p;s.hands[side].owned[id]=(s.hands[side].owned[id]||0)+1;equip(s,side,id);return true;}
   function finish(s,g,won){if(g.settled||(g.mode==="stage"&&s.cleared.includes(g.node.id)))return false;g.settled=true;if(g.mode==="endless")bankEndless(s,g);else s.coins+=won?g.earned:Math.floor(g.earned*rules(s).stage.failedKillPercent/100);if(g.mode==="stage"&&won){const reward=stageReward(s,g.node);s.lastStage=g.node.id;if(!reward.replay){s.cleared.push(g.node.id);if(g.node.depth>=s.depth){s.depth=g.node.depth;s.lane=g.node.lane;}}s.coins+=reward.coins;s.discount=reward.discount;}else{s.discount=null;}offers(s);s.shop.mode=g.mode;s.shop.stageId=g.node?.id||null;s.shop.won=won;s.shop.earned=g.earned;s.shop.kills=g.kills;s.shop.time=Math.floor(g.time);return true;}
-  function start(s,mode,n){if(s.shop||!["stage","endless"].includes(mode))return null;if(mode==="stage"&&!selectable(s,n||{}))return null;const selected=mode==="stage"?node(s.seed,n.depth,n.lane):null;return createBattle(s,mode,selected,selected?stageDefinition(selected.id):null);}
+  function start(s,mode,n){if(s.shop||!["stage","endless"].includes(mode))return null;if(mode==="stage"&&!selectable(s,n||{}))return null;const selected=mode==="stage"?atlasRecord(s.seed,n).n:null;return createBattle(s,mode,selected,selected?stageDefinition(selected.id):null);}
   // Offline verifier uses the same simulation, without requiring prior certification.
   function verificationStart(s,id,def){const [depth,lane]=id.split("-").map(Number);const n={...node(s.seed,depth,lane),tier:def.tier,duration:def.duration};return createBattle(s,"stage",n,def);}
   function createBattle(s,mode,selected,def){const policy=rules(s),lv=id=>s.skills[id]||0,ss=policy.skillStats,hp=100+lv("health")*ss.health;const hands=s.hands.map((slot,side)=>{const w=weapons.find(x=>x.id===slot.equipped)||weapons[0],wl=slot.owned[w.id]||1,z=policy.weaponStats[w.id];return {side,id:w.id,name:w.name,level:wl,fire:side*.12,angle:-Math.PI/2,fired:0,recoil:0,damage:z.damage*(1+(wl-1)*z.damageGrowth)*(1+lv("power")*ss.power),delay:z.delay/(1+lv("rapid")*ss.rapid),count:z.count+lv("multi")*ss.multi,spread:z.spread};});return {mode,node:selected,definition:def,economy:rules(s),endless:mode==="endless"?endlessInit(s):null,tick:0,spawnIndex:0,escaped:0,rng:random(selected?78127+selected.depth*9173+selected.lane*5311:78127+endlessRecord(s).checkpointTick),spawnRng:random(53891+endlessRecord(s).checkpointTick),obstacles:def?def.obstacles.map(([col,row,w,h,kind])=>({col,row,w,h,kind})):[],time:0,distance:0,scrollSpeed:forwardSpeed,hp,maxHp:hp,x:207,y:460,targetX:207,targetY:460,earned:0,kills:0,enemies:[],shots:[],hostile:[],turrets:(def?.turrets||[]).map(t=>({...t,heading:radians(t.angle),locked:null,nextTick:t.startTick,fireTick:0,warning:false,shotIndex:0})),projectileId:0,poison:[],threats:{launched:0,hit:0,blocked:0,expired:0,offscreen:0,minClearance:Infinity},trace:null,fx:[],fxId:0,playerFlash:0,spawn:0,hands,bossSpawned:false,settled:false,result:null,stats:{speed:180*(1+lv("speed")*ss.speed),armor:1/(1+lv("armor")*ss.armor),regen:lv("regen")*ss.regen,crit:Math.min(1,lv("crit")*ss.crit)}};}
@@ -877,7 +882,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 
  const background=Object.freeze({version:3,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
-  return {version,background,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,TICK,stageData,stageDefinition,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {version,background,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,TICK,stageData,stageDefinition,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const $=id=>document.getElementById(id), app=$("app"),saveKey="dumshot-v010",read=()=>{try{return C.migrate(JSON.parse(localStorage.getItem(saveKey)))}catch{return C.blank()}},persist=()=>{try{localStorage.setItem(saveKey,JSON.stringify(s))}catch{}};
  let s=read(),screen="home",shopHand=0,mapPage=C.frontierRegion(s),selected=null,g=null,raf=0,last=0,keys=new Set(),drag=false;
@@ -1076,7 +1081,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const crop=cell<6?200:cell===7?146:122,offset=(256-crop)/2,k=size/crop,x=-((cell%3)*256+offset)*k,y=-(Math.floor(cell/3)*256+offset)*k;
   return '<span aria-hidden="true" class="stageIcon '+extra+'" style="width:'+size+'px;height:'+size+'px;background-size:'+(768*k)+'px '+(768*k)+'px;background-position:'+x+'px '+y+'px"></span>';
  }
- function stageNodeArt(n,state){const size=n.checkpoint?78:[0,43,53,64][n.tier],cell=n.checkpoint?5:state==="cleared"?1:n.reward==="weapon"?2:n.reward==="skill"?3:4;return '<span class="nodeArt" style="width:'+size+'px;height:'+size+'px">'+stageMapIcon(cell,size)+(n.checkpoint&&state==="cleared"?stageMapIcon(1,25,"nodeBadge"):"")+stageMapIcon(6,30,"nodePointer")+'</span>';}
+ function stageNodeArt(n,state){const size=n.checkpoint?78:n.gate?68:[0,43,53,64][n.tier],cell=n.checkpoint?5:state==="cleared"?1:n.reward==="weapon"?2:n.reward==="skill"?3:4;return '<span class="nodeArt" style="width:'+size+'px;height:'+size+'px">'+stageMapIcon(cell,size)+(n.checkpoint&&state==="cleared"?stageMapIcon(1,25,"nodeBadge"):"")+stageMapIcon(6,30,"nodePointer")+'</span>';}
 
  function map(){
   const done=new Set(s.cleared),statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"},visible=new Map();
@@ -1104,35 +1109,35 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    for(const p of records){
     const n=p.n,pos=position(p),screenP=screenPos(pos),distance=Math.hypot(pos.x-camera.x,pos.y-camera.y);
     if(distance<closest){closest=distance;nearest=n;}
-    if(n.depth===1)line({x:(a.origin.q+a.origin.r/2)*RADIAL_STEP,y:a.origin.r*RADIAL_STEP*HEX_Y},pos,null,n);
+    
     for(const id of p.links){const q=a.byId.get(id);if(!q||n.chapter!==q.n.chapter)continue;const key=[n.id,id].sort().join("|");if(edges.has(key))continue;edges.add(key);line(pos,position(q),n,q.n);}
     if(screenP.x< -45||screenP.x>MAP_W+45||screenP.y< -50||screenP.y>MAP_H+50)continue;
-    keep.add(n.id);let item=visible.get(n.id),state=C.status(s,n,done);
-    if(!item){const button=document.createElement("button");button.dataset.node=n.id;const label=n.depth+"-"+(n.lane+1);button.setAttribute("aria-label",label+" "+(n.checkpoint?"지역 보스":statusLabel[state]));button.innerHTML=stageNodeArt(n,state)+'<span class="nodeLabel">'+(n.checkpoint?"지역 보스":label)+'</span>';graphRoot.appendChild(button);item={button,n};visible.set(n.id,item);}
-    const on=selected?.id===n.id;item.button.className="stageNode "+state+(on?" chosen":"");item.button.style.left=(screenP.x-39)+"px";item.button.style.top=(screenP.y-36)+"px";item.button.setAttribute("aria-pressed",String(on));
+    keep.add(n.id);let item=visible.get(n.id),state=C.status(s,n,done),visualState=state==="locked"&&C.pathOpen(s,n,done)?"pending":state;
+    if(!item){const button=document.createElement("button");button.dataset.node=n.id;const label=n.depth+"-"+(n.lane+1);button.setAttribute("aria-label",label+" "+(n.checkpoint?"지역 보스":n.gate?"관문 "+n.gateDifficulty:statusLabel[state]));button.innerHTML=stageNodeArt(n,state)+'<span class="nodeLabel">'+(n.checkpoint?"지역 보스":label)+'</span>';graphRoot.appendChild(button);item={button,n};visible.set(n.id,item);}
+    const on=selected?.id===n.id;item.button.className="stageNode "+visualState+(on?" chosen":"");item.button.style.left=(screenP.x-39)+"px";item.button.style.top=(screenP.y-36)+"px";item.button.setAttribute("aria-pressed",String(on));
    }
    // Draw inter-region gateways explicitly, on top of the territory borders and ordinary routes.
    // The bridge is present in the atlas graph even before the next region is unlocked.
-   const bridgeIndices=new Set(regions.flatMap(zone=>[zone.chapter-1,zone.chapter]).filter(i=>i>=0));
-   for(const i of bridgeIndices){
-    const zone=a.regions[i],next=a.regions[i+1],p=zone?.outgoing,q=next?.incoming;
-    if(!p||!q||!p.links.includes(q.n.id))continue;
+   const bridgeEdges=new Set();
+   for(const zone of regions)for(const p of zone.gates)for(const id of p.links){
+    const q=a.byId.get(id);if(!q||q.n.chapter===p.n.chapter)continue;
+    const key=[p.n.id,q.n.id].sort().join("|");if(bridgeEdges.has(key))continue;bridgeEdges.add(key);
     const x=screenPos(position(p)),y=screenPos(position(q));
     if(Math.max(x.x,y.x)<-16||Math.min(x.x,y.x)>MAP_W+16||Math.max(x.y,y.y)<-16||Math.min(x.y,y.y)>MAP_H+16)continue;
-    ctx.save();line(position(p),position(q),p.n,q.n);ctx.restore();
+    line(position(p),position(q),p.n,q.n);
    }
    for(const [id,item] of visible)if(!keep.has(id)){item.button.remove();visible.delete(id);}
-   ctx.setLineDash([]);const o=screenPos({x:(a.origin.q+a.origin.r/2)*RADIAL_STEP,y:a.origin.r*RADIAL_STEP*HEX_Y});origin.style.left=(o.x-38)+"px";origin.style.top=(o.y-10)+"px";origin.hidden=o.x< -80||o.x>MAP_W+80||o.y< -40||o.y>MAP_H+40;
+   ctx.setLineDash([]);const o=screenPos({x:(a.origin.q+a.origin.r/2)*RADIAL_STEP,y:a.origin.r*RADIAL_STEP*HEX_Y});origin.style.left=(o.x-38)+"px";origin.style.top=(o.y-10)+"px";origin.hidden=true;
    setRegion(nearest);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render();});}
-  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){camera=position(p);render();select(n);return;}}const a=C.atlasGrow(s.seed,10);camera={x:(a.origin.q+a.origin.r/2)*RADIAL_STEP,y:(a.origin.r-1.3)*RADIAL_STEP*HEX_Y};render();}
+  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){camera=position(p);render();select(p.n);return;}}const a=C.atlasGrow(s.seed,10);camera={x:0,y:0};render();}
   function select(n){
-   if(!n)return;selected=n;const state=C.status(s,n,done),data=C.stageData[n.id],r=C.stageReward(s,n),difficulty=["","쉬움","보통","위험"][n.tier];
+   if(!n)return;n=C.atlasRecord(s.seed,n)?.n||n;selected=n;const state=C.status(s,n,done),data=C.stageData[n.id],r=C.stageReward(s,n),difficulty=n.gate?"관문 · 난이도 "+n.gateDifficulty:["","쉬움","보통","위험"][n.tier];
    render();
-   const hazards=data?((data.turrets?.length||0)+" 포탑 / "+(data.obstacles?.filter(o=>o[4]!=="turret_base").length||0)+" 장애물"):"전투 데이터 미확정";
+   const hazards=(data?((data.turrets?.length||0)+" 포탑 / "+(data.obstacles?.filter(o=>o[4]!=="turret_base").length||0)+" 장애물"):"전투 데이터 미확정")+(n.gate?" · 클리어 시 인접 지역 개방":"");
    const enemies=n.types.map(enemyName).join(" · ");
-   $("detail").innerHTML='<h2>'+n.depth+'-'+(n.lane+1)+' · '+(n.checkpoint?"지역 보스":difficulty)+' · '+n.duration+'초</h2><p>출현: '+enemies+'</p><p>'+hazards+'</p><div class="mapReward">'+stageMapIcon(8,32)+' '+(r.replay?"보상 수령 완료":r.coins+' 코인')+(r.discount?' · '+(r.discount.kind==="skill"?"스킬":"무기")+' '+Math.round(r.discount.amount*100)+'% 할인':"")+'</div><p class="mapStatus">'+(state==="open"?"입장 가능":state==="cleared"?"공략 완료 · 재입장 불가":data?(C.regionUnlocked(s,n.chapter,done)?"연결된 스테이지 클리어 필요":"이전 지역 보스 클리어 필요"):"미개방 · 제작/검증 대기")+'</p>';
+   $("detail").innerHTML='<h2>'+n.depth+'-'+(n.lane+1)+' · '+(n.checkpoint?"지역 보스":difficulty)+' · '+n.duration+'초</h2><p>출현: '+enemies+'</p><p>'+hazards+'</p><div class="mapReward">'+stageMapIcon(8,32)+' '+(r.replay?"보상 수령 완료":r.coins+' 코인')+(r.discount?' · '+(r.discount.kind==="skill"?"스킬":"무기")+' '+Math.round(r.discount.amount*100)+'% 할인':"")+'</div><p class="mapStatus">'+(state==="open"?"입장 가능":state==="cleared"?"공략 완료 · 재입장 불가":data?(C.regionUnlocked(s,n.chapter,done)?"연결된 스테이지 클리어 필요":"인접 지역 관문 클리어 필요"):"미개방 · 제작/검증 대기")+'</p>';
    const enter=$("enter");enter.disabled=state!=="open";enter.textContent=state==="open"?"입장":state==="cleared"?"공략 완료":"미개방";enter.dataset.art=state==="open"?"stage":"neutral";if(art)applyMainArt(root,art);
   }
 
