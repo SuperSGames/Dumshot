@@ -1,9 +1,11 @@
 # 화면·원화·애니메이션
 
 ## 화면
-414×896 세로 고정, 전체만 균일 스케일, 펀치홀 5px. 각지고 투박한 저채도 래스터 만화풍. 도현체(assets/fonts/DoHyeon-Regular.ttf, OFL): 일반 20px, 메인 버튼 32px, 제목 26px, 보조 14~18px.
+414×896 세로 고정, 전체만 균일 스케일, 펀치홀 5px. 각지고 투박한 저채도 래스터 만화풍. Rix열정도(RixYeoljeongdo) 공통 사용, 웹폰트 로딩 실패 시 도현체(assets/fonts/DoHyeon-Regular.ttf, OFL) 대체: 일반 20px, 메인 버튼 32px, 제목 26px, 보조 14~18px.
 
 **공통 글자 외곽선:** 게임 내 모든 글자의 외곽선 두께는 해당 글자 크기의 30%로 통일한다. 고정 px 두께를 사용하지 않고 글자 크기에 비례시킨다(CSS `-webkit-text-stroke: 0.3em var(--art-ink)`, `paint-order: stroke fill`). 외곽선 색상은 원화와 동일한 `#201810`으로 통일한다. 버튼, 제목, 본문, 숫자, HUD, 팝업, 보조 글자 등 모든 텍스트에 적용한다.
+
+**공통 글씨체:** 게임 내 HTML/CSS와 Canvas의 모든 글자는 동일한 `--game-font` 계열을 사용한다. 화면별 별도 system-ui 및 sans-serif 지정 금지. Canvas도 공통 `gameTextFont(size)`를 사용한다.
 
 **공통 비활성화 표현:** 모든 비활성화 UI(버튼·입력 요소·잠긴 스테이지·아이콘)는 불투명도 100%를 유지한다. 반투명 표현 금지. 채도를 낮추고 밝기를 눌러 회색 계열로 표현한다(기본 `grayscale(.82) brightness(.76)`). 원화 자체의 투명 배경, 형태와 외곽선은 유지한다.
 
