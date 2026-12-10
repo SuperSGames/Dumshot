@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 3.93</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 3.94</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -82,7 +82,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .stageMap .mapGraph{position:absolute;inset:0;overflow:hidden;touch-action:none}.stageMap .mapOrigin{position:absolute;width:76px;text-align:center;font-size:18px;color:#fff3db;pointer-events:none}
 .stageMap .mapLinks{position:absolute;left:0;top:0;width:414px;height:720px;pointer-events:none;background:transparent;touch-action:none}
 .stageMap .stageNode{position:absolute;width:78px;height:86px;border:0;background:transparent;color:#51351d;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px #f0d49a;touch-action:none}
-.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=3.93");background-repeat:no-repeat;vertical-align:middle}
+.stageIcon{display:inline-block;flex:none;background-image:url("assets/ui/stage_icons_3x3.png?v=3.94");background-repeat:no-repeat;vertical-align:middle}
 .stageMap .stageNode .nodeArt{position:relative;flex:none}
 .stageMap .stageNode .nodePointer{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px #42280e)}
 .stageMap .stageNode.chosen .nodePointer{display:block}
@@ -131,14 +131,14 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="3.93";
+  const version="3.94";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
-  const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
-  const enemies={walker:{name:"일반 좀비",hp:32,speed:42,damage:10},runner:{name:"빠른 좀비",hp:24,speed:76,damage:9},tank:{name:"뚱뚱한 좀비",hp:100,speed:25,damage:19},clown:{name:"삐에로 좀비",hp:45,speed:37,damage:12},animal:{name:"동물 좀비",hp:26,speed:90,damage:8},boss:{name:"대형 보스",hp:420,speed:21,damage:30}};
+  const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
+  const enemies={walker:{name:"일반 좀비",hp:15,speed:57,damage:5},runner:{name:"빠른 좀비",hp:12,speed:82,damage:7},tank:{name:"뚱뚱한 좀비",hp:64,speed:30,damage:14},clown:{name:"삐에로 좀비",hp:45,speed:37,damage:12},animal:{name:"동물 좀비",hp:26,speed:90,damage:8},boss:{name:"대형 보스",hp:420,speed:21,damage:30}};
   const cap=5;
   // One shared economy policy for live gameplay and Lab simulations.
-  const economyPolicy=Object.freeze({schema:1,priceGrowth:0.55,weaponLevelCap:20,weaponStats:{pistol:{damage:18,delay:.48,count:1,spread:.12,damageGrowth:.28},shotgun:{damage:10,delay:.8,count:4,spread:.22,damageGrowth:.28},rifle:{damage:9,delay:.19,count:1,spread:.08,damageGrowth:.28}},skillStats:{power:.15,rapid:.17,speed:.08,health:20,armor:.16,multi:1,regen:.5,crit:.08},weaponPrices:{pistol:35,shotgun:70,rifle:80},skillPrices:{power:30,rapid:35,speed:25,health:30,armor:35,multi:55,regen:45,crit:40},stage:{base:18,perDepth:5,perTier:25,bossMultiplier:1.45,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20},failedKillPercent:100},endless:{checkpointMeters:100,revisitPercent:5,newPercent:100,checkpointBonus:100,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}}});
+  const economyPolicy=Object.freeze({schema:1,priceGrowth:0.55,weaponLevelCap:20,weaponStats:{pistol:{damage:24,delay:.27,count:1,spread:.12,damageGrowth:.28},shotgun:{damage:10,delay:.8,count:4,spread:.22,damageGrowth:.28},rifle:{damage:9,delay:.19,count:1,spread:.08,damageGrowth:.28}},skillStats:{power:.15,rapid:.17,speed:.08,health:20,armor:.16,multi:1,regen:.5,crit:.08},weaponPrices:{pistol:35,shotgun:70,rifle:80},skillPrices:{power:30,rapid:35,speed:25,health:30,armor:35,multi:55,regen:45,crit:40},stage:{base:18,perDepth:5,perTier:25,bossMultiplier:1.45,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20},failedKillPercent:100},endless:{checkpointMeters:100,revisitPercent:5,newPercent:100,checkpointBonus:100,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}}});
   const rules=s=>s?.labEconomy||economyPolicy;
   function validateEconomy(p){const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max,num=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max,validMap=(o,ids,max,min=0)=>o&&ids.every(id=>int(o[id],min,max));if(!p||p.schema!==1||!num(p.priceGrowth,0,5)||!int(p.weaponLevelCap,1,20)||!weapons.every(w=>{const z=p.weaponStats?.[w.id];return z&&num(z.damage,.1,1000)&&num(z.delay,.05,5)&&int(z.count,1,12)&&num(z.spread,0,1.57)&&num(z.damageGrowth,0,2);})||!skills.every(k=>num(p.skillStats?.[k.id],0,k.id==="health"?200:k.id==="crit"?.2:k.id==="multi"?3:5))||!int(p.skillStats.multi,0,3)||!validMap(p.weaponPrices,weapons.map(x=>x.id),100000,1)||!validMap(p.skillPrices,skills.map(x=>x.id),100000,1)||!p.stage||!int(p.stage.base,0,100000)||!int(p.stage.perDepth,0,1000)||!int(p.stage.perTier,0,100000)||!num(p.stage.bossMultiplier,1,10)||!int(p.stage.failedKillPercent,0,100)||!validMap(p.stage.killCoins,["walker","runner","tank","clown","animal","boss"],10000)||!p.endless||!int(p.endless.checkpointMeters,10,10000)||!int(p.endless.revisitPercent,0,100)||!int(p.endless.newPercent,1,200)||p.endless.revisitPercent>=p.endless.newPercent||!int(p.endless.checkpointBonus,0,100000)||!validMap(p.endless.killCoins,["walker","runner","tank","clown","animal","boss"],10000))throw Error("invalid economy policy");return JSON.parse(JSON.stringify(p));}
   function defaultStageCoins(depth,tier,boss,p=economyPolicy){return Math.round((p.stage.base+depth*p.stage.perDepth+tier*p.stage.perTier)*(boss?p.stage.bossMultiplier:1));}
@@ -249,132 +249,433 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     ],
     "spawns": [
       [
-        6,
+        0,
+        "walker",
+        92,
+        -6
+      ],
+      [
+        5,
+        "walker",
+        150,
+        -16
+      ],
+      [
+        10,
         "walker",
         207,
-        110
+        -26
       ],
       [
-        42,
+        15,
         "walker",
-        180,
-        40
+        264,
+        -6
       ],
       [
-        168,
+        20,
         "walker",
-        155,
+        322,
         -16
+      ],
+      [
+        120,
+        "walker",
+        -6,
+        224
+      ],
+      [
+        125,
+        "walker",
+        -16,
+        308
+      ],
+      [
+        130,
+        "walker",
+        -26,
+        392
+      ],
+      [
+        135,
+        "walker",
+        -6,
+        476
       ],
       [
         240,
         "walker",
-        250,
-        -16
-      ],
-      [
-        336,
-        "walker",
-        255,
-        -16
-      ],
-      [
         420,
-        "runner",
-        160,
-        -16
+        224
       ],
       [
-        540,
+        245,
         "walker",
-        145,
-        -16
+        430,
+        308
       ],
       [
-        582,
+        250,
         "walker",
-        215,
-        -16
+        440,
+        392
       ],
       [
-        684,
-        "walker",
-        265,
-        -16
-      ],
-      [
-        780,
-        "runner",
         255,
+        "walker",
+        420,
+        476
+      ],
+      [
+        360,
+        "walker",
+        104,
+        686
+      ],
+      [
+        365,
+        "walker",
+        173,
+        696
+      ],
+      [
+        370,
+        "walker",
+        241,
+        706
+      ],
+      [
+        375,
+        "walker",
+        310,
+        686
+      ],
+      [
+        480,
+        "walker",
+        92,
+        -6
+      ],
+      [
+        485,
+        "walker",
+        150,
         -16
       ],
       [
-        900,
-        "tank",
-        205,
+        490,
+        "walker",
+        207,
+        -26
+      ],
+      [
+        495,
+        "walker",
+        264,
+        -6
+      ],
+      [
+        500,
+        "walker",
+        322,
         -16
+      ],
+      [
+        600,
+        "runner",
+        -6,
+        245
+      ],
+      [
+        605,
+        "runner",
+        -16,
+        350
+      ],
+      [
+        610,
+        "runner",
+        -26,
+        455
+      ],
+      [
+        720,
+        "walker",
+        420,
+        210
+      ],
+      [
+        725,
+        "walker",
+        430,
+        280
+      ],
+      [
+        730,
+        "walker",
+        440,
+        350
+      ],
+      [
+        735,
+        "walker",
+        420,
+        420
+      ],
+      [
+        740,
+        "walker",
+        430,
+        490
+      ],
+      [
+        840,
+        "walker",
+        92,
+        686
+      ],
+      [
+        845,
+        "walker",
+        150,
+        696
+      ],
+      [
+        850,
+        "walker",
+        207,
+        706
+      ],
+      [
+        855,
+        "walker",
+        264,
+        686
+      ],
+      [
+        860,
+        "walker",
+        322,
+        696
+      ],
+      [
+        960,
+        "walker",
+        84,
+        -6
+      ],
+      [
+        965,
+        "walker",
+        133,
+        -16
+      ],
+      [
+        970,
+        "walker",
+        182,
+        -26
+      ],
+      [
+        975,
+        "walker",
+        232,
+        -6
+      ],
+      [
+        980,
+        "walker",
+        281,
+        -16
+      ],
+      [
+        985,
+        "walker",
+        330,
+        -26
       ],
       [
         1020,
-        "walker",
-        155,
-        -16
+        "tank",
+        420,
+        350
       ],
       [
-        1110,
-        "walker",
-        260,
-        -16
-      ],
-      [
-        1212,
+        1140,
         "runner",
-        155,
-        -16
+        420,
+        245
       ],
       [
-        1320,
+        1145,
+        "runner",
+        430,
+        350
+      ],
+      [
+        1150,
+        "runner",
+        440,
+        455
+      ],
+      [
+        1260,
         "walker",
-        185,
-        -16
+        -6,
+        210
+      ],
+      [
+        1265,
+        "walker",
+        -16,
+        280
+      ],
+      [
+        1270,
+        "walker",
+        -26,
+        350
+      ],
+      [
+        1275,
+        "walker",
+        -6,
+        420
+      ],
+      [
+        1280,
+        "walker",
+        -16,
+        490
       ],
       [
         1380,
         "walker",
-        250,
-        -16
+        92,
+        686
+      ],
+      [
+        1385,
+        "walker",
+        150,
+        696
+      ],
+      [
+        1390,
+        "walker",
+        207,
+        706
+      ],
+      [
+        1395,
+        "walker",
+        264,
+        686
+      ],
+      [
+        1400,
+        "walker",
+        322,
+        696
       ],
       [
         1500,
-        "walker",
-        145,
+        "runner",
+        121,
+        -6
+      ],
+      [
+        1505,
+        "runner",
+        207,
         -16
       ],
       [
-        1578,
+        1510,
         "runner",
-        255,
-        -16
+        293,
+        -26
+      ],
+      [
+        1620,
+        "walker",
+        420,
+        200
+      ],
+      [
+        1625,
+        "walker",
+        430,
+        260
+      ],
+      [
+        1630,
+        "walker",
+        440,
+        320
+      ],
+      [
+        1635,
+        "walker",
+        420,
+        380
+      ],
+      [
+        1640,
+        "walker",
+        430,
+        440
+      ],
+      [
+        1645,
+        "walker",
+        440,
+        500
       ],
       [
         1680,
-        "walker",
-        175,
-        -16
-      ],
-      [
-        1728,
-        "walker",
-        235,
-        -16
+        "tank",
+        -6,
+        350
       ],
       [
         1800,
         "walker",
-        205,
+        84,
+        -6
+      ],
+      [
+        1805,
+        "walker",
+        133,
         -16
+      ],
+      [
+        1810,
+        "walker",
+        182,
+        -26
+      ],
+      [
+        1815,
+        "walker",
+        232,
+        -6
+      ],
+      [
+        1820,
+        "walker",
+        281,
+        -16
+      ],
+      [
+        1825,
+        "walker",
+        330,
+        -26
       ]
-    ]
+    ],
+    "survival": true
   },
   "1-2": {
     "tier": 1,
@@ -643,7 +944,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     ]
   }
 };
-  const certificateFingerprints=/*CERTIFICATES*/{"1-1":"52d2df23","1-2":"67bdc1f1","1-3":"2487642c"}/*END_CERTIFICATES*/;
+  const certificateFingerprints=/*CERTIFICATES*/{"1-1":"5d8e373e","1-2":"67bdc1f1","1-3":"2487642c"}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
   const stageDefinition=id=>stageData[id]||null;
@@ -850,7 +1151,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function start(s,mode,n){if(s.shop||!["stage","endless"].includes(mode))return null;if(mode==="stage"&&!selectable(s,n||{}))return null;const selected=mode==="stage"?atlasRecord(s.seed,n).n:null;return createBattle(s,mode,selected,selected?stageDefinition(selected.id):null);}
   // Offline verifier uses the same simulation, without requiring prior certification.
   function verificationStart(s,id,def){const [depth,lane]=id.split("-").map(Number);const n={...node(s.seed,depth,lane),tier:def.tier,duration:def.duration};return createBattle(s,"stage",n,def);}
-  function createBattle(s,mode,selected,def){const policy=rules(s),lv=id=>s.skills[id]||0,ss=policy.skillStats,hp=100+lv("health")*ss.health;const hands=s.hands.map((slot,side)=>{const w=weapons.find(x=>x.id===slot.equipped)||weapons[0],wl=slot.owned[w.id]||1,z=policy.weaponStats[w.id];return {side,id:w.id,name:w.name,level:wl,fire:side*.12,angle:-Math.PI/2,fired:0,recoil:0,damage:z.damage*(1+(wl-1)*z.damageGrowth)*(1+lv("power")*ss.power),delay:z.delay/(1+lv("rapid")*ss.rapid),count:z.count+lv("multi")*ss.multi,spread:z.spread};});return {mode,node:selected,definition:def,economy:rules(s),endless:mode==="endless"?endlessInit(s):null,tick:0,spawnIndex:0,escaped:0,rng:random(selected?78127+selected.depth*9173+selected.lane*5311:78127+endlessRecord(s).checkpointTick),spawnRng:random(53891+endlessRecord(s).checkpointTick),obstacles:def?def.obstacles.map(([col,row,w,h,kind])=>({col,row,w,h,kind})):[],time:0,distance:0,scrollSpeed:forwardSpeed,hp,maxHp:hp,x:207,y:460,targetX:207,targetY:460,heading:-Math.PI/2,earned:0,kills:0,enemies:[],shots:[],hostile:[],turrets:(def?.turrets||[]).map(t=>({...t,heading:radians(t.angle),locked:null,nextTick:t.startTick,fireTick:0,warning:false,shotIndex:0})),projectileId:0,poison:[],threats:{launched:0,hit:0,blocked:0,expired:0,offscreen:0,minClearance:Infinity},trace:null,fx:[],fxId:0,playerFlash:0,spawn:0,hands,bossSpawned:false,settled:false,result:null,stats:{speed:180*(1+lv("speed")*ss.speed),armor:1/(1+lv("armor")*ss.armor),regen:lv("regen")*ss.regen,crit:Math.min(1,lv("crit")*ss.crit)}};}
+  function createBattle(s,mode,selected,def){const policy=rules(s),lv=id=>s.skills[id]||0,ss=policy.skillStats,hp=100+lv("health")*ss.health;const hands=s.hands.map((slot,side)=>{const w=weapons.find(x=>x.id===slot.equipped)||weapons[0],wl=slot.owned[w.id]||1,z=policy.weaponStats[w.id];return {side,id:w.id,name:w.name,level:wl,fire:side*.12,angle:-Math.PI/2,fired:0,recoil:0,damage:z.damage*(1+(wl-1)*z.damageGrowth)*(1+lv("power")*ss.power),delay:z.delay/(1+lv("rapid")*ss.rapid),count:z.count+lv("multi")*ss.multi,spread:z.spread};});return {mode,node:selected,definition:def,economy:rules(s),endless:mode==="endless"?endlessInit(s):null,tick:0,spawnIndex:0,escaped:0,rng:random(selected?78127+selected.depth*9173+selected.lane*5311:78127+endlessRecord(s).checkpointTick),spawnRng:random(53891+endlessRecord(s).checkpointTick),obstacles:def?def.obstacles.map(([col,row,w,h,kind])=>({col,row,w,h,kind})):[],time:0,distance:0,scrollSpeed:forwardSpeed,hp,maxHp:hp,x:207,y:460,targetX:207,targetY:460,heading:-Math.PI/2,contactNext:0,earned:0,kills:0,enemies:[],shots:[],hostile:[],turrets:(def?.turrets||[]).map(t=>({...t,heading:radians(t.angle),locked:null,nextTick:t.startTick,fireTick:0,warning:false,shotIndex:0})),projectileId:0,poison:[],threats:{launched:0,hit:0,blocked:0,expired:0,offscreen:0,minClearance:Infinity},trace:null,fx:[],fxId:0,playerFlash:0,spawn:0,hands,bossSpawned:false,settled:false,result:null,stats:{speed:180*(1+lv("speed")*ss.speed),armor:1/(1+lv("armor")*ss.armor),regen:lv("regen")*ss.regen,crit:Math.min(1,lv("crit")*ss.crit)}};}
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const motionModes=["chase","straight","zigzag","curve","dash","stationary","escort"];
   const attackModes=["native","aimed","fan","radial","cross"];
@@ -883,7 +1184,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     for(let i=0;i<count;i++){const a=e.locked+(b.attack==="radial"||b.attack==="cross"?i*2*Math.PI/count:count===1?0:(i/(count-1)-.5)*radians(b.spread)),dx=Math.cos(a),dy=Math.sin(a),m=(e.type==="boss"?24:12)+b.radius+.2,px=e.x+dx*m,py=e.y+dy*m;if(wallHit(g,e.x,e.y,px,py,b.radius)!==Infinity)continue;launchHostile(g,{x:px,y:py,vx:dx*b.bulletSpeed,vy:dy*b.bulletSpeed,radius:b.radius,life:b.life,damage:e.damage*b.damageFactor,source:e.uid});}
     e.locked=null;e.attack=b.cooldown;return true;
   }
-  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;const x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);const b=fixed?.[4]??null,leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);g.enemies.push({type,x,y,hp:e.hp*scale,maxHp:e.hp*scale,speed:e.speed,damage:e.damage*scale,attack:0,behavior:b,bornTick:g.tick,uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
+  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;const x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);const b=fixed?.[4]??null,leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);g.enemies.push({type,x,y,hp:e.hp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale),maxHp:e.hp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale),speed:e.speed,damage:e.damage*scale,attack:0,behavior:b,bornTick:g.tick,uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
   // Presentation-only effect events. No random draws or combat stat changes.
   // Shared battle geometry: the hand, weapon grip, muzzle and shot use one heading.
   const battleWeaponArt={pistol:{cell:0,size:26,grip:[65,157],muzzle:[216,83]},rifle:{cell:1,size:34,grip:[86,155],muzzle:[232,85]},shotgun:{cell:3,size:34,grip:[86,145],muzzle:[234,83]}};
@@ -910,20 +1211,22 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     for(const e of g.enemies)e.flash=Math.max(0,(e.flash||0)-dt);
   }
   function hurtFX(g){g.playerFlash=.18;emitFX(g,"hurt",g.x,g.y,{size:40});}
-  function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y};g.tick++;g.time+=dt;const scroll=g.scrollSpeed*dt;g.distance+=scroll;advanceFX(g,dt,scroll);for(const e of g.enemies){if(!(e.type==="boss"&&e.behavior?.screenPattern))e.y+=scroll;eject(g,e,e.type==="boss"?24:12);}eject(g,g);for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);if(d>1){g.heading=Math.atan2(dy,dx);let m=Math.min(d,st.speed*dt);moveBody(g,g,clamp(g.x+dx/d*m,12,402),clamp(g.y+dy/d*m,12,668));}g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
+  function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y};g.tick++;g.time+=dt;const scroll=g.scrollSpeed*dt;g.distance+=scroll;advanceFX(g,dt,scroll);for(const e of g.enemies){if(!g.definition?.survival&&g.mode!=="endless"&&!(e.type==="boss"&&e.behavior?.screenPattern))e.y+=scroll;eject(g,e,e.type==="boss"?24:12);}eject(g,g);for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);if(d>1){g.heading=Math.atan2(dy,dx);let m=Math.min(d,st.speed*dt);moveBody(g,g,clamp(g.x+dx/d*m,12,402),clamp(g.y+dy/d*m,12,668));}g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
     const difficulty=g.node?g.node.tier+Math.log1p(g.node.depth)*.55:1+(g.time+(g.endless?.startTick||0)/60)/45,elapsed=g.definition?g.tick>=Math.round(g.definition.duration/TICK):false;g.spawn-=dt;
-    if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex++];spawn(g,event[1],event);}}else if(g.spawn<=0&&g.enemies.length<100){const pool=["walker","runner","tank","clown","animal"].slice(0,Math.min(5,2+Math.floor((g.time+(g.endless?.startTick||0)/60)/20)));spawn(g,pool[Math.floor(g.spawnRng()*pool.length)]);g.spawn=Math.max(.16,1.35-difficulty*.19);}
+    if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex++];spawn(g,event[1],event);}}else if(g.spawn<=0&&g.enemies.length<100){const age=g.time+(g.endless?.startTick||0)/60,pool=["walker","walker","runner",...(age>=20?["tank"]:[]),...(age>=45?["clown","animal"]:[])],n=Math.min(100-g.enemies.length,4+Math.floor(Math.min(age,120)/18));const side=Math.floor(g.spawnRng()*4);for(let i=0;i<n;i++){const v=(i+1)/(n+1),p=side===0?[-16,100+480*v]:side===1?[430,100+480*v]:side===2?[35+344*v,-16]:[35+344*v,696];spawn(g,pool[Math.floor(g.spawnRng()*pool.length)],[g.tick,"",p[0],p[1]]);}g.spawn=Math.max(.85,2.2-difficulty*.20);}
     if(g.mode==="endless"&&(g.endless.startTick+g.tick)%3600===0)spawn(g,"boss");
     for(const w of g.hands){w.angle=g.heading??-Math.PI/2;w.fire-=dt;if(w.fire>0)continue;const angle=w.angle,fs=fxStyles[w.id]||fxStyles.pistol;w.recoil=fs.recoil;const p=weaponPose(g,w);emitFX(g,"muzzle",p.mx,p.my,{side:w.side,angle,size:fs.size*Math.min(1.65,1+(w.level-1)*.08+Math.max(0,w.damage/(weapons.find(z=>z.id===w.id)?.damage||w.damage)-1)*.07),life:fs.flash,weapon:w.id});for(let i=0;i<w.count;i++){let a=angle+(i-(w.count-1)/2)*w.spread;const critical=g.rng()<st.crit;g.shots.push({side:w.side,weapon:w.id,level:w.level,critical,x:p.mx,y:p.my,vx:Math.cos(a)*450,vy:Math.sin(a)*450,life:1.5,damage:w.damage*(critical?2:1)});}w.fired++;w.fire=w.delay;}
-    for(const e of g.enemies){if(e.hp<=0)continue;let x=g.x-e.x,y=g.y-e.y,dist=Math.hypot(x,y);e.attack-=dt;const ranged=e.type==="clown";if(!enemyMotion(g,e,dt)&&dist>(ranged?125:14)){moveEnemy(g,e,x,y,dt);}if(enemyAttack(g,e)){if(dist<23&&g.tick>=(e.contactNext??0)){g.hp-=e.damage*st.armor;hurtFX(g);e.contactNext=g.tick+48;}continue;}if(e.attack<=0){if(ranged&&dist<260){launchHostile(g,{x:e.x,y:e.y,vx:x/Math.max(1,dist)*170,vy:y/Math.max(1,dist)*170,life:3,damage:e.damage,source:"clown"});emitFX(g,"hostile",e.x,e.y,{size:23,angle:Math.atan2(y,x)});e.attack=1.8;}else if(dist<23){g.hp-=e.damage*st.armor;hurtFX(g);e.attack=.8;}}}
+    for(const e of g.enemies){if(e.hp<=0)continue;let x=g.x-e.x,y=g.y-e.y,dist=Math.hypot(x,y);e.attack-=dt;const ranged=e.type==="clown";if(!enemyMotion(g,e,dt)&&dist>(ranged?125:14)){moveEnemy(g,e,x,y,dt);}if(enemyAttack(g,e)){if(dist<23&&g.tick>=(e.contactNext??0)){g.hp-=e.damage*st.armor;hurtFX(g);e.contactNext=g.tick+48;}continue;}if(e.attack<=0){if(ranged&&dist<260){launchHostile(g,{x:e.x,y:e.y,vx:x/Math.max(1,dist)*170,vy:y/Math.max(1,dist)*170,life:3,damage:e.damage,source:"clown"});emitFX(g,"hostile",e.x,e.y,{size:23,angle:Math.atan2(y,x)});e.attack=1.8;}else if(dist<23){if(g.tick>=(g.contactNext||0)){g.hp-=e.damage*st.armor;hurtFX(g);g.contactNext=g.tick+(g.definition?.survival?54:36);}e.attack=.4;}}}
+    // Keep the horde readable instead of collapsing into a single sprite.
+    if(g.definition?.survival||g.mode==="endless")for(let i=0;i<g.enemies.length;i++){const a=g.enemies[i];if(a.hp<=0)continue;for(let j=i+1;j<g.enemies.length;j++){const b=g.enemies[j];if(b.hp<=0)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),gap=a.type==="tank"||b.type==="tank"?24:17;if(d>=gap)continue;const ux=d>1e-6?dx/d:1,uy=d>1e-6?dy/d:0,m=Math.min(1.1,(gap-d)*.18);moveBody(g,a,a.x-ux*m,a.y-uy*m);moveBody(g,b,b.x+ux*m,b.y+uy*m);}}
     updateTurrets(g,dt);
-    for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,t=wallHit(g,b.x,b.y,nx,ny);if(t!==Infinity){emitFX(g,"hit",b.x+(nx-b.x)*t,b.y+(ny-b.y)*t,{size:23,angle:Math.atan2(b.vy,b.vx)});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;if(b.life<=0)continue;for(const e of g.enemies){if(e.hp>0&&Math.hypot(b.x-e.x,b.y-e.y)<(e.type==="boss"?28:15)){e.hp-=b.damage;e.flash=.10;emitFX(g,"hit",b.x,b.y,{size:(b.critical?33:23)*Math.min(1.6,1+Math.max(0,(b.level||1)-1)*.08),angle:Math.atan2(b.vy,b.vx),critical:b.critical});if(b.critical)emitFX(g,"crit",e.x,e.y-14,{text:String(Math.round(b.damage)),size:18});b.life=0;break;}}}
+    for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0)continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;e.flash=.16;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);emitFX(g,"hit",hx,hy,{size:(b.critical?58:44)*Math.min(1.6,1+Math.max(0,(b.level||1)-1)*.08),angle:a,critical:b.critical,life:.24});if(b.critical)emitFX(g,"crit",e.x,e.y-14,{text:String(Math.round(b.damage)),size:18});b.life=0;continue;}if(wall!==Infinity){emitFX(g,"hit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:32,angle:Math.atan2(b.vy,b.vx),life:.2});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
     for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);
     g.shots=g.shots.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);g.hostile=g.hostile.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);
-    for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y,{size:e.type==="boss"?85:e.type==="tank"?48:36,life:e.type==="boss"?.65:.42});g.kills++;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
+    for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y,{size:e.type==="boss"?85:e.type==="tank"?58:45,life:e.type==="boss"?.65:.36});g.kills++;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
     g.escaped+=g.enemies.filter(e=>e.hp>0&&e.y>760).length;g.enemies=g.enemies.filter(e=>e.hp>0&&e.y<=760); // Outpaced enemies leave the battlefield without kill rewards.
     if(g.mode==="endless")endlessAdvance(g);
-    if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition&&g.escaped>0)g.result="lost";else if(elapsed&&g.spawnIndex===g.definition.spawns.length&&g.enemies.length===0&&g.hostile.length===0&&g.poison.length===0&&g.turrets.every(t=>g.tick>t.endTick||t.warning===false))g.result=g.kills===g.definition.spawns.length?"won":"lost";
+    if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition?.survival){if(elapsed)g.result="won";}else if(g.definition&&g.escaped>0)g.result="lost";else if(elapsed&&g.spawnIndex===g.definition.spawns.length&&g.enemies.length===0&&g.hostile.length===0&&g.poison.length===0&&g.turrets.every(t=>g.tick>t.endTick||t.warning===false))g.result=g.kills===g.definition.spawns.length?"won":"lost";
   }
    function artHash(n){n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0;}
  // Terrain uses only approved atlas pixels. All visual RNG is independent of combat.
@@ -1428,7 +1731,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);ctx.globalAlpha=Math.min(1,(1-p)*2.4);
    if(f.kind==="crit"){ctx.fillStyle="#ffda72";ctx.font=gameTextFont(18);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,18);}
    else if(f.kind==="muzzle"){ctx.rotate(g.hands[f.side].angle);bulletFX(ctx,Math.min(2,Math.floor(p*3)),-sz*.20,0,sz);}
-   else{const fx=combatFX[f.kind];if(f.kind==="hit"||f.kind==="hostile")ctx.rotate(f.angle||0);if(fx)fxFrame(ctx,fx,Math.floor(p*fx.frames),-sz/2,-sz/2,sz);}
+   else{const fx=combatFX[f.kind];if(f.kind==="hit"||f.kind==="hostile")ctx.rotate(f.angle||0);if(fx){const i=f.kind==="hit"?Math.min(3,Math.floor(p*3.5)+1):Math.floor(p*fx.frames);fxFrame(ctx,fx,i,-sz/2,-sz/2,sz);}}
    ctx.restore();
   }
  }
@@ -1454,7 +1757,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   root.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();paused?resume():pause();}};
   function updateHud(){const hp=Math.max(0,g.hp);$("battleHealth").value=hp;$("healthText").textContent=Math.ceil(hp)+"/"+g.maxHp;$("battleCoins").textContent=g.earned.toLocaleString("ko-KR");$("combatStats").textContent="처치 "+g.kills+" · "+g.hands.map(w=>w.name+" "+w.level).join(" / ");let f=0;
    if(g.endless){const p=C.endlessProgress(g),span=p.next-p.checkpoint;f=(p.current-p.checkpoint)/span;$("progressText").textContent=Math.floor(p.current)+"m · 저장 "+p.checkpoint+"m";$("progressRight").textContent="최고 "+Math.floor(p.best)+"m";const marker=$("bestMarker");marker.style.display="block";marker.style.left=(Math.max(0,Math.min(1,(p.priorBest-p.checkpoint)/span))*100)+"%";}
-   else{f=g.time/n.duration;$("progressText").textContent=Math.floor(g.time)+" / "+n.duration+"초";$("progressRight").textContent="이탈 "+g.escaped;}
+   else{f=g.time/n.duration;$("progressText").textContent=Math.floor(g.time)+" / "+n.duration+"초";$("progressRight").textContent=g.definition?.survival?"생존":"이탈 "+g.escaped;}
    $("combatFill").style.clipPath="inset(0 "+(100-100*Math.max(0,Math.min(1,f)))+"% 0 0)";
   }
   let keyboardMoving=false;
