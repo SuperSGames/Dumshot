@@ -4,10 +4,10 @@
 const cp=x=>JSON.parse(JSON.stringify(x));
 const policies=["save","weapon","shotgun","rifle","split","skill","mixed"];
 function factory(C,economy,compile,runIdle,runNormal,readDrafts){
- function pathsFor(d,known){
+ function pathsFor(d,known,priorOnly=false){
   const seed=d.progression?.mapSeed??42,target=C.node(seed,...d.id.split("-").map(Number)),atlas=C.atlasGrow(seed,0,0,target.chapter),records=atlas.byId,start=atlas.regions[0].start.n.id;
   if(d.id===start)return {shortest:[],extended:[],missing:[],reachable:true};
-  const reached=new Set([start]),queue=[[start]],prev=new Map(),allowed=id=>id===d.id||known.has(id);
+  const reached=new Set([start]),queue=[[start]],prev=new Map(),allowed=id=>id===d.id||known.has(id)&&(!priorOnly||records.get(id)?.n.chapter<target.chapter);
   if(!allowed(start))return {reachable:false,shortest:[],extended:[],missing:[start]};
   for(let i=0;i<queue.length;i++){const chain=queue[i],last=chain.at(-1),r=records.get(last);
    for(const next of r?.links??[]){const q=records.get(next);if(!q||q.n.chapter>target.chapter||reached.has(next)||!allowed(next))continue;
@@ -32,11 +32,11 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   }return bought;
  }
  const stateCache=new Map(),memo=new Map();let prepared=0;
- function buildStates(d){
-  const cacheKey=JSON.stringify([d.id,d.progression??{}]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
+ function buildStates(d,options={}){
+  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
   const seed=d.progression?.mapSeed??42,known=new Map(),invalid=[];
   for(const raw of readDrafts()){if(!raw||raw.id===d.id||(raw.progression?.mapSeed??42)!==seed)continue;try{const b=compile(raw);if(b.unsupported.length||raw.combatProfile!=="hybrid-v2")continue;known.set(raw.id,{draft:raw,definition:b.definition});}catch(e){invalid.push({id:raw.id,error:e.message});}}
-  const paths=pathsFor(d,known),states=[],errors=[];
+  const paths=pathsFor(d,known,!!options.priorOnly),states=[],errors=[];
   if(!paths.reachable)return {paths,states,errors:[{reason:"GROWTH_PATH_UNPROVEN",missing:paths.missing}],invalid};
   const plans=[["shortest",paths.shortest],["extended",paths.extended]].filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));
 

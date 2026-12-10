@@ -5,8 +5,8 @@ const styles=["intercept","depth-shift","three-lane","diagonal"],patterns=["mixe
 function repairSettings(settings,flags=[],iteration=0){
  const s=copy(settings),t={density:1,spacing:16,clearance:22,entryClear:12,pressure:1,windup:1,turretOffset:0,frontBias:0,arenaAt:.70,...s.tuning},has=(...names)=>names.some(x=>flags.includes(x));let action="NEW_LAYOUT";
  if(flags.some(x=>/STUCK|BLOCKED|OVERLAP|SPAWN|CORRIDOR|geometry/i.test(x))){t.entryClear=clamp(t.entryClear+4,12,36);t.clearance=clamp(t.clearance+2,22,38);t.frontBias=clamp(t.frontBias+1,0,3);action="OPEN_ENTRY_AND_SAFE_CORRIDOR";}
- else if(has("IDLE_CLEAR","IDLE_SURVIVED","UPGRADED_IDLE_CLEAR","GROWTH_IDLE_NOT_DEAD","SIMPLE_ROUTE_WIN_RATE","STATIC_POSITION_CLEAR","NO_ESSENTIAL_ACTION")){t.pressure=clamp(t.pressure+.12,.8,1.4);t.density=clamp(t.density+.06,.85,1.4);t.spacing=clamp(t.spacing-2,8,28);t.turretOffset=iteration%3-1;action="INCREASE_TIMED_PRESSURE";}
- else if(has("PLAYTEST_HP_MARGIN","ALL_KILLS_PLAYTEST_FAILED","GROWTH_ANSWER_FAIL","PREAUTHORED_ANSWER_FAILED","GROWTH_PATH_REPLAY_FAILED","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","PRECISION_ANSWER_FAILED","INPUT_SENSITIVE","MINIMUM_BOSS_ROUTE_FAIL")){t.clearance=clamp(t.clearance+3,22,38);t.pressure=clamp(t.pressure-.09,.8,1.4);t.windup=clamp(t.windup+.08,.8,1.4);t.spacing=clamp(t.spacing+2,8,28);action="RECOVER_DODGE_WINDOW";}
+ else if(has("REGION_POWER_TOO_LOW","IDLE_CLEAR","IDLE_SURVIVED","UPGRADED_IDLE_CLEAR","GROWTH_IDLE_NOT_DEAD","SIMPLE_ROUTE_WIN_RATE","STATIC_POSITION_CLEAR","NO_ESSENTIAL_ACTION")){t.pressure=clamp(t.pressure+.12,.8,1.4);t.density=clamp(t.density+.06,.85,1.4);t.spacing=clamp(t.spacing-2,8,28);t.turretOffset=iteration%3-1;action="INCREASE_TIMED_PRESSURE";}
+ else if(has("REGION_ENTRY_TOO_HARD","PLAYTEST_HP_MARGIN","ALL_KILLS_PLAYTEST_FAILED","GROWTH_ANSWER_FAIL","PREAUTHORED_ANSWER_FAILED","GROWTH_PATH_REPLAY_FAILED","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","PRECISION_ANSWER_FAILED","INPUT_SENSITIVE","MINIMUM_BOSS_ROUTE_FAIL")){t.clearance=clamp(t.clearance+3,22,38);t.pressure=clamp(t.pressure-.09,.8,1.4);t.windup=clamp(t.windup+.08,.8,1.4);t.spacing=clamp(t.spacing+2,8,28);action="RECOVER_DODGE_WINDOW";}
  else if(has("INTRO_RHYTHM_FAILED","BOSS_RHYTHM_FAILED","SPARSE_SCREEN","LONG_QUIET_INTERVAL","EMPTY_CLEAR_TAIL")){t.density=clamp(t.density+.04,.85,1.4);t.spacing=clamp(t.spacing+1,8,28);t.arenaAt=clamp(t.arenaAt+.02,.60,.78);action="REBALANCE_COMBAT_RHYTHM";}
  else if(has("INTRO_BOSS_DID_NOT_FIRE","NO_PROJECTILE_CONTRAST","PROJECTILE_CLEARANCE_FAIL","MIXED_PRESSURE_REQUIRED")){t.turretOffset=iteration%5-2;t.pressure=clamp(t.pressure+.08,.8,1.4);t.arenaAt=clamp(t.arenaAt-.02,.60,.78);action="REPOSITION_ATTACK_WINDOW";}
  else if(has("DUPLICATE")){s.pattern=s.pattern==="boss"?"boss":patterns[(patterns.indexOf(s.pattern)+2)%patterns.length];s.terrain=terrains[(terrains.indexOf(s.terrain)+1)%terrains.length];action="DIVERSIFY_ENCOUNTER";}
@@ -22,16 +22,16 @@ function factory(L){
  function init(options={}){
   const region=Number(options.region??1),mapSeed=Number(options.mapSeed??42),budget=Number(options.attempts??100);
   if(!Number.isInteger(budget)||budget<1||budget>1000)throw Error("attempts 1..1000");
-  const plan=L.regionPlan(region,mapSeed),policy=L.policyPreview(options.policy??L.growthCatalog().policy).policy;
-  const stages=plan.map((p,i)=>({...p,attempts:0,phase:"BUILD",settings:{displayId:p.displayId,seed:(mapSeed+i*7919)%2147483648,duration:p.duration,difficulty:p.difficulty,regionBoss:p.boss,pattern:p.boss?"boss":patterns[i%patterns.length],terrain:terrains[i%terrains.length],routeStyle:styles[i%styles.length],attempt:0,turretCount:i===0?1:2,progression:{mapSeed,shopSeed:42,purchases:[],policy}},draft:null,local:null,growth:null,strict:null,lastFlags:[],history:[]}));
-  return {schema:1,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null};
+  const plan=L.regionPlan(region,mapSeed),policy=L.policyPreview(options.policy??L.growthCatalog().policy).policy,previous=options.previous??[],older=options.older??[];if(region>1&&!previous.length)throw Error("previous region evidence required");if(region>2&&!older.length)throw Error("two-back region evidence required");
+  const stages=plan.map((p,i)=>({...p,attempts:0,phase:"BUILD",settings:{displayId:p.displayId,seed:(mapSeed+i*7919)%2147483648,duration:p.duration,difficulty:Math.max(1,Math.min(10,Math.round(1+((p.curveTarget??100)-(p.curveBand?.min??100))/25+(region-1)*.6))),regionBoss:p.boss,pattern:p.boss?"boss":patterns[i%patterns.length],terrain:terrains[i%terrains.length],routeStyle:styles[i%styles.length],attempt:0,turretCount:i===0?1:2,progression:{mapSeed,shopSeed:42,purchases:[],policy}},draft:null,local:null,growth:null,strict:null,lastFlags:[],history:[]}));
+  return {schema:2,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null,previous,older,curve:null};
  }
  function session(b){const key=b.region+":"+b.mapSeed+":"+b.cohort+":"+JSON.stringify(b.stages.map(s=>s.draft));if(cached?.key!==key)cached={key,value:L.regionalGrowth(b.stages.map(s=>s.draft).filter(Boolean))};return cached.value;}
- function invalidate(b){b.cohort++;cached=null;for(const s of b.stages){s.growth=null;s.strict=null;}}
+ function invalidate(b){b.cohort++;cached=null;b.curve=null;for(const s of b.stages){s.growth=null;s.strict=null;}}
  function failStage(b,s,flags,detail,phase){s.lastFlags=flags.length?flags:["UNKNOWN_FAILURE"];const next=repairSettings(s.settings,s.lastFlags,s.attempts);s.settings=next.settings;s.history.push({phase,flags:s.lastFlags,action:next.action,attempt:s.attempts,...(detail?{detail}: {})});if(s.history.length>30)s.history.shift();s.draft=null;s.local=null;s.phase="BUILD";invalidate(b);b.phase="BUILD";}
  function summary(b){return {region:b.region,mapSeed:b.mapSeed,phase:b.phase,cohort:b.cohort,steps:b.steps,budget:b.budget,blocker:b.blocker,counts:{total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length},stages:b.stages.map(s=>({id:s.id,displayId:s.displayId,boss:s.boss,attempts:s.attempts,status:s.strict?.passed?"QUALIFIED":s.growth?.passed?"GROWTH_PASSED":s.local?.passed?"LOCAL_ONLY":"PENDING",lastFlags:s.lastFlags,lastRepair:s.history.at(-1)?.action??null}))};}
  function step(b){
-  if(!b||b.schema!==1)throw Error("invalid batch");if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
+  if(!b||b.schema!==2)throw Error("old batch requires rebuild for regional curve");if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
   if(b.phase==="BUILD"){
    const pending=b.stages.filter(q=>!q.local?.passed);
    if(!pending.length){b.phase="GROWTH";return summary(b);}
@@ -56,17 +56,27 @@ function factory(L){
    return summary(b);
   }
   if(b.phase==="STRICT"){
-   const s=b.stages.find(q=>!q.strict?.passed);if(!s){b.phase="COMPLETE";return summary(b);}
+   const s=b.stages.find(q=>!q.strict?.passed);if(!s){b.phase=b.region===1?"COMPLETE":"CURVE";if(b.region===1)b.curve={passed:true,cohort:b.cohort,scope:"initial region; next region comparison pending"};return summary(b);}
    try{const q=L.assess(s.draft,session(b)),similar=L.similarities(s.draft,b.stages.filter(x=>x!==s).map(x=>x.draft)).filter(x=>x.score>=.85);
     if(!q.qualityPassed||similar.length){const flags=[...(q.strictWarnings??q.unsupported??[]),...(similar.length?["DUPLICATE"]:[])];if(flags.includes("GROWTH_COVERAGE_INCOMPLETE")){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_COVERAGE_INCOMPLETE",flags};}else failStage(b,s,flags,{status:q.status,simpleWinRate:q.simpleWinRate??null},"STRICT");}
     else{s.strict={passed:true,cohort:b.cohort,fingerprint:q.fingerprint??s.local.fingerprint,flags:[]};s.phase="QUALIFIED";}
    }catch(e){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"STRICT_ERROR",error:e.message};}
    return summary(b);
   }
+  if(b.phase==="CURVE"){
+   try{const q=L.regionCurveAudit(b.stages.map(s=>s.draft),b.previous,b.older,session(b));b.curve={...q,cohort:b.cohort};
+    if(q.passed){b.phase="COMPLETE";return summary(b);}
+    if(q.flags.includes("REGION_CURVE_EVIDENCE_MISSING")||q.flags.includes("PREVIOUS_FULL_GROWTH_UNPROVEN")){b.phase="BLOCKED";b.blocker={reason:"REGION_CURVE_UNPROVEN",flags:q.flags};return summary(b);}
+    const tooHard=q.flags.includes("NEXT_ENTRY_TOO_HARD_AFTER_GROWTH")||q.ranges[0].min>=q.ranges[1].max;
+    const pick=tooHard?b.stages.find(s=>s.displayId.endsWith("-1")):b.stages.find(s=>s.id===q.measured[0].slice().sort((a,z)=>a.score-z.score)[0]?.id);
+    if(!pick)throw Error("curve repair target missing");
+    failStage(b,pick,[tooHard?"REGION_ENTRY_TOO_HARD":"REGION_POWER_TOO_LOW"],{ranges:q.ranges,flags:q.flags},"CURVE");
+   }catch(e){b.phase="BLOCKED";b.blocker={reason:"REGION_CURVE_ERROR",error:e.message};}return summary(b);
+  }
   throw Error("unknown batch phase");
  }
  function extend(b,more=100){if(b.phase!=="BLOCKED"||b.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED")throw Error("not a budget blocker");if(!Number.isInteger(more)||more<1||b.budget+more>1000)throw Error("budget limit");b.budget+=more;b.phase="BUILD";b.blocker=null;return summary(b);}
- function exportBundle(b){if(b.phase!=="COMPLETE"||b.stages.some(s=>!s.strict?.passed||s.strict.fingerprint!==s.local?.fingerprint||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:1,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
+ function exportBundle(b){if(b.phase!=="COMPLETE"||!b.curve?.passed||b.curve.cohort!==b.cohort||b.stages.some(s=>!s.strict?.passed||s.strict.fingerprint!==s.local?.fingerprint||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:2,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,curve:b.curve,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
  return {init,step,summary,extend,exportBundle};
 }
 module.exports={factory,repairSettings};

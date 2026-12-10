@@ -11,7 +11,7 @@ const investment=require("./investment.cjs");
 const solver=require("./solver.cjs");
 function labFactory(C,verifyStage){
 const fs=require("node:fs"),path=require("node:path");
-function readRequiredRules(){const md=fs.readFileSync(path.join(__dirname,"STAGE_DESIGN_SPEC.md"),"utf8");for(const rule of ["IDLE_MUST_DIE","NO_STUCK_MONSTERS","REGIONAL_GROWTH_REQUIRED"])if(!md.includes("<!-- LAB_REQUIRED_RULE: "+rule+" -->"))throw Error("필수 검증 규칙 누락: "+rule);return {idleMustDie:true,noStuckMonsters:true};}
+function readRequiredRules(){const md=fs.readFileSync(path.join(__dirname,"STAGE_DESIGN_SPEC.md"),"utf8");for(const rule of ["IDLE_MUST_DIE","NO_STUCK_MONSTERS","REGIONAL_GROWTH_REQUIRED","ADJACENT_REGION_OVERLAP"])if(!md.includes("<!-- LAB_REQUIRED_RULE: "+rule+" -->"))throw Error("필수 검증 규칙 누락: "+rule);return {idleMustDie:true,noStuckMonsters:true};}
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
 const MOTIONS=["chase","straight","zigzag","curve","dash","orbit","stationary","reentry","escort","split","wait","block"];
@@ -452,9 +452,10 @@ function regionPlan(region,mapSeed=42){
  if(region>1){const gates=z.gates.filter(p=>p.links.some(id=>a.byId.get(id)?.n.chapter<region));queue.unshift(...gates.map(p=>p.n.id));}
  for(let i=0;i<queue.length;i++){const id=queue[i];if(visited.has(id)||!allowed.has(id))continue;visited.add(id);const p=a.byId.get(id);ordered.push(p);queue.push(...p.links.filter(q=>allowed.has(q)&&!visited.has(q)));}
  fail(ordered.length===z.records.length,"disconnected region");
- const normal=ordered.filter(p=>!p.n.checkpoint),boss=ordered.filter(p=>p.n.checkpoint);
- return [...normal,...boss].map((p,i)=>({id:p.n.id,displayId:p.n.displayId,tier:p.n.tier,boss:p.n.checkpoint,links:p.links.filter(q=>allowed.has(q)),duration:Math.max(24,Math.min(60,p.n.duration)),difficulty:p.n.checkpoint?Math.min(10,3+region):Math.min(10,Math.max(1,region+Math.floor(i/6)+(p.n.tier>=2?2:0))),reward:p.n.reward,coins:p.n.coins}));
+ const normal=ordered.filter(p=>!p.n.checkpoint),boss=ordered.filter(p=>p.n.checkpoint),curve=require("./region-curve.cjs");
+ return [...normal,...boss].map((p,i)=>({id:p.n.id,displayId:p.n.displayId,tier:p.n.tier,boss:p.n.checkpoint,links:p.links.filter(q=>allowed.has(q)),duration:Math.max(24,Math.min(60,p.n.duration)),difficulty:p.n.checkpoint?Math.min(10,3+region):Math.min(10,Math.max(1,region+Math.floor(i/6)+(p.n.tier>=2?2:0))),reward:p.n.reward,coins:p.n.coins,curveTarget:curve.target(region,p.n.displayId,z.records.length),curveBand:curve.band(region)}));
 }
+function regionCurveAudit(current,previous,older,session){readRequiredRules();const entry=current.find(d=>d.displayId?.endsWith("-1"));fail(entry,"missing region entry");return require("./region-curve.cjs").factory(C,economy,compile).audit(current,previous,older,session.buildStates(entry,{priorOnly:true}));}
 function screenCandidate(d,others=[]){
  const b=compile(d);if(b.unsupported.length)return {passed:false,flags:b.unsupported};
  const terrain=terrainQuality(d.id,d.duration,C.background.forDraft(d)),density=densityQuality(d,b.definition);
@@ -481,6 +482,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history,cache:session.stats()};
 }
-return {regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
