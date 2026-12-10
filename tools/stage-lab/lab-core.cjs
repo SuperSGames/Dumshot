@@ -129,7 +129,7 @@ function draftCandidate(input={}){
  for(let i=0;i<packetCount;i++){
   const t=12+Math.round(i*(d.duration*60-210)/Math.max(1,packetCount-1)),side=(i+phaseOffset)%4;
   const type=i===0?"walker":i===tankAt?"tank":i%6===4&&!intro?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
-  if(type==="tank"){wave(t,"tank",d.tier===3?103:207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:"stationary",attack:intro?"aimed":"fan",heading:90,windup:intro?1:.8,cooldown:intro?2.6:2.1,bulletCount:intro?1:4,bulletSpread:intro?0:48,bulletSpeed:intro?90:105,bulletRadius:5,bulletLife:5,damageFactor:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
+  if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:"stationary",attack:boss?"fan":intro?"aimed":"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:boss?2.8:intro?2.6:2.1,bulletCount:boss?3:intro?1:4,bulletSpread:boss?62:intro?0:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
   if(type==="clown"){wave(t,"clown",side%2?-16:430,160,1);wave(t+35,"walker",side%2?430:-16,470,packetSize,0,16);continue;}
   const n=packetSize+(i%4===3?1:0);
   if(side===0)wave(t,type,side===0?70:130,-16,n,Math.min(40,Math.floor(270/Math.max(1,n-1))),16);
@@ -137,13 +137,6 @@ function draftCandidate(input={}){
   else wave(t,type,side===1?-16:430,150+Math.round(layout()*370),n,0,16);
  }
  const obTypes=d.terrain==="dirt"?["crate","rock","sandbags","barrel"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier","barrel","sandbags"]:["crate","barrel","rock","sandbags","road_barrier"];
- if(d.tier===3){
-  // Galaga role: one screen-relative ranged boss. No chase fallback.
-  const t=60,attacks=["fan","radial","cross"];
-  d.waves.push({tick:t,formation:"line",type:"boss",count:1,spacing:30,side:"front",motion:"stationary",attack:attacks[d.attempt%attacks.length],offset:0,anchorX:207,anchorY:84,stepX:0,stepY:0,intent:"boss-pattern",screenPattern:true,heading:90,speedFactor:2.5,amplitude:55,period:5,activeSeconds:15,windup:.9,cooldown:2.4,bulletCount:7,bulletSpread:85,bulletSpeed:95,bulletRadius:6,bulletLife:5,damageFactor:.55,aimMode:"track",attackRange:650});
-  // Reinforcements continue throughout the fixed boss encounter, including after the last authored movement.
-  for(let tick=240;tick<d.duration*60-90&&d.waves.length<36;tick+=360){wave(tick,"walker",207,-16,2,38,20);}
- }
  d.waves.sort((a,b)=>a.tick-b.tick);
  const arenaTick=Math.min(...d.waves.filter(w=>["tank","boss"].includes(w.type)).map(w=>w.tick)),distance=t=>Math.max(0,Math.min(t,arenaTick-1))*32/60,arenaRow=Math.floor(distance(arenaTick)/69);
  if(input.turretEnabled!==false){
@@ -403,7 +396,7 @@ function combatRhythm(d,definition,state){
  if(stuck)flags.push("MONSTER_STUCK");if(g.result!=="won"||g.escaped||g.kills!==definition.spawns.length)flags.push("ALL_KILLS_PLAYTEST_FAILED");
  if(minHp<g.maxHp*(intro?.4:.25))flags.push("PLAYTEST_HP_MARGIN");
  if(intro&&(before<2.5||after>before*1.6+1||peakBullets>4||peakEnemies>16||longestQuiet>240))flags.push("INTRO_RHYTHM_FAILED");
- if(intro&&launchesAfter<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");
+ if(intro&&launchesAfter<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
  return {passed:!flags.length,flags,stuck,result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60};
 }
 function assess(d){
@@ -416,7 +409,7 @@ function assess(d){
  const answerMatches=d.answerPlan?.method==="route-first"&&JSON.stringify(d.answerPlan.actions.map(a=>[a.tick,a.x,a.y]))===JSON.stringify(d.route.slice(1))&&d.route[0][0]===0&&d.route[0][1]===207&&d.route[0][2]===460;
  const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-"));
  const rate=simple.filter(x=>x.won).length/simple.length;
- const warnings=[...v.warnings];if(!built.definition.spawns.some(e=>e[1]==="tank"))warnings.push("LARGE_ZOMBIE_REQUIRED");if(d.tier===3&&!built.definition.spawns.some(e=>e[1]==="boss"&&e[4]?.motion==="stationary"&&e[4]?.screenPattern))warnings.push("FIXED_BOSS_REQUIRED");if(Number(d.id.split("-")[0])>3||d.tier===3){if(!built.definition.spawns.some(e=>e[1]==="clown")||!built.definition.spawns.some(e=>["walker","runner","tank","animal"].includes(e[1]))||!(built.definition.turrets||[]).some(t=>t.speed<=120&&t.count>=3&&t.radius>=4))warnings.push("MIXED_PRESSURE_REQUIRED");}if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
+ const warnings=[...v.warnings];if(!built.definition.spawns.some(e=>e[1]===(d.tier===3?"boss":"tank")))warnings.push("LARGE_ZOMBIE_REQUIRED");if(d.tier===3&&!built.definition.spawns.some(e=>e[1]==="boss"&&e[4]?.motion==="stationary"&&e[4]?.screenPattern))warnings.push("FIXED_BOSS_REQUIRED");if(Number(d.id.split("-")[0])>3||d.tier===3){if(!built.definition.spawns.some(e=>e[1]==="clown")||!built.definition.spawns.some(e=>["walker","runner","tank","animal"].includes(e[1]))||!(built.definition.turrets||[]).some(t=>t.speed<=120&&t.count>=3&&t.radius>=4))warnings.push("MIXED_PRESSURE_REQUIRED");}if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>d.criteria.maxSimpleWinRate)warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
  if(!answerMatches)warnings.push("MISSING_OR_CHANGED_PREAUTHORED_PLAN");
  let probability=null;if(v.passed&&answerMatches){probability=curve(d);if(d.criteria.targetEnabled){const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(Math.abs(at.winPercent-d.criteria.targetWin)>d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}}
  if(v.solution?.threats?.zoneHits)warnings.push("ZONE_DAMAGE_ON_ANSWER");
@@ -455,6 +448,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history};
 }
-return {regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
