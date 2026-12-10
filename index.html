@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.38</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 v0.3.39</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:system-ui,sans-serif}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled{opacity:.38;cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:.52}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -97,7 +97,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 .battleView .rasterButton{border:0;background-color:transparent;color:#fff5df;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;text-shadow:1px 2px 2px #211816;font-size:28px;min-height:62px}
 .battleView .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}
 
-/* v0.3.38: shared raster-art outline tone; stroke behind fill preserves glyph counters. */
+/* v0.3.39: shared raster-art outline tone; stroke behind fill preserves glyph counters. */
 :root{--art-ink:#201810}
 #app,#app button,#app input,#app select,#app textarea{paint-order:stroke fill;-webkit-text-stroke:7.2px var(--art-ink);text-shadow:none}
 #app button,#app h1,#app h2,#app h3,#app header b,#app .mainHome .coinPlate,#app .combatTitle,#app .mapTitle{ -webkit-text-stroke-width:9.6px}
@@ -108,7 +108,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel{color:#ded7c6}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="0.3.38";
+  const version="0.3.39";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:18,delay:.48,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -813,7 +813,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function mainLoadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error(src));im.src=src;});}
  function mainCrop(image,rect,tint){const c=document.createElement("canvas");c.width=rect[2];c.height=rect[3];const x=c.getContext("2d");x.drawImage(image,...rect,0,0,c.width,c.height);if(tint){const p=x.getImageData(0,0,c.width,c.height),d=p.data;for(let i=0;i<d.length;i+=4){const l=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255;d[i]=10+(tint[0]-10)*l;d[i+1]=8+(tint[1]-8)*l;d[i+2]=8+(tint[2]-8)*l;}x.putImageData(p,0,0);}return "url("+c.toDataURL("image/png")+")";}
 
- // Use only the six original v9 body sprites, with the approved v4 arm art.
+ // Use the six standalone costume sprites; keep the approved v4 arm art and v9 head/legs.
  let wardrobePromise=null,wardrobeSelection=0;
  try{wardrobeSelection=Math.max(0,Math.min(5,Number(localStorage.getItem("dumshot.outfit"))||0))|0;}catch{}
  const wardrobeLum=(r,g,b)=>.299*r+.587*g+.114*b;
@@ -843,11 +843,11 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  }
  function wardrobeLoad(){
   if(!wardrobePromise)wardrobePromise=Promise.all([
-   mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),
+   mainLoadImage("assets/characters/dumshot_outfits6_2x3.png"),
    mainLoadImage("assets/characters/dumshot_arms_gray_v4.png"),
-   Promise.resolve({outfits:[["빨간 재킷",1,"#C34637"],["노란 스카프",1,"#F1B73E"],["갈색 프린지",2,"#A66A44"],["보라 두건",4,"#884B7F"],["검은 재킷",4,"#4D3C3B"],["의무복",1,"#E6D9D0"]].map(([name,armType,sleeveColor],i)=>({id:i+1,name,armType,sleeveColor,bodySourceRect:[256,i*256,256,256],bodyAlphaBounds:[0,140,256,256]}))})
+   Promise.resolve({outfits:[["빨간 재킷",1,"#C34637"],["노란 스카프",1,"#F1B73E"],["갈색 프린지",2,"#A66A44"],["보라 두건",4,"#884B7F"],["검은 재킷",4,"#4D3C3B"],["의무복",1,"#E6D9D0"]].map(([name,armType,sleeveColor],i)=>({id:i+1,name,armType,sleeveColor,bodySourceRect:[(i%3)*256,Math.floor(i/3)*256,256,256],bodyAlphaBounds:[[56,50,203,174],[27,50,203,175],[48,50,203,177],[20,50,197,173],[56,50,199,176],[60,50,208,178]][i]}))})
   ]).then(([b,a,m])=>{
-   if(b.naturalWidth!==1536||b.naturalHeight!==1536||a.naturalWidth!==1024||a.naturalHeight!==512||!Array.isArray(m.outfits)||m.outfits.length!==6)throw Error("wardrobe dimensions");
+   if(b.naturalWidth!==768||b.naturalHeight!==512||a.naturalWidth!==1024||a.naturalHeight!==512||!Array.isArray(m.outfits)||m.outfits.length!==6)throw Error("wardrobe dimensions");
    const pieces=m.outfits.map((q,i)=>{
     if(q.id!==i+1||!Number.isInteger(q.armType)||q.armType<0||q.armType>7)throw Error("wardrobe mapping");
     const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
@@ -860,7 +860,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    });return {body:b,pieces};
   }).catch(()=>null);return wardrobePromise;
  }
- function wardrobeBody(ctx,art){const w=art.wardrobe;if(!w)return false;const q=w.pieces[wardrobeSelection].info;ctx.drawImage(w.body,...q.bodySourceRect,0,0,256,256);return true;}
+ function wardrobeBody(ctx,art){const w=art.wardrobe;if(!w)return false;const q=w.pieces[wardrobeSelection].info;ctx.drawImage(w.body,...q.bodySourceRect,67.2,124,153.6,153.6);return true;}
  function wardrobeArm(ctx,art,side,shoulderY,angle,kick=0){
   const w=art.wardrobe;if(!w)return false;
   const q=w.pieces[wardrobeSelection],r=art.rig.characters.red,sh=r.shoulders[side],scale=.27;
