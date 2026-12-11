@@ -132,7 +132,7 @@ function draftCandidate(input={}){
  for(let i=0;i<packetCount;i++){
   const t=12+Math.round(i*(d.duration*60-210)/Math.max(1,packetCount-1)),side=d.tuning.frontBias>0&&i%5<d.tuning.frontBias?0:sideOrder[(i+phaseOffset)%sideOrder.length];
   const type=i===0?"walker":i===tankAt?"tank":i%6===4&&!intro?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
-  if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:"stationary",attack:boss?"fan":intro?"aimed":"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:boss?2.8:intro?2.6:2.1,bulletCount:boss?3:intro?1:4,bulletSpread:boss?62:intro?0:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
+  if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,boss?84:-16,1);if(boss)Object.assign(d.waves.at(-1),{screenPattern:true,motion:"stationary",attack:boss?"fan":intro?"aimed":"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:boss?2.8:intro?2.6:2.1,bulletCount:boss?3:intro?1:4,bulletSpread:boss?62:intro?0:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
   if(type==="clown"){wave(t,"clown",side%2?-16:430,160,1);wave(t+35,"walker",side%2?430:-16,470,packetSize,0,16);continue;}
   const n=packetSize+(i%4===3?1:0);
   if(side===0)wave(t,type,side===0?70:130,-16,n,Math.min(40,Math.floor(270/Math.max(1,n-1))),16);
@@ -174,7 +174,7 @@ function draftCandidate(input={}){
  
  // Reserve the full entrance trajectory, not just the spawn point outside the screen.
  const entranceSamples=w=>{
-  if(["boss","tank"].includes(w.type))return [[w.tick,w.anchorX,w.anchorY,24]];
+  if(w.type==="boss"||w.screenPattern)return [[w.tick,w.anchorX,w.anchorY,24]];
   const result=[],r=Math.max(14,d.tuning.entryClear),speed= w.type==="runner"?82:w.type==="animal"?70:57;
   for(let i=0;i<w.count;i++){const t=w.tick+i*w.spacing,x=w.anchorX+i*(w.stepX||0),y=w.anchorY+i*(w.stepY||0);
    const tx=x<0?70:x>414?344:x,ty=y<0?80:y>=680?596:y;
@@ -183,7 +183,7 @@ function draftCandidate(input={}){
   }return result;
  };
  const crosses=(samples,col,row)=>samples.some(([t,x,y,r])=>{const top=680+row*82.8+distance(t);return x+r>col*82.8&&x-r<(col+1)*82.8&&y+r>top&&y-r<top+82.8;});
- for(const w of d.waves){if(["boss","tank"].includes(w.type))continue;
+ for(const w of d.waves){if(w.type==="boss"||w.screenPattern)continue;
   if(!d.turrets.some(o=>crosses(entranceSamples(w),o.col,o.row)))continue;
   const options=[];
   if(w.side==="left"||w.side==="right"){for(const y of [w.anchorY,90,180,270,360,450,540,610])for(const x of [w.anchorX,w.anchorX<0?430:-16])options.push({anchorX:x,anchorY:y,stepX:0,side:x<0?"left":"right"});}
@@ -437,7 +437,7 @@ function combatRhythm(d,definition,state,options={}){
  if(stuck)flags.push("MONSTER_STUCK");if(g.result!=="won"||(definition.bossEncounter?!g.bossKilled:g.escaped||g.kills!==definition.spawns.length))flags.push("ALL_KILLS_PLAYTEST_FAILED");
  if(minHp<g.maxHp*(intro?.4:.25))flags.push("PLAYTEST_HP_MARGIN");
  if(!options.growth&&intro&&(before<2.5||after>before*1.6+1||peakBullets>4||peakEnemies>16||longestQuiet>240))flags.push("INTRO_RHYTHM_FAILED");
- if(!options.growth&&intro&&g.threats.launched<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(!options.growth&&d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
+ if(!options.growth&&intro&&d.turrets.length&&g.threats.launched<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(!options.growth&&d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
  return {passed:!flags.length,flags,stuck,result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60};
 }
 function assess(d,session=null){
