@@ -47,12 +47,12 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
      const def=source.definition,k=id+"|"+C.fingerprint(def)+"|"+economy.key(economy.build(s))+"|"+C.fingerprint(s.labEconomy);
      let game=memo.get(k);if(!game){const g=C.verificationStart(cp(s),id,def);let i=0,overlap=0;
       while(!g.result&&g.tick<(def.duration+45)*60){while(i+1<def.route.length&&def.route[i+1][0]<=g.tick)i++;g.targetX=def.route[i][1];g.targetY=def.route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;}
-      if(g.result!=="won"||g.kills!==def.spawns.length||g.escaped||overlap)throw Error("predecessor replay failed "+id);game={mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};memo.set(k,game);
+      if(g.result!=="won"||(def.bossEncounter?!g.bossKilled:g.kills!==def.spawns.length||g.escaped)||overlap)throw Error("predecessor replay failed "+id);game={mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};memo.set(k,game);
      }
      // finish() obtains the first-clear reward from stageData; expose only this candidate during settlement.
      const original=C.stageData[id],before=s.coins;C.stageData[id]=def;
-     try{if(!C.finish(s,cp(game),true))throw Error("settlement failed "+id);}finally{if(original===undefined)delete C.stageData[id];else C.stageData[id]=original;}
-     C.offers(s,random);const earned=s.coins-before,offers=s.shop.offers.slice(),discount=cp(s.discount),purchases=purchase(s,policy);ledger.push({id,earned,killCoins:game.earned,clearCoins:earned-game.earned,offers,discount,purchases,remaining:s.coins,build:economy.build(s)});s.shop=null;s.discount=null;
+     try{if(!C.finish(s,cp(game),true,random))throw Error("settlement failed "+id);}finally{if(original===undefined)delete C.stageData[id];else C.stageData[id]=original;}
+     const earned=s.coins-before,offers=s.shop.offers.slice(),discount=cp(s.discount),purchases=purchase(s,policy);ledger.push({id,earned,killCoins:game.earned,clearCoins:earned-game.earned-(s.shop.slot?.coins??0),slot:cp(s.shop.slot??null),offers,discount,purchases,remaining:s.coins,build:economy.build(s)});s.shop=null;s.discount=null;
     }
     if(!C.pathOpen(s,C.node(seed,...d.id.split("-").map(Number))))throw Error("target not unlocked");
     states.push({mode,policy,shopSeed,route:route.slice(),build:economy.build(s),coins:s.coins,ledger,state:s});
