@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.56</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.57</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -133,7 +133,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 .battleResult{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;text-align:center;padding:25px 12px;color:#fff5df}.battleResult h1{font-size:48px;line-height:1.1;margin:0;text-shadow:2px 3px #30251f;-webkit-text-stroke:1px #30251f}.battleResult[data-won="true"] h1{color:#f5d77c}.battleResult[data-won="false"] h1{color:#ef9a86}.battleResult .resultPanel{width:100%;min-height:285px;padding:45px 40px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;gap:18px;font-size:24px}.battleResult .resultStat{display:flex;align-items:center;justify-content:space-between;gap:8px}.battleResult .resultStat b{font-size:29px}.battleResult .resultStage{font-size:25px}.battleResult .rasterButton{width:100%;min-height:76px;border:0;background-color:transparent;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;font-size:30px;color:#fff5df;text-shadow:1px 2px #211816}.battleResult .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}.battleResult .resultVersion{position:absolute;bottom:0;right:4px;font-size:15px}.battleResult.withSlot{gap:9px;padding:12px 12px 24px}.battleResult.withSlot> .mainIcon{width:72px!important;height:72px!important;display:none}.battleResult.withSlot h1{font-size:42px}.battleResult.withSlot .resultPanel{min-height:208px;padding:28px 37px;gap:8px;font-size:21px}.battleResult.withSlot .resultStat b{font-size:24px}.battleResult.withSlot .rasterButton{min-height:64px;font-size:26px}.battleResult .rasterButton:disabled{filter:grayscale(1);opacity:1;cursor:default}.skillSlot{width:100%;text-align:center}.skillSlot h2{font-size:25px;margin:0 0 6px}.slotReels{display:flex;justify-content:center;gap:10px}.slotReel{width:108px;height:104px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;line-height:1.1}.slotReel.stopped{animation:slotStop .18s ease-out}@keyframes slotStop{0%{transform:scale(1.13)}100%{transform:scale(1)}}.slotSkillArt{width:64px;height:64px;display:block;background-image:url("assets/ui/dumshot_skill_icons_2x4.png");background-size:256px 128px;background-repeat:no-repeat}#slotReward{height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:22px}#slotReward strong{font-size:25px;color:#f5d77c}#slotReward.jackpot strong{font-size:36px;animation:slotStop .3s ease-out}.battleResult.withSlot .slotReel{height:140px}.battleResult.withSlot .slotReel .slotBuy{width:100px;min-height:34px;height:34px;font-size:16px;padding:0 3px;line-height:1.1}.battleResult.withSlot #slotReward{height:60px}.battleResult.withSlot .resultPanel{min-height:185px;padding:23px 37px}.battleResult.withSlot .resultStage{font-size:22px}.assetLoading{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}.assetLoading h2{font-size:29px}.assetLoading button{min-width:160px;font-size:22px}.assetLoading.withDog{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:12px;background:#30251f;color:#fff5df}.loadingTrack{position:relative;width:354px;height:124px;margin-top:5px}.loadingTrack canvas{position:absolute;pointer-events:none;background:transparent}.loadingTrack .loadingOwner{right:0;bottom:0;width:112px;height:112px}.loadingTrack .loadingDog{left:0;bottom:0;width:144px;height:117.15px}.loadingGauge{position:relative;width:330px;height:14px;background:#17110e url("assets/ui/dumshot_gauge_fill.png") left center/100% 100% no-repeat}.loadingGauge::before{content:"";position:absolute;inset:0;background:#30251f;opacity:.82}.loadingGaugeFill{position:absolute;inset:0;background:url("assets/ui/dumshot_gauge_fill.png") left center/100% 100% no-repeat;clip-path:inset(0 100% 0 0)}.loadingCaption{font-size:19px;line-height:1.2}.loadingLogo{width:180px;height:auto;max-height:130px;object-fit:contain;margin-bottom:12px}</style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.56";
+  const version="4.57";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -160,530 +160,602 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     "duration": 30,
     "spawns": [
       [
-        12,
-        "walker",
-        110,
-        650
-      ],
-      [
-        24,
-        "walker",
-        174,
-        650
-      ],
-      [
-        36,
-        "walker",
-        238,
-        650
-      ],
-      [
-        48,
-        "walker",
-        302,
-        650
-      ],
-      [
-        55,
+        10,
         "walker",
         396,
-        410
+        435
       ],
       [
-        65,
+        23,
+        "walker",
+        184,
+        20
+      ],
+      [
+        47,
         "walker",
         396,
-        458
+        329
       ],
       [
-        75,
+        58,
+        "walker",
+        303,
+        20
+      ],
+      [
+        80,
         "walker",
         396,
-        506
+        538
       ],
       [
-        100,
+        99,
         "walker",
-        95,
-        20
-      ],
-      [
-        107,
-        "walker",
-        135,
-        20
-      ],
-      [
-        114,
-        "walker",
-        175,
-        20
-      ],
-      [
-        121,
-        "walker",
-        215,
-        20
-      ],
-      [
-        128,
-        "walker",
-        255,
-        20
-      ],
-      [
-        225,
-        "runner",
-        120,
+        217,
         650
       ],
       [
-        233,
-        "runner",
-        155,
-        650
-      ],
-      [
-        241,
-        "runner",
-        190,
-        650
-      ],
-      [
-        249,
-        "runner",
-        225,
-        650
-      ],
-      [
-        250,
+        109,
         "walker",
-        95,
+        18,
+        323
+      ],
+      [
+        124,
+        "walker",
+        18,
+        189
+      ],
+      [
+        145,
+        "walker",
+        297,
+        650
+      ],
+      [
+        158,
+        "walker",
+        229,
         20
       ],
       [
-        257,
+        182,
         "runner",
-        260,
+        396,
+        175
+      ],
+      [
+        197,
+        "walker",
+        109,
+        20
+      ],
+      [
+        210,
+        "walker",
+        18,
+        405
+      ],
+      [
+        231,
+        "runner",
+        396,
+        329
+      ],
+      [
+        242,
+        "walker",
+        18,
+        270
+      ],
+      [
+        261,
+        "runner",
+        204,
         650
       ],
       [
-        262,
+        282,
         "walker",
-        160,
+        396,
+        142
+      ],
+      [
+        294,
+        "runner",
+        87,
         20
       ],
       [
-        274,
+        317,
         "walker",
-        225,
-        20
+        18,
+        429
       ],
       [
-        286,
+        333,
         "walker",
-        290,
+        292,
         20
       ],
       [
         350,
-        "walker",
-        396,
-        250
-      ],
-      [
-        357,
-        "walker",
-        396,
-        282
-      ],
-      [
-        364,
-        "walker",
-        396,
-        314
-      ],
-      [
-        371,
-        "walker",
-        396,
-        346
-      ],
-      [
-        378,
-        "walker",
-        396,
-        378
-      ],
-      [
-        450,
-        "walker",
-        18,
-        345
-      ],
-      [
-        459,
-        "walker",
-        18,
-        377
-      ],
-      [
-        468,
-        "walker",
-        18,
-        409
-      ],
-      [
-        470,
         "runner",
-        305,
+        396,
+        407
+      ],
+      [
+        366,
+        "walker",
+        217,
         650
+      ],
+      [
+        383,
+        "runner",
+        396,
+        268
+      ],
+      [
+        396,
+        "walker",
+        339,
+        650
+      ],
+      [
+        414,
+        "runner",
+        18,
+        417
+      ],
+      [
+        431,
+        "runner",
+        396,
+        549
+      ],
+      [
+        448,
+        "runner",
+        82,
+        20
+      ],
+      [
+        461,
+        "walker",
+        396,
+        367
       ],
       [
         477,
         "walker",
+        264,
+        20
+      ],
+      [
+        499,
+        "walker",
+        228,
+        650
+      ],
+      [
+        514,
+        "walker",
+        182,
+        20
+      ],
+      [
+        531,
+        "walker",
+        396,
+        550
+      ],
+      [
+        551,
+        "runner",
+        65,
+        20
+      ],
+      [
+        565,
+        "walker",
         18,
-        441
+        196
       ],
       [
-        480,
+        579,
         "runner",
-        263,
+        396,
+        395
+      ],
+      [
+        604,
+        "walker",
+        299,
         650
       ],
       [
-        486,
+        615,
         "walker",
         18,
-        473
+        528
       ],
       [
-        490,
-        "runner",
-        221,
+        638,
+        "walker",
+        157,
         650
       ],
       [
-        500,
+        646,
+        "walker",
+        18,
+        443
+      ],
+      [
+        664,
+        "walker",
+        344,
+        20
+      ],
+      [
+        684,
+        "walker",
+        18,
+        152
+      ],
+      [
+        698,
+        "walker",
+        396,
+        252
+      ],
+      [
+        719,
+        "walker",
+        50,
+        20
+      ],
+      [
+        734,
         "runner",
-        179,
+        220,
         650
       ],
       [
-        510,
+        751,
+        "walker",
+        18,
+        493
+      ],
+      [
+        764,
         "runner",
-        137,
-        650
+        396,
+        555
       ],
       [
-        575,
-        "walker",
-        90,
-        20
-      ],
-      [
-        582,
-        "walker",
-        132,
-        20
-      ],
-      [
-        589,
-        "walker",
-        174,
-        20
-      ],
-      [
-        596,
+        786,
         "walker",
         216,
         20
       ],
       [
-        603,
-        "walker",
-        258,
-        20
-      ],
-      [
-        695,
-        "walker",
-        75,
-        20
-      ],
-      [
-        705,
-        "walker",
-        140,
-        20
-      ],
-      [
-        715,
-        "walker",
-        205,
-        20
-      ],
-      [
-        720,
-        "animal",
-        396,
-        330
-      ],
-      [
-        725,
-        "walker",
-        270,
-        20
-      ],
-      [
-        734,
-        "animal",
-        396,
-        370
-      ],
-      [
-        735,
-        "walker",
-        335,
-        20
-      ],
-      [
-        748,
-        "animal",
-        396,
-        410
-      ],
-      [
-        762,
-        "animal",
-        396,
-        450
-      ],
-      [
-        795,
-        "runner",
-        105,
-        650
-      ],
-      [
-        802,
-        "runner",
-        143,
-        650
-      ],
-      [
-        809,
-        "runner",
-        181,
-        650
-      ],
-      [
-        816,
-        "runner",
-        219,
-        650
-      ],
-      [
-        823,
-        "runner",
-        257,
-        650
-      ],
-      [
-        945,
-        "walker",
-        150,
-        650
-      ],
-      [
-        959,
-        "walker",
-        205,
-        650
-      ],
-      [
-        973,
-        "walker",
-        260,
-        650
-      ],
-      [
-        1050,
+        798,
         "walker",
         18,
-        300
+        272
       ],
       [
-        1057,
+        814,
         "walker",
-        18,
-        332
-      ],
-      [
-        1064,
-        "walker",
-        18,
-        364
-      ],
-      [
-        1071,
-        "walker",
-        18,
+        396,
         396
       ],
       [
-        1078,
+        837,
         "walker",
-        18,
-        428
+        156,
+        650
       ],
       [
-        1160,
-        "walker",
-        18,
-        290
-      ],
-      [
-        1169,
-        "walker",
-        18,
-        326
-      ],
-      [
-        1178,
-        "walker",
-        18,
-        362
-      ],
-      [
-        1187,
-        "walker",
-        18,
-        398
-      ],
-      [
-        1190,
+        847,
         "runner",
+        111,
+        20
+      ],
+      [
+        867,
+        "walker",
+        18,
+        153
+      ],
+      [
+        883,
+        "runner",
+        304,
+        20
+      ],
+      [
+        899,
+        "runner",
+        18,
+        328
+      ],
+      [
+        917,
+        "walker",
+        192,
+        20
+      ],
+      [
+        934,
+        "runner",
+        163,
+        650
+      ],
+      [
+        950,
+        "walker",
         110,
-        650
+        20
       ],
       [
-        1196,
+        968,
         "walker",
+        396,
+        536
+      ],
+      [
+        990,
+        "runner",
+        55,
+        650
+      ],
+      [
+        1004,
+        "runner",
+        288,
+        20
+      ],
+      [
+        1017,
+        "animal",
         18,
-        434
+        405
       ],
       [
-        1198,
-        "runner",
-        142,
+        1035,
+        "walker",
+        396,
+        206
+      ],
+      [
+        1052,
+        "animal",
+        164,
+        20
+      ],
+      [
+        1074,
+        "walker",
+        396,
+        456
+      ],
+      [
+        1090,
+        "walker",
+        291,
         650
       ],
       [
-        1206,
+        1105,
         "runner",
-        174,
+        18,
+        320
+      ],
+      [
+        1125,
+        "walker",
+        396,
+        551
+      ],
+      [
+        1142,
+        "runner",
+        212,
         650
       ],
       [
-        1214,
+        1152,
+        "walker",
+        396,
+        265
+      ],
+      [
+        1172,
+        "walker",
+        160,
+        20
+      ],
+      [
+        1193,
         "runner",
-        206,
+        118,
         650
+      ],
+      [
+        1207,
+        "runner",
+        396,
+        189
       ],
       [
         1222,
         "runner",
-        238,
-        650
+        18,
+        366
       ],
       [
-        1230,
+        1242,
         "runner",
-        270,
-        650
-      ],
-      [
-        1238,
-        "runner",
-        302,
-        650
-      ],
-      [
-        1246,
-        "runner",
-        334,
+        333,
         650
       ],
       [
         1254,
-        "runner",
-        366,
+        "walker",
+        274,
+        20
+      ],
+      [
+        1276,
+        "walker",
+        219,
         650
       ],
       [
-        1290,
+        1288,
         "walker",
-        95,
+        54,
         20
       ],
       [
-        1297,
-        "walker",
-        135,
-        20
+        1308,
+        "runner",
+        396,
+        359
       ],
       [
-        1304,
+        1324,
         "walker",
-        175,
-        20
+        18,
+        537
       ],
       [
-        1311,
-        "walker",
-        215,
-        20
-      ],
-      [
-        1318,
-        "walker",
-        255,
-        20
-      ],
-      [
-        1460,
-        "walker",
-        105,
-        20
-      ],
-      [
-        1474,
-        "walker",
-        170,
-        20
-      ],
-      [
-        1488,
-        "walker",
-        235,
-        20
-      ],
-      [
-        1502,
+        1337,
         "walker",
         300,
+        650
+      ],
+      [
+        1356,
+        "walker",
+        227,
         20
       ],
       [
-        1503,
+        1376,
+        "runner",
+        119,
+        650
+      ],
+      [
+        1389,
+        "walker",
+        129,
+        20
+      ],
+      [
+        1407,
+        "walker",
+        396,
+        303
+      ],
+      [
+        1423,
+        "walker",
+        18,
+        424
+      ],
+      [
+        1446,
+        "walker",
+        396,
+        433
+      ],
+      [
+        1456,
+        "runner",
+        18,
+        531
+      ],
+      [
+        1473,
+        "walker",
+        289,
+        650
+      ],
+      [
+        1491,
+        "runner",
+        242,
+        20
+      ],
+      [
+        1510,
+        "walker",
+        93,
+        650
+      ],
+      [
+        1521,
+        "walker",
+        18,
+        441
+      ],
+      [
+        1547,
+        "walker",
+        142,
+        20
+      ],
+      [
+        1560,
+        "walker",
+        396,
+        377
+      ],
+      [
+        1576,
+        "walker",
+        294,
+        650
+      ],
+      [
+        1590,
+        "animal",
+        260,
+        20
+      ],
+      [
+        1612,
+        "walker",
+        396,
+        479
+      ],
+      [
+        1626,
+        "runner",
+        18,
+        535
+      ],
+      [
+        1644,
+        "runner",
+        168,
+        650
+      ],
+      [
+        1690,
         "tank",
         207,
         125,
         {
           "motion": "stationary",
           "attack": "fan",
-          "group": "wave-18",
+          "group": "wave-6",
           "member": 0,
           "heading": 90,
           "speedFactor": 1,
@@ -966,22 +1038,22 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
       ],
       [
         396,
-        259,
+        207,
         408
       ],
       [
         414,
-        259,
+        207,
         408
       ],
       [
         432,
-        259,
+        207,
         408
       ],
       [
         450,
-        259,
+        207,
         408
       ],
       [
@@ -991,644 +1063,504 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
       ],
       [
         486,
-        311,
-        408
+        259,
+        460
       ],
       [
         504,
         311,
-        408
+        460
       ],
       [
         522,
         311,
-        408
+        460
       ],
       [
         540,
-        311,
+        259,
         408
       ],
       [
         558,
-        311,
+        154,
         408
       ],
       [
         576,
-        311,
+        102,
         408
       ],
       [
         594,
-        311,
+        102,
         408
       ],
       [
         612,
-        311,
+        102,
         408
       ],
       [
         630,
-        311,
+        102,
         408
       ],
       [
         648,
-        311,
+        102,
         408
       ],
       [
         666,
-        311,
+        154,
         408
       ],
       [
         684,
-        311,
+        154,
         408
       ],
       [
         702,
-        311,
+        154,
         408
       ],
       [
         720,
-        311,
-        408
+        259,
+        303
       ],
       [
         738,
         311,
-        408
+        355
       ],
       [
         756,
-        259,
-        408
+        363,
+        355
       ],
       [
         774,
-        259,
-        408
+        363,
+        355
       ],
       [
         792,
-        207,
-        408
+        363,
+        355
       ],
       [
         810,
-        207,
-        408
+        363,
+        407
       ],
       [
         828,
-        155,
-        356
+        311,
+        459
       ],
       [
         846,
-        155,
-        356
+        311,
+        511
       ],
       [
         864,
-        155,
-        356
+        363,
+        511
       ],
       [
         882,
-        155,
-        356
+        392,
+        459
       ],
       [
         900,
-        103,
-        356
+        392,
+        459
       ],
       [
         918,
-        103,
-        356
+        392,
+        459
       ],
       [
         936,
-        51,
-        356
+        392,
+        459
       ],
       [
         954,
-        51,
-        356
+        392,
+        459
       ],
       [
         972,
-        51,
-        356
+        392,
+        407
       ],
       [
         990,
-        51,
-        356
+        287,
+        459
       ],
       [
         1008,
-        51,
-        356
+        235,
+        459
       ],
       [
         1026,
-        22,
-        304
+        235,
+        459
       ],
       [
         1044,
-        22,
-        304
+        130,
+        511
       ],
       [
         1062,
-        74,
-        199
+        235,
+        511
       ],
       [
         1080,
-        74,
-        199
+        235,
+        511
       ],
       [
         1098,
-        74,
-        155
+        235,
+        511
       ],
       [
         1116,
-        74,
-        155
+        235,
+        511
       ],
       [
         1134,
-        22,
-        155
+        183,
+        563
       ],
       [
         1152,
-        22,
-        155
+        183,
+        511
       ],
       [
         1170,
-        127,
-        262
+        183,
+        511
       ],
       [
         1188,
-        127,
-        262
+        183,
+        511
       ],
       [
         1206,
-        127,
-        262
+        183,
+        511
       ],
       [
         1224,
-        127,
-        262
+        131,
+        459
       ],
       [
         1242,
-        179,
-        314
+        131,
+        459
       ],
       [
         1260,
-        231,
-        314
+        79,
+        511
       ],
       [
         1278,
-        231,
-        314
+        79,
+        511
       ],
       [
         1296,
-        231,
-        314
+        79,
+        511
       ],
       [
         1314,
-        231,
-        262
+        79,
+        511
       ],
       [
         1332,
-        231,
-        262
+        27,
+        406
       ],
       [
         1350,
-        231,
-        262
+        27,
+        354
       ],
       [
         1368,
-        231,
-        262
+        79,
+        302
       ],
       [
         1386,
-        231,
-        262
+        79,
+        302
       ],
       [
         1404,
-        231,
-        262
+        27,
+        302
       ],
       [
         1422,
-        231,
-        262
+        22,
+        302
       ],
       [
         1440,
-        231,
-        262
+        74,
+        354
       ],
       [
         1458,
-        231,
-        262
+        74,
+        354
       ],
       [
         1476,
-        231,
-        262
+        179,
+        249
       ],
       [
         1494,
-        126,
-        314
+        284,
+        197
       ],
       [
         1512,
-        126,
-        314
+        284,
+        197
       ],
       [
         1530,
-        126,
-        314
+        284,
+        197
       ],
       [
         1548,
-        126,
-        314
+        336,
+        155
       ],
       [
         1566,
-        126,
-        314
+        336,
+        155
       ],
       [
         1584,
-        126,
-        314
+        336,
+        155
       ],
       [
         1602,
-        126,
-        314
+        388,
+        155
       ],
       [
         1620,
-        126,
-        314
+        388,
+        155
       ],
       [
         1638,
-        126,
-        314
+        388,
+        210
       ],
       [
         1656,
-        126,
-        314
+        388,
+        210
       ],
       [
         1674,
-        126,
-        314
+        388,
+        210
       ],
       [
         1692,
-        126,
-        314
+        392,
+        210
       ],
       [
         1710,
-        126,
-        314
+        392,
+        210
       ],
       [
         1728,
-        126,
-        314
+        392,
+        210
       ],
       [
         1746,
-        126,
-        366
+        392,
+        268
       ],
       [
         1764,
-        126,
-        418
+        392,
+        268
       ],
       [
         1782,
-        126,
-        470
+        392,
+        268
       ],
       [
         1800,
-        74,
-        522
+        392,
+        268
       ],
       [
         1818,
-        74,
-        574
+        392,
+        268
       ],
       [
         1836,
-        74,
-        574
+        392,
+        268
       ],
       [
         1854,
-        74,
-        574
+        392,
+        268
       ],
       [
         1872,
-        74,
-        574
+        392,
+        268
       ],
       [
         1890,
-        74,
-        574
+        392,
+        268
       ],
       [
         1908,
-        74,
-        574
+        392,
+        268
       ],
       [
         1926,
-        74,
-        626
+        287,
+        268
       ],
       [
         1944,
-        22,
-        574
+        235,
+        373
       ],
       [
         1962,
-        22,
-        574
+        235,
+        373
       ],
       [
         1980,
-        22,
-        574
+        235,
+        373
       ],
       [
         1998,
-        22,
-        574
+        235,
+        373
       ],
       [
         2016,
-        22,
-        522
+        235,
+        373
       ],
       [
         2034,
-        22,
-        522
+        235,
+        373
       ],
       [
         2052,
-        22,
-        522
+        183,
+        373
       ],
       [
         2070,
-        22,
-        522
+        183,
+        425
       ],
       [
         2088,
-        22,
-        522
+        183,
+        477
       ],
       [
         2106,
-        22,
-        522
+        288,
+        477
       ],
       [
         2124,
-        127,
-        574
+        183,
+        372
       ],
       [
         2142,
-        127,
-        626
+        235,
+        424
       ],
       [
         2160,
-        232,
-        574
+        235,
+        476
       ],
       [
         2178,
-        232,
-        574
+        235,
+        528
       ],
       [
         2196,
-        232,
-        574
+        340,
+        476
       ],
       [
         2214,
-        232,
-        574
+        288,
+        371
       ],
       [
         2232,
-        232,
-        574
+        288,
+        371
       ],
       [
         2250,
-        232,
-        574
-      ],
-      [
-        2268,
-        232,
-        574
-      ],
-      [
-        2286,
-        337,
-        522
-      ],
-      [
-        2304,
-        337,
-        522
-      ],
-      [
-        2322,
-        337,
-        522
-      ],
-      [
-        2340,
-        389,
-        470
-      ],
-      [
-        2358,
-        389,
-        470
-      ],
-      [
-        2376,
-        389,
-        470
-      ],
-      [
-        2394,
-        389,
-        470
-      ],
-      [
-        2412,
-        389,
-        470
-      ],
-      [
-        2430,
-        389,
-        470
-      ],
-      [
-        2448,
-        389,
-        470
-      ],
-      [
-        2466,
-        389,
-        470
-      ],
-      [
-        2484,
-        389,
-        470
-      ],
-      [
-        2502,
-        389,
-        470
-      ],
-      [
-        2520,
-        389,
-        470
-      ],
-      [
-        2538,
-        389,
-        470
-      ],
-      [
-        2556,
-        389,
-        418
-      ],
-      [
-        2574,
-        389,
-        418
-      ],
-      [
-        2592,
-        284,
-        418
-      ],
-      [
-        2610,
-        284,
-        418
-      ],
-      [
-        2628,
-        284,
-        418
-      ],
-      [
-        2646,
-        336,
-        418
-      ],
-      [
-        2664,
-        336,
-        470
-      ],
-      [
-        2682,
-        336,
-        470
-      ],
-      [
-        2700,
-        336,
-        470
-      ],
-      [
-        2718,
-        336,
-        470
-      ],
-      [
-        2736,
-        336,
-        470
-      ],
-      [
-        2754,
-        388,
-        418
+        288,
+        371
       ]
     ],
     "design": {
       "pattern": "mixed",
       "terrain": "stone",
-      "revision": 9,
+      "revision": 10,
       "combatProfile": "hybrid-v2",
       "background": {
         "version": 1,
@@ -2769,7 +2701,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
   // Playtest-only stage; not a strict Lab certification.
-  const playtestFingerprints={"1-1":"c35344e7","1-2":"643f998c","1-3":"5d11a885","10-2":"104c5344"}; // migrated stages: preview, not certification
+  const playtestFingerprints={"1-1":"211e37cc","1-2":"643f998c","1-3":"5d11a885","10-2":"104c5344"}; // migrated stages: preview, not certification
   const playable=id=>certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
   const arenaTick=def=>def?Math.min(Number.isFinite(def.duration)?def.duration*60:Infinity,...def.spawns.filter(e=>e[1]==="boss").map(e=>e[0])):Infinity;
