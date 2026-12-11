@@ -81,7 +81,7 @@ function legacyDraft(input={}){
   let visible=0,empty=0,samples=0;
   for(let t=0;t<=seconds;t+=.5){const k=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*82.8+C.stageDistance(definition,t*60);return y<650&&y+h*82.8>30;}).length;visible+=k;empty+=+(k<2);samples++;}
   const meanVisibleObjects=visible/samples;if(meanVisibleObjects<2.5||empty/samples>.25)flags.push("DENSITY_OBJECT_GAPS");
-  const arena=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*82.8+arenaDistance;return y<650&&y+h*82.8>30;});const arenaRatio=arena.reduce((n,o)=>n+o[2]*o[3],0)/(5*680/82.8);if(Number.isFinite(stop)&&(arena.length<5||arenaRatio>.26||!arena.some(o=>o[0]<3)||!arena.some(o=>o[0]>=2)))flags.push("ARENA_OBJECT_LAYOUT");
+  const arena=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*82.8+arenaDistance;return y<650&&y+h*82.8>30;});const arenaRatio=arena.reduce((n,o)=>n+o[2]*o[3],0)/(5*680/82.8);if(definition.bossEncounter&&Number.isFinite(stop)&&(arena.length<5||arenaRatio>.26||!arena.some(o=>o[0]<3)||!arena.some(o=>o[0]>=2)))flags.push("ARENA_OBJECT_LAYOUT");
   const ticks=[0,...definition.spawns.map(z=>z[0])],maxSpawnGap=Math.max(...ticks.slice(1).map((t,i)=>(t-ticks[i])/60));
   if(maxSpawnGap>5)flags.push("DENSITY_SPAWN_GAP");
   return {passed:!flags.length,flags,enemies:n,objects,minimumEnemies,minimumObjects,meanVisibleObjects,lowObjectFraction:empty/samples,maxSpawnGap,arenaObjects:arena.length,arenaRatio,stopTick:stop};
@@ -101,7 +101,7 @@ function draftCandidate(input={}){
  if(typeof input.regionBoss==="boolean")d.tier=input.regionBoss?3:Math.min(2,d.tier);
  const tune=input.tuning??{},bounded=(x,a,b,f)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):f;
  d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.60,.78,.70)};
- const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"auto",variant:0}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
+ const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"segments",variant:d.attempt}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
  if(bg.mode==="auto"&&bg.variant===0){const candidates=Array.from({length:5},(_,i)=>terrainQuality(d.id,d.duration,{...bg,variant:(d.attempt*6+i)%1000000})).filter(q=>q.passed).sort((a,b)=>a.score-b.score||a.variant-b.variant);fail(candidates.length>0,"background quality");d.background.variant=candidates[0].variant;}
  d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v2";d.experience=experience.policy(input.experience);
  d.progression=copy(input.progression??{mapSeed:42,shopSeed:42,purchases:[]});d.progression.policy=C.validateEconomy(d.progression.policy??C.economyPolicy);try{d.loadout=economy.resolve(d.id,d.progression).build;}catch(e){d.economyError=e.message;}
@@ -162,7 +162,7 @@ function draftCandidate(input={}){
   for(const [i,q] of d.turrets.entries()){
    const start=Math.round((.09+.40*i/Math.max(1,d.turrets.length-1))*arenaTick),end=Math.round((i===d.turrets.length-1?.96:.52)*arenaTick);
    const targetY=100+(i%3)*82.8+d.tuning.turretOffset*24;
-   q.row=-Math.max(1,Math.round((680+distance(start)+41.4-targetY)/82.8));
+   q.row=-Math.max(1,Math.round((680+distance(start)+41.4-targetY)/82.8));while(d.turrets.slice(0,i).some(t=>t.col===q.col&&t.row===q.row))q.row--;
    q.startTick=Math.max(60,start);q.endTick=(d.duration+45)*60;
    const damage=q.kind==="fortified_gun_turret"?22:q.fire==="cross"?7:q.count===2?9:q.count===3?9:15;
    q.damage=Math.min(36,damage*d.tuning.pressure);
@@ -200,7 +200,7 @@ function draftCandidate(input={}){
  const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;occupied.add(col+","+row);d.obstacles.push({col,row,kind:obTypes[Math.floor(layout()*obTypes.length)]});return true;};
  const columns=()=>[0,4,1,3,2].map(c=>[c,layout()+(c===0||c===4?0:.45)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
  for(let i=0;i<targetObjects;i++){const base=2+Math.round(i*(maxRow-4)/Math.max(1,targetObjects-1));let placed=false;for(const delta of [0,-1,1,-2,2]){const row=-(base+delta);if(row>-1||row<-maxRow)continue;for(const col of columns())if(place(col,row)){placed=true;break;}if(placed)break;}}
- d.notes="Hybrid v2: dense pursuit waves, varied obstacles, fixed ranged boss and immediate clear after all enemies. Terrain and density quality gates run before certification.";
+ d.notes="Hybrid v2: dense pursuit waves, varied obstacles, fixed ranged boss and immediate clear after boss defeat; regular stages require all monsters, not turrets. Terrain and density quality gates run before certification.";
 
  return d;
 }
@@ -331,7 +331,7 @@ function reactionAudit(d){
      if(!best||score>best.score)best={x,y,score};}
     g.targetX=best?.x??tx;g.targetY=best?.y??ty;
    }C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(z=>C.blocked(g,z.x,z.y,z.type==="boss"?24:12)))overlap++;
-  }reactive.push({delayTicks:delay,seconds:delay/60,won:g.result==="won"&&!g.escaped&&g.spawnIndex===def.spawns.length&&g.enemies.length===0&&!overlap,hp:g.hp,hits:g.threats.hit,escaped:g.escaped});
+  }reactive.push({delayTicks:delay,seconds:delay/60,won:g.result==="won"&&(def.bossEncounter?g.bossKilled:!g.escaped&&g.spawnIndex===def.spawns.length&&g.enemies.length===0)&&!overlap,hp:g.hp,hits:g.threats.hit,escaped:g.escaped});
  }
  return {projectiles,delays,reactive,unwarned:projectiles.filter(q=>q.warningTick===null).length,scope:"actual route-delay and causal delayed-observation controller; controller knows authored targets; not human reaction statistics"};
 }
@@ -349,7 +349,7 @@ function playtestReview(d,mode,route,stopTick,claimed){
  }
  const result={tick:g.tick,result:g.result??"stopped",hp:g.hp,kills:g.kills,escaped:g.escaped,earned:g.earned,hits:g.threats.hit,zoneHits:g.threats.zoneHits??0};
  const match=!!claimed&&Object.keys(result).every(k=>typeof result[k]==="number"?Number.isFinite(claimed[k])&&Math.abs(result[k]-claimed[k])<1e-7:result[k]===claimed[k]);
- const rewards=def.economy,clear=g.result==="won"&&!g.escaped&&g.spawnIndex===def.spawns.length&&g.enemies.length===0&&!overlap;
+ const rewards=def.economy,clear=g.result==="won"&&(def.bossEncounter?g.bossKilled:!g.escaped&&g.spawnIndex===def.spawns.length&&g.enemies.length===0)&&!overlap;
  return {version:prep.version,fingerprint:prep.fingerprint,id:d.id,mode,build:prep.build,match,result,clear,seconds:g.tick/60,minHpPercent:100*minHp/g.maxHp,movement,overlap,firstDamage,lastDamage,lastKillSeconds:lastKill===null?null:lastKill/60,events,projectileNearMisses:g.trace.filter(x=>x.event!=="hit"&&x.minClearance!==null&&x.minClearance!==undefined&&x.minClearance>=0&&x.minClearance<=20).map(x=>({id:x.id,source:x.source,tick:x.closestTick,clearance:x.minClearance})),draftCoins:clear?g.earned+rewards.clearCoins:Math.floor(g.earned*(prep.state.labEconomy??C.economyPolicy).stage.failedKillPercent/100),scope:"recorded inputs replayed from tick zero by the same core; ratings are supplied by human, no automatic publication or live coins"};
 }
 function pacingRepair(d){
@@ -434,10 +434,10 @@ function combatRhythm(d,definition,state,options={}){
   if(g.tick<=last){if(g.tick<stop){early+=visible;earlyN++;}else{late+=visible;lateN++;}quiet=visible?0:quiet+1;longestQuiet=Math.max(longestQuiet,quiet);}
  }
  const before=early/Math.max(1,earlyN),after=late/Math.max(1,lateN),flags=[];
- if(stuck)flags.push("MONSTER_STUCK");if(g.result!=="won"||g.escaped||g.kills!==definition.spawns.length)flags.push("ALL_KILLS_PLAYTEST_FAILED");
+ if(stuck)flags.push("MONSTER_STUCK");if(g.result!=="won"||(definition.bossEncounter?!g.bossKilled:g.escaped||g.kills!==definition.spawns.length))flags.push("ALL_KILLS_PLAYTEST_FAILED");
  if(minHp<g.maxHp*(intro?.4:.25))flags.push("PLAYTEST_HP_MARGIN");
  if(!options.growth&&intro&&(before<2.5||after>before*1.6+1||peakBullets>4||peakEnemies>16||longestQuiet>240))flags.push("INTRO_RHYTHM_FAILED");
- if(!options.growth&&intro&&launchesAfter<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(!options.growth&&d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
+ if(!options.growth&&intro&&g.threats.launched<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(!options.growth&&d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
  return {passed:!flags.length,flags,stuck,result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60};
 }
 function assess(d,session=null){
@@ -470,7 +470,7 @@ function signature(d){const {definition}=compile(d);const normal=definition.obst
 function replay(d,route,mode="primary"){
  const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
  const rr=route||d.route;fail(rr.length>0&&rr.length<=2000&&rr.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>rr[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"invalid replay route");
- fail(["primary","minimum"].includes(mode),"invalid replay build");const state=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;const g=C.verificationStart(state,d.id,built.definition),frames=[{t:0,hp:g.hp,player:[g.x,g.y],enemies:[],shots:[],hostile:[],obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:0,escaped:0}];let i=0;g.trace=[];
+ fail(["primary","minimum"].includes(mode),"invalid replay build");const state=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;const g=C.verificationStart(state,d.id,built.definition),frames=[{t:0,hp:g.hp,player:[g.x,g.y],enemies:[],shots:[],hostile:[],turrets:g.turrets.map(t=>({...C.turretCenter(g,t),kind:t.kind,hp:t.hp,maxHp:t.maxHp,angle:t.heading,locked:t.locked,warning:t.warning})),obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:0,escaped:0}];let i=0;g.trace=[];
  for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<rr.length&&rr[i+1][0]<=g.tick)i++;g.targetX=rr[i][1];g.targetY=rr[i][2];C.step(g,C.TICK);if(g.tick%6===0||g.result)frames.push({t:g.tick,hp:g.hp,player:[g.x,g.y],enemies:g.enemies.map(e=>[e.x,e.y,e.type,e.hp]),shots:g.shots.map(b=>[b.x,b.y]),hostile:g.hostile.map(b=>[b.x,b.y,b.radius??2,b.id]),turrets:g.turrets.map(t=>({...C.turretCenter(g,t),kind:t.kind,hp:t.hp,maxHp:t.maxHp,angle:t.heading,locked:t.locked,warning:t.warning,range:t.range,fireTick:t.fireTick})),obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:g.kills,escaped:g.escaped});}
  return {result:g.result||"timeout",frames,trace:g.trace,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
 }
