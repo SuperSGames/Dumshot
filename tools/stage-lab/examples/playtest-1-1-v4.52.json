@@ -1,0 +1,666 @@
+{
+  "schema": 2,
+  "gridCols": 5,
+  "id": "1-1",
+  "seed": 383,
+  "attempt": 4,
+  "duration": 30,
+  "tier": 1,
+  "difficulty": 2,
+  "pattern": "mixed",
+  "terrain": "stone",
+  "notes": "v4.52 first-stage authored preview: immediate near-edge encounter, cross-direction pursuit, telegraphed turret fire, fixed tank and escort, immortal wounded-only pet. Actual normal and idle replays checked; strict certification pending.",
+  "loadout": {
+    "left": "pistol",
+    "right": "pistol",
+    "leftLevel": 1,
+    "rightLevel": 1,
+    "skills": {}
+  },
+  "criteria": {
+    "minHp": 25,
+    "maxSimpleWinRate": 0.35,
+    "requireMovement": true,
+    "requireAlternative": false,
+    "targetEnabled": false,
+    "targetExecution": 50,
+    "targetWin": 50,
+    "targetTolerance": 25,
+    "requireProjectileContrast": false
+  },
+  "phases": [
+    {
+      "name": "첫 교전",
+      "start": 0,
+      "end": 4,
+      "intensity": 2,
+      "intent": "가까운 적부터 빠른 사격과 강아지 마무리 체험"
+    },
+    {
+      "name": "양방향 추격",
+      "start": 4,
+      "end": 10,
+      "intensity": 4,
+      "intent": "앞뒤에서 오는 좀비 회피"
+    },
+    {
+      "name": "포탑 압박",
+      "start": 10,
+      "end": 17,
+      "intensity": 6,
+      "intent": "추격과 예고 탄막 동시 회피"
+    },
+    {
+      "name": "숨 고르기",
+      "start": 17,
+      "end": 19,
+      "intensity": 3,
+      "intent": "남은 좀비와 위치 재정비"
+    },
+    {
+      "name": "대형 몬스터 결전",
+      "start": 19,
+      "end": 30,
+      "intensity": 8,
+      "intent": "상단 고정 탄막 및 잡몹 소탕; 전원 처치만 성공"
+    }
+  ],
+  "waves": [
+    {
+      "tick": 12,
+      "formation": "line",
+      "type": "walker",
+      "count": 4,
+      "spacing": 12,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 110,
+      "anchorY": 650,
+      "stepX": 64,
+      "stepY": 0,
+      "intent": "즉시 교전"
+    },
+    {
+      "tick": 55,
+      "formation": "line",
+      "type": "walker",
+      "count": 3,
+      "spacing": 10,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 396,
+      "anchorY": 410,
+      "stepX": 0,
+      "stepY": 48,
+      "intent": "측면 교전"
+    },
+    {
+      "tick": 225,
+      "formation": "line",
+      "type": "runner",
+      "count": 5,
+      "spacing": 8,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 120,
+      "anchorY": 650,
+      "stepX": 35,
+      "stepY": 0,
+      "intent": "추격 회피"
+    },
+    {
+      "tick": 250,
+      "formation": "line",
+      "type": "walker",
+      "count": 4,
+      "spacing": 12,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 95,
+      "anchorY": 20,
+      "stepX": 65,
+      "stepY": 0,
+      "intent": "정면 압박"
+    },
+    {
+      "tick": 450,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 9,
+      "side": "left",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 18,
+      "anchorY": 345,
+      "stepX": 0,
+      "stepY": 32,
+      "intent": "왼쪽 몰림"
+    },
+    {
+      "tick": 470,
+      "formation": "line",
+      "type": "runner",
+      "count": 5,
+      "spacing": 10,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 305,
+      "anchorY": 650,
+      "stepX": -42,
+      "stepY": 0,
+      "intent": "뒤쪽 추격"
+    },
+    {
+      "tick": 695,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 10,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 75,
+      "anchorY": 20,
+      "stepX": 65,
+      "stepY": 0,
+      "intent": "정면 무리"
+    },
+    {
+      "tick": 720,
+      "formation": "line",
+      "type": "animal",
+      "count": 4,
+      "spacing": 14,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 396,
+      "anchorY": 330,
+      "stepX": 0,
+      "stepY": 40,
+      "intent": "빠른 측면 접근"
+    },
+    {
+      "tick": 945,
+      "formation": "line",
+      "type": "walker",
+      "count": 3,
+      "spacing": 14,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 150,
+      "anchorY": 650,
+      "stepX": 55,
+      "stepY": 0,
+      "intent": "마무리 구간"
+    },
+    {
+      "tick": 1150,
+      "formation": "line",
+      "type": "tank",
+      "count": 1,
+      "spacing": 30,
+      "side": "front",
+      "motion": "stationary",
+      "attack": "fan",
+      "offset": 0,
+      "anchorX": 207,
+      "anchorY": 84,
+      "stepX": 0,
+      "stepY": 0,
+      "intent": "상단 고정형 결전",
+      "screenPattern": true,
+      "heading": 90,
+      "windup": 0.7,
+      "cooldown": 2.5,
+      "bulletCount": 3,
+      "bulletSpread": 55,
+      "bulletSpeed": 105,
+      "bulletRadius": 5,
+      "bulletLife": 5,
+      "damageFactor": 0.75,
+      "aimMode": "track",
+      "attackRange": 650
+    },
+    {
+      "tick": 1160,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 9,
+      "side": "left",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 18,
+      "anchorY": 290,
+      "stepX": 0,
+      "stepY": 36,
+      "intent": "왼쪽 호위"
+    },
+    {
+      "tick": 1190,
+      "formation": "line",
+      "type": "runner",
+      "count": 9,
+      "spacing": 8,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 110,
+      "anchorY": 650,
+      "stepX": 32,
+      "stepY": 0,
+      "intent": "후방 동시 압박"
+    },
+    {
+      "tick": 1460,
+      "formation": "line",
+      "type": "walker",
+      "count": 4,
+      "spacing": 14,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 105,
+      "anchorY": 20,
+      "stepX": 65,
+      "stepY": 0,
+      "intent": "잔여 소탕"
+    }
+  ],
+  "obstacles": [
+    {
+      "col": 0,
+      "row": -2,
+      "kind": "sandbags"
+    },
+    {
+      "col": 0,
+      "row": -3,
+      "kind": "sandbags"
+    },
+    {
+      "col": 0,
+      "row": -4,
+      "kind": "sandbags"
+    },
+    {
+      "col": 4,
+      "row": -6,
+      "kind": "barrel"
+    },
+    {
+      "col": 4,
+      "row": -7,
+      "kind": "sandbags"
+    },
+    {
+      "col": 1,
+      "row": -12,
+      "kind": "sandbags"
+    },
+    {
+      "col": 2,
+      "row": -12,
+      "kind": "crate"
+    },
+    {
+      "col": 0,
+      "row": -15,
+      "kind": "rock"
+    },
+    {
+      "col": 0,
+      "row": -16,
+      "kind": "rock"
+    },
+    {
+      "col": 4,
+      "row": -16,
+      "kind": "road_barrier"
+    },
+    {
+      "col": 4,
+      "row": -2,
+      "kind": "sandbags"
+    },
+    {
+      "col": 1,
+      "row": -6,
+      "kind": "barrel"
+    },
+    {
+      "col": 3,
+      "row": -6,
+      "kind": "rock"
+    }
+  ],
+  "turrets": [
+    {
+      "col": 0,
+      "row": -9,
+      "kind": "gun_turret",
+      "fire": "aimed",
+      "angle": 90,
+      "rotation": 180,
+      "range": 520,
+      "windup": 0.9,
+      "cooldown": 2.4,
+      "count": 1,
+      "speed": 105,
+      "spread": 0,
+      "damage": 15,
+      "hp": 160,
+      "destructible": true,
+      "aimMode": "track",
+      "startTick": 160,
+      "endTick": 1040,
+      "radius": 5,
+      "life": 5
+    },
+    {
+      "col": 4,
+      "row": -12,
+      "kind": "dual_gun_turret",
+      "fire": "fan",
+      "angle": 90,
+      "rotation": 180,
+      "range": 520,
+      "windup": 0.9,
+      "cooldown": 2.3,
+      "count": 2,
+      "speed": 105,
+      "spread": 40,
+      "damage": 12,
+      "hp": 160,
+      "destructible": true,
+      "aimMode": "track",
+      "startTick": 720,
+      "endTick": 1150,
+      "radius": 5,
+      "life": 5
+    }
+  ],
+  "route": [
+    [
+      0,
+      207,
+      460
+    ],
+    [
+      30,
+      285,
+      330
+    ],
+    [
+      300,
+      129,
+      330
+    ],
+    [
+      570,
+      285,
+      330
+    ],
+    [
+      840,
+      129,
+      330
+    ],
+    [
+      1110,
+      285,
+      330
+    ],
+    [
+      1380,
+      129,
+      330
+    ],
+    [
+      1650,
+      285,
+      330
+    ]
+  ],
+  "terrainSegments": [
+    {
+      "start": 0,
+      "end": 30,
+      "kind": "stone"
+    }
+  ],
+  "revision": 6,
+  "tuning": {
+    "density": 1,
+    "spacing": 16,
+    "clearance": 22,
+    "entryClear": 12,
+    "pressure": 0.9,
+    "windup": 1,
+    "turretOffset": 0,
+    "frontBias": 0,
+    "arenaAt": 0.62
+  },
+  "background": {
+    "version": 1,
+    "mode": "segments",
+    "variant": 11
+  },
+  "combatProfile": "hybrid-v2",
+  "experience": {
+    "schema": 1,
+    "profiles": [
+      {
+        "id": "learning",
+        "keep": 0.65,
+        "delay": 24,
+        "jitter": 24
+      },
+      {
+        "id": "regular",
+        "keep": 0.85,
+        "delay": 12,
+        "jitter": 12
+      },
+      {
+        "id": "skilled",
+        "keep": 0.97,
+        "delay": 6,
+        "jitter": 6
+      }
+    ],
+    "samples": 24,
+    "skilledMinWin": 0.75,
+    "minimumSkillGap": 0.15,
+    "maxQuietSeconds": 5,
+    "maxEmptyTailSeconds": 3,
+    "maxSustainedPressureSeconds": 10,
+    "minimumWarningSeconds": 0.3,
+    "unlock": {
+      "gun_turret": 1,
+      "dual_gun_turret": 1,
+      "fortified_gun_turret": 1,
+      "rocket_turret": 4,
+      "electric_coil": 4,
+      "toxic_turret": 6,
+      "flame_turret": 6,
+      "saw_turret": 6,
+      "flail_turret": 6
+    },
+    "enforceRhythm": false,
+    "enforceSkill": false
+  },
+  "progression": {
+    "mapSeed": 42,
+    "shopSeed": 42,
+    "purchases": [],
+    "policy": {
+      "schema": 1,
+      "priceGrowth": 0.55,
+      "weaponLevelCap": 20,
+      "weaponStats": {
+        "pistol": {
+          "damage": 24,
+          "delay": 0.27,
+          "count": 1,
+          "spread": 0.12,
+          "damageGrowth": 0.28
+        },
+        "shotgun": {
+          "damage": 10,
+          "delay": 0.8,
+          "count": 4,
+          "spread": 0.22,
+          "damageGrowth": 0.28
+        },
+        "rifle": {
+          "damage": 9,
+          "delay": 0.19,
+          "count": 1,
+          "spread": 0.08,
+          "damageGrowth": 0.28
+        }
+      },
+      "skillStats": {
+        "power": 0.15,
+        "rapid": 0.17,
+        "speed": 0.08,
+        "health": 20,
+        "armor": 0.16,
+        "multi": 1,
+        "regen": 0.5,
+        "crit": 0.08
+      },
+      "weaponPrices": {
+        "pistol": 35,
+        "shotgun": 70,
+        "rifle": 80
+      },
+      "skillPrices": {
+        "power": 30,
+        "rapid": 35,
+        "speed": 25,
+        "health": 30,
+        "armor": 35,
+        "multi": 55,
+        "regen": 45,
+        "crit": 40
+      },
+      "stage": {
+        "base": 18,
+        "perDepth": 5,
+        "perTier": 25,
+        "bossMultiplier": 1.45,
+        "killCoins": {
+          "walker": 1,
+          "runner": 1,
+          "tank": 3,
+          "clown": 1,
+          "animal": 1,
+          "boss": 20
+        },
+        "failedKillPercent": 100
+      },
+      "endless": {
+        "checkpointMeters": 100,
+        "revisitPercent": 5,
+        "newPercent": 100,
+        "checkpointBonus": 100,
+        "killCoins": {
+          "walker": 1,
+          "runner": 1,
+          "tank": 3,
+          "clown": 1,
+          "animal": 1,
+          "boss": 20
+        }
+      }
+    }
+  },
+  "displayId": "1-1",
+  "mapRegion": 1,
+  "rewards": {
+    "clearCoins": 48,
+    "reward": "weapon",
+    "discount": 0.2,
+    "killCoins": {
+      "walker": 1,
+      "runner": 1,
+      "tank": 3,
+      "clown": 1,
+      "animal": 1,
+      "boss": 20
+    }
+  },
+  "routeStyle": "intercept",
+  "answerPlan": {
+    "version": 1,
+    "method": "route-first",
+    "actions": [
+      {
+        "tick": 30,
+        "x": 285,
+        "y": 330,
+        "intent": "회피 후 공격 위치 확보"
+      },
+      {
+        "tick": 300,
+        "x": 129,
+        "y": 330,
+        "intent": "회피 후 공격 위치 확보"
+      },
+      {
+        "tick": 570,
+        "x": 285,
+        "y": 330,
+        "intent": "회피 후 공격 위치 확보"
+      },
+      {
+        "tick": 840,
+        "x": 129,
+        "y": 330,
+        "intent": "회피 후 공격 위치 확보"
+      },
+      {
+        "tick": 1110,
+        "x": 285,
+        "y": 330,
+        "intent": "회피 후 공격 위치 확보"
+      },
+      {
+        "tick": 1380,
+        "x": 129,
+        "y": 330,
+        "intent": "회피 후 공격 위치 확보"
+      },
+      {
+        "tick": 1650,
+        "x": 285,
+        "y": 330,
+        "intent": "회피 후 공격 위치 확보"
+      }
+    ]
+  },
+  "turretCount": 2,
+  "turretEnabled": true
+}
