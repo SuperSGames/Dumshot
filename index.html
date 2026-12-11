@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 .battleResult{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;text-align:center;padding:25px 12px;color:#fff5df}.battleResult h1{font-size:48px;line-height:1.1;margin:0;text-shadow:2px 3px #30251f;-webkit-text-stroke:1px #30251f}.battleResult[data-won="true"] h1{color:#f5d77c}.battleResult[data-won="false"] h1{color:#ef9a86}.battleResult .resultPanel{width:100%;min-height:285px;padding:45px 40px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;gap:18px;font-size:24px}.battleResult .resultStat{display:flex;align-items:center;justify-content:space-between;gap:8px}.battleResult .resultStat b{font-size:29px}.battleResult .resultStage{font-size:25px}.battleResult .rasterButton{width:100%;min-height:76px;border:0;background-color:transparent;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;font-size:30px;color:#fff5df;text-shadow:1px 2px #211816}.battleResult .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}.battleResult .resultVersion{position:absolute;bottom:0;right:4px;font-size:15px}.battleResult.withSlot{gap:9px;padding:12px 12px 24px}.battleResult.withSlot> .mainIcon{width:72px!important;height:72px!important;display:none}.battleResult.withSlot h1{font-size:42px}.battleResult.withSlot .resultPanel{min-height:208px;padding:28px 37px;gap:8px;font-size:21px}.battleResult.withSlot .resultStat b{font-size:24px}.battleResult.withSlot .rasterButton{min-height:64px;font-size:26px}.battleResult .rasterButton:disabled{filter:grayscale(1);opacity:1;cursor:default}.skillSlot{width:100%;text-align:center}.skillSlot h2{font-size:25px;margin:0 0 6px}.slotReels{display:flex;justify-content:center;gap:10px}.slotReel{width:108px;height:104px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;line-height:1.1}.slotReel.stopped{animation:slotStop .18s ease-out}@keyframes slotStop{0%{transform:scale(1.13)}100%{transform:scale(1)}}.slotSkillArt{width:64px;height:64px;display:block;background-image:url("assets/ui/dumshot_skill_icons_2x4.png");background-size:256px 128px;background-repeat:no-repeat}#slotReward{height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:22px}#slotReward strong{font-size:25px;color:#f5d77c}#slotReward.jackpot strong{font-size:36px;animation:slotStop .3s ease-out}.battleResult.withSlot .slotReel{height:140px}.battleResult.withSlot .slotReel .slotBuy{width:100px;min-height:34px;height:34px;font-size:16px;padding:0 3px;line-height:1.1}.battleResult.withSlot #slotReward{height:60px}.battleResult.withSlot .resultPanel{min-height:185px;padding:23px 37px}.battleResult.withSlot .resultStage{font-size:22px}</style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.21";
+  const version="4.22";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -604,8 +604,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -627,8 +627,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -650,8 +650,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 3,
         "speed": 95,
         "spread": 48,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -673,8 +673,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -696,8 +696,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -728,29 +728,49 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         460
       ],
       [
-        30,
-        285,
-        420
+        60,
+        158,
+        161
       ],
       [
-        390,
-        129,
-        420
+        270,
+        150,
+        336
       ],
       [
-        750,
-        285,
-        420
+        480,
+        186,
+        217
+      ],
+      [
+        690,
+        288,
+        540
+      ],
+      [
+        900,
+        155,
+        426
       ],
       [
         1110,
-        129,
-        420
+        137,
+        578
       ],
       [
-        1470,
-        285,
-        420
+        1320,
+        283,
+        319
+      ],
+      [
+        1530,
+        170,
+        516
+      ],
+      [
+        1740,
+        102,
+        319
       ]
     ],
     "design": {
@@ -1067,8 +1087,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -1090,8 +1110,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -1113,8 +1133,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 3,
         "speed": 95,
         "spread": 48,
-        "damage": 6,
-        "hp": 84,
+        "damage": 11,
+        "hp": 180,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -1231,24 +1251,49 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         460
       ],
       [
-        30,
-        100,
-        610
+        60,
+        69,
+        510
       ],
       [
-        390,
-        310,
-        625
+        270,
+        262,
+        490
       ],
       [
-        750,
-        100,
-        600
+        480,
+        243,
+        320
+      ],
+      [
+        690,
+        147,
+        640
+      ],
+      [
+        900,
+        63,
+        122
       ],
       [
         1110,
-        310,
-        610
+        113,
+        409
+      ],
+      [
+        1320,
+        284,
+        316
+      ],
+      [
+        1530,
+        288,
+        540
+      ],
+      [
+        1740,
+        206,
+        568
       ]
     ],
     "spawns": [
@@ -1485,8 +1530,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 7,
-        "hp": 96,
+        "damage": 12,
+        "hp": 210,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -1508,8 +1553,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 7,
-        "hp": 96,
+        "damage": 12,
+        "hp": 210,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -1531,8 +1576,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 3,
         "speed": 95,
         "spread": 48,
-        "damage": 7,
-        "hp": 96,
+        "damage": 12,
+        "hp": 210,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -1554,8 +1599,8 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "count": 1,
         "speed": 95,
         "spread": 0,
-        "damage": 7,
-        "hp": 96,
+        "damage": 12,
+        "hp": 210,
         "destructible": true,
         "aimMode": "track",
         "startTick": 60,
@@ -1871,7 +1916,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
   // Playtest-only stage; not a strict Lab certification.
-  const playtestFingerprints={"1-1":"691df206","1-2":"b5a5b4fb","1-3":"5273e0b1","10-2":"104c5344"}; // migrated stages: preview, not certification
+  const playtestFingerprints={"1-1":"b4b497e3","1-2":"643f998c","1-3":"5d11a885","10-2":"104c5344"}; // migrated stages: preview, not certification
   const playable=id=>certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
   const arenaTick=def=>def?Math.min(Number.isFinite(def.duration)?def.duration*60:Infinity,...def.spawns.filter(e=>e[1]==="boss").map(e=>e[0])):Infinity;

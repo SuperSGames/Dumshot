@@ -165,7 +165,8 @@ function draftCandidate(input={}){
    q.row=-Math.max(1,Math.round((680+distance(start)+41.4-targetY)/82.8));while(d.turrets.slice(0,i).some(t=>t.col===q.col&&t.row===q.row))q.row--;
    q.startTick=Math.max(60,start);q.endTick=(d.duration+45)*60;
    const damage=q.kind==="fortified_gun_turret"?22:q.fire==="cross"?7:q.count===2?9:q.count===3?9:15;
-   q.damage=Math.min(36,damage*d.tuning.pressure);
+   q.hp=Math.round((180+Math.max(0,d.tier-1)*30+Math.max(0,d.difficulty-3)*12)*(q.kind==='fortified_gun_turret'?1.4:1));
+   q.damage=Math.max(q.count===1?11:8,Math.min(36,damage*d.tuning.pressure));
    q.cooldown=Math.max(1.9,q.cooldown*.77/d.tuning.pressure);
    q.windup=Math.max(.8,Math.min(5,q.windup*d.tuning.windup));
   }
