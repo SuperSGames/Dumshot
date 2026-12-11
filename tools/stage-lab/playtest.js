@@ -5,8 +5,8 @@ function draw(g){C.background.paint(cx,imgs.terrain,g);const token=(text,x,y,col
  for(const o of g.obstacles){const q=C.obstacleRect(g,o);cx.fillStyle="#746451";cx.fillRect(q.x,q.y,q.w,q.h);token(o.kind,q.x+q.w/2,q.y+q.h/2,"#e1c49c",10);}
  for(const t of g.turrets){const q=C.turretCenter(g,t);token(t.warning?"!":"T",q.x,q.y,t.warning?"#ffad66":"#ded1b2",18);if(t.warning){cx.strokeStyle="#ff9b60";cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(q.x+Math.cos(t.locked)*60,q.y+Math.sin(t.locked)*60);cx.stroke();}}
  for(const e of g.enemies){disk(e.x,e.y,e.type==="boss"?24:12,"#d26859");token(e.type,e.x,e.y-16,"#fff",10);if(e.locked!==null&&e.locked!==undefined||e.dashUntil>g.tick)token("!",e.x,e.y-28,"#ffad66",17);}
- for(const b of g.shots)disk(b.x,b.y,2,"#ffe39d");for(const b of g.hostile)disk(b.x,b.y,b.radius??2,"#ff687b");disk(g.x,g.y,12,"#b7e99c");
- $("playtestHud").textContent="HP "+Math.ceil(g.hp)+"/"+g.maxHp+" · "+(g.tick/60).toFixed(1)+"초 · 처치 "+g.kills+"/"+session.prep.definition.spawns.length+" · 코인 "+g.earned+(g.poison.length?" · 독 피해":"");
+ for(const b of g.shots)disk(b.x,b.y,2,"#ffe39d");for(const b of g.hostile)disk(b.x,b.y,b.radius??2,"#ff687b");disk(g.x,g.y,12,"#b7e99c");if(g.pet){disk(g.pet.x,g.pet.y,9,"#b78b59");token(g.pet.mode==="bite"?"물기":"펫",g.pet.x,g.pet.y-13,"#fff",10);}
+ $("playtestHud").textContent="HP "+Math.ceil(g.hp)+"/"+g.maxHp+" · "+(g.tick/60).toFixed(1)+"초 · 처치 "+g.kills+"/"+session.prep.definition.spawns.length+" · 코인 "+g.earned+(g.pet?" · 펫 공격 "+g.pet.hits+"회":"")+(g.poison.length?" · 독 피해":"");
 }
 function pos(e){if(!session||session.done)return;const r=cv.getBoundingClientRect(),scale=Math.min(r.width/414,r.height/680),left=r.left+(r.width-414*scale)/2,top=r.top+(r.height-680*scale)/2;session.pending=[Math.round(Math.max(12,Math.min(402,(e.clientX-left)/scale))),Math.round(Math.max(12,Math.min(668,(e.clientY-top)/scale)))];}
 cv.onpointerdown=e=>{drag=true;cv.setPointerCapture(e.pointerId);pos(e);};cv.onpointermove=e=>{if(drag)pos(e);};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>{drag=false;};
