@@ -141,12 +141,12 @@ function draftCandidate(input={}){
  }
  const obTypes=d.terrain==="dirt"?["crate","rock","sandbags","barrel"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier","barrel","sandbags"]:["crate","barrel","rock","sandbags","road_barrier"];
  d.waves.sort((a,b)=>a.tick-b.tick);
- const arenaTick=Math.min(...d.waves.filter(w=>["tank","boss"].includes(w.type)).map(w=>w.tick)),distance=t=>Math.max(0,Math.min(t,arenaTick-1))*32/60,arenaRow=Math.floor(distance(arenaTick)/82.8);
+ const arenaTick=Math.min(d.duration*60,...d.waves.filter(w=>w.type==="boss").map(w=>w.tick)),distance=t=>Math.max(0,Math.min(t,arenaTick-1))*32/60,arenaRow=Math.floor(distance(arenaTick)/82.8);
  if(input.turretEnabled!==false){
   const col=d.attempt%2?4:0,row=-8-arenaRow+d.tuning.turretOffset,angle=90;
-  d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:12+d.difficulty,hp:100,destructible:false,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
-  const depth=Number(d.id.split("-")[0]),lane=Number(d.id.split("-")[1]),count=intro?(depth===1&&lane===1?1:Math.min(2,Number(input.turretCount??2))):Number(input.turretCount??2);if(intro)Object.assign(d.turrets[0],{fire:"aimed",count:1,spread:0,windup:1,cooldown:3.5,speed:90,damage:5,endTick:arenaTick-1});fail(integer(count,1,3),"turret count 1..3");d.turretCount=count;d.turretEnabled=true;
-  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i===1?4-col:col,row:(i===1?-5:-7)-arenaRow,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:1.8,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
+  d.turrets.push({col,row,kind:"gun_turret",fire:"fan",angle,rotation:180,range:520,windup:.75,cooldown:1.8,count:5,speed:100,spread:55,damage:12+d.difficulty,hp:100,destructible:true,aimMode:"track",startTick:90,endTick:d.duration*60-60,radius:5,life:5});
+  const depth=Number(d.id.split("-")[0]),lane=Number(d.id.split("-")[1]),count=Number(input.turretCount??5);if(intro)Object.assign(d.turrets[0],{fire:"aimed",count:1,spread:0,windup:1,cooldown:3.5,speed:90,damage:5,endTick:arenaTick-1});fail(integer(count,1,5),"turret count 1..5");d.turretCount=count;d.turretEnabled=true;
+  for(let i=1;i<count;i++){const q=copy(d.turrets[0]);Object.assign(q,{col:i%2?4-col:col,row:-5-i-arenaRow,angle:90,fire:"fan",count:5,spread:55,speed:95,windup:.8,cooldown:1.8,startTick:180+i*90,endTick:d.duration*60-60});d.turrets.push(q);}
   // Attack objects use distinct actual engine-supported patterns, rather than cosmetic substitutions.
   const profiles=[
    {kind:"gun_turret",fire:"aimed",count:1,speed:90,radius:5,spread:0,windup:1,cooldown:3.5,damage:5},
@@ -161,9 +161,9 @@ function draftCandidate(input={}){
   // Align every firing window to an actually visible turret and a fair, dodgeable telegraph.
   for(const [i,q] of d.turrets.entries()){
    const start=Math.round((.09+.40*i/Math.max(1,d.turrets.length-1))*arenaTick),end=Math.round((i===d.turrets.length-1?.96:.52)*arenaTick);
-   const targetY=150+(i%2)*62+d.tuning.turretOffset*24;
+   const targetY=100+(i%3)*82.8+d.tuning.turretOffset*24;
    q.row=-Math.max(1,Math.round((680+distance(start)+41.4-targetY)/82.8));
-   q.startTick=Math.max(60,start);q.endTick=Math.max(q.startTick+60,end);
+   q.startTick=Math.max(60,start);q.endTick=(d.duration+45)*60;
    const damage=q.kind==="fortified_gun_turret"?22:q.fire==="cross"?7:q.count===2?9:q.count===3?9:15;
    q.damage=Math.min(36,damage*d.tuning.pressure);
    q.cooldown=Math.max(1.9,q.cooldown*.77/d.tuning.pressure);
@@ -222,9 +222,9 @@ function compile(d){
  const hybrid=["hybrid-v1","hybrid-v2"].includes(d.combatProfile);fail(d.combatProfile===undefined||hybrid,"unknown combat profile");
  function reserve(col,row,w){fail(integer(col,0,4)&&integer(row,-Math.ceil((680+d.duration*32)/82.8)-2,-1)&&col+w<=5,"grid bounds");for(let x=col;x<col+w;x++){let k=x+","+row;fail(!occupied.has(k),"overlapping object "+k);occupied.add(k);}fail(Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length<=3,"corridor narrower than two cells");}
  for(const o of d.obstacles){fail(Object.hasOwn(OBSTACLES,o.kind),"unknown obstacle");let w=OBSTACLES[o.kind];reserve(o.col,o.row,w);obstacles.push([o.col,o.row,w,1,o.kind]);}
- for(const t of d.turrets){fail(TURRETS.includes(t.kind)&&FIRE.includes(t.fire)&&finite(t.angle,0,360)&&finite(t.rotation,0,360)&&finite(t.range,40,680)&&finite(t.windup,.1,5)&&finite(t.cooldown,.15,10)&&integer(t.count,1,24)&&finite(t.speed,30,500)&&finite(t.spread,0,360)&&finite(t.damage,1,100)&&finite(t.hp,1,5000)&&typeof t.destructible==="boolean","turret settings");reserve(t.col,t.row,1);obstacles.push([t.col,t.row,1,1,"turret_base"]);if(!C.turretModes[t.kind]?.includes(t.fire)||t.destructible!==false)unsupported.push("turret:"+t.kind+"/"+t.fire+(t.destructible?"/destructible":""));}
+ for(const t of d.turrets){fail(TURRETS.includes(t.kind)&&FIRE.includes(t.fire)&&finite(t.angle,0,360)&&finite(t.rotation,0,360)&&finite(t.range,40,680)&&finite(t.windup,.1,5)&&finite(t.cooldown,.15,10)&&integer(t.count,1,24)&&finite(t.speed,30,500)&&finite(t.spread,0,360)&&finite(t.damage,1,100)&&finite(t.hp,1,5000)&&typeof t.destructible==="boolean","turret settings");reserve(t.col,t.row,1);obstacles.push([t.col,t.row,1,1,"turret_base"]);if(!C.turretModes[t.kind]?.includes(t.fire))unsupported.push("turret:"+t.kind+"/"+t.fire+(t.destructible?"/destructible":""));}
 
- const spawns=[],stopTick=Math.min(Infinity,...d.waves.filter(w=>["tank","boss"].includes(w.type)).map(w=>w.tick));
+ const spawns=[],stopTick=Math.min(d.duration*60,...d.waves.filter(w=>w.type==="boss").map(w=>w.tick));
  function blocked(t,type,x,y){const rr=["boss","tank"].includes(type)?24:12;return obstacles.some(([c,row,w,h])=>{const sy=680+row*82.8+Math.max(0,Math.min(t,stopTick-1))*32/60;return x+rr>c*82.8&&x-rr<(c+w)*82.8&&y+rr>sy&&y-rr<sy+h*82.8;});}
  for(const [wi,w] of d.waves.entries()){fail(integer(w.tick,1,d.duration*60)&&integer(w.count,1,24)&&integer(w.spacing,1,240)&&TYPES.includes(w.type)&&FORMATIONS.includes(w.formation)&&MOTIONS.includes(w.motion)&&["front","left","right","rear","both"].includes(w.side)&&finite(w.offset,-100,100)&&["native",...FIRE].includes(w.attack),"wave settings");if(hybrid){if(w.type==="boss"||w.type==="tank"&&w.screenPattern){if(w.screenPattern!==true||!["stationary","zigzag","curve"].includes(w.motion)||!["aimed","fan","radial","cross"].includes(w.attack)||w.side!=="front")unsupported.push("hybrid: boss requires screen-relative ranged pattern");}else if(w.screenPattern||!["chase","dash"].includes(w.motion)||w.attack!=="native")unsupported.push("hybrid: ordinary zombies require chase/dash and native attack");}if(!C.motionModes.includes(w.motion))unsupported.push("motion:"+w.motion);if(!C.attackModes.includes(w.attack))unsupported.push("attack:"+w.attack);
  const makeEvent=(t,x,y,i)=>{const event=[t,w.type,x,y];if(w.motion!=="chase"||w.attack!=="native"){const b={motion:w.motion,attack:w.attack,group:"wave-"+wi,member:i,heading:w.heading??(w.side==="rear"?270:w.side==="left"?0:w.side==="right"?180:90),speedFactor:w.speedFactor??1,amplitude:w.amplitude??40,period:w.period??2,activeSeconds:w.activeSeconds??3,windup:w.windup??.6,cooldown:w.cooldown??2,count:w.bulletCount??3,spread:w.bulletSpread??35,bulletSpeed:w.bulletSpeed??170,radius:w.bulletRadius??2,life:w.bulletLife??3,damageFactor:w.damageFactor??1,aimMode:w.aimMode??"track",aimAngle:w.aimAngle??90,range:w.attackRange??260};if(w.screenPattern===true)b.screenPattern=true;if(C.motionModes.includes(w.motion)&&C.attackModes.includes(w.attack))C.validateBehavior(b);event.push(b);}return event;};
@@ -248,7 +248,7 @@ function compile(d){
  fail(spawns.length<=240,"enemy limit");
  if(hybrid&&d.tier===3&&!spawns.some(e=>e[1]==="boss"))unsupported.push("hybrid: tier 3 requires boss");
  spawns.sort((a,b)=>a[0]-b[0]);
- const turrets=d.turrets.map((t,i)=>({...t,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
+ const turrets=d.turrets.map((t,i)=>({...t,destructible:true,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
  const reward=d.rewards??{clearCoins:C.node(42,...d.id.split("-").map(Number)).coins,reward:"coin",discount:0,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}};
  fail(integer(reward.clearCoins,0,100000)&&["coin","skill","weapon"].includes(reward.reward)&&finite(reward.discount,0,.9)&&(reward.reward!=="coin"||reward.discount===0)&&TYPES.every(k=>integer(reward.killCoins?.[k],0,10000)),"reward settings");
  const definition={gridCols:5,tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
@@ -471,7 +471,7 @@ function replay(d,route,mode="primary"){
  const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
  const rr=route||d.route;fail(rr.length>0&&rr.length<=2000&&rr.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>rr[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"invalid replay route");
  fail(["primary","minimum"].includes(mode),"invalid replay build");const state=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;const g=C.verificationStart(state,d.id,built.definition),frames=[{t:0,hp:g.hp,player:[g.x,g.y],enemies:[],shots:[],hostile:[],obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:0,escaped:0}];let i=0;g.trace=[];
- for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<rr.length&&rr[i+1][0]<=g.tick)i++;g.targetX=rr[i][1];g.targetY=rr[i][2];C.step(g,C.TICK);if(g.tick%6===0||g.result)frames.push({t:g.tick,hp:g.hp,player:[g.x,g.y],enemies:g.enemies.map(e=>[e.x,e.y,e.type,e.hp]),shots:g.shots.map(b=>[b.x,b.y]),hostile:g.hostile.map(b=>[b.x,b.y,b.radius??2,b.id]),turrets:g.turrets.map(t=>({...C.turretCenter(g,t),kind:t.kind,angle:t.heading,locked:t.locked,warning:t.warning,range:t.range,fireTick:t.fireTick})),obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:g.kills,escaped:g.escaped});}
+ for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<rr.length&&rr[i+1][0]<=g.tick)i++;g.targetX=rr[i][1];g.targetY=rr[i][2];C.step(g,C.TICK);if(g.tick%6===0||g.result)frames.push({t:g.tick,hp:g.hp,player:[g.x,g.y],enemies:g.enemies.map(e=>[e.x,e.y,e.type,e.hp]),shots:g.shots.map(b=>[b.x,b.y]),hostile:g.hostile.map(b=>[b.x,b.y,b.radius??2,b.id]),turrets:g.turrets.map(t=>({...C.turretCenter(g,t),kind:t.kind,hp:t.hp,maxHp:t.maxHp,angle:t.heading,locked:t.locked,warning:t.warning,range:t.range,fireTick:t.fireTick})),obstacles:g.obstacles.map(o=>({...C.obstacleRect(g,o),kind:o.kind})),kills:g.kills,escaped:g.escaped});}
  return {result:g.result||"timeout",frames,trace:g.trace,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
 }
 function regionPlan(region,mapSeed=42){
