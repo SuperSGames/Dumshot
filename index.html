@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 .battleResult{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;text-align:center;padding:25px 12px;color:#fff5df}.battleResult h1{font-size:48px;line-height:1.1;margin:0;text-shadow:2px 3px #30251f;-webkit-text-stroke:1px #30251f}.battleResult[data-won="true"] h1{color:#f5d77c}.battleResult[data-won="false"] h1{color:#ef9a86}.battleResult .resultPanel{width:100%;min-height:285px;padding:45px 40px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;gap:18px;font-size:24px}.battleResult .resultStat{display:flex;align-items:center;justify-content:space-between;gap:8px}.battleResult .resultStat b{font-size:29px}.battleResult .resultStage{font-size:25px}.battleResult .rasterButton{width:100%;min-height:76px;border:0;background-color:transparent;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;font-size:30px;color:#fff5df;text-shadow:1px 2px #211816}.battleResult .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}.battleResult .resultVersion{position:absolute;bottom:0;right:4px;font-size:15px}.battleResult.withSlot{gap:9px;padding:12px 12px 24px}.battleResult.withSlot> .mainIcon{width:72px!important;height:72px!important;display:none}.battleResult.withSlot h1{font-size:42px}.battleResult.withSlot .resultPanel{min-height:208px;padding:28px 37px;gap:8px;font-size:21px}.battleResult.withSlot .resultStat b{font-size:24px}.battleResult.withSlot .rasterButton{min-height:64px;font-size:26px}.battleResult .rasterButton:disabled{filter:grayscale(1);opacity:1;cursor:default}.skillSlot{width:100%;text-align:center}.skillSlot h2{font-size:25px;margin:0 0 6px}.slotReels{display:flex;justify-content:center;gap:10px}.slotReel{width:108px;height:104px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;line-height:1.1}.slotReel.stopped{animation:slotStop .18s ease-out}@keyframes slotStop{0%{transform:scale(1.13)}100%{transform:scale(1)}}.slotSkillArt{width:64px;height:64px;display:block;background-image:url("assets/ui/dumshot_skill_icons_2x4.png");background-size:256px 128px;background-repeat:no-repeat}#slotReward{height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:22px}#slotReward strong{font-size:25px;color:#f5d77c}#slotReward.jackpot strong{font-size:36px;animation:slotStop .3s ease-out}.battleResult.withSlot .slotReel{height:140px}.battleResult.withSlot .slotReel .slotBuy{width:100px;min-height:34px;height:34px;font-size:16px;padding:0 3px;line-height:1.1}.battleResult.withSlot #slotReward{height:60px}.battleResult.withSlot .resultPanel{min-height:185px;padding:23px 37px}.battleResult.withSlot .resultStage{font-size:22px}.assetLoading{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}.assetLoading h2{font-size:29px}.assetLoading button{min-width:160px;font-size:22px}</style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.27";
+  const version="4.28";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -2536,7 +2536,9 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    j.drawImage(c,0,top,256,15,px*(1-k),py-capHeight,256*k,capHeight);
    for(let y=py;y<end;y++){const t=(y-py)/(end-py),sx=k+(1-k)*t;j.drawImage(c,0,y,256,1,px*(1-sx),y,256*sx,1);}
    j.drawImage(c,0,end,256,256-end,0,end,256,256-end);
-   return {image:joint,p,scaleX:width>0?32/width:1};
+   const pixels=j.getImageData(0,0,256,256).data,contact=[];
+   for(let y=py;y<256;y++){let left=256,right=-1;for(let x=0;x<256;x++)if(pixels[(y*256+x)*4+3]>128){left=Math.min(left,x);right=Math.max(right,x);}if(right>=left)contact.push([left-px,y-py],[right-px,y-py]);}
+   return {image:joint,p,scaleX:width>0?32/width:1,contact};
   });
  }
  // Reuse a single cached ground-contact lighting sprite for every actor.
@@ -2545,8 +2547,15 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   if(!contactShadow){const c=document.createElement("canvas");c.width=128;c.height=32;const a=c.getContext("2d");a.save();a.translate(64,16);a.scale(64,16);const gradient=a.createRadialGradient(0,0,0,0,0,1);gradient.addColorStop(0,"rgba(34,19,13,0.52)");gradient.addColorStop(.60,"rgba(34,19,13,0.35)");gradient.addColorStop(1,"rgba(34,19,13,0)");a.fillStyle=gradient;a.fillRect(-1,-1,2,2);a.restore();contactShadow=c;}
   ctx.save();ctx.globalAlpha*=opacity;ctx.drawImage(contactShadow,x-rx,y-ry,rx*2,ry*2);ctx.restore();
  }
- function drawHeroGroundShadow(ctx,art,groundOffset=0){
-  drawContactShadow(ctx,150,246+groundOffset,63,8);
+ function heroContactBounds(feet,swing=0){
+  let left=Infinity,right=-Infinity,bottom=-Infinity;
+  for(const [side,f] of feet.entries()){const angle=side?-swing:swing,c=Math.cos(angle),s=Math.sin(angle),sx=f.scaleX*1.136,cx=side?175:125;
+   for(const [x,y] of f.contact){const dx=x*sx,tx=cx+dx*c-y*s,ty=214+dx*s+y*c;left=Math.min(left,tx);right=Math.max(right,tx);bottom=Math.max(bottom,ty);}
+  }
+  return Number.isFinite(bottom)?{x:(left+right)/2,y:bottom-3,rx:Math.max(20,(right-left)/2+7),ry:9}:null;
+ }
+ function drawHeroGroundShadow(ctx,art,groundOffset=0,swing=0){
+  const b=art.feet&&heroContactBounds(art.feet,swing);if(b)drawContactShadow(ctx,b.x,b.y+groundOffset,b.rx,b.ry);
  }
  function drawHeroFoot(ctx,art,side,swing,part){
   if(!art.wardrobe||!art.feet){const p=art.rig.characters.red.piv[side];ctx.save();ctx.translate(...p);ctx.rotate(side?-swing:swing);ctx.translate(-p[0],-p[1]);part(4+side);ctx.restore();return;}
@@ -2739,7 +2748,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
    if(pose.mix>.001)pose.phase+=dt*3.2*2*Math.PI;
    const swing=Math.sin(pose.phase)*pose.mix*13*Math.PI/180,sy=1+.025*(1-pose.mix)*Math.sin(game.time*2*Math.PI/br.periodSeconds),bob=0,follow=y=>r.hip+(y-r.hip)*sy;
    ctx.save();ctx.translate(pose.renderX??game.x,(pose.renderY??game.y)-bob);ctx.scale(scale,scale);ctx.translate(-144,-178);
-   drawHeroGroundShadow(ctx,art,bob/scale);
+   drawHeroGroundShadow(ctx,art,bob/scale,swing);
    if(game.playerFlash>0)ctx.filter="brightness(1.75) saturate(1.3)";
    const part=i=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
    for(const side of [1,0])drawHeroFoot(ctx,art,side,swing,part);
