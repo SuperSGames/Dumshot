@@ -250,11 +250,11 @@ function compile(d){
  spawns.push(makeEvent(t,x,y,i));}}
  fail(spawns.length<=240,"enemy limit");
  if(hybrid&&d.tier===3&&!spawns.some(e=>e[1]==="boss"))unsupported.push("hybrid: tier 3 requires boss");
- spawns.sort((a,b)=>a[0]-b[0]);
+ spawns.sort((a,b)=>a[0]-b[0]);if(d.finaleTank===true)fail(d.tier!==3&&spawns.filter(e=>e[1]==="tank").length===1&&spawns.at(-1)[1]==="tank"&&finite(d.finaleHp??3,1,8),"finale tank must be the sole last scheduled large monster");
  const turrets=d.turrets.map((t,i)=>({...t,destructible:true,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
  const reward=d.rewards??{clearCoins:C.node(42,...d.id.split("-").map(Number)).coins,reward:"coin",discount:0,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}};
  fail(integer(reward.clearCoins,0,100000)&&["coin","skill","weapon"].includes(reward.reward)&&finite(reward.discount,0,.9)&&(reward.reward!=="coin"||reward.discount===0)&&TYPES.every(k=>integer(reward.killCoins?.[k],0,10000)),"reward settings");
- const definition={gridCols:5,tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{})}};
+ const definition={gridCols:5,tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile}:{}),...(d.background?{background}:{}),...(d.finaleTank===true?{finaleTank:true,finaleHp:d.finaleHp??3}:{})}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
