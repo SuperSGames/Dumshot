@@ -1,0 +1,1772 @@
+{
+  "schema": 2,
+  "gridCols": 5,
+  "id": "1-1",
+  "seed": 383,
+  "attempt": 4,
+  "duration": 30,
+  "tier": 1,
+  "difficulty": 2,
+  "pattern": "mixed",
+  "terrain": "stone",
+  "notes": "v4.55: Vampire Survivors-style overlapping pursuit groups, direct touch, immortal wounded-only pet; final stationary tank after regular kills. Actual-engine adaptive route and idle death replay passed; not human playtest or strict certification.",
+  "loadout": {
+    "left": "pistol",
+    "right": "pistol",
+    "leftLevel": 1,
+    "rightLevel": 1,
+    "skills": {}
+  },
+  "criteria": {
+    "minHp": 25,
+    "maxSimpleWinRate": 0.35,
+    "requireMovement": true,
+    "requireAlternative": false,
+    "targetEnabled": false,
+    "targetExecution": 50,
+    "targetWin": 50,
+    "targetTolerance": 25,
+    "requireProjectileContrast": false
+  },
+  "phases": [
+    {
+      "name": "첫 교전",
+      "start": 0,
+      "end": 4,
+      "intensity": 2,
+      "intent": "빠른 교전"
+    },
+    {
+      "name": "양방향 추격",
+      "start": 4,
+      "end": 10,
+      "intensity": 4,
+      "intent": "앞뒤 추격 회피"
+    },
+    {
+      "name": "포탑 압박",
+      "start": 10,
+      "end": 17,
+      "intensity": 6,
+      "intent": "추격 및 탄막 회피"
+    },
+    {
+      "name": "최종 무리",
+      "start": 17,
+      "end": 25,
+      "intensity": 8,
+      "intent": "잡몹 전원 소탕"
+    },
+    {
+      "name": "최종 대형 몬스터",
+      "start": 25,
+      "end": 30,
+      "intensity": 7,
+      "intent": "마지막 잡몹 처치 후 대형 등장, 실제 처치로 클리어. 시간과 무관."
+    }
+  ],
+  "waves": [
+    {
+      "tick": 12,
+      "formation": "line",
+      "type": "walker",
+      "count": 4,
+      "spacing": 12,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 110,
+      "anchorY": 650,
+      "stepX": 64,
+      "stepY": 0,
+      "intent": "즉시 교전"
+    },
+    {
+      "tick": 55,
+      "formation": "line",
+      "type": "walker",
+      "count": 3,
+      "spacing": 10,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 396,
+      "anchorY": 410,
+      "stepX": 0,
+      "stepY": 48,
+      "intent": "측면 교전"
+    },
+    {
+      "tick": 100,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 7,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 95,
+      "anchorY": 20,
+      "stepX": 40,
+      "stepY": 0,
+      "intent": "겹치는 추격 무리"
+    },
+    {
+      "tick": 225,
+      "formation": "line",
+      "type": "runner",
+      "count": 5,
+      "spacing": 8,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 120,
+      "anchorY": 650,
+      "stepX": 35,
+      "stepY": 0,
+      "intent": "추격 회피"
+    },
+    {
+      "tick": 250,
+      "formation": "line",
+      "type": "walker",
+      "count": 4,
+      "spacing": 12,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 95,
+      "anchorY": 20,
+      "stepX": 65,
+      "stepY": 0,
+      "intent": "정면 압박"
+    },
+    {
+      "tick": 350,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 7,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 396,
+      "anchorY": 250,
+      "stepX": 0,
+      "stepY": 32,
+      "intent": "겹치는 추격 무리"
+    },
+    {
+      "tick": 450,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 9,
+      "side": "left",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 18,
+      "anchorY": 345,
+      "stepX": 0,
+      "stepY": 32,
+      "intent": "왼쪽 몰림"
+    },
+    {
+      "tick": 470,
+      "formation": "line",
+      "type": "runner",
+      "count": 5,
+      "spacing": 10,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 305,
+      "anchorY": 650,
+      "stepX": -42,
+      "stepY": 0,
+      "intent": "뒤쪽 추격"
+    },
+    {
+      "tick": 575,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 7,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 90,
+      "anchorY": 20,
+      "stepX": 42,
+      "stepY": 0,
+      "intent": "겹치는 추격 무리"
+    },
+    {
+      "tick": 695,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 10,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 75,
+      "anchorY": 20,
+      "stepX": 65,
+      "stepY": 0,
+      "intent": "정면 무리"
+    },
+    {
+      "tick": 720,
+      "formation": "line",
+      "type": "animal",
+      "count": 4,
+      "spacing": 14,
+      "side": "right",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 396,
+      "anchorY": 330,
+      "stepX": 0,
+      "stepY": 40,
+      "intent": "빠른 측면 접근"
+    },
+    {
+      "tick": 795,
+      "formation": "line",
+      "type": "runner",
+      "count": 5,
+      "spacing": 7,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 105,
+      "anchorY": 650,
+      "stepX": 38,
+      "stepY": 0,
+      "intent": "겹치는 추격 무리"
+    },
+    {
+      "tick": 945,
+      "formation": "line",
+      "type": "walker",
+      "count": 3,
+      "spacing": 14,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 150,
+      "anchorY": 650,
+      "stepX": 55,
+      "stepY": 0,
+      "intent": "마무리 구간"
+    },
+    {
+      "tick": 1050,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 7,
+      "side": "left",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 18,
+      "anchorY": 300,
+      "stepX": 0,
+      "stepY": 32,
+      "intent": "겹치는 추격 무리"
+    },
+    {
+      "tick": 1160,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 9,
+      "side": "left",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 18,
+      "anchorY": 290,
+      "stepX": 0,
+      "stepY": 36,
+      "intent": "왼쪽 호위"
+    },
+    {
+      "tick": 1190,
+      "formation": "line",
+      "type": "runner",
+      "count": 9,
+      "spacing": 8,
+      "side": "rear",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 110,
+      "anchorY": 650,
+      "stepX": 32,
+      "stepY": 0,
+      "intent": "후방 동시 압박"
+    },
+    {
+      "tick": 1290,
+      "formation": "line",
+      "type": "walker",
+      "count": 5,
+      "spacing": 7,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 95,
+      "anchorY": 20,
+      "stepX": 40,
+      "stepY": 0,
+      "intent": "겹치는 추격 무리"
+    },
+    {
+      "tick": 1460,
+      "formation": "line",
+      "type": "walker",
+      "count": 4,
+      "spacing": 14,
+      "side": "front",
+      "motion": "chase",
+      "attack": "native",
+      "offset": 0,
+      "anchorX": 105,
+      "anchorY": 20,
+      "stepX": 65,
+      "stepY": 0,
+      "intent": "잔여 소탕"
+    },
+    {
+      "tick": 1503,
+      "formation": "line",
+      "type": "tank",
+      "count": 1,
+      "spacing": 30,
+      "side": "front",
+      "motion": "stationary",
+      "attack": "fan",
+      "offset": 0,
+      "anchorX": 207,
+      "anchorY": 125,
+      "stepX": 0,
+      "stepY": 0,
+      "intent": "잡몹 전원 처치 후 마지막 대형 몬스터 결전",
+      "screenPattern": true,
+      "heading": 90,
+      "windup": 0.7,
+      "cooldown": 1.4,
+      "bulletCount": 3,
+      "bulletSpread": 55,
+      "bulletSpeed": 140,
+      "bulletRadius": 5,
+      "bulletLife": 5,
+      "damageFactor": 0.75,
+      "aimMode": "track",
+      "attackRange": 650
+    }
+  ],
+  "obstacles": [
+    {
+      "col": 0,
+      "row": -2,
+      "kind": "sandbags"
+    },
+    {
+      "col": 0,
+      "row": -3,
+      "kind": "sandbags"
+    },
+    {
+      "col": 0,
+      "row": -4,
+      "kind": "sandbags"
+    },
+    {
+      "col": 0,
+      "row": -15,
+      "kind": "rock"
+    },
+    {
+      "col": 0,
+      "row": -16,
+      "kind": "rock"
+    },
+    {
+      "col": 4,
+      "row": -16,
+      "kind": "road_barrier"
+    },
+    {
+      "col": 4,
+      "row": -2,
+      "kind": "sandbags"
+    },
+    {
+      "col": 4,
+      "row": -18,
+      "kind": "sandbags"
+    },
+    {
+      "col": 0,
+      "row": -19,
+      "kind": "barrel"
+    },
+    {
+      "col": 4,
+      "row": -19,
+      "kind": "barrel"
+    }
+  ],
+  "turrets": [
+    {
+      "col": 0,
+      "row": -9,
+      "kind": "gun_turret",
+      "fire": "aimed",
+      "angle": 90,
+      "rotation": 180,
+      "range": 520,
+      "windup": 0.9,
+      "cooldown": 2.4,
+      "count": 1,
+      "speed": 105,
+      "spread": 0,
+      "damage": 15,
+      "hp": 160,
+      "destructible": true,
+      "aimMode": "track",
+      "startTick": 160,
+      "endTick": 1040,
+      "radius": 5,
+      "life": 5
+    },
+    {
+      "col": 4,
+      "row": -12,
+      "kind": "dual_gun_turret",
+      "fire": "fan",
+      "angle": 90,
+      "rotation": 180,
+      "range": 520,
+      "windup": 0.9,
+      "cooldown": 2.3,
+      "count": 2,
+      "speed": 105,
+      "spread": 40,
+      "damage": 12,
+      "hp": 160,
+      "destructible": true,
+      "aimMode": "track",
+      "startTick": 720,
+      "endTick": 1150,
+      "radius": 5,
+      "life": 5
+    }
+  ],
+  "route": [
+    [
+      0,
+      207,
+      460
+    ],
+    [
+      18,
+      207,
+      460
+    ],
+    [
+      36,
+      207,
+      460
+    ],
+    [
+      54,
+      207,
+      460
+    ],
+    [
+      72,
+      207,
+      460
+    ],
+    [
+      90,
+      207,
+      460
+    ],
+    [
+      108,
+      207,
+      460
+    ],
+    [
+      126,
+      207,
+      460
+    ],
+    [
+      144,
+      207,
+      460
+    ],
+    [
+      162,
+      207,
+      460
+    ],
+    [
+      180,
+      207,
+      460
+    ],
+    [
+      198,
+      207,
+      460
+    ],
+    [
+      216,
+      207,
+      460
+    ],
+    [
+      234,
+      207,
+      460
+    ],
+    [
+      252,
+      207,
+      460
+    ],
+    [
+      270,
+      207,
+      460
+    ],
+    [
+      288,
+      207,
+      460
+    ],
+    [
+      306,
+      207,
+      460
+    ],
+    [
+      324,
+      207,
+      460
+    ],
+    [
+      342,
+      207,
+      460
+    ],
+    [
+      360,
+      259,
+      408
+    ],
+    [
+      378,
+      259,
+      408
+    ],
+    [
+      396,
+      259,
+      408
+    ],
+    [
+      414,
+      259,
+      408
+    ],
+    [
+      432,
+      259,
+      408
+    ],
+    [
+      450,
+      259,
+      408
+    ],
+    [
+      468,
+      259,
+      408
+    ],
+    [
+      486,
+      259,
+      408
+    ],
+    [
+      504,
+      311,
+      408
+    ],
+    [
+      522,
+      311,
+      408
+    ],
+    [
+      540,
+      311,
+      408
+    ],
+    [
+      558,
+      311,
+      408
+    ],
+    [
+      576,
+      311,
+      408
+    ],
+    [
+      594,
+      311,
+      408
+    ],
+    [
+      612,
+      311,
+      408
+    ],
+    [
+      630,
+      311,
+      408
+    ],
+    [
+      648,
+      311,
+      408
+    ],
+    [
+      666,
+      311,
+      408
+    ],
+    [
+      684,
+      311,
+      408
+    ],
+    [
+      702,
+      311,
+      408
+    ],
+    [
+      720,
+      311,
+      408
+    ],
+    [
+      738,
+      311,
+      408
+    ],
+    [
+      756,
+      259,
+      408
+    ],
+    [
+      774,
+      259,
+      408
+    ],
+    [
+      792,
+      207,
+      408
+    ],
+    [
+      810,
+      207,
+      408
+    ],
+    [
+      828,
+      155,
+      356
+    ],
+    [
+      846,
+      155,
+      356
+    ],
+    [
+      864,
+      155,
+      356
+    ],
+    [
+      882,
+      155,
+      356
+    ],
+    [
+      900,
+      103,
+      356
+    ],
+    [
+      918,
+      103,
+      356
+    ],
+    [
+      936,
+      51,
+      356
+    ],
+    [
+      954,
+      51,
+      356
+    ],
+    [
+      972,
+      51,
+      356
+    ],
+    [
+      990,
+      51,
+      356
+    ],
+    [
+      1008,
+      51,
+      356
+    ],
+    [
+      1026,
+      51,
+      356
+    ],
+    [
+      1044,
+      22,
+      304
+    ],
+    [
+      1062,
+      74,
+      199
+    ],
+    [
+      1080,
+      22,
+      199
+    ],
+    [
+      1098,
+      22,
+      199
+    ],
+    [
+      1116,
+      22,
+      199
+    ],
+    [
+      1134,
+      22,
+      199
+    ],
+    [
+      1152,
+      22,
+      155
+    ],
+    [
+      1170,
+      127,
+      157
+    ],
+    [
+      1188,
+      127,
+      157
+    ],
+    [
+      1206,
+      127,
+      157
+    ],
+    [
+      1224,
+      127,
+      209
+    ],
+    [
+      1242,
+      127,
+      209
+    ],
+    [
+      1260,
+      127,
+      209
+    ],
+    [
+      1278,
+      127,
+      209
+    ],
+    [
+      1296,
+      127,
+      209
+    ],
+    [
+      1314,
+      127,
+      209
+    ],
+    [
+      1332,
+      127,
+      209
+    ],
+    [
+      1350,
+      127,
+      209
+    ],
+    [
+      1368,
+      127,
+      209
+    ],
+    [
+      1386,
+      127,
+      209
+    ],
+    [
+      1404,
+      127,
+      209
+    ],
+    [
+      1422,
+      127,
+      209
+    ],
+    [
+      1440,
+      127,
+      209
+    ],
+    [
+      1458,
+      127,
+      209
+    ],
+    [
+      1476,
+      127,
+      209
+    ],
+    [
+      1494,
+      127,
+      209
+    ],
+    [
+      1512,
+      127,
+      209
+    ],
+    [
+      1530,
+      127,
+      209
+    ],
+    [
+      1548,
+      127,
+      209
+    ],
+    [
+      1566,
+      127,
+      209
+    ],
+    [
+      1584,
+      75,
+      157
+    ],
+    [
+      1602,
+      75,
+      157
+    ],
+    [
+      1620,
+      75,
+      157
+    ],
+    [
+      1638,
+      75,
+      157
+    ],
+    [
+      1656,
+      75,
+      157
+    ],
+    [
+      1674,
+      75,
+      157
+    ],
+    [
+      1692,
+      75,
+      209
+    ],
+    [
+      1710,
+      127,
+      314
+    ],
+    [
+      1728,
+      127,
+      314
+    ],
+    [
+      1746,
+      127,
+      314
+    ],
+    [
+      1764,
+      127,
+      314
+    ],
+    [
+      1782,
+      127,
+      314
+    ],
+    [
+      1800,
+      127,
+      314
+    ]
+  ],
+  "terrainSegments": [
+    {
+      "start": 0,
+      "end": 30,
+      "kind": "stone"
+    }
+  ],
+  "revision": 8,
+  "tuning": {
+    "density": 1,
+    "spacing": 16,
+    "clearance": 22,
+    "entryClear": 12,
+    "pressure": 0.9,
+    "windup": 1,
+    "turretOffset": 0,
+    "frontBias": 0,
+    "arenaAt": 0.62
+  },
+  "background": {
+    "version": 1,
+    "mode": "segments",
+    "variant": 11
+  },
+  "combatProfile": "hybrid-v2",
+  "experience": {
+    "schema": 1,
+    "profiles": [
+      {
+        "id": "learning",
+        "keep": 0.65,
+        "delay": 24,
+        "jitter": 24
+      },
+      {
+        "id": "regular",
+        "keep": 0.85,
+        "delay": 12,
+        "jitter": 12
+      },
+      {
+        "id": "skilled",
+        "keep": 0.97,
+        "delay": 6,
+        "jitter": 6
+      }
+    ],
+    "samples": 24,
+    "skilledMinWin": 0.75,
+    "minimumSkillGap": 0.15,
+    "maxQuietSeconds": 5,
+    "maxEmptyTailSeconds": 3,
+    "maxSustainedPressureSeconds": 10,
+    "minimumWarningSeconds": 0.3,
+    "unlock": {
+      "gun_turret": 1,
+      "dual_gun_turret": 1,
+      "fortified_gun_turret": 1,
+      "rocket_turret": 4,
+      "electric_coil": 4,
+      "toxic_turret": 6,
+      "flame_turret": 6,
+      "saw_turret": 6,
+      "flail_turret": 6
+    },
+    "enforceRhythm": false,
+    "enforceSkill": false
+  },
+  "progression": {
+    "mapSeed": 42,
+    "shopSeed": 42,
+    "purchases": [],
+    "policy": {
+      "schema": 1,
+      "priceGrowth": 0.55,
+      "weaponLevelCap": 20,
+      "weaponStats": {
+        "pistol": {
+          "damage": 24,
+          "delay": 0.27,
+          "count": 1,
+          "spread": 0.12,
+          "damageGrowth": 0.28
+        },
+        "shotgun": {
+          "damage": 10,
+          "delay": 0.8,
+          "count": 4,
+          "spread": 0.22,
+          "damageGrowth": 0.28
+        },
+        "rifle": {
+          "damage": 9,
+          "delay": 0.19,
+          "count": 1,
+          "spread": 0.08,
+          "damageGrowth": 0.28
+        }
+      },
+      "skillStats": {
+        "power": 0.15,
+        "rapid": 0.17,
+        "speed": 0.08,
+        "health": 20,
+        "armor": 0.16,
+        "multi": 1,
+        "regen": 0.5,
+        "crit": 0.08
+      },
+      "weaponPrices": {
+        "pistol": 35,
+        "shotgun": 70,
+        "rifle": 80
+      },
+      "skillPrices": {
+        "power": 30,
+        "rapid": 35,
+        "speed": 25,
+        "health": 30,
+        "armor": 35,
+        "multi": 55,
+        "regen": 45,
+        "crit": 40
+      },
+      "stage": {
+        "base": 18,
+        "perDepth": 5,
+        "perTier": 25,
+        "bossMultiplier": 1.45,
+        "killCoins": {
+          "walker": 1,
+          "runner": 1,
+          "tank": 3,
+          "clown": 1,
+          "animal": 1,
+          "boss": 20
+        },
+        "failedKillPercent": 100
+      },
+      "endless": {
+        "checkpointMeters": 100,
+        "revisitPercent": 5,
+        "newPercent": 100,
+        "checkpointBonus": 100,
+        "killCoins": {
+          "walker": 1,
+          "runner": 1,
+          "tank": 3,
+          "clown": 1,
+          "animal": 1,
+          "boss": 20
+        }
+      }
+    }
+  },
+  "displayId": "1-1",
+  "mapRegion": 1,
+  "rewards": {
+    "clearCoins": 48,
+    "reward": "weapon",
+    "discount": 0.2,
+    "killCoins": {
+      "walker": 1,
+      "runner": 1,
+      "tank": 3,
+      "clown": 1,
+      "animal": 1,
+      "boss": 20
+    }
+  },
+  "routeStyle": "intercept",
+  "answerPlan": {
+    "version": 1,
+    "method": "route-first",
+    "actions": [
+      {
+        "tick": 18,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 36,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 54,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 72,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 90,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 108,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 126,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 144,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 162,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 180,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 198,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 216,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 234,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 252,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 270,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 288,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 306,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 324,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 342,
+        "x": 207,
+        "y": 460,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 360,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 378,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 396,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 414,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 432,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 450,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 468,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 486,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 504,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 522,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 540,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 558,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 576,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 594,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 612,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 630,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 648,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 666,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 684,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 702,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 720,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 738,
+        "x": 311,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 756,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 774,
+        "x": 259,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 792,
+        "x": 207,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 810,
+        "x": 207,
+        "y": 408,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 828,
+        "x": 155,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 846,
+        "x": 155,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 864,
+        "x": 155,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 882,
+        "x": 155,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 900,
+        "x": 103,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 918,
+        "x": 103,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 936,
+        "x": 51,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 954,
+        "x": 51,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 972,
+        "x": 51,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 990,
+        "x": 51,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1008,
+        "x": 51,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1026,
+        "x": 51,
+        "y": 356,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1044,
+        "x": 22,
+        "y": 304,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1062,
+        "x": 74,
+        "y": 199,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1080,
+        "x": 22,
+        "y": 199,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1098,
+        "x": 22,
+        "y": 199,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1116,
+        "x": 22,
+        "y": 199,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1134,
+        "x": 22,
+        "y": 199,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1152,
+        "x": 22,
+        "y": 155,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1170,
+        "x": 127,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1188,
+        "x": 127,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1206,
+        "x": 127,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1224,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1242,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1260,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1278,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1296,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1314,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1332,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1350,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1368,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1386,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1404,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1422,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1440,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1458,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1476,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1494,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1512,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1530,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1548,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1566,
+        "x": 127,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1584,
+        "x": 75,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1602,
+        "x": 75,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1620,
+        "x": 75,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1638,
+        "x": 75,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1656,
+        "x": 75,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1674,
+        "x": 75,
+        "y": 157,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1692,
+        "x": 75,
+        "y": 209,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1710,
+        "x": 127,
+        "y": 314,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1728,
+        "x": 127,
+        "y": 314,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1746,
+        "x": 127,
+        "y": 314,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1764,
+        "x": 127,
+        "y": 314,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1782,
+        "x": 127,
+        "y": 314,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      },
+      {
+        "tick": 1800,
+        "x": 127,
+        "y": 314,
+        "intent": "추격 무리 사이 안전 공간 확보"
+      }
+    ]
+  },
+  "turretCount": 2,
+  "turretEnabled": true,
+  "finaleTank": true,
+  "finaleHp": 4
+}
