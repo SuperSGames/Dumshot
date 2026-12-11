@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.44</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.45</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -133,7 +133,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 .battleResult{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;text-align:center;padding:25px 12px;color:#fff5df}.battleResult h1{font-size:48px;line-height:1.1;margin:0;text-shadow:2px 3px #30251f;-webkit-text-stroke:1px #30251f}.battleResult[data-won="true"] h1{color:#f5d77c}.battleResult[data-won="false"] h1{color:#ef9a86}.battleResult .resultPanel{width:100%;min-height:285px;padding:45px 40px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;gap:18px;font-size:24px}.battleResult .resultStat{display:flex;align-items:center;justify-content:space-between;gap:8px}.battleResult .resultStat b{font-size:29px}.battleResult .resultStage{font-size:25px}.battleResult .rasterButton{width:100%;min-height:76px;border:0;background-color:transparent;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;font-size:30px;color:#fff5df;text-shadow:1px 2px #211816}.battleResult .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}.battleResult .resultVersion{position:absolute;bottom:0;right:4px;font-size:15px}.battleResult.withSlot{gap:9px;padding:12px 12px 24px}.battleResult.withSlot> .mainIcon{width:72px!important;height:72px!important;display:none}.battleResult.withSlot h1{font-size:42px}.battleResult.withSlot .resultPanel{min-height:208px;padding:28px 37px;gap:8px;font-size:21px}.battleResult.withSlot .resultStat b{font-size:24px}.battleResult.withSlot .rasterButton{min-height:64px;font-size:26px}.battleResult .rasterButton:disabled{filter:grayscale(1);opacity:1;cursor:default}.skillSlot{width:100%;text-align:center}.skillSlot h2{font-size:25px;margin:0 0 6px}.slotReels{display:flex;justify-content:center;gap:10px}.slotReel{width:108px;height:104px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;line-height:1.1}.slotReel.stopped{animation:slotStop .18s ease-out}@keyframes slotStop{0%{transform:scale(1.13)}100%{transform:scale(1)}}.slotSkillArt{width:64px;height:64px;display:block;background-image:url("assets/ui/dumshot_skill_icons_2x4.png");background-size:256px 128px;background-repeat:no-repeat}#slotReward{height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:22px}#slotReward strong{font-size:25px;color:#f5d77c}#slotReward.jackpot strong{font-size:36px;animation:slotStop .3s ease-out}.battleResult.withSlot .slotReel{height:140px}.battleResult.withSlot .slotReel .slotBuy{width:100px;min-height:34px;height:34px;font-size:16px;padding:0 3px;line-height:1.1}.battleResult.withSlot #slotReward{height:60px}.battleResult.withSlot .resultPanel{min-height:185px;padding:23px 37px}.battleResult.withSlot .resultStage{font-size:22px}.assetLoading{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}.assetLoading h2{font-size:29px}.assetLoading button{min-width:160px;font-size:22px}.assetLoading.withDog{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:12px;background:#30251f;color:#fff5df}.loadingTrack{position:relative;width:354px;height:124px;margin-top:5px}.loadingTrack canvas{position:absolute;pointer-events:none;background:transparent}.loadingTrack .loadingOwner{right:0;bottom:0;width:112px;height:112px}.loadingTrack .loadingDog{left:0;bottom:0;width:144px;height:117.15px}.loadingGauge{position:relative;width:330px;height:14px;background:#17110e url("assets/ui/dumshot_gauge_fill.png") left center/100% 100% no-repeat}.loadingGauge::before{content:"";position:absolute;inset:0;background:#30251f;opacity:.82}.loadingGaugeFill{position:absolute;inset:0;background:url("assets/ui/dumshot_gauge_fill.png") left center/100% 100% no-repeat;clip-path:inset(0 100% 0 0)}.loadingCaption{font-size:19px;line-height:1.2}.loadingLogo{width:180px;height:auto;max-height:130px;object-fit:contain;margin-bottom:12px}</style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.44";
+  const version="4.45";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -155,326 +155,403 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   // Authored pilot stages. Absolute simulation ticks and world-grid obstacles.
   const stageData={
   "1-1": {
+    "gridCols": 5,
     "tier": 1,
-    "duration": 34,
+    "duration": 30,
     "spawns": [
       [
         12,
         "walker",
-        -16,
-        300
+        105,
+        -16
       ],
       [
-        45,
+        28,
+        "walker",
+        145,
+        -16
+      ],
+      [
+        44,
+        "walker",
+        185,
+        -16
+      ],
+      [
+        60,
+        "walker",
+        225,
+        -16
+      ],
+      [
+        76,
+        "walker",
+        265,
+        -16
+      ],
+      [
+        211,
         "walker",
         430,
-        520
+        152
       ],
       [
-        75,
-        "walker",
-        130,
-        -16
-      ],
-      [
-        95,
-        "walker",
-        168,
-        -16
-      ],
-      [
-        115,
-        "walker",
-        206,
-        -16
-      ],
-      [
-        120,
-        "walker",
-        310,
-        680
-      ],
-      [
-        138,
-        "walker",
-        280,
-        680
-      ],
-      [
-        156,
-        "walker",
-        250,
-        680
-      ],
-      [
-        175,
-        "clown",
-        310,
-        100
-      ],
-      [
-        205,
-        "walker",
-        34,
-        -16
-      ],
-      [
-        372,
+        227,
         "walker",
         430,
-        300
+        152
       ],
       [
-        405,
+        243,
         "walker",
-        -16,
-        520
+        430,
+        152
       ],
       [
-        435,
+        259,
         "walker",
-        130,
-        -16
+        430,
+        152
       ],
       [
-        455,
+        275,
         "walker",
-        168,
-        -16
+        430,
+        152
       ],
       [
-        475,
-        "walker",
-        206,
-        -16
-      ],
-      [
-        480,
-        "walker",
-        104,
+        410,
+        "runner",
+        330,
         680
       ],
       [
-        498,
-        "walker",
-        134,
+        426,
+        "runner",
+        295,
         680
       ],
       [
-        516,
-        "walker",
-        164,
+        442,
+        "runner",
+        260,
         680
       ],
       [
-        535,
-        "clown",
-        104,
-        100
+        458,
+        "runner",
+        225,
+        680
       ],
       [
-        565,
+        474,
+        "runner",
+        190,
+        680
+      ],
+      [
+        608,
         "walker",
-        380,
+        430,
+        312
+      ],
+      [
+        624,
+        "walker",
+        430,
+        312
+      ],
+      [
+        640,
+        "walker",
+        430,
+        312
+      ],
+      [
+        656,
+        "walker",
+        430,
+        312
+      ],
+      [
+        672,
+        "walker",
+        430,
+        312
+      ],
+      [
+        688,
+        "walker",
+        430,
+        312
+      ],
+      [
+        807,
+        "walker",
+        70,
         -16
       ],
       [
-        580,
+        823,
+        "walker",
+        110,
+        -16
+      ],
+      [
+        839,
+        "walker",
+        150,
+        -16
+      ],
+      [
+        855,
+        "walker",
+        190,
+        -16
+      ],
+      [
+        871,
+        "walker",
+        230,
+        -16
+      ],
+      [
+        1006,
         "tank",
         207,
-        680
+        84,
+        {
+          "motion": "stationary",
+          "attack": "fan",
+          "group": "wave-5",
+          "member": 0,
+          "heading": 90,
+          "speedFactor": 1,
+          "amplitude": 40,
+          "period": 2,
+          "activeSeconds": 3,
+          "windup": 1,
+          "cooldown": 3.4,
+          "count": 3,
+          "spread": 42,
+          "bulletSpeed": 90,
+          "radius": 5,
+          "life": 3.8,
+          "damageFactor": 0.45,
+          "aimMode": "track",
+          "aimAngle": 90,
+          "range": 650,
+          "screenPattern": true
+        }
       ],
       [
-        732,
+        1046,
         "walker",
         -16,
-        300
+        260
       ],
       [
-        765,
-        "walker",
-        430,
-        520
-      ],
-      [
-        795,
-        "runner",
-        130,
-        -16
-      ],
-      [
-        815,
-        "runner",
-        168,
-        -16
-      ],
-      [
-        835,
-        "runner",
-        206,
-        -16
-      ],
-      [
-        840,
-        "walker",
-        310,
-        680
-      ],
-      [
-        858,
-        "walker",
-        280,
-        680
-      ],
-      [
-        876,
-        "walker",
-        250,
-        680
-      ],
-      [
-        895,
-        "clown",
-        310,
-        100
-      ],
-      [
-        925,
-        "runner",
-        34,
-        -16
-      ],
-      [
-        1092,
-        "walker",
-        430,
-        300
-      ],
-      [
-        1125,
+        1062,
         "walker",
         -16,
-        520
+        260
       ],
       [
-        1155,
-        "walker",
-        130,
-        -16
-      ],
-      [
-        1175,
-        "walker",
-        168,
-        -16
-      ],
-      [
-        1195,
-        "walker",
-        206,
-        -16
-      ],
-      [
-        1200,
-        "walker",
-        104,
-        680
-      ],
-      [
-        1218,
-        "walker",
-        134,
-        680
-      ],
-      [
-        1236,
-        "walker",
-        164,
-        680
-      ],
-      [
-        1255,
-        "clown",
-        104,
-        100
-      ],
-      [
-        1285,
-        "runner",
-        380,
-        -16
-      ],
-      [
-        1300,
-        "tank",
-        207,
-        680
-      ],
-      [
-        1452,
+        1078,
         "walker",
         -16,
-        300
+        260
       ],
       [
-        1485,
+        1094,
+        "walker",
+        -16,
+        260
+      ],
+      [
+        1110,
+        "walker",
+        -16,
+        260
+      ],
+      [
+        1205,
+        "runner",
+        330,
+        680
+      ],
+      [
+        1221,
+        "runner",
+        295,
+        680
+      ],
+      [
+        1237,
+        "runner",
+        260,
+        680
+      ],
+      [
+        1253,
+        "runner",
+        225,
+        680
+      ],
+      [
+        1269,
+        "runner",
+        190,
+        680
+      ],
+      [
+        1403,
         "walker",
         430,
-        520
+        339
       ],
       [
-        1515,
+        1419,
         "walker",
-        130,
+        430,
+        339
+      ],
+      [
+        1435,
+        "walker",
+        430,
+        339
+      ],
+      [
+        1451,
+        "walker",
+        430,
+        339
+      ],
+      [
+        1467,
+        "walker",
+        430,
+        339
+      ],
+      [
+        1483,
+        "walker",
+        430,
+        339
+      ],
+      [
+        1602,
+        "walker",
+        70,
         -16
       ],
       [
-        1535,
+        1618,
         "walker",
-        168,
+        110,
         -16
       ],
       [
-        1555,
+        1634,
         "walker",
-        206,
+        150,
         -16
       ],
       [
-        1560,
+        1650,
         "walker",
-        310,
-        680
+        190,
+        -16
       ],
       [
-        1578,
+        1666,
         "walker",
-        280,
-        680
-      ],
-      [
-        1596,
-        "walker",
-        250,
-        680
-      ],
-      [
-        1615,
-        "clown",
-        310,
-        100
-      ],
-      [
-        1645,
-        "runner",
-        34,
+        230,
         -16
       ]
     ],
     "obstacles": [
       [
+        0,
+        -2,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
+        0,
+        -3,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
+        0,
+        -4,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
+        1,
+        -5,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
         4,
+        -6,
+        1,
+        1,
+        "barrel"
+      ],
+      [
+        4,
+        -7,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
+        0,
+        -8,
+        1,
+        1,
+        "rock"
+      ],
+      [
+        0,
         -10,
+        1,
+        1,
+        "barrel"
+      ],
+      [
+        0,
+        -11,
+        1,
+        1,
+        "barrel"
+      ],
+      [
+        4,
+        -11,
+        1,
+        1,
+        "barrel"
+      ],
+      [
+        1,
+        -12,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
+        2,
+        -12,
         1,
         1,
         "crate"
@@ -484,109 +561,32 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         -15,
         1,
         1,
-        "barrel"
+        "rock"
       ],
       [
         0,
-        -7,
-        1,
-        1,
-        "crate"
-      ],
-      [
-        4,
-        -5,
-        1,
-        1,
-        "barrel"
-      ],
-      [
-        1,
-        -2,
+        -16,
         1,
         1,
         "rock"
       ],
       [
-        3,
-        -8,
-        1,
-        1,
-        "sandbags"
-      ],
-      [
-        1,
-        -12,
-        1,
-        1,
-        "barrel"
-      ],
-      [
-        3,
-        -14,
-        1,
-        1,
-        "crate"
-      ],
-      [
-        0,
-        -17,
+        4,
+        -16,
         1,
         1,
         "road_barrier"
       ],
       [
-        4,
-        -18,
-        1,
-        1,
-        "rock"
-      ],
-      [
-        2,
-        -20,
-        1,
-        1,
-        "concrete_barrier"
-      ],
-      [
-        3,
-        -21,
-        1,
-        1,
-        "crate"
-      ],
-      [
-        4,
-        -7,
-        1,
-        1,
-        "turret_base"
-      ],
-      [
         0,
-        -10,
-        1,
-        1,
-        "turret_base"
-      ],
-      [
-        3,
-        -13,
-        1,
-        1,
-        "turret_base"
-      ],
-      [
-        1,
-        -16,
+        -9,
         1,
         1,
         "turret_base"
       ],
       [
         4,
-        -19,
+        -12,
         1,
         1,
         "turret_base"
@@ -594,119 +594,50 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     ],
     "turrets": [
       {
-        "col": 4,
-        "row": -7,
+        "col": 0,
+        "row": -9,
         "kind": "gun_turret",
         "fire": "aimed",
         "angle": 90,
         "rotation": 180,
-        "range": 480,
-        "windup": 0.85,
-        "cooldown": 2.7,
+        "range": 520,
+        "windup": 1,
+        "cooldown": 2.994444444444445,
         "count": 1,
-        "speed": 95,
+        "speed": 90,
         "spread": 0,
-        "damage": 11,
+        "damage": 13.5,
         "hp": 180,
         "destructible": true,
         "aimMode": "track",
-        "startTick": 60,
-        "endTick": 4740,
+        "startTick": 162,
+        "endTick": 4500,
         "radius": 5,
         "life": 5,
         "id": "turret-0"
       },
       {
-        "col": 0,
-        "row": -10,
+        "col": 4,
+        "row": -12,
         "kind": "gun_turret",
-        "fire": "aimed",
-        "angle": 90,
-        "rotation": 180,
-        "range": 480,
-        "windup": 0.85,
-        "cooldown": 3.0500000000000003,
-        "count": 1,
-        "speed": 95,
-        "spread": 0,
-        "damage": 11,
-        "hp": 180,
-        "destructible": true,
-        "aimMode": "track",
-        "startTick": 60,
-        "endTick": 4740,
-        "radius": 5,
-        "life": 5,
-        "id": "turret-1"
-      },
-      {
-        "col": 3,
-        "row": -13,
-        "kind": "dual_gun_turret",
         "fire": "fan",
         "angle": 90,
         "rotation": 180,
-        "range": 480,
-        "windup": 0.85,
-        "cooldown": 2.7,
-        "count": 3,
+        "range": 520,
+        "windup": 0.8,
+        "cooldown": 1.9,
+        "count": 5,
         "speed": 95,
-        "spread": 48,
-        "damage": 11,
+        "spread": 55,
+        "damage": 13.5,
         "hp": 180,
         "destructible": true,
         "aimMode": "track",
-        "startTick": 60,
-        "endTick": 4740,
+        "startTick": 882,
+        "endTick": 4500,
         "radius": 5,
         "life": 5,
-        "id": "turret-2"
-      },
-      {
-        "col": 1,
-        "row": -16,
-        "kind": "gun_turret",
-        "fire": "aimed",
-        "angle": 90,
-        "rotation": 180,
-        "range": 480,
-        "windup": 0.85,
-        "cooldown": 3.0500000000000003,
-        "count": 1,
-        "speed": 95,
-        "spread": 0,
-        "damage": 11,
-        "hp": 180,
-        "destructible": true,
-        "aimMode": "track",
-        "startTick": 60,
-        "endTick": 4740,
-        "radius": 5,
-        "life": 5,
-        "id": "turret-3"
-      },
-      {
-        "col": 4,
-        "row": -19,
-        "kind": "gun_turret",
-        "fire": "aimed",
-        "angle": 90,
-        "rotation": 180,
-        "range": 480,
-        "windup": 0.85,
-        "cooldown": 2.7,
-        "count": 1,
-        "speed": 95,
-        "spread": 0,
-        "damage": 11,
-        "hp": 180,
-        "destructible": true,
-        "aimMode": "track",
-        "startTick": 60,
-        "endTick": 4740,
-        "radius": 5,
-        "life": 5,
-        "id": "turret-4"
+        "id": "turret-1"
       }
     ],
     "survival": true,
@@ -730,55 +661,30 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         460
       ],
       [
-        60,
-        158,
-        161
+        30,
+        285,
+        420
       ],
       [
-        270,
-        150,
-        336
+        520,
+        129,
+        420
       ],
       [
-        480,
-        186,
-        217
+        1010,
+        285,
+        420
       ],
       [
-        690,
-        288,
-        540
-      ],
-      [
-        900,
-        155,
-        426
-      ],
-      [
-        1110,
-        137,
-        578
-      ],
-      [
-        1320,
-        283,
-        319
-      ],
-      [
-        1530,
-        170,
-        516
-      ],
-      [
-        1740,
-        102,
-        319
+        1500,
+        129,
+        420
       ]
     ],
     "design": {
       "pattern": "mixed",
       "terrain": "stone",
-      "revision": 3,
+      "revision": 4,
       "combatProfile": "hybrid-v2",
       "background": {
         "version": 1,
@@ -787,13 +693,12 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
         "segments": [
           {
             "start": 0,
-            "end": 34,
+            "end": 30,
             "kind": "stone"
           }
         ]
       }
-    },
-    "gridCols": 5
+    }
   },
   "1-2": {
     "tier": 1,
@@ -1918,7 +1823,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
   // Playtest-only stage; not a strict Lab certification.
-  const playtestFingerprints={"1-1":"b4b497e3","1-2":"643f998c","1-3":"5d11a885","10-2":"104c5344"}; // migrated stages: preview, not certification
+  const playtestFingerprints={"1-1":"193fcdaa","1-2":"643f998c","1-3":"5d11a885","10-2":"104c5344"}; // migrated stages: preview, not certification
   const playable=id=>certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
   const arenaTick=def=>def?Math.min(Number.isFinite(def.duration)?def.duration*60:Infinity,...def.spawns.filter(e=>e[1]==="boss").map(e=>e[0])):Infinity;
@@ -2198,7 +2103,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     for(let i=0;i<count;i++){const a=e.locked+(b.attack==="radial"||b.attack==="cross"?i*2*Math.PI/count:count===1?0:(i/(count-1)-.5)*radians(b.spread)),dx=Math.cos(a),dy=Math.sin(a),m=(e.type==="boss"?24:12)+b.radius+.2,px=e.x+dx*m,py=e.y+dy*m;if(wallHit(g,e.x,e.y,px,py,b.radius)!==Infinity)continue;launchHostile(g,{x:px,y:py,vx:dx*b.bulletSpeed,vy:dy*b.bulletSpeed,radius:b.radius,life:b.life,damage:e.damage*b.damageFactor,source:e.uid});}
     e.locked=null;e.attack=b.cooldown;return true;
   }
-  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;let x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);let b=fixed?.[4]??null;if(type==="tank"&&!g.definition?.bossEncounter&&g.mode!=="endless"&&b?.screenPattern)b=null;if(type==="boss"||type==="tank"&&(g.definition?.bossEncounter||g.mode==="endless")){const big=type==="boss";b={motion:"stationary",attack:"fan",group:"fixed",member:0,heading:90,speedFactor:1,amplitude:0,period:5,activeSeconds:15,windup:.8,cooldown:big?2.4:2.1,count:big?7:4,spread:big?85:48,bulletSpeed:big?95:105,radius:big?6:5,life:5,damageFactor:.55,aimMode:"track",aimAngle:90,range:650,...b,motion:"stationary",screenPattern:true};if(b.attack==="native")b.attack="fan";const preferred=[Math.max(75,Math.min(339,x)),84],options=[preferred,[207,84],[103,84],[311,84],[207,145],[103,145],[311,145]];[x,y]=options.find(([a,c])=>!blocked(g,a,c,24)&&!g.enemies.some(z=>z.behavior?.screenPattern&&z.hp>0&&Math.hypot(z.x-a,z.y-c)<75))||options.find(([a,c])=>!blocked(g,a,c,24))||preferred;}const leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);g.enemies.push({type,x,y,hp:e.hp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale),maxHp:e.hp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale),speed:e.speed,damage:e.damage*scale,attack:0,behavior:b,bornTick:g.tick,uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
+  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;let x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);let b=fixed?.[4]??null;if(type==="boss"||type==="tank"){const big=type==="boss";b={motion:"stationary",attack:"fan",group:"fixed",member:0,heading:90,speedFactor:1,amplitude:0,period:5,activeSeconds:15,windup:.8,cooldown:big?2.4:2.1,count:big?7:4,spread:big?85:48,bulletSpeed:big?95:105,radius:big?6:5,life:5,damageFactor:.55,aimMode:"track",aimAngle:90,range:650,...b,motion:"stationary",screenPattern:true};if(b.attack==="native")b.attack="fan";const preferred=[Math.max(75,Math.min(339,x)),84],options=[preferred,[207,84],[103,84],[311,84],[207,145],[103,145],[311,145]];[x,y]=options.find(([a,c])=>!blocked(g,a,c,24)&&!g.enemies.some(z=>z.behavior?.screenPattern&&z.hp>0&&Math.hypot(z.x-a,z.y-c)<75))||options.find(([a,c])=>!blocked(g,a,c,24))||preferred;}const leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);g.enemies.push({type,x,y,hp:e.hp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale),maxHp:e.hp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale),speed:e.speed,damage:e.damage*scale,attack:0,behavior:b,bornTick:g.tick,uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
   // Presentation-only effect events. No random draws or combat stat changes.
   // Shared battle geometry: the hand, weapon grip, muzzle and shot use one heading.
   const battleWeaponArt={pistol:{cell:0,size:37,grip:[65,157],muzzle:[216,83]},rifle:{cell:1,size:48,grip:[86,155],muzzle:[232,85]},shotgun:{cell:3,size:48,grip:[86,145],muzzle:[234,83]}};
