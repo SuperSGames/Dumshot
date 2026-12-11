@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.11</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.12</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.11";
+  const version="4.12";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -975,7 +975,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const radians=d=>d*Math.PI/180;
   const turnToward=(a,b,m)=>a+Math.max(-m,Math.min(m,Math.atan2(Math.sin(b-a),Math.cos(b-a))));
   function turretCenter(g,t){return {x:t.col*TILE+TILE/2,y:680+t.row*TILE+g.distance+TILE/2};}
-  function launchHostile(g,b){b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
+  function launchHostile(g,b){b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;emitFX(g,"hostile",b.x,b.y,{size:Math.max(32,b.radius*5),angle:Math.atan2(b.vy,b.vx),life:.26});if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
   function endHostile(g,b,result,x=b.x,y=b.y){if(b.ended)return;b.ended=true;b.life=0;g.threats[result]=(g.threats[result]||0)+1;if(g.trace)g.trace.push({event:result,tick:g.tick,id:b.id,source:b.source,x,y,minClearance:Number.isFinite(b.minClearance)?b.minClearance:null,closestTick:b.closestTick??null});}
   const turretModes={gun_turret:["aimed","fan","radial","cross","spiral","sweep"],dual_gun_turret:["aimed","fan","cross"],fortified_gun_turret:["aimed","fan","radial","cross","spiral","sweep"],toxic_turret:["fan"],flame_turret:["cone"],electric_coil:["pulse"],rocket_turret:["homing"],saw_turret:["melee"],flail_turret:["melee"]};
   function zoneGeometry(g,t,q,kind,angle,x,y){const dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy),delta=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle)));
@@ -1237,14 +1237,14 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   function enemyEntered(g,e){if(e.entered||e.behavior?.screenPattern)return true;const size=e.type==="boss"?192:e.type==="tank"?144:e.type==="runner"?64:72;return e.entered=g.tick-e.bornTick>=30&&e.x>=size*.25&&e.x<=414-size*.25&&e.y>=size*.60&&e.y<=680-size*.12;}
   function weaponPose(g,w,x=g.x,y=g.y){const a=w.angle,c=Math.cos(a),d=Math.sin(a),flip=c<0?-1:1,rot=a+flip*.22,art=battleWeaponArt[w.id]||battleWeaponArt.pistol,kick=Math.min(2.5,(w.recoil||0)*.5),sx=x+(w.side?10.3:-9.6),sy=y+(w.side?-2.38:-3.49),hx=sx+c*(18-kick),hy=sy+d*(18-kick),u=(art.muzzle[0]-art.grip[0])*art.size/256,v=(art.muzzle[1]-art.grip[1])*art.size/256*flip;return {art,sx,sy,hx,hy,rot,flip,mx:hx+u*Math.cos(rot)-v*Math.sin(rot),my:hy+u*Math.sin(rot)+v*Math.cos(rot)};}
   const fxStyles={
-    pistol:{flash:.19,size:49,recoil:4,trail:11},
-    shotgun:{flash:.23,size:70,recoil:7,trail:8},
-    rifle:{flash:.15,size:40,recoil:2.5,trail:13}
+    pistol:{flash:.23,size:66,recoil:4,trail:11},
+    shotgun:{flash:.28,size:90,recoil:7,trail:8},
+    rifle:{flash:.19,size:57,recoil:2.5,trail:13}
   };
   const fxLimits={muzzle:24,hit:72,death:32,hurt:12,crit:24,damage:72,playerDamage:18,hostile:24};
   function emitFX(g,kind,x,y,opts={}){
     if(g.labNoFX)return;
-    const life=opts.life??({muzzle:.12,hit:.20,death:.42,hurt:.28,crit:.70,damage:.62,playerDamage:.75,hostile:.22}[kind]||.2);
+    const life=opts.life??({muzzle:.12,hit:.20,death:.42,hurt:.28,crit:.88,damage:.76,playerDamage:.85,hostile:.30}[kind]||.2);
     if(g.fx.filter(f=>f.kind===kind).length>=fxLimits[kind]){
       const i=g.fx.findIndex(f=>f.kind===kind);if(i>=0)g.fx.splice(i,1);
     }
@@ -1257,7 +1257,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     for(const w of g.hands)w.recoil=Math.max(0,(w.recoil||0)-dt*48);
     for(const e of g.enemies)e.flash=Math.max(0,(e.flash||0)-dt);
   }
-  function hurtFX(g,x=g.x,y=g.y-10,angle=0){g.playerFlash=.24;emitFX(g,"hurt",x,y,{ox:x-g.x,oy:y-g.y,angle,size:91,life:.40});}
+  function hurtFX(g,x=g.x,y=g.y-10,angle=0){g.playerFlash=.24;emitFX(g,"hurt",x,y,{ox:x-g.x,oy:y-g.y,angle,size:108,life:.48});}
   function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y},oldHP=g.hp;g.tick++;g.time+=dt;const locked=g.definition?g.tick>=g.arenaTick:g.enemies.some(e=>e.behavior?.screenPattern&&e.hp>0);const scroll=locked?0:g.scrollSpeed*dt;g.distance+=scroll;advanceFX(g,dt,scroll);for(const e of g.enemies){if(!g.definition?.survival&&!g.definition?.bossEncounter&&g.mode!=="endless"&&!e.behavior?.screenPattern)e.y+=scroll;if(!e.behavior?.screenPattern)eject(g,e,e.type==="boss"?24:12);}eject(g,g);for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);if(d>1){g.heading=Math.atan2(dy,dx);let m=Math.min(d,st.speed*dt);moveBody(g,g,clamp(g.x+dx/d*m,12,402),clamp(g.y+dy/d*m,12,668));}g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
     const difficulty=g.node?g.node.tier+Math.log1p(g.node.depth)*.55:1+(g.time+(g.endless?.startTick||0)/60)/45;g.spawn-=dt;
     if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex++];spawn(g,event[1],event);if(event[1]==="boss")g.bossSpawned=true;}}else if(g.spawn<=0&&g.enemies.length<100){const age=g.time+(g.endless?.startTick||0)/60,pool=["walker","walker","runner",...(age>=20?["tank"]:[]),...(age>=45?["clown","animal"]:[])],n=Math.min(100-g.enemies.length,4+Math.floor(Math.min(age,120)/18));const side=Math.floor(g.spawnRng()*4);for(let i=0;i<n;i++){const v=(i+1)/(n+1),p=side===0?[-16,100+480*v]:side===1?[430,100+480*v]:side===2?[35+344*v,-16]:[35+344*v,696];spawn(g,pool[Math.floor(g.spawnRng()*pool.length)],[g.tick,"",p[0],p[1]]);}g.spawn=Math.max(.85,2.2-difficulty*.20);}
@@ -1270,10 +1270,10 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
     // Keep the horde readable instead of collapsing into a single sprite.
     if(g.definition?.survival||g.mode==="endless")for(let i=0;i<g.enemies.length;i++){const a=g.enemies[i];if(a.hp<=0||a.behavior?.screenPattern)continue;for(let j=i+1;j<g.enemies.length;j++){const b=g.enemies[j];if(b.hp<=0||b.behavior?.screenPattern)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),gap=a.type==="tank"||b.type==="tank"?24:17;if(d>=gap)continue;const ux=d>1e-6?dx/d:1,uy=d>1e-6?dy/d:0,m=Math.min(1.1,(gap-d)*.18);moveBody(g,a,a.x-ux*m,a.y-uy*m);moveBody(g,b,b.x+ux*m,b.y+uy*m);}}
     updateTurrets(g,dt);
-    for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0||!enemyEntered(g,e))continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;e.flash=.16;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);emitFX(g,"hit",hx,hy,{size:(b.critical?82:60)*Math.min(1.6,1+Math.max(0,(b.level||1)-1)*.08),angle:a,critical:b.critical,life:.29});emitFX(g,b.critical?"crit":"damage",e.x+((g.fxId%5)-2)*9,e.y-22,{text:String(Math.round(b.damage))+(b.critical?"!":""),size:b.critical?34:23,drift:((g.fxId%7)-3)*12});b.life=0;continue;}if(wall!==Infinity){emitFX(g,"hit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:32,angle:Math.atan2(b.vy,b.vx),life:.2});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
+    for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0||!enemyEntered(g,e))continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;e.flash=.16;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);emitFX(g,"hit",hx,hy,{size:(b.critical?106:74)*Math.min(1.6,1+Math.max(0,(b.level||1)-1)*.08),angle:a,critical:b.critical,life:.38});emitFX(g,b.critical?"crit":"damage",e.x+((g.fxId%5)-2)*9,e.y-22,{text:String(Math.round(b.damage))+(b.critical?"!":""),size:b.critical?39:26,drift:((g.fxId%7)-3)*12});b.life=0;continue;}if(wall!==Infinity){emitFX(g,"hit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:32,angle:Math.atan2(b.vy,b.vx),life:.2});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
     for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);
     g.shots=g.shots.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);g.hostile=g.hostile.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);
-    for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y,{size:e.type==="boss"?125:e.type==="tank"?88:64,life:e.type==="boss"?.8:.48});g.kills++;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
+    for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y,{size:e.type==="boss"?176:e.type==="tank"?128:94,life:e.type==="boss"?.95:.68});g.kills++;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
     g.escaped+=g.enemies.filter(e=>e.hp>0&&e.y>760).length;g.enemies=g.enemies.filter(e=>e.hp>0&&e.y<=760); // Outpaced enemies leave the battlefield without kill rewards.
     if(g.mode==="endless")endlessAdvance(g);
     if(g.hp<oldHP-.5)emitFX(g,"playerDamage",g.x,g.y-30,{text:"-"+Math.max(1,Math.round(oldHP-g.hp)),size:28,drift:0});
@@ -1770,31 +1770,81 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   hurt:{im:battleImage("fxblood","assets/effects/fx_blood_clean.png"),cols:2,rows:2,frames:4},
   hostile:{im:battleImage("fxhostile","assets/effects/fx_hit_clean.png"),cols:2,rows:2,frames:4}
  };
- function fxFrame(ctx,fx,index,x,y,size){
+ // Draw cropped raster frames at their visible size rather than scaling the transparent cell.
+ const fxBounds={
+  hit:[[76,76,120,108],[28,40,186,178],[58,56,161,133],[67,80,103,88]],
+  death:[[65,55,142,147],[19,18,224,223],[8,10,240,240],[8,7,240,240],[13,13,229,229],[19,19,219,219]],
+  muzzle:[[38,74,187,132],[32,94,192,88],[40,96,185,58],[46,108,172,40]]
+ };
+ function croppedFX(ctx,fx,index,bounds,x,y,w,h){
   if(!fx||!imageReady(fx.im))return;
-  const w=fx.im.naturalWidth/fx.cols,h=fx.im.naturalHeight/fx.rows,i=Math.min(fx.frames-1,index);
-  ctx.drawImage(fx.im,(i%fx.cols)*w,Math.floor(i/fx.cols)*h,w,h,x,y,size,size);
+  const cw=fx.im.naturalWidth/fx.cols,ch=fx.im.naturalHeight/fx.rows,i=Math.max(0,Math.min(fx.frames-1,index)),[bx,by,bw,bh]=bounds;
+  ctx.drawImage(fx.im,(i%fx.cols)*cw+bx*cw/256,Math.floor(i/fx.cols)*ch+by*ch/256,bw*cw/256,bh*ch/256,x,y,w,h);
  }
- // Crop transparent padding in the existing four-frame bullet atlas, preserving the raster art.
- const bulletBounds=[[38,74,187,132],[32,94,192,88],[40,96,185,58],[46,108,172,40]];
- function bulletFX(ctx,index,x,y,width){const fx=combatFX.muzzle;if(!imageReady(fx.im))return;const [bx,by,bw,bh]=bulletBounds[index],cw=fx.im.naturalWidth/2,ch=fx.im.naturalHeight/2,h=width*bh/bw;ctx.drawImage(fx.im,(index%2)*cw+bx*cw/256,Math.floor(index/2)*ch+by*ch/256,bw*cw/256,bh*ch/256,x,y-h/2,width,h);}
+ function fxFrame(ctx,fx,index,x,y,size,kind){
+  const bounds=fxBounds[kind]?.[index]??[0,0,256,256];croppedFX(ctx,fx,index,bounds,x,y,size,size);
+ }
+ function bulletFX(ctx,index,x,y,width,height){
+  const bounds=fxBounds.muzzle[index],h=height??width*bounds[3]/bounds[2];croppedFX(ctx,combatFX.muzzle,index,bounds,x,y-h/2,width,h);
+ }
+ // Sparks are the original hand-drawn shard isolated from the hit sheet, not geometric particles.
+ function scatterFX(ctx,f,p,size,count,red=false){
+  if(p>.94)return;
+  const old=ctx.globalAlpha;ctx.globalAlpha=old*Math.min(1,(1-p)*1.8);
+  for(let i=0;i<count;i++){
+   const angle=f.id*2.399963+i*Math.PI*2/count+(f.angle||0),travel=size*(.17+p*.88)*(.76+(i%3)*.13),w=Math.max(3,size*(i%2?.18:.12)*(1-p*.53));
+   ctx.save();ctx.translate(Math.cos(angle)*travel,Math.sin(angle)*travel);ctx.rotate(angle);if(red)ctx.filter="hue-rotate(-24deg) saturate(1.5)";
+   croppedFX(ctx,combatFX.hit,1,[151,43,40,40],-w/2,-w*.37,w,w*.74);ctx.restore();
+  }ctx.globalAlpha=old;
+ }
  function drawFX(ctx,g,layer,pose){
   for(const f of g.fx){
    const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":"front")!==layer)continue;
-   const p=Math.max(0,Math.min(.999,f.age/f.life)),sz=(f.size||24)*(f.kind==="death"?1.5:f.kind==="muzzle"?1.25:1.4);
-   ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);ctx.globalAlpha=Math.min(1,(1-p)*2.4);
-   if(number){const size=f.size??23,scale=p<.17?1.35-p*1.6:1;ctx.scale(scale,scale);ctx.rotate(f.kind==="crit"?(f.id%2?-.10:.10):0);ctx.fillStyle=f.kind==="crit"?"#ffe33f":f.kind==="playerDamage"?"#ff6268":"#ffffff";ctx.font=gameTextFont(size);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,size);}
-   else if(f.kind==="muzzle"){ctx.filter="brightness(1.4) saturate(1.45)";ctx.rotate(g.hands[f.side].angle);bulletFX(ctx,Math.min(2,Math.floor(p*3)),-sz*.20,0,sz);}
-   else{const fx=combatFX[f.kind];ctx.filter=f.kind==="hurt"?"brightness(1.3) saturate(1.55)":"brightness(1.4) saturate(1.5)";if(f.kind==="hit"||f.kind==="hostile"||f.kind==="hurt")ctx.rotate(f.angle||0);if(fx){const i=f.kind==="hit"?Math.min(3,Math.floor(p*3.5)+1):Math.floor(p*fx.frames);fxFrame(ctx,fx,i,-sz/2,-sz/2,sz);}}
+   const p=Math.max(0,Math.min(.999,f.age/f.life)),size=f.size||24;
+   ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;
+   ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);
+   ctx.globalAlpha=p<.55?1:Math.max(0,(1-p)/.45);
+   if(number){
+    const n=f.size??26,scale=p<.18?1.48-p*2.66:1;
+    ctx.scale(scale,scale);ctx.rotate(f.kind==="crit"?(f.id%2?-.10:.10):0);
+    ctx.fillStyle=f.kind==="crit"?"#ffe33f":f.kind==="playerDamage"?"#ff6268":"#ffffff";ctx.font=gameTextFont(n);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,n);
+   }else if(f.kind==="muzzle"){
+    ctx.rotate(g.hands[f.side].angle);const peak=p<.42?1:.92-(p-.42)*.70;
+    // Full star flash at the actual muzzle, with a separate thick forward plume.
+    ctx.filter="saturate(1.25) brightness(1.12)";
+    if(p<.64){const w=size*.86*peak;fxFrame(ctx,combatFX.hit,p<.32?1:0,-w*.48,-w*.5,w,"hit");}
+    bulletFX(ctx,p<.45?0:p<.75?1:2,-size*.34,0,size*1.04*peak,size*.46*peak);
+    scatterFX(ctx,f,p,size*.48,3);
+   }else if(f.kind==="hit"||f.kind==="hostile"){
+    ctx.rotate(f.angle||0);const red=f.kind==="hostile";
+    if(red)ctx.filter="hue-rotate(-25deg) saturate(1.45)";
+    else ctx.filter="saturate(1.2) brightness(1.10)";
+    // Hold the strongest drawing for ~0.14s, then release a second burst and sparks.
+    const i=p<.38?1:p<.69?2:3,w=size*(p<.18?.85+p*.83:p<.5?1.05:1.05-(p-.5)*.6);
+    fxFrame(ctx,combatFX.hit,i,-w*.5,-w*.5,w,"hit");
+    if(p<.29){ctx.save();ctx.rotate(1.18);const inner=w*.49;fxFrame(ctx,combatFX.hit,0,-inner/2,-inner/2,inner,"hit");ctx.restore();}
+    scatterFX(ctx,f,p,w,red?3:f.critical?8:5,red);
+   }else if(f.kind==="death"){
+    const w=size*(.84+Math.min(1,p*3)*.30+p*.18),i=p<.12?0:p<.36?1:p<.59?2:p<.77?3:p<.90?4:5;
+    ctx.filter="saturate(1.35) brightness(1.15)";
+    fxFrame(ctx,combatFX.death,i,-w/2,-w/2,w,"death");
+    if(p<.30){const core=w*.61;fxFrame(ctx,combatFX.hit,1,-core/2,-core/2,core,"hit");}
+    scatterFX(ctx,f,p,w,8,true);
+   }else if(f.kind==="hurt"){
+    ctx.rotate(f.angle||0);ctx.filter="brightness(1.3) saturate(1.55)";
+    const w=size*(.9+p*.24);fxFrame(ctx,combatFX.hurt,Math.min(3,Math.floor(p*4)),-w/2,-w/2,w,"hurt");
+    if(p<.36){ctx.filter="hue-rotate(-25deg) saturate(1.45)";const flash=w*.65;fxFrame(ctx,combatFX.hit,1,-flash/2,-flash/2,flash,"hit");}
+   }
    ctx.restore();
   }
  }
  const enemyOrb=battleImage("enemyOrb","assets/effects/enemy_orb.png");
  function drawProjectile(ctx,b,hostile=false){
   if(b.ended||b.life<=0)return;
-  if(hostile&&imageReady(enemyOrb)){const size=Math.max(18,(b.radius??2)*2.8);ctx.save();ctx.filter="brightness(1.28) saturate(1.6)";ctx.drawImage(enemyOrb,b.x-size/2,b.y-size/2,size,size);ctx.restore();return;}
-  const size=hostile?24:b.weapon==="shotgun"?29:b.weapon==="rifle"?39:36;
-  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.filter=hostile?"hue-rotate(315deg) brightness(1.35) saturate(1.5)":"brightness(1.55) saturate(1.4)";bulletFX(ctx,2,-size*.85,0,size);ctx.restore();
+  if(hostile&&imageReady(enemyOrb)){const size=Math.max(20,(b.radius??2)*3.0);ctx.save();ctx.filter="hue-rotate(-28deg) saturate(1.6) brightness(1.2)";ctx.drawImage(enemyOrb,b.x-size/2,b.y-size/2,size,size);ctx.restore();return;}
+  const w=hostile?25:b.weapon==="shotgun"?37:b.weapon==="rifle"?48:44,ht=hostile?14:b.weapon==="shotgun"?16:17;
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.filter=hostile?"hue-rotate(-28deg) saturate(1.5) brightness(1.25)":"brightness(1.22) saturate(1.28)";
+  bulletFX(ctx,1,-w*.84,0,w,ht);ctx.restore();
  }
  function begin(mode,n){
   const battle=C.start(s,mode,n);if(!battle)return;
