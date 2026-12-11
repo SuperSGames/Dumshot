@@ -131,7 +131,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
 #app .stageMap .stageNode.chosen .nodeLabel{color:#ffe183}
 #app .stageMap .stageNode.locked .nodeLabel,#app .stageMap .stageNode.pending .nodeLabel{color:#bcb8ae;text-decoration:none}
 .battleResult{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;text-align:center;padding:25px 12px;color:#fff5df}.battleResult h1{font-size:48px;line-height:1.1;margin:0;text-shadow:2px 3px #30251f;-webkit-text-stroke:1px #30251f}.battleResult[data-won="true"] h1{color:#f5d77c}.battleResult[data-won="false"] h1{color:#ef9a86}.battleResult .resultPanel{width:100%;min-height:285px;padding:45px 40px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;gap:18px;font-size:24px}.battleResult .resultStat{display:flex;align-items:center;justify-content:space-between;gap:8px}.battleResult .resultStat b{font-size:29px}.battleResult .resultStage{font-size:25px}.battleResult .rasterButton{width:100%;min-height:76px;border:0;background-color:transparent;background-image:var(--art-normal,none);background-size:100% 100%;background-repeat:no-repeat;font-size:30px;color:#fff5df;text-shadow:1px 2px #211816}.battleResult .rasterButton:active{background-image:var(--art-pressed,var(--art-normal,none))}.battleResult .resultVersion{position:absolute;bottom:0;right:4px;font-size:15px}.battleResult.withSlot{gap:9px;padding:12px 12px 24px}.battleResult.withSlot> .mainIcon{width:72px!important;height:72px!important;display:none}.battleResult.withSlot h1{font-size:42px}.battleResult.withSlot .resultPanel{min-height:208px;padding:28px 37px;gap:8px;font-size:21px}.battleResult.withSlot .resultStat b{font-size:24px}.battleResult.withSlot .rasterButton{min-height:64px;font-size:26px}.battleResult .rasterButton:disabled{filter:grayscale(1);opacity:1;cursor:default}.skillSlot{width:100%;text-align:center}.skillSlot h2{font-size:25px;margin:0 0 6px}.slotReels{display:flex;justify-content:center;gap:10px}.slotReel{width:108px;height:104px;background:var(--popup-art,none) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;line-height:1.1}.slotReel.stopped{animation:slotStop .18s ease-out}@keyframes slotStop{0%{transform:scale(1.13)}100%{transform:scale(1)}}.slotSkillArt{width:64px;height:64px;display:block;background-image:url("assets/ui/dumshot_skill_icons_2x4.png");background-size:256px 128px;background-repeat:no-repeat}#slotReward{height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:22px}#slotReward strong{font-size:25px;color:#f5d77c}#slotReward.jackpot strong{font-size:36px;animation:slotStop .3s ease-out}.battleResult.withSlot .slotReel{height:140px}.battleResult.withSlot .slotReel .slotBuy{width:100px;min-height:34px;height:34px;font-size:16px;padding:0 3px;line-height:1.1}.battleResult.withSlot #slotReward{height:60px}.battleResult.withSlot .resultPanel{min-height:185px;padding:23px 37px}.battleResult.withSlot .resultStage{font-size:22px}</style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.23";
+  const version="4.24";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -2251,14 +2251,14 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   }
    function artHash(n){n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0;}
  // Terrain uses only approved atlas pixels. All visual RNG is independent of combat.
- const TERRAIN_ROWS=14,TERRAIN_COLS=GRID_COLS,TERRAIN_PATCH=18;
+ const TERRAIN_ROWS=14,TERRAIN_COLS=6,TERRAIN_PATCH=21;
  const terrainCache=new Map();
  const terrainUnit=n=>artHash(n)/4294967296;
  function terrainSeed(game,variant=0){return artHash((game.node?game.node.depth*99991+(game.node.lane+1)*997:813703)+Math.imul(variant,15485863));}
  const terrainModes=["auto","segments"],terrainThemes=["dirt","grass","stone","brick","asphalt"];
  function backgroundSpec(raw){if(raw==null)return {version:1,mode:"auto",variant:0,segments:[]};if(raw.version!==1||!terrainModes.includes(raw.mode)||!Number.isInteger(raw.variant)||raw.variant<0||raw.variant>999999)throw Error("invalid background settings");const segments=raw.mode==="segments"?raw.segments:[];if(!Array.isArray(segments)||segments.length>36||raw.mode==="segments"&&!segments.length)throw Error("invalid background segments");let end=0;for(const p of segments){if(!p||p.start!==end||!Number.isFinite(p.end)||p.end<=p.start||p.end>90||!terrainThemes.includes(p.kind))throw Error("invalid background segment");end=p.end;}return {version:1,mode:raw.mode,variant:raw.variant,segments:segments.map(({start,end,kind})=>({start,end,kind}))};}
  function backgroundForDraft(d){const p=d.background??{version:1,mode:"auto",variant:0};return backgroundSpec({...p,segments:p.mode==="segments"?d.terrainSegments:[]});}
- function backgroundKind(seed,block,spec){if(spec?.mode!=="segments")return terrainKind(seed,block);const seconds=Math.max(0,(340-(block*TERRAIN_ROWS+(TERRAIN_ROWS-1)/2)*TILE)/32),segments=spec.segments,p=segments.find(p=>p.start<=seconds&&seconds<p.end)||segments[segments.length-1];return p.kind==="asphalt"?"road":p.kind;}
+ function backgroundKind(seed,block,spec){if(spec?.mode!=="segments")return terrainKind(seed,block);const seconds=Math.max(0,(340-(block*TERRAIN_ROWS+(TERRAIN_ROWS-1)/2)*69)/32),segments=spec.segments,p=segments.find(p=>p.start<=seconds&&seconds<p.end)||segments[segments.length-1];return p.kind==="asphalt"?"road":p.kind;}
 
  function terrainNoise(seed,x,y,sx,sy){const a=x/sx,b=y/sy,ix=Math.floor(a),iy=Math.floor(b),u=a-ix,v=b-iy,smooth=q=>q*q*(3-2*q),sample=(i,j)=>terrainUnit(seed+Math.imul(i,7919)+Math.imul(j,104729)),p=smooth(u),q=smooth(v);return (sample(ix,iy)*(1-p)+sample(ix+1,iy)*p)*(1-q)+(sample(ix,iy+1)*(1-p)+sample(ix+1,iy+1)*p)*q;}
  // Atlas classifications: zero-based IDs, disjoint density tiers; 64 and 68 excluded.
@@ -2282,29 +2282,29 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
  function roadGroup(seed,block,spec){
   const first=Math.floor(block/2)*2,kind=backgroundKind(seed,first,spec);
   const road=kind==="road"||(spec?.mode==="segments"&&backgroundKind(seed,first+1,spec)==="road");
-  if(road)return {first,kind:"road",height:28,budget:35};
+  if(road)return {first,kind:"road",height:28,budget:42};
   let own=backgroundKind(seed,block,spec);
   if(own==="road")own=["stone","brick","grass"][artHash(seed+block*7919)%3];
-  return {first:block,kind:own,height:14,budget:spec?.mode==="segments"?48:18};
+  return {first:block,kind:own,height:14,budget:21};
  }
  function terrainBlock(seed,block,spec){
-  const area=roadGroup(seed,block,spec),key=seed+":"+area.first+":"+area.kind+":"+area.height+":"+area.budget;
+  const area=roadGroup(seed,block,spec),key=seed+":"+area.first+":"+area.kind+":"+area.height;
   let result=terrainCache.get(key);
-  if(!result){const tiles=buildTerrainArea(seed,area.first,area.kind,area.height,area.budget);result=area.height===28?[tiles.slice(0,70),tiles.slice(70,140)]:[tiles];if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);terrainCache.set(key,result);}
+  if(!result){const tiles=buildTerrainArea(seed,area.first,area.kind,area.height,area.budget);result=area.height===28?[tiles.slice(0,84),tiles.slice(84,168)]:[tiles];if(terrainCache.size>=36)terrainCache.delete(terrainCache.keys().next().value);terrainCache.set(key,result);}
   return result[block-area.first];
  }
  function buildTerrainArea(seed,block,kind,height,budget){
   const salt=artHash(seed^Math.imul(block,2654435761)),road=kind==="road",maxGrade=road?4:3;
-  const center=road?(terrainUnit(salt+17)<.5?0:4):.35+terrainUnit(salt+17)*3.3;
+  const center=road?(terrainUnit(salt+17)<.5?0:5):.35+terrainUnit(salt+17)*4.3;
   const cy=road?4+Math.floor(terrainUnit(salt+81)*14):4+Math.floor(terrainUnit(salt+81)*6);
-  const mid=cy+(road?1.5:0),bend=(terrainUnit(salt+129)-.5)*1.3,cx=Math.round(center);
+  const mid=cy+(road?3:0),bend=(terrainUnit(salt+129)-.5)*1.3,cx=Math.round(center);
   const cells=[];
-  const valid=(x,y)=>x>=0&&x<GRID_COLS&&y>=0&&y<height;
-  const id=(x,y)=>y*GRID_COLS+x;
+  const valid=(x,y)=>x>=0&&x<6&&y>=0&&y<height;
+  const id=(x,y)=>y*6+x;
   // Grow a connected irregular patch around one core (two for roads). The mandatory
   // Manhattan neighborhood guarantees room for every intermediate ring; viewport sides
   // are continuation edges, not artificial dirt boundaries. Blocks keep dirt at both ends.
-  for(let y=0;y<height;y++)for(let x=0;x<GRID_COLS;x++){
+  for(let y=0;y<height;y++)for(let x=0;x<6;x++){
    const dx=(x-center-bend*Math.sin((y-mid)*.55))/(road?2.2:1.9),dy=(y-mid)/(road?4.2:3.6);
    const jitter=(terrainNoise(seed+91,x,block*TERRAIN_ROWS+y,1.8,3.2)-.5)*.85;
    cells.push({x,y,i:id(x,y),score:1-dx*dx-dy*dy+jitter});
@@ -2312,7 +2312,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const eligible=cells.filter(p=>p.y>0&&p.y<height-1).sort((a,b)=>b.score-a.score||a.y-b.y||a.x-b.x);
   const patch=new Set();
   if(kind!=="dirt"){
-   for(const p of eligible){const d=Math.abs(p.x-cx)+(road?Math.max(cy-p.y,0,p.y-(cy+3)):Math.abs(p.y-cy));if(d<maxGrade)patch.add(p.i);}
+   for(const p of eligible){const d=Math.abs(p.x-cx)+(road?Math.max(cy-p.y,0,p.y-(cy+6)):Math.abs(p.y-cy));if(d<maxGrade)patch.add(p.i);}
    while(patch.size<budget){const next=eligible.find(p=>!patch.has(p.i)&&terrainDirections.some(([dx,dy])=>valid(p.x+dx,p.y+dy)&&patch.has(id(p.x+dx,p.y+dy))));if(!next)throw Error("terrain patch disconnected");patch.add(next.i);}
   }
   // Multi-source distance from dirt: all orthogonal neighbors differ by <=1.
@@ -2325,7 +2325,7 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   const laneStart=laneRows[0],laneEnd=laneRows[laneRows.length-1];
   const out=[];
   for(const p of cells){
-   const {x,y,i}=p,worldY=block*TERRAIN_ROWS+y,r=artHash(salt+Math.imul(i+1,2246822519)),left=x?out[i-1]:null,up=y?out[i-GRID_COLS]:null,level=gradeAt(x,y);
+   const {x,y,i}=p,worldY=block*TERRAIN_ROWS+y,r=artHash(salt+Math.imul(i+1,2246822519)),left=x?out[i-1]:null,up=y?out[i-6]:null,level=gradeAt(x,y);
    let tile,flip=!!(r&16),family="dirt",edges=null,tone=null,laneStrength=0,laneAxis=null;
    const choose=list=>{const available=list.filter(n=>n!==left?.tile&&n!==up?.tile);const options=available.length?available:list;return options[(r>>>5)%options.length];};
    if(!level){
@@ -2353,22 +2353,22 @@ header b{font-size:26px}header small{font-size:17px}.back{font-size:30px}.home b
   }
   return out;
  }
- function terrainCell(seed,x,y,spec){const block=Math.floor(y/TERRAIN_ROWS),local=y-block*TERRAIN_ROWS;return terrainBlock(seed,block,spec)[local*GRID_COLS+x];}
+ function terrainCell(seed,x,y,spec){const block=Math.floor(y/TERRAIN_ROWS),local=y-block*TERRAIN_ROWS;return terrainBlock(seed,block,spec)[local*6+x];}
  function paintBackground(ctx,image,game,rawSpec){
   ctx.clearRect(0,0,414,680);if(!image||!image.complete||image.naturalWidth!==768||image.naturalHeight!==864)return;
-  const world=game.distance+(game.endless?game.endless.startTick/60*game.scrollSpeed:0),row=Math.floor(world/TILE),offset=world-row*TILE,spec=backgroundSpec(rawSpec??game.definition?.design?.background),seed=terrainSeed(game,spec.variant);
+  const world=game.distance+(game.endless?game.endless.startTick/60*game.scrollSpeed:0),row=Math.floor(world/69),offset=world-row*69,spec=backgroundSpec(rawSpec??game.definition?.design?.background),seed=terrainSeed(game,spec.variant);
   ctx.imageSmoothingEnabled=true;
   // Rounded shared boundaries avoid fractional-pixel seams while scrolling. No zoom, rotation or vertical flip.
-  for(let j=-1;offset+j*TILE<680;j++){
-   const y=Math.round(offset+j*TILE),h=Math.round(offset+(j+1)*TILE)-y;
-   for(let x=0;x<GRID_COLS;x++){const a=terrainCell(seed,x,j-row,spec),sx=a.tile%8*96+5,sy=Math.floor(a.tile/8)*96+5;
-    if(a.flip){ctx.save();ctx.translate(Math.round((x+1)*TILE),y);ctx.scale(-1,1);ctx.drawImage(image,sx,sy,86,86,0,0,Math.round((x+1)*TILE)-Math.round(x*TILE),h);ctx.restore();}
-    else ctx.drawImage(image,sx,sy,86,86,Math.round(x*TILE),y,Math.round((x+1)*TILE)-Math.round(x*TILE),h);
+  for(let j=-1;offset+j*69<680;j++){
+   const y=Math.round(offset+j*69),h=Math.round(offset+(j+1)*69)-y;
+   for(let x=0;x<6;x++){const a=terrainCell(seed,x,j-row,spec),sx=a.tile%8*96+5,sy=Math.floor(a.tile/8)*96+5;
+    if(a.flip){ctx.save();ctx.translate((x+1)*69,y);ctx.scale(-1,1);ctx.drawImage(image,sx,sy,86,86,0,0,69,h);ctx.restore();}
+    else ctx.drawImage(image,sx,sy,86,86,x*69,y,69,h);
    }
   }
  }
 
- const background=Object.freeze({version:5,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
+ const background=Object.freeze({version:6,cols:6,tileSize:69,rows:14,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
   return {version,background,skills,weapons,enemies,cap,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){

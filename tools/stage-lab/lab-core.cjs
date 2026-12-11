@@ -51,16 +51,16 @@ function legacyDraft(input={}){
  function terrainQuality(id,duration,spec){
   const [depth,lane]=id.split("-").map(Number),seed=C.background.seed({node:{depth,lane}},spec.variant);
   const groups={dirt:[[0,1,2,3,4,5,6,7],[8,9,10,11,12,13,14,15],[16,17,18,19,20,21,22,23]],stone:[[24,27],[26,28,31],[25,29,30]],grass:[[48,50,53],[49,52,55],[51,54]],brick:[[45,69],[40,41,43,47,67,70,71],[42,44,46,65,66]],roadStone:[[24,27],[26,28,31],[58,59,60,61,62,63]]},lanes=[[34,35,36,37,39,56,57],[38],[33],[32]];
-  const flags=new Set(),first=Math.floor(-(Math.ceil(duration*32/82.8)+1)/28)*2;
+  const cols=C.background.cols,rows=C.background.rows,count=cols*rows,flags=new Set(),first=Math.floor(-(Math.ceil(duration*32/C.background.tileSize)+1)/(rows*2))*2;
   let cells=0,soil=0,pairs=0,repeated=0,brickPairs=0,brickError=0,prev=null;
   for(let block=first;block<=1;block++){
-   const tiles=C.background.block(seed,block,spec);if(tiles.length!==70){flags.add("TERRAIN_TILE_COUNT");continue;}
-   for(let i=0;i<70;i++){
-    const a=tiles[i],x=i%5,y=Math.floor(i/5),allow=a.family==="asphalt"?lanes[a.laneStrength]:groups[a.family]?.[a.family==="dirt"?a.tone:a.grade-1];
+   const tiles=C.background.block(seed,block,spec);if(tiles.length!==count){flags.add("TERRAIN_TILE_COUNT");continue;}
+   for(let i=0;i<count;i++){
+    const a=tiles[i],x=i%cols,y=Math.floor(i/cols),allow=a.family==="asphalt"?lanes[a.laneStrength]:groups[a.family]?.[a.family==="dirt"?a.tone:a.grade-1];
     if(!allow?.includes(a.tile))flags.add("TERRAIN_CLASSIFICATION");
     if(a.family==="asphalt"&&(a.flip||a.grade!==4||a.laneStrength&&x!==a.laneAxis))flags.add("TERRAIN_LANE_AXIS");
     cells++;soil+=+(a.family==="dirt");
-    for(const [b,ai,bi] of [[x?tiles[i-1]:null,3,1],[y?tiles[i-5]:prev?.[65+x],0,2]]){
+    for(const [b,ai,bi] of [[x?tiles[i-1]:null,3,1],[y?tiles[i-cols]:prev?.[count-cols+x],0,2]]){
      if(!b)continue;pairs++;repeated+=+(a.tile===b.tile);
      if(Math.abs(a.grade-b.grade)>1)flags.add("TERRAIN_MATERIAL_JUMP");
      if(a.family==="dirt"&&b.family==="dirt"&&Math.abs(a.tone-b.tone)>1)flags.add("TERRAIN_SOIL_JUMP");
