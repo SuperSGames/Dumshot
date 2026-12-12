@@ -1,0 +1,74 @@
+name: Stage Lab regional production
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage-lab-production.yml']
+permissions:
+  contents: write
+concurrency:
+  group: dumshot-stage-lab-region-1
+  cancel-in-progress: false
+jobs:
+  region-1:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run bounded regional production
+        id: produce
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=10s 18m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 96 --maxBudget 1000 > /tmp/stage-lab-production.log 2>&1
+          result=$?
+          set -e
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          tail -n 20 /tmp/stage-lab-production.log
+          echo "Production process exit: $result"
+      - name: Report persisted progress
+        if: always()
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const fs=require('fs');
+          const p='tools/stage-lab/region-batches/region-1-seed-42.json';
+          const b=JSON.parse(fs.readFileSync(p,'utf8'));
+          const summary={region:b.region,phase:b.phase,steps:b.steps,total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length,blocker:b.blocker,stages:b.stages.map(s=>({id:s.displayId,attempts:s.attempts,flags:s.lastFlags}))};
+          console.log(JSON.stringify(summary,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Region 1 production checkpoint\n\n```json\n'+JSON.stringify(summary,null,2)+'\n```\n');
+          NODE
+      - name: Preserve actual checkpoint
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/stage-lab/region-batches/region-1-seed-42.json
+          if test -f tools/stage-lab/region-batches/region-1-seed-42-qualified.json; then
+            git add tools/stage-lab/region-batches/region-1-seed-42-qualified.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Checkpoint region 1 production run ${GITHUB_RUN_ID}"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: region-1-production-${{ github.run_id }}
+          path: |
+            /tmp/stage-lab-production.log
+            tools/stage-lab/region-batches/region-1-seed-42.json
+            tools/stage-lab/region-batches/region-1-seed-42-qualified.json
+          retention-days: 7
+      - name: Check execution status
+        if: always()
+        run: |
+          case "${{ steps.produce.outputs.exit_code }}" in
+            0|124) echo "Completed or bounded checkpoint pause." ;;
+            *) exit 1 ;;
+          esac
