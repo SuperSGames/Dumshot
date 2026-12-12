@@ -123,7 +123,7 @@ function draftCandidate(input={}){
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
  if(typeof input.regionBoss==="boolean")d.tier=input.regionBoss?3:Math.min(2,d.tier);
  const tune=input.tuning??{},bounded=(x,a,b,f)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):f;
- d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.60,.78,.70)};
+ d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.48,.74,.58),cover:bounded(tune.cover,3,5,4),fireTempo:bounded(tune.fireTempo,.65,1.5,1),waveIntensity:bounded(tune.waveIntensity,.8,1.45,1)};
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"segments",variant:d.attempt}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
  if(bg.mode==="auto"&&bg.variant===0){const candidates=Array.from({length:5},(_,i)=>terrainQuality(d.id,d.duration,{...bg,variant:(d.attempt*6+i)%1000000})).filter(q=>q.passed).sort((a,b)=>a.score-b.score||a.variant-b.variant);fail(candidates.length>0,"background quality");d.background.variant=candidates[0].variant;}
  d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v2";d.experience=experience.policy(input.experience);
@@ -149,13 +149,13 @@ function draftCandidate(input={}){
  const group=Math.min(5,2+Math.floor(d.difficulty/3));
  function wave(t,type,x,y,n=1,step=0,spacing=30){spacing=spacing===16?d.tuning.spacing:spacing;n=Math.min(n,1+Math.floor((d.duration*60-t)/Math.max(1,spacing)));d.waves.push({tick:t,formation:"line",type,count:Math.max(1,n),spacing,side:y>=680?"rear":x<0?"left":x>414?"right":"front",motion:"chase",attack:"native",offset:0,anchorX:x,anchorY:y,stepX:step,stepY:0,intent:y>=680?"intercept-before-escape":"front-pressure"});}
  // A new pressure packet every ~3 seconds, with long stages using larger waves rather than exceeding 36 slots.
- const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.ceil(d.duration*(d.tier===3?1.20+(d.difficulty-1)*.025:1.45+(d.difficulty-1)*.045)*d.tuning.density);
+ const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.ceil(d.duration*(d.tier===3?1.20+(d.difficulty-1)*.025:1.45+(d.difficulty-1)*.045)*d.tuning.density*d.tuning.waveIntensity);
  const packetSize=Math.min(8,Math.max(3,Math.ceil((targetEnemies-packetCount*.22)/packetCount)));
  const phaseOffset=Math.floor(layout()*4),sidePatterns={pincer:[1,3,1,0,3,2],corridor:[0,1,0,3,0,2],gauntlet:[0,2,1,3,0,2],ambush:[0,1,3,2,3,1],rear:[0,2,1,2,3,2],crossfire:[1,0,3,0,2,1]},sideOrder=sidePatterns[d.pattern]??[0,1,2,3],tankAt=Math.floor(packetCount*d.tuning.arenaAt),intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  for(let i=0;i<packetCount;i++){
   const t=12+Math.round(i*(d.duration*60-210)/Math.max(1,packetCount-1)),side=d.tuning.frontBias>0&&i%5<d.tuning.frontBias?0:sideOrder[(i+phaseOffset)%sideOrder.length];
   const type=i===0?"walker":i===tankAt?"tank":i%6===4&&!intro?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
-  if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:intro&&Number(d.id.split("-")[0])===1?"stationary":boss?(d.attempt%2?"curve":"zigzag"):"zigzag",hpMultiplier:boss?4:3.5,amplitude:55,period:5,speedFactor:2,attack:"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:boss?2.8:intro?2.6:2.1,bulletCount:boss?3:intro?3:4,bulletSpread:boss?62:intro?42:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
+  if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:intro&&Number(d.id.split("-")[0])===1?"stationary":boss?(d.attempt%2?"curve":"zigzag"):"zigzag",hpMultiplier:boss?4:3.5,amplitude:55,period:5,speedFactor:2,attack:"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:(boss?2.8:intro?3.2:2.1)*d.tuning.fireTempo,bulletCount:boss?3:intro?2:4,bulletSpread:boss?62:intro?42:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:intro?3.5:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
   if(type==="clown"){wave(t,"clown",side%2?-16:430,160,1);wave(t+35,"walker",side%2?430:-16,470,packetSize,0,16);continue;}
   const n=packetSize+(i%4===3?1:0);
   if(side===0)wave(t,type,side===0?70:130,-16,n,Math.min(40,Math.floor(270/Math.max(1,n-1))),16);
@@ -192,6 +192,7 @@ function draftCandidate(input={}){
    q.damage=Math.max(q.count===1?11:8,Math.min(36,damage*d.tuning.pressure));
    q.cooldown=Math.max(1.9,q.cooldown*.77/d.tuning.pressure);
    q.windup=Math.max(.8,Math.min(5,q.windup*d.tuning.windup));
+    if(intro){q.fire="aimed";q.count=1;q.spread=0;q.speed=100;q.radius=5;q.life=3.5;q.cooldown=3.2*d.tuning.fireTempo;q.windup=1;}else q.cooldown=Math.min(8,q.cooldown*d.tuning.fireTempo);
   }
   d.criteria.requireProjectileContrast=!intro;
  }
@@ -207,6 +208,33 @@ function draftCandidate(input={}){
   }return result;
  };
  const crosses=(samples,col,row)=>samples.some(([t,x,y,r])=>{const top=680+row*82.8+distance(t);return x+r>col*82.8&&x-r<(col+1)*82.8&&y+r>top&&y-r<top+82.8;});
+ 
+ // Choose safe object cells along the whole scrolling route.
+ const occupied=new Set(d.turrets.map(t=>t.col+","+t.row)),maxRow=Math.floor((680+distance(arenaTick)-30)/82.8),targetObjects=Math.max(8,Math.ceil(arenaTick/60*.34)+5);
+ const authored=[];let px=207,py=460,ri=0;for(let tick=0;tick<=d.duration*60;tick+=6){while(ri+1<d.route.length&&d.route[ri+1][0]<=tick)ri++;const dx=d.route[ri][1]-px,dy=d.route[ri][2]-py,m=Math.hypot(dx,dy);if(m){px+=dx/m*Math.min(18,m);py+=dy/m*Math.min(18,m);}authored.push([tick,px,py]);}
+ const fits=(col,row)=>{if(occupied.has(col+","+row))return false;const x=col*82.8;if(d.waves.some(w=>{if(!w.screenPattern)return false;const amp=w.motion==="stationary"?0:w.amplitude??55,vertical=w.motion==="curve"?25:0;return x+82.8>w.anchorX-amp-30&&x<w.anchorX+amp+30&&680+row*82.8+distance(w.tick)<w.anchorY+vertical+30&&680+(row+1)*82.8+distance(arenaTick)>w.anchorY-vertical-30;}))return false;const overlap=(t,a,b,r)=>{const y=680+row*82.8+distance(t);return a+r>x&&a-r<x+82.8&&b+r>y&&b-r<y+82.8;};if(authored.some(([t,a,b])=>overlap(t,a,b,d.tuning.clearance)))return false;
+  return true;};
+ const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;occupied.add(col+","+row);d.obstacles.push({col,row,kind:obTypes[Math.floor(layout()*obTypes.length)]});return true;};
+ // Cover first: optimize the least-covered live screen samples, then assign each entrance around cover.
+ const times=Array.from({length:Math.ceil(arenaTick/30)+1},(_,i)=>Math.min(arenaTick,i*30));
+ for(const w of d.waves.filter(w=>w.screenPattern))for(let dt=0;dt<=600;dt+=30)times.push(w.tick+dt);
+ const samples=[...new Set(times)].sort((a,b)=>a-b).map(t=>({t,dist:distance(t),need:d.tuning.cover,large:d.waves.some(w=>w.screenPattern&&t>=w.tick&&t<=w.tick+600),count:0}));
+ const visibleAt=(row,s)=>680+row*82.8+s.dist<650&&680+(row+1)*82.8+s.dist>30;
+ const candidates=[];for(let row=-maxRow;row<=-1;row++)for(let col=0;col<5;col++)if(fits(col,row)){const seen=samples.filter(s=>visibleAt(row,s));if(seen.length)candidates.push({row,col,seen,jitter:layout()*.35});}
+ const rowFill=row=>Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;
+ while(d.obstacles.length<Math.min(42,targetObjects+12)){
+  const need=samples.some(s=>s.count<(s.large?Math.max(3,s.need):s.need));if(!need&&d.obstacles.length>=targetObjects)break;
+  let best=null,bestScore=-Infinity;
+  for(const q of candidates){if(occupied.has(q.col+","+q.row)||rowFill(q.row)>=2)continue;
+   const benefit=q.seen.reduce((v,s)=>v+Math.max(0,s.need-s.count)*(s.large?2:1),0);
+   const oversupply=q.seen.filter(s=>s.count>=s.need+2).length;
+   const adjacent=d.obstacles.filter(o=>o.col===q.col&&Math.abs(o.row-q.row)<=1).length;
+   const score=benefit-oversupply*.8-adjacent*4+q.jitter+((q.col===0||q.col===4)?-.35:.2);
+   if(score>bestScore){bestScore=score;best=q;}
+  }
+  if(!best||bestScore<=0&&d.obstacles.length>=targetObjects)break;
+  if(place(best.col,best.row))for(const s of best.seen)s.count++;else candidates.splice(candidates.indexOf(best),1);
+ }
  // A packet is a timing group, not a column of identical spawn points.
   const previous=[],edgeNames=["front","left","rear","right"];
   const edgeSlots={front:[35,85,135,185,235,285,335,380].map(x=>[x,-16]),rear:[35,85,135,185,235,285,335,380].map(x=>[x,680]),left:[70,135,200,265,330,395,460,525,590].map(y=>[-16,y]),right:[70,135,200,265,330,395,460,525,590].map(y=>[430,y])};
@@ -217,7 +245,7 @@ function draftCandidate(input={}){
     const sidePlan=i===0||i%3===1?preferred:others[(i+phaseOffset+d.attempt)%others.length],choices=[];
     for(const side of edgeNames)for(const [x,y] of edgeSlots[side]){
      if(previous.some(a=>Math.abs(t-a[0])<=60&&Math.hypot(x-a[1],y-a[2])<50))continue;
-     const e=[t,x,y];if(d.turrets.some(o=>crosses(entranceSamples({...w,count:1,entries:[e]}),o.col,o.row)))continue;
+     const e=[t,x,y];if([...d.turrets,...d.obstacles].some(o=>crosses(entranceSamples({...w,count:1,entries:[e]}),o.col,o.row)))continue;
      const recent=previous.filter(a=>Math.abs(t-a[0])<=150&&entrySide(a[1],a[2])===side).length;
      choices.push({e,score:(side===sidePlan?0:2)+recent*.55+layout()});
     }
@@ -225,18 +253,7 @@ function draftCandidate(input={}){
    }
    w.entries=entries;w.tick=entries[0][0];w.formation="stagger";w.intent="dispersed pursuit entrances";
   }
-  const entryPaths=d.waves.flatMap(entranceSamples);
- // Choose safe object cells along the whole scrolling route.
- const occupied=new Set(d.turrets.map(t=>t.col+","+t.row)),maxRow=Math.floor((680+distance(arenaTick)-30)/82.8),targetObjects=Math.max(8,Math.ceil(arenaTick/60*.34)+5);
- const authored=[];let px=207,py=460,ri=0;for(let tick=0;tick<=d.duration*60;tick+=6){while(ri+1<d.route.length&&d.route[ri+1][0]<=tick)ri++;const dx=d.route[ri][1]-px,dy=d.route[ri][2]-py,m=Math.hypot(dx,dy);if(m){px+=dx/m*Math.min(18,m);py+=dy/m*Math.min(18,m);}authored.push([tick,px,py]);}
- const fits=(col,row)=>{if(occupied.has(col+","+row))return false;const x=col*82.8;if(d.waves.some(w=>{if(!w.screenPattern)return false;const amp=w.motion==="stationary"?0:w.amplitude??55,vertical=w.motion==="curve"?25:0;return x+82.8>w.anchorX-amp-30&&x<w.anchorX+amp+30&&680+row*82.8+distance(w.tick)<w.anchorY+vertical+30&&680+(row+1)*82.8+distance(arenaTick)>w.anchorY-vertical-30;}))return false;const overlap=(t,a,b,r)=>{const y=680+row*82.8+distance(t);return a+r>x&&a-r<x+82.8&&b+r>y&&b-r<y+82.8;};if(authored.some(([t,a,b])=>overlap(t,a,b,d.tuning.clearance)))return false;
-  return !crosses(entryPaths,col,row);};
- const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;occupied.add(col+","+row);d.obstacles.push({col,row,kind:obTypes[Math.floor(layout()*obTypes.length)]});return true;};
- const columns=()=>[0,4,1,3,2].map(c=>[c,layout()+(c===0||c===4?0:.45)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
- for(let i=0;i<targetObjects;i++){const base=2+Math.round(i*(maxRow-4)/Math.max(1,targetObjects-1));let placed=false;for(const delta of [0,-1,1,-2,2]){const row=-(base+delta);if(row>-1||row<-maxRow)continue;for(const col of columns())if(place(col,row)){placed=true;break;}if(placed)break;}}
- // Screen-fixed enemies must not be crossed by scrolling obstacles after they appear.
-  for(const w of d.waves.filter(w=>w.screenPattern))for(let dt=0;dt<=600;dt+=120){const dist=distance(w.tick+dt),visible=()=>d.obstacles.filter(o=>680+o.row*82.8+dist<650&&680+(o.row+1)*82.8+dist>30).length;for(const y of [240,400,560,160,320,480]){if(visible()>=4)break;const row=Math.floor((y-680-dist)/82.8);for(const col of columns()){if(place(col,row))break;}}}
- d.notes="Hybrid v2: independently spaced multi-direction entrances, mixed large-enemy phases with cover, mandatory crowd geometry and play gates.";
+  d.notes="Hybrid v2: cover-first spatial allocation, independent dispersed entries, mixed large phases and actual pressure/crowd validation.";
 
  return d;
 }
@@ -467,9 +484,10 @@ function combatRhythm(d,definition,state,options={}){
  const g=C.verificationStart(copy(state),d.id,definition),stop=C.arenaTick(definition),last=definition.spawns.at(-1)[0],intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  let i=0,minHp=g.hp,peakBullets=0,peakEnemies=0,early=0,late=0,earlyN=0,lateN=0,launchesBefore=0,launchesAfter=0,previousLaunches=0,quiet=0,longestQuiet=0,stuck=null;const monitor=stuckMonitor();
   let crowdSamples=0,overlapSamples=0,chainSamples=0,overlapRun=0,chainRun=0,maxOverlapRun=0,maxChainRun=0,peakOverlap=0,peakChain=0;const crowdFailures=[];
+ let activeSamples=0,dualSamples=0,largeSamples=0,largeMixed=0,largeCoverMissing=0,nearPursuit=0,nearRanged=0,pressureRows=[],bucket={n:0,pressure:0,dirs:0,dual:0},emptyTail=0;
  for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];C.step(g,C.TICK);minHp=Math.min(minHp,g.hp);peakBullets=Math.max(peakBullets,g.hostile.length);if(stuck=monitor(g))break;
   const visible=g.enemies.filter(e=>e.hp>0&&e.x>=0&&e.x<=414&&e.y>=0&&e.y<=680).length;peakEnemies=Math.max(peakEnemies,visible);
-  if(g.tick%15===0){const q=crowdFrame(g.enemies);if(q.n>=4){crowdSamples++;const badOverlap=q.overlap>=3&&q.overlapRatio>=.25,badChain=q.chain>=5;overlapSamples+=+badOverlap;chainSamples+=+badChain;overlapRun=badOverlap?overlapRun+1:0;chainRun=badChain?chainRun+1:0;maxOverlapRun=Math.max(maxOverlapRun,overlapRun);maxChainRun=Math.max(maxChainRun,chainRun);peakOverlap=Math.max(peakOverlap,q.overlapRatio);peakChain=Math.max(peakChain,q.chain);if((badOverlap||badChain)&&crowdFailures.length<12)crowdFailures.push({tick:g.tick,...q});}else{overlapRun=0;chainRun=0;}}
+  if(g.tick%15===0){const ordinary=g.enemies.filter(e=>e.hp>0&&!e.behavior?.screenPattern&&e.x>=0&&e.x<=414&&e.y>=0&&e.y<=680),large=g.enemies.some(e=>e.hp>0&&e.behavior?.screenPattern),near=ordinary.filter(e=>Math.hypot(e.x-g.x,e.y-g.y)<180),ranged=g.hostile.filter(e=>Math.hypot(e.x-g.x,e.y-g.y)<180),sectors=new Set(near.map(e=>Math.floor((Math.atan2(e.y-g.y,e.x-g.x)+Math.PI)/(Math.PI/2))%4));const cover=g.obstacles.filter(o=>{const r=C.obstacleRect(g,o);return o.kind!=="turret_base"&&r.y<650&&r.y+r.h>30;}).length;const dual=ordinary.length>0&&(large||g.hostile.length>0);activeSamples+=+(ordinary.length>0||large||g.hostile.length>0);dualSamples+=+dual;largeSamples+=+large;largeMixed+=+(large&&ordinary.length>0);largeCoverMissing+=+(large&&cover<3);nearPursuit+=near.length;nearRanged+=ranged.length;bucket.n++;bucket.pressure+=Math.min(10,near.length*1.2+ranged.length*.8+(large?1:0));bucket.dirs+=sectors.size;bucket.dual+=+dual;if(g.tick%120===0){pressureRows.push({tick:g.tick,pressure:bucket.pressure/bucket.n,directions:bucket.dirs/bucket.n,mixed:bucket.dual/bucket.n});bucket={n:0,pressure:0,dirs:0,dual:0};}const q=crowdFrame(g.enemies);if(q.n>=4){crowdSamples++;const badOverlap=q.overlap>=3&&q.overlapRatio>=.25,badChain=q.chain>=5;overlapSamples+=+badOverlap;chainSamples+=+badChain;overlapRun=badOverlap?overlapRun+1:0;chainRun=badChain?chainRun+1:0;maxOverlapRun=Math.max(maxOverlapRun,overlapRun);maxChainRun=Math.max(maxChainRun,chainRun);peakOverlap=Math.max(peakOverlap,q.overlapRatio);peakChain=Math.max(peakChain,q.chain);if((badOverlap||badChain)&&crowdFailures.length<12)crowdFailures.push({tick:g.tick,...q});}else{overlapRun=0;chainRun=0;}}
    const delta=g.threats.launched-previousLaunches;previousLaunches=g.threats.launched;if(g.tick<stop)launchesBefore+=delta;else launchesAfter+=delta;
   if(g.tick<=last){if(g.tick<stop){early+=visible;earlyN++;}else{late+=visible;lateN++;}quiet=visible?0:quiet+1;longestQuiet=Math.max(longestQuiet,quiet);}
  }
@@ -477,9 +495,12 @@ function combatRhythm(d,definition,state,options={}){
  if(maxOverlapRun>=4||overlapSamples/Math.max(1,crowdSamples)>.12)flags.push("CROWD_OVERLAP");if(maxChainRun>=6||chainSamples/Math.max(1,crowdSamples)>.18)flags.push("CROWD_SINGLE_FILE");
   if(stuck)flags.push("MONSTER_STUCK");if(g.result!=="won"||(definition.bossEncounter?!g.bossKilled:g.escaped||g.kills!==definition.spawns.length))flags.push("ALL_KILLS_PLAYTEST_FAILED");
  if(minHp<g.maxHp*(intro?.4:.25))flags.push("PLAYTEST_HP_MARGIN");
+ if(bucket.n)pressureRows.push({tick:g.tick,pressure:bucket.pressure/bucket.n,directions:bucket.dirs/bucket.n,mixed:bucket.dual/bucket.n});
+ const mixedFraction=largeMixed/Math.max(1,largeSamples),coverFraction=largeCoverMissing/Math.max(1,largeSamples),rangedShare=nearRanged/Math.max(1,nearPursuit+nearRanged),pressureRange=pressureRows.length?Math.max(...pressureRows.map(p=>p.pressure))-Math.min(...pressureRows.map(p=>p.pressure)):0;
+ if(!options.growth&&largeSamples>=4&&mixedFraction<.45)flags.push("LIVE_LARGE_SOLO_PHASE");if(!options.growth&&largeCoverMissing>=3&&coverFraction>.15)flags.push("LIVE_LARGE_COVER_GAP");if(!options.growth&&activeSamples>=24&&pressureRange<1.2)flags.push("FLAT_PRESSURE_RHYTHM");
  if(!options.growth&&intro&&(before<2.5||after>before*1.6+1||peakBullets>4||peakEnemies>16||longestQuiet>240))flags.push("INTRO_RHYTHM_FAILED");
  if(!options.growth&&intro&&d.turrets.length&&g.threats.launched<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(!options.growth&&d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
- return {passed:!flags.length,flags,stuck,result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures}};
+ return {passed:!flags.length,flags,stuck,result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures},composition:{largeSamples,mixedFraction,coverFraction,rangedShare,dualFraction:dualSamples/Math.max(1,activeSamples),pressureRange,pressureRows}};
 }
 function assess(d,session=null){
  readRequiredRules();const built=compile(d);if(d.combatProfile!=="hybrid-v2")return {id:d.id,passed:false,qualityPassed:false,status:"LEGACY_COMBAT_PROFILE",strictWarnings:["Regenerate with hybrid-v2; legacy drafts remain replayable."]};if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -536,15 +557,20 @@ function screenCandidate(d,others=[]){
  return {passed:!flags.length,flags,basic,terrain,density,simpleWinRate:rate,baseline:{passed:v.passed,successful:v.successfulCandidates,candidates:v.candidateCount,fingerprint:v.fingerprint}};
 }
 function search(input,attempts=3){
- fail(integer(attempts,1,100),"attempts 1..100");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial";const session=regionalGrowth();
+ fail(integer(attempts,1,100),"attempts 1..100");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial",tuning={...input.tuning};const session=regionalGrowth();
  const compare=v=>[Number(!!v.qualityPassed),Number(!!v.passed),-(v.simpleWinRate??1),v.solution?.minHp??0];
  const better=(a,b)=>{const aa=compare(a),bb=compare(b);for(let i=0;i<aa.length;i++)if(aa[i]!==bb[i])return aa[i]>bb[i];return false;};
  for(let i=0;i<attempts;i++){try{
-  const variant=Number(input.attempt||0)+i;const d=draftCandidate({...input,difficulty,seed:(Number(input.seed??271828)+Math.floor(variant/100)*65537)%2147483648,attempt:variant%100});const v=assess(d,session);
-  history.push({attempt:d.attempt,difficulty,reason,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});
+  const variant=Number(input.attempt||0)+i;const d=draftCandidate({...input,difficulty,tuning,seed:(Number(input.seed??271828)+Math.floor(variant/100)*65537)%2147483648,attempt:variant%100});const v=assess(d,session);
+  history.push({attempt:d.attempt,difficulty,tuning:{...d.tuning},reason,status:v.status,rate:v.simpleWinRate??null,warnings:v.strictWarnings||v.unsupported});
   if(v.qualityPassed&&(!best||better(v,best.report)))best={draft:d,report:v};
   if(v.qualityPassed)break;
-  if(v.status==="MANDATORY_GATE_FAILED"&&v.strictWarnings.some(w=>["IDLE_CLEAR","IDLE_SURVIVED","IDLE_ESCAPE_NOT_DEATH"].includes(w))){difficulty=Math.min(10,difficulty+1);reason="무조작 실제 사망 미충족: 후보 폐기";}
+  const warnings=v.strictWarnings??[];
+  if(warnings.some(w=>/OBJECT_GAP|OBJECT_LAYOUT|TOO_FEW_OBJECTS|COVER_GAP/.test(w))){tuning.cover=Math.min(5,(tuning.cover??4)+.5);reason="increase visible cover, then reallocate entrances";}
+  else if(warnings.some(w=>/ENTRY_|CROWD_|MONSTER_STUCK/.test(w))){tuning.spacing=Math.min(28,(tuning.spacing??16)+3);tuning.waveIntensity=Math.max(.8,(tuning.waveIntensity??1)-.08);reason="spread timing, regenerate route geometry";}
+  else if(warnings.includes("LIVE_LARGE_SOLO_PHASE")){tuning.arenaAt=Math.max(.48,(tuning.arenaAt??.58)-.04);reason="overlap large enemy with pursuit waves";}
+  else if(warnings.includes("INTRO_RHYTHM_FAILED")){tuning.fireTempo=Math.min(1.5,(tuning.fireTempo??1)+.12);reason="reduce introductory bullet pressure before changing population";}
+  else if(v.status==="MANDATORY_GATE_FAILED"&&v.strictWarnings.some(w=>["IDLE_CLEAR","IDLE_SURVIVED","IDLE_ESCAPE_NOT_DEATH"].includes(w))){difficulty=Math.min(10,difficulty+1);tuning.waveIntensity=Math.min(1.45,(tuning.waveIntensity??1)+.10);reason="무조작 사망 조건: 추격 압박 조정";}
   else if(!v.passed){if(v.idleClear){difficulty=Math.min(10,difficulty+1);reason="idle clear: increase pressure and change layout";}else{reason="preserve answer; change layout before reducing pressure";if(i%2===1)difficulty=Math.max(1,difficulty-1);}}
   else if(v.strictWarnings.includes("PROBABILITY_TARGET_MISS")){const actual=v.probability.points.find(p=>p.executionPercent===d.criteria.targetExecution).winPercent;difficulty=Math.max(1,Math.min(10,difficulty+(actual>d.criteria.targetWin?1:-1)));reason="adjust threat pressure toward probability target; preserve answer";}
   else{difficulty=Math.min(10,difficulty+1);reason="too many simple clears: raise pressure and change layout; preserve answer";}
