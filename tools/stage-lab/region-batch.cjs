@@ -41,7 +41,7 @@ function factory(L){
   if(b.phase==="BUILD"){
    const pending=b.stages.filter(q=>!q.local?.passed);
    if(!pending.length){b.phase="GROWTH";return summary(b);}
-   const eligible=pending.filter(q=>q.attempts<b.budget),known=new Set(b.stages.filter(q=>q.local?.passed).map(q=>q.id)),connected=q=>q.id===b.blueprint?.entry||q.links?.some(id=>known.has(id));const s=eligible.sort((a,z)=>Number(connected(z))-Number(connected(a))||a.attempts-z.attempts)[0];
+   const eligible=pending.filter(q=>q.attempts<b.budget),known=new Set(b.stages.filter(q=>q.local?.passed).map(q=>q.id)),connected=q=>q.id===b.blueprint?.entry||q.links?.some(id=>known.has(id));const s=eligible.sort((a,z)=>Number(a.boss)-Number(z.boss)||a.attempts-z.attempts||Number(connected(z))-Number(connected(a)))[0];
    if(!s){b.phase="BLOCKED";b.blocker={displayId:pending[0].displayId,reason:"CANDIDATE_BUDGET_EXHAUSTED",remaining:pending.map(q=>({displayId:q.displayId,flags:q.lastFlags}))};return summary(b);}
    s.attempts++;try{const d=L.draftCandidate(s.settings),others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft),r=L.screenCandidate(d,others);
     if(!r.passed){failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null,layout:r.density?.flags??[],idle:r.basic?.primary?.result??null,rhythm:r.basic?.rhythm?.flags??[] },"BUILD");}
