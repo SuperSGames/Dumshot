@@ -1640,8 +1640,8 @@
           "frontBias": 0,
           "arenaAt": 0.48,
           "cover": 3.5,
-          "fireTempo": 1.18,
-          "waveIntensity": 1.1700000000000002,
+          "fireTempo": 1.28,
+          "waveIntensity": 1.0500000000000003,
           "turretHp": 1.2999999999999998,
           "turretDamage": 1.1600000000000001
         },
@@ -1900,7 +1900,11 @@
           "fireTempo": 1.2,
           "waveIntensity": 1.2200000000000002,
           "turretHp": 1.2999999999999998,
-          "turretDamage": 1.1600000000000001
+          "turretDamage": 1.1600000000000001,
+          "sustained": 1,
+          "sustainedDamage": 24,
+          "turretCadence": 3.5,
+          "turretProjectileSpeed": 100
         },
         "progression": {
           "mapSeed": 42,
@@ -2143,7 +2147,11 @@
           "fireTempo": 1.3800000000000001,
           "waveIntensity": 1.33,
           "turretHp": 1.4499999999999997,
-          "turretDamage": 1.08
+          "turretDamage": 1.08,
+          "sustained": 1,
+          "sustainedDamage": 24,
+          "turretCadence": 3.5,
+          "turretProjectileSpeed": 100
         },
         "progression": {
           "mapSeed": 42,
@@ -4104,8 +4112,8 @@
           "frontBias": 0,
           "arenaAt": 0.54,
           "cover": 4,
-          "fireTempo": 1.28,
-          "waveIntensity": 1.2300000000000002,
+          "fireTempo": 1.3800000000000001,
+          "waveIntensity": 1.1100000000000003,
           "turretHp": 1.4499999999999997,
           "turretDamage": 1.1600000000000001
         },
@@ -4336,7 +4344,11 @@
           "fireTempo": 1.2,
           "waveIntensity": 1.3400000000000003,
           "turretHp": 1.5999999999999996,
-          "turretDamage": 1.3200000000000003
+          "turretDamage": 1.3200000000000003,
+          "sustained": 1,
+          "sustainedDamage": 24,
+          "turretCadence": 3.5,
+          "turretProjectileSpeed": 100
         },
         "progression": {
           "mapSeed": 42,
@@ -5020,8 +5032,8 @@
           "frontBias": 2,
           "arenaAt": 0.56,
           "cover": 4.75,
-          "fireTempo": 1.3500000000000003,
-          "waveIntensity": 1.2200000000000002,
+          "fireTempo": 1.4500000000000004,
+          "waveIntensity": 1.1,
           "turretHp": 1,
           "turretDamage": 0.8
         },
@@ -5252,7 +5264,7 @@
           "pressure": 0.91,
           "windup": 1.08,
           "turretOffset": 0,
-          "frontBias": 3,
+          "frontBias": 0,
           "arenaAt": 0.58,
           "cover": 4.25,
           "fireTempo": 1.2200000000000002,
@@ -7292,7 +7304,7 @@
           "pressure": 0.8200000000000001,
           "windup": 1.1600000000000001,
           "turretOffset": 0,
-          "frontBias": 3,
+          "frontBias": 0,
           "arenaAt": 0.58,
           "cover": 3.5,
           "fireTempo": 1.35,
@@ -9216,8 +9228,8 @@
           "frontBias": 0,
           "arenaAt": 0.6,
           "cover": 4.5,
-          "fireTempo": 1.4400000000000002,
-          "waveIntensity": 1.1800000000000002,
+          "fireTempo": 1.5,
+          "waveIntensity": 1.06,
           "turretHp": 1.4499999999999997,
           "turretDamage": 1.08
         },
@@ -9444,8 +9456,8 @@
           "frontBias": 0,
           "arenaAt": 0.56,
           "cover": 5,
-          "fireTempo": 1.4500000000000004,
-          "waveIntensity": 1.1,
+          "fireTempo": 1.5,
+          "waveIntensity": 0.9800000000000001,
           "turretHp": 1,
           "turretDamage": 0.8
         },
@@ -9689,7 +9701,11 @@
           "fireTempo": 1.4000000000000001,
           "waveIntensity": 1.2800000000000002,
           "turretHp": 1.15,
-          "turretDamage": 0.92
+          "turretDamage": 0.92,
+          "sustained": 1,
+          "sustainedDamage": 24,
+          "turretCadence": 3.5,
+          "turretProjectileSpeed": 100
         },
         "progression": {
           "mapSeed": 42,
@@ -9916,7 +9932,7 @@
           "arenaAt": 0.52,
           "cover": 4.25,
           "fireTempo": 1.5,
-          "waveIntensity": 1.27,
+          "waveIntensity": 1.15,
           "turretHp": 1,
           "turretDamage": 0.8
         },
@@ -10156,7 +10172,11 @@
           "fireTempo": 1.4800000000000002,
           "waveIntensity": 1.11,
           "turretHp": 1.15,
-          "turretDamage": 0.88
+          "turretDamage": 0.88,
+          "sustained": 1,
+          "sustainedDamage": 24,
+          "turretCadence": 3.5,
+          "turretProjectileSpeed": 100
         },
         "progression": {
           "mapSeed": 42,
@@ -10370,8 +10390,8 @@
           "frontBias": 0,
           "arenaAt": 0.58,
           "cover": 3.5,
-          "fireTempo": 1.4500000000000002,
-          "waveIntensity": 1.26,
+          "fireTempo": 1.5,
+          "waveIntensity": 1.1400000000000001,
           "turretHp": 1.15,
           "turretDamage": 0.8400000000000001
         },
@@ -10589,7 +10609,7 @@
           "arenaAt": 0.58,
           "cover": 4.25,
           "fireTempo": 1.5,
-          "waveIntensity": 1.17,
+          "waveIntensity": 1.0499999999999998,
           "turretHp": 1,
           "turretDamage": 0.8
         },
@@ -10815,7 +10835,11 @@
           "fireTempo": 1.3800000000000001,
           "waveIntensity": 1.27,
           "turretHp": 1.2999999999999998,
-          "turretDamage": 1
+          "turretDamage": 1,
+          "sustained": 1,
+          "sustainedDamage": 24,
+          "turretCadence": 3.5,
+          "turretProjectileSpeed": 100
         },
         "progression": {
           "mapSeed": 42,
@@ -11022,8 +11046,8 @@
           "frontBias": 1,
           "arenaAt": 0.58,
           "cover": 4.5,
-          "fireTempo": 1.4500000000000002,
-          "waveIntensity": 1.05,
+          "fireTempo": 1.5,
+          "waveIntensity": 0.93,
           "turretHp": 1,
           "turretDamage": 0.8
         },
