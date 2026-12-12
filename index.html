@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.94</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.95</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -420,8 +420,62 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .shopCatalogue .storeCard::before{filter:brightness(1.04)}
 .shopCatalogue .storeCard[aria-pressed="true"]::before{filter:sepia(.55) saturate(1.8) brightness(1.18)}
 .shopCatalogue .catalogueTitle,.shopCatalogue .storeInfo{background:transparent;padding:3px 6px}
+
+/* 4.95: management screens share a restrained, high-contrast information hierarchy.
+   Existing raster buttons, item frames, room illustrations and fixed canvas stay intact. */
+#app[data-room="shop"],#app[data-room="character"],#app[data-room="armory"]{gap:7px;color:#fff5df}
+#app[data-room="shop"]{background-image:linear-gradient(rgba(33,26,25,.30),rgba(33,26,25,.30)),url("assets/ui/dumshot_shop_background_494.webp")}
+#app[data-room="character"]{background-image:linear-gradient(rgba(25,23,23,.23),rgba(25,23,23,.23)),url("assets/ui/dumshot_character_background.png?v=4.66")}
+#app[data-room="armory"]{background-image:linear-gradient(rgba(25,23,23,.27),rgba(25,23,23,.27)),url("assets/ui/dumshot_armory_background.png?v=4.66")}
+#app[data-room] > header{flex:none;min-height:58px;gap:8px;padding:0 8px 0 0;background:#29272a}
+#app[data-room] > header b{font-size:29px;margin-right:auto;white-space:nowrap}
+#app[data-room] > header .roomCoin{display:flex;align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap;font-size:25px;color:#ffe39a}
+#app[data-room] > header *,#app[data-room] .mainUpgrade,#app[data-room] .mainUpgrade *{-webkit-text-stroke:.13em #201810;paint-order:stroke fill}
+#app[data-room] .mainUpgrade .rasterButton{-webkit-text-stroke:.19em #201810}
+#app[data-room] .mainUpgrade .rasterButton[data-art="stage"]:not(:disabled){filter:brightness(1.22) saturate(1.15)}
+#app[data-room] .mainUpgrade .rasterButton[data-art="neutral"]:not(:disabled){filter:brightness(.87) saturate(.65);color:#e5e1d8}
+#app[data-room] .mainUpgrade .rasterButton:disabled{filter:grayscale(.85) brightness(.70);color:#e0ddd5}
+#app[data-room] .mainUpgrade .rasterButton:focus-visible,#app[data-room] .storeCard:focus-visible,#app[data-room] .characterChoice:focus-visible{outline:2px solid #ffe39a;outline-offset:-2px}
+.shopCatalogue .storeCategories,.characterRoom .characterTabs,.storeRoom .handTabs,.armoryRoom .armoryCompareTabs,.endShopRoom .endHandTabs{width:100%;background:#302c2d;padding:5px 0;flex:none;align-items:center}
+.shopCatalogue .storeCategories{gap:4px;padding:7px 0}
+.shopCatalogue .storeCategories .rasterButton{flex:0 0 91px;width:91px;height:30px;font-size:20px}
+.characterRoom .characterTabs .rasterButton{font-size:23px}
+.shopCatalogue .handTabs .rasterButton{width:148px;flex-basis:148px;height:48.5px;font-size:23px}
+.shopCatalogue .catalogueTitle,.roomListTitle{background:#383234;color:#fff5df;padding:4px 8px;font-size:20px;line-height:24px;min-height:32px;flex:none}
+.shopCatalogue .catalogueTitle small,.roomListTitle small{color:#e9d3a1;font-size:16px}
+.shopCatalogue .storeGrid,.armoryRoom .storeGrid,.characterRoom .characterGrid{background:#383537;gap:7px;padding:5px 0;align-content:start}
+.armoryRoom .storeGrid{min-height:130px;max-height:257px}
+.shopCatalogue .storeGrid{scrollbar-width:thin;scrollbar-color:#a89574 #383537;overflow-x:hidden}
+.shopCatalogue .storeCard .storeName,.armoryRoom .storeCard .storeName,.characterRoom .characterChoice .choiceName{color:#fff5df}
+.shopCatalogue .storeCard .storeLevel,.armoryRoom .storeCard .storeLevel{color:#ffe39a}
+.shopCatalogue .storeCard[data-pending="true"] canvas{filter:grayscale(.50) brightness(.76)}
+.shopCatalogue .storeCard[data-pending="true"] .storeLevel{color:#ccc9c4}
+.shopCatalogue .storeCard[aria-pressed="true"]::before,.armoryRoom .storeCard[aria-pressed="true"]::before,.characterRoom .characterChoice[aria-pressed="true"]::before{filter:sepia(.65) saturate(2.1) brightness(1.32) drop-shadow(0 0 3px #ffce66)}
+.characterRoom .characterChoices{padding:0;scrollbar-width:thin;scrollbar-color:#a89574 #383537}
+.characterRoom .characterGrid{margin-top:3px}
+.characterRoom .petCharacterInfo{background:#302c2d;color:#fff5df;padding:7px 6px;font-size:17px}
+.characterRoom .petCharacterInfo b{font-size:21px;color:#ffe39a}
+.characterRoom .characterShow{height:300px}
+.shopCatalogue .storeTryOn .storePairLabel{background:#302c2d;left:0;right:0;padding:3px 0;color:#ffe39a}
+#app[data-room] .weaponCompare,#app[data-room] .roomStats,#app[data-room] .armorySkillScroll,#app[data-room] .petSkill{background:#25262a;color:#fff5df}
+#app[data-room] .weaponCompare .compareHead{background:#35343a;min-height:40px}
+#app[data-room] .weaponCompare .compareHead .compareSide b{font-size:16px;white-space:normal;line-height:17px}
+#app[data-room] .weaponCompare .compareSide small{font-size:14px;line-height:17px}
+#app[data-room] .weaponCompare .compareRow{min-height:25px;border-bottom:1px solid #4a4849}
+#app[data-room] .weaponCompare .compareCurrent{color:#f0f3f3;background:#343f47}
+#app[data-room] .weaponCompare .compareTarget{color:#fff0cb;background:#4a4132}
+#app[data-room] .weaponCompare .statUp{color:#b3ed8d}
+#app[data-room] .weaponCompare .statDown{color:#ffac9e}
+#app[data-room] .weaponCompare .compareNote{color:#d0cbc0;font-size:12px}
+#app[data-room] .roomStatGrid b{color:#fff0cb}
+.shopCatalogue .storeInfo,.endShopRoom .endPrice{background:#302c2d;color:#ffe39a;padding:3px 6px;line-height:24px}
+.shopCatalogue .storeFooter,.armoryRoom .armoryButtons,.endShopRoom .endShopFooter{background:#302c2d;padding:4px 0}
+.shopCatalogue .storeFooter #storeBuy{width:184px;height:60.3px}
+.armoryRoom .armorySkillScroll{min-height:42px}
+.endShopRoom .storeGrid{height:130px;min-height:130px;max-height:130px}
+
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.94";
+  const version="4.95";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -3821,7 +3875,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function mainSettings(root,art){const panel=root.querySelector("#settingsShade");const gear=root.querySelector("#settings");const toggle=(open)=>{panel.hidden=!open;gear.setAttribute("aria-expanded",String(open));if(open)root.querySelector("#settingsClose").focus();else gear.focus();};gear.onclick=()=>toggle(true);root.querySelector("#settingsClose").onclick=()=>toggle(false);panel.onclick=e=>{if(e.target===panel)toggle(false);};panel.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();toggle(false);}};
   for(const el of panel.querySelectorAll("[data-pref]")){const key=el.dataset.pref;const refresh=()=>{el.textContent=prefs[key]?"ON":"OFF";el.setAttribute("aria-pressed",String(prefs[key]));el.dataset.art=prefs[key]?"on":"off";if(art.value)applyMainArt(root,art.value);};el.onclick=()=>{prefs[key]=!prefs[key];savePrefs();refresh();};refresh();}
  }
- function loadRoomArt(root,kind){app.dataset.room=kind;root.dataset.roomArt="ready";}
+ function loadRoomArt(root,kind){app.dataset.room=kind;root.dataset.roomArt="ready";const info=app.querySelector("header small");if(info){info.className="roomCoin";info.innerHTML=mainIcon("coin",28)+'<span>'+s.coins.toLocaleString("ko-KR")+'</span>';info.setAttribute("aria-label","보유 코인 "+s.coins);}}
  let armorySelection="",armoryCompareMode="equip";
  function weaponStats(id,level){
   const policy=C.economyPolicy,z=policy.weaponStats[id],ss=policy.skillStats,lv=k=>s.skills[k]||0;if(!z)return null;
@@ -3917,7 +3971,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   cancelAnimationFrame(raf);
   if(storeCategory==="dog"){mainDogShop();return;}
   const categories=[["weapon","무기"],["outfit","의상"],["face","얼굴"],["dog","강아지"]],weapon=storeCategory==="weapon",h=s.hands[shopHand];
-  const available=weapon?storeCatalogue.filter(x=>!(h.owned[x.id]>0)):cosmeticNames[storeCategory].map((name,id)=>({id,name,pending:false})).filter(x=>!ownedCosmetics(storeCategory).includes(x.id));
+  const available=weapon?storeCatalogue.filter(x=>!(h.owned[x.id]>0)).sort((a,b)=>Number(a.pending)-Number(b.pending)):cosmeticNames[storeCategory].map((name,id)=>({id,name,pending:false})).filter(x=>!ownedCosmetics(storeCategory).includes(x.id));
   const selectedId=weapon?storeSelection:cosmeticSelection[storeCategory],w=available.find(x=>x.id===selectedId)||available[0],ready=!!w&&!w.pending;
   if(w){if(weapon)storeSelection=w.id;else cosmeticSelection[storeCategory]=w.id;}
   const priceOf=item=>weapon?C.weaponPrice(s,shopHand,item.id):cosmeticPrices[storeCategory],price=ready?priceOf(w):0,afford=ready&&s.coins>=price;
