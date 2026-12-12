@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "productionRevision": 517,
+  "productionRevision": 518,
   "region": 1,
   "mapSeed": 42,
   "policy": {
@@ -87,7 +87,7 @@
   },
   "budget": 100,
   "phase": "BUILD",
-  "cohort": 4,
+  "cohort": 5,
   "steps": 3,
   "stages": [
     {
@@ -118,7 +118,7 @@
         "difficulty": 3,
         "regionBoss": false,
         "pattern": "mixed",
-        "terrain": "brick",
+        "terrain": "stone",
         "routeStyle": "intercept",
         "attempt": 0,
         "turretCount": 3,
@@ -126,9 +126,9 @@
           "density": 1.4,
           "spacing": 12,
           "arenaAt": 0.58,
+          "cover": 4,
           "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "waveIntensity": 1.05
         },
         "progression": {
           "mapSeed": 42,
@@ -1589,7 +1589,13 @@
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 0
         }
-      ]
+      ],
+      "concept": {
+        "title": "첫 진입",
+        "role": "intro",
+        "intent": "기본 이동·자동 사격과 대형 탄막 소개",
+        "graphDepth": 0
+      }
     },
     {
       "id": "1-3",
@@ -1610,190 +1616,25 @@
         "min": 100,
         "max": 200
       },
-      "attempts": 1,
+      "attempts": 0,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-3",
-        "seed": 7961,
-        "duration": 30,
-        "difficulty": 3,
-        "regionBoss": false,
-        "pattern": "pincer",
-        "terrain": "dirt",
-        "routeStyle": "three-lane",
-        "attempt": 1,
-        "turretCount": 3,
-        "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "clearance": 22,
-          "entryClear": 12,
-          "pressure": 1.12,
-          "windup": 1,
-          "turretOffset": 0,
-          "frontBias": 0,
-          "arenaAt": 0.58,
-          "cover": 4,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.1500000000000001
-        },
-        "progression": {
-          "mapSeed": 42,
-          "shopSeed": 42,
-          "purchases": [],
-          "policy": {
-            "schema": 1,
-            "priceGrowth": 0.55,
-            "weaponLevelCap": 20,
-            "weaponStats": {
-              "pistol": {
-                "damage": 24,
-                "delay": 0.27,
-                "count": 1,
-                "spread": 0.12,
-                "damageGrowth": 0.28
-              },
-              "shotgun": {
-                "damage": 10,
-                "delay": 0.8,
-                "count": 4,
-                "spread": 0.22,
-                "damageGrowth": 0.28
-              },
-              "rifle": {
-                "damage": 9,
-                "delay": 0.19,
-                "count": 1,
-                "spread": 0.08,
-                "damageGrowth": 0.28
-              }
-            },
-            "skillStats": {
-              "power": 0.15,
-              "rapid": 0.17,
-              "speed": 0.08,
-              "health": 20,
-              "armor": 0.16,
-              "multi": 1,
-              "regen": 0.5,
-              "crit": 0.08
-            },
-            "weaponPrices": {
-              "pistol": 35,
-              "shotgun": 70,
-              "rifle": 80
-            },
-            "skillPrices": {
-              "power": 30,
-              "rapid": 35,
-              "speed": 25,
-              "health": 30,
-              "armor": 35,
-              "multi": 55,
-              "regen": 45,
-              "crit": 40
-            },
-            "stage": {
-              "base": 18,
-              "perDepth": 5,
-              "perTier": 25,
-              "bossMultiplier": 1.45,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              },
-              "failedKillPercent": 100
-            },
-            "endless": {
-              "checkpointMeters": 100,
-              "revisitPercent": 5,
-              "newPercent": 100,
-              "checkpointBonus": 100,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              }
-            }
-          }
-        }
-      },
-      "draft": null,
-      "local": null,
-      "growth": null,
-      "strict": null,
-      "lastFlags": [
-        "IDLE_CLEAR"
-      ],
-      "history": [
-        {
-          "phase": "BUILD",
-          "flags": [
-            "IDLE_CLEAR"
-          ],
-          "action": "INCREASE_TIMED_PRESSURE",
-          "attempt": 1,
-          "detail": {
-            "simpleWinRate": null,
-            "layout": [],
-            "idle": "won",
-            "rhythm": []
-          }
-        }
-      ]
-    },
-    {
-      "id": "1-2",
-      "displayId": "1-2",
-      "tier": 1,
-      "boss": false,
-      "links": [
-        "4-1",
-        "1-1",
-        "3-4",
-        "4-3"
-      ],
-      "duration": 30,
-      "difficulty": 1,
-      "reward": "skill",
-      "coins": 48,
-      "curveTarget": 104,
-      "curveBand": {
-        "min": 100,
-        "max": 200
-      },
-      "attempts": 1,
-      "phase": "BUILD",
-      "settings": {
-        "displayId": "1-2",
         "seed": 15880,
         "duration": 30,
         "difficulty": 3,
         "regionBoss": false,
-        "pattern": "gauntlet",
-        "terrain": "stone",
+        "pattern": "rear",
+        "terrain": "grass",
         "routeStyle": "diagonal",
-        "attempt": 1,
+        "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "clearance": 24,
-          "entryClear": 16,
-          "pressure": 1,
-          "windup": 1,
-          "turretOffset": 0,
-          "frontBias": 1,
-          "arenaAt": 0.58,
-          "cover": 4,
-          "fireTempo": 1.12,
+          "density": 1.35,
+          "spacing": 16,
+          "arenaAt": 0.54,
+          "cover": 3.5,
+          "fireTempo": 1.18,
           "waveIntensity": 1.05
         },
         "progression": {
@@ -1888,168 +1729,7 @@
       "local": null,
       "growth": null,
       "strict": null,
-      "lastFlags": [
-        "MONSTER_STUCK"
-      ],
-      "history": [
-        {
-          "phase": "BUILD",
-          "flags": [
-            "MONSTER_STUCK"
-          ],
-          "action": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
-          "attempt": 1,
-          "detail": {
-            "simpleWinRate": null,
-            "layout": [],
-            "idle": "stuck",
-            "rhythm": []
-          }
-        }
-      ]
-    },
-    {
-      "id": "2-2",
-      "displayId": "1-5",
-      "tier": 2,
-      "boss": false,
-      "links": [
-        "2-1",
-        "1-3",
-        "9-1",
-        "6-3"
-      ],
-      "duration": 38,
-      "difficulty": 3,
-      "reward": "skill",
-      "coins": 78,
-      "curveTarget": 117,
-      "curveBand": {
-        "min": 100,
-        "max": 200
-      },
-      "attempts": 1,
-      "phase": "BUILD",
-      "settings": {
-        "displayId": "1-5",
-        "seed": 23799,
-        "duration": 38,
-        "difficulty": 3,
-        "regionBoss": false,
-        "pattern": "ambush",
-        "terrain": "grass",
-        "routeStyle": "intercept",
-        "attempt": 1,
-        "turretCount": 3,
-        "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "clearance": 22,
-          "entryClear": 12,
-          "pressure": 1.12,
-          "windup": 1,
-          "turretOffset": 0,
-          "frontBias": 0,
-          "arenaAt": 0.58,
-          "cover": 4,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.1500000000000001
-        },
-        "progression": {
-          "mapSeed": 42,
-          "shopSeed": 42,
-          "purchases": [],
-          "policy": {
-            "schema": 1,
-            "priceGrowth": 0.55,
-            "weaponLevelCap": 20,
-            "weaponStats": {
-              "pistol": {
-                "damage": 24,
-                "delay": 0.27,
-                "count": 1,
-                "spread": 0.12,
-                "damageGrowth": 0.28
-              },
-              "shotgun": {
-                "damage": 10,
-                "delay": 0.8,
-                "count": 4,
-                "spread": 0.22,
-                "damageGrowth": 0.28
-              },
-              "rifle": {
-                "damage": 9,
-                "delay": 0.19,
-                "count": 1,
-                "spread": 0.08,
-                "damageGrowth": 0.28
-              }
-            },
-            "skillStats": {
-              "power": 0.15,
-              "rapid": 0.17,
-              "speed": 0.08,
-              "health": 20,
-              "armor": 0.16,
-              "multi": 1,
-              "regen": 0.5,
-              "crit": 0.08
-            },
-            "weaponPrices": {
-              "pistol": 35,
-              "shotgun": 70,
-              "rifle": 80
-            },
-            "skillPrices": {
-              "power": 30,
-              "rapid": 35,
-              "speed": 25,
-              "health": 30,
-              "armor": 35,
-              "multi": 55,
-              "regen": 45,
-              "crit": 40
-            },
-            "stage": {
-              "base": 18,
-              "perDepth": 5,
-              "perTier": 25,
-              "bossMultiplier": 1.45,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              },
-              "failedKillPercent": 100
-            },
-            "endless": {
-              "checkpointMeters": 100,
-              "revisitPercent": 5,
-              "newPercent": 100,
-              "checkpointBonus": 100,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              }
-            }
-          }
-        }
-      },
-      "draft": null,
-      "local": null,
-      "growth": null,
-      "strict": null,
-      "lastFlags": [
-        "IDLE_CLEAR"
-      ],
+      "lastFlags": [],
       "history": [
         {
           "phase": "BUILD",
@@ -2065,23 +1745,30 @@
             "rhythm": []
           }
         }
-      ]
+      ],
+      "concept": {
+        "title": "후방 습격",
+        "role": "branch",
+        "intent": "후방 추격군을 피하며 공간 확보",
+        "graphDepth": 1
+      }
     },
     {
-      "id": "2-1",
-      "displayId": "1-4",
-      "tier": 2,
+      "id": "1-2",
+      "displayId": "1-2",
+      "tier": 1,
       "boss": false,
       "links": [
-        "2-2",
-        "3-1",
-        "1-3"
+        "4-1",
+        "1-1",
+        "3-4",
+        "4-3"
       ],
-      "duration": 38,
-      "difficulty": 3,
-      "reward": "coin",
-      "coins": 78,
-      "curveTarget": 113,
+      "duration": 30,
+      "difficulty": 1,
+      "reward": "skill",
+      "coins": 48,
+      "curveTarget": 104,
       "curveBand": {
         "min": 100,
         "max": 200
@@ -2089,23 +1776,23 @@
       "attempts": 0,
       "phase": "BUILD",
       "settings": {
-        "displayId": "1-4",
-        "seed": 31718,
-        "duration": 38,
+        "displayId": "1-2",
+        "seed": 7961,
+        "duration": 30,
         "difficulty": 3,
         "regionBoss": false,
-        "pattern": "corridor",
-        "terrain": "asphalt",
-        "routeStyle": "intercept",
+        "pattern": "pincer",
+        "terrain": "dirt",
+        "routeStyle": "depth-shift",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4,
+          "fireTempo": 1.2,
+          "waveIntensity": 1.1
         },
         "progression": {
           "mapSeed": 42,
@@ -2200,7 +1887,326 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [
+        {
+          "phase": "BUILD",
+          "flags": [
+            "MONSTER_STUCK"
+          ],
+          "action": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+          "attempt": 1,
+          "detail": {
+            "simpleWinRate": null,
+            "layout": [],
+            "idle": "stuck",
+            "rhythm": []
+          }
+        }
+      ],
+      "concept": {
+        "title": "측면 포위",
+        "role": "branch",
+        "intent": "좌우 위협을 보면서 전후로 이동",
+        "graphDepth": 1
+      }
+    },
+    {
+      "id": "2-2",
+      "displayId": "1-5",
+      "tier": 2,
+      "boss": false,
+      "links": [
+        "2-1",
+        "1-3",
+        "9-1",
+        "6-3"
+      ],
+      "duration": 38,
+      "difficulty": 3,
+      "reward": "skill",
+      "coins": 78,
+      "curveTarget": 117,
+      "curveBand": {
+        "min": 100,
+        "max": 200
+      },
+      "attempts": 0,
+      "phase": "BUILD",
+      "settings": {
+        "displayId": "1-5",
+        "seed": 31718,
+        "duration": 38,
+        "difficulty": 4,
+        "regionBoss": false,
+        "pattern": "ambush",
+        "terrain": "brick",
+        "routeStyle": "intercept",
+        "attempt": 0,
+        "turretCount": 3,
+        "tuning": {
+          "density": 1.35,
+          "spacing": 16,
+          "arenaAt": 0.52,
+          "cover": 4,
+          "fireTempo": 1.18,
+          "waveIntensity": 1.15
+        },
+        "progression": {
+          "mapSeed": 42,
+          "shopSeed": 42,
+          "purchases": [],
+          "policy": {
+            "schema": 1,
+            "priceGrowth": 0.55,
+            "weaponLevelCap": 20,
+            "weaponStats": {
+              "pistol": {
+                "damage": 24,
+                "delay": 0.27,
+                "count": 1,
+                "spread": 0.12,
+                "damageGrowth": 0.28
+              },
+              "shotgun": {
+                "damage": 10,
+                "delay": 0.8,
+                "count": 4,
+                "spread": 0.22,
+                "damageGrowth": 0.28
+              },
+              "rifle": {
+                "damage": 9,
+                "delay": 0.19,
+                "count": 1,
+                "spread": 0.08,
+                "damageGrowth": 0.28
+              }
+            },
+            "skillStats": {
+              "power": 0.15,
+              "rapid": 0.17,
+              "speed": 0.08,
+              "health": 20,
+              "armor": 0.16,
+              "multi": 1,
+              "regen": 0.5,
+              "crit": 0.08
+            },
+            "weaponPrices": {
+              "pistol": 35,
+              "shotgun": 70,
+              "rifle": 80
+            },
+            "skillPrices": {
+              "power": 30,
+              "rapid": 35,
+              "speed": 25,
+              "health": 30,
+              "armor": 35,
+              "multi": 55,
+              "regen": 45,
+              "crit": 40
+            },
+            "stage": {
+              "base": 18,
+              "perDepth": 5,
+              "perTier": 25,
+              "bossMultiplier": 1.45,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              },
+              "failedKillPercent": 100
+            },
+            "endless": {
+              "checkpointMeters": 100,
+              "revisitPercent": 5,
+              "newPercent": 100,
+              "checkpointBonus": 100,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              }
+            }
+          }
+        }
+      },
+      "draft": null,
+      "local": null,
+      "growth": null,
+      "strict": null,
+      "lastFlags": [],
+      "history": [
+        {
+          "phase": "BUILD",
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "action": "INCREASE_TIMED_PRESSURE",
+          "attempt": 1,
+          "detail": {
+            "simpleWinRate": null,
+            "layout": [],
+            "idle": "won",
+            "rhythm": []
+          }
+        }
+      ],
+      "concept": {
+        "title": "갈림길 매복",
+        "role": "learning",
+        "intent": "방향이 바뀌는 증원 대응",
+        "graphDepth": 2
+      }
+    },
+    {
+      "id": "2-1",
+      "displayId": "1-4",
+      "tier": 2,
+      "boss": false,
+      "links": [
+        "2-2",
+        "3-1",
+        "1-3"
+      ],
+      "duration": 38,
+      "difficulty": 3,
+      "reward": "coin",
+      "coins": 78,
+      "curveTarget": 113,
+      "curveBand": {
+        "min": 100,
+        "max": 200
+      },
+      "attempts": 0,
+      "phase": "BUILD",
+      "settings": {
+        "displayId": "1-4",
+        "seed": 23799,
+        "duration": 38,
+        "difficulty": 4,
+        "regionBoss": false,
+        "pattern": "crossfire",
+        "terrain": "asphalt",
+        "routeStyle": "three-lane",
+        "attempt": 0,
+        "turretCount": 3,
+        "tuning": {
+          "density": 1.22,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4.5,
+          "fireTempo": 1.05,
+          "waveIntensity": 1.1
+        },
+        "progression": {
+          "mapSeed": 42,
+          "shopSeed": 42,
+          "purchases": [],
+          "policy": {
+            "schema": 1,
+            "priceGrowth": 0.55,
+            "weaponLevelCap": 20,
+            "weaponStats": {
+              "pistol": {
+                "damage": 24,
+                "delay": 0.27,
+                "count": 1,
+                "spread": 0.12,
+                "damageGrowth": 0.28
+              },
+              "shotgun": {
+                "damage": 10,
+                "delay": 0.8,
+                "count": 4,
+                "spread": 0.22,
+                "damageGrowth": 0.28
+              },
+              "rifle": {
+                "damage": 9,
+                "delay": 0.19,
+                "count": 1,
+                "spread": 0.08,
+                "damageGrowth": 0.28
+              }
+            },
+            "skillStats": {
+              "power": 0.15,
+              "rapid": 0.17,
+              "speed": 0.08,
+              "health": 20,
+              "armor": 0.16,
+              "multi": 1,
+              "regen": 0.5,
+              "crit": 0.08
+            },
+            "weaponPrices": {
+              "pistol": 35,
+              "shotgun": 70,
+              "rifle": 80
+            },
+            "skillPrices": {
+              "power": 30,
+              "rapid": 35,
+              "speed": 25,
+              "health": 30,
+              "armor": 35,
+              "multi": 55,
+              "regen": 45,
+              "crit": 40
+            },
+            "stage": {
+              "base": 18,
+              "perDepth": 5,
+              "perTier": 25,
+              "bossMultiplier": 1.45,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              },
+              "failedKillPercent": 100
+            },
+            "endless": {
+              "checkpointMeters": 100,
+              "revisitPercent": 5,
+              "newPercent": 100,
+              "checkpointBonus": 100,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              }
+            }
+          }
+        }
+      },
+      "draft": null,
+      "local": null,
+      "growth": null,
+      "strict": null,
+      "lastFlags": [],
+      "history": [],
+      "concept": {
+        "title": "교차 도로",
+        "role": "learning",
+        "intent": "포탑과 추격군 사이의 안전한 통로",
+        "graphDepth": 2
+      }
     },
     {
       "id": "4-1",
@@ -2226,22 +2232,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-9",
-        "seed": 39637,
+        "seed": 63394,
         "duration": 38,
-        "difficulty": 3,
+        "difficulty": 4,
         "regionBoss": false,
         "pattern": "rear",
-        "terrain": "brick",
+        "terrain": "dirt",
         "routeStyle": "depth-shift",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 16,
+          "arenaAt": 0.54,
+          "cover": 3.5,
+          "fireTempo": 1.18,
+          "waveIntensity": 1.05
         },
         "progression": {
           "mapSeed": 42,
@@ -2336,7 +2342,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "후퇴 유도",
+        "role": "learning",
+        "intent": "후방과 측면 위협 분리",
+        "graphDepth": 2
+      }
     },
     {
       "id": "3-4",
@@ -2363,22 +2375,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-8",
-        "seed": 47556,
+        "seed": 55475,
         "duration": 38,
-        "difficulty": 3,
+        "difficulty": 4,
         "regionBoss": false,
-        "pattern": "crossfire",
-        "terrain": "dirt",
-        "routeStyle": "three-lane",
+        "pattern": "pincer",
+        "terrain": "grass",
+        "routeStyle": "diagonal",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4,
+          "fireTempo": 1.2,
+          "waveIntensity": 1.1
         },
         "progression": {
           "mapSeed": 42,
@@ -2473,7 +2485,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "양쪽 협공",
+        "role": "learning",
+        "intent": "서로 다른 방향의 증원 대응",
+        "graphDepth": 2
+      }
     },
     {
       "id": "4-3",
@@ -2500,22 +2518,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-10",
-        "seed": 55475,
+        "seed": 71313,
         "duration": 30,
-        "difficulty": 3,
+        "difficulty": 5,
         "regionBoss": false,
-        "pattern": "mixed",
-        "terrain": "stone",
-        "routeStyle": "diagonal",
+        "pattern": "crossfire",
+        "terrain": "brick",
+        "routeStyle": "intercept",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.22,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4.5,
+          "fireTempo": 1.05,
+          "waveIntensity": 1.1
         },
         "progression": {
           "mapSeed": 42,
@@ -2610,7 +2628,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "교차 사격장",
+        "role": "learning",
+        "intent": "탄막 사이의 이동 타이밍",
+        "graphDepth": 2
+      }
     },
     {
       "id": "3-3",
@@ -2637,22 +2661,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-7",
-        "seed": 63394,
+        "seed": 47556,
         "duration": 38,
-        "difficulty": 3,
+        "difficulty": 4,
         "regionBoss": false,
-        "pattern": "pincer",
-        "terrain": "grass",
-        "routeStyle": "intercept",
+        "pattern": "gauntlet",
+        "terrain": "asphalt",
+        "routeStyle": "three-lane",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
           "density": 1.4,
           "spacing": 12,
           "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "cover": 3.5,
+          "fireTempo": 1.15,
+          "waveIntensity": 1.2
         },
         "progression": {
           "mapSeed": 42,
@@ -2747,7 +2771,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "무기 보급로",
+        "role": "learning",
+        "intent": "연속 추격 압박과 무기 성장 체감",
+        "graphDepth": 2
+      }
     },
     {
       "id": "9-1",
@@ -2771,22 +2801,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-21",
-        "seed": 71313,
+        "seed": 158422,
         "duration": 52,
-        "difficulty": 4,
+        "difficulty": 6,
         "regionBoss": false,
-        "pattern": "gauntlet",
-        "terrain": "asphalt",
-        "routeStyle": "depth-shift",
+        "pattern": "crossfire",
+        "terrain": "stone",
+        "routeStyle": "diagonal",
         "attempt": 0,
-        "turretCount": 3,
+        "turretCount": 4,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.22,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4.75,
+          "fireTempo": 1.05,
+          "waveIntensity": 1.2200000000000002
         },
         "progression": {
           "mapSeed": 42,
@@ -2881,7 +2911,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "외곽 방어선",
+        "role": "elite",
+        "intent": "강한 전방 화력과 측면 추격",
+        "graphDepth": 3
+      }
     },
     {
       "id": "6-3",
@@ -2906,22 +2942,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-14",
-        "seed": 79232,
+        "seed": 102989,
         "duration": 46,
-        "difficulty": 3,
+        "difficulty": 5,
         "regionBoss": false,
-        "pattern": "ambush",
-        "terrain": "brick",
-        "routeStyle": "three-lane",
+        "pattern": "mixed",
+        "terrain": "asphalt",
+        "routeStyle": "depth-shift",
         "attempt": 0,
-        "turretCount": 3,
+        "turretCount": 4,
         "tuning": {
           "density": 1.4,
           "spacing": 12,
           "arenaAt": 0.58,
+          "cover": 4.25,
           "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "waveIntensity": 1.17
         },
         "progression": {
           "mapSeed": 42,
@@ -3016,7 +3052,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "복합 방어선",
+        "role": "elite",
+        "intent": "포탑·대형·잡몹 동시 대응",
+        "graphDepth": 3
+      }
     },
     {
       "id": "3-1",
@@ -3041,22 +3083,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-6",
-        "seed": 87151,
+        "seed": 39637,
         "duration": 30,
-        "difficulty": 3,
+        "difficulty": 4,
         "regionBoss": false,
         "pattern": "corridor",
-        "terrain": "dirt",
-        "routeStyle": "diagonal",
+        "terrain": "stone",
+        "routeStyle": "depth-shift",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.24,
+          "spacing": 16,
+          "arenaAt": 0.6,
+          "cover": 4.5,
+          "fireTempo": 1.24,
+          "waveIntensity": 1
         },
         "progression": {
           "mapSeed": 42,
@@ -3151,7 +3193,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "좁은 골목",
+        "role": "learning",
+        "intent": "엄폐물 사이 거리 조절",
+        "graphDepth": 3
+      }
     },
     {
       "id": "7-3",
@@ -3177,22 +3225,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-17",
-        "seed": 95070,
+        "seed": 126746,
         "duration": 30,
-        "difficulty": 4,
+        "difficulty": 6,
         "regionBoss": false,
-        "pattern": "rear",
-        "terrain": "stone",
+        "pattern": "pincer",
+        "terrain": "brick",
         "routeStyle": "intercept",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4,
+          "fireTempo": 1.2,
+          "waveIntensity": 1.1
         },
         "progression": {
           "mapSeed": 42,
@@ -3287,7 +3335,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "측면 돌파",
+        "role": "development",
+        "intent": "분산 포위의 빈틈 선택",
+        "graphDepth": 3
+      }
     },
     {
       "id": "8-3",
@@ -3311,22 +3365,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-19",
-        "seed": 102989,
+        "seed": 142584,
         "duration": 42,
-        "difficulty": 4,
+        "difficulty": 6,
         "regionBoss": false,
-        "pattern": "crossfire",
+        "pattern": "gauntlet",
         "terrain": "grass",
-        "routeStyle": "depth-shift",
+        "routeStyle": "diagonal",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
           "density": 1.4,
           "spacing": 12,
           "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "cover": 3.5,
+          "fireTempo": 1.15,
+          "waveIntensity": 1.2
         },
         "progression": {
           "mapSeed": 42,
@@ -3421,7 +3475,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "빠른 증원",
+        "role": "detour",
+        "intent": "추격군 속도와 이동 타이밍 대응",
+        "graphDepth": 3
+      }
     },
     {
       "id": "5-3",
@@ -3446,22 +3506,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-12",
-        "seed": 110908,
+        "seed": 87151,
         "duration": 38,
-        "difficulty": 3,
+        "difficulty": 5,
         "regionBoss": false,
-        "pattern": "mixed",
-        "terrain": "asphalt",
+        "pattern": "corridor",
+        "terrain": "brick",
         "routeStyle": "three-lane",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.24,
+          "spacing": 16,
+          "arenaAt": 0.6,
+          "cover": 4.5,
+          "fireTempo": 1.24,
+          "waveIntensity": 1
         },
         "progression": {
           "mapSeed": 42,
@@ -3556,7 +3616,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "장애물 돌파",
+        "role": "development",
+        "intent": "엄폐와 우회 동선 선택",
+        "graphDepth": 3
+      }
     },
     {
       "id": "7-0",
@@ -3581,22 +3647,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-15",
-        "seed": 118827,
+        "seed": 110908,
         "duration": 30,
-        "difficulty": 3,
+        "difficulty": 5,
         "regionBoss": false,
-        "pattern": "pincer",
-        "terrain": "brick",
+        "pattern": "corridor",
+        "terrain": "grass",
         "routeStyle": "diagonal",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.24,
+          "spacing": 16,
+          "arenaAt": 0.6,
+          "cover": 4.5,
+          "fireTempo": 1.24,
+          "waveIntensity": 1
         },
         "progression": {
           "mapSeed": 42,
@@ -3691,7 +3757,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "우회로",
+        "role": "development",
+        "intent": "상대적으로 짧은 휴식성 전투",
+        "graphDepth": 3
+      }
     },
     {
       "id": "7-4",
@@ -3716,22 +3788,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-18",
-        "seed": 126746,
+        "seed": 134665,
         "duration": 37,
-        "difficulty": 4,
+        "difficulty": 6,
         "regionBoss": false,
-        "pattern": "gauntlet",
+        "pattern": "crossfire",
         "terrain": "dirt",
-        "routeStyle": "intercept",
+        "routeStyle": "depth-shift",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.22,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4.5,
+          "fireTempo": 1.05,
+          "waveIntensity": 1.1
         },
         "progression": {
           "mapSeed": 42,
@@ -3826,7 +3898,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "다중 화력",
+        "role": "development",
+        "intent": "탄막과 잡몹의 교대 압박",
+        "graphDepth": 3
+      }
     },
     {
       "id": "9-2",
@@ -3850,22 +3928,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-22",
-        "seed": 134665,
+        "seed": 166341,
         "duration": 57,
-        "difficulty": 5,
+        "difficulty": 7,
         "regionBoss": false,
-        "pattern": "ambush",
-        "terrain": "stone",
-        "routeStyle": "depth-shift",
+        "pattern": "pincer",
+        "terrain": "dirt",
+        "routeStyle": "three-lane",
         "attempt": 0,
-        "turretCount": 3,
+        "turretCount": 4,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 14,
+          "arenaAt": 0.56,
+          "cover": 4.25,
+          "fireTempo": 1.2,
+          "waveIntensity": 1.2200000000000002
         },
         "progression": {
           "mapSeed": 42,
@@ -3960,7 +4038,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "집중 포위",
+        "role": "elite",
+        "intent": "넓은 포위에서 탈출과 재진입",
+        "graphDepth": 4
+      }
     },
     {
       "id": "8-4",
@@ -3984,22 +4068,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-20",
-        "seed": 142584,
+        "seed": 150503,
         "duration": 47,
-        "difficulty": 4,
+        "difficulty": 6,
         "regionBoss": false,
-        "pattern": "corridor",
-        "terrain": "grass",
+        "pattern": "ambush",
+        "terrain": "asphalt",
         "routeStyle": "three-lane",
         "attempt": 0,
-        "turretCount": 3,
+        "turretCount": 4,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 16,
+          "arenaAt": 0.52,
+          "cover": 4.25,
+          "fireTempo": 1.18,
+          "waveIntensity": 1.27
         },
         "progression": {
           "mapSeed": 42,
@@ -4094,7 +4178,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "강화 매복",
+        "role": "elite",
+        "intent": "위험 방향의 지속적 전환",
+        "graphDepth": 4
+      }
     },
     {
       "id": "7-2",
@@ -4118,22 +4208,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-16",
-        "seed": 150503,
+        "seed": 118827,
         "duration": 30,
-        "difficulty": 4,
+        "difficulty": 6,
         "regionBoss": false,
         "pattern": "rear",
-        "terrain": "asphalt",
-        "routeStyle": "diagonal",
+        "terrain": "stone",
+        "routeStyle": "three-lane",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 16,
+          "arenaAt": 0.54,
+          "cover": 3.5,
+          "fireTempo": 1.18,
+          "waveIntensity": 1.05
         },
         "progression": {
           "mapSeed": 42,
@@ -4228,7 +4318,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "후방 봉쇄",
+        "role": "detour",
+        "intent": "뒤쪽 접근과 대형 탄막의 교차",
+        "graphDepth": 4
+      }
     },
     {
       "id": "6-0",
@@ -4252,12 +4348,12 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-13",
-        "seed": 158422,
+        "seed": 95070,
         "duration": 38,
-        "difficulty": 3,
+        "difficulty": 5,
         "regionBoss": false,
-        "pattern": "crossfire",
-        "terrain": "brick",
+        "pattern": "gauntlet",
+        "terrain": "dirt",
         "routeStyle": "intercept",
         "attempt": 0,
         "turretCount": 3,
@@ -4265,9 +4361,9 @@
           "density": 1.4,
           "spacing": 12,
           "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "cover": 3.5,
+          "fireTempo": 1.15,
+          "waveIntensity": 1.2
         },
         "progression": {
           "mapSeed": 42,
@@ -4362,7 +4458,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "연속 증원",
+        "role": "detour",
+        "intent": "다음 웨이브 대비와 위치 전환",
+        "graphDepth": 5
+      }
     },
     {
       "id": "9-3",
@@ -4386,22 +4488,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-23",
-        "seed": 166341,
+        "seed": 174260,
         "duration": 60,
-        "difficulty": 5,
+        "difficulty": 7,
         "regionBoss": false,
         "pattern": "mixed",
-        "terrain": "dirt",
+        "terrain": "brick",
         "routeStyle": "depth-shift",
         "attempt": 0,
-        "turretCount": 3,
+        "turretCount": 4,
         "tuning": {
           "density": 1.4,
           "spacing": 12,
           "arenaAt": 0.58,
+          "cover": 4.25,
           "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "waveIntensity": 1.17
         },
         "progression": {
           "mapSeed": 42,
@@ -4496,7 +4598,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "최종 난전",
+        "role": "elite",
+        "intent": "누적된 복합 전투 숙련 검증",
+        "graphDepth": 5
+      }
     },
     {
       "id": "5-1",
@@ -4520,22 +4628,22 @@
       "phase": "BUILD",
       "settings": {
         "displayId": "1-11",
-        "seed": 174260,
+        "seed": 79232,
         "duration": 38,
-        "difficulty": 3,
+        "difficulty": 5,
         "regionBoss": false,
-        "pattern": "pincer",
+        "pattern": "ambush",
         "terrain": "stone",
-        "routeStyle": "three-lane",
+        "routeStyle": "diagonal",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
-          "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "density": 1.35,
+          "spacing": 16,
+          "arenaAt": 0.52,
+          "cover": 4,
+          "fireTempo": 1.18,
+          "waveIntensity": 1.15
         },
         "progression": {
           "mapSeed": 42,
@@ -4630,7 +4738,13 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "매복 지대",
+        "role": "detour",
+        "intent": "압박과 해소 반복",
+        "graphDepth": 6
+      }
     },
     {
       "id": "10-2",
@@ -4657,20 +4771,20 @@
         "displayId": "1-24",
         "seed": 182179,
         "duration": 40,
-        "difficulty": 5,
+        "difficulty": 7,
         "regionBoss": true,
         "pattern": "boss",
-        "terrain": "grass",
-        "routeStyle": "diagonal",
+        "terrain": "stone",
+        "routeStyle": "intercept",
         "attempt": 0,
         "turretCount": 3,
         "tuning": {
-          "density": 1.4,
-          "spacing": 12,
+          "density": 1.3,
+          "spacing": 14,
           "arenaAt": 0.58,
-          "fireTempo": 1.12,
-          "waveIntensity": 1.05,
-          "cover": 4
+          "cover": 4.5,
+          "fireTempo": 1.15,
+          "waveIntensity": 1.05
         },
         "progression": {
           "mapSeed": 42,
@@ -4765,11 +4879,2936 @@
       "growth": null,
       "strict": null,
       "lastFlags": [],
-      "history": []
+      "history": [],
+      "concept": {
+        "title": "지역 보스",
+        "role": "checkpoint",
+        "intent": "갤러그식 보스와 추격 증원·엄폐를 함께 공략",
+        "graphDepth": 1
+      }
     }
   ],
   "blocker": null,
   "previous": [],
   "older": [],
-  "curve": null
+  "curve": null,
+  "blueprint": {
+    "revision": 518,
+    "region": 1,
+    "mapSeed": 42,
+    "entry": "1-1",
+    "concept": "폐허 외곽: 이동·포위·엄폐·탄막을 단계적으로 결합",
+    "mixTarget": {
+      "pursuit": 70,
+      "galaga": 30
+    },
+    "entries": [
+      {
+        "id": "1-1",
+        "displayId": "1-1",
+        "title": "첫 진입",
+        "role": "intro",
+        "intent": "기본 이동·자동 사격과 대형 탄막 소개",
+        "graphDepth": 0,
+        "links": [
+          "1-3",
+          "1-2",
+          "10-2"
+        ],
+        "target": 100,
+        "settings": {
+          "displayId": "1-1",
+          "seed": 42,
+          "duration": 30,
+          "difficulty": 3,
+          "regionBoss": false,
+          "pattern": "mixed",
+          "terrain": "stone",
+          "routeStyle": "intercept",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.4,
+            "spacing": 12,
+            "arenaAt": 0.58,
+            "cover": 4,
+            "fireTempo": 1.12,
+            "waveIntensity": 1.05
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "1-2",
+        "displayId": "1-2",
+        "title": "측면 포위",
+        "role": "branch",
+        "intent": "좌우 위협을 보면서 전후로 이동",
+        "graphDepth": 1,
+        "links": [
+          "4-1",
+          "1-1",
+          "3-4",
+          "4-3"
+        ],
+        "target": 104,
+        "settings": {
+          "displayId": "1-2",
+          "seed": 7961,
+          "duration": 30,
+          "difficulty": 3,
+          "regionBoss": false,
+          "pattern": "pincer",
+          "terrain": "dirt",
+          "routeStyle": "depth-shift",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4,
+            "fireTempo": 1.2,
+            "waveIntensity": 1.1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "1-3",
+        "displayId": "1-3",
+        "title": "후방 습격",
+        "role": "branch",
+        "intent": "후방 추격군을 피하며 공간 확보",
+        "graphDepth": 1,
+        "links": [
+          "1-1",
+          "2-2",
+          "2-1"
+        ],
+        "target": 109,
+        "settings": {
+          "displayId": "1-3",
+          "seed": 15880,
+          "duration": 30,
+          "difficulty": 3,
+          "regionBoss": false,
+          "pattern": "rear",
+          "terrain": "grass",
+          "routeStyle": "diagonal",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 16,
+            "arenaAt": 0.54,
+            "cover": 3.5,
+            "fireTempo": 1.18,
+            "waveIntensity": 1.05
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "2-1",
+        "displayId": "1-4",
+        "title": "교차 도로",
+        "role": "learning",
+        "intent": "포탑과 추격군 사이의 안전한 통로",
+        "graphDepth": 2,
+        "links": [
+          "2-2",
+          "3-1",
+          "1-3"
+        ],
+        "target": 113,
+        "settings": {
+          "displayId": "1-4",
+          "seed": 23799,
+          "duration": 38,
+          "difficulty": 4,
+          "regionBoss": false,
+          "pattern": "crossfire",
+          "terrain": "asphalt",
+          "routeStyle": "three-lane",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.22,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4.5,
+            "fireTempo": 1.05,
+            "waveIntensity": 1.1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "2-2",
+        "displayId": "1-5",
+        "title": "갈림길 매복",
+        "role": "learning",
+        "intent": "방향이 바뀌는 증원 대응",
+        "graphDepth": 2,
+        "links": [
+          "2-1",
+          "1-3",
+          "9-1",
+          "6-3"
+        ],
+        "target": 117,
+        "settings": {
+          "displayId": "1-5",
+          "seed": 31718,
+          "duration": 38,
+          "difficulty": 4,
+          "regionBoss": false,
+          "pattern": "ambush",
+          "terrain": "brick",
+          "routeStyle": "intercept",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 16,
+            "arenaAt": 0.52,
+            "cover": 4,
+            "fireTempo": 1.18,
+            "waveIntensity": 1.15
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "3-1",
+        "displayId": "1-6",
+        "title": "좁은 골목",
+        "role": "learning",
+        "intent": "엄폐물 사이 거리 조절",
+        "graphDepth": 3,
+        "links": [
+          "2-1",
+          "8-4",
+          "4-1"
+        ],
+        "target": 122,
+        "settings": {
+          "displayId": "1-6",
+          "seed": 39637,
+          "duration": 30,
+          "difficulty": 4,
+          "regionBoss": false,
+          "pattern": "corridor",
+          "terrain": "stone",
+          "routeStyle": "depth-shift",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.24,
+            "spacing": 16,
+            "arenaAt": 0.6,
+            "cover": 4.5,
+            "fireTempo": 1.24,
+            "waveIntensity": 1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "3-3",
+        "displayId": "1-7",
+        "title": "무기 보급로",
+        "role": "learning",
+        "intent": "연속 추격 압박과 무기 성장 체감",
+        "graphDepth": 2,
+        "links": [
+          "5-3",
+          "7-0",
+          "7-4",
+          "10-2",
+          "4-3"
+        ],
+        "target": 126,
+        "settings": {
+          "displayId": "1-7",
+          "seed": 47556,
+          "duration": 38,
+          "difficulty": 4,
+          "regionBoss": false,
+          "pattern": "gauntlet",
+          "terrain": "asphalt",
+          "routeStyle": "three-lane",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.4,
+            "spacing": 12,
+            "arenaAt": 0.58,
+            "cover": 3.5,
+            "fireTempo": 1.15,
+            "waveIntensity": 1.2
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "3-4",
+        "displayId": "1-8",
+        "title": "양쪽 협공",
+        "role": "learning",
+        "intent": "서로 다른 방향의 증원 대응",
+        "graphDepth": 2,
+        "links": [
+          "1-2",
+          "8-3",
+          "4-3",
+          "7-3",
+          "4-1"
+        ],
+        "target": 130,
+        "settings": {
+          "displayId": "1-8",
+          "seed": 55475,
+          "duration": 38,
+          "difficulty": 4,
+          "regionBoss": false,
+          "pattern": "pincer",
+          "terrain": "grass",
+          "routeStyle": "diagonal",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4,
+            "fireTempo": 1.2,
+            "waveIntensity": 1.1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "4-1",
+        "displayId": "1-9",
+        "title": "후퇴 유도",
+        "role": "learning",
+        "intent": "후방과 측면 위협 분리",
+        "graphDepth": 2,
+        "links": [
+          "1-2",
+          "3-1",
+          "7-3",
+          "3-4"
+        ],
+        "target": 135,
+        "settings": {
+          "displayId": "1-9",
+          "seed": 63394,
+          "duration": 38,
+          "difficulty": 4,
+          "regionBoss": false,
+          "pattern": "rear",
+          "terrain": "dirt",
+          "routeStyle": "depth-shift",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 16,
+            "arenaAt": 0.54,
+            "cover": 3.5,
+            "fireTempo": 1.18,
+            "waveIntensity": 1.05
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "4-3",
+        "displayId": "1-10",
+        "title": "교차 사격장",
+        "role": "learning",
+        "intent": "탄막 사이의 이동 타이밍",
+        "graphDepth": 2,
+        "links": [
+          "5-3",
+          "1-2",
+          "10-2",
+          "3-3",
+          "3-4"
+        ],
+        "target": 139,
+        "settings": {
+          "displayId": "1-10",
+          "seed": 71313,
+          "duration": 30,
+          "difficulty": 5,
+          "regionBoss": false,
+          "pattern": "crossfire",
+          "terrain": "brick",
+          "routeStyle": "intercept",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.22,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4.5,
+            "fireTempo": 1.05,
+            "waveIntensity": 1.1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "5-1",
+        "displayId": "1-11",
+        "title": "매복 지대",
+        "role": "detour",
+        "intent": "압박과 해소 반복",
+        "graphDepth": 6,
+        "links": [
+          "6-0",
+          "9-3"
+        ],
+        "target": 143,
+        "settings": {
+          "displayId": "1-11",
+          "seed": 79232,
+          "duration": 38,
+          "difficulty": 5,
+          "regionBoss": false,
+          "pattern": "ambush",
+          "terrain": "stone",
+          "routeStyle": "diagonal",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 16,
+            "arenaAt": 0.52,
+            "cover": 4,
+            "fireTempo": 1.18,
+            "waveIntensity": 1.15
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "5-3",
+        "displayId": "1-12",
+        "title": "장애물 돌파",
+        "role": "development",
+        "intent": "엄폐와 우회 동선 선택",
+        "graphDepth": 3,
+        "links": [
+          "4-3",
+          "3-3",
+          "7-4"
+        ],
+        "target": 148,
+        "settings": {
+          "displayId": "1-12",
+          "seed": 87151,
+          "duration": 38,
+          "difficulty": 5,
+          "regionBoss": false,
+          "pattern": "corridor",
+          "terrain": "brick",
+          "routeStyle": "three-lane",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.24,
+            "spacing": 16,
+            "arenaAt": 0.6,
+            "cover": 4.5,
+            "fireTempo": 1.24,
+            "waveIntensity": 1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "6-0",
+        "displayId": "1-13",
+        "title": "연속 증원",
+        "role": "detour",
+        "intent": "다음 웨이브 대비와 위치 전환",
+        "graphDepth": 5,
+        "links": [
+          "5-1",
+          "9-2"
+        ],
+        "target": 152,
+        "settings": {
+          "displayId": "1-13",
+          "seed": 95070,
+          "duration": 38,
+          "difficulty": 5,
+          "regionBoss": false,
+          "pattern": "gauntlet",
+          "terrain": "dirt",
+          "routeStyle": "intercept",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.4,
+            "spacing": 12,
+            "arenaAt": 0.58,
+            "cover": 3.5,
+            "fireTempo": 1.15,
+            "waveIntensity": 1.2
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "6-3",
+        "displayId": "1-14",
+        "title": "복합 방어선",
+        "role": "elite",
+        "intent": "포탑·대형·잡몹 동시 대응",
+        "graphDepth": 3,
+        "links": [
+          "9-2",
+          "2-2",
+          "9-1"
+        ],
+        "target": 157,
+        "settings": {
+          "displayId": "1-14",
+          "seed": 102989,
+          "duration": 46,
+          "difficulty": 5,
+          "regionBoss": false,
+          "pattern": "mixed",
+          "terrain": "asphalt",
+          "routeStyle": "depth-shift",
+          "attempt": 0,
+          "turretCount": 4,
+          "tuning": {
+            "density": 1.4,
+            "spacing": 12,
+            "arenaAt": 0.58,
+            "cover": 4.25,
+            "fireTempo": 1.12,
+            "waveIntensity": 1.17
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "7-0",
+        "displayId": "1-15",
+        "title": "우회로",
+        "role": "development",
+        "intent": "상대적으로 짧은 휴식성 전투",
+        "graphDepth": 3,
+        "links": [
+          "3-3",
+          "7-2",
+          "7-4"
+        ],
+        "target": 161,
+        "settings": {
+          "displayId": "1-15",
+          "seed": 110908,
+          "duration": 30,
+          "difficulty": 5,
+          "regionBoss": false,
+          "pattern": "corridor",
+          "terrain": "grass",
+          "routeStyle": "diagonal",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.24,
+            "spacing": 16,
+            "arenaAt": 0.6,
+            "cover": 4.5,
+            "fireTempo": 1.24,
+            "waveIntensity": 1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "7-2",
+        "displayId": "1-16",
+        "title": "후방 봉쇄",
+        "role": "detour",
+        "intent": "뒤쪽 접근과 대형 탄막의 교차",
+        "graphDepth": 4,
+        "links": [
+          "9-3",
+          "7-0"
+        ],
+        "target": 165,
+        "settings": {
+          "displayId": "1-16",
+          "seed": 118827,
+          "duration": 30,
+          "difficulty": 6,
+          "regionBoss": false,
+          "pattern": "rear",
+          "terrain": "stone",
+          "routeStyle": "three-lane",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 16,
+            "arenaAt": 0.54,
+            "cover": 3.5,
+            "fireTempo": 1.18,
+            "waveIntensity": 1.05
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "7-3",
+        "displayId": "1-17",
+        "title": "측면 돌파",
+        "role": "development",
+        "intent": "분산 포위의 빈틈 선택",
+        "graphDepth": 3,
+        "links": [
+          "8-3",
+          "4-1",
+          "3-4",
+          "8-4"
+        ],
+        "target": 170,
+        "settings": {
+          "displayId": "1-17",
+          "seed": 126746,
+          "duration": 30,
+          "difficulty": 6,
+          "regionBoss": false,
+          "pattern": "pincer",
+          "terrain": "brick",
+          "routeStyle": "intercept",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4,
+            "fireTempo": 1.2,
+            "waveIntensity": 1.1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "7-4",
+        "displayId": "1-18",
+        "title": "다중 화력",
+        "role": "development",
+        "intent": "탄막과 잡몹의 교대 압박",
+        "graphDepth": 3,
+        "links": [
+          "3-3",
+          "7-0",
+          "5-3"
+        ],
+        "target": 174,
+        "settings": {
+          "displayId": "1-18",
+          "seed": 134665,
+          "duration": 37,
+          "difficulty": 6,
+          "regionBoss": false,
+          "pattern": "crossfire",
+          "terrain": "dirt",
+          "routeStyle": "depth-shift",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.22,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4.5,
+            "fireTempo": 1.05,
+            "waveIntensity": 1.1
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "8-3",
+        "displayId": "1-19",
+        "title": "빠른 증원",
+        "role": "detour",
+        "intent": "추격군 속도와 이동 타이밍 대응",
+        "graphDepth": 3,
+        "links": [
+          "7-3",
+          "3-4"
+        ],
+        "target": 178,
+        "settings": {
+          "displayId": "1-19",
+          "seed": 142584,
+          "duration": 42,
+          "difficulty": 6,
+          "regionBoss": false,
+          "pattern": "gauntlet",
+          "terrain": "grass",
+          "routeStyle": "diagonal",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.4,
+            "spacing": 12,
+            "arenaAt": 0.58,
+            "cover": 3.5,
+            "fireTempo": 1.15,
+            "waveIntensity": 1.2
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "8-4",
+        "displayId": "1-20",
+        "title": "강화 매복",
+        "role": "elite",
+        "intent": "위험 방향의 지속적 전환",
+        "graphDepth": 4,
+        "links": [
+          "3-1",
+          "7-3"
+        ],
+        "target": 183,
+        "settings": {
+          "displayId": "1-20",
+          "seed": 150503,
+          "duration": 47,
+          "difficulty": 6,
+          "regionBoss": false,
+          "pattern": "ambush",
+          "terrain": "asphalt",
+          "routeStyle": "three-lane",
+          "attempt": 0,
+          "turretCount": 4,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 16,
+            "arenaAt": 0.52,
+            "cover": 4.25,
+            "fireTempo": 1.18,
+            "waveIntensity": 1.27
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "9-1",
+        "displayId": "1-21",
+        "title": "외곽 방어선",
+        "role": "elite",
+        "intent": "강한 전방 화력과 측면 추격",
+        "graphDepth": 3,
+        "links": [
+          "2-2",
+          "6-3"
+        ],
+        "target": 187,
+        "settings": {
+          "displayId": "1-21",
+          "seed": 158422,
+          "duration": 52,
+          "difficulty": 6,
+          "regionBoss": false,
+          "pattern": "crossfire",
+          "terrain": "stone",
+          "routeStyle": "diagonal",
+          "attempt": 0,
+          "turretCount": 4,
+          "tuning": {
+            "density": 1.22,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4.75,
+            "fireTempo": 1.05,
+            "waveIntensity": 1.2200000000000002
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "9-2",
+        "displayId": "1-22",
+        "title": "집중 포위",
+        "role": "elite",
+        "intent": "넓은 포위에서 탈출과 재진입",
+        "graphDepth": 4,
+        "links": [
+          "6-3",
+          "6-0"
+        ],
+        "target": 191,
+        "settings": {
+          "displayId": "1-22",
+          "seed": 166341,
+          "duration": 57,
+          "difficulty": 7,
+          "regionBoss": false,
+          "pattern": "pincer",
+          "terrain": "dirt",
+          "routeStyle": "three-lane",
+          "attempt": 0,
+          "turretCount": 4,
+          "tuning": {
+            "density": 1.35,
+            "spacing": 14,
+            "arenaAt": 0.56,
+            "cover": 4.25,
+            "fireTempo": 1.2,
+            "waveIntensity": 1.2200000000000002
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "9-3",
+        "displayId": "1-23",
+        "title": "최종 난전",
+        "role": "elite",
+        "intent": "누적된 복합 전투 숙련 검증",
+        "graphDepth": 5,
+        "links": [
+          "7-2",
+          "5-1"
+        ],
+        "target": 196,
+        "settings": {
+          "displayId": "1-23",
+          "seed": 174260,
+          "duration": 60,
+          "difficulty": 7,
+          "regionBoss": false,
+          "pattern": "mixed",
+          "terrain": "brick",
+          "routeStyle": "depth-shift",
+          "attempt": 0,
+          "turretCount": 4,
+          "tuning": {
+            "density": 1.4,
+            "spacing": 12,
+            "arenaAt": 0.58,
+            "cover": 4.25,
+            "fireTempo": 1.12,
+            "waveIntensity": 1.17
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "10-2",
+        "displayId": "1-24",
+        "title": "지역 보스",
+        "role": "checkpoint",
+        "intent": "갤러그식 보스와 추격 증원·엄폐를 함께 공략",
+        "graphDepth": 1,
+        "links": [
+          "1-1",
+          "3-3",
+          "4-3"
+        ],
+        "target": 200,
+        "settings": {
+          "displayId": "1-24",
+          "seed": 182179,
+          "duration": 40,
+          "difficulty": 7,
+          "regionBoss": true,
+          "pattern": "boss",
+          "terrain": "stone",
+          "routeStyle": "intercept",
+          "attempt": 0,
+          "turretCount": 3,
+          "tuning": {
+            "density": 1.3,
+            "spacing": 14,
+            "arenaAt": 0.58,
+            "cover": 4.5,
+            "fireTempo": 1.15,
+            "waveIntensity": 1.05
+          },
+          "progression": {
+            "mapSeed": 42,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

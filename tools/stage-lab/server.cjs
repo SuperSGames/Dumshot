@@ -16,11 +16,11 @@ const batchDir=path.join(__dirname,"region-batches");
 function batchFile(p){const region=Number(p.region??1),seed=Number(p.mapSeed??42);if(!Number.isInteger(region)||region<1||region>100||!Number.isInteger(seed)||seed<0||seed>2147483647)throw Error("invalid region/map seed");return path.join(batchDir,"region-"+region+"-seed-"+seed+".json");}
 function checkpoint(f,b){fs.mkdirSync(batchDir,{recursive:true});fs.writeFileSync(f+".tmp",JSON.stringify(b,null,2)+"\n");fs.renameSync(f+".tmp",f);}
 function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):null;
- if(p.action==="start"){if(b&&(b.schema!==3||b.productionRevision!==517)){fs.renameSync(f,f+".pre-v517-"+Date.now());b=null;}if(!b){const region=Number(p.region??1);const priorDrafts=r=>{const prior=batchFile({...p,region:r});if(!fs.existsSync(prior))throw Error("이전 지역 제작부터 완료하세요");return R.exportBundle(JSON.parse(fs.readFileSync(prior,"utf8"))).stages.map(s=>s.draft);};b=R.init({...p,policy:getPolicy(),previous:region>1?priorDrafts(region-1):[],older:region>2?priorDrafts(region-2):[]});
+ if(p.action==="start"){if(b&&(b.schema!==3||b.productionRevision!==518)){fs.renameSync(f,f+".pre-v518-"+Date.now());b=null;}if(!b){const region=Number(p.region??1);const priorDrafts=r=>{const prior=batchFile({...p,region:r});if(!fs.existsSync(prior))throw Error("이전 지역 제작부터 완료하세요");return R.exportBundle(JSON.parse(fs.readFileSync(prior,"utf8"))).stages.map(s=>s.draft);};b=R.init({...p,policy:getPolicy(),previous:region>1?priorDrafts(region-1):[],older:region>2?priorDrafts(region-2):[]});
    const saved=path.join(root,"data","stage-drafts");if(fs.existsSync(saved))for(const name of fs.readdirSync(saved).filter(x=>/^[1-9][0-9]*-[0-4]-lab-v516-candidate\.json$/.test(x)).sort()){try{const q=JSON.parse(fs.readFileSync(path.join(saved,name),"utf8"));if(q.screen?.passed&&q.draft)R.adoptCandidate(b,q.draft);}catch(e){console.warn("candidate import:",name,e.message);}}
    checkpoint(f,b);}return R.summary(b);}
  if(!b)throw Error("region batch has not been started");
- if(b.productionRevision!==517)throw Error("최신 제작 규칙으로 시작/불러오기 실행 필요");
+ if(b.productionRevision!==518)throw Error("최신 제작 규칙으로 시작/불러오기 실행 필요");
  if(p.action==="status")return R.summary(b);
  if(p.action==="step"){const r=R.step(b);checkpoint(f,b);return r;}
  if(p.action==="extend"){const r=R.extend(b,Number(p.more??100));checkpoint(f,b);return r;}
