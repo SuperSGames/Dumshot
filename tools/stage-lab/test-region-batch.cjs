@@ -9,4 +9,11 @@ let fail=true;const fake={regionPlan:()=>plan,growthCatalog:()=>({policy:{}}),po
 const runner=factory(fake);let b=runner.init({attempts:5}),invalidated=false;for(let i=0;i<30&&b.phase!=="COMPLETE";i++){runner.step(b);if(b.stages[1].lastFlags.includes("GROWTH_ANSWER_FAIL")){assert.equal(b.stages[0].growth,null);invalidated=true;}b=JSON.parse(JSON.stringify(b));}
 assert.equal(b.phase,"COMPLETE");assert.ok(invalidated);assert.equal(runner.exportBundle(b).stages.length,2);
 const blocked=runner.init({attempts:1});for(const s of blocked.stages)s.attempts=1;runner.step(blocked);assert.equal(blocked.phase,"BLOCKED");assert.throws(()=>runner.exportBundle(blocked));runner.extend(blocked,2);assert.equal(blocked.phase,"BUILD");
-console.log("region batch orchestration regression passed");
+assert.equal(repairSettings(seed,["LARGE_ENEMY_OBJECT_GAP"],1).action,"REBUILD_VISIBLE_COVER");
+assert.equal(repairSettings(seed,["CROWD_SINGLE_FILE"],1).action,"DISPERSE_CROWD");
+assert.ok(repairSettings(seed,["LIVE_LARGE_SOLO_PHASE"],1).settings.tuning.arenaAt<.58);
+const {run}=require("./produce.cjs");let region=0,phase="BUILD",steps=0,saved=[];
+const api=(endpoint,p)=>{if(p.action==="start"){region=p.region;phase="BUILD";}if(p.action==="step"){steps++;phase="COMPLETE";}if(p.action==="export")return {region};return {phase,counts:{total:1},budget:100};};
+const result=run(["--from","1","--to","2"],api,{log:()=>{},save:(name,b)=>saved.push(b.region)});
+assert.equal(result.status,"COMPLETE");assert.deepEqual(saved,[1,2]);assert.equal(steps,2);
+console.log("region batch orchestration and sequential producer regression passed");
