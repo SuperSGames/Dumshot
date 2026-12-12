@@ -368,10 +368,10 @@ function refineDraft(d,budget=36){
 }
 function growthPrecision(d,session=null){
  const b=compile(d);fail(!b.unsupported.length,"unsupported combat");fail(d.route.length>=2&&d.route.length<=40,"precision route length");
- const pack=(session??regionalGrowth()).buildStates(d),cache=new Map(),rows=pack.errors.map(e=>({...e,complete:false}));const incomplete=pack.paths.missing.length>0;
+ const growth=session??regionalGrowth(),pack=growth.buildStates(d),cache=new Map(),rows=pack.errors.map(e=>({...e,complete:false}));const incomplete=pack.paths.missing.length>0;
  for(const {state,...proof} of pack.states){try{
   const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy??C.economyPolicy);
-  if(!cache.has(k)){const q=precision.analyze(d.id,b.definition,state,{full:false});cache.set(k,{won:q.base.won,hp:q.base.minHpPercent,projectileHits:q.base.projectileHits,clearance:q.base.clearance,staticWins:q.staticTests.filter(x=>x.won).map(x=>[x.x,x.y]),essentialActions:q.essentialActions,combined:q.combined.map(x=>({trials:x.trials,wins:x.wins,minHpPercent:x.minHpPercent})),flags:q.flags,replays:q.uniqueReplays});}
+  if(!cache.has(k)){const selected=growth.answerFor(d,b.definition,state);const route=selected.route;const q=precision.analyze(d.id,{...b.definition,route},state,{full:false});cache.set(k,{routeSource:selected.source,route,won:q.base.won,hp:q.base.minHpPercent,projectileHits:q.base.projectileHits,clearance:q.base.clearance,staticWins:q.staticTests.filter(x=>x.won).map(x=>[x.x,x.y]),essentialActions:q.essentialActions,combined:q.combined.map(x=>({trials:x.trials,wins:x.wins,minHpPercent:x.minHpPercent})),flags:q.flags,replays:q.uniqueReplays});}
   rows.push({...proof,complete:!incomplete,missing:pack.paths.missing.length,...cache.get(k)});
  }catch(e){rows.push({mode:proof.mode,policy:proof.policy,error:e.message,complete:false});}}
  return {rows,uniqueBuilds:cache.size,replays:[...cache.values()].reduce((n,x)=>n+x.replays,0),flags:[...new Set([...(!rows.length||incomplete?["GROWTH_COVERAGE_INCOMPLETE"]:[]),...rows.flatMap(x=>x.error||!x.complete?["GROWTH_COVERAGE_INCOMPLETE",...(x.flags??[])]:x.flags??[])])],scope:"reachable regional candidates, real coin purchases, fixed-tick precision checks"};
