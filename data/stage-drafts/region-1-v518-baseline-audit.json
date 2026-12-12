@@ -1,0 +1,413 @@
+{
+  "region": 1,
+  "revision": 518,
+  "scope": "All 24 initial candidates, actual combat with authored baseline build, NOT growth certification",
+  "rows": [
+    {
+      "id": "1-1",
+      "displayId": "1-1",
+      "passed": true,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "won",
+      "hp": 85,
+      "flags": [],
+      "mixed": 93,
+      "coverGap": 0,
+      "kills": 71,
+      "spawns": 71
+    },
+    {
+      "id": "1-2",
+      "displayId": "1-2",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "timeout",
+      "hp": 92,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "LIVE_LARGE_SOLO_PHASE",
+        "LIVE_LARGE_COVER_GAP"
+      ],
+      "mixed": 29,
+      "coverGap": 15,
+      "kills": 70,
+      "spawns": 71
+    },
+    {
+      "id": "1-3",
+      "displayId": "1-3",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "timeout",
+      "hp": 91,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "LIVE_LARGE_SOLO_PHASE"
+      ],
+      "mixed": 37,
+      "coverGap": 0,
+      "kills": 70,
+      "spawns": 71
+    },
+    {
+      "id": "2-1",
+      "displayId": "1-4",
+      "passed": true,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "won",
+      "hp": 71,
+      "flags": [],
+      "mixed": 91,
+      "coverGap": 0,
+      "kills": 87,
+      "spawns": 87
+    },
+    {
+      "id": "2-2",
+      "displayId": "1-5",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "won",
+      "hp": 75,
+      "flags": [
+        "LIVE_LARGE_COVER_GAP"
+      ],
+      "mixed": 94,
+      "coverGap": 25,
+      "kills": 87,
+      "spawns": 87
+    },
+    {
+      "id": "3-1",
+      "displayId": "1-6",
+      "passed": false,
+      "idle": "won",
+      "idleFlags": [
+        "IDLE_CLEAR"
+      ],
+      "result": "timeout",
+      "hp": 83,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "LIVE_LARGE_SOLO_PHASE",
+        "LIVE_LARGE_COVER_GAP"
+      ],
+      "mixed": 27,
+      "coverGap": 83,
+      "kills": 61,
+      "spawns": 62
+    },
+    {
+      "id": "3-3",
+      "displayId": "1-7",
+      "passed": true,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "won",
+      "hp": 62,
+      "flags": [],
+      "mixed": 85,
+      "coverGap": 0,
+      "kills": 87,
+      "spawns": 87
+    },
+    {
+      "id": "3-4",
+      "displayId": "1-8",
+      "passed": false,
+      "idle": "won",
+      "idleFlags": [
+        "IDLE_CLEAR"
+      ],
+      "result": "won",
+      "hp": 91,
+      "flags": [],
+      "mixed": 95,
+      "coverGap": 0,
+      "kills": 87,
+      "spawns": 87
+    },
+    {
+      "id": "4-1",
+      "displayId": "1-9",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 11,
+      "kills": 84,
+      "spawns": 88
+    },
+    {
+      "id": "4-3",
+      "displayId": "1-10",
+      "passed": true,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "won",
+      "hp": 64,
+      "flags": [],
+      "mixed": 91,
+      "coverGap": 0,
+      "kills": 71,
+      "spawns": 71
+    },
+    {
+      "id": "5-1",
+      "displayId": "1-11",
+      "passed": false,
+      "idle": "won",
+      "idleFlags": [
+        "IDLE_CLEAR"
+      ],
+      "result": "won",
+      "hp": 18,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 89,
+      "coverGap": 1,
+      "kills": 88,
+      "spawns": 88
+    },
+    {
+      "id": "5-3",
+      "displayId": "1-12",
+      "passed": false,
+      "idle": "won",
+      "idleFlags": [
+        "IDLE_CLEAR"
+      ],
+      "result": "won",
+      "hp": 15,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 95,
+      "coverGap": 0,
+      "kills": 77,
+      "spawns": 77
+    },
+    {
+      "id": "6-0",
+      "displayId": "1-13",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 36,
+      "spawns": 88
+    },
+    {
+      "id": "6-3",
+      "displayId": "1-14",
+      "passed": false,
+      "idle": "stuck",
+      "idleFlags": [
+        "MONSTER_STUCK"
+      ],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 50,
+      "spawns": 105
+    },
+    {
+      "id": "7-0",
+      "displayId": "1-15",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 50,
+      "spawns": 62
+    },
+    {
+      "id": "7-2",
+      "displayId": "1-16",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 51,
+      "spawns": 71
+    },
+    {
+      "id": "7-3",
+      "displayId": "1-17",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "won",
+      "hp": 14,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 90,
+      "coverGap": 9,
+      "kills": 71,
+      "spawns": 71
+    },
+    {
+      "id": "7-4",
+      "displayId": "1-18",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "LIVE_LARGE_COVER_GAP"
+      ],
+      "mixed": 99,
+      "coverGap": 25,
+      "kills": 87,
+      "spawns": 88
+    },
+    {
+      "id": "8-3",
+      "displayId": "1-19",
+      "passed": false,
+      "idle": "stuck",
+      "idleFlags": [
+        "MONSTER_STUCK"
+      ],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 84,
+      "spawns": 98
+    },
+    {
+      "id": "8-4",
+      "displayId": "1-20",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 45,
+      "spawns": 114
+    },
+    {
+      "id": "9-1",
+      "displayId": "1-21",
+      "passed": false,
+      "idle": "stuck",
+      "idleFlags": [
+        "MONSTER_STUCK"
+      ],
+      "result": "stuck",
+      "hp": 100,
+      "flags": [
+        "MONSTER_STUCK",
+        "ALL_KILLS_PLAYTEST_FAILED"
+      ],
+      "mixed": 0,
+      "coverGap": 0,
+      "kills": 11,
+      "spawns": 120
+    },
+    {
+      "id": "9-2",
+      "displayId": "1-22",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 90,
+      "spawns": 132
+    },
+    {
+      "id": "9-3",
+      "displayId": "1-23",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 71,
+      "spawns": 138
+    },
+    {
+      "id": "10-2",
+      "displayId": "1-24",
+      "passed": false,
+      "idle": "lost",
+      "idleFlags": [],
+      "result": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "mixed": 100,
+      "coverGap": 0,
+      "kills": 57,
+      "spawns": 76
+    }
+  ]
+}
