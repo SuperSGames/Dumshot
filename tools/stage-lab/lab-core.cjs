@@ -123,7 +123,7 @@ function draftCandidate(input={}){
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
  if(typeof input.regionBoss==="boolean")d.tier=input.regionBoss?3:Math.min(2,d.tier);
  const tune=input.tuning??{},bounded=(x,a,b,f)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):f;
- d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.48,.74,.58),cover:bounded(tune.cover,3,5,4),fireTempo:bounded(tune.fireTempo,.65,1.5,1),waveIntensity:bounded(tune.waveIntensity,.8,1.45,1),turretHp:bounded(tune.turretHp,1,3,1),turretDamage:bounded(tune.turretDamage,.8,1.8,1),sustained:bounded(tune.sustained,0,1,0),turretCadence:bounded(tune.turretCadence,2.5,5,3.5),turretProjectileSpeed:bounded(tune.turretProjectileSpeed,75,130,100),sustainedDamage:bounded(tune.sustainedDamage,16,32,24)};
+ d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.48,.74,.58),cover:bounded(tune.cover,3,5,4),fireTempo:bounded(tune.fireTempo,.65,1.5,1),waveIntensity:bounded(tune.waveIntensity,.8,1.45,1),turretHp:bounded(tune.turretHp,1,3,1),turretDamage:bounded(tune.turretDamage,.8,1.8,1),sustained:bounded(tune.sustained,0,1,0),turretCadence:bounded(tune.turretCadence,2.5,5,3.5),turretProjectileSpeed:bounded(tune.turretProjectileSpeed,75,130,100),sustainedDamage:bounded(tune.sustainedDamage,16,32,24),fireLanes:bounded(tune.fireLanes,0,1,0)};
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"segments",variant:d.attempt}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
  if(bg.mode==="auto"&&bg.variant===0){const candidates=Array.from({length:5},(_,i)=>terrainQuality(d.id,d.duration,{...bg,variant:(d.attempt*6+i)%1000000})).filter(q=>q.passed).sort((a,b)=>a.score-b.score||a.variant-b.variant);fail(candidates.length>0,"background quality");d.background.variant=candidates[0].variant;}
  d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v2";d.experience=experience.policy(input.experience);
@@ -211,6 +211,16 @@ function draftCandidate(input={}){
  const crosses=(samples,col,row)=>samples.some(([t,x,y,r])=>{const top=680+row*82.8+distance(t);return x+r>col*82.8&&x-r<(col+1)*82.8&&y+r>top&&y-r<top+82.8;});
  
  // Choose safe object cells along the whole scrolling route.
+ // Preserve staggered, physically open projectile lanes. Cover is still allocated around them.
+ const fireLanes=[];
+ if(d.tuning.fireLanes>=.5)for(const turret of d.turrets){
+  let times=[];for(let tick=turret.startTick+72;tick<=Math.min(d.duration*60,turret.startTick+600);tick+=72){
+   const x=(turret.col+.5)*82.8,y=680+(turret.row+.5)*82.8+distance(tick);
+   if(y<42||y>638||Math.hypot(x-207,y-460)>turret.range||Math.abs(y-460)<85)continue;
+   times.push({tick,x,y});
+  }
+  if(times.length){const picks=[times[Math.floor(times.length*.25)],times[Math.floor(times.length*.7)]];for(const p of picks){const length=Math.hypot(207-p.x,460-p.y),travel=length/turret.speed*60;for(let k=1;k<10;k++){const f=k/10;fireLanes.push([p.tick+travel*f,p.x+(207-p.x)*f,p.y+(460-p.y)*f,6]);}}}
+ }
  const occupied=new Set(d.turrets.map(t=>t.col+","+t.row)),maxRow=Math.floor((680+distance(arenaTick)-30)/82.8),targetObjects=Math.max(8,Math.ceil(arenaTick/60*.34)+5);
  const authored=[];let px=207,py=460,ri=0;for(let tick=0;tick<=d.duration*60;tick+=6){while(ri+1<d.route.length&&d.route[ri+1][0]<=tick)ri++;const dx=d.route[ri][1]-px,dy=d.route[ri][2]-py,m=Math.hypot(dx,dy);if(m){px+=dx/m*Math.min(18,m);py+=dy/m*Math.min(18,m);}authored.push([tick,px,py]);}
  const fits=(col,row)=>{if(occupied.has(col+","+row))return false;const x=col*82.8;if(d.waves.some(w=>{if(!w.screenPattern)return false;const amp=w.motion==="stationary"?0:w.amplitude??55,vertical=w.motion==="curve"?25:0;return x+82.8>w.anchorX-amp-30&&x<w.anchorX+amp+30&&680+row*82.8+distance(w.tick)<w.anchorY+vertical+30&&680+(row+1)*82.8+distance(arenaTick)>w.anchorY-vertical-30;}))return false;const overlap=(t,a,b,r)=>{const y=680+row*82.8+distance(t);return a+r>x&&a-r<x+82.8&&b+r>y&&b-r<y+82.8;};if(authored.some(([t,a,b])=>overlap(t,a,b,d.tuning.clearance)))return false;
@@ -230,7 +240,8 @@ function draftCandidate(input={}){
    const benefit=q.seen.reduce((v,s)=>v+Math.max(0,s.need-s.count)*(s.large?2:1),0);
    const oversupply=q.seen.filter(s=>s.count>=s.need+2).length;
    const adjacent=d.obstacles.filter(o=>o.col===q.col&&Math.abs(o.row-q.row)<=1).length;
-   const score=benefit-oversupply*.8-adjacent*4+q.jitter+((q.col===0||q.col===4)?-.35:.2);
+   const occlusion=fireLanes.filter(([tick,x,y,r])=>{const top=680+q.row*82.8+distance(tick);return x+r>q.col*82.8&&x-r<(q.col+1)*82.8&&y+r>top&&y-r<top+82.8;}).length;
+   const score=benefit-oversupply*.8-adjacent*4-occlusion*5+q.jitter+((q.col===0||q.col===4)?-.35:.2);
    if(score>bestScore){bestScore=score;best=q;}
   }
   if(!best||bestScore<=0&&d.obstacles.length>=targetObjects)break;

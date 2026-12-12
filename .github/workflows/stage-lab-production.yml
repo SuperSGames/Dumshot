@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          timeout --signal=TERM --kill-after=10s 18m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 240 --maxBudget 1000 > /tmp/stage-lab-production.log 2>&1
+          timeout --signal=TERM --kill-after=10s 18m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 360 --maxBudget 1000 > /tmp/stage-lab-production.log 2>&1
           result=$?
           set -e
           echo "exit_code=$result" >> "$GITHUB_OUTPUT"
