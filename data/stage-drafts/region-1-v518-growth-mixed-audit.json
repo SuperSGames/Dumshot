@@ -1,0 +1,188 @@
+{
+  "policy": "mixed",
+  "shopSeed": 42,
+  "results": [
+    {
+      "id": "1-1",
+      "displayId": "1-1",
+      "path": [],
+      "coins": 0,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": "lost",
+      "idleReason": null,
+      "answer": "won",
+      "hp": 85,
+      "flags": [],
+      "passed": true,
+      "reward": 121,
+      "offers": [
+        "speed",
+        "power",
+        "armor"
+      ],
+      "slot": {
+        "version": 2,
+        "reels": [
+          "speed",
+          "power",
+          "armor"
+        ],
+        "kind": "single",
+        "id": null,
+        "match": 1,
+        "claimed": null
+      },
+      "purchases": [
+        {
+          "kind": "skill",
+          "id": "power",
+          "level": 1,
+          "price": 30
+        },
+        {
+          "kind": "weapon",
+          "id": "shotgun",
+          "side": 0,
+          "level": 1,
+          "price": 56
+        }
+      ],
+      "after": {
+        "coins": 35,
+        "build": {
+          "left": "shotgun",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {
+            "power": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "1-3",
+      "displayId": "1-3",
+      "path": [
+        "1-1"
+      ],
+      "coins": 35,
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": "lost",
+      "idleReason": null,
+      "answer": "timeout",
+      "hp": 60.80000000000001,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "LIVE_LARGE_SOLO_PHASE"
+      ],
+      "passed": false,
+      "progressionBlocked": true,
+      "overlap": 0
+    },
+    {
+      "id": "1-2",
+      "displayId": "1-2",
+      "path": [
+        "1-1"
+      ],
+      "coins": 35,
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": "lost",
+      "idleReason": null,
+      "answer": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "LIVE_LARGE_COVER_GAP",
+        "INTRO_RHYTHM_FAILED"
+      ],
+      "passed": false,
+      "progressionBlocked": true,
+      "overlap": 0
+    },
+    {
+      "id": "10-2",
+      "displayId": "1-24",
+      "path": [
+        "1-1"
+      ],
+      "coins": 35,
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": "lost",
+      "idleReason": null,
+      "answer": "lost",
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "BOSS_RHYTHM_FAILED"
+      ],
+      "passed": false,
+      "progressionBlocked": true,
+      "overlap": 56
+    }
+  ],
+  "untested": [
+    "1-4",
+    "1-5",
+    "1-6",
+    "1-7",
+    "1-8",
+    "1-9",
+    "1-10",
+    "1-11",
+    "1-12",
+    "1-13",
+    "1-14",
+    "1-15",
+    "1-16",
+    "1-17",
+    "1-18",
+    "1-19",
+    "1-20",
+    "1-21",
+    "1-22",
+    "1-23"
+  ],
+  "summary": {
+    "total": 24,
+    "tested": 4,
+    "actualClears": 1,
+    "attempts": 4,
+    "qualityPassed": 1,
+    "upgradedTested": 3
+  },
+  "scope": "bounded reachable first-clear paths; actual slot rewards and legal purchases; not exhaustive regional certification"
+}
