@@ -465,6 +465,7 @@ function regionalGrowth(extraDrafts=[]){
  };
  const snapshot=readDrafts();return require("./regional-growth.cjs").factory(C,economy,compile,idleDeathTest,combatRhythm,()=>snapshot);
 }
+function weaponRouteProbe(d,state,limit=4){const b=compile(d);return require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,b.definition,state,{limit});}
 function candidateGrowth(drafts){return require("./regional-growth.cjs").factory(C,economy,compile,idleDeathTest,combatRhythm,()=>drafts);}
 function regionalGrowthAudit(d){readRequiredRules();const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return regionalGrowth().audit(d,b.definition);}
 function basicGate(d,built=compile(d),primary=proven(d)){
@@ -579,6 +580,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history,cache:session.stats()};
 }
-return {candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

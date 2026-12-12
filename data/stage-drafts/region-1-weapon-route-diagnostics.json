@@ -1,0 +1,915 @@
+{
+  "scope": "diagnostic only; candidate not certified",
+  "id": "1-2",
+  "revision": 519,
+  "reports": [
+    {
+      "policy": "save",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "authored": {
+        "won": true,
+        "result": "won",
+        "kills": 71,
+        "escaped": 0,
+        "hp": 100,
+        "maxHp": 100,
+        "minHp": 100,
+        "minHpPercent": 100,
+        "earned": 73,
+        "damage": 0,
+        "movement": 321.6584280032445,
+        "overlaps": 0,
+        "ticks": 1983,
+        "threats": {
+          "launched": 13,
+          "hit": 0,
+          "blocked": 7,
+          "expired": 2,
+          "offscreen": 2,
+          "minClearance": 21.646769444799837
+        }
+      },
+      "best": {
+        "name": "authored",
+        "proof": {
+          "won": true,
+          "result": "won",
+          "kills": 71,
+          "escaped": 0,
+          "hp": 100,
+          "maxHp": 100,
+          "minHp": 100,
+          "minHpPercent": 100,
+          "earned": 73,
+          "damage": 0,
+          "movement": 321.6584280032445,
+          "overlaps": 0,
+          "ticks": 1983,
+          "threats": {
+            "launched": 13,
+            "hit": 0,
+            "blocked": 7,
+            "expired": 2,
+            "offscreen": 2,
+            "minClearance": 21.646769444799837
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            285,
+            420
+          ],
+          [
+            520,
+            207,
+            420
+          ],
+          [
+            1010,
+            129,
+            420
+          ],
+          [
+            1500,
+            207,
+            420
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "policy": "weapon",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 2,
+        "rightLevel": 2,
+        "skills": {}
+      },
+      "authored": {
+        "won": true,
+        "result": "won",
+        "kills": 71,
+        "escaped": 0,
+        "hp": 100,
+        "maxHp": 100,
+        "minHp": 100,
+        "minHpPercent": 100,
+        "earned": 73,
+        "damage": 0,
+        "movement": 321.6584280032445,
+        "overlaps": 0,
+        "ticks": 1975,
+        "threats": {
+          "launched": 13,
+          "hit": 0,
+          "blocked": 7,
+          "expired": 2,
+          "offscreen": 2,
+          "minClearance": 21.646769444799837
+        }
+      },
+      "best": {
+        "name": "authored",
+        "proof": {
+          "won": true,
+          "result": "won",
+          "kills": 71,
+          "escaped": 0,
+          "hp": 100,
+          "maxHp": 100,
+          "minHp": 100,
+          "minHpPercent": 100,
+          "earned": 73,
+          "damage": 0,
+          "movement": 321.6584280032445,
+          "overlaps": 0,
+          "ticks": 1975,
+          "threats": {
+            "launched": 13,
+            "hit": 0,
+            "blocked": 7,
+            "expired": 2,
+            "offscreen": 2,
+            "minClearance": 21.646769444799837
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            285,
+            420
+          ],
+          [
+            520,
+            207,
+            420
+          ],
+          [
+            1010,
+            129,
+            420
+          ],
+          [
+            1500,
+            207,
+            420
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "policy": "shotgun",
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "authored": {
+        "won": false,
+        "result": "lost",
+        "kills": 42,
+        "escaped": 0,
+        "hp": 0,
+        "maxHp": 100,
+        "minHp": 0,
+        "minHpPercent": 0,
+        "earned": 42,
+        "damage": 100,
+        "movement": 243.6584280032444,
+        "overlaps": 0,
+        "ticks": 1473,
+        "threats": {
+          "launched": 10,
+          "hit": 0,
+          "blocked": 4,
+          "expired": 3,
+          "offscreen": 2,
+          "minClearance": 18.668111311241212
+        }
+      },
+      "best": {
+        "name": "tactical-0",
+        "proof": {
+          "won": true,
+          "result": "won",
+          "kills": 71,
+          "escaped": 0,
+          "hp": 93.875,
+          "maxHp": 100,
+          "minHp": 93.875,
+          "minHpPercent": 93.875,
+          "earned": 73,
+          "damage": 6.125,
+          "movement": 5271.677537297465,
+          "overlaps": 0,
+          "ticks": 2311,
+          "threats": {
+            "launched": 17,
+            "hit": 0,
+            "blocked": 8,
+            "expired": 5,
+            "offscreen": 3,
+            "minClearance": 29.90091895591197
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            48,
+            525
+          ],
+          [
+            60,
+            48,
+            270
+          ],
+          [
+            90,
+            105,
+            270
+          ],
+          [
+            120,
+            366,
+            355
+          ],
+          [
+            180,
+            366,
+            440
+          ],
+          [
+            210,
+            207,
+            610
+          ],
+          [
+            240,
+            249,
+            525
+          ],
+          [
+            270,
+            105,
+            525
+          ],
+          [
+            330,
+            165,
+            525
+          ],
+          [
+            390,
+            207,
+            525
+          ],
+          [
+            450,
+            165,
+            525
+          ],
+          [
+            480,
+            309,
+            525
+          ],
+          [
+            510,
+            249,
+            610
+          ],
+          [
+            540,
+            207,
+            355
+          ],
+          [
+            570,
+            207,
+            440
+          ],
+          [
+            600,
+            309,
+            440
+          ],
+          [
+            630,
+            207,
+            525
+          ],
+          [
+            690,
+            249,
+            525
+          ],
+          [
+            720,
+            207,
+            525
+          ],
+          [
+            750,
+            105,
+            440
+          ],
+          [
+            810,
+            105,
+            270
+          ],
+          [
+            840,
+            165,
+            270
+          ],
+          [
+            900,
+            105,
+            355
+          ],
+          [
+            990,
+            48,
+            355
+          ],
+          [
+            1020,
+            105,
+            440
+          ],
+          [
+            1050,
+            48,
+            440
+          ],
+          [
+            1110,
+            48,
+            270
+          ],
+          [
+            1140,
+            48,
+            185
+          ],
+          [
+            1170,
+            105,
+            100
+          ],
+          [
+            1230,
+            165,
+            185
+          ],
+          [
+            1290,
+            249,
+            185
+          ],
+          [
+            1350,
+            249,
+            270
+          ],
+          [
+            1380,
+            249,
+            355
+          ],
+          [
+            1440,
+            309,
+            270
+          ],
+          [
+            1530,
+            249,
+            185
+          ],
+          [
+            1560,
+            366,
+            355
+          ],
+          [
+            1590,
+            309,
+            440
+          ],
+          [
+            1620,
+            366,
+            440
+          ],
+          [
+            1680,
+            309,
+            525
+          ],
+          [
+            1800,
+            366,
+            525
+          ],
+          [
+            2040,
+            366,
+            440
+          ],
+          [
+            2070,
+            366,
+            525
+          ],
+          [
+            2130,
+            309,
+            440
+          ],
+          [
+            2190,
+            48,
+            270
+          ],
+          [
+            2220,
+            105,
+            100
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "policy": "rifle",
+      "build": {
+        "left": "rifle",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "authored": {
+        "won": true,
+        "result": "won",
+        "kills": 71,
+        "escaped": 0,
+        "hp": 100,
+        "maxHp": 100,
+        "minHp": 100,
+        "minHpPercent": 100,
+        "earned": 73,
+        "damage": 0,
+        "movement": 321.6584280032445,
+        "overlaps": 0,
+        "ticks": 2051,
+        "threats": {
+          "launched": 13,
+          "hit": 0,
+          "blocked": 8,
+          "expired": 2,
+          "offscreen": 2,
+          "minClearance": 21.646769444799837
+        }
+      },
+      "best": {
+        "name": "authored",
+        "proof": {
+          "won": true,
+          "result": "won",
+          "kills": 71,
+          "escaped": 0,
+          "hp": 100,
+          "maxHp": 100,
+          "minHp": 100,
+          "minHpPercent": 100,
+          "earned": 73,
+          "damage": 0,
+          "movement": 321.6584280032445,
+          "overlaps": 0,
+          "ticks": 2051,
+          "threats": {
+            "launched": 13,
+            "hit": 0,
+            "blocked": 8,
+            "expired": 2,
+            "offscreen": 2,
+            "minClearance": 21.646769444799837
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            285,
+            420
+          ],
+          [
+            520,
+            207,
+            420
+          ],
+          [
+            1010,
+            129,
+            420
+          ],
+          [
+            1500,
+            207,
+            420
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "policy": "split",
+      "build": {
+        "left": "shotgun",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "authored": {
+        "won": false,
+        "result": "lost",
+        "kills": 39,
+        "escaped": 0,
+        "hp": 0,
+        "maxHp": 100,
+        "minHp": 0,
+        "minHpPercent": 0,
+        "earned": 39,
+        "damage": 100,
+        "movement": 321.6584280032445,
+        "overlaps": 0,
+        "ticks": 1539,
+        "threats": {
+          "launched": 9,
+          "hit": 0,
+          "blocked": 5,
+          "expired": 2,
+          "offscreen": 2,
+          "minClearance": 21.646769444799837
+        }
+      },
+      "best": {
+        "name": "tactical-2",
+        "proof": {
+          "won": true,
+          "result": "won",
+          "kills": 71,
+          "escaped": 0,
+          "hp": 85.3,
+          "maxHp": 100,
+          "minHp": 85.3,
+          "minHpPercent": 85.3,
+          "earned": 73,
+          "damage": 14.700000000000003,
+          "movement": 2748.56521559712,
+          "overlaps": 0,
+          "ticks": 2405,
+          "threats": {
+            "launched": 16,
+            "hit": 0,
+            "blocked": 5,
+            "expired": 8,
+            "offscreen": 3,
+            "minClearance": 1.0457529738743716
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            60,
+            249,
+            610
+          ],
+          [
+            120,
+            207,
+            610
+          ],
+          [
+            300,
+            249,
+            610
+          ],
+          [
+            480,
+            165,
+            525
+          ],
+          [
+            540,
+            207,
+            525
+          ],
+          [
+            780,
+            207,
+            440
+          ],
+          [
+            840,
+            165,
+            440
+          ],
+          [
+            900,
+            207,
+            440
+          ],
+          [
+            1080,
+            309,
+            355
+          ],
+          [
+            1260,
+            249,
+            610
+          ],
+          [
+            1320,
+            366,
+            525
+          ],
+          [
+            1380,
+            105,
+            610
+          ],
+          [
+            1440,
+            48,
+            610
+          ],
+          [
+            1500,
+            48,
+            440
+          ],
+          [
+            1620,
+            165,
+            525
+          ],
+          [
+            1680,
+            48,
+            610
+          ],
+          [
+            1740,
+            105,
+            610
+          ],
+          [
+            1800,
+            48,
+            610
+          ],
+          [
+            2160,
+            105,
+            610
+          ],
+          [
+            2220,
+            48,
+            610
+          ],
+          [
+            2280,
+            105,
+            100
+          ],
+          [
+            2340,
+            105,
+            185
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "policy": "skill",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "authored": {
+        "won": true,
+        "result": "won",
+        "kills": 71,
+        "escaped": 0,
+        "hp": 100,
+        "maxHp": 100,
+        "minHp": 100,
+        "minHpPercent": 100,
+        "earned": 73,
+        "damage": 0,
+        "movement": 321.6584280032445,
+        "overlaps": 0,
+        "ticks": 1975,
+        "threats": {
+          "launched": 13,
+          "hit": 0,
+          "blocked": 7,
+          "expired": 2,
+          "offscreen": 2,
+          "minClearance": 21.646769444799837
+        }
+      },
+      "best": {
+        "name": "authored",
+        "proof": {
+          "won": true,
+          "result": "won",
+          "kills": 71,
+          "escaped": 0,
+          "hp": 100,
+          "maxHp": 100,
+          "minHp": 100,
+          "minHpPercent": 100,
+          "earned": 73,
+          "damage": 0,
+          "movement": 321.6584280032445,
+          "overlaps": 0,
+          "ticks": 1975,
+          "threats": {
+            "launched": 13,
+            "hit": 0,
+            "blocked": 7,
+            "expired": 2,
+            "offscreen": 2,
+            "minClearance": 21.646769444799837
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            285,
+            420
+          ],
+          [
+            520,
+            207,
+            420
+          ],
+          [
+            1010,
+            129,
+            420
+          ],
+          [
+            1500,
+            207,
+            420
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "policy": "mixed",
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "authored": {
+        "won": true,
+        "result": "won",
+        "kills": 71,
+        "escaped": 0,
+        "hp": 58.349999999999994,
+        "maxHp": 100,
+        "minHp": 58.349999999999994,
+        "minHpPercent": 58.349999999999994,
+        "earned": 73,
+        "damage": 41.650000000000006,
+        "movement": 321.6584280032445,
+        "overlaps": 0,
+        "ticks": 2102,
+        "threats": {
+          "launched": 13,
+          "hit": 0,
+          "blocked": 8,
+          "expired": 2,
+          "offscreen": 2,
+          "minClearance": 21.646769444799837
+        }
+      },
+      "best": {
+        "name": "authored",
+        "proof": {
+          "won": true,
+          "result": "won",
+          "kills": 71,
+          "escaped": 0,
+          "hp": 58.349999999999994,
+          "maxHp": 100,
+          "minHp": 58.349999999999994,
+          "minHpPercent": 58.349999999999994,
+          "earned": 73,
+          "damage": 41.650000000000006,
+          "movement": 321.6584280032445,
+          "overlaps": 0,
+          "ticks": 2102,
+          "threats": {
+            "launched": 13,
+            "hit": 0,
+            "blocked": 8,
+            "expired": 2,
+            "offscreen": 2,
+            "minClearance": 21.646769444799837
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            30,
+            285,
+            420
+          ],
+          [
+            520,
+            207,
+            420
+          ],
+          [
+            1010,
+            129,
+            420
+          ],
+          [
+            1500,
+            207,
+            420
+          ]
+        ]
+      },
+      "passed": true
+    }
+  ]
+}
