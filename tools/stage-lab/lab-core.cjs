@@ -200,10 +200,10 @@ function draftCandidate(input={}){
  // Reserve the full entrance trajectory, not just the spawn point outside the screen.
  const entranceSamples=w=>{
   if(w.type==="boss"||w.screenPattern)return [[w.tick,w.anchorX,w.anchorY,24]];
-  const result=[],r=Math.max(14,d.tuning.entryClear),speed= w.type==="runner"?82:w.type==="animal"?70:57;
+  const result=[],r=Math.max(14,d.tuning.entryClear),speed= w.type==="runner"?82:w.type==="animal"?90:w.type==="clown"?37:57;
   for(let i=0;i<w.count;i++){const [t,x,y]=w.entries?.[i]??[w.tick+i*w.spacing,w.anchorX+i*(w.stepX||0),w.anchorY+i*(w.stepY||0)];
    const tx=x<0?70:x>414?344:x,ty=y<0?80:y>=680?596:y;
-   const len=Math.hypot(tx-x,ty-y),steps=Math.max(1,Math.ceil(len/speed*60/8));
+   const len=Math.hypot(tx-x,ty-y),steps=Math.max(1,Math.ceil(len/speed*60/4));
    for(let j=0;j<=steps;j++){const f=j/steps;result.push([t+Math.round(f*len/speed*60),x+(tx-x)*f,y+(ty-y)*f,r+4]);}
   }return result;
  };
