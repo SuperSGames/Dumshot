@@ -39,7 +39,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   let route=def.route,answer=runNormal({...d,route},def,state,{growth:true});
   if(!answer.passed){
    const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,def,state,{limit:4});
-   for(const row of probe.rows.filter(x=>x.proof.won).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
+   for(const row of probe.rows.filter(x=>x.proof.won&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
     const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
     if(checked.passed){route=row.route;answer=checked;break;}
    }
