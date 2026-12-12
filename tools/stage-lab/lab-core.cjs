@@ -134,7 +134,7 @@ function draftCandidate(input={}){
  const flip=rng2()<.5,first=flip?285:129,second=flip?129:285;
  // This route is established before any combat placement and is invariant across retry attempts.
  d.route=[[0,207,460]];
- const style=input.routeStyle??"intercept";
+ const style=input.routeStyle??["intercept","depth-shift","three-lane","diagonal"][d.attempt%4];
  fail(["intercept","depth-shift","three-lane","diagonal","custom"].includes(style),"route style");d.routeStyle=style;
  if(style==="custom"){fail(Array.isArray(input.authoredRoute)&&input.authoredRoute.length>=2&&input.authoredRoute.length<=20,"custom route required");d.route=copy(input.authoredRoute);fail(JSON.stringify(d.route[0])==="[0,207,460]"&&d.route.every((q,i)=>Array.isArray(q)&&q.length===3&&integer(q[0],0,d.duration*60-180)&&(!i||q[0]-d.route[i-1][0]>=30)&&finite(q[1],45,369)&&finite(q[2],100,650)||i===0&&JSON.stringify(q)==="[0,207,460]"),"custom route bounds");}
  else for(let i=0;i<count;i++){let x=i%2?second:first,y=d.pattern==="gauntlet"&&i%2?520:420;
@@ -157,7 +157,7 @@ function draftCandidate(input={}){
   const type=i===0?"walker":i===tankAt?"tank":i%6===4&&!intro?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
   if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:intro&&Number(d.id.split("-")[0])===1?"stationary":boss?(d.attempt%2?"curve":"zigzag"):"zigzag",hpMultiplier:boss?4:3.5,amplitude:55,period:5,speedFactor:2,attack:"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:(boss?2.8:intro?3.2:2.1)*d.tuning.fireTempo,bulletCount:boss?3:intro?2:4,bulletSpread:boss?62:intro?42:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:intro?3.5:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
   if(type==="clown"){wave(t,"clown",side%2?-16:430,160,1);wave(t+35,"walker",side%2?430:-16,470,packetSize,0,16);continue;}
-  const n=packetSize+(i%4===3?1:0);
+  const phase=d.phases.find(p=>t/60>=p.start&&t/60<p.end)||d.phases.at(-1);const pulse=[.85,1,1.18,.78,1.18][d.phases.indexOf(phase)]??1;const n=Math.max(3,Math.min(10,Math.round(packetSize*pulse)+(i%4===3?1:0)));
   if(side===0)wave(t,type,side===0?70:130,-16,n,Math.min(40,Math.floor(270/Math.max(1,n-1))),16);
   else if(side===2)wave(t,type,330,680,n,-Math.min(35,Math.floor(270/Math.max(1,n-1))),16);
   else wave(t,type,side===1?-16:430,150+Math.round(layout()*370),n,0,16);
@@ -554,7 +554,7 @@ function screenCandidate(d,others=[]){
  const similar=similarities(d,others).filter(q=>q.score>=.85);if(similar.length)return {passed:false,flags:["DUPLICATE"],similar};
  const v=verifyStage(C,d.id,b.definition,primary.state),simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-")),rate=simple.filter(x=>x.won).length/simple.length;
  const flags=[...(!v.passed?v.warnings.length?v.warnings:["PREAUTHORED_ANSWER_FAILED"]:[]),...(rate>d.criteria.maxSimpleWinRate?["SIMPLE_ROUTE_WIN_RATE"]:[])];
- return {passed:!flags.length,flags,basic,terrain,density,simpleWinRate:rate,baseline:{passed:v.passed,successful:v.successfulCandidates,candidates:v.candidateCount,fingerprint:v.fingerprint}};
+ return {passed:!flags.length,flags,basic,terrain,density,simpleWinRate:rate,baseline:{passed:v.passed,successful:v.successfulCandidates,candidates:v.candidateCount,fingerprint:v.fingerprint,seedAudit:v.seedAudit,robustness:v.robustness,warnings:v.warnings}};
 }
 function search(input,attempts=3){
  fail(integer(attempts,1,100),"attempts 1..100");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial",tuning={...input.tuning};const session=regionalGrowth();
@@ -569,6 +569,7 @@ function search(input,attempts=3){
   if(warnings.some(w=>/OBJECT_GAP|OBJECT_LAYOUT|TOO_FEW_OBJECTS|COVER_GAP/.test(w))){tuning.cover=Math.min(5,(tuning.cover??4)+.5);reason="increase visible cover, then reallocate entrances";}
   else if(warnings.some(w=>/ENTRY_|CROWD_|MONSTER_STUCK/.test(w))){tuning.spacing=Math.min(28,(tuning.spacing??16)+3);tuning.waveIntensity=Math.max(.8,(tuning.waveIntensity??1)-.08);reason="spread timing, regenerate route geometry";}
   else if(warnings.includes("LIVE_LARGE_SOLO_PHASE")){tuning.arenaAt=Math.max(.48,(tuning.arenaAt??.58)-.04);reason="overlap large enemy with pursuit waves";}
+  else if(warnings.includes("PREAUTHORED_ANSWER_FAILED")||warnings.includes("INPUT_SENSITIVE")||warnings.includes("ALL_KILLS_PLAYTEST_FAILED")){reason="regenerate with a different preauthored route and protect the approach to the large enemy";tuning.arenaAt=Math.max(.48,(tuning.arenaAt??.58)-.02);}
   else if(warnings.includes("INTRO_RHYTHM_FAILED")){tuning.fireTempo=Math.min(1.5,(tuning.fireTempo??1)+.12);reason="reduce introductory bullet pressure before changing population";}
   else if(v.status==="MANDATORY_GATE_FAILED"&&v.strictWarnings.some(w=>["IDLE_CLEAR","IDLE_SURVIVED","IDLE_ESCAPE_NOT_DEATH"].includes(w))){difficulty=Math.min(10,difficulty+1);tuning.waveIntensity=Math.min(1.45,(tuning.waveIntensity??1)+.10);reason="무조작 사망 조건: 추격 압박 조정";}
   else if(!v.passed){if(v.idleClear){difficulty=Math.min(10,difficulty+1);reason="idle clear: increase pressure and change layout";}else{reason="preserve answer; change layout before reducing pressure";if(i%2===1)difficulty=Math.max(1,difficulty-1);}}
