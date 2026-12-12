@@ -87,7 +87,7 @@
   },
   "budget": 100,
   "phase": "BUILD",
-  "cohort": 5,
+  "cohort": 6,
   "steps": 3,
   "stages": [
     {
@@ -1225,9 +1225,9 @@
             "passed": true,
             "result": "lost",
             "hp": 0,
-            "kills": 53,
+            "kills": 69,
             "escaped": 0,
-            "seconds": 30.616666666666667,
+            "seconds": 41.833333333333336,
             "stuck": null,
             "reason": null
           },
@@ -1235,9 +1235,9 @@
             "passed": true,
             "result": "lost",
             "hp": 0,
-            "kills": 53,
+            "kills": 69,
             "escaped": 0,
-            "seconds": 30.616666666666667,
+            "seconds": 41.833333333333336,
             "stuck": null,
             "reason": null
           },
@@ -1249,8 +1249,8 @@
             "kills": 71,
             "hp": 85,
             "minHp": 85,
-            "seconds": 33.61666666666667,
-            "earlyMeanEnemies": 8.06099706744868,
+            "seconds": 32.95,
+            "earlyMeanEnemies": 7.148387096774194,
             "lateMeanEnemies": 0,
             "peakBullets": 4,
             "peakEnemies": 12,
@@ -1258,7 +1258,7 @@
             "launchesAfter": 2,
             "longestQuietSeconds": 0.45,
             "crowd": {
-              "samples": 107,
+              "samples": 101,
               "overlapSamples": 3,
               "chainSamples": 0,
               "peakOverlap": 0.8,
@@ -1290,12 +1290,12 @@
               ]
             },
             "composition": {
-              "largeSamples": 67,
-              "mixedFraction": 0.9253731343283582,
+              "largeSamples": 64,
+              "mixedFraction": 0.953125,
               "coverFraction": 0,
-              "rangedShare": 0.1702127659574468,
-              "dualFraction": 0.5864661654135338,
-              "pressureRange": 7.175,
+              "rangedShare": 0.22115384615384615,
+              "dualFraction": 0.5923076923076923,
+              "pressureRange": 6.324999999999999,
               "pressureRows": [
                 {
                   "tick": 120,
@@ -1323,20 +1323,20 @@
                 },
                 {
                   "tick": 600,
-                  "pressure": 3.45,
+                  "pressure": 3.3,
                   "directions": 2.125,
                   "mixed": 0.25
                 },
                 {
                   "tick": 720,
-                  "pressure": 5.3,
+                  "pressure": 4.25,
                   "directions": 2.375,
                   "mixed": 0.5
                 },
                 {
                   "tick": 840,
-                  "pressure": 1.7999999999999998,
-                  "directions": 1.25,
+                  "pressure": 1.4999999999999998,
+                  "directions": 1.125,
                   "mixed": 0
                 },
                 {
@@ -1347,38 +1347,38 @@
                 },
                 {
                   "tick": 1080,
-                  "pressure": 6.7749999999999995,
+                  "pressure": 6.324999999999999,
                   "directions": 3,
                   "mixed": 1
                 },
                 {
                   "tick": 1200,
-                  "pressure": 5.3500000000000005,
-                  "directions": 2.5,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1320,
-                  "pressure": 2.6499999999999995,
-                  "directions": 1,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1440,
-                  "pressure": 6.075,
+                  "pressure": 3.8499999999999996,
                   "directions": 2,
                   "mixed": 1
                 },
                 {
+                  "tick": 1320,
+                  "pressure": 2.0500000000000003,
+                  "directions": 0.625,
+                  "mixed": 1
+                },
+                {
+                  "tick": 1440,
+                  "pressure": 4.25,
+                  "directions": 1.375,
+                  "mixed": 1
+                },
+                {
                   "tick": 1560,
-                  "pressure": 7.175,
-                  "directions": 2.5,
+                  "pressure": 3.5500000000000003,
+                  "directions": 1,
                   "mixed": 1
                 },
                 {
                   "tick": 1680,
-                  "pressure": 1.75,
-                  "directions": 0.5,
+                  "pressure": 1,
+                  "directions": 0,
                   "mixed": 1
                 },
                 {
@@ -1389,15 +1389,15 @@
                 },
                 {
                   "tick": 1920,
-                  "pressure": 1.5,
-                  "directions": 0.25,
+                  "pressure": 1.2,
+                  "directions": 0,
                   "mixed": 1
                 },
                 {
-                  "tick": 2017,
-                  "pressure": 1.2666666666666666,
+                  "tick": 1977,
+                  "pressure": 1,
                   "directions": 0,
-                  "mixed": 0.16666666666666666
+                  "mixed": 0
                 }
               ]
             }
@@ -1410,8 +1410,8 @@
             "kills": 71,
             "hp": 85,
             "minHp": 85,
-            "seconds": 33.61666666666667,
-            "earlyMeanEnemies": 8.06099706744868,
+            "seconds": 32.95,
+            "earlyMeanEnemies": 7.148387096774194,
             "lateMeanEnemies": 0,
             "peakBullets": 4,
             "peakEnemies": 12,
@@ -1419,7 +1419,7 @@
             "launchesAfter": 2,
             "longestQuietSeconds": 0.45,
             "crowd": {
-              "samples": 107,
+              "samples": 101,
               "overlapSamples": 3,
               "chainSamples": 0,
               "peakOverlap": 0.8,
@@ -1451,12 +1451,12 @@
               ]
             },
             "composition": {
-              "largeSamples": 67,
-              "mixedFraction": 0.9253731343283582,
+              "largeSamples": 64,
+              "mixedFraction": 0.953125,
               "coverFraction": 0,
-              "rangedShare": 0.1702127659574468,
-              "dualFraction": 0.5864661654135338,
-              "pressureRange": 7.175,
+              "rangedShare": 0.22115384615384615,
+              "dualFraction": 0.5923076923076923,
+              "pressureRange": 6.324999999999999,
               "pressureRows": [
                 {
                   "tick": 120,
@@ -1484,20 +1484,20 @@
                 },
                 {
                   "tick": 600,
-                  "pressure": 3.45,
+                  "pressure": 3.3,
                   "directions": 2.125,
                   "mixed": 0.25
                 },
                 {
                   "tick": 720,
-                  "pressure": 5.3,
+                  "pressure": 4.25,
                   "directions": 2.375,
                   "mixed": 0.5
                 },
                 {
                   "tick": 840,
-                  "pressure": 1.7999999999999998,
-                  "directions": 1.25,
+                  "pressure": 1.4999999999999998,
+                  "directions": 1.125,
                   "mixed": 0
                 },
                 {
@@ -1508,38 +1508,38 @@
                 },
                 {
                   "tick": 1080,
-                  "pressure": 6.7749999999999995,
+                  "pressure": 6.324999999999999,
                   "directions": 3,
                   "mixed": 1
                 },
                 {
                   "tick": 1200,
-                  "pressure": 5.3500000000000005,
-                  "directions": 2.5,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1320,
-                  "pressure": 2.6499999999999995,
-                  "directions": 1,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1440,
-                  "pressure": 6.075,
+                  "pressure": 3.8499999999999996,
                   "directions": 2,
                   "mixed": 1
                 },
                 {
+                  "tick": 1320,
+                  "pressure": 2.0500000000000003,
+                  "directions": 0.625,
+                  "mixed": 1
+                },
+                {
+                  "tick": 1440,
+                  "pressure": 4.25,
+                  "directions": 1.375,
+                  "mixed": 1
+                },
+                {
                   "tick": 1560,
-                  "pressure": 7.175,
-                  "directions": 2.5,
+                  "pressure": 3.5500000000000003,
+                  "directions": 1,
                   "mixed": 1
                 },
                 {
                   "tick": 1680,
-                  "pressure": 1.75,
-                  "directions": 0.5,
+                  "pressure": 1,
+                  "directions": 0,
                   "mixed": 1
                 },
                 {
@@ -1550,15 +1550,15 @@
                 },
                 {
                   "tick": 1920,
-                  "pressure": 1.5,
-                  "directions": 0.25,
+                  "pressure": 1.2,
+                  "directions": 0,
                   "mixed": 1
                 },
                 {
-                  "tick": 2017,
-                  "pressure": 1.2666666666666666,
+                  "tick": 1977,
+                  "pressure": 1,
                   "directions": 0,
-                  "mixed": 0.16666666666666666
+                  "mixed": 0
                 }
               ]
             }

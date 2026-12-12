@@ -1,0 +1,276 @@
+{
+  "region": 1,
+  "revision": 519,
+  "reports": [
+    {
+      "displayId": "1-2",
+      "i": 0,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "lost",
+          "win": "won",
+          "hp": 84,
+          "flags": []
+        },
+        {
+          "policy": "weapon",
+          "idle": "won",
+          "win": "won",
+          "hp": 84,
+          "flags": [
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-2",
+      "i": 1,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "won",
+          "hp": 92,
+          "flags": [
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-2",
+      "i": 2,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "timeout",
+          "hp": 41,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-2",
+      "i": 3,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "lost",
+          "win": "timeout",
+          "hp": 52,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-2",
+      "i": 4,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "timeout",
+          "hp": 51,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-2",
+      "i": 5,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "lost",
+          "win": "won",
+          "hp": 100,
+          "flags": []
+        },
+        {
+          "policy": "weapon",
+          "idle": "lost",
+          "win": "won",
+          "hp": 100,
+          "flags": []
+        },
+        {
+          "policy": "shotgun",
+          "idle": "lost",
+          "win": "lost",
+          "hp": 0,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-2",
+      "i": 6,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "lost",
+          "win": "timeout",
+          "hp": 100,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-2",
+      "i": 7,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "timeout",
+          "hp": 71,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 0,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "won",
+          "hp": 64,
+          "flags": [
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 1,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "won",
+          "hp": 74,
+          "flags": [
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 2,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "lost",
+          "win": "timeout",
+          "hp": 47,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 3,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "timeout",
+          "hp": 71,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 4,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "timeout",
+          "hp": 82,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 5,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "won",
+          "hp": 92,
+          "flags": [
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 6,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "lost",
+          "win": "timeout",
+          "hp": 100,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        }
+      ]
+    },
+    {
+      "displayId": "1-3",
+      "i": 7,
+      "rows": [
+        {
+          "policy": "save",
+          "idle": "won",
+          "win": "timeout",
+          "hp": 62,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "IDLE_CLEAR"
+          ]
+        }
+      ]
+    }
+  ],
+  "found": [],
+  "certified": false
+}

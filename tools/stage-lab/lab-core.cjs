@@ -123,7 +123,7 @@ function draftCandidate(input={}){
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
  if(typeof input.regionBoss==="boolean")d.tier=input.regionBoss?3:Math.min(2,d.tier);
  const tune=input.tuning??{},bounded=(x,a,b,f)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):f;
- d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.48,.74,.58),cover:bounded(tune.cover,3,5,4),fireTempo:bounded(tune.fireTempo,.65,1.5,1),waveIntensity:bounded(tune.waveIntensity,.8,1.45,1)};
+ d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.48,.74,.58),cover:bounded(tune.cover,3,5,4),fireTempo:bounded(tune.fireTempo,.65,1.5,1),waveIntensity:bounded(tune.waveIntensity,.8,1.45,1),turretHp:bounded(tune.turretHp,1,3,1),turretDamage:bounded(tune.turretDamage,.8,1.8,1)};
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"segments",variant:d.attempt}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
  if(bg.mode==="auto"&&bg.variant===0){const candidates=Array.from({length:5},(_,i)=>terrainQuality(d.id,d.duration,{...bg,variant:(d.attempt*6+i)%1000000})).filter(q=>q.passed).sort((a,b)=>a.score-b.score||a.variant-b.variant);fail(candidates.length>0,"background quality");d.background.variant=candidates[0].variant;}
  d.waves=[];d.obstacles=[];d.turrets=[];d.combatProfile="hybrid-v2";d.experience=experience.policy(input.experience);
@@ -188,8 +188,8 @@ function draftCandidate(input={}){
    q.row=-Math.max(1,Math.round((680+distance(start)+41.4-targetY)/82.8));while(d.turrets.slice(0,i).some(t=>t.col===q.col&&t.row===q.row))q.row--;
    q.startTick=Math.max(60,start);q.endTick=(d.duration+45)*60;
    const damage=q.kind==="fortified_gun_turret"?22:q.fire==="cross"?7:q.count===2?9:q.count===3?9:15;
-   q.hp=Math.round((180+Math.max(0,d.tier-1)*30+Math.max(0,d.difficulty-3)*12)*(q.kind==='fortified_gun_turret'?1.4:1));
-   q.damage=Math.max(q.count===1?11:8,Math.min(36,damage*d.tuning.pressure));
+   q.hp=Math.round((180+Math.max(0,d.tier-1)*30+Math.max(0,d.difficulty-3)*12)*(q.kind==='fortified_gun_turret'?1.4:1)*d.tuning.turretHp);
+   q.damage=Math.max(q.count===1?11:8,Math.min(36,damage*d.tuning.pressure*d.tuning.turretDamage));
    q.cooldown=Math.max(1.9,q.cooldown*.77/d.tuning.pressure);
    q.windup=Math.max(.8,Math.min(5,q.windup*d.tuning.windup));
     if(intro){q.fire="aimed";q.count=1;q.spread=0;q.speed=100;q.radius=5;q.life=3.5;q.cooldown=3.2*d.tuning.fireTempo;q.windup=1;}else q.cooldown=Math.min(8,q.cooldown*d.tuning.fireTempo);
