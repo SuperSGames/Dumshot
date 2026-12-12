@@ -31,7 +31,22 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    for(let n=0;n<40;n++){const choices=[0,1].map(side=>({side,id:policy==="shotgun"?"shotgun":policy==="rifle"?"rifle":policy==="split"||policy==="mixed"?(side===0?"shotgun":"rifle"):s.hands[side].equipped})).filter(q=>(s.hands[q.side].owned[q.id]??0)<s.labEconomy.weaponLevelCap&&C.weaponPrice(s,q.side,q.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side);if(!choices.length||!buy("weapon",choices[0].id,choices[0].side)||policy==="mixed")break;}
   }return bought;
  }
- const stateCache=new Map(),memo=new Map();let prepared=0;
+ const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0;
+ // The authored path is a baseline, not a mandatory input for every weapon build.
+ function answerFor(d,def,state){
+  const key=[d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");
+  if(routeCache.has(key))return routeCache.get(key);
+  let route=def.route,answer=runNormal({...d,route},def,state,{growth:true});
+  if(!answer.passed){
+   const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,def,state,{limit:4});
+   for(const row of probe.rows.filter(x=>x.proof.won&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
+    const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
+    if(checked.passed){route=row.route;answer=checked;break;}
+   }
+  }
+  const result={answer,route,source:route===def.route?"authored":"weapon-aware"};
+  routeCache.set(key,result);return result;
+ }
  function buildStates(d,options={}){
   const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
   const seed=d.progression?.mapSeed??42,known=new Map(),invalid=[];
@@ -45,8 +60,8 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    try{
     for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
      const def=source.definition,k=id+"|"+C.fingerprint(def)+"|"+economy.key(economy.build(s))+"|"+C.fingerprint(s.labEconomy);
-     let game=memo.get(k);if(!game){const g=C.verificationStart(cp(s),id,def);let i=0,overlap=0;
-      while(!g.result&&g.tick<(def.duration+45)*60){while(i+1<def.route.length&&def.route[i+1][0]<=g.tick)i++;g.targetX=def.route[i][1];g.targetY=def.route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;}
+     let game=memo.get(k);if(!game){const selected=answerFor(source.draft,def,s);const route=selected.route;const g=C.verificationStart(cp(s),id,{...def,route});let i=0,overlap=0;
+      while(!g.result&&g.tick<(def.duration+45)*60){while(i+1<route.length&&route[i+1][0]<=g.tick)i++;g.targetX=route[i][1];g.targetY=route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;}
       if(g.result!=="won"||(def.bossEncounter?!g.bossKilled:g.kills!==def.spawns.length||g.escaped)||overlap)throw Error("predecessor replay failed "+id);game={mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};memo.set(k,game);
      }
      // finish() obtains the first-clear reward from stageData; expose only this candidate during settlement.
@@ -63,13 +78,13 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function audit(d,definition,options={}){
   const pack=buildStates(d,options),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:0,partial:true};
   for(const {state,...proof} of pack.states){const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy);
-   if(!cache.has(k)){const idle=runIdle(d,definition,state),answer=options.fast&&!idle.passed?null:runNormal(d,definition,state,{growth:true});cache.set(k,{idle,answer});}
-   const {idle,answer}=cache.get(k);if(!idle.passed)flags.push(idle.reason==="IDLE_CLEAR"?"UPGRADED_IDLE_CLEAR":idle.reason==="MONSTER_STUCK"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
-   rows.push({...proof,idle,answer,passed:idle.passed&&!!answer?.passed});if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:cache.size,partial:true};
+   if(!cache.has(k)){const idle=runIdle(d,definition,state),selected=options.fast&&!idle.passed?null:answerFor(d,definition,state);cache.set(k,{idle,answer:selected?.answer??null,selected});}
+   const {idle,answer,selected}=cache.get(k);if(!idle.passed)flags.push(idle.reason==="IDLE_CLEAR"?"UPGRADED_IDLE_CLEAR":idle.reason==="MONSTER_STUCK"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
+   rows.push({...proof,idle,answer,route: selected?.route??null,routeSource:selected?.source??null,passed:idle.passed&&!!answer?.passed});if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:cache.size,partial:true};
   }
   if(!rows.length)flags.push("GROWTH_PATH_UNPROVEN");
   return {passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,uniqueBuilds:cache.size,rows,scope:options.shortestOnly?"actual shortest reachable clear path, 7 purchase strategies and sampled skill slots; early design gate only":"actual connected first-clear paths: shortest and all currently available connected candidate stages, 7 purchase strategies, 2 skill shop seeds; unbounded farming excluded"};
  }
- return {buildStates,audit,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size})};
+ return {buildStates,audit,answerFor,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size})};
 }
 module.exports={factory};
