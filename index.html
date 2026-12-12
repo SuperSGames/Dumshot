@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.78</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 4.79</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -270,7 +270,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .shopCatalogue[data-category="face"] .storeCard canvas{left:8px;top:8px;width:156px;height:120px}
 .shopCatalogue[data-category="face"] .storePairItem.target .storePairFrame canvas{left:6px;top:6px;width:100px;height:100px}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="4.78";
+  const version="4.79";
   const forwardSpeed=32; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -3681,23 +3681,38 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function homeMenuIcon(name){/* Alpha bounds measured from the approved 768x512 atlas, including a 2px safety margin around the art. */const bounds={character:[14,26,228,204],shop:[23,293,206,191],armory:[530,22,220,211]},[x,y,w,h]=bounds[name],scale=78/h,px=n=>n.toFixed(3)+'px';return '<span class="homeMenuIcon" aria-hidden="true" style="width:'+px(w*scale)+';height:78px;background-size:'+px(768*scale)+' '+px(512*scale)+';background-position:'+px(-x*scale)+' '+px(-y*scale)+'"></span>';}
  function menuSprite(cell,size){const col=cell%3,row=Math.floor(cell/3);return '<span class="menuSprite" aria-hidden="true" style="width:'+size+'px;height:'+size+'px;background-size:'+(size*3)+'px '+(size*2)+'px;background-position:'+(-col*size)+'px '+(-row*size)+'px"></span>';}
  const fitChoice=(ctx,src)=>{const w=src.width,h=src.height,p=src.getContext("2d").getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(p[(y*w+x)*4+3]>8){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y;}}if(r<l)return;l=Math.max(0,l-1);t=Math.max(0,t-1);r=Math.min(w-1,r+1);b=Math.min(h-1,b+1);const sw=r-l+1,sh=b-t+1,dw=ctx.canvas.width,dh=ctx.canvas.height,k=Math.min((dw-8)/sw,(dh-8)/sh),fw=sw*k,fh=sh*k;ctx.clearRect(0,0,dw,dh);ctx.drawImage(src,l,t,sw,sh,(dw-fw)/2,(dh-fh)/2,fw,fh);};
- // Centre each head by its actual visible silhouette, not the rig's jaw or transparent canvas.
+ // Face portraits are close-ups: frame the facial features, allow hats and hair to crop.
  function faceCardMetrics(art){
   if(art.faceCardMetrics)return art.faceCardMetrics;
   return art.faceCardMetrics=art.heads.map(head=>{
-   const d=head.getContext("2d").getImageData(0,0,256,256).data;let l=256,t=256,r=-1,b=-1;
-   for(let y=0;y<256;y++)for(let x=0;x<256;x++)if(d[(y*256+x)*4+3]>8){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+   const d=head.getContext("2d").getImageData(0,0,256,256).data;
+   let l=256,t=256,r=-1,b=-1;
+   const skin=new Uint8Array(65536);
+   for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+    const j=y*256+x,k=j*4,R=d[k],G=d[k+1],B=d[k+2];
+    if(d[k+3]>8){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+    if(d[k+3]>180&&R>=155&&G>=95&&B>=65&&R-G>=8&&R-G<=100&&G>=B-6&&B>=G*.70&&R-B>=12)skin[j]=1;
+   }
    if(r<l)return null;
-   l=Math.max(0,l-1);t=Math.max(0,t-1);r=Math.min(255,r+1);b=Math.min(255,b+1);
-   return {l,t,width:r-l+1,height:b-t+1};
+   // Largest connected skin region excludes similarly colored hat or hair decorations.
+   const q=new Int32Array(65536);let best=null;
+   for(let i=0;i<skin.length;i++){if(!skin[i])continue;let n=1,p=0,x0=255,y0=255,x1=0,y1=0;skin[i]=0;q[0]=i;
+    while(p<n){const v=q[p++],x=v%256,y=v>>8;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+     for(const j of [x>0?v-1:-1,x<255?v+1:-1,y>0?v-256:-1,y<255?v+256:-1])if(j>=0&&skin[j]){skin[j]=0;q[n++]=j;}
+    }
+    if(!best||n>best.n)best={n,l:x0,t:y0,r:x1,b:y1};
+   }
+   const width=r-l+1,height=b-t+1;
+   const f=best&&best.n>=200&&best.r-best.l>=20&&best.b-best.t>=15?best:{l:l+width*.2,r:r-width*.2,t:t+height*.35,b:b-height*.1};
+   return {width,height,cx:(f.l+f.r+1)/2,cy:(f.t+f.b+1)/2,fw:f.r-f.l+1,fh:f.b-f.t+1};
   });
  }
  function drawFaceCard(ctx,art,i){
   const p=faceCardMetrics(art)[i],w=ctx.canvas.width,h=ctx.canvas.height;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);if(!p)return;
-  const pad=Math.max(2,Math.round(Math.min(w,h)*.015)),k=Math.min((w-2*pad)/p.width,(h-2*pad)/p.height),dw=p.width*k,dh=p.height*k;
+  const k=Math.min(w*.88/(p.fw+8),h*.82/(p.fh+8));
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-  ctx.drawImage(art.heads[i],p.l,p.t,p.width,p.height,(w-dw)/2,(h-dh)/2,dw,dh);
+  ctx.drawImage(art.heads[i],w/2-p.cx*k,h/2-p.cy*k,256*k,256*k);
  }
  function cosmeticPreview(ctx,art,kind,i){const tmp=document.createElement("canvas");if(kind==="face"){drawFaceCard(ctx,art,i);return;}else if(kind==="outfit"){const [x,y,w,h]=art.wardrobe.pieces[i].info.bodySourceRect;tmp.width=Math.ceil(w);tmp.height=Math.ceil(h);tmp.getContext("2d").drawImage(art.wardrobe.body,x,y,w,h,0,0,w,h);}else{tmp.width=413;tmp.height=336;paintLoadingDog(tmp.getContext("2d"),0,0,0,false,0,i);}fitChoice(ctx,tmp);}
  function mainCharacter(){
