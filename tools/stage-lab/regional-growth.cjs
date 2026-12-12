@@ -28,17 +28,17 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    for(const id of offers){if(C.skillPrice(s,id)<=s.coins&&buy("skill",id)&&policy==="mixed")break;}
   }
   if(["weapon","shotgun","rifle","split","mixed"].includes(policy)){
-   for(let n=0;n<40;n++){const choices=[0,1].map(side=>({side,id:policy==="shotgun"?"shotgun":policy==="rifle"?"rifle":policy==="split"?(side===0?"shotgun":"rifle"):s.hands[side].equipped})).filter(q=>(s.hands[q.side].owned[q.id]??0)<s.labEconomy.weaponLevelCap&&C.weaponPrice(s,q.side,q.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side);if(!choices.length||!buy("weapon",choices[0].id,choices[0].side)||policy==="mixed")break;}
+   for(let n=0;n<40;n++){const choices=[0,1].map(side=>({side,id:policy==="shotgun"?"shotgun":policy==="rifle"?"rifle":policy==="split"||policy==="mixed"?(side===0?"shotgun":"rifle"):s.hands[side].equipped})).filter(q=>(s.hands[q.side].owned[q.id]??0)<s.labEconomy.weaponLevelCap&&C.weaponPrice(s,q.side,q.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side);if(!choices.length||!buy("weapon",choices[0].id,choices[0].side)||policy==="mixed")break;}
   }return bought;
  }
  const stateCache=new Map(),memo=new Map();let prepared=0;
  function buildStates(d,options={}){
-  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
+  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
   const seed=d.progression?.mapSeed??42,known=new Map(),invalid=[];
   for(const raw of readDrafts()){if(!raw||raw.gridCols!==5||raw.id===d.id||(raw.progression?.mapSeed??42)!==seed)continue;try{const b=compile(raw);if(b.unsupported.length||raw.combatProfile!=="hybrid-v2")continue;known.set(raw.id,{draft:raw,definition:b.definition});}catch(e){invalid.push({id:raw.id,error:e.message});}}
   const paths=pathsFor(d,known,!!options.priorOnly),states=[],errors=[];
   if(!paths.reachable)return {paths,states,errors:[{reason:"GROWTH_PATH_UNPROVEN",missing:paths.missing}],invalid};
-  const plans=[["shortest",paths.shortest],["extended",paths.extended]].filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));
+  const plans=(options.shortestOnly?[["shortest",paths.shortest]]:[["shortest",paths.shortest],["extended",paths.extended]]).filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));
 
   for(const [mode,route] of plans)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
    const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];
@@ -61,14 +61,14 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const result={paths,states,errors,invalid};stateCache.set(cacheKey,result);return result;
  }
  function audit(d,definition,options={}){
-  const pack=buildStates(d),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:0,partial:true};
+  const pack=buildStates(d,options),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:0,partial:true};
   for(const {state,...proof} of pack.states){const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy);
    if(!cache.has(k)){const idle=runIdle(d,definition,state),answer=options.fast&&!idle.passed?null:runNormal(d,definition,state,{growth:true});cache.set(k,{idle,answer});}
    const {idle,answer}=cache.get(k);if(!idle.passed)flags.push(idle.reason==="IDLE_CLEAR"?"UPGRADED_IDLE_CLEAR":idle.reason==="MONSTER_STUCK"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
    rows.push({...proof,idle,answer,passed:idle.passed&&!!answer?.passed});if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:cache.size,partial:true};
   }
   if(!rows.length)flags.push("GROWTH_PATH_UNPROVEN");
-  return {passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,uniqueBuilds:cache.size,rows,scope:"actual connected first-clear paths: shortest and all currently available connected candidate stages, 7 purchase strategies, 2 skill shop seeds; unbounded farming excluded"};
+  return {passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,uniqueBuilds:cache.size,rows,scope:options.shortestOnly?"actual shortest reachable clear path, 7 purchase strategies and sampled skill slots; early design gate only":"actual connected first-clear paths: shortest and all currently available connected candidate stages, 7 purchase strategies, 2 skill shop seeds; unbounded farming excluded"};
  }
  return {buildStates,audit,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size})};
 }
