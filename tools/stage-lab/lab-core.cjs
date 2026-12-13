@@ -577,7 +577,12 @@ function regionPlan(region,mapSeed=42){
  return [...normal,...boss].map((p,i)=>({id:p.n.id,displayId:p.n.displayId,tier:p.n.tier,boss:p.n.checkpoint,links:p.links.filter(q=>allowed.has(q)),duration:Math.max(24,Math.min(60,p.n.duration)),difficulty:p.n.checkpoint?Math.min(10,3+region):Math.min(10,Math.max(1,region+Math.floor(i/6)+(p.n.tier>=2?2:0))),reward:p.n.reward,coins:p.n.coins,curveTarget:curve.target(region,p.n.displayId,z.records.length),curveBand:curve.band(region)}));
 }
 function regionCurveAudit(current,previous,older,session){readRequiredRules();const entry=current.find(d=>d.displayId?.endsWith("-1"));fail(entry,"missing region entry");return require("./region-curve.cjs").factory(C,economy,compile).audit(current,previous,older,session.buildStates(entry,{priorOnly:true}));}
+const exactScreenMemo=new Map();
 function screenCandidate(d,others=[]){
+ const key=JSON.stringify([d,others]);if(exactScreenMemo.has(key))return copy(exactScreenMemo.get(key));
+ const v=screenCandidateUncached(d,others);exactScreenMemo.set(key,copy(v));if(exactScreenMemo.size>48)exactScreenMemo.delete(exactScreenMemo.keys().next().value);return v;
+}
+function screenCandidateUncached(d,others=[]){
  const b=compile(d);if(b.unsupported.length)return {passed:false,flags:b.unsupported};
  const terrain=terrainQuality(d.id,d.duration,C.background.forDraft(d)),density=densityQuality(d,b.definition);
  if(!terrain.passed||!density.passed)return {passed:false,flags:[...terrain.flags,...density.flags],terrain,density};
@@ -593,7 +598,7 @@ function repairLocalRoute(d,others=[],initial=null){
  if(report.passed||!report.flags.some(f=>["ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN","PREAUTHORED_ANSWER_FAILED","INPUT_SENSITIVE","INTRO_RHYTHM_FAILED","LIVE_LARGE_COVER_GAP","CROWD_SINGLE_FILE","CROWD_OVERLAP","MONSTER_STUCK"].includes(f)))return {draft:d,report,repaired:false};
  const b=compile(d),primary=proven(d),minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");
  // Never search a winning route to hide an idle or placement failure.
- if(!idleDeathTest(d,b.definition,primary.state).passed||!idleDeathTest(d,b.definition,minimum.state).passed)return {draft:d,report,repaired:false};
+ if(report.basic?.primary?.passed===false||report.basic?.minimum?.passed===false||(!report.basic?.primary?.passed&&!idleDeathTest(d,b.definition,primary.state).passed)||(!report.basic?.minimum?.passed&&!idleDeathTest(d,b.definition,minimum.state).passed))return {draft:d,report,repaired:false};
  const p=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,b.definition,primary.state,{limit:d.duration>=35?6:4,force:true});
  for(const row of p.rows.filter(x=>x.name!=="authored"&&x.proof.won&&x.proof.minHpPercent>=40&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
   const q=copy(d);q.route=copy(row.route);q.routeStyle="custom";q.revision=(q.revision??1)+1;q.answerPlan={version:1,method:"route-first",actions:q.route.slice(1).map(([tick,x,y])=>({tick,x,y,intent:"visible-state tactical route"}))};

@@ -46,7 +46,16 @@ function factory(L){
  }
  function session(b){const key=b.region+":"+b.mapSeed+":"+b.cohort+":"+JSON.stringify(b.stages.map(s=>s.draft));if(cached?.key!==key)cached={key,value:L.regionalGrowth(b.stages.map(s=>s.draft).filter(Boolean))};return cached.value;}
  function invalidate(b){b.cohort++;cached=null;earlyCached=null;b.curve=null;for(const s of b.stages){s.growth=null;s.strict=null;}}
- function failStage(b,s,flags,detail,phase){s.lastFlags=flags.length?flags:["UNKNOWN_FAILURE"];const next=repairSettings(s.settings,s.lastFlags,s.attempts);s.settings=next.settings;s.history.push({phase,flags:s.lastFlags,action:next.action,attempt:s.attempts,...(detail?{detail}: {})});if(s.history.length>30)s.history.shift();const changed=!!s.draft;s.draft=null;s.local=null;s.phase="BUILD";if(changed)invalidate(b);b.phase="BUILD";}
+ function failStage(b,s,flags,detail,phase){s.lastFlags=flags.length?flags:["UNKNOWN_FAILURE"];const next=repairSettings(s.settings,s.lastFlags,s.attempts);
+ const family=s.lastFlags.slice().sort().join("|"),repeats=s.history.slice(-5).filter(x=>(x.flags??[]).slice().sort().join("|")===family).length;
+ if(repeats>=3&&repeats%2===1){
+  const t=next.settings.tuning,turn=(s.strategySwitches??0)+1;s.strategySwitches=turn;
+  next.settings.seed=((next.settings.seed??42)+104729+turn*7919)%2147483648;
+  if(/STUCK|BLOCKED|SPAWN|OVERLAP/.test(family)){t.entryClear=36;t.clearance=34;t.spacing=26;t.frontBias=0;t.cover=3.5;t.arenaAt=.52+turn%3*.05;next.action="SWITCH_ENTRY_GEOMETRY";}
+  else if(/IDLE|SIMPLE_ROUTE/.test(family)){t.sustained=1;t.fireLanes=1;t.turretOffset=turn%5-2;t.turretCadence=2.7+turn%4*.35;t.turretProjectileSpeed=90+turn%4*10;t.sustainedDamage=22+turn%4*3;next.action="SWITCH_PRESSURE_GEOMETRY";}
+  else{t.windup=1.05+turn%3*.12;t.fireTempo=.85+turn%4*.15;t.waveIntensity=.9+turn%4*.12;next.action="SWITCH_TACTICAL_LAYOUT";}
+ }
+ s.settings=next.settings;s.history.push({phase,flags:s.lastFlags,action:next.action,attempt:s.attempts,...(detail?{detail}: {})});if(s.history.length>30)s.history.shift();const changed=!!s.draft;s.draft=null;s.local=null;s.phase="BUILD";if(changed)invalidate(b);b.phase="BUILD";}
  function adoptCandidate(b,d){const s=b.stages.find(q=>q.id===d.id);if(!s||s.local?.passed||Boolean(s.boss)!==(d.tier===3)||(d.progression?.mapSeed??42)!==b.mapSeed)return false;if(JSON.stringify(d.progression?.policy)!==JSON.stringify(b.policy))return false;const planned=b.blueprint?.entries.find(e=>e.id===d.id)?.settings;if(planned&&(d.pattern!==planned.pattern||d.terrain!==planned.terrain||d.duration!==planned.duration))return false;const r=L.screenCandidate(d,b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft));if(!r.passed)return false;s.draft=copy(d);s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic};s.phase="LOCAL_ONLY";s.lastFlags=[];s.history.push({phase:"IMPORT",action:"REVALIDATED_SAVED_CANDIDATE",attempt:s.attempts});invalidate(b);b.phase="BUILD";return true;}
  function summary(b){return {concept:b.blueprint?.concept,region:b.region,mapSeed:b.mapSeed,phase:b.phase,cohort:b.cohort,steps:b.steps,budget:b.budget,blocker:b.blocker,counts:{total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length},stages:b.stages.map(s=>({id:s.id,displayId:s.displayId,boss:s.boss,concept:s.concept,attempts:s.attempts,status:s.strict?.passed?"QUALIFIED":s.growth?.passed?"GROWTH_PASSED":s.local?.passed?"LOCAL_ONLY":"PENDING",lastFlags:s.lastFlags,lastRepair:s.history.at(-1)?.action??null}))};}
  function step(b,options={}){
@@ -131,6 +140,26 @@ function factory(L){
   if(b.phase==="STRICT")ids=b.stages.filter(s=>!s.strict?.passed).map(s=>s.id);
   return ids.slice(0,limit);
  }
+ function targetStamp(s,phase){
+  const q=copy(s);
+  if(phase==="BUILD"||phase==="RECHECK"){delete q.growth;delete q.strict;}
+  return JSON.stringify(q);
+ }
+ function mergeCompleted(b,result){
+  const {id,basePhase,baseCohort,baseStage,batch}=result;
+  const current=b.stages.find(s=>s.id===id);
+  if(!current||b.phase!==basePhase||targetStamp(current,basePhase)!==baseStage)return {batch:b,accepted:false};
+  if((basePhase==="GROWTH"||basePhase==="STRICT")&&b.cohort!==baseCohort)return {batch:b,accepted:false};
+  if(basePhase==="GROWTH"||basePhase==="STRICT"){
+   const next=batch.stages.find(s=>s.id===id),key=basePhase==="GROWTH"?"growth":"strict";
+   if(batch.cohort===baseCohort&&batch.phase===basePhase&&next?.[key]?.passed){
+    b.stages[b.stages.indexOf(current)]=next;b.steps++;return {batch:b,accepted:true};
+   }
+   if(batch.cohort===baseCohort&&batch.phase==="BLOCKED"){b.phase=batch.phase;b.blocker=batch.blocker;b.steps++;return {batch:b,accepted:true};}
+   batch.steps=b.steps+1;return {batch,accepted:true};
+  }
+  return {batch:mergeParallel(b,[{...result,basePhase:b.phase,baseCohort:b.cohort,baseSteps:b.steps}]),accepted:true};
+ }
  function mergeParallel(b,results){
   const phase=b.phase,cohort=b.cohort,baseSteps=b.steps;
   if(results.some(x=>x.baseCohort!==cohort||x.basePhase!==phase||x.baseSteps!==baseSteps))throw Error("parallel cohort changed");
@@ -160,6 +189,6 @@ function factory(L){
   }else throw Error("unsupported parallel phase "+phase);
   b.steps=baseSteps+results.length;return b;
  }
- return {init,step,summary,extend,recycle,exportBundle,adoptCandidate,upgradeAudit,parallelTargets,mergeParallel};
+ return {init,step,summary,extend,recycle,exportBundle,adoptCandidate,upgradeAudit,parallelTargets,mergeParallel,mergeCompleted,targetStamp};
 }
 module.exports={factory,repairSettings};

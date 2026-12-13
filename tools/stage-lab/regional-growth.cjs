@@ -3,6 +3,8 @@
 // Candidate definitions are read-only evidence, never installed as certified stages.
 const cp=x=>JSON.parse(JSON.stringify(x));
 const policies=["save","weapon","shotgun","rifle","split","skill","mixed"];
+const exactCombatMemo=new Map();
+function exactMemo(key,calculate){if(exactCombatMemo.has(key))return cp(exactCombatMemo.get(key));const v=calculate();exactCombatMemo.set(key,cp(v));if(exactCombatMemo.size>128)exactCombatMemo.delete(exactCombatMemo.keys().next().value);return v;}
 function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function pathsFor(d,known,priorOnly=false){
   const seed=d.progression?.mapSeed??42,target=C.node(seed,...d.id.split("-").map(Number)),atlas=C.atlasGrow(seed,0,0,target.chapter),records=atlas.byId,start=atlas.regions[0].start.n.id;
@@ -78,7 +80,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function audit(d,definition,options={}){
   const pack=buildStates(d,options),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:0,partial:true};
   for(const {state,...proof} of pack.states){const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy);
-   if(!cache.has(k)){const idle=runIdle(d,definition,state),selected=options.fast&&!idle.passed?null:answerFor(d,definition,state);cache.set(k,{idle,answer:selected?.answer??null,selected});}
+   if(!cache.has(k)){const exact=JSON.stringify([d,definition,state]);const idle=exactMemo("idle:"+exact,()=>runIdle(d,definition,state)),selected=options.fast&&!idle.passed?null:exactMemo("answer:"+exact,()=>answerFor(d,definition,state));cache.set(k,{idle,answer:selected?.answer??null,selected});}
    const {idle,answer,selected}=cache.get(k);if(!idle.passed)flags.push(idle.reason==="IDLE_CLEAR"?"UPGRADED_IDLE_CLEAR":idle.reason==="MONSTER_STUCK"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
    rows.push({...proof,idle,answer,route: selected?.route??null,routeSource:selected?.source??null,passed:idle.passed&&!!answer?.passed});if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:cache.size,partial:true};
   }

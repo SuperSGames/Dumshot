@@ -5,7 +5,7 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs', 'tools/stage-lab/regional-growth.cjs']
 permissions:
   contents: write
   actions: write
@@ -40,9 +40,32 @@ jobs:
         id: produce
         shell: bash
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          publish_live() {
+            local file=tools/stage-lab/region-batches/region-live-status.json
+            test -s "$file" || return 0
+            local blob tree parent commit
+            blob=$(git hash-object -w "$file") || return 0
+            tree=$(printf '100644 blob %s\tstatus.json\n' "$blob" | git mktree) || return 0
+            parent=$(git ls-remote origin refs/heads/region-live-status | cut -f1)
+            if test -n "$parent"; then
+              git fetch -q origin "$parent" || return 0
+              test "$(git rev-parse "$parent:status.json" 2>/dev/null)" != "$blob" || return 0
+              commit=$(printf 'Region live progress %s\n' "$GITHUB_RUN_ID" | git commit-tree "$tree" -p "$parent") || return 0
+            else
+              commit=$(printf 'Region live progress %s\n' "$GITHUB_RUN_ID" | git commit-tree "$tree") || return 0
+            fi
+            git push -q origin "$commit:refs/heads/region-live-status" || true
+          }
+          (while true; do publish_live; sleep 45; done) &
+          publisher=$!
           set +e
           timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 2000 --maxBudget 1000 --workers 5 2>&1 | tee /tmp/stage-lab-production.log
           result=${PIPESTATUS[0]}
+          kill "$publisher" 2>/dev/null || true
+          wait "$publisher" 2>/dev/null || true
+          publish_live
           set -e
           echo "exit_code=$result" >> "$GITHUB_OUTPUT"
           tail -n 20 /tmp/stage-lab-production.log
