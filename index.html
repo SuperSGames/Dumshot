@@ -565,7 +565,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
 </style></head><body><div id="app"></div><script src="assets/lab/five-runtime.js?v=525"></script>
 <script>const C=(function makeCore(){
-  const version="5.26";
+  const version="5.27";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20115,6 +20115,50 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   }
   // Entry and chase use separate goals. The first is the same corridor reserved by Lab.
   function entryGoal(x,y){return [x<0?70:x>414?344:x,y<0?80:y>=680?596:y];}
+  // Local crowd flow: recover stalled chasers and find a clear flank in dense groups.
+  function crowdApproach(g,e,gx,gy,m,r,clear){
+    const dx=gx-e.x,dy=gy-e.y,d=Math.hypot(dx,dy);
+    if(d<30||d>230||e.type==="clown"||!e.entryComplete){delete e.crowdProbe;delete e.crowdGoal;return null;}
+    const ux=dx/d,uy=dy/d;
+    if(!e.crowdProbe)e.crowdProbe={x:e.x,y:e.y,tick:g.tick};
+    if(g.tick-e.crowdProbe.tick>=30){
+      const stalled=Math.hypot(e.x-e.crowdProbe.x,e.y-e.crowdProbe.y)<8&&d>35;
+      e.crowdProbe={x:e.x,y:e.y,tick:g.tick};
+      if(stalled){
+        const choices=[];
+        for(let i=0;i<16;i++){const a=i*Math.PI/8,x=e.x+Math.cos(a)*55,y=e.y+Math.sin(a)*55;
+          if(x<12||x>402||y<12||y>668||blocked(g,x,y,r)||wallHit(g,e.x,e.y,x,y,r)!==Infinity)continue;
+          const density=g.enemies.reduce((v,z)=>v+(z!==e&&z.hp>0&&!z.behavior?.screenPattern?Math.max(0,38-Math.hypot(x-z.x,y-z.y)):0),0);
+          const score=density*2+Math.hypot(x-gx,y-gy)*.4;
+          choices.push({x,y,score});
+        }
+        choices.sort((a,b)=>a.score-b.score);
+        if(choices.length)e.crowdGoal={...choices[0],until:g.tick+90};
+      }
+    }
+    if(e.crowdGoal){const q=e.crowdGoal,dx=q.x-e.x,dy=q.y-e.y,dist=Math.hypot(dx,dy);if(g.tick<q.until&&dist>2){const a=e.x+dx/dist*Math.min(m,dist),b=e.y+dy/dist*Math.min(m,dist);if(wallHit(g,e.x,e.y,a,b,r)===Infinity&&!blocked(g,a,b,r))return [a,b];}delete e.crowdGoal;}
+    if(!clear)return null;
+    // Small groups keep direct contact pressure; dense groups use a flank.
+    if(g.enemies.filter(z=>z.hp>0&&!z.behavior?.screenPattern&&Math.hypot(z.x-gx,z.y-gy)<140).length<7)return null;
+    const jam=g.enemies.some(z=>{if(z===e||z.hp<=0||z.behavior?.screenPattern)return false;const a=z.x-e.x,b=z.y-e.y,front=a*ux+b*uy;return front>0&&front<40&&Math.abs(a*uy-b*ux)<24;});
+    if(!jam&&!(e.crowdUntil>g.tick))return null;
+    if(jam&&!(e.crowdUntil>g.tick)){e.crowdSide=e.crowdSide??((e.bornTick??0)%2?1:-1);e.crowdUntil=g.tick+80;}
+    for(const side of [e.crowdSide??1,-(e.crowdSide??1)]){
+      const a=e.x+(ux*.3-uy*side*.9539392014)*m,b=e.y+(uy*.3+ux*side*.9539392014)*m;
+      if(a<12||a>402||b<12||b>668||wallHit(g,e.x,e.y,a,b,r)!==Infinity||blocked(g,a,b,r))continue;
+      e.crowdSide=side;return [a,b];
+    }
+    return null;
+  }
+  function alternativeEntry(g,e,r,gx,gy){
+    const options=[];
+    for(const dx of [0,-32,32,-64,64,-96,96])for(const dy of [0,-32,32,-64,64,-96,96]){
+      const x=clamp(gx+dx,32,382),y=clamp(gy+dy,48,632);
+      if(!blocked(g,x,y,r)&&wallHit(g,e.x,e.y,x,y,r)===Infinity)options.push([x,y]);
+    }
+    options.sort((a,b)=>Math.hypot(a[0]-gx,a[1]-gy)-Math.hypot(b[0]-gx,b[1]-gy));
+    return options[0]??null;
+  }
   function moveEnemy(g,e,x,y,dt){
     const m=e.speed*dt,r=e.type==="boss"?24:12;
     if(e.entryComplete===undefined){e.entryComplete=e.x>=0&&e.x<=414&&e.y>=0&&e.y<680;if(!e.entryComplete)e.entryGoal=entryGoal(e.x,e.y);}
@@ -20127,6 +20171,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     const clear=wallHit(g,e.x,e.y,gx,gy,r)===Infinity;
     if(clear){e.navRoute=[];e.navCheck=0;}else if((e.navCheck??0)<=g.tick||!e.navRoute?.length){e.navCheck=g.tick+9+(e.bornTick%5);e.navRoute=enemyDetour(g,e,r,gx,gy);}
     let tx=gx,ty=gy;if(e.navRoute?.length){while(e.navRoute.length&&Math.hypot(e.navRoute[0][0]-e.x,e.navRoute[0][1]-e.y)<Math.max(2,m))e.navRoute.shift();if(e.navRoute.length)[tx,ty]=e.navRoute[0];}
+    if(!e.entryComplete&&!clear&&!e.navRoute?.length&&(e.entryRetry??0)<=g.tick){e.entryRetry=g.tick+15;const alternate=alternativeEntry(g,e,r,gx,gy);if(alternate){[tx,ty]=alternate;e.entryGoal=alternate;}}
+    if(e.entryComplete){const around=crowdApproach(g,e,gx,gy,m,r,clear);if(around){[e.x,e.y]=around;return;}}
     const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy)||1,ox=e.x,oy=e.y,nx=e.x+dx/d*Math.min(m,d),ny=e.y+dy/d*Math.min(m,d);
     if(wallHit(g,e.x,e.y,nx,ny,r)===Infinity&&!blocked(g,nx,ny,r)){e.x=nx;e.y=ny;}else moveBody(g,e,nx,ny,r);
     if(Math.hypot(e.x-ox,e.y-oy)<m*.15){e.navCheck=0;const opts=[];for(const k of [1,-1,2,-2,3,-3,4]){const angle=Math.atan2(dy,dx)+k*Math.PI/4,a=e.x+Math.cos(angle)*m,b=e.y+Math.sin(angle)*m;if(wallHit(g,e.x,e.y,a,b,r)===Infinity&&!blocked(g,a,b,r))opts.push([a,b]);}opts.sort((a,b)=>Math.hypot(a[0]-tx,a[1]-ty)-Math.hypot(b[0]-tx,b[1]-ty));if(opts.length)[e.x,e.y]=opts[0];}
