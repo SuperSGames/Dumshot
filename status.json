@@ -1,208 +1,63 @@
 {
   "schema": 1,
-  "runId": "49098452455",
-  "runNumber": 74,
+  "runId": "49098951975",
+  "runNumber": 75,
   "runAttempt": 1,
-  "commit": "45c878c6d3e3c96416c6f003e3d2297e2d514fcb",
-  "phase": "error",
-  "updatedAt": "2026-12-13T10:31:11.055Z",
-  "sampleQualityReady": true,
+  "commit": "4f10cba53d042c65e2a1869cacc606d6701306d2",
+  "phase": "analysis",
+  "updatedAt": "2026-12-13T10:34:32.309Z",
+  "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 76.44,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserDiagnosis": {
-        "key": "horde",
-        "kind": "RUNTIME_DIVERGENCE",
-        "policy": "edge",
-        "fields": [
-          "hp"
-        ],
-        "first": {
-          "tick": 941,
-          "fields": [
-            "enemyState"
-          ],
-          "node": [
-            941,
-            189.3425,
-            369,
-            120,
-            111.009515,
-            152.855055,
-            74.275,
-            34,
-            57,
-            23,
-            1,
-            0,
-            10467.457072,
-            0
-          ],
-          "browser": [
-            941,
-            189.3425,
-            369,
-            120,
-            111.009515,
-            152.855055,
-            74.275,
-            34,
-            57,
-            23,
-            1,
-            0,
-            10467.457071,
-            0
-          ]
-        },
-        "bareFirst": {
-          "tick": 941,
-          "fields": [
-            "enemyState"
-          ],
-          "node": [
-            941,
-            189.3425,
-            369,
-            120,
-            111.009515,
-            152.855055,
-            74.275,
-            34,
-            57,
-            23,
-            1,
-            0,
-            10467.457072,
-            0
-          ],
-          "browser": [
-            941,
-            189.3425,
-            369,
-            120,
-            111.009515,
-            152.855055,
-            74.275,
-            34,
-            57,
-            23,
-            1,
-            0,
-            10467.457071,
-            0
-          ]
-        }
-      },
-      "browserError": "cross-runtime differences remain: edge:hp, idle:ticks,kills"
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 81.98,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:79)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 5,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 93.28,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:79)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 56.05,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:79)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      "browser": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 1,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 149.51,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:79)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      "browser": false
     }
-  ],
-  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
+  ]
 }
