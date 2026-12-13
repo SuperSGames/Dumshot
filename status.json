@@ -1,16 +1,13 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:38:39.480Z",
+  "updatedAt": "2026-12-13T12:38:47.440Z",
   "phase": "BUILD",
   "cohort": 37,
-  "steps": 6498,
+  "steps": 6506,
   "workers": 5,
   "active": [
     "1-8",
-    "1-13",
-    "1-5",
-    "1-7",
-    "1-3"
+    "1-13"
   ],
   "counts": {
     "total": 24,
@@ -32,7 +29,7 @@
     },
     {
       "id": "1-3",
-      "attempts": 32,
+      "attempts": 34,
       "totalAttempts": 1651,
       "local": false,
       "growth": false,
@@ -54,15 +51,15 @@
     },
     {
       "id": "1-5",
-      "attempts": 276,
+      "attempts": 278,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
-        "IDLE_SURVIVED"
+        "MONSTER_STUCK"
       ],
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES_RESEED"
+      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
     },
     {
       "id": "1-4",
@@ -109,7 +106,7 @@
     },
     {
       "id": "1-7",
-      "attempts": 120,
+      "attempts": 124,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -117,7 +114,7 @@
       "flags": [
         "IDLE_SURVIVED"
       ],
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES_RESEED"
+      "repair": "SWITCH_PRESSURE_GEOMETRY"
     },
     {
       "id": "1-21",
