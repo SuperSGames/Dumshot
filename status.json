@@ -4,10 +4,10 @@
   "runNumber": 90,
   "runAttempt": 1,
   "commit": "44ca2fd220373b5ff2900c90cd3c378cea569bc3",
-  "phase": "browser",
-  "updatedAt": "2026-12-13T13:11:48.305Z",
+  "phase": "finalizing",
+  "updatedAt": "2026-12-13T13:12:02.695Z",
   "sampleQualityReady": true,
-  "browserComplete": false,
+  "browserComplete": true,
   "stages": [
     {
       "key": "horde",
@@ -201,7 +201,7 @@
       "budget": 16,
       "winCount": 1,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
@@ -213,9 +213,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 52.81,
+      "hp": 52.81250000000001,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     }
   ]
 }
