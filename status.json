@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "bcb614dfcefafe510eff46e2efa13c754c8c0495",
   "phase": "diversity",
-  "updatedAt": "2026-12-13T11:39:23.194Z",
+  "updatedAt": "2026-12-13T11:39:33.200Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,7 +31,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 14,
+      "attempt": 15,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -39,10 +39,11 @@
       ],
       "browser": false,
       "last": {
-        "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:turret",
+        "reason": "직전 실패 원인 직접 수정: MEASURED_formation-projectile / 실제 통로 정체 road_barrier / 해당 장애물 위치 개선",
+        "action": "fix-obstacle-stall",
         "qualityReasons": [
-          "FRAGILE_CLEAR"
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
         ],
         "error": null
       },
