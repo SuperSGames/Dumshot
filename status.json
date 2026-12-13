@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "bcb614dfcefafe510eff46e2efa13c754c8c0495",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:30:12.990Z",
+  "updatedAt": "2026-12-13T11:30:22.995Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,16 +31,16 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 10,
+      "attempt": 11,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치",
-        "action": "expose-terminal-large",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
+        "action": "large-motion",
         "qualityReasons": [
-          "NO_CLEAR",
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "error": null
