@@ -50,6 +50,15 @@ function adaptiveFactory(){
   if(hard){
    if(evidence.category==="formation-contact"&&b.formation)push("실제 편대 돌진 접촉 피해 과다 / 공격수·하강 간격 분산","fix-formation-contact",(d,c)=>{const p=d.timeline.profiles.formation,old=clone(p);p.maxAttackers=Math.max(1,(p.maxAttackers??2)-1);p.attackIntervalTicks=Math.min(120,Math.max(40,Math.round((p.attackIntervalTicks??24)*1.5)));p.diveSpeed=Math.max(130,Math.round((p.diveSpeed??230)*.8));p.maxDiveY=Math.max(330,Math.round((p.maxDiveY??475)*.9));if(JSON.stringify(old)!==JSON.stringify(p))c.push({field:"formation.contact",from:old,to:p});});
    if(evidence.category==="formation-projectile"&&b.formation)push("실측 편대 탄막 피해 집중 / 발사 간격과 피해량 조정","fix-formation-shot",(d,c)=>{const p=d.timeline.profiles.formation,old=clone(p);p.bulletDamageFactor=round(Math.max(.15,(p.bulletDamageFactor??.9)*.72));p.attackIntervalTicks=Math.min(120,Math.max(32,Math.round((p.attackIntervalTicks??24)*1.3)));if(JSON.stringify(old)!==JSON.stringify(p))c.push({field:"formation.shot",from:old,to:p});});
+   if(evidence.category==="formation-projectile"&&b.formation){
+    const shotEdits=[
+     ["formation-shot-damage","탄막 피해량만 완화",p=>{p.bulletDamageFactor=round(Math.max(.1,(p.bulletDamageFactor??.9)*.55));}],
+     ["formation-shot-density","탄막 겹침 분리",p=>{p.bulletCount=Math.max(1,(p.bulletCount??3)-1);p.maxAttackers=Math.max(1,(p.maxAttackers??2)-1);}],
+     ["formation-shot-tempo","편대 공격 간격 확보",p=>{p.attackIntervalTicks=Math.min(120,Math.max(40,Math.round((p.attackIntervalTicks??24)*1.6)));p.warningTicks=Math.min(120,Math.max(45,Math.round((p.warningTicks??40)*1.4)));}],
+     ["formation-shot-speed","탄막 회피 시간 확보",p=>{p.bulletSpeed=Math.max(40,Math.round((p.bulletSpeed??115)*.75));}],
+     ["formation-shot-overlap","편대 탄막의 동시 공격과 피해 복합 보정",p=>{p.maxAttackers=1;p.bulletCount=Math.max(1,(p.bulletCount??3)-1);p.bulletDamageFactor=round(Math.max(.1,(p.bulletDamageFactor??.9)*.7));p.attackIntervalTicks=Math.min(120,Math.max(40,Math.round((p.attackIntervalTicks??24)*1.5)));}]
+    ];for(const [action,reason,edit] of shotEdits)push(reason,action,(d,c)=>{const f=d.timeline.profiles.formation,old=clone(f);edit(f);if(JSON.stringify(old)!==JSON.stringify(f))c.push({field:"formation.projectile",from:old,to:f});});
+   }
    if(evidence.category?.startsWith("contact-"))push("실측 "+evidence.category+" 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산","fix-contact-wave",(d,c)=>{const type=evidence.category.slice(8),peak=evidence.tick??0,ws=(d.draft.waves??[]).filter(w=>!w.screenPattern&&w.type===type&&Array.isArray(w.entries)&&w.entries.length>1).sort((x,y)=>Math.abs(x.tick-peak)-Math.abs(y.tick-peak)).slice(0,2);for(const w of ws){const before=w.entries.map(e=>e[0]),after=before.map((t,i)=>Math.min(d.draft.duration*60,t+i*10));if(after.some((t,i)=>i&&t<=after[i-1]))continue;w.entries=w.entries.map((e,i)=>[after[i],...e.slice(1)]);if(JSON.stringify(before)!==JSON.stringify(after))c.push({field:"wave."+w.tick+".spacing",from:before,to:after});}});
    if(evidence.block&&evidence.block.count>=30)push("실제 통로 정체 "+evidence.block.kind+" / 해당 장애물 위치 개선","fix-obstacle-stall",(d,c)=>{const o=d.draft.obstacles.find(x=>x.col===evidence.block.col&&x.row===evidence.block.row&&x.kind===evidence.block.kind);if(!o)return;const width=k=>["wrecked_car","broken_wall","concrete_barrier_wide","barrel_group","crate_wide","sandbags_wide"].includes(k)?2:1;const w=width(o.kind),others=[...d.draft.obstacles.filter(x=>x!==o),...d.draft.turrets];const candidates=[o.col-1,o.col+1,0,5-w].filter(x=>x>=0&&x+w<=5&&x!==o.col&&!others.some(z=>z.row===o.row&&x<z.col+width(z.kind)&&x+w>z.col));if(candidates.length){const from=o.col;o.col=candidates[0];c.push({field:"obstacle."+o.row+".col",from,to:o.col});}});
    const factor=!q.winCount&&killRatio<.55?.62:.84;
@@ -167,8 +176,21 @@ function adaptiveFactory(){
   }else if(hard){flag=hard;kind="ACTIVE_"+(source??"UNATTRIBUTED");actions=source==="turret"?["scale:turret","stagger-turrets","split-threat-window","scale:turretHP"]:source==="large"?["scale:large","scale:barrage"]:["scale:chase","scale:formation","spread-pursuit-wave","scale:large"];if(e.winCount>=2&&idle.result==="lost")actions=["repair-fragile-0.65",...actions,"repair-fragile-0.48","repair-fragile-0.82"];}
   else if(flags.includes("WEAK_SIGNATURE")){flag="WEAK_SIGNATURE";kind="SIGNATURE";actions=["boss-phase-coverage","formation-cycle","scale:signature","scale:blast","scale:barrageInverse"];}
   else if(flags.includes("TOO_EASY")){flag="TOO_EASY";kind="TOO_EASY";actions=["boss-pressure","scale:chase","scale:large","scale:turret","scale:formation","scale:barrage"];}
-  const measured=measuredCause(e,flags);if(hard&&!idleFlag&&measured.category){kind="MEASURED_"+measured.category;const direct=measured.category==="formation-contact"?["fix-formation-contact"]:measured.category==="formation-projectile"?["fix-formation-shot"]:measured.category.startsWith("contact-")?["fix-contact-wave"]:measured.category.startsWith("large-")?["scale:large"]:measured.category.startsWith("turret-")?["scale:turret","stagger-turrets"]:[];actions=[...(measured.block?.count>=30?["fix-obstacle-stall"]:[]),...direct,...actions];}
+  const measured=measuredCause(e,flags);if(hard&&!idleFlag&&measured.category){kind="MEASURED_"+measured.category;const direct=measured.category==="formation-contact"?["fix-formation-contact"]:measured.category==="formation-projectile"?["fix-formation-shot","formation-shot-damage","formation-shot-density","formation-shot-tempo","formation-shot-speed","formation-shot-overlap","scale:formation"]:measured.category.startsWith("contact-")?["fix-contact-wave"]:measured.category.startsWith("large-")?["scale:large"]:measured.category.startsWith("turret-")?["scale:turret","stagger-turrets"]:[];actions=[...(measured.block?.count>=30?["fix-obstacle-stall"]:[]),...direct];}
   return {kind,flag,source:measured.category??source,window:(best.damageWindows??[])[0]??null,survivors:survivors.slice(0,8),actions,measured};
+ }
+ function relevant(why,action){
+  // A measured cause has an explicit allowlist. "meta" does not grant permission
+  // to change unrelated parameters. Control/alternate candidates are hypotheses,
+  // not causal repairs and have no parent.
+  return !why?.kind.startsWith("MEASURED_")||why.actions.includes(action.replace(/^meta:/,""));
+ }
+ function pairedDamage(parent,child,category){
+  if(!category)return null;
+  const routes=(parent.runs??[]).filter(r=>r.policy!=="idle"&&(r.result!=="won"||r.hp/Math.max(1,r.maxHp??parent.best.maxHp)<.25));
+  if(!routes.length)return null;let before=0,after=0,n=0;
+  for(const a of routes){const b=(child.runs??[]).find(r=>r.policy===a.policy);if(!b||!a.failureEvidence?.damageByCause||!b.failureEvidence?.damageByCause)continue;before+=a.failureEvidence.damageByCause[category]?.amount??0;after+=b.failureEvidence.damageByCause[category]?.amount??0;n++;}
+  return n?{before,after,routes:n}:null;
  }
  function distance(e,flag,minWins){
   const b=e.best??{},i=e.idle??{};
@@ -180,7 +202,7 @@ function adaptiveFactory(){
  }
  function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{},memory=null}){
   if(!Number.isInteger(budget)||budget<1||budget>100)throw Error("adaptive budget 1..100");
-  const queue=[],seen=new Set(),records=[],accepted=[],errors=[],failedRepairs=new Map();
+  const queue=[],seen=new Set(),records=[],accepted=[],errors=[],failedRepairs=new Map(),repairTrials=new Map();
   function identity(x){return JSON.stringify({draft:x.draft,timeline:x.timeline});}
   function enqueue(q){const id=identity(q.design);if(!seen.has(id)){seen.add(id);queue.push(q);}}
   for(const d of memory?.seeds()??[])enqueue({design:d,parent:null,reason:"저장된 최선 경험에서 재개",action:"resume",changes:[]});
@@ -196,10 +218,19 @@ function adaptiveFactory(){
     try{const before=queue.length;enqueue({design:alternate(++alternates),parent:null,reason:"독립 배치 탐색 예약",action:"alternate",changes:[]});if(queue.length>before)queue.unshift(queue.pop());}catch(e){errors.push(String(e.message));}
    }
    if(!queue.length){if(!alternate||alternates>=3)break;try{const d=alternate(++alternates);enqueue({design:d,parent:null,reason:"수치 탐색 소진 / 대체 배치 검증",action:"alternate",changes:[]});}catch(e){errors.push(String(e.message));continue;}if(!queue.length)continue;}
-   const node=queue.shift(),id=iteration++;let counted=false;
+   // Enforce the same causal permission at dispatch, including old queued
+   // siblings, stall recovery and learned variants. Never label an unrelated
+   // parameter sweep as a repair of an observed source.
+   let node=queue.shift();const parentNode=accepted.find(x=>x.id===node.parent),why=parentNode?.record.diagnosis;
+   if(!relevant(why,node.action)){continue;}
+   const trialKey=why?.kind+"|"+node.action.replace(/^meta:/,"");
+   if(why?.kind.startsWith("MEASURED_")&&(failedRepairs.get(trialKey)??0)>=2)continue;
+   if(why?.kind.startsWith("MEASURED_"))repairTrials.set(trialKey,(repairTrials.get(trialKey)??0)+1);
+   const id=iteration++;let counted=false;
    try{
     const e=evaluate(node.design,node);if(e.knownFailure){reused++;counted=true;const r={id,parent:node.parent,reason:"동일 조건의 검증된 실패 재시도 방지",action:node.action,changes:node.changes,qualityReasons:e.knownFailure.flags,skipped:true,reusedEvaluation:true,freshAttempts:fresh};records.push(r);onAttempt(r);continue;}if(e.reusedEvaluation)reused++;else fresh++;counted=true;e.featureOK=featureActive(e.best.feature);e.diversityWarnings=neighborCheck(node.design,e);
-    const reasons=diagnose(e,minWins),diagnosis=cause(e,reasons),parentTrial=accepted.find(x=>x.id===node.parent),prior=parentTrial?.record.diagnosis,repairOutcome=prior?.flag?{cause:prior.kind,action:node.action,before:distance(parentTrial.evaluation,prior.flag,minWins),after:distance(e,prior.flag,minWins),newFailures:reasons.filter(x=>!parentTrial.record.qualityReasons.includes(x))}:null;if(repairOutcome){repairOutcome.improved=repairOutcome.after<repairOutcome.before-1e-6&&!repairOutcome.newFailures.length;if(!repairOutcome.improved){const k=prior.kind+"|"+node.action;failedRepairs.set(k,(failedRepairs.get(k)??0)+1);}console.log("LAB_CAUSE_RESULT "+JSON.stringify(repairOutcome));}const record={diagnosis,repairOutcome,id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e),reusedEvaluation:!!e.reusedEvaluation,freshAttempts:fresh,diagnostic:{idleRemaining:e.idle.remainingEnemies??[],bestDamageWindows:e.best.damageWindows??[],lostRoutes:e.runs.filter(r=>r.policy!=="idle"&&r.result!=="won").length}};
+    const reasons=diagnose(e,minWins),diagnosis=cause(e,reasons),parentTrial=accepted.find(x=>x.id===node.parent),prior=parentTrial?.record.diagnosis,repairOutcome=prior?.flag?{cause:prior.kind,action:node.action,before:distance(parentTrial.evaluation,prior.flag,minWins),after:distance(e,prior.flag,minWins),newFailures:reasons.filter(x=>!parentTrial.record.qualityReasons.includes(x))}:null;if(repairOutcome){const measured=prior.kind.startsWith("MEASURED_")?pairedDamage(parentTrial.evaluation,e,prior.measured?.category):null;repairOutcome.sourceDamage=measured;const sourceImproved=measured&&measured.before>0&&measured.after<=measured.before*.9,sourceWorsened=measured&&measured.after>measured.before*1.05;
+    repairOutcome.improved=!repairOutcome.newFailures.length&&!sourceWorsened&&(repairOutcome.after<repairOutcome.before-1e-6||sourceImproved&&repairOutcome.after<=repairOutcome.before+1e-6);if(!repairOutcome.improved){const k=prior.kind+"|"+node.action.replace(/^meta:/,"");failedRepairs.set(k,(failedRepairs.get(k)??0)+1);}console.log("LAB_CAUSE_RESULT "+JSON.stringify(repairOutcome));}const record={diagnosis,repairOutcome,id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e),reusedEvaluation:!!e.reusedEvaluation,freshAttempts:fresh,diagnostic:{idleRemaining:e.idle.remainingEnemies??[],bestDamageWindows:e.best.damageWindows??[],lostRoutes:e.runs.filter(r=>r.policy!=="idle"&&r.result!=="won").length}};
     records.push(record);onAttempt(record);memory?.learn({node,record,evaluation:e,parent:records.find(r=>r.id===node.parent)});accepted.push({...node,evaluation:e,id,record});
     accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
     if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:fresh,reused,visited:iteration,stop:"QUALITY_GATES_MET"};
@@ -207,7 +238,7 @@ function adaptiveFactory(){
     if(!e.reusedEvaluation){const v=metric(e,reasons);if(v>bestMetric+15){bestMetric=v;stalled=0;}else stalled++;const fam=family(node.action);triedFamilies.set(fam,(triedFamilies.get(fam)??0)+1);}
     if(stalled>=4){
      const best=accepted.slice().sort((a,b)=>metric(b.evaluation,b.record.qualityReasons)-metric(a.evaluation,a.record.qualityReasons)||a.id-b.id)[0];
-     const flags=best.record.qualityReasons,proposals=propose(best,flags,iteration).filter(x=>structural(x.action)).sort((a,b)=>(triedFamilies.get(family(a.action))??0)-(triedFamilies.get(family(b.action))??0)||(memory?.preference(flags,b.action)??0)-(memory?.preference(flags,a.action)??0));
+     const flags=best.record.qualityReasons,proposals=propose(best,flags,iteration).filter(x=>structural(x.action)&&relevant(best.record.diagnosis,x.action)).sort((a,b)=>(triedFamilies.get(family(a.action))??0)-(triedFamilies.get(family(b.action))??0)||(memory?.preference(flags,b.action)??0)-(memory?.preference(flags,a.action)??0));
      const urgent=[];for(const p of proposals){const id=identity(p.design),queued=queue.findIndex(x=>identity(x.design)===id);if(queued>=0)urgent.push(queue.splice(queued,1)[0]);else if(!seen.has(id)){seen.add(id);urgent.push({...p,parent:best.id});}}
      // Old parameter-only siblings cannot monopolize the remaining budget.
      if(urgent.length)queue.unshift(...urgent.slice(0,2));if(urgent.length>2)queue.push(...urgent.slice(2));
@@ -220,7 +251,7 @@ function adaptiveFactory(){
       if(memory)proposals.sort((a,b)=>memory.preference(reasons,b.action)-memory.preference(reasons,a.action));
       if(reasons.includes("IDLE_TIMEOUT")||reasons.includes("WEAK_SIGNATURE"))proposals.sort((a,b)=>Number(structural(b.action))-Number(structural(a.action)));
       // FIFO: evaluate sibling interventions before recursively refining a single knob.
-      for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition","terminal-aimed-pressure","boss-phase-coverage","boss-pressure"].includes(x.action)&&node.action!==x.action&&(!memory||memory.preference(reasons,x.action)>=0))queue.unshift(queue.pop());}
+      for(const x of proposals){if(!relevant(diagnosis,x.action))continue;const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition","terminal-aimed-pressure","boss-phase-coverage","boss-pressure"].includes(x.action)&&node.action!==x.action&&(!memory||memory.preference(reasons,x.action)>=0))queue.unshift(queue.pop());}
       if(!node.action.includes("repair-fragile-")&&reasons.includes("FRAGILE_CLEAR")&&e.winCount>=2&&e.idle.result==="lost"){
        const local=queue.filter(x=>x.parent===id&&x.action.startsWith("repair-fragile-"));
        if(local.length){const rest=queue.filter(x=>!local.includes(x));queue.splice(0,queue.length,...local,...rest);}
@@ -230,7 +261,7 @@ function adaptiveFactory(){
     // Direct repair of measured failure overrides the FIFO backlog.
     const target=repairOutcome&&!repairOutcome.improved?parentTrial:accepted.find(x=>x.id===id);
     if(target){const why=target.record.diagnosis,choices=propose(target,target.record.qualityReasons,iteration);
-     const preferred=choices.filter(x=>why.actions.includes(x.action)).sort((a,b)=>(failedRepairs.get(why.kind+"|"+a.action)??0)-(failedRepairs.get(why.kind+"|"+b.action)??0)||why.actions.indexOf(a.action)-why.actions.indexOf(b.action));
+     const preferred=choices.filter(x=>why.actions.includes(x.action)&&(failedRepairs.get(why.kind+"|"+x.action)??0)<2).sort((a,b)=>(failedRepairs.get(why.kind+"|"+a.action)??0)-(failedRepairs.get(why.kind+"|"+b.action)??0)||(repairTrials.get(why.kind+"|"+a.action)??0)-(repairTrials.get(why.kind+"|"+b.action)??0)||why.actions.indexOf(a.action)-why.actions.indexOf(b.action));
      for(const candidate of preferred){const hash=identity(candidate.design),i=queue.findIndex(x=>identity(x.design)===hash);if(i>=0)queue.splice(i,1);else if(seen.has(hash))continue;else seen.add(hash);
       queue.unshift({...candidate,parent:target.id,reason:"직전 실패 원인 직접 수정: "+why.kind+" / "+candidate.reason});
       console.log("LAB_CAUSE_REPAIR "+JSON.stringify({parent:target.id,cause:why.kind,action:candidate.action,source:why.source,window:why.window}));break;
@@ -241,6 +272,6 @@ function adaptiveFactory(){
   if(!accepted.length)throw Error("adaptive search: no valid candidate "+JSON.stringify(records));
   return {winner:accepted[0],history:records,errors,attempted:fresh,reused,visited:iteration,stop:"BUDGET_OR_SEARCH_EXHAUSTED"};
  }
- return {diagnose,propose,refine,cause,distance,measuredCause};
+ return {diagnose,propose,refine,cause,distance,measuredCause,relevant,pairedDamage};
 }
 module.exports=adaptiveFactory();

@@ -19,7 +19,7 @@ function open(key,revision,options={}){
  function learn({node,record,evaluation,parent}){
   const identity=evaluation.measurementIdentity;if(!identity||evaluation.reusedEvaluation)return;
   const existing=db.observations.some(x=>x.revision===revision&&x.identity===identity);if(existing)return;
-  db.observations.push({revision,identity,action:record.action,flags:record.qualityReasons,score:record.score,hp:record.bestHp,wins:record.winCount,idle:record.idle,diagnostic:{idleRemaining:record.diagnostic?.idleRemaining?.slice(0,8)??[],bestDamageWindows:record.diagnostic?.bestDamageWindows??[],lostRoutes:record.diagnostic?.lostRoutes}});
+  db.observations.push({revision,identity,action:record.action,flags:record.qualityReasons,score:record.score,hp:record.bestHp,wins:record.winCount,idle:record.idle,diagnosis:record.diagnosis??null,repairOutcome:record.repairOutcome??null,diagnostic:{idleRemaining:record.diagnostic?.idleRemaining?.slice(0,8)??[],bestDamageWindows:record.diagnostic?.bestDamageWindows??[],lostRoutes:record.diagnostic?.lostRoutes}});
   db.observations=db.observations.slice(-384);
   if(parent){Meta.update(db.policy,parent,record);const k=statsKey(parent.qualityReasons??[],record.action),a=db.actions[k]??={n:0,improved:0,passed:0,delta:0};a.n++;a.improved+=+(record.score>parent.score);a.passed+=+(!record.qualityReasons.length);a.delta+=Math.max(-1,Math.min(1,(record.score-parent.score)/100000));}
   const candidate={design:copy(node.design),identity,revision,score:record.score,flags:record.qualityReasons,action:record.action};
