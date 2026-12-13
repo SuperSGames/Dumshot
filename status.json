@@ -1,64 +1,63 @@
 {
   "schema": 1,
-  "runId": "49091049544",
-  "runNumber": 0,
+  "runId": "49094104206",
+  "runNumber": 39,
   "runAttempt": 1,
-  "phase": "done",
-  "updatedAt": "2026-12-13T09:13:10.090Z",
-  "sampleQualityReady": false,
-  "browserComplete": true,
+  "commit": "4aa3f920d065677bf62dc184feca08878f108e9a",
+  "phase": "analysis",
+  "updatedAt": "2026-12-13T09:42:15.379Z",
+  "sampleQualityReady": null,
+  "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "state": "done"
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "attempt": 36,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 1,
-      "flags": [
-        "IDLE_DEATH_NOT_PROVEN",
-        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
-      ],
-      "state": "done"
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "attempt": 4,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 5,
+      "winCount": 0,
       "flags": [],
-      "state": "done"
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "attempt": 36,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
-      "flags": [
-        "NO_TESTED_CLEAR",
-        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
-      ],
-      "state": "done"
+      "flags": [],
+      "browser": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 1,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "state": "done"
+      "browser": false
     }
-  ],
-  "note": "이전 확인된 검수 결과; 새 게시 기능 적용 전 기록"
+  ]
 }
