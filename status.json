@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1c936aa8f81b57332519bde3a01beed9919994d8",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T10:09:05.730Z",
+  "updatedAt": "2026-12-13T10:09:15.731Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -67,14 +67,14 @@
       "key": "barrage",
       "name": "교차 탄막 도로",
       "state": "running",
-      "attempt": 17,
+      "attempt": 22,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
         "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:large",
+        "action": "scale:chase",
         "qualityReasons": [
           "FRAGILE_CLEAR"
         ],
