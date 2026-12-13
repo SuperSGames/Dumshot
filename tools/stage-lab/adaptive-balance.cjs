@@ -135,9 +135,9 @@ function adaptiveFactory(){
     try{const before=queue.length;enqueue({design:alternate(++alternates),parent:null,reason:"독립 배치 탐색 예약",action:"alternate",changes:[]});if(queue.length>before)queue.unshift(queue.pop());}catch(e){errors.push(String(e.message));}
    }
    if(!queue.length){if(!alternate||alternates>=3)break;try{const d=alternate(++alternates);enqueue({design:d,parent:null,reason:"수치 탐색 소진 / 대체 배치 검증",action:"alternate",changes:[]});}catch(e){errors.push(String(e.message));continue;}if(!queue.length)continue;}
-   const node=queue.shift(),id=iteration++;
+   const node=queue.shift(),id=iteration++;let counted=false;
    try{
-    const e=evaluate(node.design);if(e.reusedEvaluation)reused++;else fresh++;e.featureOK=featureActive(e.best.feature);e.diversityWarnings=neighborCheck(node.design,e);
+    const e=evaluate(node.design,node);if(e.knownFailure){reused++;counted=true;const r={id,parent:node.parent,reason:"동일 조건의 검증된 실패 재시도 방지",action:node.action,changes:node.changes,qualityReasons:e.knownFailure.flags,skipped:true,reusedEvaluation:true,freshAttempts:fresh};records.push(r);onAttempt(r);continue;}if(e.reusedEvaluation)reused++;else fresh++;counted=true;e.featureOK=featureActive(e.best.feature);e.diversityWarnings=neighborCheck(node.design,e);
     const reasons=diagnose(e,minWins),record={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e),reusedEvaluation:!!e.reusedEvaluation,freshAttempts:fresh,diagnostic:{idleRemaining:e.idle.remainingEnemies??[],bestDamageWindows:e.best.damageWindows??[],lostRoutes:e.runs.filter(r=>r.policy!=="idle"&&r.result!=="won").length}};
     records.push(record);onAttempt(record);memory?.learn({node,record,evaluation:e,parent:records.find(r=>r.id===node.parent)});accepted.push({...node,evaluation:e,id,record});
     accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
@@ -147,9 +147,9 @@ function adaptiveFactory(){
       const proposals=propose({...node,evaluation:e},reasons,id).map(x=>({...x,parent:id}));
       if(memory)proposals.sort((a,b)=>memory.preference(reasons,b.action)-memory.preference(reasons,a.action));
       // FIFO: evaluate sibling interventions before recursively refining a single knob.
-      for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition"].includes(x.action)&&node.action!==x.action)queue.unshift(queue.pop());}
+      for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition"].includes(x.action)&&node.action!==x.action&&(!memory||memory.preference(reasons,x.action)>=0))queue.unshift(queue.pop());}
     }
-   }catch(e){fresh++;const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,freshAttempts:fresh,error:String(e.message)};records.push(r);onAttempt(r);}
+   }catch(e){if(!counted)fresh++;const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,freshAttempts:fresh,error:String(e.message)};records.push(r);onAttempt(r);}
   }
   if(!accepted.length)throw Error("adaptive search: no valid candidate "+JSON.stringify(records));
   return {winner:accepted[0],history:records,errors,attempted:fresh,reused,visited:iteration,stop:"BUDGET_OR_SEARCH_EXHAUSTED"};
