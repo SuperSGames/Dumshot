@@ -42,6 +42,16 @@ function dispatch(endpoint,p){
  if(endpoint==="researchaudit")return L.researchAudit(p.draft,p.options??{});
  if(endpoint==="researchtimelineplan")return L.researchTimelinePlan(p.draft);
  if(endpoint==="researchdiversity")return L.researchDiversity(p.draft,p.options??{});
+ if(endpoint==="researchstagediversity"){
+  const source=p.source??"region";let entries=[];
+  if(source==="region"){const f=batchFile(p);if(!fs.existsSync(f))throw Error("지역 체크포인트 없음 — 제작 또는 불러오기부터");const b=JSON.parse(fs.readFileSync(f,"utf8"));entries=b.stages.map(x=>({id:x.id,displayId:x.displayId,source:"region",status:x.strict?.passed?"QUALIFIED":x.growth?.passed?"GROWTH_PASSED":x.local?.passed?"LOCAL_ONLY":"PENDING",draft:x.draft??null}));}
+  else if(source==="saved"){const latest=new Map();for(const n of list()){const m=/^(.+)-r(\d+)\.json$/.exec(n),old=latest.get(m[1]);if(!old||Number(m[2])>old.revision)latest.set(m[1],{name:n,revision:Number(m[2])});}entries=[...latest.values()].map(x=>({draft:read(x.name),source:"saved",status:"saved draft"}));}
+  else if(source==="import"){if(!Array.isArray(p.drafts)||p.drafts.length>32)throw Error("최대 32개 초안 JSON");entries=p.drafts.map(x=>({draft:x,source:"import",status:"unverified"}));}
+  else if(source==="candidates"){const count=Number(p.count??12);if(!Number.isInteger(count)||count<2||count>32)throw Error("2..32 candidates");for(let i=0;i<count;i++){try{const d=L.draftCandidate({...p.draft,seed:(p.draft.seed+i)%2147483648,attempt:(p.draft.attempt+i)%100,authoredRoute:p.draft.route});entries.push({draft:d,source:"candidate",status:"not saved"});}catch(e){entries.push({id:"candidate-"+i,source:"candidate",status:"generation error: "+e.message,draft:null});}}}
+  else throw Error("invalid diversity source");
+  if(entries.length>32)throw Error("32개 초과 — 지역 단위 또는 선택 JSON으로 분석하세요");
+  return {...L.researchStageDiversity(entries,p.options??{}),source};
+ }
  if(endpoint==="regionbatch")return regionCommand(p);
  if(endpoint==="editorseed")return L.draftCandidate(settingsWithPolicy({displayId:"1-1",seed:42,duration:34,difficulty:3,turretCount:1}));
  if(endpoint==="list")return list();

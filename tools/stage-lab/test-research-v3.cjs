@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.12");
+assert.equal(cat.version,"3.13");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -89,4 +89,8 @@ const fun=L.researchAudit(d,{funAnalysis:{profile:{windowTicks:60},comparison:"i
 assert.equal(fun.baseline.result,ordinary.result);assert.equal(fun.baseline.hp,ordinary.hp);assert.equal(fun.baseline.kills,ordinary.kills);
 const fg=L.researchAudit(d,{funAnalysis:{comparison:"growth"}});assert.equal(fg.funAnalysis.variantMode,"minimum");assert.ok(fg.variant.funMetrics);
 const fu=L.researchAudit(d,{funAnalysis:{comparison:"timeline",timeline:{profiles:{weaponDesign:{right:{enabled:false}}}}}});assert.ok(fu.variant.funMetrics);assert.equal(fu.variant.weaponMetrics.hands[1].projectiles,0);
+const SD=require("./research-stage-diversity.cjs");assert.throws(()=>SD.validate({replayCount:9}));assert.deepEqual(SD.selectIndices(24,4),[0,8,15,23]);
+const sx={duration:30,spawns:[[60,"walker",100,-16],[120,"tank",207,84]],obstacles:[[0,-4,1,1,"crate"]],turrets:[]},sy={...sx,spawns:sx.spawns.map(([t,k,x,y])=>[t,k,414-x,y]),obstacles:[[4,-4,1,1,"crate"]]},sv=x=>({normal:SD.vector(x),mirror:SD.vector(x,true)});assert.equal(SD.structure(sv(sx),sv(sy),SD.validate().profile).score,1);
+const ds=L.researchStageDiversity([{draft:d},{draft:JSON.parse(JSON.stringify(d))},{id:"pending",draft:null}],{replayCount:2,policies:["authored","idle"],mode:"primary"});assert.equal(ds.summary.total,3);assert.equal(ds.summary.compiled,2);assert.equal(ds.summary.replayed,2);assert.equal(ds.summary.comparablePairs,1);assert.equal(ds.pairs[0].structure,1);assert.equal(ds.pairs[0].play,1);assert.equal(ds.summary.exactSignaturePairs,1);assert.ok(ds.rows[2].error);assert.equal(ds.rows[0].playbacks[0].result,ordinary.result);
+const staticOnly=L.researchStageDiversity([{draft:d},{draft:d}],{replayCount:0});assert.equal(staticOnly.pairs[0].play,null);assert.equal(staticOnly.summary.replayed,0);
 console.log("V3 research smoke passed (real engine, not stage certification)");

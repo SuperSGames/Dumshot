@@ -657,7 +657,7 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history,cache:session.stats()};
 }
-const research=require("./research-v3.cjs").factory(C),experimental=require("./research-experiments.cjs").factory(C),movement=require("./research-movement.cjs"),formation=require("./research-formation.cjs"),bossDesign=require("./research-boss.cjs"),barrage=require("./research-barrage.cjs"),timeline=require("./research-timeline.cjs"),objectDesign=require("./research-objects.cjs"),weaponDesign=require("./research-weapons.cjs"),feelDesign=require("./research-feel.cjs"),funAnalysis=require("./research-fun.cjs");
+const research=require("./research-v3.cjs").factory(C),experimental=require("./research-experiments.cjs").factory(C),movement=require("./research-movement.cjs"),formation=require("./research-formation.cjs"),bossDesign=require("./research-boss.cjs"),barrage=require("./research-barrage.cjs"),timeline=require("./research-timeline.cjs"),objectDesign=require("./research-objects.cjs"),weaponDesign=require("./research-weapons.cjs"),feelDesign=require("./research-feel.cjs"),funAnalysis=require("./research-fun.cjs"),stageDiversity=require("./research-stage-diversity.cjs");
 function researchAudit(d,opts={}){
  const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
  const mode=opts.mode??"primary",policy=opts.policy??"authored";
@@ -684,7 +684,14 @@ function researchAudit(d,opts={}){
  return {baseline,mode,route};
 }
 function researchTimelinePlan(d){const b=compile(d);fail(!b.unsupported.length,"engine unsupported");return timeline.plan(b.definition);}
-function researchCatalog(){return {...research.catalog(),experimentalPresets:experimental.catalog(),movement:movement.catalog(),formation:formation.catalog(),bossDesign:bossDesign.catalog(),barrage:barrage.catalog(),objectDesign:objectDesign.catalog(),weaponDesign:weaponDesign.catalog(),feelDesign:feelDesign.catalog(),funAnalysis:funAnalysis.catalog()};}
+function researchCatalog(){return {...research.catalog(),experimentalPresets:experimental.catalog(),movement:movement.catalog(),formation:formation.catalog(),bossDesign:bossDesign.catalog(),barrage:barrage.catalog(),objectDesign:objectDesign.catalog(),weaponDesign:weaponDesign.catalog(),feelDesign:feelDesign.catalog(),funAnalysis:funAnalysis.catalog(),stageDiversity:{fields:stageDiversity.fields,policies:stageDiversity.policies}};}
+function researchStageDiversity(entries,opts={}){
+ const o=stageDiversity.validate(opts);fail(Array.isArray(entries)&&entries.length>=1&&entries.length<=32,"1..32 stages per comparison");const rows=[],compiled=[];
+ for(const [i,e] of entries.entries()){const d=e.draft,row={key:"stage"+i,id:e.id??d?.id??null,displayId:e.displayId??d?.displayId??d?.id??null,source:e.source??"draft",status:e.status??"unverified",seed:d?.seed??null,difficulty:d?.difficulty??null,playbacks:[]};rows.push(row);if(!d){row.error="no candidate available";continue;}try{const b=compile(d);fail(!b.unsupported.length,"engine unsupported: "+b.unsupported.join(","));row.features={normal:stageDiversity.vector(b.definition),mirror:stageDiversity.vector(b.definition,true)};row.signature=signature(d);row.placementPassed=spawnQuality(b.definition).passed===true;row.counts={enemies:b.definition.spawns.length,objects:b.definition.obstacles.length,turrets:b.definition.turrets.length,duration:b.definition.duration};compiled.push({d,b,row});}catch(e){row.error=e.message;}}
+ const selected=stageDiversity.selectIndices(compiled.length,o.replayCount);
+ for(const j of selected){const {d,b,row}=compiled[j];try{const state=o.mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;for(const policy of o.policies){const hook=funAnalysis.hooks({windowTicks:120});hook.captureFrames=false;const run=research.run(d.id,JSON.parse(JSON.stringify(b.definition)),state,research.makeRoute(d,policy),policy,hook);row.playbacks.push(stageDiversity.playback(run));}row.build={mode:o.mode,hands:row.playbacks.length?state.hands.map(h=>({equipped:h.equipped,level:h.owned[h.equipped]})):[],skills:state.skills};}catch(e){row.replayError=e.message;}}
+ return {...stageDiversity.report(rows,o),options:o,sampleKeys:selected.map(j=>compiled[j].row.key)};
+}
 function researchDiversity(d,opts={}){
  const count=opts.count??12,replayCount=opts.replayCount??3;fail(integer(count,1,100)&&integer(replayCount,0,Math.min(8,count)),"diversity sample bounds");compile(d);
  const A=require("./research-audits.cjs").factory(C),rows=[];let replayed=0;
@@ -694,6 +701,6 @@ function researchDiversity(d,opts={}){
  }
  return {summary:A.summarize(rows),rows};
 }
-return {researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

@@ -18,9 +18,9 @@ function researchFactory(C){
   ["growth","양손·성장","양손 무기·스킬·관통·실제 유효 피해와 명중 비교",[],"partial","정식 구매/스킬 가격 및 신규 무기 아트·효과 미지원"],
   ["feel","조작·타격감","실제 효과 이벤트·원화 표시·반동·시험음·진동 A/B",[],"partial","실기기 지연·실제 게임 사운드/렌더러 검증 미지원"],
   ["fun","재미 분석","압박·해소·몰이·대량 처치·초반 성장·무처치/빈 구간",[],"partial","실제 사람의 재미 및 회피 인과 관계는 별도 평가"],
-  ["quality","공략·다양성","독립 입력 정책, 위협/처치 분포, 기존 솔버/검증",[],"partial","독립 성공 경로 발견은 기존 솔버 사용; 사람 재미 미측정"]
+  ["quality","공략·다양성","지역 후보 간 구조·전투 리듬·공략 유사성·난이도 차이",[],"partial","고정 입력 표본이며 사람 재미 및 정식 인증은 별도"]
  ];
- function catalog(){return {version:"3.12",fields:clone(fields),domains:clone(domains),policies:["authored","idle","horizontal","vertical","orbit","cutback","edge"],modes:["primary","minimum"],scope:"실험 전용. 기존 인증과 별개. 미지원 동작은 적용하지 않음."};}
+ function catalog(){return {version:"3.13",fields:clone(fields),domains:clone(domains),policies:["authored","idle","horizontal","vertical","orbit","cutback","edge"],modes:["primary","minimum"],scope:"실험 전용. 기존 인증과 별개. 미지원 동작은 적용하지 않음."};}
  function changes(d,patches){
   fail(Array.isArray(patches)&&patches.length>=1&&patches.length<=12,"1~12개 명시적 수정 필요");
   const out=clone(d),diff=[];
