@@ -13,6 +13,7 @@ on:
       - 'tools/stage-lab/research-weapons.cjs'
       - 'tools/stage-lab/research-feel.cjs'
       - 'tools/stage-lab/research-feel.js'
+      - 'tools/stage-lab/research-fun.cjs'
       - 'tools/stage-lab/test-research-v3.cjs'
       - 'tools/stage-lab/lab-core.cjs'
       - 'tools/stage-lab/server.cjs'
