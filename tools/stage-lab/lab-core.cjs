@@ -605,7 +605,16 @@ function repairCombatCandidate(d,flags,round,witness=null){
  const hard=has("ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN","GROWTH_ANSWER_FAIL","PREAUTHORED_ANSWER_FAILED","INPUT_SENSITIVE","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","PRECISION_ANSWER_FAILED","MINIMUM_BOSS_ROUTE_FAIL");
  if(has("MONSTER_STUCK","MONSTER_OVERLAP","GROWTH_MONSTER_STUCK")&&witness){
    const source=witness.nearby?.find(n=>q.obstacles.some(o=>o.col===n.col&&o.row===n.row));
-   if(!source)return null;
+   if(!source){
+    // Offscreen entry jam near a fixed turret: retain turret and relocate only the affected spawn.
+    if(!Number.isInteger(witness.bornTick)||witness.type==="player")return null;
+    let event=null;for(const w of q.waves)if(w.type===witness.type&&!w.screenPattern&&Array.isArray(w.entries))for(const e of w.entries)if(Math.abs(e[0]-witness.bornTick)<=1&&(!event||Math.abs(e[0]-witness.bornTick)<Math.abs(event[0]-witness.bornTick)))event=e;
+    if(!event)return null;
+    const def=compile(q).definition,others=def.spawns.filter(e=>Math.abs(e[0]-event[0])<=60&&!(e[0]===event[0]&&e[2]===event[1]&&e[3]===event[2])),slots=[...Array.from({length:8},(_,i)=>[35+i*49,-16]),...Array.from({length:8},(_,i)=>[35+i*49,680]),...Array.from({length:9},(_,i)=>[-16,70+i*65]),...Array.from({length:9},(_,i)=>[430,70+i*65])];
+    const safe=([x,y])=>{if(others.some(e=>Math.hypot(x-e[2],y-e[3])<42))return false;const tx=x<0?70:x>414?344:x,ty=y<0?80:y>=680?596:y,speed=witness.type==="runner"?82:witness.type==="animal"?90:witness.type==="clown"?37:57;for(let i=0;i<=12;i++){const t=i/12,px=x+(tx-x)*t,py=y+(ty-y)*t,dist=C.stageDistance(def,event[0]+t*Math.hypot(tx-x,ty-y)/speed*60);if(def.obstacles.some(([c,row,w,h])=>px+18>c*82.8&&px-18<(c+w)*82.8&&py+18>680+row*82.8+dist&&py-18<680+(row+h)*82.8+dist))return false;}return true;};
+    const choices=slots.filter(s=>Math.hypot(s[0]-event[1],s[1]-event[2])>=42&&safe(s)).sort((a,b)=>Math.hypot(a[0]-event[1],a[1]-event[2])-Math.hypot(b[0]-event[1],b[1]-event[2]));
+    if(!choices.length)return null;[event[1],event[2]]=choices[round%choices.length];q.revision=(q.revision??1)+1;return q;
+   }
    const o=q.obstacles.find(o=>o.col===source.col&&o.row===source.row),width=OBSTACLES[o.kind]??1;
    const occupied=(col,row)=>[...q.obstacles.filter(x=>x!==o),...q.turrets].some(x=>x.row===row&&col<x.col+(OBSTACLES[x.kind]??1)&&col+width>x.col);
    const offsets=[-2,2,-3,3,-4,4,-1,1],maxRow=-Math.ceil((680+C.stageDistance({duration:q.duration,spawns:[]},q.duration*60))/82.8)-2;
