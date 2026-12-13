@@ -1,13 +1,13 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:17:33.226Z",
+  "updatedAt": "2026-12-13T14:18:12.989Z",
   "phase": "RECHECK",
   "cohort": 58,
-  "steps": 6893,
+  "steps": 6907,
   "workers": 2,
   "active": [
-    "1-3",
-    "1-6"
+    "1-6",
+    "1-3"
   ],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
@@ -62,18 +62,16 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 17,
+        "revision": 21,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 17,
+          "revision": 21,
           "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN",
-            "INTRO_RHYTHM_FAILED"
+            "IDLE_SURVIVED"
           ],
           "passed": false,
-          "reward": -1,
-          "at": "2026-12-13T14:17:20.004Z"
+          "reward": -0.7008600000000001,
+          "at": "2026-12-13T14:18:12.966Z"
         },
         "stats": {
           "replay-original": {
@@ -93,11 +91,11 @@
             "reward": 0.17600000000000024
           },
           "rebuild-policy": {
-            "count": 8,
-            "reward": -3.591450000000001
+            "count": 11,
+            "reward": -5.292310000000001
           },
           "dodge-window": {
-            "count": 4,
+            "count": 5,
             "reward": 0
           }
         }
@@ -348,16 +346,16 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 51,
+        "revision": 61,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 51,
+          "revision": 61,
           "flags": [
             "IDLE_SURVIVED"
           ],
           "passed": false,
-          "reward": -1.70865,
-          "at": "2026-12-13T14:17:33.201Z"
+          "reward": -1.6690499999999997,
+          "at": "2026-12-13T14:18:09.940Z"
         },
         "stats": {
           "replay-original": {
@@ -377,8 +375,8 @@
             "reward": 0
           },
           "rebuild-policy": {
-            "count": 33,
-            "reward": -13.9358
+            "count": 43,
+            "reward": -26.23925
           },
           "dodge-window": {
             "count": 12,
