@@ -1,12 +1,12 @@
 "use strict";
 // Research-only UI; uses the existing editor, server, and real engine replay.
-let researchCat=null,researchHost=null,researchBaseline=null,researchGeneration=0;
+let researchCat=null,researchHost=null,researchBaseline=null,researchGeneration=0,researchRenderGeneration=0;
 function researchChanged(){researchGeneration++;researchBaseline=null;if(researchHost?.isConnected){researchHost.querySelector("[data-research-output]")?.replaceChildren(txt("p","초안 변경 — 새로 측정하세요.","note"));}}
 async function renderResearch(host){
- researchHost=host;const generation=++researchGeneration;
+ researchHost=host;++researchGeneration;const generation=++researchRenderGeneration;
  host.replaceChildren(txt("p","V3.01 · 실험 전용 / 기존 인증과 게임 데이터 변경 없음","note"));
  const main=txt("div");host.append(main);
- try{researchCat??=await api("researchcatalog");if(generation!==researchGeneration||!host.isConnected)return;
+ try{researchCat??=await api("researchcatalog");if(generation!==researchRenderGeneration||!host.isConnected||tab!=="research")return;
  const sections=txt("div","","buttons"),description=txt("p","","note"),controls=txt("div"),output=txt("div");output.dataset.researchOutput="1";
  main.append(sections,description,controls,output);
  let selectedDomain=researchCat.domains[0],patches=[];
@@ -18,7 +18,7 @@ async function renderResearch(host){
   line(controls,"장비",modes);line(controls,"독립 입력 / 기존 경로",policy);
   const patchPanel=txt("div"),add=txt("button","+ 비교 변수"),patchList=txt("div");
   const drawPatches=()=>{patchList.replaceChildren();for(const [i,p] of patches.entries()){
-   const box=txt("div","","buttons"), group=options(selectedDomain[3].map(k=>[k,k]));group.value=p.group;
+   const box=txt("div","","buttons"), group=options(selectedDomain[3].filter(k=>k==="environment"?draft.environment:draft[k]?.length).map(k=>[k,k]));group.value=p.group;
    const index=options((p.group==="environment"?(draft.environment?[draft.environment]:[]):draft[p.group]).map((v,n)=>[String(n),String(n+1)+" · "+(v.type??v.kind??"환경")]));index.value=String(p.index);
    const keys=options(Object.keys(researchCat.fields[p.group]).map(k=>[k,k]));keys.value=p.key;
    const spec=researchCat.fields[p.group][p.key];let value;
@@ -45,7 +45,7 @@ async function renderResearch(host){
    const save=txt("button","비교 JSON 저장");save.onclick=()=>researchDownload({rows,mode:modes.value,draft:JSON.parse(snapshot)});output.append(save);
   });
  }
- for(const d of researchCat.domains){const b=txt("button",d[1]);b.onclick=()=>{selectedDomain=d;output.replaceChildren();domainUI();};sections.append(b);}domainUI();
+ for(const d of researchCat.domains){const b=txt("button",d[1]);b.onclick=()=>{if(busy)return;researchGeneration++;selectedDomain=d;output.replaceChildren();domainUI();};sections.append(b);}domainUI();
  }catch(e){if(host.isConnected)main.replaceChildren(txt("p",e.message,"warn"));}
 }
 function researchDownload(data){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="dumshot-lab-v3-research.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
