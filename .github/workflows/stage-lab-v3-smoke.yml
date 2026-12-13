@@ -1,0 +1,25 @@
+name: Stage Lab V3 research smoke
+on:
+  push:
+    paths:
+      - 'tools/stage-lab/research-v3.cjs'
+      - 'tools/stage-lab/research-v3.js'
+      - 'tools/stage-lab/test-research-v3.cjs'
+      - 'tools/stage-lab/lab-core.cjs'
+      - 'tools/stage-lab/server.cjs'
+      - '.github/workflows/stage-lab-v3-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tools/stage-lab/research-v3.js
+      - run: node --check tools/stage-lab/app.js
+      - run: node tools/stage-lab/test-research-v3.cjs

@@ -657,6 +657,19 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history,cache:session.stats()};
 }
-return {repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+const research=require("./research-v3.cjs").factory(C);
+function researchAudit(d,opts={}){
+ const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
+ const mode=opts.mode??"primary",policy=opts.policy??"authored";
+ fail(["primary","minimum"].includes(mode),"invalid research build");
+ const state=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;
+ const route=research.makeRoute(d,policy);
+ const baseline=research.run(d.id,built.definition,state,route,policy);
+ if(opts.compareMode!==undefined){fail(["primary","minimum"].includes(opts.compareMode),"invalid comparison build");fail(!opts.patches,"choose one comparison type");const s=opts.compareMode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;const variant=research.run(d.id,built.definition,s,route,policy);return {baseline,variant,delta:research.compare(baseline,variant),mode,compareMode:opts.compareMode,route};}
+ if(opts.patches){const edit=research.changes(d,opts.patches),b=compile(edit.draft);fail(!b.unsupported.length,"variant unsupported: "+b.unsupported.join(","));const variant=research.run(d.id,b.definition,state,route,policy);return {baseline,variant,delta:research.compare(baseline,variant),diff:edit.diff,variantDraft:edit.draft,mode,route};}
+ return {baseline,mode,route};
+}
+function researchCatalog(){return research.catalog();}
+return {researchAudit,researchCatalog,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

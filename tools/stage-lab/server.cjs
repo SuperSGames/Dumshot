@@ -38,6 +38,8 @@ function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse
 }
 function dispatch(endpoint,p){
  if(endpoint==="catalog")return catalog();
+ if(endpoint==="researchcatalog")return L.researchCatalog();
+ if(endpoint==="researchaudit")return L.researchAudit(p.draft,p.options??{});
  if(endpoint==="regionbatch")return regionCommand(p);
  if(endpoint==="editorseed")return L.draftCandidate(settingsWithPolicy({displayId:"1-1",seed:42,duration:34,difficulty:3,turretCount:1}));
  if(endpoint==="list")return list();
@@ -73,7 +75,7 @@ function dispatch(endpoint,p){
  if(endpoint==="search")return L.search(settingsWithPolicy(p.settings),p.attempts);
  throw Error("unknown endpoint");
 }
-const staticFiles=new Map([["/","index.html"],["/app.js","app.js"],["/style.css","style.css"],["/playtest.js","playtest.js"]]);
+const staticFiles=new Map([["/","index.html"],["/app.js","app.js"],["/style.css","style.css"],["/playtest.js","playtest.js"],["/research-v3.js","research-v3.js"]]);
 const assets=new Set(["/assets/obstacles/obstacles_1x1_3x3.png","/assets/obstacles/obstacles_2x1_3x2.png","/assets/obstacles/attack_turrets_3x3.png","/assets/terrain/dumshot_terrain_72_runtime.png"]);
 function respond(res,status,data){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(JSON.stringify(data));}
 function handler(req,res){const host=String(req.headers.host||"");if(!/^(localhost|127\.0\.0\.1)(:[0-9]+)?$/.test(host))return respond(res,403,{error:"local only"});const u=new URL(req.url,"http://localhost");if(req.method==="GET"&&u.pathname==="/game-core.js"){try{const html=fs.readFileSync(path.join(root,"index.html"),"utf8"),src=html.split("<script>")[1].split("})();(function mount(C)")[0]+"})();";res.writeHead(200,{"Content-Type":"text/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(src);}catch(e){respond(res,500,{error:e.message});}return;}if(req.method==="GET"&&(staticFiles.has(u.pathname)||assets.has(u.pathname))){const f=staticFiles.has(u.pathname)?path.join(__dirname,staticFiles.get(u.pathname)):path.join(root,u.pathname.slice(1));try{const b=fs.readFileSync(f),ext=path.extname(f);res.writeHead(200,{"Content-Type":{".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png"}[ext],"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});res.end(b);}catch{respond(res,404,{error:"file missing"});}return;}
