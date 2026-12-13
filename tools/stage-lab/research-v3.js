@@ -5,7 +5,7 @@ let researchCat=null,researchHost=null,researchBaseline=null,researchGeneration=
 function researchChanged(){timelineEditor=null;researchGeneration++;researchBaseline=null;if(researchHost?.isConnected){researchHost.querySelector("[data-research-output]")?.replaceChildren(txt("p","초안 변경 — 새로 측정하세요.","note"));}}
 async function renderResearch(host){
  researchHost=host;++researchGeneration;const generation=++researchRenderGeneration;
- host.replaceChildren(txt("p","V3.16 · 대표 5판 검수 / 기존 인증과 게임 데이터 변경 없음","note"));
+ host.replaceChildren(txt("p","V3.17 · 대표 5판 개선 / 기존 인증과 게임 데이터 변경 없음","note"));
  const main=txt("div");host.append(main);
  try{researchCat??=await api("researchcatalog");if(generation!==researchRenderGeneration||!host.isConnected||tab!=="research")return;
  const sections=txt("div","","buttons"),description=txt("p","","note"),controls=txt("div"),output=txt("div");output.dataset.researchOutput="1";

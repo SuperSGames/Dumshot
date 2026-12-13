@@ -20,7 +20,7 @@ function researchFactory(C){
   ["fun","재미 분석","압박·해소·몰이·대량 처치·초반 성장·무처치/빈 구간",[],"partial","실제 사람의 재미 및 회피 인과 관계는 별도 평가"],
   ["quality","공략·다양성","지역 후보 간 구조·전투 리듬·공략 유사성·난이도 차이",[],"partial","고정 입력 표본이며 사람 재미 및 정식 인증은 별도"]
  ];
- function catalog(){return {version:"3.16",fields:clone(fields),domains:clone(domains),policies:["authored","idle","horizontal","vertical","orbit","cutback","edge"],modes:["primary","minimum"],scope:"실험 전용. 기존 인증과 별개. 미지원 동작은 적용하지 않음."};}
+ function catalog(){return {version:"3.17",fields:clone(fields),domains:clone(domains),policies:["authored","idle","horizontal","vertical","orbit","cutback","edge"],modes:["primary","minimum"],scope:"실험 전용. 기존 인증과 별개. 미지원 동작은 적용하지 않음."};}
  function changes(d,patches){
   fail(Array.isArray(patches)&&patches.length>=1&&patches.length<=12,"1~12개 명시적 수정 필요");
   const out=clone(d),diff=[];
