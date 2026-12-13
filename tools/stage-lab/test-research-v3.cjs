@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.03");
+assert.equal(cat.version,"3.04");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -18,4 +18,9 @@ const behavior=L.researchAudit(d,{experimental:{actor:{type:"walker",motion:"str
 const boss=L.researchAudit(d,{experimental:{boss:{phaseA:{attack:"fan",count:3},solo:{attack:"cross",count:4}}}});assert.ok(boss.variant.ticks>0);
 const probe=L.researchAudit(d,{safety:{atTick:0,horizon:30,delay:0}});assert.equal(probe.baseline.safety.rows.length,9);assert.ok(probe.baseline.safety.rows.every(x=>x.ticks<=30));
 const distribution=L.researchDiversity(d,{count:2,replayCount:0});assert.equal(distribution.summary.total,2);
+const M=require("./research-movement.cjs");
+assert.throws(()=>M.validate({type:"boss"}));assert.throws(()=>M.validate({type:"walker",acceleration:0}));assert.throws(()=>M.instrument("invalid source"));
+const move=L.researchAudit(d,{movement:{type:"all",acceleration:180,turnRate:360,separationGap:35,recoveryTicks:12}});
+assert.ok(move.experimentalOnly);assert.equal(move.variantDraft,undefined);assert.ok(move.variant.frames.length>1);assert.ok(Object.values(move.variant.movementMetrics.byType).some(v=>v.steeringTicks>0));assert.equal(move.baseline.scheduled,move.variant.scheduled);
+const again=L.researchAudit(d,{movement:move.movement});assert.deepEqual(move.variant.movementMetrics,again.variant.movementMetrics);assert.equal(move.variant.result,again.variant.result);assert.equal(move.variant.hp,again.variant.hp);
 console.log("V3 research smoke passed (real engine, not stage certification)");

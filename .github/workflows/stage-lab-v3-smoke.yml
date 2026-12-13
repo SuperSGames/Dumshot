@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/stage-lab/research-v3.cjs'
       - 'tools/stage-lab/research-v3.js'
+      - 'tools/stage-lab/research-movement.cjs'
       - 'tools/stage-lab/test-research-v3.cjs'
       - 'tools/stage-lab/lab-core.cjs'
       - 'tools/stage-lab/server.cjs'
