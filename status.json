@@ -4,8 +4,8 @@
   "runNumber": 84,
   "runAttempt": 1,
   "commit": "e5ccee56296ce7b2de4cbaa5e3f11b7ead6d4743",
-  "phase": "finalizing",
-  "updatedAt": "2026-12-13T11:52:50.387Z",
+  "phase": "done",
+  "updatedAt": "2026-12-13T11:52:52.397Z",
   "sampleQualityReady": true,
   "browserComplete": true,
   "stages": [
