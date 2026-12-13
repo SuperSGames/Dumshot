@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "84fba3e0662026aaeae1471b258d3b692e7a4753",
   "phase": "diversity",
-  "updatedAt": "2026-12-13T12:20:29.254Z",
+  "updatedAt": "2026-12-13T12:20:39.257Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -28,7 +28,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 52.82,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "formation",
@@ -49,7 +52,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 56.62,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "blast",
@@ -70,7 +76,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 61.38,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
