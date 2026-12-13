@@ -1,0 +1,44 @@
+"use strict";
+// Only public verification summaries are published. The workflow token never reaches the browser.
+const fs=require("node:fs"),path=require("node:path"),{spawn}=require("node:child_process"),readline=require("node:readline");
+const phase=process.argv[2],out=process.argv[3],file=path.join(process.env.RUNNER_TEMP||require("node:os").tmpdir(),"dumshot-lab-live-"+process.env.GITHUB_RUN_ID+".json");
+const id=String(process.env.GITHUB_RUN_ID||""),number=Number(process.env.GITHUB_RUN_NUMBER),attempt=Number(process.env.GITHUB_RUN_ATTEMPT||1),token=process.env.GITHUB_TOKEN;
+const rows=[["horde","포위망 돌파"],["formation","편대 습격"],["blast","폭발통 연쇄 골목"],["barrage","교차 탄막 도로"],["boss","호위대 지휘관"]];
+const branch="lab-live-status",url="https://api.github.com/repos/SuperSGames/Dumshot/contents/status.json";
+if(!id||!Number.isInteger(number)||!token||process.env.GITHUB_REPOSITORY!=="SuperSGames/Dumshot"||process.env.GITHUB_REF!=="refs/heads/main")throw Error("main workflow credentials required");
+let state=phase==="analysis"||!fs.existsSync(file)?{schema:1,runId:id,runNumber:number,runAttempt:attempt,commit:process.env.GITHUB_SHA,phase:"analysis",updatedAt:null,sampleQualityReady:null,browserComplete:false,stages:rows.map(([key,name])=>({key,name,state:"pending",attempt:0,budget:key==="boss"?1:36,winCount:0,flags:[],browser:false}))}:JSON.parse(fs.readFileSync(file,"utf8"));
+const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};
+const compare=s=>Number(s.runNumber||0)-number||Number(s.runAttempt||0)-attempt;
+let pending=Promise.resolve(),last=0,dirty=true;
+function persist(){fs.writeFileSync(file,JSON.stringify(state));}
+function publish(force=false){if(!force&&(!dirty||Date.now()-last<10000))return pending;dirty=false;last=Date.now();state.updatedAt=new Date().toISOString();persist();const snapshot=JSON.stringify(state,null,2)+"\n";
+ pending=pending.catch(()=>{}).then(async()=>{for(let i=0;i<3;i++){
+  const get=await fetch(url+"?ref="+branch,{headers});if(!get.ok)throw Error("status read "+get.status);
+  const blob=await get.json(),old=JSON.parse(Buffer.from(blob.content,"base64").toString("utf8"));if(compare(old)>0)return;
+  const put=await fetch(url,{method:"PUT",headers,body:JSON.stringify({message:"Lab status run "+id+" "+state.phase,branch,sha:blob.sha,content:Buffer.from(snapshot).toString("base64")})});
+  if(put.ok)return;if(put.status!==409&&put.status!==422)throw Error("status write "+put.status);
+ }throw Error("status write conflict");});return pending;
+}
+function update(line){let m;
+ if((m=line.match(/^LAB_PROGRESS (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(e.type==="diversity"){state.phase="diversity";}
+ else if(r&&e.type==="stage-start"){r.state="running";r.budget=e.budget;}
+ else if(r&&e.type==="attempt"){r.attempt=e.attempt;r.last={reason:e.record.reason,action:e.record.action,qualityReasons:e.record.qualityReasons??[],error:e.record.error??null};}
+ else if(r&&e.type==="stage-done"){Object.assign(r,{state:"done",attempt:e.attempt,flags:e.flags,winCount:e.winCount,best:e.best});}
+ }else if((m=line.match(/^STAGE_RESULT (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)Object.assign(r,{state:"done",flags:e.flags,winCount:e.winCount,best:e.best.result,attempt:e.search.attempted,hp:e.best.hp,maxHp:e.best.maxHp,idle:e.idle.result});}
+ else if((m=line.match(/^SAMPLE_QUALITY (.+)$/))){state.sampleQualityReady=JSON.parse(m[1]).ready;}
+ else if((m=line.match(/^BROWSER_STAGE (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)r.browser=true;}
+ else return;
+ dirty=true;persist();publish().catch(e=>console.error("Lab status publish:",e.message));
+}
+async function run(){if(phase==="finish"){state.phase=out==="success"&&state.sampleQualityReady!==null&&state.browserComplete?"done":"error";if(state.phase==="error")state.error="CI "+out+" / 필수 검수 또는 브라우저 결과 누락";await publish(true);return;}
+ if(!["analysis","browser"].includes(phase))throw Error("invalid phase");state.phase=phase;await publish(true);
+ const script=phase==="analysis"?"test-representative-stages.cjs":"test-representative-browser.cjs",args=[path.join(__dirname,script),...(phase==="analysis"?[out]:[])];
+ const child=spawn(process.execPath,args,{stdio:["ignore","pipe","inherit"]});
+ const lines=readline.createInterface({input:child.stdout});lines.on("line",line=>{console.log(line);try{update(line);}catch(e){console.error("Invalid progress line:",e.message);}});
+ const timer=setInterval(()=>{dirty=true;publish().catch(e=>console.error("Lab status heartbeat:",e.message));},10000);
+ let code;try{code=await new Promise((resolve,reject)=>{child.on("error",reject);child.on("close",resolve);});}finally{clearInterval(timer);}
+ if(code!==0){state.phase="error";state.error=script+" exit "+code;await publish(true);process.exitCode=1;return;}
+ if(phase==="analysis")state.phase="browser-pending";else {state.browserComplete=state.stages.every(r=>r.browser);state.phase="finalizing";}
+ await publish(true);
+}
+run().catch(e=>{console.error(e.message);process.exitCode=1;});
