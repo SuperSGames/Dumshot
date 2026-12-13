@@ -4,9 +4,9 @@
   "runNumber": 83,
   "runAttempt": 1,
   "commit": "35eea61e000602c4f1e45a9d0d0e741469343ca2",
-  "phase": "diversity",
-  "updatedAt": "2026-12-13T11:46:25.746Z",
-  "sampleQualityReady": null,
+  "phase": "browser-pending",
+  "updatedAt": "2026-12-13T11:46:33.818Z",
+  "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
     {
@@ -124,7 +124,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 52.81,
+      "maxHp": 200,
+      "idle": "lost"
     }
   ]
 }
