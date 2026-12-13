@@ -49,6 +49,21 @@ function adaptiveFactory(){
   function scale(reason,groups,factor,all=false){push(reason,"scale:"+groups.join("+"),(d,changes)=>{const opts=knobs(d).filter(k=>groups.includes(k.group));for(const k of (all?opts:opts.slice(0,1))){const prev=k.get(),f=k.group==="barrageInverse"?1/factor:k.group==="blast"?1/factor:factor;let v=clamp(prev*f,k.low,k.high);v=k.integer?Math.round(v):round(v);if(v===round(prev))continue;k.set(v);changes.push({field:k.name,from:round(prev),to:v});}});}
   if(hard){
    const factor=!q.winCount&&killRatio<.55?.62:.84;
+   // A near-clear is a local repair problem, not a fresh layout search.
+   if(b.barrage&&q.winCount>=2&&q.idle.result==="lost"&&q.idle.hp===0&&q.best.hp/q.best.maxHp<.25){
+    const peak=(q.best.damageWindows??[])[0],deficit=.25*q.best.maxHp-q.best.hp;
+    for(const strength of [.65,.48,.82])push("기존 성공 경로 보존 / 부족 체력 "+round(deficit)+"의 집중 피격 보정","repair-fragile-"+strength,(d,c)=>{
+     const p=d.timeline.profiles,bar=p.barrage,ts=d.draft.turrets??[];
+     const record=(o,k,v,label)=>{if(o[k]!==v){c.push({field:label,from:o[k],to:v});o[k]=v;}};
+     // Keep all emitters, projectile counts, enemy waves and layouts intact.
+     for(const [i,t] of ts.entries()){
+      const near=peak&&Math.abs((t.startTick??0)-peak.tick)<=240;
+      record(t,"damage",round(Math.max(2,t.damage*(near?strength*.85:strength))),"turret."+i+".damage");
+     }
+     for(const [i,l] of bar.layers.entries())record(l,"damage",round(Math.max(.1,(l.damage??.55)*strength)),"barrage.layer."+i+".damage");
+     for(const [i,w] of d.draft.waves.entries())if(w.screenPattern)record(w,"damageFactor",round(Math.max(.25,(w.damageFactor??1)*strength)),"large."+i+".damageFactor");
+    });
+   }
    // Diagnose the loss window before touching individual damage multipliers.
    const windows=failures.flatMap(x=>x.damageWindows??[]),peak=windows.slice().sort((a,b)=>b.loss-a.loss)[0];
    if(b.barrage&&peak&&lost.length>=Math.max(1,move.length-1)){
@@ -148,6 +163,10 @@ function adaptiveFactory(){
       if(memory)proposals.sort((a,b)=>memory.preference(reasons,b.action)-memory.preference(reasons,a.action));
       // FIFO: evaluate sibling interventions before recursively refining a single knob.
       for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition"].includes(x.action)&&node.action!==x.action&&(!memory||memory.preference(reasons,x.action)>=0))queue.unshift(queue.pop());}
+      if(node.action.indexOf("repair-fragile-")!==0&&reasons.includes("FRAGILE_CLEAR")&&e.winCount>=2&&e.idle.result==="lost"){
+       const local=queue.filter(x=>x.parent===id&&x.action.startsWith("repair-fragile-"));
+       if(local.length){const rest=queue.filter(x=>!local.includes(x));queue.splice(0,queue.length,...local,...rest);}
+      }
     }
    }catch(e){if(!counted)fresh++;const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,freshAttempts:fresh,error:String(e.message)};records.push(r);onAttempt(r);}
   }
