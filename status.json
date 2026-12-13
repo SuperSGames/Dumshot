@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "bcb614dfcefafe510eff46e2efa13c754c8c0495",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:30:43.000Z",
+  "updatedAt": "2026-12-13T11:30:53.001Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,17 +31,16 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 13,
+      "attempt": 14,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "독립 배치 탐색 예약",
-        "action": "alternate",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
+        "action": "terminal-aimed-pressure",
         "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
+          "NO_CLEAR"
         ],
         "error": null
       }
