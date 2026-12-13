@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "bdd97b58198f505a82f66fa711a07276fdc03754",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T09:55:41.604Z",
+  "updatedAt": "2026-12-13T09:55:51.605Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,14 +31,14 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 17,
+      "attempt": 24,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "편대 고정 위치 정체 / 플레이어 추적 하강과 복귀 주기 조정",
-        "action": "formation-pursuit",
+        "reason": "이동 공략 실패 / 주요 위협 완화",
+        "action": "scale:chase",
         "qualityReasons": [
           "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
