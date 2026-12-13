@@ -1,12 +1,11 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:24:56.750Z",
+  "updatedAt": "2026-12-13T12:27:48.043Z",
   "phase": "BUILD",
   "cohort": 32,
-  "steps": 6446,
+  "steps": 6447,
   "workers": 5,
   "active": [
-    "1-14",
     "1-2"
   ],
   "counts": {
@@ -130,7 +129,7 @@
     },
     {
       "id": "1-14",
-      "attempts": 50,
+      "attempts": 51,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
