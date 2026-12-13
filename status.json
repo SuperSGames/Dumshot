@@ -4,9 +4,9 @@
   "runNumber": 69,
   "runAttempt": 1,
   "commit": "1c936aa8f81b57332519bde3a01beed9919994d8",
-  "phase": "analysis",
-  "updatedAt": "2026-12-13T10:09:25.732Z",
-  "sampleQualityReady": null,
+  "phase": "browser-pending",
+  "updatedAt": "2026-12-13T10:09:40.607Z",
+  "sampleQualityReady": false,
   "browserComplete": false,
   "stages": [
     {
@@ -25,7 +25,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 76.44,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "formation",
@@ -43,7 +46,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 81.98,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "blast",
@@ -61,25 +67,35 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 93.28,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
-      "attempt": 30,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
-      "winCount": 0,
-      "flags": [],
+      "winCount": 2,
+      "flags": [
+        "LOW_HP_ON_SELECTED_ROUTE"
+      ],
       "browser": false,
       "last": {
         "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:barrage",
+        "action": "scale:chase",
         "qualityReasons": [
           "NO_CLEAR"
         ],
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 9.27,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "boss",
@@ -97,7 +113,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 149.51,
+      "maxHp": 200,
+      "idle": "lost"
     }
   ]
 }
