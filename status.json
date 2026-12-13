@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "45c878c6d3e3c96416c6f003e3d2297e2d514fcb",
   "phase": "browser",
-  "updatedAt": "2026-12-13T10:29:46.786Z",
+  "updatedAt": "2026-12-13T10:29:56.791Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -28,7 +28,91 @@
       "reused": false,
       "hp": 76.44,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserDiagnosis": {
+        "key": "horde",
+        "kind": "RUNTIME_DIVERGENCE",
+        "policy": "edge",
+        "fields": [
+          "hp"
+        ],
+        "first": {
+          "tick": 941,
+          "fields": [
+            "enemyState"
+          ],
+          "node": [
+            941,
+            189.3425,
+            369,
+            120,
+            111.009515,
+            152.855055,
+            74.275,
+            34,
+            57,
+            23,
+            1,
+            0,
+            10467.457072,
+            0
+          ],
+          "browser": [
+            941,
+            189.3425,
+            369,
+            120,
+            111.009515,
+            152.855055,
+            74.275,
+            34,
+            57,
+            23,
+            1,
+            0,
+            10467.457071,
+            0
+          ]
+        },
+        "bareFirst": {
+          "tick": 941,
+          "fields": [
+            "enemyState"
+          ],
+          "node": [
+            941,
+            189.3425,
+            369,
+            120,
+            111.009515,
+            152.855055,
+            74.275,
+            34,
+            57,
+            23,
+            1,
+            0,
+            10467.457072,
+            0
+          ],
+          "browser": [
+            941,
+            189.3425,
+            369,
+            120,
+            111.009515,
+            152.855055,
+            74.275,
+            34,
+            57,
+            23,
+            1,
+            0,
+            10467.457071,
+            0
+          ]
+        }
+      }
     },
     {
       "key": "formation",
