@@ -1,0 +1,153 @@
+{
+  "version": "5.23",
+  "productionRevision": 522,
+  "checkpointSteps": 818,
+  "scope": "local screen passed only; separate preview, not certified",
+  "mapSeed": 42,
+  "query": "?lab=1",
+  "stages": [
+    {
+      "id": "1-1",
+      "displayId": "1-1",
+      "fingerprint": "027d4495",
+      "spawns": 111,
+      "obstacles": 19,
+      "duration": 30,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "2-1",
+      "displayId": "1-4",
+      "fingerprint": "790322cd",
+      "spawns": 137,
+      "obstacles": 23,
+      "duration": 38,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "4-1",
+      "displayId": "1-9",
+      "fingerprint": "279127fd",
+      "spawns": 132,
+      "obstacles": 21,
+      "duration": 38,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "3-4",
+      "displayId": "1-8",
+      "fingerprint": "63b832ea",
+      "spawns": 131,
+      "obstacles": 21,
+      "duration": 38,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "4-3",
+      "displayId": "1-10",
+      "fingerprint": "4ba9c140",
+      "spawns": 88,
+      "obstacles": 19,
+      "duration": 30,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "3-1",
+      "displayId": "1-6",
+      "fingerprint": "941e7b28",
+      "spawns": 111,
+      "obstacles": 19,
+      "duration": 30,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "7-3",
+      "displayId": "1-17",
+      "fingerprint": "8564cf3b",
+      "spawns": 89,
+      "obstacles": 19,
+      "duration": 30,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "5-3",
+      "displayId": "1-12",
+      "fingerprint": "70b8e854",
+      "spawns": 109,
+      "obstacles": 21,
+      "duration": 38,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "7-0",
+      "displayId": "1-15",
+      "fingerprint": "fd288d48",
+      "spawns": 87,
+      "obstacles": 19,
+      "duration": 30,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "8-4",
+      "displayId": "1-20",
+      "fingerprint": "3baa9828",
+      "spawns": 130,
+      "obstacles": 24,
+      "duration": 47,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "7-2",
+      "displayId": "1-16",
+      "fingerprint": "aa2d95ef",
+      "spawns": 108,
+      "obstacles": 19,
+      "duration": 30,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "6-0",
+      "displayId": "1-13",
+      "fingerprint": "c56b4055",
+      "spawns": 108,
+      "obstacles": 21,
+      "duration": 38,
+      "local": true,
+      "growth": false,
+      "strict": false
+    },
+    {
+      "id": "5-1",
+      "displayId": "1-11",
+      "fingerprint": "4dcc101a",
+      "spawns": 109,
+      "obstacles": 21,
+      "duration": 38,
+      "local": true,
+      "growth": false,
+      "strict": false
+    }
+  ]
+}
