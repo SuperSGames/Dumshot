@@ -1,20 +1,18 @@
 {
   "runId": "49115371441",
-  "updatedAt": "2026-12-13T13:48:26.654Z",
+  "updatedAt": "2026-12-13T13:51:17.689Z",
   "phase": "BUILD",
-  "cohort": 49,
-  "steps": 6802,
+  "cohort": 51,
+  "steps": 6804,
   "workers": 5,
   "active": [
-    "1-16",
-    "1-4",
-    "1-10"
+    "1-4"
   ],
   "auditRevision": "crowd-navigation-3",
   "blocker": null,
   "counts": {
     "total": 24,
-    "local": 13,
+    "local": 15,
     "growth": 0,
     "strict": 0
   },
@@ -182,14 +180,12 @@
     },
     {
       "id": "1-10",
-      "attempts": 18,
+      "attempts": 19,
       "totalAttempts": 0,
-      "local": false,
+      "local": true,
       "growth": false,
       "strict": false,
-      "flags": [
-        "IDLE_CLEAR"
-      ],
+      "flags": [],
       "labRepairGate": {
         "failures": 1,
         "limit": 15,
@@ -197,8 +193,54 @@
         "hold": null,
         "lastReview": null
       },
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES",
-      "learning": null
+      "repair": "MEASURED_CAUSAL_REPAIR",
+      "learning": {
+        "family": "idle-pressure",
+        "context": "no-hit",
+        "selected": "cover-missed-aim-line",
+        "rows": [
+          {
+            "kind": "cover-missed-aim-line",
+            "key": "742de0ec",
+            "score": 10000,
+            "gain": 9905.2,
+            "result": "lost",
+            "hp": 0,
+            "seconds": 34.983333333333334,
+            "fullPassed": true,
+            "fullFlags": [],
+            "regressed": false
+          },
+          {
+            "kind": "relocate-zero-hit-turret",
+            "key": "7ffad89b",
+            "score": 94.80000000000003,
+            "gain": 0,
+            "result": "won",
+            "hp": 10.399999999999949,
+            "seconds": 37.85
+          },
+          {
+            "kind": "vary-large-enemy-attack",
+            "key": "81b777fb",
+            "score": 10000,
+            "gain": 9905.2,
+            "result": "lost",
+            "hp": 0,
+            "seconds": 34.916666666666664
+          },
+          {
+            "kind": "relocate-zero-hit-turret",
+            "key": "bbea3467",
+            "score": -100,
+            "gain": -194.8,
+            "result": "lost",
+            "hp": 0,
+            "seconds": 30.7
+          }
+        ],
+        "fullPassed": true
+      }
     },
     {
       "id": "1-7",
@@ -434,14 +476,12 @@
     },
     {
       "id": "1-16",
-      "attempts": 0,
+      "attempts": 1,
       "totalAttempts": 4,
-      "local": false,
+      "local": true,
       "growth": false,
       "strict": false,
-      "flags": [
-        "INPUT_SENSITIVE"
-      ],
+      "flags": [],
       "labRepairGate": {
         "failures": 4,
         "limit": 15,
