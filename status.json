@@ -1,14 +1,14 @@
 {
-  "runId": "49111083083",
-  "updatedAt": "2026-12-13T12:52:27.725Z",
+  "runId": "49111892943",
+  "updatedAt": "2026-12-13T12:53:37.607Z",
   "phase": "BUILD",
   "cohort": 39,
-  "steps": 6707,
+  "steps": 6716,
   "workers": 5,
   "active": [
     "1-8",
-    "1-3",
-    "1-5"
+    "1-5",
+    "1-3"
   ],
   "counts": {
     "total": 24,
@@ -26,11 +26,12 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-3",
-      "attempts": 126,
+      "attempts": 131,
       "totalAttempts": 1651,
       "local": false,
       "growth": false,
@@ -38,7 +39,30 @@
       "flags": [
         "IDLE_SURVIVED"
       ],
-      "repair": "SWITCH_PRESSURE_GEOMETRY"
+      "repair": "SWITCH_PRESSURE_GEOMETRY",
+      "learning": {
+        "family": "idle-pressure",
+        "selected": "relocate-zero-hit-turret",
+        "rows": [
+          {
+            "kind": "relocate-zero-hit-turret",
+            "key": "59bd79f8",
+            "score": 85.00374999999997,
+            "result": "timeout",
+            "hp": 29.992500000000064,
+            "seconds": 75
+          },
+          {
+            "kind": "vary-large-enemy-attack",
+            "key": "420d7804",
+            "score": -100,
+            "result": "stuck",
+            "hp": 180.28250000000003,
+            "seconds": 29.5
+          }
+        ],
+        "fullPassed": false
+      }
     },
     {
       "id": "1-2",
@@ -48,11 +72,12 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED"
+      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-5",
-      "attempts": 304,
+      "attempts": 307,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -60,7 +85,37 @@
       "flags": [
         "IDLE_SURVIVED"
       ],
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES"
+      "repair": "SWITCH_PRESSURE_GEOMETRY",
+      "learning": {
+        "family": "idle-pressure",
+        "selected": null,
+        "rows": [
+          {
+            "kind": "relocate-zero-hit-turret",
+            "key": "5ca562a5",
+            "score": 18.365,
+            "result": "timeout",
+            "hp": 163.27,
+            "seconds": 83
+          },
+          {
+            "kind": "relocate-zero-hit-turret",
+            "key": "c08af63d",
+            "score": 85.93499999999999,
+            "result": "timeout",
+            "hp": 28.13000000000001,
+            "seconds": 83
+          },
+          {
+            "kind": "vary-large-enemy-attack",
+            "key": "034d030e",
+            "score": 85.93499999999999,
+            "result": "timeout",
+            "hp": 28.13000000000001,
+            "seconds": 83
+          }
+        ]
+      }
     },
     {
       "id": "1-4",
@@ -70,7 +125,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-9",
@@ -80,11 +136,12 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-8",
-      "attempts": 58,
+      "attempts": 59,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -92,7 +149,8 @@
       "flags": [
         "IDLE_CLEAR"
       ],
-      "repair": "SWITCH_PRESSURE_GEOMETRY"
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES",
+      "learning": null
     },
     {
       "id": "1-10",
@@ -102,7 +160,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-7",
@@ -112,7 +171,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED"
+      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-21",
@@ -122,7 +182,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-14",
@@ -132,7 +193,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED"
+      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-6",
@@ -142,7 +204,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+      "learning": null
     },
     {
       "id": "1-17",
@@ -152,7 +215,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-19",
@@ -162,7 +226,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-12",
@@ -172,7 +237,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-15",
@@ -182,7 +248,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-18",
@@ -192,7 +259,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED"
+      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-22",
@@ -202,7 +270,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-20",
@@ -212,7 +281,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED"
+      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-16",
@@ -222,7 +292,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-13",
@@ -232,7 +303,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED"
+      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-23",
@@ -242,7 +314,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-11",
@@ -252,7 +325,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED"
+      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "learning": null
     },
     {
       "id": "1-24",
@@ -262,7 +336,8 @@
       "growth": false,
       "strict": false,
       "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED"
+      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "learning": null
     }
   ]
 }
