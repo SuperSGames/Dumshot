@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "41fd3e2bf6e9767d2fde5583b0c6f816fa0c26a5",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T10:04:33.735Z",
+  "updatedAt": "2026-12-13T10:04:43.736Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -67,16 +67,16 @@
       "key": "barrage",
       "name": "교차 탄막 도로",
       "state": "running",
-      "attempt": 25,
+      "attempt": 29,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "독립 배치 탐색 예약",
-        "action": "alternate",
+        "reason": "전 공략 사망 / 고내구 추격 무리를 분산하고 탄막 중심으로 재설계",
+        "action": "rebuild-barrage-composition",
         "qualityReasons": [
-          "NO_CLEAR",
+          "IDLE_SURVIVES",
           "WEAK_SIGNATURE"
         ],
         "error": null
