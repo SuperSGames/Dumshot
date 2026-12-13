@@ -1,18 +1,17 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:24:11.892Z",
+  "updatedAt": "2026-12-13T12:24:56.750Z",
   "phase": "BUILD",
-  "cohort": 31,
-  "steps": 6445,
+  "cohort": 32,
+  "steps": 6446,
   "workers": 5,
   "active": [
     "1-14",
-    "1-24",
     "1-2"
   ],
   "counts": {
     "total": 24,
-    "local": 13,
+    "local": 14,
     "growth": 0,
     "strict": 0
   },
@@ -272,15 +271,13 @@
     },
     {
       "id": "1-24",
-      "attempts": 0,
+      "attempts": 1,
       "totalAttempts": 1650,
-      "local": false,
+      "local": true,
       "growth": false,
       "strict": false,
-      "flags": [
-        "GROWTH_MONSTER_STUCK"
-      ],
-      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      "flags": [],
+      "repair": "TACTICAL_ROUTE_REVALIDATED"
     }
   ]
 }
