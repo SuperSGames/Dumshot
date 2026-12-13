@@ -14,13 +14,13 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/*.cjs', 'tools/stage-core.cjs', 'tools/verify-stages.cjs', 'index.html']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/*.cjs', 'tools/stage-lab/lab-repair-approvals.json', 'tools/stage-core.cjs', 'tools/verify-stages.cjs', 'index.html']
 permissions:
   contents: write
   actions: write
 concurrency:
   group: dumshot-stage-lab-region-1
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-stop]') }}
 jobs:
   region-1:
     if: github.ref == 'refs/heads/main'
@@ -34,6 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify 15-failure repair gate
+        run: node tools/stage-lab/lab-repair-gate.cjs
       - name: Verify production health policy
         run: node tools/stage-lab/production-health.cjs --test
       - name: Verify shared engine and integrated research engine
@@ -98,7 +100,7 @@ jobs:
           const fs=require('fs');
           const p='tools/stage-lab/region-batches/region-1-seed-42.json';
           const b=JSON.parse(fs.readFileSync(p,'utf8'));
-          const summary={region:b.region,phase:b.phase,steps:b.steps,total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length,blocker:b.blocker,stages:b.stages.map(s=>({id:s.displayId,attempts:s.attempts,flags:s.lastFlags}))};
+          const summary={region:b.region,phase:b.phase,steps:b.steps,total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length,blocker:b.blocker,stages:b.stages.map(s=>({id:s.displayId,attempts:s.attempts,flags:s.lastFlags,labRepairGate:s.labRepairGate?{failures:s.labRepairGate.failures,hold:s.labRepairGate.hold?.token}:null}))};
           console.log(JSON.stringify(summary,null,2));
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Region 1 production checkpoint\n\n```json\n'+JSON.stringify(summary,null,2)+'\n```\n');
           NODE

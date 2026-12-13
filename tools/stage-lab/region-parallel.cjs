@@ -3,6 +3,7 @@
 // immutable cohort, and runs shared dependency/diversity checks centrally.
 const fs=require("node:fs"),path=require("node:path"),{Worker}=require("node:worker_threads");
 const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
+const gate=require("./lab-repair-gate.cjs");
 const workerSource=`const {parentPort,workerData}=require("node:worker_threads");
 try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;R.step(b,{targetId:m.id,deferGrowth:true});parentPort.postMessage({id:m.id,batch:b,baseCohort:m.baseCohort,basePhase:m.basePhase,baseSteps:m.baseSteps,baseStage:m.baseStage});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}`;
 function slot(){
@@ -20,7 +21,7 @@ function create(workers=5){
   let b=JSON.parse(fs.readFileSync(f,"utf8"));R.upgradeAudit(b);
   const phase=b.phase,active=new Map(),reserved=new Set(),attempted=new Set(),limit=remaining;let completed=0,scheduled=0;
   const save=()=>{fs.writeFileSync(f+".tmp",JSON.stringify(b,null,2)+"\n");fs.renameSync(f+".tmp",f);};
-  const live=()=>{const status={runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};const out=path.join(path.dirname(f),"region-live-status.json");fs.writeFileSync(out+".tmp",JSON.stringify(status,null,2)+"\n");fs.renameSync(out+".tmp",out);};
+  const live=()=>{const status={runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,labRepairGate:gate.summary(s),repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};const out=path.join(path.dirname(f),"region-live-status.json");fs.writeFileSync(out+".tmp",JSON.stringify(status,null,2)+"\n");fs.renameSync(out+".tmp",out);};
   function fill(){
    if(b.phase!==phase||stopping){live();return;}
    const candidates=R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id));
