@@ -578,6 +578,20 @@ function screenCandidate(d,others=[]){
  const flags=[...(!v.passed?v.warnings.length?v.warnings:["PREAUTHORED_ANSWER_FAILED"]:[]),...(rate>d.criteria.maxSimpleWinRate?["SIMPLE_ROUTE_WIN_RATE"]:[])];
  return {passed:!flags.length,flags,basic,terrain,density,simpleWinRate:rate,baseline:{passed:v.passed,successful:v.successfulCandidates,candidates:v.candidateCount,fingerprint:v.fingerprint,seedAudit:v.seedAudit,robustness:v.robustness,warnings:v.warnings}};
 }
+// Reuse a playable layout when only its authored combat path fails. All original gates rerun.
+function repairLocalRoute(d,others=[],initial=null){
+ const report=initial??screenCandidate(d,others);
+ if(report.passed||!report.flags.some(f=>["ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN","PREAUTHORED_ANSWER_FAILED","INPUT_SENSITIVE","INTRO_RHYTHM_FAILED","LIVE_LARGE_COVER_GAP","CROWD_SINGLE_FILE","CROWD_OVERLAP","MONSTER_STUCK"].includes(f)))return {draft:d,report,repaired:false};
+ const b=compile(d),primary=proven(d),minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");
+ // Never search a winning route to hide an idle or placement failure.
+ if(!idleDeathTest(d,b.definition,primary.state).passed||!idleDeathTest(d,b.definition,minimum.state).passed)return {draft:d,report,repaired:false};
+ const p=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,b.definition,primary.state,{limit:4,force:true});
+ for(const row of p.rows.filter(x=>x.name!=="authored"&&x.proof.won&&x.proof.minHpPercent>=40&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
+  const q=copy(d);q.route=copy(row.route);q.routeStyle="custom";q.revision=(q.revision??1)+1;q.answerPlan={version:1,method:"route-first",actions:q.route.slice(1).map(([tick,x,y])=>({tick,x,y,intent:"visible-state tactical route"}))};
+  const next=screenCandidate(q,others);if(next.passed)return {draft:q,report:next,repaired:true,source:row.name};
+ }
+ return {draft:d,report,repaired:false};
+}
 function search(input,attempts=3){
  fail(integer(attempts,1,100),"attempts 1..100");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial",tuning={...input.tuning};const session=regionalGrowth();
  const compare=v=>[Number(!!v.qualityPassed),Number(!!v.passed),-(v.simpleWinRate??1),v.solution?.minHp??0];
@@ -600,6 +614,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history,cache:session.stats()};
 }
-return {weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
