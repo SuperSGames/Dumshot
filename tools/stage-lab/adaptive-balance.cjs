@@ -45,9 +45,13 @@ function adaptiveFactory(){
   const hits={};for(const r of (lost.length?lost:move))for(const [k,v] of Object.entries(r.hitSources??{}))hits[k]=(hits[k]??0)+v;
   const primary=Object.entries(hits).sort((a,b)=>b[1]-a[1])[0]?.[0];
   const prefer=primary==="turret"?["barrage","turret","barrageInverse","chase","large","formation"]:primary==="large"?["large","barrage","formation","chase","turret","barrageInverse"]:["chase","formation","large","turret","barrage","barrageInverse"];
-  const out=[],push=(reason,action,mutate)=>{const d=clone(parent.design),changes=[];mutate(d,changes);if(changes.length)out.push({design:d,reason,action,changes});};
+  const evidence=measuredCause(q,reasons),out=[],push=(reason,action,mutate)=>{const d=clone(parent.design),changes=[];mutate(d,changes);if(changes.length)out.push({design:d,reason,action,changes});};
   function scale(reason,groups,factor,all=false){push(reason,"scale:"+groups.join("+"),(d,changes)=>{const opts=knobs(d).filter(k=>groups.includes(k.group));for(const k of (all?opts:opts.slice(0,1))){const prev=k.get(),f=k.group==="barrageInverse"?1/factor:k.group==="blast"?1/factor:factor;let v=clamp(prev*f,k.low,k.high);v=k.integer?Math.round(v):round(v);if(v===round(prev))continue;k.set(v);changes.push({field:k.name,from:round(prev),to:v});}});}
   if(hard){
+   if(evidence.category==="formation-contact"&&b.formation)push("실제 편대 돌진 접촉 피해 과다 / 공격수·하강 간격 분산","fix-formation-contact",(d,c)=>{const p=d.timeline.profiles.formation,old=clone(p);p.maxAttackers=Math.max(1,(p.maxAttackers??2)-1);p.attackIntervalTicks=Math.min(120,Math.max(40,Math.round((p.attackIntervalTicks??24)*1.5)));p.diveSpeed=Math.max(130,Math.round((p.diveSpeed??230)*.8));p.maxDiveY=Math.max(330,Math.round((p.maxDiveY??475)*.9));if(JSON.stringify(old)!==JSON.stringify(p))c.push({field:"formation.contact",from:old,to:p});});
+   if(evidence.category==="formation-projectile"&&b.formation)push("실측 편대 탄막 피해 집중 / 발사 간격과 피해량 조정","fix-formation-shot",(d,c)=>{const p=d.timeline.profiles.formation,old=clone(p);p.bulletDamageFactor=round(Math.max(.15,(p.bulletDamageFactor??.9)*.72));p.attackIntervalTicks=Math.min(120,Math.max(32,Math.round((p.attackIntervalTicks??24)*1.3)));if(JSON.stringify(old)!==JSON.stringify(p))c.push({field:"formation.shot",from:old,to:p});});
+   if(evidence.category?.startsWith("contact-"))push("실측 "+evidence.category+" 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산","fix-contact-wave",(d,c)=>{const type=evidence.category.slice(8),peak=evidence.tick??0,ws=(d.draft.waves??[]).filter(w=>!w.screenPattern&&w.type===type&&Array.isArray(w.entries)&&w.entries.length>1).sort((x,y)=>Math.abs(x.tick-peak)-Math.abs(y.tick-peak)).slice(0,2);for(const w of ws){const before=w.entries.map(e=>e[0]),after=before.map((t,i)=>Math.min(d.draft.duration*60,t+i*10));if(after.some((t,i)=>i&&t<=after[i-1]))continue;w.entries=w.entries.map((e,i)=>[after[i],...e.slice(1)]);if(JSON.stringify(before)!==JSON.stringify(after))c.push({field:"wave."+w.tick+".spacing",from:before,to:after});}});
+   if(evidence.block&&evidence.block.count>=30)push("실제 통로 정체 "+evidence.block.kind+" / 해당 장애물 위치 개선","fix-obstacle-stall",(d,c)=>{const o=d.draft.obstacles.find(x=>x.col===evidence.block.col&&x.row===evidence.block.row&&x.kind===evidence.block.kind);if(!o)return;const width=k=>["wrecked_car","broken_wall","concrete_barrier_wide","barrel_group","crate_wide","sandbags_wide"].includes(k)?2:1;const w=width(o.kind),others=[...d.draft.obstacles.filter(x=>x!==o),...d.draft.turrets];const candidates=[o.col-1,o.col+1,0,5-w].filter(x=>x>=0&&x+w<=5&&x!==o.col&&!others.some(z=>z.row===o.row&&x<z.col+width(z.kind)&&x+w>z.col));if(candidates.length){const from=o.col;o.col=candidates[0];c.push({field:"obstacle."+o.row+".col",from,to:o.col});}});
    const factor=!q.winCount&&killRatio<.55?.62:.84;
    // A near-clear is a local repair problem, not a fresh layout search.
    if(b.barrage&&q.winCount>=2&&q.idle.result==="lost"&&q.idle.hp===0&&q.best.hp/q.best.maxHp<.25){
@@ -144,6 +148,11 @@ function adaptiveFactory(){
   if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","terminal-aimed-pressure","repair-idle-pursuit","large-motion"].includes(a.action))-Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(b.action)));
   return out;
  }
+ function measuredCause(e,flags){
+  const active=(e.runs??[]).filter(r=>r.policy!=="idle"),bad=active.filter(r=>r.result!=="won"||r.hp/Math.max(1,r.maxHp??e.best.maxHp)<.25),rows=bad.length?bad:active,amounts={},blocks={};
+  for(const r of rows){for(const [k,v] of Object.entries(r.failureEvidence?.damageByCause??{})){const q=amounts[k]??={amount:0,count:0,tick:null};q.amount+=v.amount;q.count+=v.count;q.tick??=v.examples?.[0]?.tick??null;}for(const b of r.failureEvidence?.blocks??[]){const k=b.col+","+b.row+","+b.kind,q=blocks[k]??={...b,count:0};q.count+=b.count;}}
+  const first=Object.entries(amounts).sort((a,b)=>b[1].amount-a[1].amount)[0],block=Object.values(blocks).sort((a,b)=>b.count-a.count)[0]??null;return {category:first?.[0]??null,amount:first?.[1]?.amount??0,tick:first?.[1]?.tick??null,block,amounts};
+ }
  function cause(e,flags){
   const idle=e.idle??{},best=e.best??{},survivors=idle.remainingEnemies??[],hits={};
   for(const r of (e.runs??[]).filter(r=>r.policy!=="idle"&&(r.result!=="won"||r.hp/Math.max(1,r.maxHp??best.maxHp)<.25)))for(const [k,v] of Object.entries(r.hitSources??{}))hits[k]=(hits[k]??0)+v;
@@ -158,7 +167,8 @@ function adaptiveFactory(){
   }else if(hard){flag=hard;kind="ACTIVE_"+(source??"UNATTRIBUTED");actions=source==="turret"?["scale:turret","stagger-turrets","split-threat-window","scale:turretHP"]:source==="large"?["scale:large","scale:barrage"]:["scale:chase","scale:formation","spread-pursuit-wave","scale:large"];if(e.winCount>=2&&idle.result==="lost")actions=["repair-fragile-0.65",...actions,"repair-fragile-0.48","repair-fragile-0.82"];}
   else if(flags.includes("WEAK_SIGNATURE")){flag="WEAK_SIGNATURE";kind="SIGNATURE";actions=["boss-phase-coverage","formation-cycle","scale:signature","scale:blast","scale:barrageInverse"];}
   else if(flags.includes("TOO_EASY")){flag="TOO_EASY";kind="TOO_EASY";actions=["boss-pressure","scale:chase","scale:large","scale:turret","scale:formation","scale:barrage"];}
-  return {kind,flag,source,window:(best.damageWindows??[])[0]??null,survivors:survivors.slice(0,8),actions};
+  const measured=measuredCause(e,flags);if(hard&&!idleFlag&&measured.category){kind="MEASURED_"+measured.category;const direct=measured.category==="formation-contact"?["fix-formation-contact"]:measured.category==="formation-projectile"?["fix-formation-shot"]:measured.category.startsWith("contact-")?["fix-contact-wave"]:measured.category.startsWith("large-")?["scale:large"]:measured.category.startsWith("turret-")?["scale:turret","stagger-turrets"]:[];actions=[...(measured.block?.count>=30?["fix-obstacle-stall"]:[]),...direct,...actions];}
+  return {kind,flag,source:measured.category??source,window:(best.damageWindows??[])[0]??null,survivors:survivors.slice(0,8),actions,measured};
  }
  function distance(e,flag,minWins){
   const b=e.best??{},i=e.idle??{};
@@ -178,7 +188,7 @@ function adaptiveFactory(){
   const objective=e=>e.score-(e.diversityWarnings??0)*80000-(Math.max(0,minWins-e.winCount))*10000-(e.idle.result==="timeout"?10000*e.idle.hp/Math.max(1,e.idle.maxHp??e.best.maxHp):0);
   let iteration=0,alternates=0,fresh=0,reused=0,stalled=0,bestMetric=-Infinity;const triedFamilies=new Map();
   const family=a=>a.replace(/^meta:/,"").startsWith("scale:")?"scale":a.replace(/^meta:/,"");
-  const structural=a=>/^(rebuild-|release-|expose-|formation-pursuit|terminal-aimed|repair-idle|boss-phase|boss-pressure|split-|spread-)/.test(a);
+  const structural=a=>/^(fix-|rebuild-|release-|expose-|formation-pursuit|terminal-aimed|repair-idle|boss-phase|boss-pressure|split-|spread-)/.test(a);
   const metric=(e,reasons)=>-reasons.length*10000+(e.winCount??0)*200+(e.idle.result==="lost"?500:500*(1-(e.idle.hp??0)/Math.max(1,e.best.maxHp)))+Math.min(100,100*e.best.hp/Math.max(1,e.best.maxHp))+Math.min(100,Math.max(0,.85-(e.easiest??.85))*100);
   while(fresh<budget&&iteration<budget+384){
    // Reserve independent layouts even when a single branch continually generates new proposals.
@@ -231,6 +241,6 @@ function adaptiveFactory(){
   if(!accepted.length)throw Error("adaptive search: no valid candidate "+JSON.stringify(records));
   return {winner:accepted[0],history:records,errors,attempted:fresh,reused,visited:iteration,stop:"BUDGET_OR_SEARCH_EXHAUSTED"};
  }
- return {diagnose,propose,refine,cause,distance};
+ return {diagnose,propose,refine,cause,distance,measuredCause};
 }
 module.exports=adaptiveFactory();

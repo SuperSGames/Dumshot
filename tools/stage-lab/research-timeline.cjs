@@ -58,6 +58,26 @@ function instrument(html){
  patch("formationY:leader?y-leader.y:0});}","formationY:leader?y-leader.y:0});labTSpawn(g,g.enemies.at(-1));}");
  patch("    for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);","    labTCues(g);for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);");
  patch("const C=(function makeCore(){","const C=(function makeCore(){\n const Math=("+require("./deterministic-math.cjs").deterministicMath.toString()+")(globalThis.Math);");
+ // Non-invasive trace only: measure exact source, damage, position and collision obstruction.
+ const diagnostic=String.raw`
+ function labDamage(g,amount,kind,actor){
+  if(g.trace){const e=actor?.uid?actor:g.enemies.find(x=>x.uid===actor?.source),t=actor?.kind?actor:g.turrets.find(x=>x.id===actor?.source);
+   const category=kind==="contact"?(e?.labFormation?.phase&&e.labFormation.phase!=="released"?"formation-contact":e?.type==="tank"||e?.type==="boss"?"large-contact":"contact-"+(e?.type??"unknown")):kind==="projectile"?(t?"turret-projectile":e?.labFormation?"formation-projectile":e?.type==="tank"||e?.type==="boss"?"large-projectile":actor?.source==="clown"?"clown-projectile":"projectile-"+(e?.type??"unknown")):kind;
+   g.trace.push({event:"lab-damage",tick:g.tick,category,amount:Math.min(g.hp,amount),actor:e?.uid??t?.id??actor?.source??null,enemyType:e?.type??null,group:e?.behavior?.group??null,phase:e?.labFormation?.phase??null,x:g.x,y:g.y,sourceX:e?.x??actor?.x??null,sourceY:e?.y??actor?.y??null});
+  }g.hp-=amount;
+ }
+ function labMoveBlock(g,tx,ty){if(!g.trace)return;const dx=tx-g.x,dy=ty-g.y,d=Math.hypot(dx,dy);if(d<2)return;const m=Math.min(4,d),x=g.x+dx/d*m,y=g.y+dy/d*m;
+  const hits=g.obstacles.filter(o=>maskPoint(g,o,x,y,12));if(hits.length)g.trace.push({event:"lab-move-block",tick:g.tick,x:g.x,y:g.y,tx,ty,obstacles:hits.map(o=>({col:o.col,row:o.row,kind:o.kind}))});
+ }
+`;
+ patch("  function enemyAttack(g,e){",diagnostic+"\n  function enemyAttack(g,e){");
+ const contact='g.hp-=(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor;';
+ if(html.split(contact).length!==3)throw Error("contact damage anchors changed");
+ html=html.split(contact).join('labDamage(g,(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor,"contact",e);');
+ patch('g.hp-=b.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor;','labDamage(g,b.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor,"projectile",b);');
+ patch('g.hp-=t.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor;','labDamage(g,t.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor,"turret-zone",t);');
+ patch('g.hp-=z.damage*t*st.armor;','labDamage(g,z.damage*t*st.armor,"poison",z);');
+ patch('movePlayerDirect(g,g.targetX,g.targetY);','movePlayerDirect(g,g.targetX,g.targetY);labMoveBlock(g,g.targetX,g.targetY);');
  return html;
 }
 let cached=null;function engine(){if(!cached)cached=loadCore(instrument(fs.readFileSync(path.join(root,"index.html"),"utf8")));return cached;}

@@ -40,3 +40,7 @@ const diagnosis=A.cause({...fe,idle:{...fe.idle,remainingEnemies:[{type:"tank"}]
 const direct=A.refine({seed:blastSeed,evaluate:d=>{const changed=d.draft.waves[0].attack==="aimed";return {...stalledBlast(d),idle:{...fe.idle,result:changed?"lost":"timeout",hp:changed?0:120,remainingEnemies:changed?[]:[{type:"tank"}]}};},featureActive:()=>true,budget:4});
 assert.equal(direct.history[1].action,"terminal-aimed-pressure");assert.equal(direct.history[1].repairOutcome.improved,true);assert.equal(direct.stop,"QUALITY_GATES_MET");
 console.log("Cause-driven immediate next-trial repair regression passed.");
+
+const exact={...fe,idle:{result:"lost",hp:0},runs:[{policy:"orbit",result:"lost",hp:0,failureEvidence:{damageByCause:{"formation-contact":{amount:90,count:9,examples:[{tick:400}]},"large-projectile":{amount:5,count:1}},blocks:[]}}]};
+const exactCause=A.cause(exact,["NO_CLEAR"]);assert.equal(exactCause.source,"formation-contact");assert.equal(exactCause.actions[0],"fix-formation-contact");assert.ok(A.propose({design:formSeed,evaluation:exact},["NO_CLEAR"],0).some(x=>x.action==="fix-formation-contact"));
+console.log("Damage-source specific repair test passed.");
