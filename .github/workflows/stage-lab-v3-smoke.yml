@@ -16,6 +16,10 @@ on:
       - 'tools/stage-lab/research-fun.cjs'
       - 'tools/stage-lab/research-stage-diversity.cjs'
       - 'tools/stage-lab/test-research-v3.cjs'
+      - 'tools/stage-lab/test-research-integration.cjs'
+      - 'tools/stage-lab/test-research-browser.cjs'
+      - 'tools/stage-lab/app.js'
+      - 'tools/stage-lab/index.html'
       - 'tools/stage-lab/lab-core.cjs'
       - 'tools/stage-lab/server.cjs'
       - '.github/workflows/stage-lab-v3-smoke.yml'
@@ -25,7 +29,7 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,3 +39,14 @@ jobs:
       - run: node --check tools/stage-lab/research-feel.js
       - run: node --check tools/stage-lab/app.js
       - run: node tools/stage-lab/test-research-v3.cjs
+      - run: node tools/stage-lab/test-research-integration.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/lab-browser" --no-audit --no-fund playwright-core@1.51.1
+      - run: NODE_PATH="$RUNNER_TEMP/lab-browser/node_modules" node tools/stage-lab/test-research-browser.cjs
