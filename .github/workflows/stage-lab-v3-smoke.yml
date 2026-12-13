@@ -75,7 +75,7 @@ jobs:
       cancel-in-progress: true
     env:
       GITHUB_TOKEN: ${{ github.token }}
-      LAB_STAGE_CACHE_DIR: ${{ runner.temp }}/dumshot-stage-cache
+      LAB_STAGE_CACHE_DIR: .lab-stage-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
