@@ -12,7 +12,7 @@ const recipes=[
  {key:"boss",name:"호위대 지휘관",intent:"호위 추격을 처리하면서 상단 보스의 페이즈 전환, 증원, 부채꼴·방사 공격 대응",seed:71205,duration:36,pattern:"boss",terrain:"stone",difficulty:3,turrets:2,routeStyle:"diagonal",tuning:{density:.9,waveIntensity:.95,cover:3,arenaAt:.58,fireTempo:1.4}}
 ];
 function barrelPair(def){const a=def.obstacles.filter(o=>o[4]!=="turret_base"),pairs=[];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const x=a[i],y=a[j],dist=Math.hypot(x[0]-y[0],x[1]-y[1])*82.8;if(dist<=175&&dist>=80)pairs.push({i,j,score:Math.abs(x[1]+5)+Math.abs(y[1]+5)+dist/200});}pairs.sort((x,y)=>x.score-y.score||x.i-y.i||x.j-y.j);if(!pairs.length)throw Error("no pair of nearby objects");const {i,j}=pairs[0];return [i,j].map(i=>({id:"o"+i,kind:"barrel",hp:1,destructible:true}));}
-function design(recipe,attempt){
+function design(recipe,attempt,variant=0){
  const d=L.draftCandidate({displayId:"1-1",seed:recipe.seed,duration:recipe.duration,difficulty:recipe.difficulty,pattern:recipe.pattern,terrain:recipe.terrain,attempt,regionBoss:recipe.key==="boss",turretCount:recipe.turrets,routeStyle:recipe.routeStyle,tuning:recipe.tuning,progression:{mapSeed:42,shopSeed:42,purchases:[]}});
  d.notes="대표 검수용 · "+recipe.name+" · "+recipe.intent+" · 동일 샌드박스 노드(정식 번호 아님)";
  // Stage-specific authored composition; preserve the dispersed entrance coordinates and collision checks.
@@ -37,6 +37,18 @@ function design(recipe,attempt){
   d.turrets.forEach((q,i)=>Object.assign(q,{kind:i%2?"dual_gun_turret":"gun_turret",fire:"fan",count:3,spread:48,hp:440+intensity*150,damage:20+intensity*5,range:650,windup:1.15,cooldown:2.3,speed:110,life:5}));
   for(const w of d.waves.filter(w=>w.screenPattern))Object.assign(w,{hpMultiplier:6,attack:"fan",bulletCount:5,bulletSpread:68,cooldown:2.4,damageFactor:.8});
  }
+ // Keep the successful V3.17 layout as a control. Tune threat strengths independently of layout.
+ if(variant&&recipe.key==="formation"){
+  const level=[0,1,2,3,4,5,6,7,8][variant];
+  d.turrets.forEach((q,i)=>Object.assign(q,{hp:340+level*20,damage:18+level*2,cooldown:2.7,windup:1.05}));
+  for(const w of d.waves.filter(w=>w.screenPattern))Object.assign(w,{hpMultiplier:5,damageFactor:.7+level*.045,cooldown:2.4});
+ }
+ if(variant&&recipe.key==="barrage"){
+  const damage=[0,7,9,11,13,15,10,12,14][variant],hp=[0,190,220,240,260,280,310,330,360][variant];
+  ordinary.forEach((w,i)=>{w.type=i%5===4?"clown":i%3===1?"runner":"walker";});
+  d.turrets.forEach((q,i)=>Object.assign(q,{hp,damage,windup:1.2,cooldown:2.8,speed:100}));
+  for(const w of d.waves.filter(w=>w.screenPattern))Object.assign(w,{hpMultiplier:5,bulletCount:3,bulletSpread:54,cooldown:3.1,damageFactor:.55});
+ }
  const b=L.compile(d);if(b.unsupported.length)throw Error(b.unsupported.join(","));
  const profiles={feelDesign:{general:{audio:false},effects:{zombieHit:{sizeFactor:1.15,lifeFactor:.8},death:{sizeFactor:1.2}}}};
  if(recipe.key==="horde")profiles.movement={type:"all",speedFactor:1.35+intensity*.2,acceleration:420,deceleration:640,turnRate:720,stopDistance:8,separationGap:24,separationStrength:75,knockbackFactor:.65};
@@ -44,9 +56,23 @@ function design(recipe,attempt){
  if(recipe.key==="blast")profiles.objectDesign={trigger:attempt===0?"either":"proximity",proximityRadius:attempt===0?105:120,proximityCount:attempt===0?2:3,fuseTicks:4,radius:attempt===0?125:160,damage:attempt===0?115:180,falloff:.25,chainRadius:175,chainDelay:10,objects:barrelPair(b.definition)};
  if(recipe.key==="barrage")profiles.barrage={source:"turret",occurrence:0,windup:65,rest:85-intensity*10,cycles:0,layers:[{shape:"fan",count:5,spread:65,stagger:9,trajectory:"wave",waveAngle:22,wavePeriod:90,speed:105,life:5,damage:.85},{shape:"aimed",delay:70,repeat:2,repeatGap:22,trajectory:"straight",speed:135,life:5,damage:1}]};
  if(recipe.key==="boss")profiles.bossDesign={type:"boss",bossHP:10,soloEnabled:false,phases:[{hpPercent:100,motion:"stationary",minTicks:120,pauseTicks:30,reinforceCount:3,reinforceDelay:60,reinforceSpacing:28,attacks:[{pattern:"aimed",windup:60,cooldown:110,speed:95,damage:.45},{pattern:"fan",count:3,spread:48,windup:60,cooldown:120,speed:95,damage:.4}]},{hpPercent:65,trigger:"either",afterTicks:480,motion:"zigzag",amplitudeX:45,periodTicks:300,reinforceCount:2,reinforceType:"runner",reinforceDelay:60,reinforceSpacing:35,attacks:[{pattern:"fan",count:5,spread:75,windup:65,cooldown:140,speed:95,damage:.4}]},{hpPercent:30,trigger:"hp",motion:"curve",amplitudeX:40,amplitudeY:12,attacks:[{pattern:"radial",count:8,windup:75,cooldown:160,speed:85,damage:.4}]}]};
+ if(variant&&recipe.key==="horde"){
+  Object.assign(profiles.movement,{speedFactor:[1.35,1.12,1.18,1.23,1.28,1.32,1.38,1.42,1.25][variant],knockbackFactor:variant===8?.85:.65});
+ }
+ if(variant&&recipe.key==="formation"){
+  Object.assign(profiles.formation,{diveTarget:"player",maxDiveY:variant>=5?525:475,holdTicks:12,bulletDamageFactor:[1.1,1.1,1.25,1.4,1.55,1.15,1.3,1.45,1.6][variant],legTimeoutTicks:360});
+  profiles.bossDesign={type:"tank",tankHP:5,soloEnabled:false,phases:[{hpPercent:100,motion:"zigzag",amplitudeX:42,periodTicks:270,speed:95,minTicks:60,pauseTicks:30,attacks:[{pattern:"aimed",windup:60,cooldown:90,speed:110,damage:.7+variant*.045},{pattern:"fan",count:3,spread:52,windup:60,cooldown:100,speed:105,damage:.6+variant*.04}]}]};
+ }
+ if(variant&&recipe.key==="blast"){
+  profiles.movement={type:"all",speedFactor:[1,1.04,1.08,1.12,1.16,1.2,1.1,1.15,1.22][variant],acceleration:340,deceleration:480,turnRate:640,knockbackFactor:.9};
+  Object.assign(profiles.objectDesign,{proximityRadius:variant>=6?110:120,proximityCount:3,radius:variant>=6?150:160,damage:variant>=6?165:180});
+ }
+ if(variant&&recipe.key==="barrage"){
+  Object.assign(profiles.barrage,{windup:72,rest:variant>=6?125:145,layers:[{shape:"fan",count:5,spread:65,stagger:10,trajectory:"wave",waveAngle:18,wavePeriod:105,speed:95,life:4.5,damage:.65},{shape:"aimed",delay:75,repeat:2,repeatGap:30,trajectory:"straight",speed:115,life:4.5,damage:.75}]});
+ }
  return {draft:d,timeline:{profiles,analysis:{windowTicks:120}}};
 }
-const policies=["authored","horizontal","orbit","cutback","idle"],idleDead=x=>x.result==="lost"&&x.hp===0;
+const policies=["authored","horizontal","orbit","cutback","vertical","edge","idle"],idleDead=x=>x.result==="lost"&&x.hp===0;
 function feature(key,r){if(key==="horde")return r.movementMetrics?.byType&&Object.values(r.movementMetrics.byType).some(x=>x.steeringTicks>0)?{steering:Object.values(r.movementMetrics.byType).reduce((s,x)=>s+x.steeringTicks,0),cluster:r.funMetrics.clusterFraction}:null;
  if(key==="formation")return {entries:r.formationMetrics?.transitions.entry??0,dives:r.formationMetrics?.transitions.dive??0,cycles:r.formationMetrics?.completedCycles??0,timeouts:r.formationMetrics?.timeouts??0};
  if(key==="blast")return {exploded:r.objectMetrics?.exploded??0,chains:r.objectMetrics?.chains??0,blastKills:r.objectMetrics?.enemyKills??0};
@@ -54,14 +80,32 @@ function feature(key,r){if(key==="horde")return r.movementMetrics?.byType&&Objec
  if(key==="boss")return {phases:Object.keys(r.bossMetrics?.transitions??{}),volleys:r.bossMetrics?.volleys??0,reinforcements:r.bossMetrics?.reinforcementQueued??0};}
 function active(key,f){return !!f&&(key==="horde"?f.steering>0:key==="formation"?f.dives>=3:key==="blast"?f.chains>0&&f.blastKills>=3:key==="barrage"?f.launched>=20:f.phases.length>=3&&f.volleys>=5);}
 function summarize(r,key){const m=r.funMetrics;return {policy:r.policy,result:r.result,ticks:r.ticks,hp:r.hp,maxHp:r.maxHp,kills:r.kills,scheduled:r.scheduled,escaped:r.escaped,firstKill:r.firstKill,peakKills:r.peakKillsPerSecond,peakBullets:r.peakBullets,pressureSeconds:Math.round(m.pressureTicks/6)/10,reliefs:m.reliefCount,emptySeconds:Math.round(m.emptyTicks/6)/10,longestQuiet:r.longestQuiet,feature:feature(key,r)};}
-function evaluate(recipe,design){const prep=L.playtestPrepare(design.draft,"minimum"),runs=[],raw=[];for(const policy of policies){const exp=TL.prepare(prep.definition,design.timeline),hook=FUN.hooks(exp.normalized.analysis,TL.hooks(exp));hook.captureFrames=false;const r=R.run(prep.id,exp.definition,prep.state,R.makeRoute(design.draft,policy),policy,hook);raw.push(r);runs.push(summarize(r,recipe.key));}const idle=runs.at(-1),move=runs.slice(0,-1),rank=x=>(x.result==="won"?100000:0)+(active(recipe.key,x.feature)?10000:0)+1000*x.kills/Math.max(1,x.scheduled)+x.hp/Math.max(1,x.maxHp)*100;const best=move.slice().sort((a,b)=>rank(b)-rank(a))[0];const quality=(best.hp/best.maxHp),pressure=best.pressureSeconds,feature=best.feature??{},extra=recipe.key==="blast"?Math.min(20,feature.blastKills??0)*90:recipe.key==="formation"?Math.min(16,feature.dives??0)*60:recipe.key==="barrage"?Math.min(100,feature.launched??0)*12:Math.min(20,pressure)*30;const score=rank(best)+(idleDead(idle)?30000:0)+extra- Math.max(0,quality-.8)*5000-Math.max(0,.25-quality)*3000;return {runs,best,idle,score,playbacks:raw.map(SD.playback)};}
+function evaluate(recipe,design){
+ const prep=L.playtestPrepare(design.draft,"minimum"),runs=[],raw=[];
+ for(const policy of policies){const exp=TL.prepare(prep.definition,design.timeline),hook=FUN.hooks(exp.normalized.analysis,TL.hooks(exp));hook.captureFrames=false;const r=R.run(prep.id,exp.definition,prep.state,R.makeRoute(design.draft,policy),policy,hook);raw.push(r);runs.push(summarize(r,recipe.key));}
+ const idle=runs.at(-1),move=runs.slice(0,-1),wins=move.filter(x=>x.result==="won"),featured=wins.filter(x=>active(recipe.key,x.feature)),hp=x=>x.hp/x.maxHp,band=x=>hp(x)>=.25&&hp(x)<=.85;
+ const rank=x=>(x.result==="won"?100000:0)+(active(recipe.key,x.feature)?10000:0)+1000*x.kills/Math.max(1,x.scheduled)-Math.abs(hp(x)-.55)*100;
+ const best=(featured.length?featured:wins.length?wins:move).slice().sort((a,b)=>rank(b)-rank(a))[0];
+ const easiest=wins.length?Math.max(...wins.map(hp)):null,qualifies=featured.some(band)&&idleDead(idle)&&easiest<=.85,score=(wins.length?1000000:0)+(idleDead(idle)?200000:0)+(featured.length?100000:0)+(featured.some(band)?50000:0)+(qualifies?50000:0)+wins.length*1500+(easiest===null?0:-Math.max(0,easiest-.85)*60000)-Math.max(0,.25-hp(best))*50000-Math.abs(hp(best)-.55)*1000+best.kills/Math.max(1,best.scheduled)*100;
+ return {runs,best,idle,score,qualifies,easiest,winCount:wins.length,playbacks:raw.map(SD.playback)};
+}
 let cache=null;
-function build(){if(cache)return cache;const stages=[];for(const recipe of recipes){const history=[],candidates=[];for(let attempt=0;attempt<(recipe.key==="boss"?2:12);attempt++){try{const q=design(recipe,attempt),ev=evaluate(recipe,q);history.push({attempt,best:ev.best.result,idle:ev.idle.result,feature:active(recipe.key,ev.best.feature),score:ev.score});candidates.push({...q,...ev,attempt});if(ev.best.result==="won"&&idleDead(ev.idle)&&active(recipe.key,ev.best.feature)&&ev.best.hp/ev.best.maxHp<=.85&&ev.best.hp/ev.best.maxHp>=.25)break;}catch(e){history.push({attempt,error:e.message});}}
-  if(!candidates.length)throw Error(recipe.key+" — "+JSON.stringify(history));candidates.sort((a,b)=>b.score-a.score||a.attempt-b.attempt);const a=candidates[0],pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];if(a.best.result!=="won")flags.push("NO_TESTED_CLEAR");if(!idleDead(a.idle))flags.push("IDLE_DEATH_NOT_PROVEN");if(!active(recipe.key,a.best.feature))flags.push("SIGNATURE_FEATURE_INSUFFICIENT");if(a.best.result==="won"&&a.best.hp/a.best.maxHp>.85)flags.push("LOW_DAMAGE_ON_BEST_ROUTE");
-  stages.push({key:recipe.key,name:recipe.name,intent:recipe.intent,attempt:a.attempt,draft:a.draft,timeline:pack.timeline,pack,best:a.best,idle:a.idle,runs:a.runs,playbacks:a.playbacks,flags,history});
+function build(){if(cache)return cache;const stages=[];
+ const controls={horde:4,formation:9,blast:6,barrage:2,boss:0};
+ for(const recipe of recipes){const history=[],candidates=[],base=controls[recipe.key];
+  // Parameter sweeps use the previously measured geometry first; no random layout churn.
+  const trials=recipe.key==="boss"?[[base,0]]:[[base,0],...[1,2,3,4,5,6,7,8].map(v=>[base,v]),...([1,3,5].filter(a=>a!==base).flatMap(a=>[[a,2],[a,4]]))];
+  for(const [attempt,variant] of trials){try{const q=design(recipe,attempt,variant),ev=evaluate(recipe,q);history.push({attempt,variant,best:ev.best.result,bestHp:ev.best.hp,idle:ev.idle.result,idleHp:ev.idle.hp,winCount:ev.winCount,easiest:ev.easiest,feature:active(recipe.key,ev.best.feature),qualified:ev.qualifies,score:ev.score});candidates.push({...q,...ev,attempt,variant});if(ev.qualifies&&ev.winCount>=2)break;}catch(e){history.push({attempt,variant,error:e.message});}}
+  if(!candidates.length)throw Error(recipe.key+" — "+JSON.stringify(history));candidates.sort((a,b)=>b.score-a.score||a.attempt-b.attempt||a.variant-b.variant);
+  const a=candidates[0],pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];
+  if(a.best.result!=="won")flags.push("NO_TESTED_CLEAR");if(!idleDead(a.idle))flags.push("IDLE_DEATH_NOT_PROVEN");if(!active(recipe.key,a.best.feature))flags.push("SIGNATURE_FEATURE_INSUFFICIENT");
+  if(a.best.result==="won"&&a.best.hp/a.best.maxHp<.25)flags.push("LOW_HP_ON_SELECTED_ROUTE");
+  if(a.easiest!==null&&a.easiest>.85)flags.push("LOW_DAMAGE_ON_EASIEST_ROUTE");
+  if(a.winCount<2&&recipe.key!=="boss")flags.push("ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE");
+  stages.push({key:recipe.key,name:recipe.name,intent:recipe.intent,attempt:a.attempt,variant:a.variant,draft:a.draft,timeline:pack.timeline,pack,best:a.best,idle:a.idle,runs:a.runs,winCount:a.winCount,easiest:a.easiest,playbacks:a.playbacks,flags,history});
  }
  const rows=stages.map(x=>{const def=TL.prepare(L.compile(x.draft).definition,x.timeline).definition;return {key:x.key,signature:L.signature(x.draft),features:{normal:SD.vector(def),mirror:SD.vector(def,true)},playbacks:x.playbacks};});
- const diversity=SD.report(rows,SD.validate({}));for(const pair of diversity.pairs.filter(x=>x.flags.includes("SIMILAR_STRUCTURE")||x.flags.includes("SIMILAR_PLAYBACK")))for(const key of [pair.a,pair.b]){const q=stages.find(x=>x.key===key);q.flags.push("SIMILAR_TO_"+(pair.a===key?pair.b:pair.a));}cache={schema:1,status:"UNAPPROVED_GAME_TEST",stages,diversity:{pairs:diversity.pairs.map(x=>({a:x.a,b:x.b,structure:x.structure,play:x.play,flags:x.flags})),summary:diversity.summary},scope:"동일 1-1 샌드박스 노드·최저 성장 기반 독립 시안 5개. 고정 입력 정책의 실제 게임 엔진 결과; 사람 재미/출시 승인/지역 제작 완료 아님. 실패한 후보는 경고 상태로 보존."};return cache;
+ const diversity=SD.report(rows,SD.validate({}));for(const pair of diversity.pairs.filter(x=>x.flags.includes("SIMILAR_STRUCTURE")||x.flags.includes("SIMILAR_PLAYBACK")))for(const key of [pair.a,pair.b]){const q=stages.find(x=>x.key===key);q.flags.push("SIMILAR_TO_"+(pair.a===key?pair.b:pair.a));}cache={schema:1,status:"UNAPPROVED_GAME_TEST",sampleQualityReady:stages.every(s=>!s.flags.length),stages,diversity:{pairs:diversity.pairs.map(x=>({a:x.a,b:x.b,structure:x.structure,play:x.play,flags:x.flags})),summary:diversity.summary},scope:"동일 1-1 샌드박스 노드·최저 성장 기반 독립 시안 5개. 고정 입력 정책의 실제 게임 엔진 결과; 사람 재미/출시 승인/지역 제작 완료 아님. 6종 이동 공략과 무조작 비교. 가장 쉬운 성공 경로의 잔여 체력도 검사하며, 미달 후보는 경고 상태로 보존."};return cache;
 }
 function list(){const {stages,...rest}=build();return {...rest,stages:stages.map(({draft,timeline,pack,playbacks,...s})=>s)};}
 function get(key){const s=build().stages.find(x=>x.key===key);if(!s)throw Error("unknown representative stage");return s;}
