@@ -4,6 +4,7 @@ const {loadCore}=require("./stage-core.cjs");
 // Cache only exact deterministic inputs, scoped to the current engine instance.
 // A partial rejection is never used as a full verification report.
 const verifyMemo=new WeakMap();
+const alternativeMemo=require("./combat-memo.cjs")(24);
 function verifyStage(C,id,d,state=null,options={}){
  let memo=verifyMemo.get(C);if(!memo){memo=new Map();verifyMemo.set(C,memo);}
  const key=JSON.stringify([id,d,state]),fast=!!options.fastReject;
@@ -42,7 +43,12 @@ function verifyUncached(C,id,d,state=null,options={}){
     return {won:g.result==="won"&&(d.bossEncounter?g.bossKilled:!g.escaped&&g.spawnIndex===d.spawns.length&&g.enemies.length===0)&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),maxHp:g.maxHp,minHp:round(minHp),minHpPercent:round(100*minHp/g.maxHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
   }
   const center=[[0,207,460]],candidates=[];
-  function add(name,route,policy=null){candidates.push({name,...run(route,policy)});}
+  const alternative=alternativeMemo(C,id,d,state);
+  function add(name,route,policy=null){
+    // Always replay the authored solution, its determinism check and jitter.
+    const proof=name==="authored"?run(route,policy):alternative([name,route,1],()=>run(route,policy));
+    candidates.push({name,...proof});
+  }
   add("idle",center);
   const reject=warning=>({id,fingerprint:C.fingerprint(d),passed:false,qualityPassed:false,partial:true,warnings:[warning],candidateCount:candidates.length,successfulCandidates:candidates.filter(c=>c.won).length,idleClear:candidates[0].won,seedAudit:[],robustness:[],candidateSummary:candidates,alternatives:[]});
   if(fast&&candidates[0].won)return reject("CENTER_IDLE_CLEAR");
@@ -54,13 +60,17 @@ function verifyUncached(C,id,d,state=null,options={}){
   // Reuse the successful preflight replays in the full proof.
   let preflight=null;
   if(fast){
-    const seeds=[1,78,123456],replays=[authored,run(authored.route,null,78),run(authored.route,null,123456)];
-    if(!replays.every(x=>x.won&&x.minHpPercent>=25))return reject("PREAUTHORED_ANSWER_FAILED");
+    const seeds=[1,78,123456],replays=[authored];
+    for(const seed of seeds.slice(1)){
+      const row=run(authored.route,null,seed);
+      if(!row.won||row.minHpPercent<25)return reject("PREAUTHORED_ANSWER_FAILED");
+      replays.push(row);
+    }
     const deterministic=JSON.stringify(run(authored.route,null,1))===JSON.stringify(Object.fromEntries(Object.entries(authored).filter(([k])=>k!=="name")));
     if(!deterministic)return reject("PREAUTHORED_ANSWER_FAILED");
     const variants=[];for(const seed of seeds)for(const dir of [-1,1]){
       const q={...run(jitter(authored.route,dir),null,seed),seed,dir};variants.push(q);
-      if(!q.won||q.minHpPercent<25)return reject("INPUT_SENSITIVE");
+      if(!q.won||q.minHpPercent<25)return {...reject("INPUT_SENSITIVE"),failedInput:{seed,dir,minHpPercent:q.minHpPercent,result:q.result}};
     }
     preflight={replays:replays.map(({name,...q})=>q),variants,deterministic};
   }

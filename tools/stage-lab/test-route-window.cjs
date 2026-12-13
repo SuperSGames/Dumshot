@@ -1,0 +1,14 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {alternatives,repair}=require("./route-window.cjs");
+const d={route:[[0,207,460],[40,300,250],[100,50,270],[160,280,210]]};
+const copy=structuredClone(d);
+const choices=alternatives(d,{from:90,to:120},1);
+assert.equal(choices.length,6);
+assert.equal(choices[0].route[2][0],88);
+assert.equal(choices[0].answerPlan.actions[1].tick,88);
+assert.deepEqual(d,copy);
+assert.deepEqual(alternatives(d,{from:120,to:140},1),[]);
+assert.deepEqual(alternatives(d,{from:0,to:10},1),[]);
+assert.equal(typeof repair,"function");
+console.log("Burst window proposals preserve route order and parent");

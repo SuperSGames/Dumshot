@@ -499,9 +499,11 @@ function idleSample(d,definition,state,seed,mode,diagnose=false){
  const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&!overlap&&result==="lost"&&g.hp<=0&&g.escaped===0;
  return {seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED",...(diagnose?{diagnosis:{player:{x:g.x,y:g.y},hp:g.hp,maxHp:g.maxHp,damage,edgeSamples,peakCrowd,remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,bornTick:e.bornTick})).slice(0,12),threats:{...g.threats},sources:Object.values(sources)}}:{})};
 }
+const idleMemo=require("../combat-memo.cjs")(48);
 function idleDeathTest(d,definition,state){
+ const sample=idleMemo(C,d.id,definition,state);
  const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
- for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=idleSample(d,definition,state,seed,mode);rows.push(row);if(!row.passed)return {...row,rows};}
+ for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=sample([seed,mode,d.duration],()=>idleSample(d,definition,state,seed,mode));rows.push(row);if(!row.passed)return {...row,rows};}
  return {...rows[0],passed:true,rows,reason:null};
 }
 // Compare competing causal repairs against the exact failed scenario before
@@ -710,7 +712,7 @@ function screenCandidateUncached(d,others=[]){
  if(!terrain.passed||!density.passed)return {passed:false,flags:[...terrain.flags,...density.flags],terrain,density};
  const primary=proven(d),basic=basicGate(d,b,primary);if(!basic.passed)return {passed:false,flags:basic.flags,basic};
  const similar=similarities(d,others).filter(q=>q.score>=.85);if(similar.length)return {passed:false,flags:["DUPLICATE"],similar};
- const v=verifyStage(C,d.id,b.definition,primary.state,{fastReject:true});if(v.partial)return {passed:false,flags:v.warnings,basic,terrain,density,baseline:{passed:false,candidates:v.candidateCount,fingerprint:v.fingerprint,warnings:v.warnings,partial:true}};const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-")),rate=simple.filter(x=>x.won).length/simple.length;
+ const v=verifyStage(C,d.id,b.definition,primary.state,{fastReject:true});if(v.partial)return {passed:false,flags:v.warnings,basic,terrain,density,baseline:{passed:false,candidates:v.candidateCount,fingerprint:v.fingerprint,warnings:v.warnings,failedInput:v.failedInput,partial:true}};const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-")),rate=simple.filter(x=>x.won).length/simple.length;
  const flags=[...(!v.passed?v.warnings.length?v.warnings:["PREAUTHORED_ANSWER_FAILED"]:[]),...(rate>d.criteria.maxSimpleWinRate?["SIMPLE_ROUTE_WIN_RATE"]:[])];
  return {passed:!flags.length,flags,basic,terrain,density,simpleWinRate:rate,baseline:{passed:v.passed,successful:v.successfulCandidates,candidates:v.candidateCount,fingerprint:v.fingerprint,seedAudit:v.seedAudit,robustness:v.robustness,warnings:v.warnings}};
 }
@@ -721,6 +723,10 @@ function repairLocalRoute(d,others=[],initial=null){
  const b=compile(d),primary=proven(d),minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");
  // Never search a winning route to hide an idle or placement failure.
  if(report.basic?.primary?.passed===false||report.basic?.minimum?.passed===false||(!report.basic?.primary?.passed&&!idleDeathTest(d,b.definition,primary.state).passed)||(!report.basic?.minimum?.passed&&!idleDeathTest(d,b.definition,minimum.state).passed))return {draft:d,report,repaired:false};
+ if(report.flags.includes("INPUT_SENSITIVE")&&report.baseline?.failedInput){
+  const retimed=require("./route-window.cjs").repair(d,report.baseline.failedInput,q=>screenCandidate(q,others));
+  if(retimed)return retimed;
+ }
  const p=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,b.definition,primary.state,{limit:d.duration>=35?6:4,force:true});
  for(const row of p.rows.filter(x=>x.name!=="authored"&&x.proof.won&&x.proof.minHpPercent>=40&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
   const q=copy(d);q.route=copy(row.route);q.routeStyle="custom";q.revision=(q.revision??1)+1;q.answerPlan={version:1,method:"route-first",actions:q.route.slice(1).map(([tick,x,y])=>({tick,x,y,intent:"visible-state tactical route"}))};
