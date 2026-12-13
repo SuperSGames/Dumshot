@@ -16,5 +16,5 @@ try{
  const skipped=A.refine({seed,evaluate:(d,node)=>node.parent===null?{...evaluate(d,restarted),reusedEvaluation:true}:{knownFailure:{flags:["NO_CLEAR"]}},featureActive:()=>true,budget:1});
  assert.ok(skipped.history.some(x=>x.skipped));assert.equal(skipped.attempted,0);
 
- console.log("Lab learning persistence passed: learned repairs, failed measurement reuse, saved frontier, revision invalidation.");
+ const meta=require("./self-improve.cjs"),policy={};const a={action:"control",score:10,qualityReasons:["FRAGILE_CLEAR"],winCount:2,bestHp:10};for(let i=0;i<4;i++)meta.update(policy,a,{...a,action:"bad",score:0,bestHp:5});assert.equal(policy.FRAGILE_CLEAR.mode,"switch");meta.update(policy,a,{...a,action:"good",score:100000,qualityReasons:[],bestHp:90});assert.ok(meta.rank(policy,a.qualityReasons,"good")>meta.rank(policy,a.qualityReasons,"bad"));assert.ok(meta.variants(policy,a.qualityReasons,{v:10},[{action:"good",design:{v:20}}]).length);console.log("Lab learning persistence passed: learned repairs, failed measurement reuse, saved frontier, revision invalidation.");
 }finally{fs.rmSync(dir,{recursive:true,force:true});}

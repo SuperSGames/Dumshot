@@ -7,10 +7,11 @@ function open(key,revision,options={}){
  const root=options.dir??process.env.LAB_LEARNING_DIR??path.join(os.tmpdir(),"dumshot-lab-learning"),file=path.join(root,key+".json");
  let db;try{db=JSON.parse(fs.readFileSync(file,"utf8"));if(db.schema!==1||db.key!==key)db=null;}catch{}
  if(!db){let base;try{base=JSON.parse(fs.readFileSync(path.join(__dirname,"learning-baseline.json"),"utf8")).stages[key];}catch{}db={schema:1,key,actions:base?.actions??{},frontier:[],observations:[],baseline:base?.last??null};}
- db.actions??={};db.frontier??=[];db.observations??=[];
+ db.actions??={};db.frontier??=[];db.observations??=[];db.policy??={};const Meta=require("./self-improve.cjs");
  const statsKey=(reasons,action)=>reasons.slice().sort().join("+")+"|"+action;
  const shared={};try{for(const n of fs.readdirSync(root).filter(n=>/^[a-z0-9-]+\.json$/.test(n)&&n!==key+".json")){const other=JSON.parse(fs.readFileSync(path.join(root,n),"utf8"));if(other.schema!==1)continue;for(const [k,a] of Object.entries(other.actions??{})){const t=shared[k]??={n:0,improved:0,passed:0,delta:0};for(const f of Object.keys(t))t[f]+=Number(a[f]??0);}}}catch{}
- function preference(reasons,action){const k=statsKey(reasons,action),score=a=>!a?0:(a.improved-a.n*.5+a.passed*2+a.delta*.25)/(a.n+3);return score(db.actions[k])+.25*score(shared[k]);}
+ function preference(reasons,action){const k=statsKey(reasons,action),score=a=>!a?0:(a.improved-a.n*.5+a.passed*2+a.delta*.25)/(a.n+3);return score(db.actions[k])+.25*score(shared[k])+Meta.rank(db.policy,reasons,action);}
+ function variants(reasons,parent,proposals){return Meta.variants(db.policy,reasons,parent,proposals);}
  function seeds(){return db.frontier.slice(0,3).map(x=>copy(x.design));}
  function lookup(identity){const row=db.observations.find(x=>x.revision===revision&&x.identity===identity);if(!row)return null;try{const x=JSON.parse(fs.readFileSync(path.join(root,"measurements",revision,identity+".json"),"utf8"));return x.identity===identity&&x.revision===revision?x.evaluation:null;}catch{return null;}}
  function failure(identity){return db.observations.find(x=>x.revision===revision&&x.identity===identity&&x.flags?.some(f=>f!=="SIMILAR"))??null;}
@@ -20,13 +21,13 @@ function open(key,revision,options={}){
   const existing=db.observations.some(x=>x.revision===revision&&x.identity===identity);if(existing)return;
   db.observations.push({revision,identity,action:record.action,flags:record.qualityReasons,score:record.score,hp:record.bestHp,wins:record.winCount,idle:record.idle,diagnostic:{idleRemaining:record.diagnostic?.idleRemaining?.slice(0,8)??[],bestDamageWindows:record.diagnostic?.bestDamageWindows??[],lostRoutes:record.diagnostic?.lostRoutes}});
   db.observations=db.observations.slice(-384);
-  if(parent){const k=statsKey(parent.qualityReasons??[],record.action),a=db.actions[k]??={n:0,improved:0,passed:0,delta:0};a.n++;a.improved+=+(record.score>parent.score);a.passed+=+(!record.qualityReasons.length);a.delta+=Math.max(-1,Math.min(1,(record.score-parent.score)/100000));}
+  if(parent){Meta.update(db.policy,parent,record);const k=statsKey(parent.qualityReasons??[],record.action),a=db.actions[k]??={n:0,improved:0,passed:0,delta:0};a.n++;a.improved+=+(record.score>parent.score);a.passed+=+(!record.qualityReasons.length);a.delta+=Math.max(-1,Math.min(1,(record.score-parent.score)/100000));}
   const candidate={design:copy(node.design),identity,revision,score:record.score,flags:record.qualityReasons,action:record.action};
   // Keep the best measured designs as hypotheses across engine changes; never treat stale measurements as proof.
   db.frontier=[...db.frontier.filter(x=>x.identity!==identity),candidate].sort((a,b)=>Number(b.revision===revision)-Number(a.revision===revision)||a.flags.length-b.flags.length||b.score-a.score).slice(0,3);
   db.last={at:new Date().toISOString(),revision,flags:record.qualityReasons,action:record.action};
   atomic(file,db);
  }
- return {preference,seeds,lookup,failure,measure,learn,summary:()=>({known:db.observations.length,contexts:Object.keys(db.actions).length,frontier:db.frontier.length})};
+ return {preference,variants,seeds,lookup,failure,measure,learn,summary:()=>({known:db.observations.length,contexts:Object.keys(db.actions).length,frontier:db.frontier.length,policyRevisions:Object.values(db.policy).reduce((n,p)=>n+p.revision,0),policyModes:Object.fromEntries(Object.entries(db.policy).map(([k,p])=>[k,p.mode]))})};
 }
 module.exports={open,digest};

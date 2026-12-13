@@ -159,13 +159,14 @@ function adaptiveFactory(){
     if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:fresh,reused,visited:iteration,stop:"QUALITY_GATES_MET"};
     // Expand measured promising parents, retain unexplored siblings and backtrack if worse.
     if(accepted.slice(0,3).some(x=>x.id===id)){
-      const proposals=propose({...node,evaluation:e},reasons,id).map(x=>({...x,parent:id}));
+      const baseProposals=propose({...node,evaluation:e},reasons,id),proposals=[...baseProposals,...(memory?.variants?.(reasons,node.design,baseProposals)??[])].map(x=>({...x,parent:id}));
       if(memory)proposals.sort((a,b)=>memory.preference(reasons,b.action)-memory.preference(reasons,a.action));
       // FIFO: evaluate sibling interventions before recursively refining a single knob.
       for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition"].includes(x.action)&&node.action!==x.action&&(!memory||memory.preference(reasons,x.action)>=0))queue.unshift(queue.pop());}
-      if(node.action.indexOf("repair-fragile-")!==0&&reasons.includes("FRAGILE_CLEAR")&&e.winCount>=2&&e.idle.result==="lost"){
+      if(!node.action.includes("repair-fragile-")&&reasons.includes("FRAGILE_CLEAR")&&e.winCount>=2&&e.idle.result==="lost"){
        const local=queue.filter(x=>x.parent===id&&x.action.startsWith("repair-fragile-"));
        if(local.length){const rest=queue.filter(x=>!local.includes(x));queue.splice(0,queue.length,...local,...rest);}
+      }else if(memory){const ranked=queue.filter(x=>x.parent===id&&memory.preference(reasons,x.action)>.35).slice(0,2);if(ranked.length){const rest=queue.filter(x=>!ranked.includes(x));queue.splice(0,queue.length,...ranked,...rest);}
       }
     }
    }catch(e){if(!counted)fresh++;const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,freshAttempts:fresh,error:String(e.message)};records.push(r);onAttempt(r);}

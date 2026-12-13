@@ -25,7 +25,7 @@ async function syncLearning(direction,key){
  for(const [k] of rows){if(key&&k!==key)continue;const f=path.join(learningDir,k+".json"),endpoint="https://api.github.com/repos/SuperSGames/Dumshot/contents/learning/"+k+".json";
   if(direction==="push"&&!fs.existsSync(f))continue;
   const response=await fetch(endpoint+"?ref="+branch,{headers});if(!response.ok&&response.status!==404)throw Error("learning read "+response.status);
-  const blob=response.ok?await response.json():null,remote=blob?JSON.parse(Buffer.from(blob.content,"base64").toString("utf8")):null;
+  const blob=response.ok?await response.json():null,remote=blob?JSON.parse(Buffer.from(blob.content,"base64").toString("utf8").replace(/(?:\\n)+$/,"")):null;
   if(direction==="pull"){if(remote?.schema===1&&remote.key===k){fs.mkdirSync(learningDir,{recursive:true});fs.writeFileSync(f,JSON.stringify(remote));}continue;}
   const db=JSON.parse(fs.readFileSync(f,"utf8"));if(Number(remote?.publishedRunNumber??0)>number)continue;
   db.publishedRunNumber=number;db.publishedRunAttempt=attempt;
