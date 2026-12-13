@@ -1,0 +1,414 @@
+{
+  "sourceVersion": "5.22",
+  "scope": "24 stage initial screening; same engine with horde profile and new boss HP; seed 42 basic equipment only; not certification",
+  "rows": [
+    {
+      "id": "1-1",
+      "displayId": "1-1",
+      "count": 117,
+      "target": 75,
+      "normal": {
+        "won": true,
+        "hp": 96,
+        "overlaps": 0,
+        "kills": 117
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "1-2",
+      "displayId": "1-2",
+      "count": 71,
+      "target": 75,
+      "normal": {
+        "won": true,
+        "hp": 100,
+        "overlaps": 0,
+        "kills": 71
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 128,
+        "overlaps": 30
+      }
+    },
+    {
+      "id": "1-3",
+      "displayId": "1-3",
+      "count": 71,
+      "target": 75,
+      "normal": {
+        "won": false,
+        "hp": 100,
+        "overlaps": 0,
+        "kills": 70
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 134,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "2-1",
+      "displayId": "1-4",
+      "count": 87,
+      "target": 95,
+      "normal": {
+        "won": true,
+        "hp": 88,
+        "overlaps": 0,
+        "kills": 87
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 184,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "2-2",
+      "displayId": "1-5",
+      "count": 87,
+      "target": 95,
+      "normal": {
+        "won": true,
+        "hp": 74,
+        "overlaps": 0,
+        "kills": 87
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 198,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "3-1",
+      "displayId": "1-6",
+      "count": 62,
+      "target": 75,
+      "normal": {
+        "won": false,
+        "hp": 74,
+        "overlaps": 0,
+        "kills": 61
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 200,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "3-3",
+      "displayId": "1-7",
+      "count": 87,
+      "target": 95,
+      "normal": {
+        "won": true,
+        "hp": 87,
+        "overlaps": 0,
+        "kills": 87
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 188,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "3-4",
+      "displayId": "1-8",
+      "count": 56,
+      "target": 95,
+      "normal": {
+        "won": true,
+        "hp": 48,
+        "overlaps": 0,
+        "kills": 56
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 196,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "4-1",
+      "displayId": "1-9",
+      "count": 88,
+      "target": 95,
+      "normal": {
+        "won": true,
+        "hp": 15,
+        "overlaps": 0,
+        "kills": 88
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 93,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "4-3",
+      "displayId": "1-10",
+      "count": 71,
+      "target": 75,
+      "normal": {
+        "won": true,
+        "hp": 27,
+        "overlaps": 0,
+        "kills": 71
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 120,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "5-1",
+      "displayId": "1-11",
+      "count": 68,
+      "target": 95,
+      "normal": {
+        "won": true,
+        "hp": 2,
+        "overlaps": 0,
+        "kills": 68
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "5-3",
+      "displayId": "1-12",
+      "count": 77,
+      "target": 95,
+      "normal": {
+        "won": true,
+        "hp": 1,
+        "overlaps": 0,
+        "kills": 77
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 123,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "6-0",
+      "displayId": "1-13",
+      "count": 88,
+      "target": 95,
+      "normal": {
+        "won": false,
+        "hp": 0,
+        "overlaps": 0,
+        "kills": 83
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "6-3",
+      "displayId": "1-14",
+      "count": 69,
+      "target": 115,
+      "normal": {
+        "won": false,
+        "hp": 0,
+        "overlaps": 0,
+        "kills": 64
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "7-0",
+      "displayId": "1-15",
+      "count": 62,
+      "target": 75,
+      "normal": {
+        "won": false,
+        "hp": 0,
+        "overlaps": 0,
+        "kills": 51
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "7-2",
+      "displayId": "1-16",
+      "count": 55,
+      "target": 75,
+      "normal": {
+        "won": true,
+        "hp": 37,
+        "overlaps": 0,
+        "kills": 55
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "7-3",
+      "displayId": "1-17",
+      "count": 71,
+      "target": 75,
+      "normal": {
+        "won": true,
+        "hp": 61,
+        "overlaps": 0,
+        "kills": 71
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 116,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "7-4",
+      "displayId": "1-18",
+      "count": 68,
+      "target": 93,
+      "normal": {
+        "won": true,
+        "hp": 1,
+        "overlaps": 0,
+        "kills": 68
+      },
+      "idle": {
+        "result": "timeout",
+        "hp": 116,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "8-3",
+      "displayId": "1-19",
+      "count": 64,
+      "target": 105,
+      "normal": {
+        "won": true,
+        "hp": 44,
+        "overlaps": 0,
+        "kills": 64
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "8-4",
+      "displayId": "1-20",
+      "count": 75,
+      "target": 118,
+      "normal": {
+        "won": false,
+        "hp": 0,
+        "overlaps": 0,
+        "kills": 72
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "9-1",
+      "displayId": "1-21",
+      "count": 77,
+      "target": 130,
+      "normal": {
+        "won": true,
+        "hp": 54,
+        "overlaps": 0,
+        "kills": 77
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "9-2",
+      "displayId": "1-22",
+      "count": 101,
+      "target": 143,
+      "normal": {
+        "won": true,
+        "hp": 77,
+        "overlaps": 0,
+        "kills": 101
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    },
+    {
+      "id": "9-3",
+      "displayId": "1-23",
+      "count": 138,
+      "target": 150,
+      "normal": {
+        "won": false,
+        "hp": 0,
+        "overlaps": 60,
+        "kills": 66
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 59
+      }
+    },
+    {
+      "id": "10-2",
+      "displayId": "1-24",
+      "count": 76,
+      "target": 72,
+      "normal": {
+        "won": false,
+        "hp": 0,
+        "overlaps": 56,
+        "kills": 46
+      },
+      "idle": {
+        "result": "lost",
+        "hp": 0,
+        "overlaps": 0
+      }
+    }
+  ]
+}
