@@ -1,15 +1,15 @@
 {
   "runId": "49111083083",
-  "updatedAt": "2026-12-13T12:46:12.445Z",
+  "updatedAt": "2026-12-13T12:46:50.917Z",
   "phase": "BUILD",
   "cohort": 38,
-  "steps": 6583,
+  "steps": 6595,
   "workers": 5,
   "active": [
-    "1-8",
-    "1-3",
+    "1-5",
     "1-7",
-    "1-5"
+    "1-8",
+    "1-3"
   ],
   "counts": {
     "total": 24,
@@ -31,15 +31,15 @@
     },
     {
       "id": "1-3",
-      "attempts": 56,
+      "attempts": 61,
       "totalAttempts": 1651,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
-        "IDLE_SURVIVED"
+        "MONSTER_STUCK"
       ],
-      "repair": "SWITCH_PRESSURE_GEOMETRY"
+      "repair": "SWITCH_ENTRY_GEOMETRY"
     },
     {
       "id": "1-2",
@@ -53,7 +53,7 @@
     },
     {
       "id": "1-5",
-      "attempts": 294,
+      "attempts": 295,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -85,7 +85,7 @@
     },
     {
       "id": "1-8",
-      "attempts": 19,
+      "attempts": 21,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -107,15 +107,15 @@
     },
     {
       "id": "1-7",
-      "attempts": 156,
+      "attempts": 160,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
-        "IDLE_CLEAR"
+        "MONSTER_STUCK"
       ],
-      "repair": "SWITCH_PRESSURE_GEOMETRY"
+      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
     },
     {
       "id": "1-21",
