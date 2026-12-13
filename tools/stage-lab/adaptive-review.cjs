@@ -1,10 +1,11 @@
 "use strict";
 // Adaptive review lane: one measured experiment per dispatch; no blind reset of the 15-failure gate.
+const {createHash}=require("node:crypto");
 const copy=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const score=r=>(r?.passed?10000:0)-(r?.flags?.length??0)*100-(r?.flags?.some(f=>/STUCK|OVERLAP|IDLE_CLEAR|IDLE_SURVIVED/.test(f))?200:0);
 function family(flags){if(flags.some(f=>/STUCK|OVERLAP/.test(f)))return "movement";if(flags.some(f=>/IDLE|SIMPLE_ROUTE/.test(f)))return "pressure";if(flags.some(f=>/INPUT|HP_MARGIN|ANSWER|ALL_KILLS|PRECISION|RHYTHM/.test(f)))return "dodge";return "design";}
 function createPolicy(s){const hold=s.labRepairGate.hold;return {token:hold.token,revision:0,baseline:null,best:null,history:[],seen:[],stats:{},last:null};}
-function fingerprint(L,d){const b=L.compile(d);if(b.unsupported?.length)throw Error(b.unsupported.join(","));return JSON.stringify(b.definition);}
+function fingerprint(L,d){const b=L.compile(d);if(b.unsupported?.length)throw Error(b.unsupported.join(","));return createHash("sha256").update(JSON.stringify(b.definition)).digest("hex");}
 function compact(r){return {passed:r.passed===true,flags:r.flags??[],fingerprint:r.baseline?.fingerprint??null,simpleWinRate:r.simpleWinRate??null,witness:r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence:r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null};}
 function proposal(L,s,base,kind,n,report,repairSettings){
  if(kind==="target-source")return L.repairCombatCandidate?.(base,report.flags,n,report.witness,report.evidence);
@@ -15,7 +16,7 @@ function proposal(L,s,base,kind,n,report,repairSettings){
  return null;
 }
 function review(L,b,s,repairSettings){
- const h=s.labRepairGate.hold,p=s.labAdaptive?.token===h.token?s.labAdaptive:createPolicy(s);s.labAdaptive=p;
+ const h=s.labRepairGate.hold,p=s.labAdaptive?.token===h.token&&s.labAdaptive.audit===b.auditRevision?s.labAdaptive:createPolicy(s);p.audit=b.auditRevision;s.labAdaptive=p;
  const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft),original=h.candidate??s.seedCandidate??s.repairCandidate?.draft;
  const n=p.revision++;let kind="replay-original",d=null,r=null,key=null,err=null;
  try{
@@ -32,14 +33,14 @@ function review(L,b,s,repairSettings){
   if(!d)throw Error("No novel valid proposal; next policy revision explores a new seed");
   key=key??fingerprint(L,d);if(p.seen.includes(key))throw Error("Duplicate experiment");
   p.seen.push(key); // exact definition identity, retained across checkpoints
-  r=compact(L.screenCandidate(d,others));
+  const full=L.screenCandidate(d,others);r=compact(full);
   if(n===0)p.baseline=r;
   const reward=(score(r)-score(previous))/100;
   const stat=p.stats[kind]??={count:0,reward:0};stat.count++;stat.reward+=clamp(reward,-10,10);
   if(!p.best||score(r)>score(p.best.report))p.best={draft:copy(d),report:r};
   p.last={kind,revision:p.revision,flags:r.flags,passed:r.passed,reward,at:new Date().toISOString()};
   p.history.push(p.last);if(p.history.length>60)p.history.shift();
-  return {passed:r.passed,draft:d,report:r,kind,revision:p.revision};
+  return {passed:r.passed,draft:d,report:r,basic:full.basic??null,kind,revision:p.revision};
  }catch(e){err=String(e.message||e);p.last={kind,revision:p.revision,error:err,at:new Date().toISOString()};p.history.push(p.last);if(p.history.length>60)p.history.shift();return {passed:false,error:err,kind,revision:p.revision};}
 }
 function targets(b){return b.stages.filter(s=>s.labRepairGate?.hold&&!s.local?.passed).sort((a,z)=>(a.labAdaptive?.revision??0)-(z.labAdaptive?.revision??0)).map(s=>s.id);}
