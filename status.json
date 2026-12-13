@@ -4,8 +4,8 @@
   "runNumber": 80,
   "runAttempt": 1,
   "commit": "bcb614dfcefafe510eff46e2efa13c754c8c0495",
-  "phase": "analysis",
-  "updatedAt": "2026-12-13T11:36:13.123Z",
+  "phase": "diversity",
+  "updatedAt": "2026-12-13T11:36:23.128Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "done",
-      "attempt": 2,
+      "attempt": 0,
       "budget": 36,
       "winCount": 2,
       "flags": [],
@@ -25,32 +25,36 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": true
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 35,
+      "attempt": 0,
       "budget": 36,
-      "winCount": 0,
-      "flags": [],
+      "winCount": 1,
+      "flags": [
+        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
+      ],
       "browser": false,
       "last": {
-        "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:formation",
+        "reason": "직전 실패 원인 직접 수정: MEASURED_turret-projectile / 실제 통로 정체 road_barrier / 해당 장애물 위치 개선",
+        "action": "fix-obstacle-stall",
         "qualityReasons": [
           "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "done",
-      "attempt": 6,
+      "attempt": 0,
       "budget": 36,
       "winCount": 2,
       "flags": [],
@@ -62,13 +66,13 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": true
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
       "state": "done",
-      "attempt": 1,
+      "attempt": 0,
       "budget": 36,
       "winCount": 3,
       "flags": [],
@@ -80,13 +84,13 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": true
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
       "state": "done",
-      "attempt": 6,
+      "attempt": 0,
       "budget": 16,
       "winCount": 1,
       "flags": [],
@@ -98,7 +102,7 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": true
     }
   ]
 }
