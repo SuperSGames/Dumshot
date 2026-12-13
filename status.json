@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "8fa0c4d557dca325dd6c4f2968ca1adbd374ae95",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:05:17.111Z",
+  "updatedAt": "2026-12-13T11:05:27.111Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -49,16 +49,17 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 11,
+      "attempt": 12,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "최고 잔여 체력 과다 / 압박 조정",
-        "action": "scale:chase",
+        "reason": "무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
+        "action": "large-motion",
         "qualityReasons": [
-          "IDLE_TIMEOUT"
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
         ],
         "error": null
       }
