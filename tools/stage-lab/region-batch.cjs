@@ -95,7 +95,20 @@ function factory(L){
   throw Error("unknown batch phase");
  }
  function extend(b,more=100){if(b.phase!=="BLOCKED"||b.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED")throw Error("not a budget blocker");if(!Number.isInteger(more)||more<1||b.budget+more>1000)throw Error("budget limit");b.budget+=more;b.phase="BUILD";b.blocker=null;return summary(b);}
+ // A spent search budget is not completion. Start another search epoch for the unfinished layouts.
+ function recycle(b){
+  if(b.phase!=="BLOCKED"||b.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED")throw Error("only exhausted candidate searches can recycle");
+  b.searchEpoch=(b.searchEpoch??0)+1;
+  for(const s of b.stages.filter(x=>!x.local?.passed)){
+   s.totalAttempts=(s.totalAttempts??0)+s.attempts;
+   const fresh=copy(b.blueprint.entries.find(e=>e.id===s.id).settings);
+   fresh.seed=((fresh.seed??42)+b.searchEpoch*104729+s.totalAttempts*7919)%2147483648;
+   const next=repairSettings(fresh,s.lastFlags,s.totalAttempts+b.searchEpoch);
+   s.settings=next.settings;s.attempts=0;s.prototype=null;s.history.push({phase:"BUILD",action:"NEW_SEARCH_EPOCH",epoch:b.searchEpoch,flags:s.lastFlags});if(s.history.length>30)s.history.shift();
+  }
+  b.phase="BUILD";b.blocker=null;b.budget=100;return summary(b);
+ }
  function exportBundle(b){if(b.phase!=="COMPLETE"||!b.curve?.passed||b.curve.cohort!==b.cohort||b.stages.some(s=>!s.strict?.passed||s.strict.fingerprint!==s.local?.fingerprint||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:3,blueprint:b.blueprint,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,curve:b.curve,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
- return {init,step,summary,extend,exportBundle,adoptCandidate};
+ return {init,step,summary,extend,recycle,exportBundle,adoptCandidate};
 }
 module.exports={factory,repairSettings};
