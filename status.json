@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "8fa0c4d557dca325dd6c4f2968ca1adbd374ae95",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:08:27.178Z",
+  "updatedAt": "2026-12-13T11:08:37.181Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,14 +31,14 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 21,
+      "attempt": 22,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:turret",
+        "reason": "랩 정책 자동 개정 · exploit · 강도 0.9",
+        "action": "meta:scale:turret",
         "qualityReasons": [
           "FRAGILE_CLEAR"
         ],
@@ -49,17 +49,16 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 22,
+      "attempt": 23,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:turret",
+        "reason": "최고 잔여 체력 과다 / 압박 조정",
+        "action": "scale:chase",
         "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
+          "IDLE_TIMEOUT"
         ],
         "error": null
       }
