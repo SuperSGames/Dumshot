@@ -4,8 +4,8 @@
   "runNumber": 74,
   "runAttempt": 1,
   "commit": "45c878c6d3e3c96416c6f003e3d2297e2d514fcb",
-  "phase": "browser-pending",
-  "updatedAt": "2026-12-13T10:29:31.053Z",
+  "phase": "browser",
+  "updatedAt": "2026-12-13T10:29:35.306Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
