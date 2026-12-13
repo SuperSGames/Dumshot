@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "bf9a55ecdc7aca869c299dcc4a2237d31c2d59aa",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T09:47:37.983Z",
+  "updatedAt": "2026-12-13T09:47:48.661Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,14 +31,14 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 9,
+      "attempt": 16,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:turret",
+        "reason": "편대 고정 위치 정체 / 플레이어 추적 하강과 복귀 주기 조정",
+        "action": "formation-pursuit",
         "qualityReasons": [
           "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
@@ -67,20 +67,25 @@
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
-      "attempt": 32,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
       "winCount": 0,
-      "flags": [],
+      "flags": [
+        "NO_TESTED_CLEAR",
+        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
+      ],
       "browser": false,
       "last": {
         "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:turretHP",
+        "action": "scale:barrageInverse",
         "qualityReasons": [
           "NO_CLEAR"
         ],
         "error": null
-      }
+      },
+      "best": "lost",
+      "reused": false
     },
     {
       "key": "boss",
