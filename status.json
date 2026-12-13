@@ -1,16 +1,16 @@
 {
   "runId": "49115371441",
-  "updatedAt": "2026-12-13T13:36:05.428Z",
+  "updatedAt": "2026-12-13T13:38:45.474Z",
   "phase": "RECHECK",
   "cohort": 48,
-  "steps": 6790,
+  "steps": 6792,
   "workers": 5,
   "active": [
     "1-4",
     "1-14",
-    "1-17",
-    "1-19",
-    "1-12"
+    "1-12",
+    "1-22",
+    "1-20"
   ],
   "auditRevision": "crowd-navigation-3",
   "blocker": null,
@@ -23,8 +23,6 @@
   "recheckPending": [
     "1-4",
     "1-14",
-    "1-17",
-    "1-19",
     "1-12",
     "1-22",
     "1-20",
