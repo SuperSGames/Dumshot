@@ -51,7 +51,7 @@ jobs:
           node - <<'NODE'
           const fs=require('fs');
           const b=JSON.parse(fs.readFileSync('tools/stage-lab/region-batches/region-1-seed-42.json','utf8'));
-          const done=b.productionRevision===522&&b.auditRevision==='crowd-navigation-3'&&b.phase==='COMPLETE'&&b.stages.length===24&&b.curve?.passed&&b.curve.cohort===b.cohort&&b.stages.every(s=>s.strict?.passed&&s.growth?.passed&&s.strict.cohort===b.cohort&&s.growth.cohort===b.cohort&&s.strict.fingerprint===s.local?.fingerprint)&&fs.existsSync('tools/stage-lab/region-batches/region-1-seed-42-qualified.json');
+          const done=b.productionRevision===522&&b.auditRevision==='crowd-navigation-4'&&b.phase==='COMPLETE'&&b.stages.length===24&&b.curve?.passed&&b.curve.cohort===b.cohort&&b.stages.every(s=>s.strict?.passed&&s.growth?.passed&&s.strict.cohort===b.cohort&&s.growth.cohort===b.cohort&&s.strict.fingerprint===s.local?.fingerprint)&&fs.existsSync('tools/stage-lab/region-batches/region-1-seed-42-qualified.json');
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'done='+Boolean(done)+'\n');
           NODE
       - name: Run latest causal regional production (all 24 stages)

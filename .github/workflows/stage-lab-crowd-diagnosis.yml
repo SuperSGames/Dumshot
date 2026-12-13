@@ -6,9 +6,11 @@ on:
     paths:
       - '.github/workflows/stage-lab-crowd-diagnosis.yml'
       - 'tools/stage-lab/diagnostics/crowd-replay.cjs'
+      - 'tools/stage-lab/diagnostics/approve-crowd.cjs'
       - 'index.html'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: dumshot-crowd-diagnosis
   cancel-in-progress: true
@@ -93,3 +95,24 @@ jobs:
             commit=$(printf 'Crowd diagnosis %s\n' "$GITHUB_RUN_ID" | git commit-tree "$tree")
           fi
           git push origin "$commit:refs/heads/region-crowd-diagnosis"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resume repaired stages automatically after independent evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          # No stale evidence from changed engine, compiler, or diagnostic code.
+          if ! git diff --quiet "$GITHUB_SHA" origin/main -- index.html tools/stage-core.cjs tools/verify-stages.cjs 'tools/stage-lab/*.cjs' tools/stage-lab/diagnostics; then
+            echo "Engine or Lab policy changed; newer diagnosis is required."
+            exit 0
+          fi
+          git checkout -B crowd-approval origin/main
+          node tools/stage-lab/diagnostics/approve-crowd.cjs crowd-status.json
+          if ! git diff --quiet -- tools/stage-lab/lab-repair-approvals.json; then
+            git add tools/stage-lab/lab-repair-approvals.json
+            git commit -m "Resume independently verified crowd repairs from run $GITHUB_RUN_ID"
+            git push origin HEAD:main
+            gh workflow run stage-lab-production.yml --ref main
+          fi

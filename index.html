@@ -565,7 +565,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
 </style></head><body><div id="app"></div><script src="assets/lab/five-runtime.js?v=525"></script>
 <script>const C=(function makeCore(){
-  const version="5.27";
+  const version="5.28";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20164,7 +20164,9 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(e.entryComplete===undefined){e.entryComplete=e.x>=0&&e.x<=414&&e.y>=0&&e.y<680;if(!e.entryComplete)e.entryGoal=entryGoal(e.x,e.y);}
     // Return displaced chasers to the playable area, even next to the player.
     if(e.entryComplete&&(e.x<12||e.x>402||e.y<12||e.y>668)){e.entryComplete=false;e.entryGoal=[clamp(e.x,32,382),clamp(e.y,48,632)];e.navRoute=[];e.navCheck=0;}
-    if(!e.entryComplete&&Math.hypot(e.x-e.entryGoal[0],e.y-e.entryGoal[1])<=Math.max(2,m)){e.entryComplete=true;e.navRoute=[];e.navCheck=0;}
+    // The entry waypoint is a guide, not a destination after the body is safely inside.
+    const safelyInside=e.x>=24&&e.x<=390&&e.y>=48&&e.y<=656&&!blocked(g,e.x,e.y,r);
+    if(!e.entryComplete&&(safelyInside||Math.hypot(e.x-e.entryGoal[0],e.y-e.entryGoal[1])<=Math.max(2,m))){e.entryComplete=true;e.navRoute=[];e.navCheck=0;}
     let gx=g.x,gy=g.y;if(!e.entryComplete)[gx,gy]=e.entryGoal;
     // When scenery scrolls over an entry target, use a nearby reachable interior point.
     if(!e.entryComplete&&blocked(g,gx,gy,r)){const options=[];for(const dx of [0,-32,32,-64,64])for(const dy of [0,-32,32,-64,64]){const a=Math.max(22,Math.min(392,gx+dx)),b=Math.max(48,Math.min(632,gy+dy));if(!blocked(g,a,b,r))options.push([a,b]);}options.sort((a,b)=>Math.hypot(a[0]-gx,a[1]-gy)-Math.hypot(b[0]-gx,b[1]-gy));const direct=options.find(([a,b])=>wallHit(g,e.x,e.y,a,b,r)===Infinity);if(direct){[gx,gy]=direct;e.entryGoal=direct;}}

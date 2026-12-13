@@ -17,7 +17,7 @@ function refresh(b,permits=approvals){
   if(!s.local?.passed&&!g.hold&&g.failures>=LIMIT){hold(s,b);changed=true;}
   const a=g.hold&&permits[g.hold.token];
   if(a&&typeof a.diagnosis==="string"&&a.diagnosis.trim()&&typeof a.fix==="string"&&a.fix.trim()&&typeof a.regression==="string"&&a.regression.trim()){
-   g.lastReview={...a,token:g.hold.token,failures:g.failures};g.epoch++;g.failures=0;g.hold=null;s.phase="BUILD";s.totalAttempts=(s.totalAttempts??0)+(s.attempts??0);s.attempts=0;delete s.activeRepairRound;delete s.repairCandidate;delete s.prototype;delete s.causalTried;delete s.causalLearning;changed=true;released=true;
+   if(g.hold.candidate)s.seedCandidate=clone(g.hold.candidate);g.lastReview={...a,token:g.hold.token,failures:g.failures};g.epoch++;g.failures=0;g.hold=null;s.phase="BUILD";s.totalAttempts=(s.totalAttempts??0)+(s.attempts??0);s.attempts=0;delete s.activeRepairRound;delete s.repairCandidate;delete s.prototype;delete s.causalTried;delete s.causalLearning;changed=true;released=true;
   }
  }
  if(released&&b.phase==="BLOCKED"&&b.blocker?.reason==="LAB_REPAIR_REQUIRED"){b.phase="BUILD";b.blocker=null;changed=true;}
