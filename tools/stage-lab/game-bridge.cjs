@@ -35,6 +35,18 @@ function runtime(res){const {prep,exp,src}=res;
 }
 function buildPreview(pack,{baseHref="/"}={}){
  const res=resolve(pack);let html=TL.instrument(res.src.html);
+ // The live game has a temporary five-stage menu; Lab previews must run only their own pack.
+ if(html.includes("globalThis.DumshotFive?fiveMenu():go(")){
+  html=html.replace(/<script src="assets\/lab\/five-runtime\.js[^"]*"><\/script>\s*/,"");
+  const normalize=(a,b)=>{fail(html.includes(a),"integrated game preview anchor changed: "+a.slice(0,80));html=html.replace(a,b);};
+  normalize('bind("stage",()=>globalThis.DumshotFive?fiveMenu():go("map"));','bind("stage",()=>go("map"));');
+  normalize('fiveBattle=mode==="five"?globalThis.DumshotFive.create(n):null;fiveKey=mode==="five"?n:null;const battle=fiveBattle?fiveBattle.bridge.start():C.start(s,mode,n);','const battle=C.start(s,mode,n);');
+  normalize('(fiveBattle?fiveBattle.bridge.step(g,C.TICK):C.step(g,C.TICK));if(releasePending)','C.step(g,C.TICK);if(releasePending)');
+  normalize('const title=fiveBattle?globalThis.DumshotFive.stages.find(x=>x.key===fiveKey).name:mode==="stage"?"스테이지 "+battle.node.displayId:"무한 모드";','const title=mode==="stage"?"스테이지 "+battle.node.displayId:"무한 모드";');
+  const from=html.indexOf(" function end(won){cancelAnimationFrame(raf);if(fiveBattle)"),to=html.indexOf("\n function battleResult(){",from);
+  fail(from>=0&&to>from,"integrated game result anchor changed");
+  html=html.slice(0,from)+' function end(won){cancelAnimationFrame(raf);if(!C.finish(s,g,won))return;persist();go("result");}'+html.slice(to);
+ }
  const patch=(a,b)=>{const i=html.indexOf(a);fail(i>=0&&html.indexOf(a,i+a.length)===-1,"game bridge anchor changed: "+a.slice(0,100));html=html.slice(0,i)+b+html.slice(i+a.length);};
  fail(baseHref==="/"||baseHref==="./","invalid base href");
  patch("<head>","<head><base href=\""+baseHref+"\">");

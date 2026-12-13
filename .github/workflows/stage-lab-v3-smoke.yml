@@ -39,6 +39,8 @@ on:
       - 'tools/stage-lab/test-deterministic-math.cjs'
       - 'tools/stage-lab/self-improve.cjs'
       - 'index.html'
+      - 'tools/stage-lab/obstacle-masks.json'
+      - 'tools/stage-lab/apply-obstacle-masks.cjs'
       - 'tools/stage-lab/app.js'
       - 'tools/stage-lab/index.html'
       - 'tools/stage-lab/lab-core.cjs'
