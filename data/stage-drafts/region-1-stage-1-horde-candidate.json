@@ -1,0 +1,1475 @@
+{
+  "definition": {
+    "gridCols": 5,
+    "tier": 1,
+    "duration": 30,
+    "spawns": [
+      [
+        12,
+        "walker",
+        430,
+        135
+      ],
+      [
+        25,
+        "walker",
+        430,
+        200
+      ],
+      [
+        36,
+        "walker",
+        85,
+        680
+      ],
+      [
+        37,
+        "walker",
+        430,
+        244
+      ],
+      [
+        48,
+        "walker",
+        41,
+        680
+      ],
+      [
+        55,
+        "walker",
+        285,
+        -16
+      ],
+      [
+        62,
+        "walker",
+        430,
+        395
+      ],
+      [
+        74,
+        "walker",
+        430,
+        351
+      ],
+      [
+        76,
+        "walker",
+        35,
+        680
+      ],
+      [
+        88,
+        "walker",
+        79,
+        680
+      ],
+      [
+        91,
+        "walker",
+        135,
+        -16
+      ],
+      [
+        211,
+        "walker",
+        35,
+        -16
+      ],
+      [
+        223,
+        "walker",
+        79,
+        -16
+      ],
+      [
+        227,
+        "walker",
+        235,
+        -16
+      ],
+      [
+        235,
+        "walker",
+        430,
+        590
+      ],
+      [
+        239,
+        "walker",
+        191,
+        -16
+      ],
+      [
+        251,
+        "walker",
+        -16,
+        70
+      ],
+      [
+        259,
+        "walker",
+        285,
+        -16
+      ],
+      [
+        263,
+        "walker",
+        -16,
+        70
+      ],
+      [
+        271,
+        "walker",
+        329,
+        -16
+      ],
+      [
+        279,
+        "walker",
+        430,
+        460
+      ],
+      [
+        286,
+        "walker",
+        -16,
+        460
+      ],
+      [
+        298,
+        "walker",
+        -16,
+        504
+      ],
+      [
+        410,
+        "runner",
+        -16,
+        525
+      ],
+      [
+        422,
+        "runner",
+        -16,
+        70
+      ],
+      [
+        422,
+        "runner",
+        -16,
+        481
+      ],
+      [
+        442,
+        "runner",
+        430,
+        590
+      ],
+      [
+        450,
+        "runner",
+        135,
+        -16
+      ],
+      [
+        454,
+        "runner",
+        430,
+        546
+      ],
+      [
+        462,
+        "runner",
+        179,
+        -16
+      ],
+      [
+        464,
+        "runner",
+        -16,
+        590
+      ],
+      [
+        476,
+        "runner",
+        430,
+        525
+      ],
+      [
+        483,
+        "runner",
+        185,
+        -16
+      ],
+      [
+        488,
+        "runner",
+        430,
+        569
+      ],
+      [
+        495,
+        "runner",
+        141,
+        -16
+      ],
+      [
+        500,
+        "runner",
+        -16,
+        135
+      ],
+      [
+        608,
+        "walker",
+        380,
+        680
+      ],
+      [
+        620,
+        "walker",
+        336,
+        680
+      ],
+      [
+        624,
+        "walker",
+        285,
+        680
+      ],
+      [
+        636,
+        "walker",
+        430,
+        395
+      ],
+      [
+        636,
+        "walker",
+        329,
+        680
+      ],
+      [
+        649,
+        "walker",
+        35,
+        -16
+      ],
+      [
+        661,
+        "walker",
+        79,
+        -16
+      ],
+      [
+        663,
+        "walker",
+        235,
+        680
+      ],
+      [
+        674,
+        "walker",
+        -16,
+        265
+      ],
+      [
+        675,
+        "walker",
+        191,
+        680
+      ],
+      [
+        684,
+        "walker",
+        285,
+        -16
+      ],
+      [
+        693,
+        "walker",
+        185,
+        680
+      ],
+      [
+        696,
+        "walker",
+        241,
+        -16
+      ],
+      [
+        705,
+        "walker",
+        229,
+        680
+      ],
+      [
+        706,
+        "walker",
+        430,
+        460
+      ],
+      [
+        807,
+        "walker",
+        430,
+        525
+      ],
+      [
+        819,
+        "walker",
+        430,
+        569
+      ],
+      [
+        824,
+        "walker",
+        430,
+        135
+      ],
+      [
+        834,
+        "walker",
+        285,
+        680
+      ],
+      [
+        836,
+        "walker",
+        430,
+        91
+      ],
+      [
+        849,
+        "walker",
+        235,
+        -16
+      ],
+      [
+        861,
+        "walker",
+        430,
+        70
+      ],
+      [
+        861,
+        "walker",
+        191,
+        -16
+      ],
+      [
+        869,
+        "walker",
+        135,
+        680
+      ],
+      [
+        873,
+        "walker",
+        430,
+        114
+      ],
+      [
+        880,
+        "walker",
+        135,
+        -16
+      ],
+      [
+        892,
+        "walker",
+        179,
+        -16
+      ],
+      [
+        899,
+        "walker",
+        430,
+        590
+      ],
+      [
+        909,
+        "walker",
+        285,
+        680
+      ],
+      [
+        911,
+        "walker",
+        430,
+        546
+      ],
+      [
+        1006,
+        "tank",
+        207,
+        84,
+        {
+          "motion": "stationary",
+          "attack": "fan",
+          "group": "wave-5",
+          "member": 0,
+          "heading": 90,
+          "speedFactor": 2,
+          "amplitude": 55,
+          "period": 5,
+          "activeSeconds": 3,
+          "windup": 1,
+          "cooldown": 3.5840000000000005,
+          "count": 2,
+          "spread": 42,
+          "bulletSpeed": 90,
+          "radius": 5,
+          "life": 3.5,
+          "damageFactor": 0.45,
+          "aimMode": "track",
+          "aimAngle": 90,
+          "range": 650,
+          "screenPattern": true,
+          "hpMultiplier": 3.5
+        }
+      ],
+      [
+        1046,
+        "walker",
+        430,
+        330
+      ],
+      [
+        1058,
+        "walker",
+        430,
+        286
+      ],
+      [
+        1059,
+        "walker",
+        430,
+        265
+      ],
+      [
+        1070,
+        "walker",
+        185,
+        680
+      ],
+      [
+        1071,
+        "walker",
+        430,
+        309
+      ],
+      [
+        1090,
+        "walker",
+        185,
+        -16
+      ],
+      [
+        1100,
+        "walker",
+        -16,
+        590
+      ],
+      [
+        1102,
+        "walker",
+        229,
+        -16
+      ],
+      [
+        1108,
+        "walker",
+        85,
+        680
+      ],
+      [
+        1112,
+        "walker",
+        -16,
+        546
+      ],
+      [
+        1126,
+        "walker",
+        335,
+        -16
+      ],
+      [
+        1131,
+        "walker",
+        430,
+        395
+      ],
+      [
+        1138,
+        "walker",
+        291,
+        -16
+      ],
+      [
+        1143,
+        "walker",
+        430,
+        439
+      ],
+      [
+        1205,
+        "runner",
+        -16,
+        70
+      ],
+      [
+        1218,
+        "runner",
+        -16,
+        135
+      ],
+      [
+        1230,
+        "runner",
+        -16,
+        179
+      ],
+      [
+        1231,
+        "runner",
+        430,
+        70
+      ],
+      [
+        1243,
+        "runner",
+        285,
+        -16
+      ],
+      [
+        1243,
+        "runner",
+        430,
+        70
+      ],
+      [
+        1256,
+        "runner",
+        285,
+        680
+      ],
+      [
+        1265,
+        "runner",
+        430,
+        135
+      ],
+      [
+        1268,
+        "runner",
+        241,
+        680
+      ],
+      [
+        1277,
+        "runner",
+        430,
+        179
+      ],
+      [
+        1403,
+        "walker",
+        285,
+        680
+      ],
+      [
+        1418,
+        "walker",
+        380,
+        -16
+      ],
+      [
+        1430,
+        "walker",
+        430,
+        590
+      ],
+      [
+        1430,
+        "walker",
+        380,
+        -16
+      ],
+      [
+        1440,
+        "walker",
+        185,
+        -16
+      ],
+      [
+        1442,
+        "walker",
+        430,
+        546
+      ],
+      [
+        1458,
+        "walker",
+        -16,
+        70
+      ],
+      [
+        1468,
+        "walker",
+        430,
+        70
+      ],
+      [
+        1470,
+        "walker",
+        -16,
+        70
+      ],
+      [
+        1480,
+        "walker",
+        335,
+        -16
+      ],
+      [
+        1480,
+        "walker",
+        430,
+        114
+      ],
+      [
+        1602,
+        "walker",
+        430,
+        395
+      ],
+      [
+        1614,
+        "walker",
+        430,
+        439
+      ],
+      [
+        1618,
+        "walker",
+        430,
+        330
+      ],
+      [
+        1630,
+        "walker",
+        430,
+        286
+      ],
+      [
+        1631,
+        "walker",
+        285,
+        680
+      ],
+      [
+        1642,
+        "walker",
+        35,
+        -16
+      ],
+      [
+        1653,
+        "walker",
+        430,
+        200
+      ],
+      [
+        1654,
+        "walker",
+        35,
+        -16
+      ],
+      [
+        1665,
+        "walker",
+        430,
+        244
+      ],
+      [
+        1670,
+        "walker",
+        -16,
+        200
+      ],
+      [
+        1681,
+        "walker",
+        235,
+        -16
+      ],
+      [
+        1692,
+        "walker",
+        430,
+        525
+      ],
+      [
+        1693,
+        "walker",
+        279,
+        -16
+      ],
+      [
+        1704,
+        "walker",
+        430,
+        481
+      ],
+      [
+        1705,
+        "walker",
+        185,
+        680
+      ]
+    ],
+    "obstacles": [
+      [
+        0,
+        -3,
+        1,
+        1,
+        "road_barrier"
+      ],
+      [
+        4,
+        -5,
+        1,
+        1,
+        "concrete_barrier"
+      ],
+      [
+        0,
+        -6,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
+        4,
+        -8,
+        1,
+        1,
+        "generator"
+      ],
+      [
+        4,
+        -15,
+        1,
+        1,
+        "barrel"
+      ],
+      [
+        0,
+        -22,
+        1,
+        1,
+        "concrete_barrier"
+      ],
+      [
+        4,
+        -24,
+        1,
+        1,
+        "sandbags"
+      ],
+      [
+        0,
+        -9,
+        1,
+        1,
+        "turret_base"
+      ],
+      [
+        4,
+        -17,
+        1,
+        1,
+        "turret_base"
+      ],
+      [
+        0,
+        -14,
+        1,
+        1,
+        "turret_base"
+      ]
+    ],
+    "turrets": [
+      {
+        "col": 0,
+        "row": -9,
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "angle": 90,
+        "rotation": 180,
+        "range": 650,
+        "windup": 1,
+        "cooldown": 2.8,
+        "count": 1,
+        "speed": 100,
+        "spread": 0,
+        "damage": 30,
+        "hp": 500,
+        "destructible": true,
+        "aimMode": "track",
+        "startTick": 162,
+        "endTick": 4500,
+        "radius": 5,
+        "life": 5.5,
+        "id": "turret-0"
+      },
+      {
+        "col": 4,
+        "row": -17,
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "angle": 90,
+        "rotation": 180,
+        "range": 650,
+        "windup": 1,
+        "cooldown": 2.8,
+        "count": 1,
+        "speed": 100,
+        "spread": 0,
+        "damage": 30,
+        "hp": 500,
+        "destructible": true,
+        "aimMode": "track",
+        "startTick": 522,
+        "endTick": 4500,
+        "radius": 5,
+        "life": 5.5,
+        "id": "turret-1"
+      },
+      {
+        "col": 0,
+        "row": -14,
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "angle": 90,
+        "rotation": 180,
+        "range": 650,
+        "windup": 1,
+        "cooldown": 2.8,
+        "count": 1,
+        "speed": 100,
+        "spread": 0,
+        "damage": 30,
+        "hp": 500,
+        "destructible": true,
+        "aimMode": "track",
+        "startTick": 882,
+        "endTick": 4500,
+        "radius": 5,
+        "life": 5.5,
+        "id": "turret-2"
+      }
+    ],
+    "survival": true,
+    "economy": {
+      "clearCoins": 48,
+      "reward": "weapon",
+      "discount": 0.2,
+      "killCoins": {
+        "walker": 1,
+        "runner": 1,
+        "tank": 3,
+        "clown": 1,
+        "animal": 1,
+        "boss": 20
+      }
+    },
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        135,
+        207,
+        440
+      ],
+      [
+        225,
+        165,
+        355
+      ],
+      [
+        270,
+        207,
+        355
+      ],
+      [
+        315,
+        207,
+        270
+      ],
+      [
+        405,
+        249,
+        270
+      ],
+      [
+        450,
+        309,
+        270
+      ],
+      [
+        495,
+        366,
+        270
+      ],
+      [
+        630,
+        366,
+        185
+      ],
+      [
+        675,
+        366,
+        100
+      ],
+      [
+        720,
+        165,
+        185
+      ],
+      [
+        765,
+        309,
+        185
+      ],
+      [
+        810,
+        366,
+        185
+      ],
+      [
+        855,
+        249,
+        185
+      ],
+      [
+        900,
+        249,
+        355
+      ],
+      [
+        945,
+        249,
+        185
+      ],
+      [
+        990,
+        309,
+        355
+      ],
+      [
+        1035,
+        207,
+        185
+      ],
+      [
+        1080,
+        48,
+        270
+      ],
+      [
+        1125,
+        48,
+        185
+      ],
+      [
+        1170,
+        48,
+        270
+      ],
+      [
+        1215,
+        105,
+        185
+      ],
+      [
+        1260,
+        48,
+        270
+      ],
+      [
+        1305,
+        48,
+        440
+      ],
+      [
+        1350,
+        48,
+        270
+      ],
+      [
+        1395,
+        105,
+        100
+      ],
+      [
+        1440,
+        366,
+        270
+      ],
+      [
+        1485,
+        366,
+        355
+      ],
+      [
+        1530,
+        366,
+        440
+      ],
+      [
+        1575,
+        366,
+        355
+      ],
+      [
+        1620,
+        309,
+        525
+      ],
+      [
+        1665,
+        207,
+        610
+      ],
+      [
+        1710,
+        105,
+        610
+      ],
+      [
+        1755,
+        48,
+        610
+      ],
+      [
+        1980,
+        249,
+        610
+      ],
+      [
+        2025,
+        366,
+        610
+      ],
+      [
+        2205,
+        366,
+        270
+      ],
+      [
+        2250,
+        48,
+        270
+      ]
+    ],
+    "design": {
+      "pattern": "mixed",
+      "terrain": "asphalt",
+      "revision": 13,
+      "combatProfile": "hybrid-v2",
+      "background": {
+        "version": 1,
+        "mode": "segments",
+        "variant": 0,
+        "segments": [
+          {
+            "start": 0,
+            "end": 30,
+            "kind": "asphalt"
+          }
+        ]
+      }
+    }
+  },
+  "scope": "candidate only; not certified",
+  "idle": [
+    {
+      "seed": 42,
+      "mode": "real-no-input",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 68.55,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 42,
+      "mode": "fixed-origin",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 68.55,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 12345,
+      "mode": "real-no-input",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 65.81666666666666,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 12345,
+      "mode": "fixed-origin",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 65.81666666666666,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 289971689,
+      "mode": "real-no-input",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 68.28333333333333,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 289971689,
+      "mode": "fixed-origin",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 68.28333333333333,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 314159265,
+      "mode": "real-no-input",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 65.81666666666666,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 314159265,
+      "mode": "fixed-origin",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 115,
+      "escaped": 0,
+      "seconds": 65.81666666666666,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 987654321,
+      "mode": "real-no-input",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 113,
+      "escaped": 0,
+      "seconds": 50.46666666666667,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    },
+    {
+      "seed": 987654321,
+      "mode": "fixed-origin",
+      "passed": true,
+      "result": "lost",
+      "hp": 0,
+      "kills": 113,
+      "escaped": 0,
+      "seconds": 50.46666666666667,
+      "stuck": null,
+      "overlap": false,
+      "reason": null
+    }
+  ],
+  "normal": {
+    "won": true,
+    "result": "won",
+    "kills": 117,
+    "escaped": 0,
+    "hp": 103.4275,
+    "maxHp": 200,
+    "minHp": 103.4275,
+    "minHpPercent": 51.71375,
+    "earned": 119,
+    "damage": 96.5725,
+    "movement": 4918.9442380514765,
+    "overlaps": 0,
+    "ticks": 2371,
+    "threats": {
+      "launched": 18,
+      "hit": 1,
+      "blocked": 1,
+      "expired": 6,
+      "offscreen": 8,
+      "minClearance": 1.4210854715202004e-14
+    }
+  },
+  "rhythm": {
+    "passed": false,
+    "flags": [
+      "LIVE_LARGE_COVER_GAP",
+      "INTRO_RHYTHM_FAILED"
+    ],
+    "stuck": null,
+    "result": "won",
+    "kills": 117,
+    "hp": 103.4275,
+    "minHp": 103.4275,
+    "seconds": 39.516666666666666,
+    "earlyMeanEnemies": 19.33841642228739,
+    "lateMeanEnemies": 0,
+    "peakBullets": 5,
+    "peakEnemies": 36,
+    "launchesBefore": 14,
+    "launchesAfter": 4,
+    "longestQuietSeconds": 0.45,
+    "crowd": {
+      "samples": 144,
+      "overlapSamples": 3,
+      "chainSamples": 5,
+      "peakOverlap": 0.3,
+      "peakChain": 5,
+      "maxOverlapSeconds": 0.75,
+      "maxChainSeconds": 0.75,
+      "failures": [
+        {
+          "tick": 300,
+          "n": 10,
+          "overlap": 3,
+          "overlapRatio": 0.3,
+          "chain": 0
+        },
+        {
+          "tick": 315,
+          "n": 11,
+          "overlap": 3,
+          "overlapRatio": 0.2727272727272727,
+          "chain": 0
+        },
+        {
+          "tick": 330,
+          "n": 11,
+          "overlap": 3,
+          "overlapRatio": 0.2727272727272727,
+          "chain": 0
+        },
+        {
+          "tick": 555,
+          "n": 18,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 570,
+          "n": 17,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 585,
+          "n": 16,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 735,
+          "n": 22,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 750,
+          "n": 22,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        }
+      ]
+    },
+    "composition": {
+      "largeSamples": 89,
+      "mixedFraction": 1,
+      "coverFraction": 1,
+      "rangedShare": 0.075,
+      "dualFraction": 0.9044585987261147,
+      "pressureRange": 10,
+      "pressureRows": [
+        {
+          "tick": 120,
+          "pressure": 0,
+          "directions": 0,
+          "mixed": 0
+        },
+        {
+          "tick": 240,
+          "pressure": 0.25,
+          "directions": 0.125,
+          "mixed": 0.125
+        },
+        {
+          "tick": 360,
+          "pressure": 1.05,
+          "directions": 0.375,
+          "mixed": 1
+        },
+        {
+          "tick": 480,
+          "pressure": 3.749999999999999,
+          "directions": 2.375,
+          "mixed": 1
+        },
+        {
+          "tick": 600,
+          "pressure": 1.0999999999999999,
+          "directions": 0.375,
+          "mixed": 1
+        },
+        {
+          "tick": 720,
+          "pressure": 3.7999999999999994,
+          "directions": 1.625,
+          "mixed": 1
+        },
+        {
+          "tick": 840,
+          "pressure": 7.4,
+          "directions": 3.25,
+          "mixed": 1
+        },
+        {
+          "tick": 960,
+          "pressure": 9.25,
+          "directions": 3.625,
+          "mixed": 0.875
+        },
+        {
+          "tick": 1080,
+          "pressure": 10,
+          "directions": 3.125,
+          "mixed": 1
+        },
+        {
+          "tick": 1200,
+          "pressure": 7.249999999999999,
+          "directions": 1.5,
+          "mixed": 1
+        },
+        {
+          "tick": 1320,
+          "pressure": 9.875,
+          "directions": 2.5,
+          "mixed": 1
+        },
+        {
+          "tick": 1440,
+          "pressure": 10,
+          "directions": 2,
+          "mixed": 1
+        },
+        {
+          "tick": 1560,
+          "pressure": 7.7749999999999995,
+          "directions": 1.875,
+          "mixed": 1
+        },
+        {
+          "tick": 1680,
+          "pressure": 9.475,
+          "directions": 2.875,
+          "mixed": 1
+        },
+        {
+          "tick": 1800,
+          "pressure": 3.0999999999999996,
+          "directions": 1,
+          "mixed": 1
+        },
+        {
+          "tick": 1920,
+          "pressure": 4.6000000000000005,
+          "directions": 0.875,
+          "mixed": 1
+        },
+        {
+          "tick": 2040,
+          "pressure": 6.775,
+          "directions": 1,
+          "mixed": 1
+        },
+        {
+          "tick": 2160,
+          "pressure": 4.9,
+          "directions": 1,
+          "mixed": 1
+        },
+        {
+          "tick": 2280,
+          "pressure": 3.4000000000000004,
+          "directions": 0.875,
+          "mixed": 1
+        },
+        {
+          "tick": 2371,
+          "pressure": 2.533333333333333,
+          "directions": 1,
+          "mixed": 1
+        }
+      ]
+    }
+  }
+}
