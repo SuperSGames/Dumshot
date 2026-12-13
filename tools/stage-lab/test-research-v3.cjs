@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.06");
+assert.equal(cat.version,"3.07");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -44,4 +44,18 @@ const bg=BC.verificationStart(prep.state,d.id,bp.definition),bh=BD.hooks(bp);bg.
 for(let i=0;i<240&&!bg.result;i++){if(i===85){const e=bg.enemies.find(e=>e.type==="boss");e.hp=e.maxHp*.45;}if(i===140){for(const e of bg.enemies)if(e.type!=="boss")e.hp=0;}bh.before(bg);BC.step(bg,BC.TICK);bh.after(bg);}
 const bm=bg.labBossMetrics;assert.equal(bm.reinforcementQueued,2);assert.equal(bp.definition.spawns.length,3);assert.equal(bg.spawnIndex,3);assert.ok(bm.transitions["0"]);assert.ok(bm.transitions["1"]);assert.ok(bm.transitions.solo);assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="aimed"));assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="fan"));assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="cross"));assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="radial"));
 for(const e of bg.enemies)if(e.type==="boss")e.hp=0;BC.step(bg,BC.TICK);assert.equal(bg.result,"won");
+const BP=require("./research-barrage.cjs");
+assert.throws(()=>BP.validate({layers:[{count:16,repeat:8}]}));assert.throws(()=>BP.validate({layers:[{minSpeed:300,maxSpeed:100}]}));assert.throws(()=>BP.instrument("bad"));
+const pr=L.researchAudit(d,{barrage:{source:"tank",cycles:2,layers:[{shape:"fan",count:3,stagger:4,trajectory:"curve",turnRate:45}]}});
+assert.ok(pr.experimentalOnly);assert.ok(pr.variant.frames.length>1);assert.equal(pr.variant.scheduled,pr.baseline.scheduled);assert.ok(pr.variant.barrageMetrics.selected>0);
+const pr2=L.researchAudit(d,{barrage:pr.barrage});assert.deepEqual(pr.variant.barrageMetrics,pr2.variant.barrageMetrics);
+const PC=BP.engine(),pf={...bf,spawns:[[1,"boss",207,84]],obstacles:[],turrets:[]};
+const pe=BP.prepare(pf,{source:"boss",cycles:1,windup:15,rest:30,layers:[{shape:"fan",count:3,spread:30,stagger:4,trajectory:"curve",turnRate:90,speed:80,acceleration:60},{shape:"aimed",delay:20,trajectory:"wave",waveAngle:40},{shape:"aimed",delay:30,trajectory:"homing",homingRate:60},{shape:"aimed",delay:40,trajectory:"straight",speed:160,acceleration:-40}]});
+const pg=PC.verificationStart(prep.state,d.id,pe.definition),ph=BP.hooks(pe);pg.trace=[];ph.start(pg);for(const w of pg.hands)w.fire=999;pg.pet.mode="rest";pg.pet.rest=999;pg.hp=pg.maxHp=10000;
+for(let i=0;i<180&&!pg.result;i++){ph.before(pg);PC.step(pg,PC.TICK);ph.after(pg);}
+const pm=pg.labBarrageMetrics;assert.equal(pm.requested,6);assert.equal(pm.launched,6);assert.equal(pm.pending,0);assert.ok(pm.layers[0].maxSpeed>pm.layers[0].minSpeed);assert.ok(pm.layers[3].maxSpeed>pm.layers[3].minSpeed);assert.ok(pm.layers.every(x=>x.motionTicks>0));assert.deepEqual(pm.events.filter(e=>e.event==="launch").map(e=>e.tick),[16,20,24,36,46,56]);assert.ok(pm.samples[0].points.length>2);
+const pte=BP.prepare({...pf,turrets:[{id:"turret-test",kind:"gun_turret",fire:"aimed",col:2,row:-7,hp:200,angle:90,startTick:1,endTick:1200}]},{source:"turret",cycles:1,windup:15,layers:[{shape:"aimed",delay:0},{shape:"aimed",delay:60}]});
+const ptg=PC.verificationStart(prep.state,d.id,pte.definition),pth=BP.hooks(pte);ptg.trace=[];pth.start(ptg);for(const w of ptg.hands)w.fire=999;ptg.pet.mode="rest";ptg.pet.rest=999;ptg.hp=ptg.maxHp=10000;
+for(let i=0;i<40;i++){pth.before(ptg);PC.step(ptg,PC.TICK);pth.after(ptg);}
+assert.equal(ptg.labBarrageMetrics.launched,1);pth.before(ptg);ptg.turrets=[];PC.step(ptg,PC.TICK);pth.after(ptg);assert.equal(ptg.labBarrageMetrics.cancelled,1);assert.equal(ptg.labBarrageMetrics.pending,0);
 console.log("V3 research smoke passed (real engine, not stage certification)");
