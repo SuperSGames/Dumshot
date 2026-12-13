@@ -20,3 +20,9 @@ const fe={...bad,idle:{result:"timeout",hp:51,remainingEnemies:[{type:"walker",p
 const fp=A.propose({design:formSeed,evaluation:fe},["NO_CLEAR","IDLE_TIMEOUT"],0);
 assert.ok(fp.some(x=>x.action==="release-stalled-formation"));const terminal=A.propose({design:formSeed,evaluation:{...fe,idle:{...fe.idle,hp:160}}},["IDLE_TIMEOUT"],0).find(x=>x.action==="rebuild-terminal-pattern");assert.ok(terminal);assert.equal(terminal.design.timeline.profiles.bossDesign.tankHP,5);const expose=fp.find(x=>x.action==="expose-terminal-large");assert.ok(expose);assert.equal(expose.design.draft.waves[0].hpMultiplier,5);assert.equal(JSON.stringify(formSeed),formSnapshot);
 console.log("Measured structural repair regression passed; original and defining pattern preserved.");
+
+const fragile={...bad,best:{...bad.best,result:"won",hp:9.27,maxHp:200,damageWindows:[{tick:601,loss:68.47}]},idle:{result:"lost",hp:0},winCount:2,easiest:.04635};
+const near=A.propose({design:barrageSeed,evaluation:fragile},["FRAGILE_CLEAR"],0).filter(x=>x.action.startsWith("repair-fragile-"));
+assert.equal(near.length,3);for(const x of near){assert.deepEqual(x.design.draft.waves,barrageSeed.draft.waves);assert.equal(x.design.draft.turrets.length,barrageSeed.draft.turrets.length);assert.equal(x.design.timeline.profiles.barrage.layers[0].count,barrageSeed.timeline.profiles.barrage.layers[0].count);assert.ok(x.design.draft.turrets[0].damage<barrageSeed.draft.turrets[0].damage);}
+assert.ok(A.diagnose({...fragile,featureOK:true},2).includes("FRAGILE_CLEAR"));
+console.log("Fragile clear local repair preserves layout, enemy count and projectile patterns.");
