@@ -14,7 +14,7 @@ function persist(){fs.writeFileSync(file,JSON.stringify(state));}
 function publish(force=false){if(!force&&(!dirty||Date.now()-last<10000))return pending;dirty=false;last=Date.now();state.updatedAt=new Date().toISOString();persist();const snapshot=JSON.stringify(state,null,2)+"\n";
  pending=pending.catch(()=>{}).then(async()=>{for(let i=0;i<3;i++){
   const get=await fetch(url+"?ref="+branch,{headers});if(!get.ok)throw Error("status read "+get.status);
-  const blob=await get.json(),old=JSON.parse(Buffer.from(blob.content,"base64").toString("utf8"));if(compare(old)>0)return;
+  const blob=await get.json(),old=JSON.parse(Buffer.from(blob.content,"base64").toString("utf8").replace(/\\n$/,""));if(compare(old)>0)return;
   const put=await fetch(url,{method:"PUT",headers,body:JSON.stringify({message:"Lab status run "+id+" "+state.phase,branch,sha:blob.sha,content:Buffer.from(snapshot).toString("base64")})});
   if(put.ok)return;if(put.status!==409&&put.status!==422)throw Error("status write "+put.status);
  }throw Error("status write conflict");});return pending;
@@ -29,7 +29,7 @@ async function syncLearning(direction,key){
   if(direction==="pull"){if(remote?.schema===1&&remote.key===k){fs.mkdirSync(learningDir,{recursive:true});fs.writeFileSync(f,JSON.stringify(remote));}continue;}
   const db=JSON.parse(fs.readFileSync(f,"utf8"));if(Number(remote?.publishedRunNumber??0)>number)continue;
   db.publishedRunNumber=number;db.publishedRunAttempt=attempt;
-  const body={message:"Lab learned experience "+k+" run "+id,branch,content:Buffer.from(JSON.stringify(db,null,0)+"\\n").toString("base64"),...(blob?{sha:blob.sha}:{})};
+  const body={message:"Lab learned experience "+k+" run "+id,branch,content:Buffer.from(JSON.stringify(db)+"\n").toString("base64"),...(blob?{sha:blob.sha}:{})};
   const put=await fetch(endpoint,{method:"PUT",headers,body:JSON.stringify(body)});if(!put.ok)throw Error("learning write "+k+" "+put.status);
  }
 }
