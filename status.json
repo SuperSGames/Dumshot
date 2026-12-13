@@ -1,13 +1,13 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:19:08.693Z",
+  "updatedAt": "2026-12-13T14:19:56.637Z",
   "phase": "RECHECK",
   "cohort": 58,
-  "steps": 6921,
+  "steps": 6938,
   "workers": 2,
   "active": [
-    "1-3",
-    "1-6"
+    "1-6",
+    "1-3"
   ],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
@@ -62,17 +62,17 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 25,
+        "revision": 27,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 25,
+          "revision": 27,
           "flags": [
             "ALL_KILLS_PLAYTEST_FAILED",
             "PLAYTEST_HP_MARGIN"
           ],
           "passed": false,
           "reward": 0,
-          "at": "2026-12-13T14:19:06.488Z"
+          "at": "2026-12-13T14:19:56.594Z"
         },
         "stats": {
           "replay-original": {
@@ -92,7 +92,7 @@
             "reward": 0.17600000000000024
           },
           "rebuild-policy": {
-            "count": 14,
+            "count": 16,
             "reward": -5.292310000000001
           },
           "dodge-window": {
@@ -347,17 +347,17 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 71,
+        "revision": 86,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 71,
+          "revision": 86,
           "flags": [
             "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
+            "LIVE_LARGE_SOLO_PHASE"
           ],
           "passed": false,
           "reward": -1,
-          "at": "2026-12-13T14:19:08.655Z"
+          "at": "2026-12-13T14:19:56.084Z"
         },
         "stats": {
           "replay-original": {
@@ -377,8 +377,8 @@
             "reward": 0
           },
           "rebuild-policy": {
-            "count": 53,
-            "reward": -36.23925
+            "count": 68,
+            "reward": -56.647200000000005
           },
           "dodge-window": {
             "count": 12,
