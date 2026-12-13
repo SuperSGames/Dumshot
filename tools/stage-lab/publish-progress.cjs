@@ -19,6 +19,20 @@ function publish(force=false){if(!force&&(!dirty||Date.now()-last<10000))return 
   if(put.ok)return;if(put.status!==409&&put.status!==422)throw Error("status write "+put.status);
  }throw Error("status write conflict");});return pending;
 }
+const learningDir=process.env.LAB_LEARNING_DIR;
+async function syncLearning(direction,key){
+ if(!learningDir)return;
+ for(const [k] of rows){if(key&&k!==key)continue;const f=path.join(learningDir,k+".json"),endpoint="https://api.github.com/repos/SuperSGames/Dumshot/contents/learning/"+k+".json";
+  if(direction==="push"&&!fs.existsSync(f))continue;
+  const response=await fetch(endpoint+"?ref="+branch,{headers});if(!response.ok&&response.status!==404)throw Error("learning read "+response.status);
+  const blob=response.ok?await response.json():null,remote=blob?JSON.parse(Buffer.from(blob.content,"base64").toString("utf8")):null;
+  if(direction==="pull"){if(remote?.schema===1&&remote.key===k){fs.mkdirSync(learningDir,{recursive:true});fs.writeFileSync(f,JSON.stringify(remote));}continue;}
+  const db=JSON.parse(fs.readFileSync(f,"utf8"));if(Number(remote?.publishedRunNumber??0)>number)continue;
+  db.publishedRunNumber=number;db.publishedRunAttempt=attempt;
+  const body={message:"Lab learned experience "+k+" run "+id,branch,content:Buffer.from(JSON.stringify(db,null,0)+"\\n").toString("base64"),...(blob?{sha:blob.sha}:{})};
+  const put=await fetch(endpoint,{method:"PUT",headers,body:JSON.stringify(body)});if(!put.ok)throw Error("learning write "+k+" "+put.status);
+ }
+}
 function update(line){let m;
  if((m=line.match(/^LAB_PROGRESS (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(e.type==="diversity"){state.phase="diversity";}
  else if(r&&e.type==="stage-start"){r.state="running";r.budget=e.budget;r.attempt=0;if(e.repair)state.phase="analysis";}
@@ -31,12 +45,13 @@ function update(line){let m;
  dirty=true;persist();publish().catch(e=>console.error("Lab status publish:",e.message));
 }
 async function run(){if(phase==="finish"){state.phase=out==="success"&&state.sampleQualityReady!==null&&state.browserComplete?"done":"error";if(state.phase==="error")state.error="CI "+out+" / 필수 검수 또는 브라우저 결과 누락";await publish(true);return;}
- if(!["analysis","browser"].includes(phase))throw Error("invalid phase");state.phase=phase;await publish(true);
+ if(!["analysis","browser"].includes(phase))throw Error("invalid phase");state.phase=phase;if(phase==="analysis")await syncLearning("pull");await publish(true);
  const script=phase==="analysis"?"test-representative-stages.cjs":"test-representative-browser.cjs",args=[path.join(__dirname,script),...(out?[out]:[])];
  const child=spawn(process.execPath,args,{stdio:["ignore","pipe","inherit"]});
  const lines=readline.createInterface({input:child.stdout});lines.on("line",line=>{console.log(line);try{update(line);}catch(e){console.error("Invalid progress line:",e.message);}});
  const timer=setInterval(()=>{dirty=true;publish().catch(e=>console.error("Lab status heartbeat:",e.message));},10000);
  let code;try{code=await new Promise((resolve,reject)=>{child.on("error",reject);child.on("close",resolve);});}finally{clearInterval(timer);}
+ if(phase==="analysis")await syncLearning("push");
  if(code!==0){state.phase="error";state.error=script+" exit "+code;await publish(true);process.exitCode=1;return;}
  if(phase==="analysis")state.phase="browser-pending";else {state.browserComplete=state.stages.every(r=>r.browser);state.phase="finalizing";}
  await publish(true);
