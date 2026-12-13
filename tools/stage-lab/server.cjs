@@ -37,12 +37,38 @@ function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse
  if(p.action==="export")return R.exportBundle(b);
  throw Error("invalid batch action");
 }
+// Keep long running representative analysis off the HTTP thread so live status stays responsive.
+const representative=require("./representative-stages.cjs");
+const {Worker}=require("node:worker_threads");
+let repWorker=null,repResult=null,repStatus={state:"idle",stages:[],startedAt:null,endedAt:null,error:null};
+function representativeStatus(){const rows=repStatus.stages,finished=rows.filter(x=>x.state==="done").length,passed=rows.filter(x=>x.state==="done"&&!x.flags.length).length;
+ return {...repStatus,finished,passed,total:5,attempts:rows.reduce((n,x)=>n+x.attempt,0),budget:rows.reduce((n,x)=>n+x.budget,0),qualityPercent:passed*20,progressPercent:repStatus.state==="done"?100:Math.min(99,Math.floor(100*(rows.reduce((n,x)=>n+(x.state==="done"?1:x.state==="running"?x.attempt/x.budget:0),0)/6+(repStatus.state==="diversity"?0.1:0))))};}
+function startRepresentative(){
+ if(repWorker||repResult)return representativeStatus();
+ repStatus={state:"running",startedAt:new Date().toISOString(),endedAt:null,error:null,stages:representative.recipes.map(x=>({key:x.key,name:x.name,state:"pending",attempt:0,budget:x.key==="boss"?1:36,flags:[],best:null,winCount:0,last:null}))};
+ const source='const {parentPort,workerData}=require("node:worker_threads");try{const R=require(workerData);const result=R.build(event=>parentPort.postMessage({event}));parentPort.postMessage({result});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}';
+ let worker;try{worker=new Worker(source,{eval:true,workerData:require.resolve("./representative-stages.cjs")});}catch(e){repStatus.state="error";repStatus.error=e.message;repStatus.endedAt=new Date().toISOString();return representativeStatus();}
+ repWorker=worker;
+ const fail=error=>{if(repWorker!==worker)return;repWorker=null;repStatus.state="error";repStatus.error=String(error);repStatus.endedAt=new Date().toISOString();};
+ worker.on("message",m=>{if(repWorker!==worker)return;if(m.error){fail(m.error);return;}
+  if(m.result){repResult=m.result;for(const row of repStatus.stages){const stage=repResult.stages.find(x=>x.key===row.key);Object.assign(row,{state:"done",flags:stage.flags,best:stage.best.result,winCount:stage.winCount,attempt:stage.search.attempted});}repStatus.state="done";repStatus.endedAt=new Date().toISOString();repWorker=null;return;}
+  const e=m.event;if(!e)return;if(e.type==="diversity"){repStatus.state="diversity";return;}
+  const row=repStatus.stages.find(x=>x.key===e.key);if(!row)return;if(e.type==="stage-start")row.state="running";
+  if(e.type==="attempt"){row.attempt=e.attempt;row.last={action:e.record.action,reason:e.record.reason,qualityReasons:e.record.qualityReasons??[],error:e.record.error??null,best:e.record.best,winCount:e.record.winCount};}
+  if(e.type==="stage-done")Object.assign(row,{state:"done",attempt:e.attempt,flags:e.flags,best:e.best,winCount:e.winCount});
+ });
+ worker.on("error",e=>fail(e.message));worker.on("exit",code=>{if(repWorker===worker)fail("worker exited before result: "+code);});
+ return representativeStatus();
+}
+function representativeResult(){if(repWorker)throw Error("대표판 검수 진행 중");return repResult??representative.build();}
 function dispatch(endpoint,p){
  if(endpoint==="catalog")return catalog();
  if(endpoint==="researchcatalog")return L.researchCatalog();
- if(endpoint==="representativestages")return require("./representative-stages.cjs").list();
- if(endpoint==="representativepack")return require("./representative-stages.cjs").get(p.key).pack;
- if(endpoint==="representativepreview")return addPreview(require("./representative-stages.cjs").get(p.key).pack);
+ if(endpoint==="representativestart")return startRepresentative();
+ if(endpoint==="representativestatus")return representativeStatus();
+ if(endpoint==="representativestages")return representative.list(representativeResult());
+ if(endpoint==="representativepack")return representative.get(p.key,representativeResult()).pack;
+ if(endpoint==="representativepreview")return addPreview(representative.get(p.key,representativeResult()).pack);
  if(endpoint==="gamepack")return bridge.makePack(p.draft,p.timeline??{},p.mode??"primary");
  if(endpoint==="gamepreview")return addPreview(p.pack??bridge.makePack(p.draft,p.timeline??{},p.mode??"primary"));
  if(endpoint==="researchaudit")return L.researchAudit(p.draft,p.options??{});
