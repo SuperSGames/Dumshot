@@ -11,7 +11,7 @@ const investment=require("./investment.cjs");
 const solver=require("./solver.cjs");
 function labFactory(C,verifyStage){
 const fs=require("node:fs"),path=require("node:path");
-function readRequiredRules(){const md=fs.readFileSync(path.join(__dirname,"STAGE_DESIGN_SPEC.md"),"utf8");for(const rule of ["IDLE_MUST_DIE","NO_STUCK_MONSTERS","REGIONAL_GROWTH_REQUIRED","ADJACENT_REGION_OVERLAP"])if(!md.includes("<!-- LAB_REQUIRED_RULE: "+rule+" -->"))throw Error("필수 검증 규칙 누락: "+rule);return {idleMustDie:true,noStuckMonsters:true};}
+function readRequiredRules(){const md=fs.readFileSync(path.join(__dirname,"STAGE_DESIGN_SPEC.md"),"utf8");for(const rule of ["IDLE_MUST_DIE","IDLE_REAL_INPUT_MULTI_SEED","STREET_HORDE_DAMAGE","NO_STUCK_MONSTERS","REGIONAL_GROWTH_REQUIRED","ADJACENT_REGION_OVERLAP"])if(!md.includes("<!-- LAB_REQUIRED_RULE: "+rule+" -->"))throw Error("필수 검증 규칙 누락: "+rule);return {idleMustDie:true,noStuckMonsters:true};}
 const TYPES=["walker","runner","tank","clown","animal","boss"];
 const FORMATIONS=["line","row","vee","diagonal","pincer","ring","escort","zigzag","blockade","stagger","rear","split"];
 const MOTIONS=["chase","straight","zigzag","curve","dash","orbit","stationary","reentry","escort","split","wait","block"];
@@ -463,10 +463,15 @@ function stuckMonitor(){
  };
 }
 function idleDeathTest(d,definition,state){
- const g=C.verificationStart(copy(state),d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null;
- while(!g.result&&g.tick<limit){g.targetX=207;g.targetY=460;C.step(g,C.TICK);if(stuck=monitor(g))break;}
- const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&result==="lost"&&g.hp<=0&&g.escaped===0;
- return {passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,reason:passed?null:stuck?"MONSTER_STUCK":result==="won"?"IDLE_CLEAR":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED"};
+ const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
+ for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){
+  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false;
+  while(!g.result&&g.tick<limit){g.targetX=mode==="real-no-input"?g.x:207;g.targetY=mode==="real-no-input"?g.y:460;C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap=true;if(stuck=monitor(g))break;}
+  const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&!overlap&&result==="lost"&&g.hp<=0&&g.escaped===0;
+  const row={seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED"};rows.push(row);
+  if(!passed)return {...row,rows};
+ }
+ return {...rows[0],passed:true,rows,reason:null};
 }
 function regionalGrowth(extraDrafts=[]){
  const readDrafts=()=>{
