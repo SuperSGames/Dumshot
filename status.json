@@ -1,27 +1,24 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:03:56.783Z",
+  "updatedAt": "2026-12-13T14:06:19.167Z",
   "phase": "RECHECK",
-  "cohort": 52,
-  "steps": 6807,
+  "cohort": 53,
+  "steps": 6810,
   "workers": 2,
   "active": [
-    "1-1",
-    "1-9"
+    "1-10",
+    "1-14"
   ],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
   "counts": {
     "total": 24,
-    "local": 15,
+    "local": 14,
     "growth": 0,
     "strict": 0
   },
   "recheckPending": [
-    "1-1",
-    "1-9",
     "1-10",
-    "1-21",
     "1-14",
     "1-17",
     "1-19",
@@ -282,19 +279,21 @@
       "id": "1-21",
       "attempts": 66,
       "totalAttempts": 0,
-      "local": true,
+      "local": false,
       "growth": false,
       "strict": false,
-      "flags": [],
+      "flags": [
+        "INPUT_SENSITIVE"
+      ],
       "labRepairGate": {
-        "failures": 0,
+        "failures": 1,
         "limit": 15,
         "epoch": 0,
         "hold": null,
         "lastReview": null
       },
       "labAdaptive": null,
-      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "repair": "RECOVER_DODGE_WINDOW",
       "learning": null
     },
     {
