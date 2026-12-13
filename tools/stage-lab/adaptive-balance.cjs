@@ -144,9 +144,33 @@ function adaptiveFactory(){
   if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","terminal-aimed-pressure","repair-idle-pursuit","large-motion"].includes(a.action))-Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(b.action)));
   return out;
  }
+ function cause(e,flags){
+  const idle=e.idle??{},best=e.best??{},survivors=idle.remainingEnemies??[],hits={};
+  for(const r of (e.runs??[]).filter(r=>r.policy!=="idle"&&(r.result!=="won"||r.hp/Math.max(1,r.maxHp??best.maxHp)<.25)))for(const [k,v] of Object.entries(r.hitSources??{}))hits[k]=(hits[k]??0)+v;
+  const source=Object.entries(hits).sort((a,b)=>b[1]-a[1])[0]?.[0]??null;
+  const idleFlag=flags.find(f=>f.startsWith("IDLE_")),hard=flags.find(f=>f==="NO_CLEAR"||f==="FRAGILE_CLEAR");
+  let kind="UNKNOWN",flag=flags[0],actions=[];
+  if(idleFlag){flag=idleFlag;
+   if(survivors.some(x=>x.phase&&x.phase!=="released")){kind="IDLE_FORMATION_STALL";actions=["release-stalled-formation","formation-pursuit","aim-formation"];}
+   else if(survivors.some(x=>x.type==="tank"||x.type==="boss")){kind="IDLE_LARGE_REMAINS";actions=["terminal-aimed-pressure","rebuild-terminal-pattern","expose-terminal-large","large-motion"];}
+   else if(survivors.length){kind="IDLE_PURSUIT_REMAINS";actions=["repair-idle-pursuit","scale:chase","scale:formation"];}
+   else {kind="IDLE_PRESSURE";actions=["scale:chase","scale:large","scale:turret","scale:barrage"];}
+  }else if(hard){flag=hard;kind="ACTIVE_"+(source??"UNATTRIBUTED");actions=source==="turret"?["scale:turret","stagger-turrets","split-threat-window","scale:turretHP"]:source==="large"?["scale:large","scale:barrage"]:["scale:chase","scale:formation","spread-pursuit-wave","scale:large"];if(e.winCount>=2&&idle.result==="lost")actions=["repair-fragile-0.65",...actions,"repair-fragile-0.48","repair-fragile-0.82"];}
+  else if(flags.includes("WEAK_SIGNATURE")){flag="WEAK_SIGNATURE";kind="SIGNATURE";actions=["boss-phase-coverage","formation-cycle","scale:signature","scale:blast","scale:barrageInverse"];}
+  else if(flags.includes("TOO_EASY")){flag="TOO_EASY";kind="TOO_EASY";actions=["boss-pressure","scale:chase","scale:large","scale:turret","scale:formation","scale:barrage"];}
+  return {kind,flag,source,window:(best.damageWindows??[])[0]??null,survivors:survivors.slice(0,8),actions};
+ }
+ function distance(e,flag,minWins){
+  const b=e.best??{},i=e.idle??{};
+  if(flag?.startsWith("IDLE_"))return i.result==="lost"&&i.hp===0?0:1+(i.hp??0)/Math.max(1,i.maxHp??b.maxHp);
+  if(flag==="FRAGILE_CLEAR"||flag==="NO_CLEAR")return Math.max(0,minWins-(e.winCount??0))+Math.max(0,.25-b.hp/Math.max(1,b.maxHp))+(e.winCount?0:1-(b.kills??0)/Math.max(1,b.scheduled??1));
+  if(flag==="TOO_EASY")return Math.max(0,(e.easiest??1)-.85);
+  if(flag==="WEAK_SIGNATURE")return e.featureOK?0:1;
+  return e.diversityWarnings??0;
+ }
  function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{},memory=null}){
   if(!Number.isInteger(budget)||budget<1||budget>100)throw Error("adaptive budget 1..100");
-  const queue=[],seen=new Set(),records=[],accepted=[],errors=[];
+  const queue=[],seen=new Set(),records=[],accepted=[],errors=[],failedRepairs=new Map();
   function identity(x){return JSON.stringify({draft:x.draft,timeline:x.timeline});}
   function enqueue(q){const id=identity(q.design);if(!seen.has(id)){seen.add(id);queue.push(q);}}
   for(const d of memory?.seeds()??[])enqueue({design:d,parent:null,reason:"저장된 최선 경험에서 재개",action:"resume",changes:[]});
@@ -165,7 +189,7 @@ function adaptiveFactory(){
    const node=queue.shift(),id=iteration++;let counted=false;
    try{
     const e=evaluate(node.design,node);if(e.knownFailure){reused++;counted=true;const r={id,parent:node.parent,reason:"동일 조건의 검증된 실패 재시도 방지",action:node.action,changes:node.changes,qualityReasons:e.knownFailure.flags,skipped:true,reusedEvaluation:true,freshAttempts:fresh};records.push(r);onAttempt(r);continue;}if(e.reusedEvaluation)reused++;else fresh++;counted=true;e.featureOK=featureActive(e.best.feature);e.diversityWarnings=neighborCheck(node.design,e);
-    const reasons=diagnose(e,minWins),record={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e),reusedEvaluation:!!e.reusedEvaluation,freshAttempts:fresh,diagnostic:{idleRemaining:e.idle.remainingEnemies??[],bestDamageWindows:e.best.damageWindows??[],lostRoutes:e.runs.filter(r=>r.policy!=="idle"&&r.result!=="won").length}};
+    const reasons=diagnose(e,minWins),diagnosis=cause(e,reasons),parentTrial=accepted.find(x=>x.id===node.parent),prior=parentTrial?.record.diagnosis,repairOutcome=prior?.flag?{cause:prior.kind,action:node.action,before:distance(parentTrial.evaluation,prior.flag,minWins),after:distance(e,prior.flag,minWins),newFailures:reasons.filter(x=>!parentTrial.record.qualityReasons.includes(x))}:null;if(repairOutcome){repairOutcome.improved=repairOutcome.after<repairOutcome.before-1e-6&&!repairOutcome.newFailures.length;if(!repairOutcome.improved){const k=prior.kind+"|"+node.action;failedRepairs.set(k,(failedRepairs.get(k)??0)+1);}console.log("LAB_CAUSE_RESULT "+JSON.stringify(repairOutcome));}const record={diagnosis,repairOutcome,id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e),reusedEvaluation:!!e.reusedEvaluation,freshAttempts:fresh,diagnostic:{idleRemaining:e.idle.remainingEnemies??[],bestDamageWindows:e.best.damageWindows??[],lostRoutes:e.runs.filter(r=>r.policy!=="idle"&&r.result!=="won").length}};
     records.push(record);onAttempt(record);memory?.learn({node,record,evaluation:e,parent:records.find(r=>r.id===node.parent)});accepted.push({...node,evaluation:e,id,record});
     accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
     if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:fresh,reused,visited:iteration,stop:"QUALITY_GATES_MET"};
@@ -193,11 +217,20 @@ function adaptiveFactory(){
       }else if(memory){const ranked=queue.filter(x=>x.parent===id&&memory.preference(reasons,x.action)>.35).slice(0,2);if(ranked.length){const rest=queue.filter(x=>!ranked.includes(x));queue.splice(0,queue.length,...ranked,...rest);}
       }
     }
+    // Direct repair of measured failure overrides the FIFO backlog.
+    const target=repairOutcome&&!repairOutcome.improved?parentTrial:accepted.find(x=>x.id===id);
+    if(target){const why=target.record.diagnosis,choices=propose(target,target.record.qualityReasons,iteration);
+     const preferred=choices.filter(x=>why.actions.includes(x.action)).sort((a,b)=>(failedRepairs.get(why.kind+"|"+a.action)??0)-(failedRepairs.get(why.kind+"|"+b.action)??0)||why.actions.indexOf(a.action)-why.actions.indexOf(b.action));
+     for(const candidate of preferred){const hash=identity(candidate.design),i=queue.findIndex(x=>identity(x.design)===hash);if(i>=0)queue.splice(i,1);else if(seen.has(hash))continue;else seen.add(hash);
+      queue.unshift({...candidate,parent:target.id,reason:"직전 실패 원인 직접 수정: "+why.kind+" / "+candidate.reason});
+      console.log("LAB_CAUSE_REPAIR "+JSON.stringify({parent:target.id,cause:why.kind,action:candidate.action,source:why.source,window:why.window}));break;
+     }
+    }
    }catch(e){if(!counted)fresh++;const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,freshAttempts:fresh,error:String(e.message)};records.push(r);onAttempt(r);}
   }
   if(!accepted.length)throw Error("adaptive search: no valid candidate "+JSON.stringify(records));
   return {winner:accepted[0],history:records,errors,attempted:fresh,reused,visited:iteration,stop:"BUDGET_OR_SEARCH_EXHAUSTED"};
  }
- return {diagnose,propose,refine};
+ return {diagnose,propose,refine,cause,distance};
 }
 module.exports=adaptiveFactory();

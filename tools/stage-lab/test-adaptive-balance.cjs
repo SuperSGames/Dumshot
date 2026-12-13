@@ -35,3 +35,8 @@ const stalledBlast=d=>({...fe,winCount:2,easiest:.5,score:1000,best:{...fe.best,
 const plateau=A.refine({seed:blastSeed,evaluate:stalledBlast,featureActive:()=>true,budget:10,alternate:i=>({...JSON.parse(JSON.stringify(blastSeed)),draft:{...blastSeed.draft,duration:32+i}})});
 assert.ok(plateau.history.some(x=>x.action==="rebuild-terminal-pattern"||x.action==="terminal-aimed-pressure"),"structural repair must be evaluated");
 console.log("Idle survivor repair and plateau strategy regression passed.");
+
+const diagnosis=A.cause({...fe,idle:{...fe.idle,remainingEnemies:[{type:"tank"}]}},["FRAGILE_CLEAR","IDLE_TIMEOUT"]);assert.equal(diagnosis.kind,"IDLE_LARGE_REMAINS");assert.equal(diagnosis.flag,"IDLE_TIMEOUT");
+const direct=A.refine({seed:blastSeed,evaluate:d=>{const changed=d.draft.waves[0].attack==="aimed";return {...stalledBlast(d),idle:{...fe.idle,result:changed?"lost":"timeout",hp:changed?0:120,remainingEnemies:changed?[]:[{type:"tank"}]}};},featureActive:()=>true,budget:4});
+assert.equal(direct.history[1].action,"terminal-aimed-pressure");assert.equal(direct.history[1].repairOutcome.improved,true);assert.equal(direct.stop,"QUALITY_GATES_MET");
+console.log("Cause-driven immediate next-trial repair regression passed.");
