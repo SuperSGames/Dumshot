@@ -470,17 +470,94 @@ function geometryWitness(g,e){
  const nearby=g.obstacles.map(o=>{const q=C.obstacleRect(g,o);return {col:o.col,row:o.row,kind:o.kind,distance:Math.hypot(Math.max(q.x-x,0,x-q.x-q.w),Math.max(q.y-y,0,y-q.y-q.h))};}).filter(o=>o.distance<=r+36).sort((a,b)=>a.distance-b.distance).slice(0,4);
  return {tick:g.tick,x,y,type:e.type??"player",bornTick:e.bornTick??null,nearby,player:{x:g.x,y:g.y},entryComplete:e.entryComplete??null,navRoute:e.navRoute??[],nearEnemies:g.enemies.filter(z=>z!==e&&z.hp>0&&Math.hypot(z.x-x,z.y-y)<45).map(z=>({type:z.type,bornTick:z.bornTick,x:z.x,y:z.y})).slice(0,8)};
 }
+// A failure scenario is replayable on its exact seed, build and input mode.
+function idleSample(d,definition,state,seed,mode,diagnose=false){
+ const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false,witness=null;
+ const sources={},projectiles=new Map(),actors=new Map();let cursor=0,damage=0,edgeSamples=0,peakCrowd=0;
+ if(diagnose)g.trace=[];
+ const actor=(id,meta)=>sources[id]??=( {...meta,id,visible:0,launched:0,hits:0,wall:0,warnings:0,damage:0} );
+ while(!g.result&&g.tick<limit){
+  g.targetX=mode==="real-no-input"?g.x:207;g.targetY=mode==="real-no-input"?g.y:460;
+  const hp=g.hp;
+  if(diagnose&&g.tick%30===0){
+   edgeSamples+=+(g.y>=620||g.y<60||g.x<40||g.x>374);
+   peakCrowd=Math.max(peakCrowd,g.enemies.filter(e=>e.hp>0&&Math.hypot(e.x-g.x,e.y-g.y)<65).length);
+   for(const t of g.turrets){const q=actor(t.id,{kind:"turret",col:t.col,row:t.row});const y=680+(t.row+.5)*C.TILE+g.distance;if(t.hp>0&&g.tick>=t.startTick&&g.tick<=t.endTick&&y>=C.TILE/2&&y<=680-C.TILE/2){q.visible++;q.last={tick:g.tick,x:g.x,y:g.y,turretY:y};}}
+   for(const e of g.enemies)if(e.behavior?.screenPattern||e.type==="clown")actors.set(e.uid,{kind:e.type,large:!!e.behavior?.screenPattern,bornTick:e.bornTick});
+  }
+  C.step(g,C.TICK);
+  if(diagnose){damage+=Math.max(0,hp-g.hp);for(;cursor<g.trace.length;cursor++){const e=g.trace[cursor],q=actor(e.source,actors.get(e.source)??{kind:"unknown"});if(e.event==="warning")q.warnings++;if(e.event==="launch"){q.launched++;projectiles.set(e.id,e);}if(e.event==="hit"){q.hits++;q.damage+=projectiles.get(e.id)?.damage??0;}if(e.event==="wall"||e.event==="blocked")q.wall++;}}
+  if(!overlap){const blocked=C.blocked(g,g.x,g.y)?g:g.enemies.find(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12));if(blocked){overlap=true;witness=geometryWitness(g,blocked);}}
+  if(stuck=monitor(g)){const e=g.enemies.find(e=>e.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}
+ }
+ const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&!overlap&&result==="lost"&&g.hp<=0&&g.escaped===0;
+ return {seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED",...(diagnose?{diagnosis:{player:{x:g.x,y:g.y},hp:g.hp,maxHp:g.maxHp,damage,edgeSamples,peakCrowd,remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,bornTick:e.bornTick})).slice(0,12),threats:{...g.threats},sources:Object.values(sources)}}:{})};
+}
 function idleDeathTest(d,definition,state){
  const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
- for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){
-  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false,witness=null;
-  while(!g.result&&g.tick<limit){g.targetX=mode==="real-no-input"?g.x:207;g.targetY=mode==="real-no-input"?g.y:460;C.step(g,C.TICK);if(!overlap){const blocked=C.blocked(g,g.x,g.y)?g:g.enemies.find(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12));if(blocked){overlap=true;witness=geometryWitness(g,blocked);}}if(stuck=monitor(g)){const e=g.enemies.find(e=>e.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}}
-  const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&!overlap&&result==="lost"&&g.hp<=0&&g.escaped===0;
-  const row={seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED"};rows.push(row);
-  if(!passed)return {...row,rows};
- }
+ for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=idleSample(d,definition,state,seed,mode);rows.push(row);if(!row.passed)return {...row,rows};}
  return {...rows[0],passed:true,rows,reason:null};
 }
+// Compare competing causal repairs against the exact failed scenario before
+// spending the full multi-seed, route and diversity verification budget.
+function measuredRepair(d,report,others=[],memory=[],turn=0){
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const flags=report.flags??[],isIdle=flags.some(f=>/IDLE_CLEAR|IDLE_SURVIVED|IDLE_NOT_DEAD|MONSTER_STUCK|MONSTER_OVERLAP/.test(f));
+ if(!isIdle)return null;
+ const def=compile(d).definition,primary=proven(d).state;
+ const p=report.basic?.primary,m=report.basic?.minimum;
+ let failed=p?.passed===false?p:m?.passed===false?m:null,state=failed===m&&m?.passed===false?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:primary;
+ // verifyStage's idle route is fixed at the origin, seed 1.
+ if(!failed&&flags.includes("CENTER_IDLE_CLEAR"))failed={seed:1,mode:"fixed-origin"};
+ if(!failed)return null;
+ const seed=failed.seed,mode=failed.mode;if(!Number.isInteger(seed)||!["real-no-input","fixed-origin"].includes(mode))return null;
+ const before=idleSample(d,def,state,seed,mode,true),diag=before.diagnosis;
+ const family=before.stuck||before.overlap?"crowd-or-geometry":"idle-pressure";
+ const tried=new Set(memory.flatMap(q=>q.tried??[])),proposals=[],add=(kind,q)=>{if(!q)return;try{const b=compile(q);if(b.unsupported.length||!spawnQuality(b.definition).passed||!densityQuality(q,b.definition).passed)return;const key=C.fingerprint(b.definition);if(key===C.fingerprint(def)||tried.has(key)||proposals.some(x=>x.key===key))return;proposals.push({kind,draft:q,def:b.definition,key});}catch{}};
+ if(family==="crowd-or-geometry"){
+  const w=before.witness;
+  if(w){
+   for(let i=0;i<2;i++)add("relocate-measured-blocker",repairCombatCandidate(d,[before.reason],turn+i,w));
+   if(w.nearEnemies?.length&&!w.nearby?.length){
+    let q=copy(d);
+    for(const [i,e] of [w,...w.nearEnemies.slice(0,3)].entries()){
+     const next=repairCombatCandidate(q,["MONSTER_STUCK"],turn+i,{...e,nearby:[]});
+     if(next)q=next;
+    }
+    add("redistribute-observed-crowd",q);
+   }
+  }
+ }else{
+  const live=diag.sources.filter(t=>t.kind==="turret").sort((a,b)=>(b.visible-b.hits*5)-(a.visible-a.hits*5));
+  const target=live[(turn%Math.max(1,Math.min(2,live.length)))]??null;
+  const index=target?d.turrets.findIndex(t=>t.col===target.col&&t.row===target.row):turn%Math.max(1,d.turrets.length);
+  const source=d.turrets[index];
+  // A turret that never lands a hit needs a different firing position,
+  // not more damage on projectiles that never reach the player.
+  if(source){
+   const player=target?.last??diag.player,at=Math.max(90,Math.min(d.duration*60-240,target?.last?.tick??source.startTick+180));
+   for(let i=0;i<3;i++){
+    const q=copy(d),t=q.turrets[index],cols=[0,4,1,3].sort((a,b)=>Math.abs((a+.5)*C.TILE-player.x)-Math.abs((b+.5)*C.TILE-player.x));
+    const col=cols[(turn+i)%cols.length],desiredY=clamp(player.y-(150+i*60),100,530),row=-Math.max(1,Math.round((680+C.stageDistance(def,at)+C.TILE/2-desiredY)/C.TILE));
+    const occupied=[...q.obstacles,...q.turrets.filter(x=>x!==t)].some(o=>o.row===row&&col>=o.col&&col<o.col+(OBSTACLES[o.kind]??1));
+    if(occupied)continue;
+    Object.assign(t,{col,row,aimMode:"track",startTick:Math.min(t.startTick,Math.max(60,at-180)),endTick:(q.duration+45)*60});q.revision=(q.revision??1)+1;
+    add("relocate-zero-hit-turret",q);
+   }
+   if((target?.hits??0)>0){const q=copy(d),t=q.turrets[index];t.damage=clamp(t.damage*1.22,1,36);t.cooldown=clamp(t.cooldown*.84,1.9,8);q.revision=(q.revision??1)+1;add("increase-measured-hit-pressure",q);}
+  }
+  const pattern=d.waves.find(w=>w.screenPattern);
+  if(pattern){const q=copy(d),w=q.waves.find(w=>w.screenPattern);w.aimMode="track";w.cooldown=clamp((w.cooldown??3)*.78,1.5,8);w.damageFactor=clamp((w.damageFactor??.55)*1.15,.1,1.25);q.revision=(q.revision??1)+1;add("vary-large-enemy-attack",q);}
+ }
+ const score=x=>x.passed?10000:family==="crowd-or-geometry"?(x.stuck||x.overlap?Math.min(90,x.seconds):200+(1-x.hp/Math.max(1,x.diagnosis?.maxHp??100))*50):(x.stuck||x.overlap||x.escaped?-100:(1-x.hp/Math.max(1,x.diagnosis?.maxHp??100))*100);
+ const start=score(before),rows=[];let best=null;
+ for(const q of proposals.slice(0,4)){const result=idleSample(q.draft,q.def,state,seed,mode,true),value=score(result);rows.push({kind:q.kind,key:q.key,score:value,result:result.result,hp:result.hp,seconds:result.seconds});if(value>start+0.01&&(!best||value>best.score))best={...q,score:value};}
+ const learning={family,seed,mode,before:{result:before.result,hp:before.hp,seconds:before.seconds,score:start,diagnosis:diag,witness:before.witness},tried:rows.map(x=>x.key),rows,selected:best?.kind??null};
+ if(!best)return {learning,improved:false};
+ const full=screenCandidate(best.draft,others);
+ learning.fullFlags=full.flags;learning.fullPassed=full.passed;
+ return {learning,improved:true,draft:best.draft,report:full};
+}
+
 function regionalGrowth(extraDrafts=[]){
  const readDrafts=()=>{
   const base=JSON.parse(fs.readFileSync(path.join(__dirname,"growth-catalog.json"),"utf8"));fail(base.schema===1&&Array.isArray(base.drafts),"growth catalog");
@@ -614,7 +691,7 @@ function repairLocalRoute(d,others=[],initial=null){
 function repairCombatCandidate(d,flags,round,witness=null,evidence=null){
  const q=copy(d),has=(...names)=>names.some(x=>flags.includes(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  if(!q.waves?.length||!q.turrets?.length)return null;
- const idle=has("IDLE_CLEAR","IDLE_SURVIVED","UPGRADED_IDLE_CLEAR","GROWTH_IDLE_NOT_DEAD","SIMPLE_ROUTE_WIN_RATE");
+ const idle=has("IDLE_CLEAR","CENTER_IDLE_CLEAR","IDLE_SURVIVED","UPGRADED_IDLE_CLEAR","GROWTH_IDLE_NOT_DEAD","SIMPLE_ROUTE_WIN_RATE");
  const hard=has("ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN","GROWTH_ANSWER_FAIL","PREAUTHORED_ANSWER_FAILED","INPUT_SENSITIVE","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","PRECISION_ANSWER_FAILED","MINIMUM_BOSS_ROUTE_FAIL");
  if(has("MONSTER_STUCK","MONSTER_OVERLAP","GROWTH_MONSTER_STUCK")&&witness){
    const source=witness.nearby?.find(n=>q.obstacles.some(o=>o.col===n.col&&o.row===n.row));
@@ -734,6 +811,6 @@ function researchDiversity(d,opts={}){
  }
  return {summary:A.summarize(rows),rows};
 }
-return {researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
