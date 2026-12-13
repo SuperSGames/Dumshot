@@ -52,6 +52,14 @@ function adaptiveFactory(){
    // Diagnose the loss window before touching individual damage multipliers.
    const windows=failures.flatMap(x=>x.damageWindows??[]),peak=windows.slice().sort((a,b)=>b.loss-a.loss)[0];
    if(b.barrage&&peak&&lost.length>=Math.max(1,move.length-1)){
+    push("전 공략 사망 / 고내구 추격 무리를 분산하고 탄막 중심으로 재설계","rebuild-barrage-composition",(d,c)=>{
+     const p=d.timeline.profiles,ts=d.draft.turrets??[],ws=(d.draft.waves??[]).filter(w=>!w.screenPattern);
+     // Keep the number of enemies, the miniboss and the defining barrage emitter.
+     for(const [i,w] of ws.entries())if(w.type==="clown"&&i%3!==0){c.push({field:"wave."+i+".type",from:w.type,to:"walker"});w.type="walker";}
+     for(const [i,t] of ts.entries()){const before={hp:t.hp,damage:t.damage,cooldown:t.cooldown,startTick:t.startTick};t.hp=Math.max(100,Math.round(t.hp*.55));t.damage=Math.max(4,round(t.damage*.55));if(Number.isFinite(t.cooldown))t.cooldown=Math.min(6,round(t.cooldown*1.5));if(i&&Number.isFinite(t.startTick)&&Number.isFinite(t.endTick))t.startTick=Math.max(t.startTick,Math.min(t.endTick-120,t.startTick+150*i));c.push({field:"turret."+i,from:before,to:{hp:t.hp,damage:t.damage,cooldown:t.cooldown,startTick:t.startTick}});}
+     const bar=p.barrage;bar.rest=Math.min(260,Math.max(120,Math.round((bar.rest??90)*1.25)));for(const l of bar.layers)l.damage=round(Math.max(.18,(l.damage??.55)*.6));
+     p.movement={...(p.movement??{}),type:"all",speedFactor:.78};c.push({field:"barrage+movement",to:{rest:bar.rest,speedFactor:.78}});
+    });
     push("이동 공략 전멸 / 적탄과 추격 동시 과밀 분리","split-threat-window",(d,c)=>{
      const p=d.timeline.profiles,ts=d.draft.turrets??[];
      for(const [i,t] of ts.entries()){
@@ -88,6 +96,11 @@ function adaptiveFactory(){
      const f=d.timeline.profiles.formation;const next={holdTicks:Math.min(12,f.holdTicks??60),cycles:1,diveTarget:"player",maxDiveY:Math.max(550,f.maxDiveY??430),returnSpeed:Math.max(300,f.returnSpeed??210),rejoinTicks:Math.min(8,f.rejoinTicks??18),legTimeoutTicks:Math.min(240,f.legTimeoutTicks??420)};
      for(const [k,v] of Object.entries(next))if(f[k]!==v){c.push({field:"formation."+k,from:f[k],to:v});f[k]=v;}
     });
+    if(large.length&&q.idle.hp>q.best.maxHp*.4)push("대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체","rebuild-terminal-pattern",(d,c)=>{
+     const p=d.timeline.profiles;const before=p.bossDesign??null;
+     p.bossDesign={type:"tank",tankHP:5,soloEnabled:false,phases:[{hpPercent:100,motion:"curve",centerY:145,amplitudeX:110,amplitudeY:25,periodTicks:210,speed:140,freezeWarning:true,pauseTicks:15,attacks:[{pattern:"aimed",aim:"track",windup:40,cooldown:45,speed:180,life:4,damage:1.05,range:650},{pattern:"fan",aim:"track",count:3,spread:55,windup:45,cooldown:70,speed:145,life:4,damage:.7,range:650}]}]};
+     c.push({field:"bossDesign",from:before,to:p.bossDesign});
+    });
     if(large.length)push("시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치","expose-terminal-large",(d,c)=>{
      for(const w of d.draft.waves.filter(w=>w.screenPattern)){const from={motion:w.motion,amplitude:w.amplitude,period:w.period,cooldown:w.cooldown,bulletSpread:w.bulletSpread};Object.assign(w,{motion:"zigzag",amplitude:Math.min(95,Math.max(75,w.amplitude??40)),period:3,cooldown:Math.max(1.3,(w.cooldown??2.5)*.8),bulletSpread:Math.max(60,w.bulletSpread??45)});c.push({field:"large.coverage",from,to:{motion:w.motion,amplitude:w.amplitude,period:w.period,cooldown:w.cooldown,bulletSpread:w.bulletSpread}});}
     });
@@ -104,7 +117,7 @@ function adaptiveFactory(){
   if(easy){for(const g of ["chase","turret","large","formation","barrage"])scale("최고 잔여 체력 과다 / 압박 조정",[g],1.12);}
   if(!out.length||reasons.includes("SIMILAR"))push("동일 조건의 전투 흐름 차별화","rhythm",(d,c)=>{const ws=d.draft.waves.filter(x=>!x.screenPattern&&Array.isArray(x.entries)&&x.entries.length);const w=ws[iteration%Math.max(1,ws.length)];if(!w)return;const delta=(iteration%2?1:-1)*18;const before=w.entries.map(e=>e[0]);if(w.entries.some(e=>e[0]+delta<1||e[0]+delta>d.draft.duration*60))return;w.entries=w.entries.map(([t,x,y])=>[t+delta,x,y]);w.tick=w.entries[0][0];c.push({field:"wave.timing",from:before,to:w.entries.map(e=>e[0])});});
   // A stalled idle route needs a spatial/behavioral fix before further damage reductions.
-  if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(a.action))-Number(!["release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(b.action)));
+  if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(a.action))-Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(b.action)));
   return out;
  }
  function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{}}){
@@ -132,7 +145,7 @@ function adaptiveFactory(){
     if(accepted.slice(0,3).some(x=>x.id===id)){
       const proposals=propose({...node,evaluation:e},reasons,id).map(x=>({...x,parent:id}));
       // FIFO: evaluate sibling interventions before recursively refining a single knob.
-      for(const x of proposals)enqueue(x);
+      for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition"].includes(x.action)&&node.action!==x.action)queue.unshift(queue.pop());}
     }
    }catch(e){const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,error:String(e.message)};records.push(r);onAttempt(r);}
   }
