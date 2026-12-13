@@ -1,16 +1,15 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:35:24.422Z",
+  "updatedAt": "2026-12-13T12:35:47.292Z",
   "phase": "BUILD",
   "cohort": 35,
-  "steps": 6481,
+  "steps": 6484,
   "workers": 5,
   "active": [
     "1-8",
     "1-13",
     "1-14",
-    "1-20",
-    "1-3"
+    "1-20"
   ],
   "counts": {
     "total": 24,
@@ -32,15 +31,15 @@
     },
     {
       "id": "1-3",
-      "attempts": 27,
+      "attempts": 30,
       "totalAttempts": 1651,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
-        "IDLE_SURVIVED"
+        "MONSTER_STUCK"
       ],
-      "repair": "SWITCH_PRESSURE_GEOMETRY"
+      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
     },
     {
       "id": "1-2",
