@@ -80,24 +80,25 @@ function feature(key,r){if(key==="horde")return r.movementMetrics?.byType&&Objec
  if(key==="boss")return {phases:Object.keys(r.bossMetrics?.transitions??{}),volleys:r.bossMetrics?.volleys??0,reinforcements:r.bossMetrics?.reinforcementQueued??0};}
 function active(key,f){return !!f&&(key==="horde"?f.steering>0:key==="formation"?f.dives>=3:key==="blast"?f.chains>0&&f.blastKills>=3:key==="barrage"?f.launched>=20:f.phases.length>=3&&f.volleys>=5);}
 function summarize(r,key){const m=r.funMetrics;return {policy:r.policy,result:r.result,ticks:r.ticks,hp:r.hp,maxHp:r.maxHp,kills:r.kills,scheduled:r.scheduled,escaped:r.escaped,firstKill:r.firstKill,peakKills:r.peakKillsPerSecond,peakBullets:r.peakBullets,pressureSeconds:Math.round(m.pressureTicks/6)/10,reliefs:m.reliefCount,emptySeconds:Math.round(m.emptyTicks/6)/10,longestQuiet:r.longestQuiet,feature:feature(key,r),remainingEnemies:r.remainingEnemies,remainingTurrets:r.remainingTurrets,spawned:r.spawned,damageWindows:r.rows.filter(x=>x.hpLoss>0).sort((a,b)=>b.hpLoss-a.hpLoss).slice(0,4).map(x=>({tick:x.startTick,loss:x.hpLoss,alive:x.peakAlive,bullets:x.peakBullets,pending:x.pending})),hitSources:r.sources.reduce((a,x)=>(a[x.kind]=(a[x.kind]??0)+x.hits,a),{})};}
-function evaluate(recipe,design,memo=new Map()){
+function evaluate(recipe,design,memo=new Map(),memory=null){
  const prep=L.playtestPrepare(design.draft,"minimum"),runs=[],raw=[],first=TL.prepare(prep.definition,design.timeline),routes=policies.map(policy=>R.makeRoute(design.draft,policy));
- const identity=JSON.stringify([prep.id,first.definition,first.normalized,prep.state,routes]);if(memo.has(identity))return {...cp(memo.get(identity)),reusedEvaluation:true};
+ const identity=require("./learning-memory.cjs").digest([recipe.key,prep.id,first.definition,first.normalized,prep.state,routes]);if(memo.has(identity))return {...cp(memo.get(identity)),reusedEvaluation:true};const cached=memory?.lookup(identity);if(cached){memo.set(identity,cached);return {...cp(cached),reusedEvaluation:true};}
  for(const [i,policy] of policies.entries()){const exp=i===0?first:TL.prepare(prep.definition,design.timeline),hook=FUN.hooks(exp.normalized.analysis,TL.hooks(exp));hook.captureFrames=false;const r=R.run(prep.id,exp.definition,prep.state,routes[i],policy,hook);raw.push(r);runs.push(summarize(r,recipe.key));}
  const idle=runs.at(-1),move=runs.slice(0,-1),wins=move.filter(x=>x.result==="won"),featured=wins.filter(x=>active(recipe.key,x.feature)),hp=x=>x.hp/x.maxHp,band=x=>hp(x)>=.25&&hp(x)<=.85;
  const rank=x=>(x.result==="won"?100000:0)+(active(recipe.key,x.feature)?10000:0)+1000*x.kills/Math.max(1,x.scheduled)-Math.abs(hp(x)-.55)*100;
  const best=(featured.length?featured:wins.length?wins:move).slice().sort((a,b)=>rank(b)-rank(a))[0];
  const easiest=wins.length?Math.max(...wins.map(hp)):null,qualifies=featured.some(band)&&idleDead(idle)&&easiest<=.85,score=(wins.length?1000000:0)+(idleDead(idle)?200000:0)+(featured.length?100000:0)+(featured.some(band)?50000:0)+(qualifies?50000:0)+wins.length*1500+(easiest===null?0:-Math.max(0,easiest-.85)*60000)-Math.max(0,.25-hp(best))*50000-Math.abs(hp(best)-.55)*1000+best.kills/Math.max(1,best.scheduled)*100;
- const result={runs,best,idle,score,qualifies,easiest,winCount:wins.length,playbacks:raw.map(SD.playback)};memo.set(identity,cp(result));return result;
+ const result={runs,best,idle,score,qualifies,easiest,winCount:wins.length,playbacks:raw.map(SD.playback)};result.measurementIdentity=identity;memo.set(identity,cp(result));memory?.measure(identity,result);return result;
 }
 let cache=null;
 const controls={horde:4,formation:9,blast:6,barrage:2,boss:0};
+function learningRevision(){const fs=require("node:fs"),path=require("node:path"),M=require("./learning-memory.cjs"),root=path.resolve(__dirname,"../..");const names=["index.html","tools/stage-core.cjs","tools/verify-stages.cjs","tools/stage-lab/STAGE_DESIGN_SPEC.md",...fs.readdirSync(__dirname).filter(n=>/\\.cjs$/.test(n)&&!/^(test-|server\\.|publish-progress\\.|adaptive-balance\\.|representative-parallel\\.|representative-stages\\.|learning-memory\\.)/.test(n)).sort().map(n=>"tools/stage-lab/"+n)];return M.digest([process.version,policies,evaluate.toString(),summarize.toString(),feature.toString(),active.toString(),idleDead.toString(),...names.map(n=>[n,M.digest(fs.readFileSync(path.join(root,n),"utf8"))])]);}
 function buildStage(recipe,onProgress=()=>{},stages=[]){
- const history=[],base=controls[recipe.key],budget=recipe.key==="boss"?1:36,memo=new Map();
+ const history=[],base=controls[recipe.key],budget=recipe.key==="boss"?1:36,memo=new Map(),memory=require("./learning-memory.cjs").open(recipe.key,learningRevision());
  onProgress({type:"stage-start",key:recipe.key,name:recipe.name,budget});
   const compareProfile=SD.validate({}).profile;
   const neighborCheck=(q,ev)=>{if(!stages.length)return 0;const def=TL.prepare(L.compile(q.draft).definition,q.timeline).definition,v={normal:SD.vector(def),mirror:SD.vector(def,true)};let warnings=0;for(const other of stages){const o=TL.prepare(L.compile(other.draft).definition,other.timeline).definition,ov={normal:SD.vector(o),mirror:SD.vector(o,true)};if(SD.structure(v,ov,compareProfile).score>=compareProfile.nearThreshold||SD.play(ev.playbacks,other.playbacks)?.score>=compareProfile.playThreshold)warnings++;}return warnings;};
-  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:q=>evaluate(recipe,q,memo),featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>{console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}));onProgress({type:"attempt",key:recipe.key,attempt:r.id+1,budget,record:r});}});
+  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:q=>evaluate(recipe,q,memo,memory),memory,featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>{console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}));onProgress({type:"attempt",key:recipe.key,attempt:r.freshAttempts??r.id+1,budget,record:r});}});
   history.push(...search.history);
   const a={...search.winner.design,...search.winner.evaluation,attempt:search.winner.design.draft.attempt,variant:search.winner.id};
   const pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];
@@ -105,7 +106,7 @@ function buildStage(recipe,onProgress=()=>{},stages=[]){
   if(a.best.result==="won"&&a.best.hp/a.best.maxHp<.25)flags.push("LOW_HP_ON_SELECTED_ROUTE");
   if(a.easiest!==null&&a.easiest>.85)flags.push("LOW_DAMAGE_ON_EASIEST_ROUTE");
   if(a.winCount<2&&recipe.key!=="boss")flags.push("ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE");
-  const stage={key:recipe.key,name:recipe.name,intent:recipe.intent,attempt:a.attempt,variant:a.variant,draft:a.draft,timeline:pack.timeline,pack,best:a.best,idle:a.idle,runs:a.runs,winCount:a.winCount,easiest:a.easiest,playbacks:a.playbacks,flags,history,search:{attempted:search.attempted,stop:search.stop,selected:search.winner.id,errors:search.errors}};
+  const stage={key:recipe.key,name:recipe.name,intent:recipe.intent,attempt:a.attempt,variant:a.variant,draft:a.draft,timeline:pack.timeline,pack,best:a.best,idle:a.idle,runs:a.runs,winCount:a.winCount,easiest:a.easiest,playbacks:a.playbacks,flags,history,search:{attempted:search.attempted,stop:search.stop,selected:search.winner.id,errors:search.errors,reused:search.reused,visited:search.visited,learning:memory.summary()}};
   onProgress({type:"stage-done",key:recipe.key,attempt:search.attempted,budget,flags,best:a.best.result,winCount:a.winCount});
  return stage;
 }
@@ -117,4 +118,4 @@ function finalize(stages,onProgress=()=>{}){
 function build(onProgress=()=>{}){if(cache)return cache;const stages=[];for(const recipe of recipes)stages.push(buildStage(recipe,onProgress,stages));return cache=finalize(stages,onProgress);}
 function list(result=build()){const {stages,...rest}=result;return {...rest,stages:stages.map(({draft,timeline,pack,playbacks,...s})=>s)};}
 function get(key,result=build()){const s=result.stages.find(x=>x.key===key);if(!s)throw Error("unknown representative stage");return s;}
-module.exports={recipes,build,buildStage,finalize,list,get};
+module.exports={recipes,build,buildStage,finalize,list,get,learningRevision};
