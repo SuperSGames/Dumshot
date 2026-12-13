@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "runId": "49096357280",
-  "runNumber": 61,
+  "runId": "49096411711",
+  "runNumber": 64,
   "runAttempt": 1,
-  "commit": "f029d632c97028c02c7e3c1ff90e279f4131ac8e",
-  "phase": "analysis",
-  "updatedAt": "2026-12-13T10:06:48.869Z",
+  "commit": "7179fa56c875ddf39df1abe76af47004f7b0f110",
+  "phase": "error",
+  "updatedAt": "2026-12-13T10:07:16.138Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -22,7 +22,7 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -32,7 +32,7 @@
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "running",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -42,20 +42,12 @@
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
-        "qualityReasons": [
-          "NO_CLEAR"
-        ],
-        "error": null
-      }
+      "browser": false
     },
     {
       "key": "boss",
@@ -67,5 +59,6 @@
       "flags": [],
       "browser": false
     }
-  ]
+  ],
+  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
 }
