@@ -2,9 +2,9 @@
 // Weapon-aware, visible-state tactical probes; never substitutes for strict authored-route proof.
 const cp=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function factory(C,simulate){
- function probe(id,def,state,{limit=4}={}){
+ function probe(id,def,state,{limit=4,force=false}={}){
   const original=simulate(C,id,def,def.route,state),rows=[{name:"authored",proof:original,route:def.route}];
-  if(original.won&&original.minHpPercent>=40)return {passed:true,best:rows[0],rows};
+  if(!force&&original.won&&original.minHpPercent>=40)return {passed:true,best:rows[0],rows};
   const ids=state.hands.map(h=>h.equipped),short=ids.filter(x=>x==="shotgun").length,range=short===2?105:short===1?150:215;
   for(let variant=0;variant<limit;variant++){
    const g=C.verificationStart(cp(state),id,def),route=[[0,207,460]],period=[30,45,60,30][variant],desired=range+[0,30,-20,0][variant];
