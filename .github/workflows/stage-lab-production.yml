@@ -5,7 +5,7 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs']
 permissions:
   contents: write
   actions: write
@@ -41,8 +41,8 @@ jobs:
         shell: bash
         run: |
           set +e
-          timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 2000 --maxBudget 1000 > /tmp/stage-lab-production.log 2>&1
-          result=$?
+          timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 2000 --maxBudget 1000 --workers 5 2>&1 | tee /tmp/stage-lab-production.log
+          result=${PIPESTATUS[0]}
           set -e
           echo "exit_code=$result" >> "$GITHUB_OUTPUT"
           tail -n 20 /tmp/stage-lab-production.log
