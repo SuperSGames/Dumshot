@@ -1,0 +1,53 @@
+"use strict";
+// Adaptive review lane: one measured experiment per dispatch; no blind reset of the 15-failure gate.
+const copy=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const score=r=>(r?.passed?10000:0)-(r?.flags?.length??0)*100-(r?.flags?.some(f=>/STUCK|OVERLAP|IDLE_CLEAR|IDLE_SURVIVED/.test(f))?200:0);
+function family(flags){if(flags.some(f=>/STUCK|OVERLAP/.test(f)))return "movement";if(flags.some(f=>/IDLE|SIMPLE_ROUTE/.test(f)))return "pressure";if(flags.some(f=>/INPUT|HP_MARGIN|ANSWER|ALL_KILLS|PRECISION|RHYTHM/.test(f)))return "dodge";return "design";}
+function createPolicy(s){const hold=s.labRepairGate.hold;return {token:hold.token,revision:0,baseline:null,best:null,history:[],seen:[],stats:{},last:null};}
+function fingerprint(L,d){const b=L.compile(d);if(b.unsupported?.length)throw Error(b.unsupported.join(","));return JSON.stringify(b.definition);}
+function compact(r){return {passed:r.passed===true,flags:r.flags??[],fingerprint:r.baseline?.fingerprint??null,simpleWinRate:r.simpleWinRate??null,witness:r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence:r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null};}
+function proposal(L,s,base,kind,n,report,repairSettings){
+ if(kind==="target-source")return L.repairCombatCandidate?.(base,report.flags,n,report.witness,report.evidence);
+ if(kind==="relocate-crowd"&&report.witness){let q=copy(base);for(const [i,e] of [report.witness,...(report.witness.nearEnemies??[]).slice(0,3)].entries())q=L.repairCombatCandidate?.(q,report.flags,n+i,e)??q;return q;}
+ if(kind==="pressure-window"){const q=copy(base);for(const [i,t] of (q.turrets??[]).entries()){if(i%3!==n%3)continue;t.cooldown=clamp(t.cooldown*(.92-.03*(n%4)),1.9,8);t.startTick=Math.max(60,t.startTick+(n%3-1)*48);t.endTick=Math.max(t.endTick??0,(q.duration+25)*60);}q.revision=(q.revision??1)+1;return q;}
+ if(kind==="dodge-window"){const q=copy(base);const w=q.waves?.find(x=>x.screenPattern);if(w){if(n%3===0)w.cooldown=clamp((w.cooldown??3)*(1.1+.05*(n%4)),1.5,8);else if(n%3===1)w.bulletSpeed=clamp((w.bulletSpeed??95)*.9,75,150);else w.damageFactor=clamp((w.damageFactor??.55)*.9,.1,1.25);}else return L.repairCombatCandidate?.(base,report.flags,n,report.witness,report.evidence);q.revision=(q.revision??1)+1;return q;}
+ if(kind==="rebuild-policy"){const q=repairSettings(s.settings,report.flags,n+15).settings;q.seed=((q.seed??42)+104729*(n+1))%2147483648;q.attempt=((q.attempt??0)+n)%100;return L.draftCandidate(q);}
+ return null;
+}
+function review(L,b,s,repairSettings){
+ const h=s.labRepairGate.hold,p=s.labAdaptive?.token===h.token?s.labAdaptive:createPolicy(s);s.labAdaptive=p;
+ const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft),original=h.candidate??s.seedCandidate??s.repairCandidate?.draft;
+ const n=p.revision++;let kind="replay-original",d=null,r=null,key=null,err=null;
+ try{
+  const base=p.best?.draft??original??L.draftCandidate(s.settings);
+  const previous=p.best?.report??{flags:h.flags??s.lastFlags,witness:h.evidence?.witness,evidence:h.evidence?.evidence};
+  const f=family(previous.flags),choices=f==="movement"?["target-source","relocate-crowd","rebuild-policy"]:f==="pressure"?["target-source","pressure-window","rebuild-policy"]:f==="dodge"?["target-source","dodge-window","rebuild-policy"]:["target-source","rebuild-policy"];
+  // Reuse an exact replay only when the engine revision changed. Then prioritize underexplored effective strategies.
+  if(n===0){d=base;}else{
+   const rank=k=>{const t=p.stats[k]??{count:0,reward:0};return t.reward/(t.count+1)+2/Math.sqrt(1+t.count);};
+   const order=choices.slice().sort((x,y)=>rank(y)-rank(x));
+   if(n%4===0)order.unshift("rebuild-policy");
+   for(const k of [...new Set(order)]){for(let i=0;i<3;i++){const q=proposal(L,s,base,k,n+i,previous,repairSettings);if(!q)continue;const fp=fingerprint(L,q);if(p.seen.includes(fp))continue;d=q;key=fp;kind=k;break;}if(d)break;}
+  }
+  if(!d)throw Error("No novel valid proposal; next policy revision explores a new seed");
+  key=key??fingerprint(L,d);if(p.seen.includes(key))throw Error("Duplicate experiment");
+  p.seen.push(key); // exact definition identity, retained across checkpoints
+  r=compact(L.screenCandidate(d,others));
+  if(n===0)p.baseline=r;
+  const reward=(score(r)-score(previous))/100;
+  const stat=p.stats[kind]??={count:0,reward:0};stat.count++;stat.reward+=clamp(reward,-10,10);
+  if(!p.best||score(r)>score(p.best.report))p.best={draft:copy(d),report:r};
+  p.last={kind,revision:p.revision,flags:r.flags,passed:r.passed,reward,at:new Date().toISOString()};
+  p.history.push(p.last);if(p.history.length>60)p.history.shift();
+  return {passed:r.passed,draft:d,report:r,kind,revision:p.revision};
+ }catch(e){err=String(e.message||e);p.last={kind,revision:p.revision,error:err,at:new Date().toISOString()};p.history.push(p.last);if(p.history.length>60)p.history.shift();return {passed:false,error:err,kind,revision:p.revision};}
+}
+function targets(b){return b.stages.filter(s=>s.labRepairGate?.hold&&!s.local?.passed).sort((a,z)=>(a.labAdaptive?.revision??0)-(z.labAdaptive?.revision??0)).map(s=>s.id);}
+function mix(normal,reviews,limit){const ids=[];let i=0,j=0;while(ids.length<limit&&(i<normal.length||j<reviews.length)){if(j<reviews.length)ids.push(reviews[j++]);for(let k=0;k<2&&i<normal.length&&ids.length<limit;k++)ids.push(normal[i++]);}return ids;}
+if(require.main===module){
+ const assert=require("node:assert/strict"),s={id:"1",settings:{seed:1},lastFlags:["IDLE_CLEAR"],labRepairGate:{hold:{token:"t",flags:["IDLE_CLEAR"],candidate:{id:"1",v:0,turrets:[]}}}},b={stages:[s]};
+ const L={compile:d=>({definition:d}),screenCandidate:d=>({passed:d.v===2,flags:d.v===2?[]:["IDLE_CLEAR"],baseline:{fingerprint:"x"}}),repairCombatCandidate:(d,f,n)=>({...d,v:2}),draftCandidate:q=>({id:"1",v:q.seed,turrets:[]})};
+ const repairSettings=(q)=>({settings:q});
+ assert.equal(review(L,b,s,repairSettings).passed,false);assert.equal(s.labAdaptive.revision,1);assert.equal(review(L,b,s,repairSettings).passed,true);assert.equal(s.labAdaptive.revision,2);assert.equal(s.labRepairGate.hold.token,"t");assert.equal(s.labAdaptive.seen.length,2);assert.deepEqual(mix(["a","b","c"],["r","s"],4),["r","a","b","s"]);assert.deepEqual(targets(b),["1"]);console.log("Adaptive review regression passed");
+}
+module.exports={review,targets,mix,family};

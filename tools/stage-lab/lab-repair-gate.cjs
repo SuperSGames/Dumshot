@@ -24,6 +24,7 @@ function refresh(b,permits=approvals){
  return changed;
 }
 function record(b,s,detail,candidate){if(!s.labRepairGate)s.labRepairGate={epoch:0,failures:0,hold:null};const g=s.labRepairGate;if(g.hold)return true;g.failures++;if(g.failures>=LIMIT)hold(s,b,detail,candidate);return !!g.hold;}
+function acceptAdaptive(s,r){const g=s.labRepairGate;if(!g?.hold||!r.passed||!r.report?.fingerprint)throw Error("Adaptive review requires full local screen proof");g.lastReview={token:g.hold.token,failures:g.failures,diagnosis:g.hold.flags,fix:r.kind,regression:"Full local screen passed",fingerprint:r.report.fingerprint,policyRevision:r.revision};g.epoch++;g.failures=0;g.hold=null;s.totalAttempts=(s.totalAttempts??0)+s.attempts;s.attempts=0;delete s.seedCandidate;delete s.repairCandidate;delete s.prototype;delete s.activeRepairRound;}
 function blocked(s){return !!s.labRepairGate?.hold;}
 function summary(s){const g=s.labRepairGate;return g?{failures:g.failures,limit:LIMIT,epoch:g.epoch,hold:g.hold?{token:g.hold.token,reason:g.hold.reason,flags:g.hold.flags}:null,lastReview:g.lastReview??null}:null;}
 if(require.main===module){
@@ -32,4 +33,4 @@ if(require.main===module){
  const token=s.labRepairGate.hold.token;b.phase="BLOCKED";b.blocker={reason:"LAB_REPAIR_REQUIRED"};refresh(b,{[token]:{diagnosis:"x"}});assert.equal(blocked(s),true);refresh(b,{[token]:{diagnosis:"cause",fix:"code",regression:"passed test"}});assert.equal(blocked(s),false);assert.equal(s.labRepairGate.failures,0);assert.equal(b.phase,"BUILD");refresh(b,{[token]:{diagnosis:"cause",fix:"code",regression:"passed test"}});assert.equal(s.labRepairGate.epoch,1);
  const old={id:"1-2",attempts:156,totalAttempts:10,lastFlags:["IDLE_CLEAR"]};const c={region:1,mapSeed:42,auditRevision:"a",phase:"BUILD",stages:[old]};refresh(c,{});assert.equal(blocked(old),true);assert.equal(old.labRepairGate.failures,166);assert.equal(old.phase,"LAB_REVIEW");console.log("Lab repair gate tests passed");
 }
-module.exports={LIMIT,refresh,record,blocked,summary};
+module.exports={LIMIT,refresh,record,blocked,summary,acceptAdaptive};

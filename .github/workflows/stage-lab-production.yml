@@ -36,6 +36,8 @@ jobs:
           node-version: '22'
       - name: Verify 15-failure repair gate
         run: node tools/stage-lab/lab-repair-gate.cjs
+      - name: Verify adaptive review and parallel priority
+        run: node tools/stage-lab/adaptive-review.cjs
       - name: Verify production health policy
         run: node tools/stage-lab/production-health.cjs --test
       - name: Verify shared engine and integrated research engine
