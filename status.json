@@ -4,8 +4,8 @@
   "runNumber": 73,
   "runAttempt": 1,
   "commit": "373b38b586fd171a117fd1079c5821485df3d21a",
-  "phase": "browser",
-  "updatedAt": "2026-12-13T10:20:21.722Z",
+  "phase": "error",
+  "updatedAt": "2026-12-13T10:20:28.388Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -114,5 +114,6 @@
       "maxHp": 200,
       "idle": "lost"
     }
-  ]
+  ],
+  "error": "test-representative-browser.cjs exit 1"
 }
