@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0119b592dab5ef392257586a4be446ee8daa5e64",
   "phase": "browser",
-  "updatedAt": "2026-12-13T13:29:17.641Z",
+  "updatedAt": "2026-12-13T13:29:27.646Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -17,7 +17,7 @@
       "budget": 36,
       "winCount": 3,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
         "action": "terminal-aimed-pressure",
@@ -66,9 +66,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 90.26,
+      "hp": 90.26450000000001,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "formation",
