@@ -5,14 +5,14 @@
   "runAttempt": 1,
   "commit": "8282a0e81027713da8b3bba0ad31180033a1c9d5",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T10:07:29.661Z",
+  "updatedAt": "2026-12-13T10:07:40.250Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -22,17 +22,26 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "pending",
-      "attempt": 0,
+      "state": "running",
+      "attempt": 1,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "기존 실측 대조군",
+        "action": "control",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "error": null
+      }
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -42,12 +51,20 @@
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "pending",
-      "attempt": 0,
+      "state": "running",
+      "attempt": 2,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "전 공략 사망 / 고내구 추격 무리를 분산하고 탄막 중심으로 재설계",
+        "action": "rebuild-barrage-composition",
+        "qualityReasons": [
+          "FRAGILE_CLEAR"
+        ],
+        "error": null
+      }
     },
     {
       "key": "boss",
