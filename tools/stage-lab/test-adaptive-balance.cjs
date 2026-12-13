@@ -55,3 +55,11 @@ const nearRoute={policy:"near",result:"lost",hp:0,maxHp:200,kills:48,scheduled:5
 const ranked=A.measuredCause({...shotEv(shotSeed),runs:[nearRoute,badRoute]},["NO_CLEAR"]);assert.equal(ranked.category,"formation-projectile");
 const premature=A.pairedDamage({...shotEv(shotSeed),runs:[nearRoute]},{...shotEv(shotSeed),runs:[{...nearRoute,ticks:300,kills:5,failureEvidence:{damageByCause:{"formation-projectile":{amount:10,count:1}}}}]},"formation-projectile");assert.equal(premature.shorterFailures,1);assert.equal(premature.after,10);
 console.log("Near-clear diagnostic priority and premature-death false improvement regression passed.");
+
+const failClear=shotEv(shotSeed),partialClear={...failClear,best:{...failClear.best,result:"won",hp:35,kills:50},winCount:1,easiest:.175,featureOK:true};
+failClear.featureOK=true;
+const progress=A.transition(failClear,partialClear,["NO_CLEAR"],["FRAGILE_CLEAR"],2,A.cause(failClear,["NO_CLEAR"]));assert.equal(progress.improved,true);assert.deepEqual(progress.newFailures,[]);
+const regressed=A.transition({...partialClear,idle:{result:"lost",hp:0}}, {...partialClear,best:{...partialClear.best,hp:75},idle:{result:"timeout",hp:20,maxHp:200}},["FRAGILE_CLEAR"],["FRAGILE_CLEAR","IDLE_TIMEOUT"],2,A.cause(partialClear,["FRAGILE_CLEAR"]));assert.equal(regressed.improved,false);assert.ok(regressed.regressions.some(r=>r.gate==="IDLE"));
+const origin={draft:{waves:[{damage:10,period:2}]},timeline:{profiles:{formation:{bulletCount:3,bulletSpeed:115}}}},left=JSON.parse(JSON.stringify(origin)),right=JSON.parse(JSON.stringify(origin));left.timeline.profiles.formation.bulletCount=2;right.timeline.profiles.formation.bulletSpeed=90;
+const merged=A.combineDisjoint(origin,left,right);assert.equal(merged.timeline.profiles.formation.bulletCount,2);assert.equal(merged.timeline.profiles.formation.bulletSpeed,90);assert.equal(origin.timeline.profiles.formation.bulletCount,3);right.timeline.profiles.formation.bulletCount=1;assert.equal(A.combineDisjoint(origin,left,right),null);
+console.log("Gate-equivalent progress, regression guards, and disjoint verified repair merging passed.");

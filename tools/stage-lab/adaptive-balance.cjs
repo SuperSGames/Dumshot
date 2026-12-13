@@ -202,9 +202,36 @@ function adaptiveFactory(){
   if(flag==="WEAK_SIGNATURE")return e.featureOK?0:1;
   return e.diversityWarnings??0;
  }
+ // Failure labels are not independent gates. NO_CLEAR -> FRAGILE_CLEAR is
+ // improvement of the same gate, not the introduction of a new defect.
+ const gateGroup=f=>f==="NO_CLEAR"||f==="FRAGILE_CLEAR"?"CLEAR":f.startsWith("IDLE_")?"IDLE":f;
+ function gateVector(e,minWins){return {CLEAR:distance(e,"FRAGILE_CLEAR",minWins),IDLE:distance(e,"IDLE_TIMEOUT",minWins),TOO_EASY:distance(e,"TOO_EASY",minWins),WEAK_SIGNATURE:distance(e,"WEAK_SIGNATURE",minWins),SIMILAR:distance(e,"SIMILAR",minWins)};}
+ function transition(parent,child,flags,nextFlags,minWins,prior){
+  const before=gateVector(parent,minWins),after=gateVector(child,minWins),old=new Set(flags.map(gateGroup)),newFailures=nextFlags.filter(f=>!old.has(gateGroup(f))),changed=Object.keys(before).map(k=>({gate:k,before:before[k],after:after[k]})),regressions=changed.filter(x=>x.after>x.before+1e-6&&x.gate!=="TOO_EASY");
+  const clearGain=before.CLEAR-after.CLEAR,idleGain=before.IDLE-after.IDLE,target=gateGroup(prior.flag),gain=before[target]-after[target];
+  const sourceDamage=prior.kind.startsWith("MEASURED_")?pairedDamage(parent,child,prior.measured?.category):null;
+  const sourceImproved=!!(sourceDamage&&sourceDamage.before>0&&sourceDamage.after<=sourceDamage.before*.9&&!sourceDamage.shorterFailures);
+  // If an old gate becomes worse, do not promote the branch solely because
+  // its intended source decreased. Keep it as a recorded trade-off.
+  const improved=!newFailures.length&&!regressions.length&&(gain>1e-6||sourceImproved&&gain>=-1e-6||clearGain>1e-6||idleGain>1e-6);
+  return {cause:prior.kind,before:distance(parent,prior.flag,minWins),after:distance(child,prior.flag,minWins),newFailures,sourceDamage,improved,gateChanges:changed,regressions,tradeoff:regressions.length>0};
+ }
+ // Merge only disjoint, already measured edits from the same baseline.
+ // No averaging, no implicit overwrite: a conflicting edit is rejected.
+ function combineDisjoint(base,left,right){
+  const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+  const conflict=Symbol("conflict");
+  function merge(b,l,r){
+   if(eq(l,b))return r;if(eq(r,b))return l;if(eq(l,r))return l;
+   if(Array.isArray(b)&&Array.isArray(l)&&Array.isArray(r)&&b.length===l.length&&b.length===r.length){const v=b.map((x,i)=>merge(x,l[i],r[i]));return v.includes(conflict)?conflict:v;}
+   if(b&&l&&r&&typeof b==="object"&&typeof l==="object"&&typeof r==="object"&&!Array.isArray(b)&&!Array.isArray(l)&&!Array.isArray(r)){const out={};for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){const v=merge(b[k],l[k],r[k]);if(v===conflict)return conflict;if(v!==undefined)out[k]=v;}return out;}
+   return conflict;
+  }
+  const result=merge(base,left,right);return result===conflict||eq(result,left)||eq(result,right)?null:clone(result);
+ }
  function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{},memory=null}){
   if(!Number.isInteger(budget)||budget<1||budget>100)throw Error("adaptive budget 1..100");
-  const queue=[],seen=new Set(),records=[],accepted=[],errors=[],failedRepairs=new Map(),repairTrials=new Map();
+  const queue=[],seen=new Set(),records=[],accepted=[],errors=[],failedRepairs=new Map(),repairTrials=new Map(),combinedParents=new Map();
   function identity(x){return JSON.stringify({draft:x.draft,timeline:x.timeline});}
   function enqueue(q){const id=identity(q.design);if(!seen.has(id)){seen.add(id);queue.push(q);}}
   for(const d of memory?.seeds()??[])enqueue({design:d,parent:null,reason:"저장된 최선 경험에서 재개",action:"resume",changes:[]});
@@ -224,15 +251,14 @@ function adaptiveFactory(){
    // siblings, stall recovery and learned variants. Never label an unrelated
    // parameter sweep as a repair of an observed source.
    let node=queue.shift();const parentNode=accepted.find(x=>x.id===node.parent),why=parentNode?.record.diagnosis;
-   if(!relevant(why,node.action)){continue;}
+   if(node.components?(!node.components.every(action=>relevant(why,action))):!relevant(why,node.action)){continue;}
    const trialKey=why?.kind+"|"+node.action.replace(/^meta:/,"");
    if(why?.kind.startsWith("MEASURED_")&&(failedRepairs.get(trialKey)??0)>=2)continue;
    if(why?.kind.startsWith("MEASURED_"))repairTrials.set(trialKey,(repairTrials.get(trialKey)??0)+1);
    const id=iteration++;let counted=false;
    try{
     const e=evaluate(node.design,node);if(e.knownFailure){reused++;counted=true;const r={id,parent:node.parent,reason:"동일 조건의 검증된 실패 재시도 방지",action:node.action,changes:node.changes,qualityReasons:e.knownFailure.flags,skipped:true,reusedEvaluation:true,freshAttempts:fresh};records.push(r);onAttempt(r);continue;}if(e.reusedEvaluation)reused++;else fresh++;counted=true;e.featureOK=featureActive(e.best.feature);e.diversityWarnings=neighborCheck(node.design,e);
-    const reasons=diagnose(e,minWins),diagnosis=cause(e,reasons),parentTrial=accepted.find(x=>x.id===node.parent),prior=parentTrial?.record.diagnosis,repairOutcome=prior?.flag?{cause:prior.kind,action:node.action,before:distance(parentTrial.evaluation,prior.flag,minWins),after:distance(e,prior.flag,minWins),newFailures:reasons.filter(x=>!parentTrial.record.qualityReasons.includes(x))}:null;if(repairOutcome){const measured=prior.kind.startsWith("MEASURED_")?pairedDamage(parentTrial.evaluation,e,prior.measured?.category):null;repairOutcome.sourceDamage=measured;const sourceImproved=!!(measured&&measured.before>0&&measured.after<=measured.before*.9&&!measured.shorterFailures),sourceWorsened=!!(measured&&(measured.after>measured.before*1.05||measured.shorterFailures));
-    repairOutcome.improved=!!(!repairOutcome.newFailures.length&&(repairOutcome.after<repairOutcome.before-1e-6||sourceImproved&&!sourceWorsened&&repairOutcome.after<=repairOutcome.before+1e-6));if(!repairOutcome.improved){const k=prior.kind+"|"+node.action.replace(/^meta:/,"");failedRepairs.set(k,(failedRepairs.get(k)??0)+1);}console.log("LAB_CAUSE_RESULT "+JSON.stringify(repairOutcome));}const record={diagnosis,repairOutcome,id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e),reusedEvaluation:!!e.reusedEvaluation,freshAttempts:fresh,diagnostic:{idleRemaining:e.idle.remainingEnemies??[],bestDamageWindows:e.best.damageWindows??[],lostRoutes:e.runs.filter(r=>r.policy!=="idle"&&r.result!=="won").length}};
+    const reasons=diagnose(e,minWins),diagnosis=cause(e,reasons),parentTrial=accepted.find(x=>x.id===node.parent),prior=parentTrial?.record.diagnosis,repairOutcome=prior?.flag?{...transition(parentTrial.evaluation,e,parentTrial.record.qualityReasons,reasons,minWins,prior),action:node.action}:null;if(repairOutcome){if(!repairOutcome.improved){const k=prior.kind+"|"+node.action.replace(/^meta:/,"");failedRepairs.set(k,(failedRepairs.get(k)??0)+1);}console.log("LAB_CAUSE_RESULT "+JSON.stringify(repairOutcome));}const record={diagnosis,repairOutcome,components:node.components??null,id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e),reusedEvaluation:!!e.reusedEvaluation,freshAttempts:fresh,diagnostic:{idleRemaining:e.idle.remainingEnemies??[],bestDamageWindows:e.best.damageWindows??[],lostRoutes:e.runs.filter(r=>r.policy!=="idle"&&r.result!=="won").length}};
     records.push(record);onAttempt(record);memory?.learn({node,record,evaluation:e,parent:records.find(r=>r.id===node.parent)});accepted.push({...node,evaluation:e,id,record});
     accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
     if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:fresh,reused,visited:iteration,stop:"QUALITY_GATES_MET"};
@@ -269,11 +295,17 @@ function adaptiveFactory(){
       console.log("LAB_CAUSE_REPAIR "+JSON.stringify({parent:target.id,cause:why.kind,action:candidate.action,source:why.source,window:why.window}));break;
      }
     }
+    // Compare two proven partial repairs against the identical parent. A
+    // combined candidate must itself pass the full unchanged evaluation.
+    if(parentTrial&&prior?.kind.startsWith("MEASURED_")&&repairOutcome?.improved&&!node.components&&(combinedParents.get(parentTrial.id)??0)<2){
+     const sibling=accepted.filter(x=>x.id!==id&&x.parent===parentTrial.id&&x.record.repairOutcome?.improved&&!x.components&&x.action!==node.action&&relevant(prior,x.action)).sort((x,y)=>objective(y.evaluation)-objective(x.evaluation)||x.id-y.id).find(x=>combineDisjoint(parentTrial.design,x.design,node.design));
+     if(sibling){const design=combineDisjoint(parentTrial.design,sibling.design,node.design),hash=identity(design);if(!seen.has(hash)){seen.add(hash);combinedParents.set(parentTrial.id,(combinedParents.get(parentTrial.id)??0)+1);const components=[sibling.action,node.action];queue.unshift({design,parent:parentTrial.id,components,action:"combine:"+components.join("+"),reason:"동일 기준에서 검증된 독립 개선안 조합",changes:[...sibling.changes,...node.changes]});console.log("LAB_CAUSE_COMBINE "+JSON.stringify({parent:parentTrial.id,components}));}}
+    }
    }catch(e){if(!counted)fresh++;const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,freshAttempts:fresh,error:String(e.message)};records.push(r);onAttempt(r);}
   }
   if(!accepted.length)throw Error("adaptive search: no valid candidate "+JSON.stringify(records));
   return {winner:accepted[0],history:records,errors,attempted:fresh,reused,visited:iteration,stop:"BUDGET_OR_SEARCH_EXHAUSTED"};
  }
- return {diagnose,propose,refine,cause,distance,measuredCause,relevant,pairedDamage};
+ return {diagnose,propose,refine,cause,distance,measuredCause,relevant,pairedDamage,transition,combineDisjoint};
 }
 module.exports=adaptiveFactory();
