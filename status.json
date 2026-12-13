@@ -5,61 +5,76 @@
   "runAttempt": 1,
   "commit": "1c936aa8f81b57332519bde3a01beed9919994d8",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T10:08:44.890Z",
+  "updatedAt": "2026-12-13T10:08:55.171Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
-      "attempt": 0,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
+      "state": "done",
       "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
       "browser": false,
       "last": {
         "reason": "기존 실측 대조군",
         "action": "control",
-        "qualityReasons": [
-          "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
+        "qualityReasons": [],
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "state": "done",
+      "attempt": 2,
+      "budget": 36,
+      "winCount": 2,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 2,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 5,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "최고 잔여 체력 과다 / 압박 조정",
+        "action": "scale:large",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
       "state": "running",
-      "attempt": 1,
+      "attempt": 8,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
+        "reason": "이동 공략 실패 / 주요 위협 완화",
+        "action": "scale:large",
         "qualityReasons": [
           "NO_CLEAR"
         ],
@@ -69,12 +84,20 @@
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "pending",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 1,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "기존 실측 대조군",
+        "action": "control",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     }
   ]
 }
