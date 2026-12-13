@@ -4,7 +4,7 @@ let researchCat=null,researchHost=null,researchBaseline=null,researchGeneration=
 function researchChanged(){researchGeneration++;researchBaseline=null;if(researchHost?.isConnected){researchHost.querySelector("[data-research-output]")?.replaceChildren(txt("p","초안 변경 — 새로 측정하세요.","note"));}}
 async function renderResearch(host){
  researchHost=host;++researchGeneration;const generation=++researchRenderGeneration;
- host.replaceChildren(txt("p","V3.01 · 실험 전용 / 기존 인증과 게임 데이터 변경 없음","note"));
+ host.replaceChildren(txt("p","V3.02 · 실험 전용 / 기존 인증과 게임 데이터 변경 없음","note"));
  const main=txt("div");host.append(main);
  try{researchCat??=await api("researchcatalog");if(generation!==researchRenderGeneration||!host.isConnected||tab!=="research")return;
  const sections=txt("div","","buttons"),description=txt("p","","note"),controls=txt("div"),output=txt("div");output.dataset.researchOutput="1";
@@ -31,8 +31,10 @@ async function renderResearch(host){
   if(selectedDomain[3].length){add.onclick=()=>{if(patches.length>=12)return;const group=selectedDomain[3].find(k=>k==="environment"?draft.environment:draft[k]?.length);if(!group){msg("편집 가능한 개체 없음");return;}const key=Object.keys(researchCat.fields[group])[0],obj=group==="environment"?draft.environment:draft[group][0];patches.push({group,index:0,key,value:obj?.[key]??researchCat.fields[group][key][0]});drawPatches();};patchPanel.append(add,patchList);controls.append(patchPanel);}
   const run=txt("button","실제 엔진 측정"),ab=txt("button","A/B 비교"),growth=txt("button","최저 ↔ 실제 성장 비교"),probe=txt("button","독립 입력 6종 비교");
   const actions=txt("div","","buttons");actions.append(run,ab,growth,probe);controls.append(actions);
+  const expBox=txt("details"),expSummary=txt("summary","신규 전투 규칙 실험 (정식 인증 불가)"),expSelect=options(Object.keys(researchCat.experimentalPresets).map(k=>[k,k])),expText=txt("textarea",""),expRun=txt("button","신규 규칙 A/B 실행");
+  expText.rows=10;expText.value=JSON.stringify(researchCat.experimentalPresets[expSelect.value],null,2);expSelect.onchange=()=>expText.value=JSON.stringify(researchCat.experimentalPresets[expSelect.value],null,2);expBox.append(expSummary,txt("p","같은 게임 엔진으로 시험하되 신규 규칙은 연구 전용입니다. 복합 설정은 JSON에서 개별 수치를 변경하세요. 초안·배포에 반영되지 않습니다.","warn"),expSelect,expText,expRun);controls.append(expBox);expRun.onclick=()=>execute("experimental");
   const execute=(kind)=>task(async()=>{const snapshot=JSON.stringify(draft),token=researchGeneration;
-   const options={mode:modes.value,policy:policy.value};if(kind==="ab"){if(!patches.length)throw Error("비교 변수를 추가하세요");options.patches=JSON.parse(JSON.stringify(patches));}if(kind==="growth")options.compareMode=options.mode==="primary"?"minimum":"primary";
+   const options={mode:modes.value,policy:policy.value};if(kind==="ab"){if(!patches.length)throw Error("비교 변수를 추가하세요");options.patches=JSON.parse(JSON.stringify(patches));}if(kind==="growth")options.compareMode=options.mode==="primary"?"minimum":"primary";if(kind==="experimental")options.experimental=JSON.parse(expText.value);
    output.replaceChildren(txt("p","실제 엔진 재생 중…"));
    const r=await api("researchaudit",{draft:JSON.parse(snapshot),options});
    if(token!==researchGeneration||snapshot!==JSON.stringify(draft))return;
@@ -54,14 +56,14 @@ function showResearchReport(out,r,snapshot,options){
  const rows=[["결과",r.baseline.result,r.variant?.result],["HP",r.baseline.hp,r.variant?.hp],["처치",r.baseline.kills,r.variant?.kills],["첫 처치(초)",r.baseline.firstKill,r.variant?.firstKill],["첫 대형(초)",r.baseline.firstLarge,r.variant?.firstLarge],["첫 포탑 파괴(초)",r.baseline.firstTurret,r.variant?.firstTurret],["최대 동시 적",r.baseline.peakAlive,r.variant?.peakAlive],["1초 최고 처치",r.baseline.peakKillsPerSecond,r.variant?.peakKillsPerSecond],["최대 적탄",r.baseline.peakBullets,r.variant?.peakBullets],["최장 무위협 공백(초)",r.baseline.longestQuiet,r.variant?.longestQuiet],["대형+잡몹(초)",r.baseline.mixedSeconds,r.variant?.mixedSeconds],["대형 단독(초)",r.baseline.soloSeconds,r.variant?.soloSeconds],["대형전 최소 오브제",r.baseline.coverMin,r.variant?.coverMin],["관측 적 HP 유입",r.baseline.observedSpawnHp,r.variant?.observedSpawnHp],["이동 거리",r.baseline.travel,r.variant?.travel]];
  const table=(head,data)=>{const t=txt("table"),tr=txt("tr");head.forEach(x=>tr.append(txt("th",x)));t.append(tr);for(const row of data){const tr=txt("tr");row.forEach(x=>tr.append(txt("td",x??"—")));t.append(tr);}return t;};
  out.append(table(r.variant?["측정","A","B"]:["측정","A"],rows.map(x=>r.variant?x:x.slice(0,2))));
- const selected=options.compareMode?["A","B (성장)"]:r.variant?["A","B"]:["A"];
+ if(r.experimentalOnly)out.append(txt("p","B는 신규 규칙 연구 전용이며 현재 게임의 정식 지원·인증 대상이 아닙니다.","warn"));const selected=options.compareMode?["A","B (성장)"]:r.variant?["A","B"]:["A"];
  for(const [i,key] of selected.entries()){const q=i?r.variant:r.baseline;const detail=txt("details"),summary=txt("summary",key+" · 시간별 전투 / 공격원 / 피격 위치");detail.append(summary);
  detail.append(table(["초","등장","처치","생존 평균","적탄 최고","HP 유입","피해","남은 예약"],q.rows.map(x=>[(x.endTick/60).toFixed(1),x.spawned,x.kills,x.meanAlive,x.peakBullets,x.hpIn,x.hpLoss,x.pending])));
- detail.append(txt("h4","공격원별 기록"),table(["공격원","종류","예고","발사","피격"],q.sources.map(x=>[x.id,x.kind,x.warnings,x.launches,x.hits])));
+ if(q.experimentEvents?.length)detail.append(txt("h4","신규 규칙 이벤트"),table(["틱","종류","내용"],q.experimentEvents.slice(0,100).map(e=>[e.tick,e.type,JSON.stringify(e)])));detail.append(txt("h4","공격원별 기록"),table(["공격원","종류","예고","발사","피격"],q.sources.map(x=>[x.id,x.kind,x.warnings,x.launches,x.hits])));
  detail.append(txt("h4","피해 위치 (32px 셀 · 관측 노출 보정)"));const grid=txt("table");const cells=new Map(q.cells.map(x=>[x.key,x]));for(let y=0;y<22;y++){const row=txt("tr");for(let x=0;x<13;x++){const c=cells.get(x+","+y),td=txt("td",c?.netDamage?String(Math.round(c.netDamage)):"·");td.title=c?("노출 "+c.ticks+"틱 / HP 감소 "+c.netDamage):"미방문";if(c?.netDamage)td.style.background="#8a4037";else if(c)td.style.background="#324b42";row.append(td);}grid.append(row);}detail.append(grid);out.append(detail);
  }
  const actions=txt("div","","buttons"),save=txt("button","측정 JSON 저장");save.onclick=()=>researchDownload({...r,draft:JSON.parse(snapshot),options});actions.append(save);
- if(options.policy!=="idle"){for(const v of r.variant&&!r.variantDraft?["A","B"]:["A"]){const b=txt("button",v+" 실제 리플레이");b.onclick=()=>task(async()=>{if(JSON.stringify(draft)!==snapshot)throw Error("초안이 변경됨");const d=v==="B"&&r.variantDraft?r.variantDraft:JSON.parse(snapshot);const mode=v==="B"&&r.compareMode?r.compareMode:r.mode;replay=await api("replay",{draft:d,route:r.route,mode});$("mode").value="replay";$("time").max=replay.frames.at(-1).t/60;$("time").value=0;playing=true;paint();});actions.append(b);}}
+ if(options.policy!=="idle"){for(const v of r.variant&&!r.variantDraft&&!r.experimentalOnly?["A","B"]:["A"]){const b=txt("button",v+" 실제 리플레이");b.onclick=()=>task(async()=>{if(JSON.stringify(draft)!==snapshot)throw Error("초안이 변경됨");const d=v==="B"&&r.variantDraft?r.variantDraft:JSON.parse(snapshot);const mode=v==="B"&&r.compareMode?r.compareMode:r.mode;replay=await api("replay",{draft:d,route:r.route,mode});$("mode").value="replay";$("time").max=replay.frames.at(-1).t/60;$("time").value=0;playing=true;paint();});actions.append(b);}}
  if(r.variantDraft){const apply=txt("button","B를 현재 초안에 적용 (재검증 필요)");apply.onclick=()=>task(async()=>{if(JSON.stringify(draft)!==snapshot)throw Error("초안이 변경됨");await api("compile",{draft:r.variantDraft});setDraft(r.variantDraft);msg("B 초안 적용 · 기존 인증 무효 / 게임 미반영");});actions.append(apply);}
  out.append(actions);
 }
