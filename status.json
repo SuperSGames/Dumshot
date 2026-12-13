@@ -1,13 +1,13 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:12:48.798Z",
+  "updatedAt": "2026-12-13T14:13:23.528Z",
   "phase": "RECHECK",
   "cohort": 57,
-  "steps": 6830,
+  "steps": 6835,
   "workers": 2,
   "active": [
-    "1-3",
-    "1-15"
+    "1-15",
+    "1-3"
   ],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
@@ -62,16 +62,16 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 4,
+        "revision": 5,
         "last": {
-          "kind": "pressure-window",
-          "revision": 4,
+          "kind": "rebuild-policy",
+          "revision": 5,
           "flags": [
-            "IDLE_CLEAR"
+            "IDLE_SURVIVED"
           ],
           "passed": false,
-          "reward": 0.17600000000000024,
-          "at": "2026-12-13T14:12:46.808Z"
+          "reward": 0.03960999999999899,
+          "at": "2026-12-13T14:13:23.494Z"
         },
         "stats": {
           "replay-original": {
@@ -89,6 +89,10 @@
           "pressure-window": {
             "count": 1,
             "reward": 0.17600000000000024
+          },
+          "rebuild-policy": {
+            "count": 1,
+            "reward": 0.03960999999999899
           }
         }
       },
@@ -338,16 +342,16 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 4,
+        "revision": 6,
         "last": {
-          "kind": "pressure-window",
-          "revision": 4,
+          "kind": "target-source",
+          "revision": 6,
           "flags": [
             "IDLE_CLEAR"
           ],
           "passed": false,
           "reward": 0,
-          "at": "2026-12-13T14:12:48.161Z"
+          "at": "2026-12-13T14:13:20.872Z"
         },
         "stats": {
           "replay-original": {
@@ -359,12 +363,16 @@
             "reward": 0.023100000000000592
           },
           "target-source": {
-            "count": 1,
+            "count": 2,
             "reward": 0
           },
           "pressure-window": {
             "count": 1,
             "reward": 0
+          },
+          "rebuild-policy": {
+            "count": 1,
+            "reward": -0.04125
           }
         }
       },
@@ -454,17 +462,17 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 3,
+        "revision": 5,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 3,
+          "revision": 5,
           "flags": [
             "ALL_KILLS_PLAYTEST_FAILED",
             "PLAYTEST_HP_MARGIN"
           ],
           "passed": false,
           "reward": -1,
-          "at": "2026-12-13T14:12:48.769Z"
+          "at": "2026-12-13T14:13:09.697Z"
         },
         "stats": {
           "replay-original": {
@@ -472,12 +480,12 @@
             "reward": 0
           },
           "dodge-window": {
-            "count": 1,
+            "count": 2,
             "reward": 0
           },
           "rebuild-policy": {
-            "count": 1,
-            "reward": -1
+            "count": 2,
+            "reward": -2
           }
         }
       },
