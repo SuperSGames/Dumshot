@@ -5,13 +5,13 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs', 'tools/stage-lab/regional-growth.cjs']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs', 'tools/stage-lab/regional-growth.cjs', 'tools/verify-stages.cjs']
 permissions:
   contents: write
   actions: write
 concurrency:
   group: dumshot-stage-lab-region-1
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  cancel-in-progress: false
 jobs:
   region-1:
     if: github.ref == 'refs/heads/main'

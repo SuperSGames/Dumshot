@@ -493,7 +493,11 @@ function regionalGrowth(extraDrafts=[]){
 function weaponRouteProbe(d,state,limit=4){const b=compile(d);return require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,b.definition,state,{limit});}
 function candidateGrowth(drafts){return require("./regional-growth.cjs").factory(C,economy,compile,idleDeathTest,combatRhythm,()=>drafts);}
 function regionalGrowthAudit(d){readRequiredRules();const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return regionalGrowth().audit(d,b.definition);}
+const basicMemo=new Map();
 function basicGate(d,built=compile(d),primary=proven(d)){
+ const key=JSON.stringify([d,built,primary]);if(basicMemo.has(key))return copy(basicMemo.get(key));const v=basicGateUncached(d,built,primary);basicMemo.set(key,copy(v));if(basicMemo.size>64)basicMemo.delete(basicMemo.keys().next().value);return v;
+}
+function basicGateUncached(d,built,primary){
  readRequiredRules();fail(!built.unsupported.length,"unsupported combat");
  const minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");
  const same=JSON.stringify(primary.build)===JSON.stringify(minimum.build);
@@ -588,7 +592,7 @@ function screenCandidateUncached(d,others=[]){
  if(!terrain.passed||!density.passed)return {passed:false,flags:[...terrain.flags,...density.flags],terrain,density};
  const primary=proven(d),basic=basicGate(d,b,primary);if(!basic.passed)return {passed:false,flags:basic.flags,basic};
  const similar=similarities(d,others).filter(q=>q.score>=.85);if(similar.length)return {passed:false,flags:["DUPLICATE"],similar};
- const v=verifyStage(C,d.id,b.definition,primary.state),simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-")),rate=simple.filter(x=>x.won).length/simple.length;
+ const v=verifyStage(C,d.id,b.definition,primary.state,{fastReject:true});if(v.partial)return {passed:false,flags:v.warnings,basic,terrain,density,baseline:{passed:false,candidates:v.candidateCount,fingerprint:v.fingerprint,warnings:v.warnings,partial:true}};const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-")),rate=simple.filter(x=>x.won).length/simple.length;
  const flags=[...(!v.passed?v.warnings.length?v.warnings:["PREAUTHORED_ANSWER_FAILED"]:[]),...(rate>d.criteria.maxSimpleWinRate?["SIMPLE_ROUTE_WIN_RATE"]:[])];
  return {passed:!flags.length,flags,basic,terrain,density,simpleWinRate:rate,baseline:{passed:v.passed,successful:v.successfulCandidates,candidates:v.candidateCount,fingerprint:v.fingerprint,seedAudit:v.seedAudit,robustness:v.robustness,warnings:v.warnings}};
 }
