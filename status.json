@@ -4,60 +4,115 @@
   "runNumber": 74,
   "runAttempt": 1,
   "commit": "45c878c6d3e3c96416c6f003e3d2297e2d514fcb",
-  "phase": "analysis",
-  "updatedAt": "2026-12-13T10:29:17.312Z",
-  "sampleQualityReady": null,
+  "phase": "browser-pending",
+  "updatedAt": "2026-12-13T10:29:31.053Z",
+  "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 76.44,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 81.98,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 5,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 93.28,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 56.05,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 1,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 149.51,
+      "maxHp": 200,
+      "idle": "lost"
     }
   ]
 }
