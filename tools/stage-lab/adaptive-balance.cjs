@@ -49,6 +49,9 @@ function adaptiveFactory(){
   function scale(reason,groups,factor,all=false){push(reason,"scale:"+groups.join("+"),(d,changes)=>{const opts=knobs(d).filter(k=>groups.includes(k.group));for(const k of (all?opts:opts.slice(0,1))){const prev=k.get(),f=k.group==="barrageInverse"?1/factor:k.group==="blast"?1/factor:factor;let v=clamp(prev*f,k.low,k.high);v=k.integer?Math.round(v):round(v);if(v===round(prev))continue;k.set(v);changes.push({field:k.name,from:round(prev),to:v});}});}
   if(hard){
    const factor=!q.winCount&&killRatio<.55?.62:.84;
+   // First change overlapping threat timing rather than repeatedly shrinking the same damage.
+   if(b.barrage&&parent.design.draft.turrets.length>1)push("교차 위협 과밀 / 포탑 가동 시간을 분산","stagger-turrets",(d,c)=>{const ts=d.draft.turrets;for(let i=1;i<ts.length;i++){const t=ts[i],old=t.startTick??1,end=t.endTick??d.draft.duration*60,v=Math.min(end-120,old+90*i);if(v>old){t.startTick=v;c.push({field:"turret."+i+".startTick",from:old,to:v});}}});
+   if(b.formation&&idle)push("편대 고정 위치 정체 / 플레이어 추적 하강과 복귀 주기 조정","formation-pursuit",(d,c)=>{const f=d.timeline.profiles.formation;for(const [k,v] of Object.entries({diveTarget:"player",maxDiveY:Math.min(570,Math.max(500,f.maxDiveY??430)),cycles:Math.max(1,(f.cycles??2)-1),legTimeoutTicks:Math.max(180,(f.legTimeoutTicks??420)-60)})){if(f[k]!==v){c.push({field:"formation."+k,from:f[k],to:v});f[k]=v;}}});
    // Reduce dominant threats without removing the encounter's defining pattern.
    scale("복수 위협 동시 완화",["chase","turret","turretHP","barrage","barrageInverse","formation","large"],factor===.62?.76:.9,true);
    for(const g of [...new Set([...prefer,"turretHP"])])scale("이동 공략 실패 / 주요 위협 완화",[g],factor);
@@ -67,7 +70,7 @@ function adaptiveFactory(){
   if(easy){for(const g of ["chase","turret","large","formation","barrage"])scale("최고 잔여 체력 과다 / 압박 조정",[g],1.12);}
   if(!out.length||reasons.includes("SIMILAR"))push("동일 조건의 전투 흐름 차별화","rhythm",(d,c)=>{const ws=d.draft.waves.filter(x=>!x.screenPattern&&Array.isArray(x.entries)&&x.entries.length);const w=ws[iteration%Math.max(1,ws.length)];if(!w)return;const delta=(iteration%2?1:-1)*18;const before=w.entries.map(e=>e[0]);if(w.entries.some(e=>e[0]+delta<1||e[0]+delta>d.draft.duration*60))return;w.entries=w.entries.map(([t,x,y])=>[t+delta,x,y]);w.tick=w.entries[0][0];c.push({field:"wave.timing",from:before,to:w.entries.map(e=>e[0])});});
   // A stalled idle route needs a spatial/behavioral fix before further damage reductions.
-  if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["aim-formation","large-motion"].includes(a.action))-Number(!["aim-formation","large-motion"].includes(b.action)));
+  if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["formation-pursuit","aim-formation","large-motion"].includes(a.action))-Number(!["formation-pursuit","aim-formation","large-motion"].includes(b.action)));
   return out;
  }
  function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{}}){
