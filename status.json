@@ -5,15 +5,33 @@
   "runAttempt": 1,
   "commit": "bcb614dfcefafe510eff46e2efa13c754c8c0495",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:28:32.958Z",
+  "updatedAt": "2026-12-13T11:28:42.959Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
+      "state": "done",
+      "attempt": 2,
+      "budget": 36,
+      "winCount": 2,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "직전 실패 원인 직접 수정: MEASURED_large-projectile / 실제 통로 정체 crate / 해당 장애물 위치 개선",
+        "action": "fix-obstacle-stall",
+        "qualityReasons": [],
+        "error": null
+      },
+      "best": "won",
+      "reused": false
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
       "state": "running",
-      "attempt": 1,
+      "attempt": 3,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -22,25 +40,10 @@
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
         "qualityReasons": [
-          "FRAGILE_CLEAR"
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
         ],
         "error": null
-      }
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
-      "attempt": 2,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_formation-projectile / 실제 통로 정체 crate / 해당 장애물 위치 개선",
-        "action": "fix-obstacle-stall",
-        "qualityReasons": [],
-        "error": "invalid dispersed spawn entries"
       }
     },
     {
@@ -83,20 +86,20 @@
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "running",
-      "attempt": 2,
+      "state": "done",
+      "attempt": 6,
       "budget": 16,
-      "winCount": 0,
+      "winCount": 1,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: SIGNATURE / 보스 페이즈 관측 부족 / 체력 기준과 시간 기준을 함께 사용",
-        "action": "boss-phase-coverage",
-        "qualityReasons": [
-          "NO_CLEAR"
-        ],
+        "reason": "독립 배치 탐색 예약",
+        "action": "alternate",
+        "qualityReasons": [],
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false
     }
   ]
 }
