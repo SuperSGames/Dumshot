@@ -55,13 +55,13 @@
       [
         76,
         "walker",
-        35,
+        133,
         680
       ],
       [
         88,
         "walker",
-        79,
+        182,
         680
       ],
       [
@@ -116,7 +116,7 @@
         263,
         "walker",
         -16,
-        70
+        135
       ],
       [
         271,
@@ -194,24 +194,24 @@
         476,
         "runner",
         430,
-        525
+        330
       ],
       [
         483,
         "runner",
-        185,
+        231,
         -16
       ],
       [
         488,
         "runner",
         430,
-        569
+        395
       ],
       [
         495,
         "runner",
-        141,
+        280,
         -16
       ],
       [
@@ -247,7 +247,7 @@
       [
         636,
         "walker",
-        329,
+        231,
         680
       ],
       [
@@ -265,7 +265,7 @@
       [
         663,
         "walker",
-        235,
+        182,
         680
       ],
       [
@@ -277,7 +277,7 @@
       [
         675,
         "walker",
-        191,
+        133,
         680
       ],
       [
@@ -289,7 +289,7 @@
       [
         693,
         "walker",
-        185,
+        280,
         680
       ],
       [
@@ -349,8 +349,8 @@
       [
         861,
         "walker",
-        430,
-        70
+        280,
+        -16
       ],
       [
         861,
@@ -368,7 +368,7 @@
         873,
         "walker",
         430,
-        114
+        330
       ],
       [
         880,
@@ -379,7 +379,7 @@
       [
         892,
         "walker",
-        179,
+        84,
         -16
       ],
       [
@@ -446,7 +446,7 @@
         1059,
         "walker",
         430,
-        265
+        460
       ],
       [
         1070,
@@ -458,7 +458,7 @@
         1071,
         "walker",
         430,
-        309
+        525
       ],
       [
         1090,
@@ -547,8 +547,8 @@
       [
         1243,
         "runner",
-        430,
-        70
+        378,
+        -16
       ],
       [
         1256,
@@ -595,7 +595,7 @@
       [
         1430,
         "walker",
-        380,
+        329,
         -16
       ],
       [
@@ -625,13 +625,13 @@
       [
         1470,
         "walker",
-        -16,
-        70
+        35,
+        -16
       ],
       [
         1480,
         "walker",
-        335,
+        378,
         -16
       ],
       [
@@ -685,7 +685,7 @@
       [
         1654,
         "walker",
-        35,
+        84,
         -16
       ],
       [
@@ -1135,9 +1135,9 @@
       "passed": true,
       "result": "lost",
       "hp": 0,
-      "kills": 115,
+      "kills": 112,
       "escaped": 0,
-      "seconds": 59.63333333333333,
+      "seconds": 49.75,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1148,9 +1148,9 @@
       "passed": true,
       "result": "lost",
       "hp": 0,
-      "kills": 115,
+      "kills": 112,
       "escaped": 0,
-      "seconds": 59.63333333333333,
+      "seconds": 49.75,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1163,7 +1163,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 60.95,
+      "seconds": 72.1,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1176,7 +1176,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 60.95,
+      "seconds": 72.1,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1189,7 +1189,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 63.083333333333336,
+      "seconds": 68.45,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1202,7 +1202,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 63.083333333333336,
+      "seconds": 68.45,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1215,7 +1215,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 60.95,
+      "seconds": 72.1,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1228,7 +1228,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 60.95,
+      "seconds": 72.1,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1241,7 +1241,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 63.083333333333336,
+      "seconds": 66.76666666666667,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1254,7 +1254,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 63.083333333333336,
+      "seconds": 66.76666666666667,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1265,131 +1265,129 @@
     "result": "won",
     "kills": 117,
     "escaped": 0,
-    "hp": 189.4275,
+    "hp": 192,
     "maxHp": 200,
-    "minHp": 189.4275,
-    "minHpPercent": 94.71375,
+    "minHp": 192,
+    "minHpPercent": 96,
     "earned": 119,
-    "damage": 10.572499999999991,
+    "damage": 8,
     "movement": 4680.30476406903,
     "overlaps": 0,
-    "ticks": 2411,
+    "ticks": 2360,
     "threats": {
       "launched": 18,
       "hit": 0,
       "blocked": 2,
-      "expired": 7,
+      "expired": 5,
       "offscreen": 9,
       "minClearance": 8.149651677623012
     }
   },
   "rhythm": {
-    "passed": false,
-    "flags": [
-      "INTRO_RHYTHM_FAILED"
-    ],
+    "passed": true,
+    "flags": [],
     "stuck": null,
     "result": "won",
     "kills": 117,
-    "hp": 189.4275,
-    "minHp": 189.4275,
-    "seconds": 40.18333333333333,
-    "earlyMeanEnemies": 18.6,
+    "hp": 192,
+    "minHp": 192,
+    "seconds": 39.333333333333336,
+    "earlyMeanEnemies": 17.156598240469208,
     "lateMeanEnemies": 0,
     "peakBullets": 5,
-    "peakEnemies": 33,
+    "peakEnemies": 31,
     "launchesBefore": 14,
     "launchesAfter": 4,
     "longestQuietSeconds": 0.45,
     "crowd": {
-      "samples": 144,
-      "overlapSamples": 3,
-      "chainSamples": 10,
-      "peakOverlap": 0.3,
+      "samples": 141,
+      "overlapSamples": 0,
+      "chainSamples": 13,
+      "peakOverlap": 0.2222222222222222,
       "peakChain": 6,
-      "maxOverlapSeconds": 0.75,
-      "maxChainSeconds": 0.75,
+      "maxOverlapSeconds": 0,
+      "maxChainSeconds": 1.25,
       "failures": [
         {
-          "tick": 300,
-          "n": 10,
-          "overlap": 3,
-          "overlapRatio": 0.3,
-          "chain": 0
+          "tick": 615,
+          "n": 14,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
         },
         {
-          "tick": 315,
-          "n": 11,
-          "overlap": 3,
-          "overlapRatio": 0.2727272727272727,
-          "chain": 0
+          "tick": 930,
+          "n": 22,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
         },
         {
-          "tick": 330,
-          "n": 11,
-          "overlap": 3,
-          "overlapRatio": 0.2727272727272727,
-          "chain": 0
+          "tick": 945,
+          "n": 23,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
         },
         {
-          "tick": 555,
+          "tick": 960,
+          "n": 22,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 990,
+          "n": 20,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 1005,
+          "n": 19,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 1020,
+          "n": 19,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 1035,
           "n": 17,
           "overlap": 0,
           "overlapRatio": 0,
           "chain": 5
         },
         {
-          "tick": 570,
-          "n": 16,
+          "tick": 1050,
+          "n": 17,
           "overlap": 0,
           "overlapRatio": 0,
           "chain": 5
         },
         {
-          "tick": 585,
-          "n": 16,
-          "overlap": 0,
-          "overlapRatio": 0,
-          "chain": 5
-        },
-        {
-          "tick": 735,
-          "n": 21,
-          "overlap": 0,
-          "overlapRatio": 0,
-          "chain": 5
-        },
-        {
-          "tick": 750,
-          "n": 21,
-          "overlap": 2,
-          "overlapRatio": 0.09523809523809523,
-          "chain": 5
-        },
-        {
-          "tick": 1365,
-          "n": 23,
-          "overlap": 0,
-          "overlapRatio": 0,
-          "chain": 6
-        },
-        {
-          "tick": 1380,
-          "n": 23,
-          "overlap": 0,
-          "overlapRatio": 0,
-          "chain": 6
-        },
-        {
-          "tick": 1395,
-          "n": 23,
-          "overlap": 0,
-          "overlapRatio": 0,
-          "chain": 6
-        },
-        {
-          "tick": 1425,
+          "tick": 1350,
           "n": 22,
+          "overlap": 2,
+          "overlapRatio": 0.09090909090909091,
+          "chain": 6
+        },
+        {
+          "tick": 1470,
+          "n": 22,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 1485,
+          "n": 23,
           "overlap": 0,
           "overlapRatio": 0,
           "chain": 5
@@ -1397,11 +1395,11 @@
       ]
     },
     "composition": {
-      "largeSamples": 93,
-      "mixedFraction": 0.9354838709677419,
-      "coverFraction": 0.06451612903225806,
-      "rangedShare": 0.07045735475896168,
-      "dualFraction": 0.8679245283018868,
+      "largeSamples": 90,
+      "mixedFraction": 0.9222222222222223,
+      "coverFraction": 0.06666666666666667,
+      "rangedShare": 0.08433734939759036,
+      "dualFraction": 0.8589743589743589,
       "pressureRange": 10,
       "pressureRows": [
         {
@@ -1424,61 +1422,61 @@
         },
         {
           "tick": 480,
-          "pressure": 3.899999999999999,
-          "directions": 2.375,
+          "pressure": 4.35,
+          "directions": 2.125,
           "mixed": 1
         },
         {
           "tick": 600,
-          "pressure": 1.25,
-          "directions": 0.5,
+          "pressure": 2.5999999999999996,
+          "directions": 1,
           "mixed": 1
         },
         {
           "tick": 720,
-          "pressure": 3.3499999999999996,
+          "pressure": 3.499999999999999,
           "directions": 1.375,
           "mixed": 1
         },
         {
           "tick": 840,
-          "pressure": 7.1,
-          "directions": 3,
+          "pressure": 5.699999999999999,
+          "directions": 2.75,
           "mixed": 1
         },
         {
           "tick": 960,
-          "pressure": 8.95,
-          "directions": 3,
+          "pressure": 8.1,
+          "directions": 3.375,
           "mixed": 0.875
         },
         {
           "tick": 1080,
-          "pressure": 10,
-          "directions": 3.125,
+          "pressure": 9.475,
+          "directions": 3.625,
           "mixed": 1
         },
         {
           "tick": 1200,
-          "pressure": 7.9750000000000005,
-          "directions": 1.625,
+          "pressure": 6.475,
+          "directions": 1.375,
           "mixed": 1
         },
         {
           "tick": 1320,
-          "pressure": 9.875,
-          "directions": 2.5,
+          "pressure": 9.725,
+          "directions": 2.25,
           "mixed": 1
         },
         {
           "tick": 1440,
           "pressure": 10,
-          "directions": 2,
+          "directions": 1.625,
           "mixed": 1
         },
         {
           "tick": 1560,
-          "pressure": 8.575,
+          "pressure": 8.875,
           "directions": 2,
           "mixed": 1
         },
@@ -1490,41 +1488,69 @@
         },
         {
           "tick": 1800,
-          "pressure": 4.15,
-          "directions": 1.25,
+          "pressure": 3.85,
+          "directions": 1.125,
           "mixed": 1
         },
         {
           "tick": 1920,
-          "pressure": 4.15,
-          "directions": 1,
+          "pressure": 1.75,
+          "directions": 0.625,
           "mixed": 1
         },
         {
           "tick": 2040,
-          "pressure": 6.55,
-          "directions": 1.25,
+          "pressure": 4.3,
+          "directions": 0.875,
           "mixed": 1
         },
         {
           "tick": 2160,
-          "pressure": 7.824999999999999,
+          "pressure": 5.05,
           "directions": 1,
           "mixed": 1
         },
         {
           "tick": 2280,
-          "pressure": 3.1500000000000004,
-          "directions": 0.375,
-          "mixed": 1
+          "pressure": 1.9500000000000004,
+          "directions": 0.25,
+          "mixed": 0.75
         },
         {
-          "tick": 2400,
-          "pressure": 1.6,
+          "tick": 2360,
+          "pressure": 1.8,
           "directions": 0,
-          "mixed": 0.25
+          "mixed": 0
         }
       ]
+    }
+  },
+  "density": {
+    "passed": true,
+    "flags": [],
+    "enemies": 117,
+    "objects": 14,
+    "minimumEnemies": 75,
+    "minimumObjects": 13,
+    "meanVisibleObjects": 5.180327868852459,
+    "lowObjectFraction": 0,
+    "maxSpawnGap": 2.1,
+    "arenaObjects": 4,
+    "arenaRatio": 0.09741176470588235,
+    "stopTick": 1800,
+    "entry": {
+      "passed": true,
+      "flags": [],
+      "repeated": 0,
+      "examples": [],
+      "sides": [
+        "right",
+        "rear",
+        "front",
+        "left"
+      ],
+      "singleSideWindows": 0,
+      "windows": 15
     }
   }
 }
