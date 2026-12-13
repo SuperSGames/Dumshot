@@ -1,16 +1,16 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:20:13.546Z",
+  "updatedAt": "2026-12-13T12:23:09.427Z",
   "phase": "BUILD",
   "cohort": 31,
-  "steps": 6429,
+  "steps": 6431,
   "workers": 5,
   "active": [
     "1-8",
     "1-13",
     "1-20",
     "1-14",
-    "1-18"
+    "1-5"
   ],
   "counts": {
     "total": 24,
@@ -111,7 +111,7 @@
     },
     {
       "id": "1-7",
-      "attempts": 110,
+      "attempts": 111,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -198,7 +198,7 @@
     },
     {
       "id": "1-18",
-      "attempts": 72,
+      "attempts": 73,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -206,7 +206,7 @@
       "flags": [
         "PLAYTEST_HP_MARGIN"
       ],
-      "repair": "RECOVER_DODGE_WINDOW_RESEED"
+      "repair": "RECOVER_DODGE_WINDOW"
     },
     {
       "id": "1-22",
