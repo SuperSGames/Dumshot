@@ -40,7 +40,9 @@ function update(line){let m;
  else if(r&&e.type==="stage-done"){Object.assign(r,{state:"done",attempt:e.attempt,flags:e.flags,winCount:e.winCount,best:e.best,reused:!!e.reused});}
  }else if((m=line.match(/^STAGE_RESULT (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)Object.assign(r,{state:"done",flags:e.flags,winCount:e.winCount,best:e.best.result,attempt:r.reused?0:e.search.attempted,hp:e.best.hp,maxHp:e.best.maxHp,idle:e.idle.result});}
  else if((m=line.match(/^SAMPLE_QUALITY (.+)$/))){state.sampleQualityReady=JSON.parse(m[1]).ready;}
- else if((m=line.match(/^BROWSER_STAGE (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)r.browser=true;}
+ else if((m=line.match(/^BROWSER_STAGE (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r){r.browser=true;r.hp=e.hp;r.browserRepair=e.repair;}}
+ else if((m=line.match(/^BROWSER_DIAGNOSIS (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)r.browserDiagnosis=e;}
+ else if((m=line.match(/^BROWSER_FAILURE (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)r.browserError=e.error;}
  else return;
  dirty=true;persist();publish().catch(e=>console.error("Lab status publish:",e.message));
 }
@@ -51,7 +53,7 @@ async function run(){if(phase==="finish"){state.phase=out==="success"&&state.sam
  const lines=readline.createInterface({input:child.stdout});lines.on("line",line=>{console.log(line);try{update(line);}catch(e){console.error("Invalid progress line:",e.message);}});
  const timer=setInterval(()=>{dirty=true;publish().catch(e=>console.error("Lab status heartbeat:",e.message));},10000);
  let code;try{code=await new Promise((resolve,reject)=>{child.on("error",reject);child.on("close",resolve);});}finally{clearInterval(timer);}
- if(phase==="analysis")await syncLearning("push");
+ await syncLearning("push");
  if(code!==0){state.phase="error";state.error=script+" exit "+code;await publish(true);process.exitCode=1;return;}
  if(phase==="analysis")state.phase="browser-pending";else {state.browserComplete=state.stages.every(r=>r.browser);state.phase="finalizing";}
  await publish(true);

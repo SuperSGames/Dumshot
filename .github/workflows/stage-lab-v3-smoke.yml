@@ -32,6 +32,8 @@ on:
       - 'tools/stage-lab/test-representative-stages.cjs'
       - 'tools/stage-lab/publish-progress.cjs'
       - 'tools/stage-lab/test-representative-browser.cjs'
+      - 'tools/stage-lab/browser-repair.cjs'
+      - 'tools/stage-lab/self-improve.cjs'
       - 'index.html'
       - 'tools/stage-lab/app.js'
       - 'tools/stage-lab/index.html'
@@ -105,5 +107,11 @@ jobs:
           path: ${{ runner.temp }}/representative-review
       - run: npm install --prefix "$RUNNER_TEMP/lab-browser" --no-audit --no-fund playwright-core@1.51.1
       - run: NODE_PATH="$RUNNER_TEMP/lab-browser/node_modules" node tools/stage-lab/publish-progress.cjs browser "$RUNNER_TEMP/representative-review"
+      - if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-reviewed-stage-packs
+          path: ${{ runner.temp }}/representative-review/browser-reviewed
+          if-no-files-found: warn
       - if: always() && !cancelled()
         run: node tools/stage-lab/publish-progress.cjs finish "${{ job.status }}"

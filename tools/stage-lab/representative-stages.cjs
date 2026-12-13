@@ -118,4 +118,4 @@ function finalize(stages,onProgress=()=>{}){
 function build(onProgress=()=>{}){if(cache)return cache;const stages=[];for(const recipe of recipes)stages.push(buildStage(recipe,onProgress,stages));return cache=finalize(stages,onProgress);}
 function list(result=build()){const {stages,...rest}=result;return {...rest,stages:stages.map(({draft,timeline,pack,playbacks,...s})=>s)};}
 function get(key,result=build()){const s=result.stages.find(x=>x.key===key);if(!s)throw Error("unknown representative stage");return s;}
-module.exports={recipes,build,buildStage,finalize,list,get,learningRevision};
+module.exports={recipes,build,buildStage,finalize,list,get,learningRevision,evaluate,active};
