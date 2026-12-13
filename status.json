@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "bcb614dfcefafe510eff46e2efa13c754c8c0495",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:35:53.114Z",
+  "updatedAt": "2026-12-13T11:36:03.120Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,16 +31,17 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 34,
+      "attempt": 35,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_formation-projectile / 이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:large",
+        "reason": "이동 공략 실패 / 주요 위협 완화",
+        "action": "scale:formation",
         "qualityReasons": [
-          "FRAGILE_CLEAR"
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
         ],
         "error": null
       }
