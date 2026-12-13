@@ -22,6 +22,8 @@ on:
       - 'tools/stage-lab/test-game-bridge.cjs'
       - 'tools/stage-lab/test-game-bridge-browser.cjs'
       - 'tools/stage-lab/representative-stages.cjs'
+      - 'tools/stage-lab/adaptive-balance.cjs'
+      - 'tools/stage-lab/test-adaptive-balance.cjs'
       - 'tools/stage-lab/test-representative-stages.cjs'
       - 'tools/stage-lab/test-representative-browser.cjs'
       - 'index.html'
@@ -67,6 +69,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tools/stage-lab/test-adaptive-balance.cjs
       - run: node tools/stage-lab/test-representative-stages.cjs "$RUNNER_TEMP/representative-review"
       - uses: actions/upload-artifact@v4
         with:

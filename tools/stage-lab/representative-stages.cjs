@@ -2,7 +2,7 @@
 // Five independent design prototypes, all on the same sandbox node and starting equipment.
 // No region checkpoint, production index, certification or player progression is written.
 const L=require("./lab-core.cjs"),TL=require("./research-timeline.cjs"),FUN=require("./research-fun.cjs"),SD=require("./research-stage-diversity.cjs"),B=require("./game-bridge.cjs");
-const C=TL.engine(),R=require("./research-v3.cjs").factory(C);
+const C=TL.engine(),R=require("./research-v3.cjs").factory(C),Adaptive=require("./adaptive-balance.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x));
 const recipes=[
  {key:"horde",name:"포위망 돌파",intent:"느린 좀비와 빠른 좀비를 몰아 빈 방향으로 돌파; 근접 압박과 대량 처치",seed:71201,duration:34,pattern:"pincer",terrain:"dirt",difficulty:3,turrets:1,routeStyle:"three-lane",tuning:{density:1.4,waveIntensity:1.24,spacing:12,cover:3,fireTempo:1.35}},
@@ -79,7 +79,7 @@ function feature(key,r){if(key==="horde")return r.movementMetrics?.byType&&Objec
  if(key==="barrage")return {launched:r.barrageMetrics?.launched??0,cycles:r.barrageMetrics?.cycles??0};
  if(key==="boss")return {phases:Object.keys(r.bossMetrics?.transitions??{}),volleys:r.bossMetrics?.volleys??0,reinforcements:r.bossMetrics?.reinforcementQueued??0};}
 function active(key,f){return !!f&&(key==="horde"?f.steering>0:key==="formation"?f.dives>=3:key==="blast"?f.chains>0&&f.blastKills>=3:key==="barrage"?f.launched>=20:f.phases.length>=3&&f.volleys>=5);}
-function summarize(r,key){const m=r.funMetrics;return {policy:r.policy,result:r.result,ticks:r.ticks,hp:r.hp,maxHp:r.maxHp,kills:r.kills,scheduled:r.scheduled,escaped:r.escaped,firstKill:r.firstKill,peakKills:r.peakKillsPerSecond,peakBullets:r.peakBullets,pressureSeconds:Math.round(m.pressureTicks/6)/10,reliefs:m.reliefCount,emptySeconds:Math.round(m.emptyTicks/6)/10,longestQuiet:r.longestQuiet,feature:feature(key,r)};}
+function summarize(r,key){const m=r.funMetrics;return {policy:r.policy,result:r.result,ticks:r.ticks,hp:r.hp,maxHp:r.maxHp,kills:r.kills,scheduled:r.scheduled,escaped:r.escaped,firstKill:r.firstKill,peakKills:r.peakKillsPerSecond,peakBullets:r.peakBullets,pressureSeconds:Math.round(m.pressureTicks/6)/10,reliefs:m.reliefCount,emptySeconds:Math.round(m.emptyTicks/6)/10,longestQuiet:r.longestQuiet,feature:feature(key,r),hitSources:r.sources.reduce((a,x)=>(a[x.kind]=(a[x.kind]??0)+x.hits,a),{})};}
 function evaluate(recipe,design){
  const prep=L.playtestPrepare(design.draft,"minimum"),runs=[],raw=[];
  for(const policy of policies){const exp=TL.prepare(prep.definition,design.timeline),hook=FUN.hooks(exp.normalized.analysis,TL.hooks(exp));hook.captureFrames=false;const r=R.run(prep.id,exp.definition,prep.state,R.makeRoute(design.draft,policy),policy,hook);raw.push(r);runs.push(summarize(r,recipe.key));}
@@ -92,20 +92,21 @@ function evaluate(recipe,design){
 let cache=null;
 function build(){if(cache)return cache;const stages=[];
  const controls={horde:4,formation:9,blast:6,barrage:2,boss:0};
- for(const recipe of recipes){const history=[],candidates=[],base=controls[recipe.key];
-  // Parameter sweeps use the previously measured geometry first; no random layout churn.
-  const trials=recipe.key==="boss"?[[base,0]]:[[base,0],...[1,2,3,4,5,6,7,8].map(v=>[base,v]),...([1,3,5].filter(a=>a!==base).flatMap(a=>[[a,2],[a,4]]))];
-  for(const [attempt,variant] of trials){try{const q=design(recipe,attempt,variant),ev=evaluate(recipe,q);history.push({attempt,variant,best:ev.best.result,bestHp:ev.best.hp,idle:ev.idle.result,idleHp:ev.idle.hp,winCount:ev.winCount,easiest:ev.easiest,feature:active(recipe.key,ev.best.feature),qualified:ev.qualifies,score:ev.score});candidates.push({...q,...ev,attempt,variant});if(ev.qualifies&&ev.winCount>=2)break;}catch(e){history.push({attempt,variant,error:e.message});}}
-  if(!candidates.length)throw Error(recipe.key+" — "+JSON.stringify(history));candidates.sort((a,b)=>b.score-a.score||a.attempt-b.attempt||a.variant-b.variant);
-  const a=candidates[0],pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];
+ for(const recipe of recipes){const history=[],base=controls[recipe.key];
+  const compareProfile=SD.validate({}).profile;
+  const neighborCheck=(q,ev)=>{if(!stages.length)return 0;const def=TL.prepare(L.compile(q.draft).definition,q.timeline).definition,v={normal:SD.vector(def),mirror:SD.vector(def,true)};let warnings=0;for(const other of stages){const o=TL.prepare(L.compile(other.draft).definition,other.timeline).definition,ov={normal:SD.vector(o),mirror:SD.vector(o,true)};if(SD.structure(v,ov,compareProfile).score>=compareProfile.nearThreshold||SD.play(ev.playbacks,other.playbacks)?.score>=compareProfile.playThreshold)warnings++;}return warnings;};
+  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:q=>evaluate(recipe,q),featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget:recipe.key==="boss"?1:18,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}))});
+  history.push(...search.history);
+  const a={...search.winner.design,...search.winner.evaluation,attempt:search.winner.design.draft.attempt,variant:search.winner.id};
+  const pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];
   if(a.best.result!=="won")flags.push("NO_TESTED_CLEAR");if(!idleDead(a.idle))flags.push("IDLE_DEATH_NOT_PROVEN");if(!active(recipe.key,a.best.feature))flags.push("SIGNATURE_FEATURE_INSUFFICIENT");
   if(a.best.result==="won"&&a.best.hp/a.best.maxHp<.25)flags.push("LOW_HP_ON_SELECTED_ROUTE");
   if(a.easiest!==null&&a.easiest>.85)flags.push("LOW_DAMAGE_ON_EASIEST_ROUTE");
   if(a.winCount<2&&recipe.key!=="boss")flags.push("ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE");
-  stages.push({key:recipe.key,name:recipe.name,intent:recipe.intent,attempt:a.attempt,variant:a.variant,draft:a.draft,timeline:pack.timeline,pack,best:a.best,idle:a.idle,runs:a.runs,winCount:a.winCount,easiest:a.easiest,playbacks:a.playbacks,flags,history});
+  stages.push({key:recipe.key,name:recipe.name,intent:recipe.intent,attempt:a.attempt,variant:a.variant,draft:a.draft,timeline:pack.timeline,pack,best:a.best,idle:a.idle,runs:a.runs,winCount:a.winCount,easiest:a.easiest,playbacks:a.playbacks,flags,history,search:{attempted:search.attempted,stop:search.stop,selected:search.winner.id,errors:search.errors}});
  }
  const rows=stages.map(x=>{const def=TL.prepare(L.compile(x.draft).definition,x.timeline).definition;return {key:x.key,signature:L.signature(x.draft),features:{normal:SD.vector(def),mirror:SD.vector(def,true)},playbacks:x.playbacks};});
- const diversity=SD.report(rows,SD.validate({}));for(const pair of diversity.pairs.filter(x=>x.flags.includes("SIMILAR_STRUCTURE")||x.flags.includes("SIMILAR_PLAYBACK")))for(const key of [pair.a,pair.b]){const q=stages.find(x=>x.key===key);q.flags.push("SIMILAR_TO_"+(pair.a===key?pair.b:pair.a));}cache={schema:1,status:"UNAPPROVED_GAME_TEST",sampleQualityReady:stages.every(s=>!s.flags.length),stages,diversity:{pairs:diversity.pairs.map(x=>({a:x.a,b:x.b,structure:x.structure,play:x.play,flags:x.flags})),summary:diversity.summary},scope:"동일 1-1 샌드박스 노드·최저 성장 기반 독립 시안 5개. 고정 입력 정책의 실제 게임 엔진 결과; 사람 재미/출시 승인/지역 제작 완료 아님. 6종 이동 공략과 무조작 비교. 가장 쉬운 성공 경로의 잔여 체력도 검사하며, 미달 후보는 경고 상태로 보존."};return cache;
+ const diversity=SD.report(rows,SD.validate({}));for(const pair of diversity.pairs.filter(x=>x.flags.includes("SIMILAR_STRUCTURE")||x.flags.includes("SIMILAR_PLAYBACK")))for(const key of [pair.a,pair.b]){const q=stages.find(x=>x.key===key);q.flags.push("SIMILAR_TO_"+(pair.a===key?pair.b:pair.a));}cache={schema:1,status:"UNAPPROVED_GAME_TEST",sampleQualityReady:stages.every(s=>!s.flags.length),stages,diversity:{pairs:diversity.pairs.map(x=>({a:x.a,b:x.b,structure:x.structure,play:x.play,flags:x.flags})),summary:diversity.summary},scope:"동일 1-1 샌드박스 노드·최저 성장 기반 독립 시안 5개. 고정 입력 정책의 실제 게임 엔진 결과; 사람 재미/출시 승인/지역 제작 완료 아님. 실측 실패 원인별 피드백 탐색, 6종 이동 공략과 무조작 비교. 가장 쉬운 성공 경로의 잔여 체력도 검사하며, 미달 후보는 경고 상태로 보존."};return cache;
 }
 function list(){const {stages,...rest}=build();return {...rest,stages:stages.map(({draft,timeline,pack,playbacks,...s})=>s)};}
 function get(key){const s=build().stages.find(x=>x.key===key);if(!s)throw Error("unknown representative stage");return s;}

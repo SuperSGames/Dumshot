@@ -1,0 +1,100 @@
+"use strict";
+function adaptiveFactory(){
+ const clone=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),round=x=>Math.round(x*1000)/1000;
+ function diagnose(e,minWins=2){
+  const reasons=[],best=e.best??{},idle=e.idle??{};
+  if(!e.winCount)reasons.push("NO_CLEAR");
+  else if(e.winCount<minWins||best.hp/Math.max(1,best.maxHp)<.25)reasons.push("FRAGILE_CLEAR");
+  if(idle.result!=="lost"||idle.hp!==0)reasons.push(idle.result==="timeout"?"IDLE_TIMEOUT":"IDLE_SURVIVES");
+  if(e.easiest!=null&&e.easiest>.85)reasons.push("TOO_EASY");
+  if(!e.featureOK)reasons.push("WEAK_SIGNATURE");
+  if(e.diversityWarnings)reasons.push("SIMILAR");
+  return reasons;
+ }
+ function knobs(d){
+  const p=d.timeline.profiles??{},w=d.draft.waves??[],ts=d.draft.turrets??[],large=w.filter(x=>x.screenPattern),m=p.movement,form=p.formation,bar=p.barrage,boss=p.bossDesign,obj=p.objectDesign;
+  const a=[],add=(name,group,get,set,low,high,integer=false)=>a.push({name,group,get,set,low,high,integer});
+  if(m)add("추격 속도","chase",()=>m.speedFactor??1,v=>m.speedFactor=v,.65,2.2);
+  else if(!bar&&!boss)add("일반 추격 속도","chase",()=>1,v=>p.movement={type:"all",speedFactor:v},.65,2);
+  if(ts.length){const mean=k=>ts.reduce((n,t)=>n+t[k],0)/ts.length,scale=(k,v,lo,hi)=>{const avg=mean(k);ts.forEach(t=>t[k]=round(clamp(t[k]*v/Math.max(.001,avg),lo,hi)));};
+   add("포탑 피해","turret",()=>mean("damage"),v=>scale("damage",v,2,45),2,45);
+   add("포탑 내구","turret",()=>mean("hp"),v=>scale("hp",v,80,900),80,900);
+  }
+  if(bar){
+   add("탄막 피해","barrage",()=>bar.layers.reduce((n,t)=>n+(t.damage??.55),0)/bar.layers.length,v=>{const mean=bar.layers.reduce((n,t)=>n+(t.damage??.55),0)/bar.layers.length;bar.layers.forEach(t=>t.damage=round(clamp((t.damage??.55)*v/mean,.1,2)));},.1,2);
+   add("탄막 휴식","barrageInverse",()=>bar.rest??90,v=>bar.rest=v,50,420,true);
+   add("탄막 발수","signature",()=>bar.layers[0].count??5,v=>bar.layers[0].count=v,2,9,true);
+  }
+  if(form){
+   add("편대 적탄 피해","formation",()=>form.bulletDamageFactor??.5,v=>form.bulletDamageFactor=v,.15,2);
+   add("편대 하강 깊이","formation",()=>form.maxDiveY??430,v=>form.maxDiveY=v,330,590,true);
+   add("편대 하강 속도","formation",()=>form.diveSpeed??200,v=>form.diveSpeed=v,130,350,true);
+  }
+  if(large.length){
+   const mean=()=>large.reduce((n,t)=>n+(t.damageFactor??1),0)/large.length;
+   add("대형 공격 피해","large",mean,v=>{const x=mean();large.forEach(t=>t.damageFactor=round(clamp((t.damageFactor??1)*v/x,.25,1.8)));},.25,1.8);
+  }
+  if(boss?.phases?.length){const attacks=boss.phases.flatMap(q=>q.attacks??[]),mean=()=>attacks.reduce((n,q)=>n+(q.damage??.55),0)/Math.max(1,attacks.length);
+   if(attacks.length)add("보스 패턴 피해","large",mean,v=>{const x=mean();attacks.forEach(t=>t.damage=round(clamp((t.damage??.55)*v/x,.1,2)));},.1,2);
+  }
+  if(obj){add("폭발 피해","blast",()=>obj.damage??95,v=>obj.damage=v,60,260,true);add("폭발 범위","blast",()=>obj.radius??120,v=>obj.radius=v,85,205,true);}
+  return a;
+ }
+ function propose(parent,reasons,iteration){
+  const q=parent.evaluation,b=parent.design.timeline.profiles??{},move=q.runs.filter(x=>x.policy!=="idle"),failures=move.filter(x=>x.result!=="won"),lost=failures.filter(x=>x.hp===0),killRatio=Math.max(0,...move.map(x=>x.kills/Math.max(1,x.scheduled))),hard=reasons.includes("NO_CLEAR")||reasons.includes("FRAGILE_CLEAR"),easy=reasons.includes("TOO_EASY"),idle=reasons.includes("IDLE_SURVIVES")||reasons.includes("IDLE_TIMEOUT"),weak=reasons.includes("WEAK_SIGNATURE");
+  const hits={};for(const r of (lost.length?lost:move))for(const [k,v] of Object.entries(r.hitSources??{}))hits[k]=(hits[k]??0)+v;
+  const primary=Object.entries(hits).sort((a,b)=>b[1]-a[1])[0]?.[0];
+  const prefer=primary==="turret"?["barrage","turret","barrageInverse","chase","large","formation"]:primary==="large"?["large","barrage","formation","chase","turret","barrageInverse"]:["chase","formation","large","turret","barrage","barrageInverse"];
+  const out=[],push=(reason,action,mutate)=>{const d=clone(parent.design),changes=[];mutate(d,changes);if(changes.length)out.push({design:d,reason,action,changes});};
+  function scale(reason,groups,factor,all=false){push(reason,"scale:"+groups.join("+"),(d,changes)=>{const opts=knobs(d).filter(k=>groups.includes(k.group));for(const k of (all?opts:opts.slice(0,1))){const prev=k.get(),f=k.group==="barrageInverse"?1/factor:k.group==="blast"?1/factor:factor;let v=clamp(prev*f,k.low,k.high);v=k.integer?Math.round(v):round(v);if(v===round(prev))continue;k.set(v);changes.push({field:k.name,from:round(prev),to:v});}});}
+  if(hard){
+   const factor=!q.winCount&&killRatio<.55?.62:.84;
+   // Reduce dominant threats without removing the encounter's defining pattern.
+   for(const g of [...new Set(prefer)])scale("이동 공략 실패 / 주요 위협 완화",[g],factor);
+   scale("복수 위협 동시 완화",["chase","turret","barrage","barrageInverse","formation","large"],factor===.62?.76:.9,true);
+   if(b.objectDesign)scale("공략 실패 / 폭발 보조 강화",["blast"],.8,true);
+  }
+  if(idle){
+   if(b.formation)push("무조작 생존 / 편대가 플레이어 위치까지 접근","aim-formation",(d,c)=>{const f=d.timeline.profiles.formation;for(const [k,v] of Object.entries({diveTarget:"player",maxDiveY:Math.min(570,Math.max(475,(f.maxDiveY??430)+45)),legTimeoutTicks:Math.max(180,(f.legTimeoutTicks??420)-60)})){if(f[k]!==v){c.push({field:"formation."+k,from:f[k],to:v});f[k]=v;}}});
+   if(reasons.includes("IDLE_TIMEOUT"))push("무조작 시간 초과 / 마지막 대형 적 이동 범위 확대","large-motion",(d,c)=>{const large=d.draft.waves.filter(x=>x.screenPattern);if(!large.length)return;for(const w of large){const from={motion:w.motion,amplitude:w.amplitude,period:w.period};w.motion="zigzag";w.amplitude=Math.min(95,(w.amplitude??35)+18);w.period=3;c.push({field:"large.motion",from,to:{motion:w.motion,amplitude:w.amplitude,period:w.period}});} });
+   for(const g of ["formation","chase","large","turret","barrage"])scale("무조작 생존 / 추적·압박 강화",[g],hard?1.12:1.22);
+  }
+  if(weak){
+   if(b.barrage){scale("탄막 기믹 부족 / 발사 횟수 강화",["signature"],1.25);scale("탄막 기믹 부족 / 대기 단축",["barrageInverse"],1.15);}
+   if(b.objectDesign)scale("폭발 유효 처치 부족 / 폭발 반경·피해 강화",["blast"],.8,true);
+   if(b.formation)push("편대 기믹 부족 / 이탈 기회 확대","formation-cycle",(d,c)=>{const f=d.timeline.profiles.formation;for(const [k,v] of Object.entries({holdTicks:Math.max(0,(f.holdTicks??60)-12),attackIntervalTicks:Math.max(10,(f.attackIntervalTicks??30)-6),cycles:Math.min(5,(f.cycles??2)+1)}))if(f[k]!==v){c.push({field:"formation."+k,from:f[k],to:v});f[k]=v;}});
+  }
+  if(easy){for(const g of ["chase","turret","large","formation","barrage"])scale("최고 잔여 체력 과다 / 압박 조정",[g],1.12);}
+  if(!out.length||reasons.includes("SIMILAR"))push("동일 조건의 전투 흐름 차별화","rhythm",(d,c)=>{const ws=d.draft.waves.filter(x=>!x.screenPattern&&Array.isArray(x.entries)&&x.entries.length);const w=ws[iteration%Math.max(1,ws.length)];if(!w)return;const delta=(iteration%2?1:-1)*18;const before=w.entries.map(e=>e[0]);if(w.entries.some(e=>e[0]+delta<1||e[0]+delta>d.draft.duration*60))return;w.entries=w.entries.map(([t,x,y])=>[t+delta,x,y]);w.tick=w.entries[0][0];c.push({field:"wave.timing",from:before,to:w.entries.map(e=>e[0])});});
+  return out;
+ }
+ function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{}}){
+  if(!Number.isInteger(budget)||budget<1||budget>100)throw Error("adaptive budget 1..100");
+  const queue=[{design:seed,parent:null,reason:"기존 실측 대조군",action:"control",changes:[]}],seen=new Set(),records=[],accepted=[],errors=[];
+  function identity(x){return JSON.stringify({draft:x.draft,timeline:x.timeline});}
+  function enqueue(q){const id=identity(q.design);if(!seen.has(id)){seen.add(id);queue.push(q);}}
+  seen.add(identity(seed));
+  const objective=e=>e.score-(e.diversityWarnings??0)*80000;
+  let iteration=0,alternates=0;
+  while(iteration<budget){
+   if(!queue.length){if(!alternate||alternates>=3)break;try{const d=alternate(++alternates);enqueue({design:d,parent:null,reason:"수치 탐색 소진 / 대체 배치 검증",action:"alternate",changes:[]});}catch(e){errors.push(String(e.message));continue;}if(!queue.length)continue;}
+   const node=queue.shift(),id=iteration++;
+   try{
+    const e=evaluate(node.design);e.featureOK=featureActive(e.best.feature);e.diversityWarnings=neighborCheck(node.design,e);
+    const reasons=diagnose(e,minWins),record={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,best:e.best.result,bestHp:e.best.hp,idle:e.idle.result,idleHp:e.idle.hp,winCount:e.winCount,easiest:e.easiest,feature:e.featureOK,qualityReasons:reasons,score:objective(e)};
+    records.push(record);onAttempt(record);accepted.push({...node,evaluation:e,id,record});
+    accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
+    if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:iteration,stop:"QUALITY_GATES_MET"};
+    // Expand measured best parent immediately, retain unexplored alternatives and backtrack if worse.
+    if(accepted.slice(0,3).some(x=>x.id===id)){
+      const proposals=propose({...node,evaluation:e},reasons,id).map(x=>({...x,parent:id}));
+      const prior=queue.splice(0);for(const x of proposals)enqueue(x);queue.push(...prior);
+    }
+   }catch(e){const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,error:String(e.message)};records.push(r);onAttempt(r);}
+  }
+  if(!accepted.length)throw Error("adaptive search: no valid candidate "+JSON.stringify(records));
+  return {winner:accepted[0],history:records,errors,attempted:iteration,stop:"BUDGET_OR_SEARCH_EXHAUSTED"};
+ }
+ return {diagnose,propose,refine};
+}
+module.exports=adaptiveFactory();
