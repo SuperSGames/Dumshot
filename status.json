@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "44ca2fd220373b5ff2900c90cd3c378cea569bc3",
   "phase": "browser",
-  "updatedAt": "2026-12-13T13:10:38.274Z",
+  "updatedAt": "2026-12-13T13:10:48.279Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -17,7 +17,7 @@
       "budget": 36,
       "winCount": 2,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실제 통로 정체 crate / 해당 장애물 위치 개선",
         "action": "fix-obstacle-stall",
@@ -71,9 +71,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 86.45,
+      "hp": 86.45000000000003,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "formation",
