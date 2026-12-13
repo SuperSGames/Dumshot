@@ -1,14 +1,11 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:38:34.713Z",
+  "updatedAt": "2026-12-13T14:38:51.226Z",
   "phase": "RECHECK",
   "cohort": 58,
-  "steps": 7244,
+  "steps": 7248,
   "workers": 2,
-  "active": [
-    "1-3",
-    "1-6"
-  ],
+  "active": [],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
   "counts": {
@@ -62,16 +59,16 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 80,
+        "revision": 82,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 80,
+          "revision": 82,
           "flags": [
-            "IDLE_SURVIVED"
+            "PREAUTHORED_ANSWER_FAILED"
           ],
           "passed": false,
-          "reward": -1.6561100000000004,
-          "at": "2026-12-13T14:38:30.394Z"
+          "reward": 0,
+          "at": "2026-12-13T14:38:51.205Z"
         },
         "stats": {
           "replay-original": {
@@ -91,8 +88,8 @@
             "reward": 0.17600000000000024
           },
           "rebuild-policy": {
-            "count": 63,
-            "reward": -63.57184
+            "count": 65,
+            "reward": -64.57184000000001
           },
           "dodge-window": {
             "count": 12,
@@ -346,17 +343,17 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 339,
+        "revision": 341,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 339,
+          "revision": 341,
           "flags": [
             "ALL_KILLS_PLAYTEST_FAILED",
             "PLAYTEST_HP_MARGIN"
           ],
           "passed": false,
           "reward": -1,
-          "at": "2026-12-13T14:38:34.676Z"
+          "at": "2026-12-13T14:38:45.784Z"
         },
         "stats": {
           "replay-original": {
@@ -376,8 +373,8 @@
             "reward": 0
           },
           "rebuild-policy": {
-            "count": 330,
-            "reward": -382.18825000000004
+            "count": 332,
+            "reward": -384.18825000000004
           },
           "dodge-window": {
             "count": 12,
