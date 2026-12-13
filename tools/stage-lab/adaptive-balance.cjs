@@ -15,10 +15,10 @@ function adaptiveFactory(){
   const p=d.timeline.profiles??{},w=d.draft.waves??[],ts=d.draft.turrets??[],large=w.filter(x=>x.screenPattern),m=p.movement,form=p.formation,bar=p.barrage,boss=p.bossDesign,obj=p.objectDesign;
   const a=[],add=(name,group,get,set,low,high,integer=false)=>a.push({name,group,get,set,low,high,integer});
   if(m)add("추격 속도","chase",()=>m.speedFactor??1,v=>m.speedFactor=v,.65,2.2);
-  else if(!bar&&!boss)add("일반 추격 속도","chase",()=>1,v=>p.movement={type:"all",speedFactor:v},.65,2);
+  else if(!boss)add("일반 추격 속도","chase",()=>1,v=>p.movement={type:"all",speedFactor:v},.65,2);
   if(ts.length){const mean=k=>ts.reduce((n,t)=>n+t[k],0)/ts.length,scale=(k,v,lo,hi)=>{const avg=mean(k);ts.forEach(t=>t[k]=round(clamp(t[k]*v/Math.max(.001,avg),lo,hi)));};
    add("포탑 피해","turret",()=>mean("damage"),v=>scale("damage",v,2,45),2,45);
-   add("포탑 내구","turret",()=>mean("hp"),v=>scale("hp",v,80,900),80,900);
+   add("포탑 내구","turretHP",()=>mean("hp"),v=>scale("hp",v,80,900),80,900);
   }
   if(bar){
    add("탄막 피해","barrage",()=>bar.layers.reduce((n,t)=>n+(t.damage??.55),0)/bar.layers.length,v=>{const mean=bar.layers.reduce((n,t)=>n+(t.damage??.55),0)/bar.layers.length;bar.layers.forEach(t=>t.damage=round(clamp((t.damage??.55)*v/mean,.1,2)));},.1,2);
@@ -27,8 +27,8 @@ function adaptiveFactory(){
   }
   if(form){
    add("편대 적탄 피해","formation",()=>form.bulletDamageFactor??.5,v=>form.bulletDamageFactor=v,.15,2);
-   add("편대 하강 깊이","formation",()=>form.maxDiveY??430,v=>form.maxDiveY=v,330,590,true);
-   add("편대 하강 속도","formation",()=>form.diveSpeed??200,v=>form.diveSpeed=v,130,350,true);
+   add("편대 하강 깊이","formationMotion",()=>form.maxDiveY??430,v=>form.maxDiveY=v,330,590,true);
+   add("편대 하강 속도","formationMotion",()=>form.diveSpeed??200,v=>form.diveSpeed=v,130,350,true);
   }
   if(large.length){
    const mean=()=>large.reduce((n,t)=>n+(t.damageFactor??1),0)/large.length;
@@ -50,8 +50,8 @@ function adaptiveFactory(){
   if(hard){
    const factor=!q.winCount&&killRatio<.55?.62:.84;
    // Reduce dominant threats without removing the encounter's defining pattern.
-   for(const g of [...new Set(prefer)])scale("이동 공략 실패 / 주요 위협 완화",[g],factor);
-   scale("복수 위협 동시 완화",["chase","turret","barrage","barrageInverse","formation","large"],factor===.62?.76:.9,true);
+   scale("복수 위협 동시 완화",["chase","turret","turretHP","barrage","barrageInverse","formation","large"],factor===.62?.76:.9,true);
+   for(const g of [...new Set([...prefer,"turretHP"])])scale("이동 공략 실패 / 주요 위협 완화",[g],factor);
    if(b.objectDesign)scale("공략 실패 / 폭발 보조 강화",["blast"],.8,true);
   }
   if(idle){
@@ -66,6 +66,8 @@ function adaptiveFactory(){
   }
   if(easy){for(const g of ["chase","turret","large","formation","barrage"])scale("최고 잔여 체력 과다 / 압박 조정",[g],1.12);}
   if(!out.length||reasons.includes("SIMILAR"))push("동일 조건의 전투 흐름 차별화","rhythm",(d,c)=>{const ws=d.draft.waves.filter(x=>!x.screenPattern&&Array.isArray(x.entries)&&x.entries.length);const w=ws[iteration%Math.max(1,ws.length)];if(!w)return;const delta=(iteration%2?1:-1)*18;const before=w.entries.map(e=>e[0]);if(w.entries.some(e=>e[0]+delta<1||e[0]+delta>d.draft.duration*60))return;w.entries=w.entries.map(([t,x,y])=>[t+delta,x,y]);w.tick=w.entries[0][0];c.push({field:"wave.timing",from:before,to:w.entries.map(e=>e[0])});});
+  // A stalled idle route needs a spatial/behavioral fix before further damage reductions.
+  if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["aim-formation","large-motion"].includes(a.action))-Number(!["aim-formation","large-motion"].includes(b.action)));
   return out;
  }
  function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{}}){
@@ -74,9 +76,13 @@ function adaptiveFactory(){
   function identity(x){return JSON.stringify({draft:x.draft,timeline:x.timeline});}
   function enqueue(q){const id=identity(q.design);if(!seen.has(id)){seen.add(id);queue.push(q);}}
   seen.add(identity(seed));
-  const objective=e=>e.score-(e.diversityWarnings??0)*80000;
+  const objective=e=>e.score-(e.diversityWarnings??0)*80000-(Math.max(0,minWins-e.winCount))*10000-(e.idle.result==="timeout"?10000*e.idle.hp/Math.max(1,e.idle.maxHp??e.best.maxHp):0);
   let iteration=0,alternates=0;
   while(iteration<budget){
+   // Reserve independent layouts even when a single branch continually generates new proposals.
+   if(alternate&&alternates<3&&iteration>0&&iteration%Math.max(4,Math.floor(budget/3))===0){
+    try{const before=queue.length;enqueue({design:alternate(++alternates),parent:null,reason:"독립 배치 탐색 예약",action:"alternate",changes:[]});if(queue.length>before)queue.unshift(queue.pop());}catch(e){errors.push(String(e.message));}
+   }
    if(!queue.length){if(!alternate||alternates>=3)break;try{const d=alternate(++alternates);enqueue({design:d,parent:null,reason:"수치 탐색 소진 / 대체 배치 검증",action:"alternate",changes:[]});}catch(e){errors.push(String(e.message));continue;}if(!queue.length)continue;}
    const node=queue.shift(),id=iteration++;
    try{
@@ -85,10 +91,11 @@ function adaptiveFactory(){
     records.push(record);onAttempt(record);accepted.push({...node,evaluation:e,id,record});
     accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
     if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:iteration,stop:"QUALITY_GATES_MET"};
-    // Expand measured best parent immediately, retain unexplored alternatives and backtrack if worse.
+    // Expand measured promising parents, retain unexplored siblings and backtrack if worse.
     if(accepted.slice(0,3).some(x=>x.id===id)){
       const proposals=propose({...node,evaluation:e},reasons,id).map(x=>({...x,parent:id}));
-      const prior=queue.splice(0);for(const x of proposals)enqueue(x);queue.push(...prior);
+      // FIFO: evaluate sibling interventions before recursively refining a single knob.
+      for(const x of proposals)enqueue(x);
     }
    }catch(e){const r={id,parent:node.parent,reason:node.reason,action:node.action,changes:node.changes,error:String(e.message)};records.push(r);onAttempt(r);}
   }
