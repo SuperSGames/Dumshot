@@ -585,12 +585,31 @@ function repairLocalRoute(d,others=[],initial=null){
  const b=compile(d),primary=proven(d),minimum=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");
  // Never search a winning route to hide an idle or placement failure.
  if(!idleDeathTest(d,b.definition,primary.state).passed||!idleDeathTest(d,b.definition,minimum.state).passed)return {draft:d,report,repaired:false};
- const p=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,b.definition,primary.state,{limit:4,force:true});
+ const p=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,b.definition,primary.state,{limit:d.duration>=35?6:4,force:true});
  for(const row of p.rows.filter(x=>x.name!=="authored"&&x.proof.won&&x.proof.minHpPercent>=40&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
   const q=copy(d);q.route=copy(row.route);q.routeStyle="custom";q.revision=(q.revision??1)+1;q.answerPlan={version:1,method:"route-first",actions:q.route.slice(1).map(([tick,x,y])=>({tick,x,y,intent:"visible-state tactical route"}))};
   const next=screenCandidate(q,others);if(next.passed)return {draft:q,report:next,repaired:true,source:row.name};
  }
  return {draft:d,report,repaired:false};
+}
+// Target actual failure causes without throwing away otherwise usable geometry.
+function repairCombatCandidate(d,flags,round){
+ const q=copy(d),has=(...names)=>names.some(x=>flags.includes(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ if(!q.waves?.length||!q.turrets?.length)return null;
+ const idle=has("IDLE_CLEAR","IDLE_SURVIVED","UPGRADED_IDLE_CLEAR","GROWTH_IDLE_NOT_DEAD","SIMPLE_ROUTE_WIN_RATE");
+ const hard=has("ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN","GROWTH_ANSWER_FAIL","PREAUTHORED_ANSWER_FAILED","INPUT_SENSITIVE","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","PRECISION_ANSWER_FAILED","MINIMUM_BOSS_ROUTE_FAIL");
+ if(!idle&&!hard)return null;
+ const pattern=q.waves.find(w=>w.screenPattern),turrets=q.turrets;
+ if(idle){
+   // Real aimed projectiles, not artificial HP drains. Alternate between pressure timing and durability.
+   if(round%3===0&&pattern){pattern.cooldown=clamp((pattern.cooldown??3)*.85,1.5,8);pattern.aimMode="track";pattern.damageFactor=clamp((pattern.damageFactor??.55)*1.15,.1,1.25);}
+   else{const t=turrets[round%turrets.length];t.hp=clamp(t.hp*1.35,1,750);t.range=650;t.life=5.5;t.cooldown=clamp(t.cooldown*.85,2,8);t.damage=clamp(t.damage*1.10,1,36);t.endTick=Math.max(t.endTick??1,(q.duration+25)*60);}
+ }else{
+   // Give a larger dodge window, preserve horde population, terrain and boss minimum HP.
+   const t=turrets[round%turrets.length];t.cooldown=clamp(t.cooldown*1.18,1.9,8);t.speed=clamp(t.speed*.90,75,150);t.windup=clamp(t.windup+.15,.8,5);
+   if(round%2===1&&pattern){pattern.cooldown=clamp((pattern.cooldown??3)*1.12,1.5,8);pattern.bulletSpeed=clamp((pattern.bulletSpeed??95)*.92,75,150);}
+ }
+ q.revision=(q.revision??1)+1;return q;
 }
 function search(input,attempts=3){
  fail(integer(attempts,1,100),"attempts 1..100");let best=null,history=[],difficulty=Number(input.difficulty??3),reason="initial",tuning={...input.tuning};const session=regionalGrowth();
@@ -614,6 +633,6 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history,cache:session.stats()};
 }
-return {repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
