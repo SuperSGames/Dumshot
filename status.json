@@ -1,24 +1,24 @@
 {
   "runId": "49115371441",
-  "updatedAt": "2026-12-13T13:47:00.474Z",
-  "phase": "RECHECK",
-  "cohort": 48,
-  "steps": 6800,
+  "updatedAt": "2026-12-13T13:48:26.654Z",
+  "phase": "BUILD",
+  "cohort": 49,
+  "steps": 6802,
   "workers": 5,
   "active": [
-    "1-4"
+    "1-16",
+    "1-4",
+    "1-10"
   ],
   "auditRevision": "crowd-navigation-3",
   "blocker": null,
   "counts": {
     "total": 24,
-    "local": 14,
+    "local": 13,
     "growth": 0,
     "strict": 0
   },
-  "recheckPending": [
-    "1-4"
-  ],
+  "recheckPending": [],
   "stages": [
     {
       "id": "1-1",
@@ -120,18 +120,20 @@
       "id": "1-4",
       "attempts": 1,
       "totalAttempts": 0,
-      "local": true,
+      "local": false,
       "growth": false,
       "strict": false,
-      "flags": [],
+      "flags": [
+        "SIMPLE_ROUTE_WIN_RATE"
+      ],
       "labRepairGate": {
-        "failures": 0,
+        "failures": 1,
         "limit": 15,
         "epoch": 0,
         "hold": null,
         "lastReview": null
       },
-      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "repair": "INCREASE_TIMED_PRESSURE",
       "learning": null
     },
     {
