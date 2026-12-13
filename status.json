@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "45c878c6d3e3c96416c6f003e3d2297e2d514fcb",
   "phase": "error",
-  "updatedAt": "2026-12-13T10:31:08.707Z",
+  "updatedAt": "2026-12-13T10:31:11.055Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -204,5 +204,5 @@
       "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:79)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
     }
   ],
-  "error": "test-representative-browser.cjs exit 1"
+  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
 }
