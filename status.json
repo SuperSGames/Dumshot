@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "8fa0c4d557dca325dd6c4f2968ca1adbd374ae95",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:07:57.167Z",
+  "updatedAt": "2026-12-13T11:08:07.170Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -31,7 +31,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 19,
+      "attempt": 20,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -49,16 +49,17 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 20,
+      "attempt": 21,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
         "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:chase",
+        "action": "scale:large",
         "qualityReasons": [
-          "IDLE_TIMEOUT"
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
         ],
         "error": null
       }
