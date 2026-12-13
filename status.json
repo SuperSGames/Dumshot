@@ -5,43 +5,42 @@
   "runAttempt": 1,
   "commit": "da9f0b0309c494858d9cc3e2f8a3421a666ca04e",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:13:07.367Z",
+  "updatedAt": "2026-12-13T11:13:17.371Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
-      "attempt": 2,
+      "state": "done",
+      "attempt": 3,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
       "browser": false,
       "last": {
         "reason": "복수 위협 동시 완화",
         "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large",
-        "qualityReasons": [
-          "FRAGILE_CLEAR"
-        ],
+        "qualityReasons": [],
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 2,
+      "attempt": 3,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
+        "reason": "대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
+        "action": "terminal-aimed-pressure",
         "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
+          "FRAGILE_CLEAR"
         ],
         "error": null
       }
