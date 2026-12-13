@@ -23,6 +23,7 @@ on:
       - 'tools/stage-lab/test-game-bridge.cjs'
       - 'tools/stage-lab/test-game-bridge-browser.cjs'
       - 'tools/stage-lab/representative-stages.cjs'
+      - 'tools/stage-lab/representative-parallel.cjs'
       - 'tools/stage-lab/adaptive-balance.cjs'
       - 'tools/stage-lab/test-adaptive-balance.cjs'
       - 'tools/stage-lab/test-representative-stages.cjs'
@@ -74,11 +75,18 @@ jobs:
       cancel-in-progress: true
     env:
       GITHUB_TOKEN: ${{ github.token }}
+      LAB_STAGE_CACHE_DIR: ${{ runner.temp }}/dumshot-stage-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.LAB_STAGE_CACHE_DIR }}
+          key: lab-stage-v1-${{ runner.os }}-${{ hashFiles('index.html', 'tools/stage-lab/*.cjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lab-stage-v1-${{ runner.os }}-
       - run: node tools/stage-lab/test-adaptive-balance.cjs
       - run: node tools/stage-lab/publish-progress.cjs analysis "$RUNNER_TEMP/representative-review"
       - uses: actions/upload-artifact@v4
@@ -86,6 +94,6 @@ jobs:
           name: representative-five-stage-packs
           path: ${{ runner.temp }}/representative-review
       - run: npm install --prefix "$RUNNER_TEMP/lab-browser" --no-audit --no-fund playwright-core@1.51.1
-      - run: NODE_PATH="$RUNNER_TEMP/lab-browser/node_modules" node tools/stage-lab/publish-progress.cjs browser
+      - run: NODE_PATH="$RUNNER_TEMP/lab-browser/node_modules" node tools/stage-lab/publish-progress.cjs browser "$RUNNER_TEMP/representative-review"
       - if: always() && !cancelled()
         run: node tools/stage-lab/publish-progress.cjs finish "${{ job.status }}"
