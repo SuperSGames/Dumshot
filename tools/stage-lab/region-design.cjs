@@ -1,7 +1,7 @@
 "use strict";
 // Plan the whole connected region before generating any encounter.
 const first=[
-["첫 진입","mixed","stone","intercept","기본 이동·자동 사격과 대형 탄막 소개"],
+["첫 진입","mixed","asphalt","intercept","기본 이동·자동 사격과 대형 탄막 소개"],
 ["측면 포위","pincer","dirt","depth-shift","좌우 위협을 보면서 전후로 이동"],
 ["후방 습격","rear","grass","diagonal","후방 추격군을 피하며 공간 확보"],
 ["교차 도로","crossfire","asphalt","three-lane","포탑과 추격군 사이의 안전한 통로"],
@@ -50,6 +50,6 @@ function designRegion(plan,region,mapSeed,policy){
  return {id:p.id,displayId:p.displayId,title,role,intent,graphDepth,links:p.links??[],target,settings};
  });
  if(new Set(entries.map(e=>e.id)).size!==plan.length||entries.filter(e=>e.role==="checkpoint").length!==plan.filter(p=>p.boss).length)throw Error("invalid region design");
- return {revision:518,region,mapSeed,entry:start,concept:region===1?"폐허 외곽: 이동·포위·엄폐·탄막을 단계적으로 결합":"지역 "+region+" : 성장과 복합 전투",mixTarget:{pursuit:70,galaga:30},entries};
+ return {revision:522,region,mapSeed,entry:start,concept:region===1?"폐허 외곽: 이동·포위·엄폐·탄막을 단계적으로 결합":"지역 "+region+" : 성장과 복합 전투",mixTarget:{pursuit:70,galaga:30},entries};
 }
 module.exports={designRegion};
