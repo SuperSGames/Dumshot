@@ -27,7 +27,7 @@ function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse
      const d=q.draft;d.progression={...d.progression,policy:b.policy,mapSeed:b.mapSeed};
      L.compile(d);s.seedCandidate=d;s.prototype={draft:d,next:0,limit:36};s.attempts=Math.min(s.attempts,b.budget-1);s.history.push({phase:"IMPORT",action:"REUSE_TESTED_HORDE_LAYOUT"});b.phase="BUILD";b.blocker=null;
     }b.hordeSeed522Imported=true;checkpoint(f,b);}
-   }return R.summary(b);}
+   }if(R.upgradeAudit(b))checkpoint(f,b);return R.summary(b);}
  if(!b)throw Error("region batch has not been started");
  if(b.productionRevision!==522)throw Error("최신 제작 규칙으로 시작/불러오기 실행 필요");
  if(p.action==="status")return R.summary(b);
