@@ -4,9 +4,9 @@
   "runNumber": 53,
   "runAttempt": 1,
   "commit": "bf9a55ecdc7aca869c299dcc4a2237d31c2d59aa",
-  "phase": "analysis",
-  "updatedAt": "2026-12-13T09:48:18.663Z",
-  "sampleQualityReady": null,
+  "phase": "browser-pending",
+  "updatedAt": "2026-12-13T09:48:22.246Z",
+  "sampleQualityReady": false,
   "browserComplete": false,
   "stages": [
     {
@@ -25,26 +25,37 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 76.44,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 35,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
-      "winCount": 0,
-      "flags": [],
+      "winCount": 1,
+      "flags": [
+        "IDLE_DEATH_NOT_PROVEN",
+        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
+      ],
       "browser": false,
       "last": {
         "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:formation",
+        "action": "scale:large",
         "qualityReasons": [
           "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 85.63,
+      "maxHp": 200,
+      "idle": "timeout"
     },
     {
       "key": "blast",
@@ -62,7 +73,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 93.28,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
@@ -85,7 +99,10 @@
         "error": null
       },
       "best": "lost",
-      "reused": false
+      "reused": false,
+      "hp": 0,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "boss",
@@ -103,7 +120,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 149.51,
+      "maxHp": 200,
+      "idle": "lost"
     }
   ]
 }
