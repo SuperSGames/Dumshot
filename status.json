@@ -1,109 +1,63 @@
 {
   "schema": 1,
-  "runId": "49101443809",
-  "runNumber": 77,
+  "runId": "49102362773",
+  "runNumber": 78,
   "runAttempt": 1,
-  "commit": "8fa0c4d557dca325dd6c4f2968ca1adbd374ae95",
+  "commit": "da9f0b0309c494858d9cc3e2f8a3421a666ca04e",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T11:11:47.249Z",
+  "updatedAt": "2026-12-13T11:12:06.006Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
-      "attempt": 3,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 3,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "복수 위협 동시 완화",
-        "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 34,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:turretHP",
-        "qualityReasons": [
-          "NO_CLEAR"
-        ],
-        "error": null
-      }
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "running",
-      "attempt": 33,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "랩 정책 자동 개정 · exploit · 강도 0.9",
-        "action": "meta:scale:chase",
-        "qualityReasons": [
-          "IDLE_TIMEOUT"
-        ],
-        "error": null
-      }
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 3,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false
+      "browser": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 1,
-      "winCount": 1,
-      "flags": [
-        "SIGNATURE_FEATURE_INSUFFICIENT",
-        "LOW_DAMAGE_ON_EASIEST_ROUTE"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [
-          "TOO_EASY",
-          "WEAK_SIGNATURE"
-        ],
-        "error": null
-      },
-      "best": "won",
-      "reused": false
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     }
   ]
 }
