@@ -1,15 +1,15 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),{loadCore,root}=require("../stage-core.cjs");
-const modules={movement:require("./research-movement.cjs"),formation:require("./research-formation.cjs"),bossDesign:require("./research-boss.cjs"),barrage:require("./research-barrage.cjs")};
+const modules={movement:require("./research-movement.cjs"),formation:require("./research-formation.cjs"),bossDesign:require("./research-boss.cjs"),barrage:require("./research-barrage.cjs"),objectDesign:require("./research-objects.cjs")};
 function timelineFactory(){
  const copy=x=>JSON.parse(JSON.stringify(x)),fail=(v,m)=>{if(!v)throw Error(m)},num=(x,a,b)=>typeof x==="number"&&Number.isFinite(x)&&x>=a&&x<=b,int=(x,a,b)=>Number.isInteger(x)&&num(x,a,b);
  const n=(label,min,max,step,value,integer=false)=>({label,min,max,step,value,integer}),en=(label,values,value)=>({label,values,value});
  const cueFields={tick:n("발사 틱",16,8100,1,180,true),windup:n("예고 틱",15,180,1,30,true),shape:en("발사 모양",["aimed","fan","radial","cross"],"fan"),aim:en("조준",["track","fixed"],"track"),angle:n("고정 각도",0,360,1,90),count:n("탄 수",1,12,1,3,true),spread:n("확산 각도",0,180,1,60),speed:n("탄속",40,450,1,100),radius:n("탄 반경",1,8,.5,4),life:n("수명 초",.25,5,.05,4),damage:n("피해 배율",.1,3,.05,.55)};
- function plan(d){return {duration:d.duration,maxTick:d.duration*60,spawns:d.spawns.map((e,i)=>({id:"s"+i,tick:e[0],type:e[1],x:e[2],y:e[3],motion:e[4]?.motion??"chase",attack:e[4]?.attack??"native"})),turrets:(d.turrets??[]).map((t,i)=>({id:"t"+i,source:t.id,kind:t.kind,startTick:t.startTick,endTick:t.endTick,col:t.col,row:t.row,fire:t.fire})),cueFields:copy(cueFields)};}
+ function plan(d){return {duration:d.duration,maxTick:d.duration*60,spawns:d.spawns.map((e,i)=>({id:"s"+i,tick:e[0],type:e[1],x:e[2],y:e[3],motion:e[4]?.motion??"chase",attack:e[4]?.attack??"native"})),turrets:(d.turrets??[]).map((t,i)=>({id:"t"+i,source:t.id,kind:t.kind,startTick:t.startTick,endTick:t.endTick,col:t.col,row:t.row,fire:t.fire})),cueFields:copy(cueFields),objectPlan:require("./research-objects.cjs").plan(d)};}
  function prepare(def,raw,modules){
   fail(raw&&typeof raw==="object"&&!Array.isArray(raw)&&Object.keys(raw).every(k=>["spawns","turrets","cues","profiles"].includes(k)),"invalid timeline object");
   let d=copy(def);const sourcePlan=plan(def),limit=(d.duration+45)*60,ids=new Set(),edits=[],profiles=raw.profiles??{},compiled={},normalized={spawns:[],turrets:[],cues:[],profiles:{}};
-  fail(profiles&&typeof profiles==="object"&&!Array.isArray(profiles)&&Object.keys(profiles).every(k=>["movement","formation","bossDesign","barrage"].includes(k)),"invalid timeline profiles");
+  fail(profiles&&typeof profiles==="object"&&!Array.isArray(profiles)&&Object.keys(profiles).every(k=>["movement","formation","bossDesign","barrage","objectDesign"].includes(k)),"invalid timeline profiles");
   for(const [i,e] of d.spawns.entries())e[5]="s"+i;
   for(const [i,t] of (d.turrets??[]).entries())t.labTimelineId="t"+i;
   const a=raw.spawns??[],b=raw.turrets??[],cs=raw.cues??[];
@@ -22,15 +22,16 @@ function timelineFactory(){
   for(const e of b){fail(e&&Object.keys(e).every(k=>["id","startTick","endTick"].includes(k))&&/^t\d+$/.test(e.id)&&!ids.has(e.id),"invalid/duplicate turret edit");const t=d.turrets[Number(e.id.slice(1))];fail(t&&t.labTimelineId===e.id,"unknown turret");ids.add(e.id);const startTick=e.startTick??t.startTick,endTick=e.endTick??t.endTick;fail(int(startTick,1,limit)&&int(endTick,startTick,limit),"turret time bounds");normalized.turrets.push({id:e.id,startTick,endTick});edits.push({id:e.id,kind:"turret",before:[t.startTick,t.endTick],after:[startTick,endTick]});t.startTick=startTick;t.endTick=endTick;}
   d.spawns.sort((a,b)=>a[0]-b[0]); // ID remains stable after sorting or formation retiming.
   if(profiles.movement!=null){compiled.movement=modules.movement.validate(profiles.movement);normalized.profiles.movement=compiled.movement;}
-  for(const k of ["formation","bossDesign","barrage"]){if(profiles[k]==null)continue;const exp=modules[k].prepare(d,profiles[k]);d=exp.definition;compiled[k]=exp;normalized.profiles[k]=exp.profile;}
+  for(const k of ["formation","bossDesign","barrage","objectDesign"]){if(profiles[k]==null)continue;const exp=modules[k].prepare(d,profiles[k]);d=exp.definition;compiled[k]=exp;normalized.profiles[k]=exp.profile;}
   // Explicit attack ownership, never silently let one profile shadow another.
   for(const e of d.spawns)fail(!(e[4]?.labBossKey&&e[4]?.labBarrageKey),"same boss has both boss-design and barrage profiles; choose distinct emitters");
+  fail(!compiled.objectDesign||compiled.objectDesign.profile.coopMode==="native"||!(d.turrets??[]).some(t=>t.labBarrageKey),"turret cooperation conflicts with barrage profile");
   const byId=new Map(d.spawns.map(e=>[e[5],e])),turrets=new Map((d.turrets??[]).map(t=>[t.labTimelineId,t]));
   let total=0;const seenCues=new Set();
   for(const [i,c] of cs.entries()){
    fail(c&&typeof c==="object"&&Object.keys(c).every(k=>k==="source"||Object.hasOwn(cueFields,k)),"invalid cue fields");const s=byId.get(c.source),t=turrets.get(c.source);
    fail(s&&["tank","boss"].includes(s[1])||t&&["aimed","fan","radial","cross","spiral","sweep","homing"].includes(t.fire),"cue source must be boss, tank or projectile turret");
-   fail(!(s&&(s[4]?.labBossKey||s[4]?.labBarrageKey)||t?.labBarrageKey),"explicit cue conflicts with source attack profile");
+   fail(!(s&&(s[4]?.labBossKey||s[4]?.labBarrageKey)||t?.labBarrageKey||t?.labCoopIndex!=null),"explicit cue conflicts with source attack profile");
    const q={id:"cue"+i,source:c.source};for(const [k,f] of Object.entries(cueFields)){const v=Object.hasOwn(c,k)?c[k]:f.value;fail(f.values?f.values.includes(v):num(v,f.min,f.max)&&(!f.integer||Number.isInteger(v)),"invalid cue "+k);q[k]=v;}
    const key=q.source+":"+q.tick;fail(!seenCues.has(key),"same source has duplicate fire tick");seenCues.add(key);
    fail(q.tick<=limit&&q.tick-q.windup>=(s?s[0]:t.startTick)&&(!t||q.tick<=t.endTick),"cue outside source schedule");
@@ -48,7 +49,7 @@ const T=timelineFactory(),runtime="\n function labTControlled(g,s){return !!g.la
 function instrument(html){
  const patch=(a,b)=>{const i=html.indexOf(a);if(i<0||html.indexOf(a,i+a.length)!==-1)throw Error("timeline core anchor changed: "+a);html=html.slice(0,i)+b+html.slice(i+a.length);};
  // All profiles coexist in one core. Explicit cue ownership is checked before native or profile attacks.
- for(const k of ["movement","formation","bossDesign","barrage"])html=modules[k].instrument(html);
+ for(const k of ["movement","formation","bossDesign","barrage","objectDesign"])html=modules[k].instrument(html);
  const attack="  function enemyAttack(g,e){";
  patch(attack,runtime+"\n"+attack+"if(labTControlled(g,e))return true;");
  const turret="function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);";
@@ -60,6 +61,6 @@ function instrument(html){
 let cached=null;function engine(){if(!cached)cached=loadCore(instrument(fs.readFileSync(path.join(root,"index.html"),"utf8")));return cached;}
 function hooks(exp){
  const hs=Object.entries(exp.compiled).map(([k,v])=>modules[k].hooks(v)),seen=new Set();
- return {captureFrames:true,events:[],start(g){for(const h of hs)h.start?.(g);const cues=exp.normalized.cues.map((c,i)=>({...c,id:"cue"+i}));g.labTimeline={cues,controlled:[...new Set(cues.map(c=>c.source))]};g.labTimelineMetrics={planned:exp.planned,turrets:exp.turrets,edits:exp.edits,actualSpawns:[],cues:Object.fromEntries(cues.map(c=>[c.id,{source:c.source,tick:c.tick,status:"pending",warningTick:null,actualTick:null,launched:0,blocked:0}])),profileNames:Object.keys(exp.compiled),attacks:[]};},before(g){for(const h of hs)h.before?.(g);},after(g){for(const h of hs)h.after?.(g);const m=g.labTimelineMetrics;for(const e of g.enemies){if(!e.labTimelineId||seen.has(e.labTimelineId))continue;seen.add(e.labTimelineId);m.actualSpawns.push({id:e.labTimelineId,tick:e.bornTick,type:e.type});}},finish(g){const m=g.labTimelineMetrics;for(const c of Object.values(m.cues))if(c.status==="pending"||c.status==="warned"){c.status="not-reached";c.reason="battle ended before firing";}m.attacks=(g.trace??[]).filter(e=>["warning","dash-warning","launch","zone"].includes(e.event)).map(e=>({event:e.event,tick:e.tick,source:e.source,fireTick:e.fireTick??null,id:e.id??null}));}};
+ return {captureFrames:true,events:[],start(g){for(const h of hs)h.start?.(g);const cues=exp.normalized.cues.map((c,i)=>({...c,id:"cue"+i}));g.labTimeline={cues,controlled:[...new Set(cues.map(c=>c.source))]};g.labTimelineMetrics={planned:exp.planned,turrets:exp.turrets,edits:exp.edits,actualSpawns:[],cues:Object.fromEntries(cues.map(c=>[c.id,{source:c.source,tick:c.tick,status:"pending",warningTick:null,actualTick:null,launched:0,blocked:0}])),profileNames:Object.keys(exp.compiled),attacks:[]};},before(g){for(const h of hs)h.before?.(g);},after(g){for(const h of hs)h.after?.(g);const m=g.labTimelineMetrics;for(const e of g.enemies){if(!e.labTimelineId||seen.has(e.labTimelineId))continue;seen.add(e.labTimelineId);m.actualSpawns.push({id:e.labTimelineId,tick:e.bornTick,type:e.type});}},finish(g){for(const h of hs)h.finish?.(g);const m=g.labTimelineMetrics;for(const c of Object.values(m.cues))if(c.status==="pending"||c.status==="warned"){c.status="not-reached";c.reason="battle ended before firing";}m.attacks=(g.trace??[]).filter(e=>["warning","dash-warning","launch","zone"].includes(e.event)).map(e=>({event:e.event,tick:e.tick,source:e.source,fireTick:e.fireTick??null,id:e.id??null}));}};
 }
 module.exports={plan:T.plan,prepare:(d,r)=>T.prepare(d,r,modules),cueFields:T.cueFields,instrument,engine,hooks};

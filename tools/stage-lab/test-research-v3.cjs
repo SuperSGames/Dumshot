@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.08");
+assert.equal(cat.version,"3.09");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -66,4 +66,12 @@ const te=TL.prepare({...bf,spawns:[[1,"boss",207,84],[5,"walker",150,-16]],obsta
 const TC=TL.engine(),tg=TC.verificationStart(prep.state,d.id,te.definition),th=TL.hooks(te);tg.trace=[];th.start(tg);for(const w of tg.hands)w.fire=999;tg.pet.mode="rest";tg.pet.rest=999;tg.hp=tg.maxHp=10000;
 for(let i=0;i<70&&!tg.result;i++){th.before(tg);TC.step(tg,TC.TICK);th.after(tg);}
 assert.equal(tg.labTimelineMetrics.actualSpawns.find(x=>x.id==="s1").tick,10);assert.equal(tg.labTimelineMetrics.cues.cue0.actualTick,50);assert.equal(tg.labTimelineMetrics.cues.cue0.warningTick,30);assert.equal(tg.labTimelineMetrics.cues.cue0.launched,3);assert.deepEqual(tg.trace.filter(e=>e.event==="launch").map(e=>e.tick),[50,50,50]);th.finish(tg);assert.equal(tg.labTimelineMetrics.cues.cue1.status,"not-reached");
+const OD=require("./research-objects.cjs");assert.throws(()=>OD.validate({coopWindow:100,coopPeriod:30}));assert.throws(()=>OD.instrument("bad"));
+const ob=L.researchAudit(d,{objectDesign:{trigger:"either",fuseTicks:6,chainDelay:12}});assert.ok(ob.experimentalOnly);assert.ok(ob.variant.frames.length>1);assert.ok(ob.variant.objectMetrics);assert.equal(ob.baseline.scheduled,ob.variant.scheduled);
+const ot=L.researchAudit(d,{timeline:{profiles:{movement:{type:"all"},objectDesign:{trigger:"either"}}}});assert.ok(ot.variant.objectMetrics);assert.ok(ot.variant.movementMetrics);
+const of={...bf,spawns:[[1,"boss",207,84]],obstacles:[[1,-4,1,1,"barrel"],[2,-4,1,1,"barrel"],[3,-4,1,1,"crate"]],turrets:[]};
+const oe=OD.prepare(of,{trigger:"player-shot",fuseTicks:0,chainDelay:12,chainRadius:100,objects:[{id:"o2",destructible:true,hp:10}]});const OC=OD.engine(),og=OC.verificationStart(prep.state,d.id,oe.definition),oh=OD.hooks(oe);og.trace=[];oh.start(og);for(const w of og.hands)w.fire=999;og.pet.mode="rest";og.pet.rest=999;og.hp=og.maxHp=10000;
+const shoot=(col)=>{const o=og.obstacles.find(o=>o.col===col),r=OC.obstacleRect(og,o);og.shots.push({x:r.x+r.w/2,y:r.y+r.h+5,vx:0,vy:-600,damage:100,life:1});};
+shoot(1);for(let i=0;i<20;i++){oh.before(og);OC.step(og,OC.TICK);oh.after(og);}assert.equal(og.labObjectMetrics.exploded,2);assert.equal(og.labObjectMetrics.chains,1);assert.ok(!og.obstacles.some(o=>o.kind==="barrel"));shoot(3);for(let i=0;i<5;i++){oh.before(og);OC.step(og,OC.TICK);oh.after(og);}assert.equal(og.labObjectMetrics.destroyed,1);
+const cp=OD.prepare({...bf,spawns:[[1,"boss",207,84]],obstacles:[],turrets:[{id:"turret-test",kind:"gun_turret",fire:"aimed",col:2,row:-7,hp:200,angle:90,rotation:360,aimMode:"fixed",range:650,windup:.25,cooldown:.3,count:1,speed:100,spread:0,damage:5,startTick:1,endTick:1200}]},{coopMode:"sync",coopPeriod:60,coopWindow:5,coopStart:1});const cg=OC.verificationStart(prep.state,d.id,cp.definition),ch=OD.hooks(cp);cg.trace=[];ch.start(cg);for(const w of cg.hands)w.fire=999;cg.pet.mode="rest";cg.pet.rest=999;cg.hp=cg.maxHp=10000;for(let i=0;i<180;i++){ch.before(cg);OC.step(cg,OC.TICK);ch.after(cg);}assert.ok(cg.labObjectMetrics.warningTicks.length>0);assert.ok(cg.labObjectMetrics.warningTicks.every(e=>(e.tick-1)%60<5));
 console.log("V3 research smoke passed (real engine, not stage certification)");

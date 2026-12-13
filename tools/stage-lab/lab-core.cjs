@@ -657,13 +657,14 @@ function search(input,attempts=3){
  }catch(e){history.push({attempt:i,difficulty,reason,status:"INVALID",error:e.message});reason="invalid geometry: new layout";}}
  return {best,history,cache:session.stats()};
 }
-const research=require("./research-v3.cjs").factory(C),experimental=require("./research-experiments.cjs").factory(C),movement=require("./research-movement.cjs"),formation=require("./research-formation.cjs"),bossDesign=require("./research-boss.cjs"),barrage=require("./research-barrage.cjs"),timeline=require("./research-timeline.cjs");
+const research=require("./research-v3.cjs").factory(C),experimental=require("./research-experiments.cjs").factory(C),movement=require("./research-movement.cjs"),formation=require("./research-formation.cjs"),bossDesign=require("./research-boss.cjs"),barrage=require("./research-barrage.cjs"),timeline=require("./research-timeline.cjs"),objectDesign=require("./research-objects.cjs");
 function researchAudit(d,opts={}){
  const built=compile(d);fail(!built.unsupported.length,"engine unsupported: "+built.unsupported.join(","));
  const mode=opts.mode??"primary",policy=opts.policy??"authored";
  fail(["primary","minimum"].includes(mode),"invalid research build");
  const state=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;
  const route=research.makeRoute(d,policy);
+ if(opts.objectDesign!==undefined){fail(!opts.timeline&&!opts.patches&&!opts.experimental&&!opts.safety&&!opts.movement&&!opts.formation&&!opts.bossDesign&&!opts.barrage&&opts.compareMode===undefined,"오브제 연구는 단독 A/B 실행");const exp=objectDesign.prepare(built.definition,opts.objectDesign),OC=objectDesign.engine(),OR=require("./research-v3.cjs").factory(OC);const baseline=research.run(d.id,built.definition,state,route,policy),variant=OR.run(d.id,exp.definition,state,route,policy,objectDesign.hooks(exp));return {baseline,variant,delta:research.compare(baseline,variant),objectDesign:exp.profile,experimentalOnly:true,mode,route};}
  if(opts.timeline!==undefined){fail(!opts.patches&&!opts.experimental&&!opts.safety&&!opts.movement&&!opts.formation&&!opts.bossDesign&&!opts.barrage&&opts.compareMode===undefined,"통합 타임라인은 독립 A/B 실행");const exp=timeline.prepare(built.definition,opts.timeline),TC=timeline.engine(),TR=require("./research-v3.cjs").factory(TC);const baseline=research.run(d.id,built.definition,state,route,policy),variant=TR.run(d.id,exp.definition,state,route,policy,timeline.hooks(exp));return {baseline,variant,delta:research.compare(baseline,variant),timeline:exp.normalized,experimentalOnly:true,mode,route};}
  if(opts.barrage!==undefined){fail(!opts.patches&&!opts.experimental&&!opts.safety&&!opts.movement&&!opts.formation&&!opts.bossDesign&&opts.compareMode===undefined,"탄막 연구는 단독 A/B 실행");const exp=barrage.prepare(built.definition,opts.barrage),PC=barrage.engine(),PR=require("./research-v3.cjs").factory(PC);const baseline=research.run(d.id,built.definition,state,route,policy),variant=PR.run(d.id,exp.definition,state,route,policy,barrage.hooks(exp));return {baseline,variant,delta:research.compare(baseline,variant),barrage:exp.profile,experimentalOnly:true,mode,route};}
  if(opts.bossDesign!==undefined){fail(!opts.patches&&!opts.experimental&&!opts.safety&&!opts.movement&&!opts.formation&&opts.compareMode===undefined,"보스 연구는 단독 A/B 실행");const exp=bossDesign.prepare(built.definition,opts.bossDesign),BC=bossDesign.engine(),BR=require("./research-v3.cjs").factory(BC);const baseline=research.run(d.id,built.definition,state,route,policy),variant=BR.run(d.id,exp.definition,state,route,policy,bossDesign.hooks(exp));return {baseline,variant,delta:research.compare(baseline,variant),bossDesign:exp.profile,experimentalOnly:true,mode,route};}
@@ -676,7 +677,7 @@ function researchAudit(d,opts={}){
  return {baseline,mode,route};
 }
 function researchTimelinePlan(d){const b=compile(d);fail(!b.unsupported.length,"engine unsupported");return timeline.plan(b.definition);}
-function researchCatalog(){return {...research.catalog(),experimentalPresets:experimental.catalog(),movement:movement.catalog(),formation:formation.catalog(),bossDesign:bossDesign.catalog(),barrage:barrage.catalog()};}
+function researchCatalog(){return {...research.catalog(),experimentalPresets:experimental.catalog(),movement:movement.catalog(),formation:formation.catalog(),bossDesign:bossDesign.catalog(),barrage:barrage.catalog(),objectDesign:objectDesign.catalog()};}
 function researchDiversity(d,opts={}){
  const count=opts.count??12,replayCount=opts.replayCount??3;fail(integer(count,1,100)&&integer(replayCount,0,Math.min(8,count)),"diversity sample bounds");compile(d);
  const A=require("./research-audits.cjs").factory(C),rows=[];let replayed=0;
