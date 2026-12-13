@@ -1,9 +1,9 @@
 {
   "runId": "49112124418",
-  "updatedAt": "2026-12-13T12:56:00.254Z",
+  "updatedAt": "2026-12-13T12:56:56.918Z",
   "phase": "BUILD",
   "cohort": 39,
-  "steps": 6728,
+  "steps": 6732,
   "workers": 5,
   "active": [
     "1-5",
@@ -31,46 +31,52 @@
     },
     {
       "id": "1-3",
-      "attempts": 138,
+      "attempts": 141,
       "totalAttempts": 1651,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
-        "MONSTER_STUCK"
+        "IDLE_SURVIVED"
       ],
-      "repair": "SWITCH_ENTRY_GEOMETRY",
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES",
       "learning": {
-        "family": "crowd-or-geometry",
-        "context": "edge-crowd",
+        "family": "idle-pressure",
+        "context": "no-hit",
         "selected": null,
         "rows": [
           {
-            "kind": "redistribute-observed-crowd",
-            "key": "bc88065b",
-            "score": -100,
-            "gain": 0,
-            "result": "stuck",
-            "hp": 77.28249999999998,
-            "seconds": 30.25
+            "kind": "cover-missed-aim-line",
+            "key": "76ee4ad1",
+            "score": 10000,
+            "gain": 9900.2925,
+            "result": "lost",
+            "hp": 0,
+            "seconds": 56.4,
+            "fullPassed": false,
+            "fullFlags": [
+              "ALL_KILLS_PLAYTEST_FAILED",
+              "PLAYTEST_HP_MARGIN"
+            ],
+            "regressed": true
           },
           {
-            "kind": "relocate-measured-blocker",
-            "key": "f968dea4",
-            "score": -100,
-            "gain": 0,
-            "result": "stuck",
-            "hp": 58.427499999999995,
-            "seconds": 32.5
+            "kind": "relocate-zero-hit-turret",
+            "key": "575d1068",
+            "score": 78.77499999999996,
+            "gain": -20.932499999999962,
+            "result": "won",
+            "hp": 42.450000000000074,
+            "seconds": 47.75
           },
           {
-            "kind": "relocate-measured-blocker",
-            "key": "47809392",
-            "score": -100,
+            "kind": "vary-large-enemy-attack",
+            "key": "3973c01f",
+            "score": 99.70749999999992,
             "gain": 0,
-            "result": "stuck",
-            "hp": 54.13749999999998,
-            "seconds": 32.75
+            "result": "timeout",
+            "hp": 0.5850000000001359,
+            "seconds": 75
           }
         ]
       }
@@ -153,48 +159,77 @@
     },
     {
       "id": "1-8",
-      "attempts": 63,
+      "attempts": 64,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
-        "MONSTER_STUCK"
+        "IDLE_SURVIVED"
       ],
-      "repair": "SWITCH_ENTRY_GEOMETRY",
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES",
       "learning": {
-        "family": "crowd-or-geometry",
-        "context": "crowd",
-        "selected": null,
+        "family": "idle-pressure",
+        "context": "insufficient-pressure",
+        "selected": "cover-missed-aim-line",
         "rows": [
           {
-            "kind": "redistribute-observed-crowd",
-            "key": "013362b8",
-            "score": -100,
-            "gain": 0,
-            "result": "stuck",
-            "hp": 25.100000000000083,
-            "seconds": 40
+            "kind": "cover-missed-aim-line",
+            "key": "21e626f3",
+            "score": 65.79375,
+            "gain": 26.4,
+            "result": "timeout",
+            "hp": 68.41249999999998,
+            "seconds": 83,
+            "fullPassed": false,
+            "fullFlags": [
+              "IDLE_SURVIVED"
+            ],
+            "regressed": false
           },
           {
-            "kind": "relocate-measured-blocker",
-            "key": "c95f0975",
+            "kind": "reinforce-proven-hit-source",
+            "key": "6802e9e7",
+            "score": 44.34374999999999,
+            "gain": 4.949999999999989,
+            "result": "timeout",
+            "hp": 111.31250000000001,
+            "seconds": 83
+          },
+          {
+            "kind": "relocate-zero-hit-turret",
+            "key": "30e5b2d1",
             "score": -100,
-            "gain": 0,
+            "gain": -139.39375,
             "result": "stuck",
-            "hp": 63.8750000000001,
+            "hp": 42.012499999999974,
             "seconds": 34.25
           },
           {
-            "kind": "relocate-measured-blocker",
-            "key": "166836f2",
-            "score": -100,
+            "kind": "vary-large-enemy-attack",
+            "key": "6dc88dd8",
+            "score": 39.393750000000004,
             "gain": 0,
-            "result": "stuck",
-            "hp": 54.8000000000001,
-            "seconds": 36
+            "result": "timeout",
+            "hp": 121.21249999999999,
+            "seconds": 83
+          },
+          {
+            "kind": "relocate-zero-hit-turret",
+            "key": "27db3c41",
+            "score": 10000,
+            "gain": 9960.60625,
+            "result": "lost",
+            "hp": 0,
+            "seconds": 44.9,
+            "fullPassed": false,
+            "fullFlags": [
+              "MONSTER_STUCK"
+            ],
+            "regressed": true
           }
-        ]
+        ],
+        "fullPassed": false
       }
     },
     {
