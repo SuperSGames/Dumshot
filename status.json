@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "b2bcb24b68a93b5f18003fff8f2b827b82d5bfc9",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T13:50:18.799Z",
+  "updatedAt": "2026-12-13T13:50:28.803Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -33,12 +33,23 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "turret-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "blast",
