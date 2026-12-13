@@ -1,0 +1,11 @@
+"use strict";
+const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),B=require("./game-bridge.cjs"),{dispatch}=require("./server.cjs");
+const d=dispatch("editorseed",{}),before=JSON.stringify(d),timeline={profiles:{movement:{type:"all",speedFactor:.85},formation:{members:2,layout:"line",swayAmplitude:0},bossDesign:{type:"tank",soloEnabled:false},barrage:{source:"turret",cycles:2},objectDesign:{trigger:"either",chainDelay:12},weaponDesign:{left:{pierce:1},right:{enabled:false}},feelDesign:{general:{visual:false,audio:false}}}};
+const pack=B.makePack(d,timeline),copy=JSON.parse(JSON.stringify(pack));assert.equal(pack.digest,copy.digest);assert.equal(JSON.stringify(d),before);
+assert.throws(()=>B.resolve({...copy,digest:"bad"}),/digest/);assert.throws(()=>B.resolve(copy,{revision:"other"}),/revision/);
+const html=B.buildPreview(copy);assert.ok(html.includes("설계 전투 시작"));assert.ok(html.includes("labBridge.step(g,C.TICK)"));assert.ok(html.includes("persist=()=>{}"));assert.ok(html.includes("저장·보상·진행도 미반영"));const script=html.split("<script>")[1].split("</script>")[0];new Function(script);
+const game=new Function(B.buildRuntime(copy)+";return {C,labBridge};")(),r=L.researchAudit(d,{timeline:copy.timeline}),g=game.labBridge.start();let i=0;const route=r.route,frames=r.variant.frames;
+for(let j=0;j<r.variant.ticks;j++){while(i+1<route.length&&route[i+1][0]<=g.tick)i++;g.targetX=route[i][1];g.targetY=route[i][2];game.labBridge.step(g,game.C.TICK);const f=frames.find(f=>f.t===g.tick);if(f){assert.equal(g.hp,f.hp);assert.deepEqual([g.x,g.y],f.player);assert.deepEqual(g.shots.map(b=>[b.x,b.y]),f.shots);assert.deepEqual(g.hostile.map(b=>[b.x,b.y,b.radius??2,b.id]),f.hostile);assert.deepEqual(g.enemies.map(e=>[e.x,e.y,e.type,e.hp]),f.enemies.map(e=>e.slice(0,4)));}}
+assert.equal(g.result??"timeout",r.variant.result);assert.equal(g.kills,r.variant.kills);assert.equal(g.escaped,r.variant.escaped);assert.equal(g.tick,r.variant.ticks);assert.equal(game.labBridge.report().ticks,r.variant.ticks);
+const g2=game.labBridge.start();assert.equal(g2.tick,0);assert.equal(g2.kills,0);assert.equal(g2.hp,g2.maxHp);assert.notEqual(g2,g);
+console.log("Game pack passed: full native script parses; same seven-profile combat and projectiles at every sampled frame; restart and isolated state.");
