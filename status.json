@@ -1,13 +1,13 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:06:19.167Z",
+  "updatedAt": "2026-12-13T14:07:10.346Z",
   "phase": "RECHECK",
   "cohort": 53,
-  "steps": 6810,
+  "steps": 6811,
   "workers": 2,
   "active": [
-    "1-10",
-    "1-14"
+    "1-14",
+    "1-17"
   ],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
@@ -18,7 +18,6 @@
     "strict": 0
   },
   "recheckPending": [
-    "1-10",
     "1-14",
     "1-17",
     "1-19",
@@ -242,7 +241,7 @@
         "lastReview": null
       },
       "labAdaptive": null,
-      "repair": "MEASURED_CAUSAL_REPAIR",
+      "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
     {
