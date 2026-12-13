@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.09");
+assert.equal(cat.version,"3.10");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -74,4 +74,11 @@ const oe=OD.prepare(of,{trigger:"player-shot",fuseTicks:0,chainDelay:12,chainRad
 const shoot=(col)=>{const o=og.obstacles.find(o=>o.col===col),r=OC.obstacleRect(og,o);og.shots.push({x:r.x+r.w/2,y:r.y+r.h+5,vx:0,vy:-600,damage:100,life:1});};
 shoot(1);for(let i=0;i<20;i++){oh.before(og);OC.step(og,OC.TICK);oh.after(og);}assert.equal(og.labObjectMetrics.exploded,2);assert.equal(og.labObjectMetrics.chains,1);assert.ok(!og.obstacles.some(o=>o.kind==="barrel"));shoot(3);for(let i=0;i<5;i++){oh.before(og);OC.step(og,OC.TICK);oh.after(og);}assert.equal(og.labObjectMetrics.destroyed,1);
 const cp=OD.prepare({...bf,spawns:[[1,"boss",207,84]],obstacles:[],turrets:[{id:"turret-test",kind:"gun_turret",fire:"aimed",col:2,row:-7,hp:200,angle:90,rotation:360,aimMode:"fixed",range:650,windup:.25,cooldown:.3,count:1,speed:100,spread:0,damage:5,startTick:1,endTick:1200}]},{coopMode:"sync",coopPeriod:60,coopWindow:5,coopStart:1});const cg=OC.verificationStart(prep.state,d.id,cp.definition),ch=OD.hooks(cp);cg.trace=[];ch.start(cg);for(const w of cg.hands)w.fire=999;cg.pet.mode="rest";cg.pet.rest=999;cg.hp=cg.maxHp=10000;for(let i=0;i<180;i++){ch.before(cg);OC.step(cg,OC.TICK);ch.after(cg);}assert.ok(cg.labObjectMetrics.warningTicks.length>0);assert.ok(cg.labObjectMetrics.warningTicks.every(e=>(e.tick-1)%60<5));
+const WD=require("./research-weapons.cjs");assert.throws(()=>WD.validate({skills:{power:6}}));assert.throws(()=>WD.validate({left:{pierce:6}}));assert.throws(()=>WD.instrument("bad"));
+const wr=L.researchAudit(d,{weaponDesign:{left:{damageFactor:1.25,pierce:2},right:{enabled:false},skills:{power:2}}});assert.ok(wr.experimentalOnly);assert.ok(wr.variant.frames.length>1);assert.equal(wr.variant.weaponMetrics.hands[1].projectiles,0);assert.ok(wr.variant.weaponMetrics.hands[0].projectiles>0);assert.ok(wr.baseline.weaponMetrics.hands[1].projectiles>0);
+const wn=L.researchAudit(d,{weaponDesign:{}});assert.equal(wn.variant.hp,wn.baseline.hp);assert.deepEqual(wn.variant.weaponMetrics,wn.baseline.weaponMetrics);const ordinary=L.researchAudit(d,{}).baseline;assert.equal(wn.baseline.result,ordinary.result);assert.equal(wn.baseline.hp,ordinary.hp);assert.equal(wn.baseline.kills,ordinary.kills);
+const wt=L.researchAudit(d,{timeline:{profiles:{movement:{type:"all"},weaponDesign:{right:{enabled:false}}}}});assert.ok(wt.variant.movementMetrics);assert.equal(wt.variant.weaponMetrics.hands[1].projectiles,0);
+const WC=WD.engine(),wf={...bf,spawns:[[1,"boss",207,84],[1,"walker",207,-16]],obstacles:[],turrets:[]},we=WD.prepare(wf,{left:{pierce:2,pierceFactor:.75},right:{enabled:false}}),wh=WD.hooks(we),wg=WC.verificationStart(wh.prepareState(prep.state),d.id,we.definition);wg.trace=[];wh.start(wg);wg.hands[0].fire=999;wg.pet.mode="rest";wg.pet.rest=999;wg.hp=wg.maxHp=10000;
+wh.before(wg);WC.step(wg,WC.TICK);wh.after(wg);const wboss=wg.enemies.find(x=>x.type==="boss");wboss.x=207;wboss.y=160;wboss.hp=wboss.maxHp=10000;const walker=wg.enemies.find(x=>x.type==="walker");walker.x=207;walker.y=245;walker.hp=walker.maxHp=1000;walker.entryComplete=true;walker.speed=0;wboss.speed=0;
+wg.shots.push({side:0,weapon:"pistol",level:1,x:207,y:300,vx:0,vy:-600,damage:40,life:1.5,labW:{id:1,seen:[],remaining:2,hit:false,ended:false}});wg.labWeaponMetrics.hands[0].projectiles=1;for(let i=0;i<35&&!wg.result;i++){wh.before(wg);WC.step(wg,WC.TICK);wh.after(wg);}wh.finish(wg);const wm=wg.labWeaponMetrics.hands[0];assert.ok(wm.enemyHits>=2);assert.equal(wm.hitProjectiles,1);assert.ok(wm.pierces>=2);assert.ok(wm.enemyDamage>=69&&wm.enemyDamage<=70.001);
 console.log("V3 research smoke passed (real engine, not stage certification)");

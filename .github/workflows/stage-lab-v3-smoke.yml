@@ -10,6 +10,7 @@ on:
       - 'tools/stage-lab/research-barrage.cjs'
       - 'tools/stage-lab/research-timeline.cjs'
       - 'tools/stage-lab/research-objects.cjs'
+      - 'tools/stage-lab/research-weapons.cjs'
       - 'tools/stage-lab/test-research-v3.cjs'
       - 'tools/stage-lab/lab-core.cjs'
       - 'tools/stage-lab/server.cjs'
