@@ -38,11 +38,10 @@ function buildPreview(pack,{baseHref="/"}={}){
  const patch=(a,b)=>{const i=html.indexOf(a);fail(i>=0&&html.indexOf(a,i+a.length)===-1,"game bridge anchor changed: "+a.slice(0,100));html=html.slice(0,i)+b+html.slice(i+a.length);};
  fail(baseHref==="/"||baseHref==="./","invalid base href");
  patch("<head>","<head><base href=\""+baseHref+"\">");
- patch("})();(function mount(C){","})();\n/* DUMSHOT_BRIDGE_START */\n"+runtime(res)+"\n/* DUMSHOT_BRIDGE_END */\n(function mount(C){");
  // All preview state is ephemeral; no live progression or preference writes.
  const readStart='saveKey=labPreview?"dumshot-lab-preview-522":"dumshot-v010",read=()=>{let x;try{x=C.migrate(JSON.parse(localStorage.getItem(saveKey)))}catch{x=C.blank()}if(labPreview)x.seed=42;return x},persist=()=>{try{localStorage.setItem(saveKey,JSON.stringify(s))}catch{}};';
  patch(readStart,"saveKey='dumshot-stage-pack-ephemeral',read=()=>JSON.parse("+json(JSON.stringify(res.prep.state))+"),persist=()=>{};");
- patch('function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify(prefs))}catch{}}','function savePrefs(){}');
+ patch('function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify(prefs));}catch{}}','function savePrefs(){}');
  patch('const battle=C.start(s,mode,n);','const battle=labBridge.start();');
  patch('C.step(g,C.TICK);if(releasePending)','labBridge.step(g,C.TICK);if(releasePending)');
  patch('bind("stage",()=>go("map"));','bind("stage",()=>{labBridge.unlock(prefs);begin("stage",null);});');
@@ -67,6 +66,7 @@ function buildPreview(pack,{baseHref="/"}={}){
  patch('ctx.imageSmoothingQuality="high";paintGround(ctx,g);','ctx.imageSmoothingQuality="high";paintGround(ctx,g);ctx.translate(...labBridge.shake(g));');
  patch('drawFX(ctx,g,"front",pose);','for(const w of labBridge.cueWarnings(g))token("!",w.q.x+Math.cos(w.angle)*30,w.q.y+Math.sin(w.angle)*30,"#ff9060",19);drawFX(ctx,g,"front",pose);');
  patch('for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);raf=','for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);labBridge.advanceVisual(g,dt,0);raf=');
+ patch("})();(function mount(C){","})();\n/* DUMSHOT_BRIDGE_START */\n"+runtime(res)+"\n/* DUMSHOT_BRIDGE_END */\n(function mount(C){");
  return html;
 }
 function buildRuntime(pack){const res=resolve(pack),html=TL.instrument(res.src.html),core=html.split("<script>")[1].split("})();(function mount(C)")[0]+"})();";return core.replace("g.fx.push({kind,x,y,age:0,life,id:++g.fxId,...opts});","g.fx.push({kind,x,y,age:0,life,id:++g.fxId,...opts});labBridge.recordFX(g,g.fx.at(-1));")+"\n"+runtime(res);}
