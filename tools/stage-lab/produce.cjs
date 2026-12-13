@@ -14,8 +14,8 @@ function run(args=[],api=dispatch,io={log:console.log,save:(name,value)=>{const 
   while(q.phase!=="COMPLETE"){
    if(stop()||steps>=opts.maxSteps)return {status:"PAUSED",region,steps,counts:q.counts};
    if(q.phase==="BLOCKED"){
-    if(q.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED"||q.budget>=opts.maxBudget)return {status:"BLOCKED",region,steps,blocker:q.blocker};
-    q=api("regionbatch",{...a,action:"extend",more:Math.min(opts.attempts,opts.maxBudget-q.budget)});report();continue;
+    if(q.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED")return {status:"BLOCKED",region,steps,blocker:q.blocker};
+    q=q.budget>=opts.maxBudget?api("regionbatch",{...a,action:"recycle"}):api("regionbatch",{...a,action:"extend",more:Math.min(opts.attempts,opts.maxBudget-q.budget)});steps++;report();continue;
    }
    q=api("regionbatch",{...a,action:"step"});steps++;report();
   }
@@ -24,5 +24,5 @@ function run(args=[],api=dispatch,io={log:console.log,save:(name,value)=>{const 
  }
  return {status:"COMPLETE",steps,from:opts.from,to:opts.to};
 }
-if(require.main===module){try{let stopping=false;process.on("SIGINT",()=>{stopping=true;});const r=run(process.argv.slice(2),dispatch,undefined,()=>stopping);console.log(JSON.stringify(r));if(r.status==="BLOCKED")process.exitCode=2;}catch(e){console.error(e.stack);process.exitCode=1;}}
+if(require.main===module){try{let stopping=false;process.on("SIGINT",()=>{stopping=true;});process.on("SIGTERM",()=>{stopping=true;});const r=run(process.argv.slice(2),dispatch,undefined,()=>stopping);console.log(JSON.stringify(r));if(r.status==="BLOCKED")process.exitCode=2;}catch(e){console.error(e.stack);process.exitCode=1;}}
 module.exports={run};
