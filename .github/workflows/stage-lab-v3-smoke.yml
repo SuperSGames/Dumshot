@@ -24,6 +24,9 @@ on:
       - 'tools/stage-lab/test-game-bridge-browser.cjs'
       - 'tools/stage-lab/representative-stages.cjs'
       - 'tools/stage-lab/representative-parallel.cjs'
+      - 'tools/stage-lab/learning-memory.cjs'
+      - 'tools/stage-lab/learning-baseline.json'
+      - 'tools/stage-lab/test-learning-memory.cjs'
       - 'tools/stage-lab/adaptive-balance.cjs'
       - 'tools/stage-lab/test-adaptive-balance.cjs'
       - 'tools/stage-lab/test-representative-stages.cjs'
@@ -76,19 +79,26 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       LAB_STAGE_CACHE_DIR: .lab-stage-cache
+      LAB_LEARNING_DIR: .lab-stage-cache/learning
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: ${{ env.LAB_STAGE_CACHE_DIR }}
           key: lab-stage-v1-${{ runner.os }}-${{ hashFiles('index.html', 'tools/stage-lab/*.cjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             lab-stage-v1-${{ runner.os }}-
       - run: node tools/stage-lab/test-adaptive-balance.cjs
+      - run: node tools/stage-lab/test-learning-memory.cjs
       - run: node tools/stage-lab/publish-progress.cjs analysis "$RUNNER_TEMP/representative-review"
+      - if: always() && !cancelled()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.LAB_STAGE_CACHE_DIR }}
+          key: lab-stage-v1-${{ runner.os }}-${{ hashFiles('index.html', 'tools/stage-lab/*.cjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         with:
           name: representative-five-stage-packs
