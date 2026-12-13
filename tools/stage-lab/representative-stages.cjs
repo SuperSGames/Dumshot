@@ -90,12 +90,13 @@ function evaluate(recipe,design){
  return {runs,best,idle,score,qualifies,easiest,winCount:wins.length,playbacks:raw.map(SD.playback)};
 }
 let cache=null;
-function build(){if(cache)return cache;const stages=[];
+function build(onProgress=()=>{}){if(cache)return cache;const stages=[];
  const controls={horde:4,formation:9,blast:6,barrage:2,boss:0};
- for(const recipe of recipes){const history=[],base=controls[recipe.key];
+ for(const recipe of recipes){const history=[],base=controls[recipe.key],budget=recipe.key==="boss"?1:36;
+  onProgress({type:"stage-start",key:recipe.key,name:recipe.name,budget});
   const compareProfile=SD.validate({}).profile;
   const neighborCheck=(q,ev)=>{if(!stages.length)return 0;const def=TL.prepare(L.compile(q.draft).definition,q.timeline).definition,v={normal:SD.vector(def),mirror:SD.vector(def,true)};let warnings=0;for(const other of stages){const o=TL.prepare(L.compile(other.draft).definition,other.timeline).definition,ov={normal:SD.vector(o),mirror:SD.vector(o,true)};if(SD.structure(v,ov,compareProfile).score>=compareProfile.nearThreshold||SD.play(ev.playbacks,other.playbacks)?.score>=compareProfile.playThreshold)warnings++;}return warnings;};
-  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:q=>evaluate(recipe,q),featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget:recipe.key==="boss"?1:36,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}))});
+  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:q=>evaluate(recipe,q),featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>{console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}));onProgress({type:"attempt",key:recipe.key,attempt:r.id+1,budget,record:r});}});
   history.push(...search.history);
   const a={...search.winner.design,...search.winner.evaluation,attempt:search.winner.design.draft.attempt,variant:search.winner.id};
   const pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];
@@ -104,10 +105,12 @@ function build(){if(cache)return cache;const stages=[];
   if(a.easiest!==null&&a.easiest>.85)flags.push("LOW_DAMAGE_ON_EASIEST_ROUTE");
   if(a.winCount<2&&recipe.key!=="boss")flags.push("ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE");
   stages.push({key:recipe.key,name:recipe.name,intent:recipe.intent,attempt:a.attempt,variant:a.variant,draft:a.draft,timeline:pack.timeline,pack,best:a.best,idle:a.idle,runs:a.runs,winCount:a.winCount,easiest:a.easiest,playbacks:a.playbacks,flags,history,search:{attempted:search.attempted,stop:search.stop,selected:search.winner.id,errors:search.errors}});
+  onProgress({type:"stage-done",key:recipe.key,attempt:search.attempted,budget,flags,best:a.best.result,winCount:a.winCount});
  }
+ onProgress({type:"diversity"});
  const rows=stages.map(x=>{const def=TL.prepare(L.compile(x.draft).definition,x.timeline).definition;return {key:x.key,signature:L.signature(x.draft),features:{normal:SD.vector(def),mirror:SD.vector(def,true)},playbacks:x.playbacks};});
  const diversity=SD.report(rows,SD.validate({}));for(const pair of diversity.pairs.filter(x=>x.flags.includes("SIMILAR_STRUCTURE")||x.flags.includes("SIMILAR_PLAYBACK")))for(const key of [pair.a,pair.b]){const q=stages.find(x=>x.key===key);q.flags.push("SIMILAR_TO_"+(pair.a===key?pair.b:pair.a));}cache={schema:1,status:"UNAPPROVED_GAME_TEST",sampleQualityReady:stages.every(s=>!s.flags.length),stages,diversity:{pairs:diversity.pairs.map(x=>({a:x.a,b:x.b,structure:x.structure,play:x.play,flags:x.flags})),summary:diversity.summary},scope:"동일 1-1 샌드박스 노드·최저 성장 기반 독립 시안 5개. 고정 입력 정책의 실제 게임 엔진 결과; 사람 재미/출시 승인/지역 제작 완료 아님. 실측 실패 원인별 피드백 탐색, 6종 이동 공략과 무조작 비교. 가장 쉬운 성공 경로의 잔여 체력도 검사하며, 미달 후보는 경고 상태로 보존."};return cache;
 }
-function list(){const {stages,...rest}=build();return {...rest,stages:stages.map(({draft,timeline,pack,playbacks,...s})=>s)};}
-function get(key){const s=build().stages.find(x=>x.key===key);if(!s)throw Error("unknown representative stage");return s;}
+function list(result=build()){const {stages,...rest}=result;return {...rest,stages:stages.map(({draft,timeline,pack,playbacks,...s})=>s)};}
+function get(key,result=build()){const s=result.stages.find(x=>x.key===key);if(!s)throw Error("unknown representative stage");return s;}
 module.exports={recipes,build,list,get};
