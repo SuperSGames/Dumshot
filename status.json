@@ -1,9 +1,9 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:31:33.019Z",
+  "updatedAt": "2026-12-13T14:32:22.009Z",
   "phase": "RECHECK",
   "cohort": 58,
-  "steps": 7132,
+  "steps": 7143,
   "workers": 2,
   "active": [
     "1-3",
@@ -62,17 +62,18 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 58,
+        "revision": 61,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 58,
+          "revision": 61,
           "flags": [
             "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
+            "PLAYTEST_HP_MARGIN",
+            "INTRO_RHYTHM_FAILED"
           ],
           "passed": false,
-          "reward": -1,
-          "at": "2026-12-13T14:31:14.773Z"
+          "reward": -2,
+          "at": "2026-12-13T14:32:01.804Z"
         },
         "stats": {
           "replay-original": {
@@ -92,8 +93,8 @@
             "reward": 0.17600000000000024
           },
           "rebuild-policy": {
-            "count": 41,
-            "reward": -29.615990000000004
+            "count": 44,
+            "reward": -34.95664000000001
           },
           "dodge-window": {
             "count": 12,
@@ -347,17 +348,17 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 249,
+        "revision": 257,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 249,
+          "revision": 257,
           "flags": [
             "ALL_KILLS_PLAYTEST_FAILED",
             "PLAYTEST_HP_MARGIN"
           ],
           "passed": false,
           "reward": -1,
-          "at": "2026-12-13T14:31:32.988Z"
+          "at": "2026-12-13T14:32:21.980Z"
         },
         "stats": {
           "replay-original": {
@@ -377,8 +378,8 @@
             "reward": 0
           },
           "rebuild-policy": {
-            "count": 236,
-            "reward": -264.37945
+            "count": 244,
+            "reward": -275.0584
           },
           "dodge-window": {
             "count": 12,
