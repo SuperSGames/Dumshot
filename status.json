@@ -1,21 +1,21 @@
 {
   "runId": "49113366330",
-  "updatedAt": "2026-12-13T13:09:58.110Z",
+  "updatedAt": "2026-12-13T13:11:21.618Z",
   "phase": "RECHECK",
-  "cohort": 42,
-  "steps": 6769,
+  "cohort": 43,
+  "steps": 6771,
   "workers": 5,
   "active": [
     "1-1",
     "1-4",
     "1-9",
-    "1-21",
-    "1-14"
+    "1-14",
+    "1-17"
   ],
   "auditRevision": "crowd-navigation-2",
   "counts": {
     "total": 24,
-    "local": 19,
+    "local": 18,
     "growth": 0,
     "strict": 0
   },
@@ -23,9 +23,7 @@
     "1-1",
     "1-4",
     "1-9",
-    "1-21",
     "1-14",
-    "1-6",
     "1-17",
     "1-19",
     "1-12",
@@ -175,10 +173,12 @@
       "id": "1-6",
       "attempts": 15,
       "totalAttempts": 0,
-      "local": true,
+      "local": false,
       "growth": false,
       "strict": false,
-      "flags": [],
+      "flags": [
+        "MONSTER_STUCK"
+      ],
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
