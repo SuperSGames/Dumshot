@@ -1,22 +1,45 @@
 {
-  "runId": "49112124418",
-  "updatedAt": "2026-12-13T13:00:48.791Z",
-  "phase": "BUILD",
-  "cohort": 39,
-  "steps": 6762,
+  "runId": "49113366330",
+  "updatedAt": "2026-12-13T13:08:08.040Z",
+  "phase": "RECHECK",
+  "cohort": 42,
+  "steps": 6768,
   "workers": 5,
   "active": [
-    "1-5",
-    "1-3",
-    "1-8"
+    "1-1",
+    "1-4",
+    "1-9",
+    "1-10",
+    "1-21"
   ],
+  "auditRevision": "crowd-navigation-2",
   "counts": {
     "total": 24,
-    "local": 21,
+    "local": 19,
     "growth": 0,
     "strict": 0
   },
-  "recheckPending": [],
+  "recheckPending": [
+    "1-1",
+    "1-4",
+    "1-9",
+    "1-10",
+    "1-21",
+    "1-14",
+    "1-6",
+    "1-17",
+    "1-19",
+    "1-12",
+    "1-15",
+    "1-18",
+    "1-22",
+    "1-20",
+    "1-16",
+    "1-13",
+    "1-23",
+    "1-11",
+    "1-24"
+  ],
   "stages": [
     {
       "id": "1-1",
@@ -31,70 +54,21 @@
     },
     {
       "id": "1-3",
-      "attempts": 154,
-      "totalAttempts": 1651,
+      "attempts": 0,
+      "totalAttempts": 1807,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
         "IDLE_CLEAR"
       ],
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES",
-      "learning": {
-        "family": "idle-pressure",
-        "context": "no-hit",
-        "selected": null,
-        "rows": [
-          {
-            "kind": "cover-missed-aim-line",
-            "key": "0a995df8",
-            "score": 10000,
-            "gain": 9941.10875,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 55.233333333333334,
-            "fullPassed": false,
-            "fullFlags": [
-              "MONSTER_STUCK"
-            ],
-            "regressed": true
-          },
-          {
-            "kind": "relocate-zero-hit-turret",
-            "key": "a7adedd1",
-            "score": -100,
-            "gain": -158.89124999999996,
-            "result": "stuck",
-            "hp": 146.06250000000006,
-            "seconds": 30
-          },
-          {
-            "kind": "vary-large-enemy-attack",
-            "key": "5f27bf6c",
-            "score": 58.89124999999997,
-            "gain": 0,
-            "result": "won",
-            "hp": 82.21750000000006,
-            "seconds": 45.88333333333333
-          }
-        ]
-      }
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES_RESEED",
+      "learning": null
     },
     {
       "id": "1-2",
       "attempts": 5,
       "totalAttempts": 1651,
-      "local": true,
-      "growth": false,
-      "strict": false,
-      "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED",
-      "learning": null
-    },
-    {
-      "id": "1-5",
-      "attempts": 317,
-      "totalAttempts": 0,
       "local": false,
       "growth": false,
       "strict": false,
@@ -102,51 +76,20 @@
         "MONSTER_STUCK"
       ],
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
-      "learning": {
-        "family": "crowd-or-geometry",
-        "context": "crowd",
-        "selected": "relocate-measured-blocker",
-        "rows": [
-          {
-            "kind": "redistribute-observed-crowd",
-            "key": "43eb6b0e",
-            "score": 297.75999999999993,
-            "gain": 397.75999999999993,
-            "result": "timeout",
-            "hp": 4.480000000000132,
-            "seconds": 83
-          },
-          {
-            "kind": "relocate-measured-blocker",
-            "key": "2c1427b3",
-            "score": 10000,
-            "gain": 10100,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 69.11666666666666,
-            "fullPassed": false,
-            "fullFlags": [
-              "IDLE_SURVIVED"
-            ],
-            "regressed": true
-          },
-          {
-            "kind": "relocate-measured-blocker",
-            "key": "a79418c8",
-            "score": 10000,
-            "gain": 10100,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 62.15,
-            "fullPassed": false,
-            "fullFlags": [
-              "MONSTER_STUCK"
-            ],
-            "regressed": false
-          }
-        ],
-        "fullPassed": false
-      }
+      "learning": null
+    },
+    {
+      "id": "1-5",
+      "attempts": 0,
+      "totalAttempts": 318,
+      "local": false,
+      "growth": false,
+      "strict": false,
+      "flags": [
+        "MONSTER_STUCK"
+      ],
+      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+      "learning": null
     },
     {
       "id": "1-4",
@@ -172,60 +115,16 @@
     },
     {
       "id": "1-8",
-      "attempts": 72,
-      "totalAttempts": 0,
+      "attempts": 0,
+      "totalAttempts": 73,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
         "MONSTER_STUCK"
       ],
-      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR_RESEED",
-      "learning": {
-        "family": "crowd-or-geometry",
-        "context": "edge-crowd",
-        "selected": "relocate-measured-blocker",
-        "rows": [
-          {
-            "kind": "redistribute-observed-crowd",
-            "key": "36d4376d",
-            "score": -100,
-            "gain": 0,
-            "result": "stuck",
-            "hp": 16.025000000000023,
-            "seconds": 33.75
-          },
-          {
-            "kind": "relocate-measured-blocker",
-            "key": "c4251654",
-            "score": 10000,
-            "gain": 10100,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 34.1,
-            "fullPassed": false,
-            "fullFlags": [
-              "MONSTER_STUCK"
-            ],
-            "regressed": false
-          },
-          {
-            "kind": "relocate-measured-blocker",
-            "key": "bc041f74",
-            "score": 10000,
-            "gain": 10100,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 33.28333333333333,
-            "fullPassed": false,
-            "fullFlags": [
-              "MONSTER_STUCK"
-            ],
-            "regressed": false
-          }
-        ],
-        "fullPassed": false
-      }
+      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+      "learning": null
     },
     {
       "id": "1-10",
@@ -242,11 +141,13 @@
       "id": "1-7",
       "attempts": 161,
       "totalAttempts": 0,
-      "local": true,
+      "local": false,
       "growth": false,
       "strict": false,
-      "flags": [],
-      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "flags": [
+        "MONSTER_STUCK"
+      ],
+      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
     {
