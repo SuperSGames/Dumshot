@@ -1,27 +1,23 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:11:19.510Z",
+  "updatedAt": "2026-12-13T14:12:48.798Z",
   "phase": "RECHECK",
-  "cohort": 56,
-  "steps": 6819,
+  "cohort": 57,
+  "steps": 6830,
   "workers": 2,
   "active": [
-    "1-13",
-    "1-11"
+    "1-3",
+    "1-15"
   ],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
   "counts": {
     "total": 24,
-    "local": 11,
+    "local": 10,
     "growth": 0,
     "strict": 0
   },
-  "recheckPending": [
-    "1-13",
-    "1-11",
-    "1-24"
-  ],
+  "recheckPending": [],
   "stages": [
     {
       "id": "1-1",
@@ -66,21 +62,33 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 1,
+        "revision": 4,
         "last": {
-          "kind": "replay-original",
-          "revision": 1,
+          "kind": "pressure-window",
+          "revision": 4,
           "flags": [
             "IDLE_CLEAR"
           ],
           "passed": false,
-          "reward": 0,
-          "at": "2026-12-13T14:03:44.181Z"
+          "reward": 0.17600000000000024,
+          "at": "2026-12-13T14:12:46.808Z"
         },
         "stats": {
           "replay-original": {
             "count": 1,
             "reward": 0
+          },
+          "measured-relocate-zero-hit-turret": {
+            "count": 1,
+            "reward": 0
+          },
+          "target-source": {
+            "count": 1,
+            "reward": 0
+          },
+          "pressure-window": {
+            "count": 1,
+            "reward": 0.17600000000000024
           }
         }
       },
@@ -330,21 +338,33 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 1,
+        "revision": 4,
         "last": {
-          "kind": "replay-original",
-          "revision": 1,
+          "kind": "pressure-window",
+          "revision": 4,
           "flags": [
-            "IDLE_SURVIVED"
+            "IDLE_CLEAR"
           ],
           "passed": false,
-          "reward": 1.3408499999999999,
-          "at": "2026-12-13T14:03:46.267Z"
+          "reward": 0,
+          "at": "2026-12-13T14:12:48.161Z"
         },
         "stats": {
           "replay-original": {
             "count": 1,
             "reward": 1.3408499999999999
+          },
+          "measured-relocate-zero-hit-turret": {
+            "count": 1,
+            "reward": 0.023100000000000592
+          },
+          "target-source": {
+            "count": 1,
+            "reward": 0
+          },
+          "pressure-window": {
+            "count": 1,
+            "reward": 0
           }
         }
       },
@@ -434,21 +454,30 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 1,
+        "revision": 3,
         "last": {
-          "kind": "replay-original",
-          "revision": 1,
+          "kind": "rebuild-policy",
+          "revision": 3,
           "flags": [
-            "INPUT_SENSITIVE"
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
           ],
           "passed": false,
-          "reward": 0,
-          "at": "2026-12-13T14:03:56.751Z"
+          "reward": -1,
+          "at": "2026-12-13T14:12:48.769Z"
         },
         "stats": {
           "replay-original": {
             "count": 1,
             "reward": 0
+          },
+          "dodge-window": {
+            "count": 1,
+            "reward": 0
+          },
+          "rebuild-policy": {
+            "count": 1,
+            "reward": -1
           }
         }
       },
@@ -608,19 +637,21 @@
       "id": "1-24",
       "attempts": 1,
       "totalAttempts": 1650,
-      "local": true,
+      "local": false,
       "growth": false,
       "strict": false,
-      "flags": [],
+      "flags": [
+        "INPUT_SENSITIVE"
+      ],
       "labRepairGate": {
-        "failures": 0,
+        "failures": 1,
         "limit": 15,
         "epoch": 0,
         "hold": null,
         "lastReview": null
       },
       "labAdaptive": null,
-      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "repair": "RECOVER_DODGE_WINDOW",
       "learning": null
     }
   ]
