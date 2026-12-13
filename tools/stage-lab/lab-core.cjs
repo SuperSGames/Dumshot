@@ -664,13 +664,22 @@ function researchAudit(d,opts={}){
  fail(["primary","minimum"].includes(mode),"invalid research build");
  const state=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;
  const route=research.makeRoute(d,policy);
- const baseline=research.run(d.id,built.definition,state,route,policy);
+ fail(!opts.safety||(!opts.experimental&&!opts.patches&&opts.compareMode===undefined),"회피 시험은 기존 규칙 단독 실행");const baseline=research.run(d.id,built.definition,state,route,policy,null,opts.safety??null);
  if(opts.experimental!==undefined){fail(!opts.patches&&opts.compareMode===undefined,"실험 모드에는 일반 초안 수정/장비 비교를 동시에 적용하지 않음");const exp=experimental.prepare(built.definition,opts.experimental),variant=research.run(d.id,exp.definition,state,route,policy,exp.hooks);return {baseline,variant,delta:research.compare(baseline,variant),experimental:exp.config,experimentalOnly:true,mode,route};}
  if(opts.compareMode!==undefined){fail(["primary","minimum"].includes(opts.compareMode),"invalid comparison build");fail(!opts.patches,"choose one comparison type");const s=opts.compareMode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;const variant=research.run(d.id,built.definition,s,route,policy);return {baseline,variant,delta:research.compare(baseline,variant),mode,compareMode:opts.compareMode,route};}
  if(opts.patches){const edit=research.changes(d,opts.patches),b=compile(edit.draft);fail(!b.unsupported.length,"variant unsupported: "+b.unsupported.join(","));const variant=research.run(d.id,b.definition,state,route,policy);return {baseline,variant,delta:research.compare(baseline,variant),diff:edit.diff,variantDraft:edit.draft,mode,route};}
  return {baseline,mode,route};
 }
 function researchCatalog(){return {...research.catalog(),experimentalPresets:experimental.catalog()};}
-return {researchAudit,researchCatalog,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+function researchDiversity(d,opts={}){
+ const count=opts.count??12,replayCount=opts.replayCount??3;fail(integer(count,1,100)&&integer(replayCount,0,Math.min(8,count)),"diversity sample bounds");compile(d);
+ const A=require("./research-audits.cjs").factory(C),rows=[];let replayed=0;
+ for(let i=0;i<count;i++){const row={seed:(d.seed+i)%2147483648,attempt:(d.attempt+i)%100,compiled:false,placementPassed:false};rows.push(row);
+  try{const q=draftCandidate({...d,seed:row.seed,attempt:row.attempt,authoredRoute:d.route});const b=compile(q);if(b.unsupported.length)throw Error(b.unsupported.join(","));row.compiled=true;row.features=A.features(b.definition);row.signature=signature(q);const sp=spawnQuality(b.definition);row.placementPassed=sp.passed===true;if(!row.placementPassed){row.error="spawn quality";continue;}if(replayed<replayCount){replayed++;const z=researchAudit(q,{mode:"primary",policy:"authored"}).baseline;row.replay={result:z.result,hp:z.hp,kills:z.kills,peakAlive:z.peakAlive,peakBullets:z.peakBullets,travel:z.travel};}}
+  catch(e){row.error=e.message;}
+ }
+ return {summary:A.summarize(rows),rows};
+}
+return {researchAudit,researchCatalog,researchDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

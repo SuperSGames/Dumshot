@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.02");
+assert.equal(cat.version,"3.03");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -16,4 +16,6 @@ const exp=L.researchAudit(d,{experimental:{weapon:{side:"0",damageFactor:1.2}}})
 const cap=L.researchAudit(d,{experimental:{crowd:{maxAlive:8,retryTicks:15}}});assert.equal(cap.variant.scheduled,cap.baseline.scheduled);
 const behavior=L.researchAudit(d,{experimental:{actor:{type:"walker",motion:"straight",activeSeconds:1,groupSize:3}}});assert.ok(behavior.variant.ticks>0);
 const boss=L.researchAudit(d,{experimental:{boss:{phaseA:{attack:"fan",count:3},solo:{attack:"cross",count:4}}}});assert.ok(boss.variant.ticks>0);
+const probe=L.researchAudit(d,{safety:{atTick:0,horizon:30,delay:0}});assert.equal(probe.baseline.safety.rows.length,9);assert.ok(probe.baseline.safety.rows.every(x=>x.ticks<=30));
+const distribution=L.researchDiversity(d,{count:2,replayCount:0});assert.equal(distribution.summary.total,2);
 console.log("V3 research smoke passed (real engine, not stage certification)");
