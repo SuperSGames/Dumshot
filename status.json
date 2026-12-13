@@ -1,14 +1,15 @@
 {
-  "runId": "49115371441",
-  "updatedAt": "2026-12-13T13:51:17.689Z",
-  "phase": "BUILD",
-  "cohort": 51,
-  "steps": 6804,
-  "workers": 5,
+  "runId": "49119005042",
+  "updatedAt": "2026-12-13T14:03:56.783Z",
+  "phase": "RECHECK",
+  "cohort": 52,
+  "steps": 6807,
+  "workers": 2,
   "active": [
-    "1-4"
+    "1-1",
+    "1-9"
   ],
-  "auditRevision": "crowd-navigation-3",
+  "auditRevision": "crowd-navigation-4",
   "blocker": null,
   "counts": {
     "total": 24,
@@ -16,7 +17,23 @@
     "growth": 0,
     "strict": 0
   },
-  "recheckPending": [],
+  "recheckPending": [
+    "1-1",
+    "1-9",
+    "1-10",
+    "1-21",
+    "1-14",
+    "1-17",
+    "1-19",
+    "1-12",
+    "1-22",
+    "1-20",
+    "1-16",
+    "1-13",
+    "1-23",
+    "1-11",
+    "1-24"
+  ],
   "stages": [
     {
       "id": "1-1",
@@ -33,6 +50,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -59,7 +77,26 @@
         },
         "lastReview": null
       },
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES_RESEED",
+      "labAdaptive": {
+        "revision": 1,
+        "last": {
+          "kind": "replay-original",
+          "revision": 1,
+          "flags": [
+            "IDLE_CLEAR"
+          ],
+          "passed": false,
+          "reward": 0,
+          "at": "2026-12-13T14:03:44.181Z"
+        },
+        "stats": {
+          "replay-original": {
+            "count": 1,
+            "reward": 0
+          }
+        }
+      },
+      "repair": "ADAPTIVE_POLICY_EXPERIMENT",
       "learning": null
     },
     {
@@ -73,18 +110,22 @@
         "MONSTER_STUCK"
       ],
       "labRepairGate": {
-        "failures": 1656,
+        "failures": 0,
         "limit": 15,
-        "epoch": 0,
-        "hold": {
+        "epoch": 1,
+        "hold": null,
+        "lastReview": {
+          "diagnosis": "Recorded movement/entry deadlock under old engine",
+          "fix": "v5.28 shared crowd and in-bounds entry repair; unchanged engine and replay inputs verified against diagnostic commit",
+          "regression": "30/30 independent combat replays without stuck, overlap, timeout or escape. Full stage certification still required. https://github.com/SuperSGames/Dumshot/actions/runs/49117555587",
+          "engineVersion": "5.28",
+          "fingerprint": "da41e9ef",
+          "diagnosisRun": "49117555587",
           "token": "1:42:1-2:0:1656:crowd-navigation-2",
-          "reason": "LAB_REPAIR_REQUIRED",
-          "flags": [
-            "MONSTER_STUCK"
-          ]
-        },
-        "lastReview": null
+          "failures": 1656
+        }
       },
+      "labAdaptive": null,
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -99,25 +140,29 @@
         "MONSTER_STUCK"
       ],
       "labRepairGate": {
-        "failures": 318,
+        "failures": 0,
         "limit": 15,
-        "epoch": 0,
-        "hold": {
+        "epoch": 1,
+        "hold": null,
+        "lastReview": {
+          "diagnosis": "Recorded movement/entry deadlock under old engine",
+          "fix": "v5.28 shared crowd and in-bounds entry repair; unchanged engine and replay inputs verified against diagnostic commit",
+          "regression": "30/30 independent combat replays without stuck, overlap, timeout or escape. Full stage certification still required. https://github.com/SuperSGames/Dumshot/actions/runs/49117555587",
+          "engineVersion": "5.28",
+          "fingerprint": "5039bdd1",
+          "diagnosisRun": "49117555587",
           "token": "1:42:2-2:0:318:crowd-navigation-2",
-          "reason": "LAB_REPAIR_REQUIRED",
-          "flags": [
-            "MONSTER_STUCK"
-          ]
-        },
-        "lastReview": null
+          "failures": 318
+        }
       },
+      "labAdaptive": null,
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
     {
       "id": "1-4",
-      "attempts": 1,
-      "totalAttempts": 0,
+      "attempts": 0,
+      "totalAttempts": 1,
       "local": false,
       "growth": false,
       "strict": false,
@@ -131,6 +176,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "INCREASE_TIMED_PRESSURE",
       "learning": null
     },
@@ -149,6 +195,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -163,18 +210,22 @@
         "MONSTER_STUCK"
       ],
       "labRepairGate": {
-        "failures": 73,
+        "failures": 0,
         "limit": 15,
-        "epoch": 0,
-        "hold": {
+        "epoch": 1,
+        "hold": null,
+        "lastReview": {
+          "diagnosis": "Recorded movement/entry deadlock under old engine",
+          "fix": "v5.28 shared crowd and in-bounds entry repair; unchanged engine and replay inputs verified against diagnostic commit",
+          "regression": "30/30 independent combat replays without stuck, overlap, timeout or escape. Full stage certification still required. https://github.com/SuperSGames/Dumshot/actions/runs/49117555587",
+          "engineVersion": "5.28",
+          "fingerprint": "9e097c49",
+          "diagnosisRun": "49117555587",
           "token": "1:42:3-4:0:73:crowd-navigation-2",
-          "reason": "LAB_REPAIR_REQUIRED",
-          "flags": [
-            "MONSTER_STUCK"
-          ]
-        },
-        "lastReview": null
+          "failures": 73
+        }
       },
+      "labAdaptive": null,
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -193,54 +244,9 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "MEASURED_CAUSAL_REPAIR",
-      "learning": {
-        "family": "idle-pressure",
-        "context": "no-hit",
-        "selected": "cover-missed-aim-line",
-        "rows": [
-          {
-            "kind": "cover-missed-aim-line",
-            "key": "742de0ec",
-            "score": 10000,
-            "gain": 9905.2,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 34.983333333333334,
-            "fullPassed": true,
-            "fullFlags": [],
-            "regressed": false
-          },
-          {
-            "kind": "relocate-zero-hit-turret",
-            "key": "7ffad89b",
-            "score": 94.80000000000003,
-            "gain": 0,
-            "result": "won",
-            "hp": 10.399999999999949,
-            "seconds": 37.85
-          },
-          {
-            "kind": "vary-large-enemy-attack",
-            "key": "81b777fb",
-            "score": 10000,
-            "gain": 9905.2,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 34.916666666666664
-          },
-          {
-            "kind": "relocate-zero-hit-turret",
-            "key": "bbea3467",
-            "score": -100,
-            "gain": -194.8,
-            "result": "lost",
-            "hp": 0,
-            "seconds": 30.7
-          }
-        ],
-        "fullPassed": true
-      }
+      "learning": null
     },
     {
       "id": "1-7",
@@ -253,18 +259,22 @@
         "MONSTER_STUCK"
       ],
       "labRepairGate": {
-        "failures": 161,
+        "failures": 0,
         "limit": 15,
-        "epoch": 0,
-        "hold": {
+        "epoch": 1,
+        "hold": null,
+        "lastReview": {
+          "diagnosis": "Recorded movement/entry deadlock under old engine",
+          "fix": "v5.28 shared crowd and in-bounds entry repair; unchanged engine and replay inputs verified against diagnostic commit",
+          "regression": "30/30 independent combat replays without stuck, overlap, timeout or escape. Full stage certification still required. https://github.com/SuperSGames/Dumshot/actions/runs/49117555587",
+          "engineVersion": "5.28",
+          "fingerprint": "ae167f87",
+          "diagnosisRun": "49117555587",
           "token": "1:42:3-3:0:161:crowd-navigation-2",
-          "reason": "LAB_REPAIR_REQUIRED",
-          "flags": [
-            "MONSTER_STUCK"
-          ]
-        },
-        "lastReview": null
+          "failures": 161
+        }
       },
+      "labAdaptive": null,
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -283,6 +293,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -301,6 +312,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -327,7 +339,26 @@
         },
         "lastReview": null
       },
-      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
+      "labAdaptive": {
+        "revision": 1,
+        "last": {
+          "kind": "replay-original",
+          "revision": 1,
+          "flags": [
+            "IDLE_SURVIVED"
+          ],
+          "passed": false,
+          "reward": 1.3408499999999999,
+          "at": "2026-12-13T14:03:46.267Z"
+        },
+        "stats": {
+          "replay-original": {
+            "count": 1,
+            "reward": 1.3408499999999999
+          }
+        }
+      },
+      "repair": "ADAPTIVE_POLICY_EXPERIMENT",
       "learning": null
     },
     {
@@ -345,6 +376,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -363,6 +395,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -381,6 +414,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -407,7 +441,26 @@
         },
         "lastReview": null
       },
-      "repair": "RECOVER_DODGE_WINDOW",
+      "labAdaptive": {
+        "revision": 1,
+        "last": {
+          "kind": "replay-original",
+          "revision": 1,
+          "flags": [
+            "INPUT_SENSITIVE"
+          ],
+          "passed": false,
+          "reward": 0,
+          "at": "2026-12-13T14:03:56.751Z"
+        },
+        "stats": {
+          "replay-original": {
+            "count": 1,
+            "reward": 0
+          }
+        }
+      },
+      "repair": "ADAPTIVE_POLICY_EXPERIMENT",
       "learning": null
     },
     {
@@ -422,19 +475,22 @@
         "ALL_KILLS_PLAYTEST_FAILED"
       ],
       "labRepairGate": {
-        "failures": 74,
+        "failures": 0,
         "limit": 15,
-        "epoch": 0,
-        "hold": {
+        "epoch": 1,
+        "hold": null,
+        "lastReview": {
+          "diagnosis": "Recorded movement/entry deadlock under old engine",
+          "fix": "v5.28 shared crowd and in-bounds entry repair; unchanged engine and replay inputs verified against diagnostic commit",
+          "regression": "30/30 independent combat replays without stuck, overlap, timeout or escape. Full stage certification still required. https://github.com/SuperSGames/Dumshot/actions/runs/49117555587",
+          "engineVersion": "5.28",
+          "fingerprint": "60c8b0c8",
+          "diagnosisRun": "49117555587",
           "token": "1:42:7-4:0:74:crowd-navigation-2",
-          "reason": "LAB_REPAIR_REQUIRED",
-          "flags": [
-            "MONSTER_STUCK",
-            "ALL_KILLS_PLAYTEST_FAILED"
-          ]
-        },
-        "lastReview": null
+          "failures": 74
+        }
       },
+      "labAdaptive": null,
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -453,6 +509,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -471,6 +528,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -489,6 +547,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "RECOVER_DODGE_WINDOW",
       "learning": null
     },
@@ -507,6 +566,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -525,6 +585,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -543,6 +604,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -561,6 +623,7 @@
         "hold": null,
         "lastReview": null
       },
+      "labAdaptive": null,
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     }
