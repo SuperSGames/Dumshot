@@ -18,7 +18,15 @@ function checkpoint(f,b){fs.mkdirSync(batchDir,{recursive:true});fs.writeFileSyn
 function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):null;
  if(p.action==="start"){if(b&&(b.schema!==3||b.productionRevision!==522)){fs.renameSync(f,f+".pre-v522-"+Date.now());b=null;}if(!b){const region=Number(p.region??1);const priorDrafts=r=>{const prior=batchFile({...p,region:r});if(!fs.existsSync(prior))throw Error("이전 지역 제작부터 완료하세요");return R.exportBundle(JSON.parse(fs.readFileSync(prior,"utf8"))).stages.map(s=>s.draft);};b=R.init({...p,policy:getPolicy(),previous:region>1?priorDrafts(region-1):[],older:region>2?priorDrafts(region-2):[]});
    const saved=path.join(root,"data","stage-drafts");if(fs.existsSync(saved))for(const name of fs.readdirSync(saved).filter(x=>/^[1-9][0-9]*-[0-4]-lab-v516-candidate\.json$/.test(x)).sort()){try{const q=JSON.parse(fs.readFileSync(path.join(saved,name),"utf8"));if(q.screen?.passed&&q.draft)R.adoptCandidate(b,q.draft);}catch(e){console.warn("candidate import:",name,e.message);}}
-   checkpoint(f,b);}return R.summary(b);}
+   checkpoint(f,b);}
+   // Import tested encounters even into an existing incomplete checkpoint. They still face every gate.
+   if(b.region===1&&b.mapSeed===42&&b.phase!=="COMPLETE"&&!b.hordeSeed522Imported){
+    const seedFile=path.join(root,"data","stage-drafts","1-1-horde-v522-seed.json");
+    if(fs.existsSync(seedFile)){const q=JSON.parse(fs.readFileSync(seedFile,"utf8"));const s=b.stages.find(x=>x.id===q.draft.id);if(s&&!s.local?.passed){
+     const d=q.draft;d.progression={...d.progression,policy:b.policy,mapSeed:b.mapSeed};
+     L.compile(d);s.seedCandidate=d;s.prototype={draft:d,next:0,limit:36};s.attempts=Math.min(s.attempts,b.budget-1);s.history.push({phase:"IMPORT",action:"REUSE_TESTED_HORDE_LAYOUT"});b.phase="BUILD";b.blocker=null;
+    }b.hordeSeed522Imported=true;checkpoint(f,b);}
+   }return R.summary(b);}
  if(!b)throw Error("region batch has not been started");
  if(b.productionRevision!==522)throw Error("최신 제작 규칙으로 시작/불러오기 실행 필요");
  if(p.action==="status")return R.summary(b);
