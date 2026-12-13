@@ -105,13 +105,13 @@ function adaptiveFactory(){
   }
   if(idle){
    // Timeout is not a survival success. Identify the actors actually still alive.
-   if(reasons.includes("IDLE_TIMEOUT")&&b.formation&&q.idle.remainingEnemies?.length){
+   if(reasons.includes("IDLE_TIMEOUT")&&q.idle.remainingEnemies?.length){
     const survivors=q.idle.remainingEnemies,large=survivors.filter(x=>x.type==="tank"||x.type==="boss");
-    if(survivors.some(x=>x.phase&&x.phase!=="released"))push("시간초과 잔존 편대 / 대기·복귀 단계 단축 후 추격 전환","release-stalled-formation",(d,c)=>{
+    if(b.formation&&survivors.some(x=>x.phase&&x.phase!=="released"))push("시간초과 잔존 편대 / 대기·복귀 단계 단축 후 추격 전환","release-stalled-formation",(d,c)=>{
      const f=d.timeline.profiles.formation;const next={holdTicks:Math.min(12,f.holdTicks??60),cycles:1,diveTarget:"player",maxDiveY:Math.max(550,f.maxDiveY??430),returnSpeed:Math.max(300,f.returnSpeed??210),rejoinTicks:Math.min(8,f.rejoinTicks??18),legTimeoutTicks:Math.min(240,f.legTimeoutTicks??420)};
      for(const [k,v] of Object.entries(next))if(f[k]!==v){c.push({field:"formation."+k,from:f[k],to:v});f[k]=v;}
     });
-    if(large.length&&q.idle.hp>q.best.maxHp*.4)push("대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체","rebuild-terminal-pattern",(d,c)=>{
+    if(!b.bossDesign&&large.some(x=>x.type==="tank")&&q.idle.hp>q.best.maxHp*.15)push("대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체","rebuild-terminal-pattern",(d,c)=>{
      const p=d.timeline.profiles;const before=p.bossDesign??null;
      p.bossDesign={type:"tank",tankHP:5,soloEnabled:false,phases:[{hpPercent:100,motion:"curve",centerY:145,amplitudeX:110,amplitudeY:25,periodTicks:210,speed:140,freezeWarning:true,pauseTicks:15,attacks:[{pattern:"aimed",aim:"track",windup:40,cooldown:45,speed:180,life:4,damage:1.05,range:650},{pattern:"fan",aim:"track",count:3,spread:55,windup:45,cooldown:70,speed:145,life:4,damage:.7,range:650}]}]};
      c.push({field:"bossDesign",from:before,to:p.bossDesign});
@@ -120,19 +120,28 @@ function adaptiveFactory(){
      for(const w of d.draft.waves.filter(w=>w.screenPattern)){const from={motion:w.motion,amplitude:w.amplitude,period:w.period,cooldown:w.cooldown,bulletSpread:w.bulletSpread};Object.assign(w,{motion:"zigzag",amplitude:Math.min(95,Math.max(75,w.amplitude??40)),period:3,cooldown:Math.max(1.3,(w.cooldown??2.5)*.8),bulletSpread:Math.max(60,w.bulletSpread??45)});c.push({field:"large.coverage",from,to:{motion:w.motion,amplitude:w.amplitude,period:w.period,cooldown:w.cooldown,bulletSpread:w.bulletSpread}});}
     });
    }
+   if(reasons.includes("IDLE_TIMEOUT")&&q.idle.remainingEnemies?.some(x=>x.type!=="tank"&&x.type!=="boss"))push("잔존 일반 적이 도달하지 못함 / 추격 기동 수정","repair-idle-pursuit",(d,c)=>{
+    const p=d.timeline.profiles,old=clone(p.movement??{});p.movement={...old,type:"all",speedFactor:Math.min(2,Math.max(1.25,(old.speedFactor??1)*1.18)),acceleration:Math.max(420,old.acceleration??0),turnRate:Math.max(720,old.turnRate??0)};
+    c.push({field:"movement",from:old,to:p.movement});
+   });
+   if(reasons.includes("IDLE_TIMEOUT")&&q.idle.remainingEnemies?.some(x=>x.type==="tank")&&!b.bossDesign)push("대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능","terminal-aimed-pressure",(d,c)=>{
+    for(const w of d.draft.waves.filter(w=>w.screenPattern)){const old=clone(w);Object.assign(w,{attack:"aimed",aimMode:"track",motion:"zigzag",amplitude:Math.max(65,w.amplitude??0),period:3,cooldown:Math.max(1.25,(w.cooldown??2.5)*.7),bulletSpeed:Math.max(145,w.bulletSpeed??100),damageFactor:Math.min(1.8,Math.max(1.1,(w.damageFactor??.7)*1.4))});if(JSON.stringify(w)!==JSON.stringify(old))c.push({field:"terminal.attack",from:old,to:w});}
+   });
    if(b.formation)push("무조작 생존 / 편대가 플레이어 위치까지 접근","aim-formation",(d,c)=>{const f=d.timeline.profiles.formation;for(const [k,v] of Object.entries({diveTarget:"player",maxDiveY:Math.min(570,Math.max(475,(f.maxDiveY??430)+45)),legTimeoutTicks:Math.max(180,(f.legTimeoutTicks??420)-60)})){if(f[k]!==v){c.push({field:"formation."+k,from:f[k],to:v});f[k]=v;}}});
    if(reasons.includes("IDLE_TIMEOUT"))push("무조작 시간 초과 / 마지막 대형 적 이동 범위 확대","large-motion",(d,c)=>{const large=d.draft.waves.filter(x=>x.screenPattern);if(!large.length)return;for(const w of large){const from={motion:w.motion,amplitude:w.amplitude,period:w.period};w.motion="zigzag";w.amplitude=Math.min(95,(w.amplitude??35)+18);w.period=3;c.push({field:"large.motion",from,to:{motion:w.motion,amplitude:w.amplitude,period:w.period}});} });
    for(const g of ["formation","chase","large","turret","barrage"])scale("무조작 생존 / 추적·압박 강화",[g],hard?1.12:1.22);
   }
   if(weak){
+   if(b.bossDesign?.type==="boss")push("보스 페이즈 관측 부족 / 체력 기준과 시간 기준을 함께 사용","boss-phase-coverage",(d,c)=>{const p=d.timeline.profiles.bossDesign;for(const [i,v] of p.phases.entries()){const old=clone(v);if(i){v.trigger="either";v.afterTicks=i===1?240:480;}v.minTicks=Math.min(v.minTicks??120,90);for(const a of v.attacks??[]){a.cooldown=Math.max(50,Math.round((a.cooldown??110)*.75));a.windup=Math.max(30,Math.min(a.windup??60,45));}if(JSON.stringify(v)!==JSON.stringify(old))c.push({field:"boss.phase."+i,from:old,to:v});}});
    if(b.barrage){scale("탄막 기믹 부족 / 발사 횟수 강화",["signature"],1.25);scale("탄막 기믹 부족 / 대기 단축",["barrageInverse"],1.15);}
    if(b.objectDesign)scale("폭발 유효 처치 부족 / 폭발 반경·피해 강화",["blast"],.8,true);
    if(b.formation)push("편대 기믹 부족 / 이탈 기회 확대","formation-cycle",(d,c)=>{const f=d.timeline.profiles.formation;for(const [k,v] of Object.entries({holdTicks:Math.max(0,(f.holdTicks??60)-12),attackIntervalTicks:Math.max(10,(f.attackIntervalTicks??30)-6),cycles:Math.min(5,(f.cycles??2)+1)}))if(f[k]!==v){c.push({field:"formation."+k,from:f[k],to:v});f[k]=v;}});
   }
+  if(easy&&b.bossDesign?.type==="boss")push("보스 회피가 너무 쉬움 / 조준 탄막의 유효 압박 강화","boss-pressure",(d,c)=>{for(const [i,p] of d.timeline.profiles.bossDesign.phases.entries())for(const [j,a] of (p.attacks??[]).entries()){const old=clone(a);a.speed=Math.min(220,Math.max(125,(a.speed??95)*1.25));a.damage=round(Math.min(2,(a.damage??.45)*1.45));a.cooldown=Math.max(55,Math.round((a.cooldown??110)*.78));if(JSON.stringify(a)!==JSON.stringify(old))c.push({field:"boss.phase."+i+".attack."+j,from:old,to:a});}});
   if(easy){for(const g of ["chase","turret","large","formation","barrage"])scale("최고 잔여 체력 과다 / 압박 조정",[g],1.12);}
   if(!out.length||reasons.includes("SIMILAR"))push("동일 조건의 전투 흐름 차별화","rhythm",(d,c)=>{const ws=d.draft.waves.filter(x=>!x.screenPattern&&Array.isArray(x.entries)&&x.entries.length);const w=ws[iteration%Math.max(1,ws.length)];if(!w)return;const delta=(iteration%2?1:-1)*18;const before=w.entries.map(e=>e[0]);if(w.entries.some(e=>e[0]+delta<1||e[0]+delta>d.draft.duration*60))return;w.entries=w.entries.map(([t,x,y])=>[t+delta,x,y]);w.tick=w.entries[0][0];c.push({field:"wave.timing",from:before,to:w.entries.map(e=>e[0])});});
   // A stalled idle route needs a spatial/behavioral fix before further damage reductions.
-  if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(a.action))-Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(b.action)));
+  if(reasons.includes("IDLE_TIMEOUT"))out.sort((a,b)=>Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","terminal-aimed-pressure","repair-idle-pursuit","large-motion"].includes(a.action))-Number(!["rebuild-terminal-pattern","release-stalled-formation","expose-terminal-large","formation-pursuit","aim-formation","large-motion"].includes(b.action)));
   return out;
  }
  function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{},memory=null}){
@@ -143,7 +152,10 @@ function adaptiveFactory(){
   for(const d of memory?.seeds()??[])enqueue({design:d,parent:null,reason:"저장된 최선 경험에서 재개",action:"resume",changes:[]});
   enqueue({design:seed,parent:null,reason:"기존 실측 대조군",action:"control",changes:[]});
   const objective=e=>e.score-(e.diversityWarnings??0)*80000-(Math.max(0,minWins-e.winCount))*10000-(e.idle.result==="timeout"?10000*e.idle.hp/Math.max(1,e.idle.maxHp??e.best.maxHp):0);
-  let iteration=0,alternates=0,fresh=0,reused=0;
+  let iteration=0,alternates=0,fresh=0,reused=0,stalled=0,bestMetric=-Infinity;const triedFamilies=new Map();
+  const family=a=>a.replace(/^meta:/,"").startsWith("scale:")?"scale":a.replace(/^meta:/,"");
+  const structural=a=>/^(rebuild-|release-|expose-|formation-pursuit|terminal-aimed|repair-idle|boss-phase|boss-pressure|split-|spread-)/.test(a);
+  const metric=(e,reasons)=>-reasons.length*10000+(e.winCount??0)*200+(e.idle.result==="lost"?500:500*(1-(e.idle.hp??0)/Math.max(1,e.best.maxHp)))+Math.min(100,100*e.best.hp/Math.max(1,e.best.maxHp))+Math.min(100,Math.max(0,.85-(e.easiest??.85))*100);
   while(fresh<budget&&iteration<budget+384){
    // Reserve independent layouts even when a single branch continually generates new proposals.
    if(alternate&&alternates<3&&fresh>0&&fresh%Math.max(4,Math.floor(budget/3))===0){
@@ -157,12 +169,24 @@ function adaptiveFactory(){
     records.push(record);onAttempt(record);memory?.learn({node,record,evaluation:e,parent:records.find(r=>r.id===node.parent)});accepted.push({...node,evaluation:e,id,record});
     accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
     if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:fresh,reused,visited:iteration,stop:"QUALITY_GATES_MET"};
+    // Promote actual gate progress, not tiny score improvements on an unchanged failure.
+    if(!e.reusedEvaluation){const v=metric(e,reasons);if(v>bestMetric+15){bestMetric=v;stalled=0;}else stalled++;const fam=family(node.action);triedFamilies.set(fam,(triedFamilies.get(fam)??0)+1);}
+    if(stalled>=4){
+     const best=accepted.slice().sort((a,b)=>metric(b.evaluation,b.record.qualityReasons)-metric(a.evaluation,a.record.qualityReasons)||a.id-b.id)[0];
+     const flags=best.record.qualityReasons,proposals=propose(best,flags,iteration).filter(x=>structural(x.action)).sort((a,b)=>(triedFamilies.get(family(a.action))??0)-(triedFamilies.get(family(b.action))??0)||(memory?.preference(flags,b.action)??0)-(memory?.preference(flags,a.action)??0));
+     const urgent=[];for(const p of proposals){const id=identity(p.design),queued=queue.findIndex(x=>identity(x.design)===id);if(queued>=0)urgent.push(queue.splice(queued,1)[0]);else if(!seen.has(id)){seen.add(id);urgent.push({...p,parent:best.id});}}
+     // Old parameter-only siblings cannot monopolize the remaining budget.
+     if(urgent.length)queue.unshift(...urgent.slice(0,2));if(urgent.length>2)queue.push(...urgent.slice(2));
+     else if(alternate&&alternates<3){try{const n=queue.length;enqueue({design:alternate(++alternates),parent:null,reason:"4회 정체 / 독립 배치 우선",action:"alternate",changes:[]});if(queue.length>n)queue.unshift(queue.pop());}catch(err){errors.push(String(err.message));}}
+     console.log("LAB_STRATEGY_SWITCH "+JSON.stringify({after:fresh,flags,actions:urgent.slice(0,2).map(x=>x.action),families:Object.fromEntries(triedFamilies)}));stalled=0;
+    }
     // Expand measured promising parents, retain unexplored siblings and backtrack if worse.
     if(accepted.slice(0,3).some(x=>x.id===id)){
       const baseProposals=propose({...node,evaluation:e},reasons,id),proposals=[...baseProposals,...(memory?.variants?.(reasons,node.design,baseProposals)??[])].map(x=>({...x,parent:id}));
       if(memory)proposals.sort((a,b)=>memory.preference(reasons,b.action)-memory.preference(reasons,a.action));
+      if(reasons.includes("IDLE_TIMEOUT")||reasons.includes("WEAK_SIGNATURE"))proposals.sort((a,b)=>Number(structural(b.action))-Number(structural(a.action)));
       // FIFO: evaluate sibling interventions before recursively refining a single knob.
-      for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition"].includes(x.action)&&node.action!==x.action&&(!memory||memory.preference(reasons,x.action)>=0))queue.unshift(queue.pop());}
+      for(const x of proposals){const n=queue.length;enqueue(x);if(queue.length>n&&["rebuild-terminal-pattern","rebuild-barrage-composition","terminal-aimed-pressure","boss-phase-coverage","boss-pressure"].includes(x.action)&&node.action!==x.action&&(!memory||memory.preference(reasons,x.action)>=0))queue.unshift(queue.pop());}
       if(!node.action.includes("repair-fragile-")&&reasons.includes("FRAGILE_CLEAR")&&e.winCount>=2&&e.idle.result==="lost"){
        const local=queue.filter(x=>x.parent===id&&x.action.startsWith("repair-fragile-"));
        if(local.length){const rest=queue.filter(x=>!local.includes(x));queue.splice(0,queue.length,...local,...rest);}

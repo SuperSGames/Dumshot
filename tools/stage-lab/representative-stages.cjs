@@ -94,7 +94,7 @@ let cache=null;
 const controls={horde:4,formation:9,blast:6,barrage:2,boss:0};
 function learningRevision(readFile){return require("./measurement-revision.cjs").revision([policies,evaluate.toString(),summarize.toString(),feature.toString(),active.toString(),idleDead.toString()],readFile);}
 function buildStage(recipe,onProgress=()=>{},stages=[]){
- const history=[],base=controls[recipe.key],budget=recipe.key==="boss"?1:36,memo=new Map(),memory=require("./learning-memory.cjs").open(recipe.key,learningRevision());
+ const history=[],base=controls[recipe.key],budget=recipe.key==="boss"?16:36,memo=new Map(),memory=require("./learning-memory.cjs").open(recipe.key,learningRevision());
  onProgress({type:"stage-start",key:recipe.key,name:recipe.name,budget});
   const compareProfile=SD.validate({}).profile;
   const neighborCheck=(q,ev)=>{if(!stages.length)return 0;const def=TL.prepare(L.compile(q.draft).definition,q.timeline).definition,v={normal:SD.vector(def),mirror:SD.vector(def,true)};let warnings=0;for(const other of stages){const o=TL.prepare(L.compile(other.draft).definition,other.timeline).definition,ov={normal:SD.vector(o),mirror:SD.vector(o,true)};if(SD.structure(v,ov,compareProfile).score>=compareProfile.nearThreshold||SD.play(ev.playbacks,other.playbacks)?.score>=compareProfile.playThreshold)warnings++;}return warnings;};

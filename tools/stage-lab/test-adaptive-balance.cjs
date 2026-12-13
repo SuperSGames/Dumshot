@@ -26,3 +26,12 @@ const near=A.propose({design:barrageSeed,evaluation:fragile},["FRAGILE_CLEAR"],0
 assert.equal(near.length,3);for(const x of near){assert.deepEqual(x.design.draft.waves,barrageSeed.draft.waves);assert.equal(x.design.draft.turrets.length,barrageSeed.draft.turrets.length);assert.equal(x.design.timeline.profiles.barrage.layers[0].count,barrageSeed.timeline.profiles.barrage.layers[0].count);assert.ok(x.design.draft.turrets[0].damage<barrageSeed.draft.turrets[0].damage);}
 assert.ok(A.diagnose({...fragile,featureOK:true},2).includes("FRAGILE_CLEAR"));
 console.log("Fragile clear local repair preserves layout, enemy count and projectile patterns.");
+
+const blastSeed={draft:{duration:32,waves:[{screenPattern:true,motion:"stationary",hpMultiplier:5,cooldown:3,damageFactor:.7}],turrets:[]},timeline:{profiles:{objectDesign:{radius:125,damage:115}}}};
+const bp2=A.propose({design:blastSeed,evaluation:{...fe,idle:{...fe.idle,hp:120}}},["IDLE_TIMEOUT"],0);
+assert.ok(bp2.some(x=>x.action==="rebuild-terminal-pattern"),"blast terminal repair must not require formation");
+assert.ok(bp2.some(x=>x.action==="terminal-aimed-pressure"));
+const stalledBlast=d=>({...fe,winCount:2,easiest:.5,score:1000,best:{...fe.best,result:"won",hp:100,maxHp:200},idle:{...fe.idle,hp:120}});
+const plateau=A.refine({seed:blastSeed,evaluate:stalledBlast,featureActive:()=>true,budget:10,alternate:i=>({...JSON.parse(JSON.stringify(blastSeed)),draft:{...blastSeed.draft,duration:32+i}})});
+assert.ok(plateau.history.some(x=>x.action==="rebuild-terminal-pattern"||x.action==="terminal-aimed-pressure"),"structural repair must be evaluated");
+console.log("Idle survivor repair and plateau strategy regression passed.");
