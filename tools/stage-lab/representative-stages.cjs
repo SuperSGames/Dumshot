@@ -92,7 +92,7 @@ function evaluate(recipe,design,memo=new Map(),memory=null,node=null){
 }
 let cache=null;
 const controls={horde:4,formation:9,blast:6,barrage:2,boss:0};
-function learningRevision(){const fs=require("node:fs"),path=require("node:path"),M=require("./learning-memory.cjs"),root=path.resolve(__dirname,"../..");const names=["index.html","tools/stage-core.cjs","tools/verify-stages.cjs","tools/stage-lab/STAGE_DESIGN_SPEC.md",...fs.readdirSync(__dirname).filter(n=>/\\.cjs$/.test(n)&&!/^(test-|server\\.|publish-progress\\.|adaptive-balance\\.|representative-parallel\\.|representative-stages\\.|learning-memory\\.)/.test(n)).sort().map(n=>"tools/stage-lab/"+n)];return M.digest([process.version,policies,evaluate.toString(),summarize.toString(),feature.toString(),active.toString(),idleDead.toString(),...names.map(n=>[n,M.digest(fs.readFileSync(path.join(root,n),"utf8"))])]);}
+function learningRevision(readFile){return require("./measurement-revision.cjs").revision([policies,evaluate.toString(),summarize.toString(),feature.toString(),active.toString(),idleDead.toString()],readFile);}
 function buildStage(recipe,onProgress=()=>{},stages=[]){
  const history=[],base=controls[recipe.key],budget=recipe.key==="boss"?1:36,memo=new Map(),memory=require("./learning-memory.cjs").open(recipe.key,learningRevision());
  onProgress({type:"stage-start",key:recipe.key,name:recipe.name,budget});

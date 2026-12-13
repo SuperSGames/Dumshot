@@ -34,6 +34,8 @@ on:
       - 'tools/stage-lab/test-representative-browser.cjs'
       - 'tools/stage-lab/browser-repair.cjs'
       - 'tools/stage-lab/deterministic-math.cjs'
+      - 'tools/stage-lab/measurement-revision.cjs'
+      - 'tools/stage-lab/test-measurement-revision.cjs'
       - 'tools/stage-lab/test-deterministic-math.cjs'
       - 'tools/stage-lab/self-improve.cjs'
       - 'index.html'
@@ -98,6 +100,7 @@ jobs:
       - run: node tools/stage-lab/test-adaptive-balance.cjs
       - run: node tools/stage-lab/test-learning-memory.cjs
       - run: node tools/stage-lab/test-deterministic-math.cjs
+      - run: node tools/stage-lab/test-measurement-revision.cjs
       - run: node tools/stage-lab/publish-progress.cjs analysis "$RUNNER_TEMP/representative-review"
       - if: always() && !cancelled()
         uses: actions/cache/save@v4
