@@ -5,14 +5,14 @@
   "runAttempt": 1,
   "commit": "7ccce80b3af17c37b1159b2e68ddc45231635a1d",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T09:54:29.108Z",
+  "updatedAt": "2026-12-13T09:54:40.835Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -22,7 +22,7 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -32,7 +32,7 @@
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -42,12 +42,20 @@
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "pending",
-      "attempt": 0,
+      "state": "running",
+      "attempt": 2,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "교차 위협 과밀 / 포탑 가동 시간을 분산",
+        "action": "stagger-turrets",
+        "qualityReasons": [
+          "NO_CLEAR"
+        ],
+        "error": null
+      }
     },
     {
       "key": "boss",
