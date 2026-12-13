@@ -1,12 +1,11 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:38:47.440Z",
+  "updatedAt": "2026-12-13T12:40:26.996Z",
   "phase": "BUILD",
   "cohort": 37,
-  "steps": 6506,
+  "steps": 6507,
   "workers": 5,
   "active": [
-    "1-8",
     "1-13"
   ],
   "counts": {
@@ -83,7 +82,7 @@
     },
     {
       "id": "1-8",
-      "attempts": 13,
+      "attempts": 14,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -92,7 +91,7 @@
         "CENTER_IDLE_CLEAR",
         "SIMPLE_ROUTE_WIN_RATE"
       ],
-      "repair": "SWITCH_PRESSURE_GEOMETRY"
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES"
     },
     {
       "id": "1-10",
