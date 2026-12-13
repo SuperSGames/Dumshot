@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 5.21</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 5.22</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -564,7 +564,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill b{color:#ffe19a}
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
 </style></head><body><div id="app"></div><script>const C=(function makeCore(){
-  const version="5.21";
+  const version="5.22";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -609,6 +609,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         680
       ],
       [
+        37,
+        "walker",
+        430,
+        244
+      ],
+      [
+        48,
+        "walker",
+        41,
+        680
+      ],
+      [
         55,
         "walker",
         285,
@@ -621,9 +633,21 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         395
       ],
       [
+        74,
+        "walker",
+        430,
+        351
+      ],
+      [
         76,
         "walker",
-        35,
+        133,
+        680
+      ],
+      [
+        88,
+        "walker",
+        182,
         680
       ],
       [
@@ -639,6 +663,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         -16
       ],
       [
+        223,
+        "walker",
+        79,
+        -16
+      ],
+      [
         227,
         "walker",
         235,
@@ -651,6 +681,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         590
       ],
       [
+        239,
+        "walker",
+        191,
+        -16
+      ],
+      [
         251,
         "walker",
         -16,
@@ -660,6 +696,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         259,
         "walker",
         285,
+        -16
+      ],
+      [
+        263,
+        "walker",
+        -16,
+        135
+      ],
+      [
+        271,
+        "walker",
+        329,
         -16
       ],
       [
@@ -675,6 +723,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         460
       ],
       [
+        298,
+        "walker",
+        -16,
+        504
+      ],
+      [
         410,
         "runner",
         -16,
@@ -685,6 +739,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         "runner",
         -16,
         70
+      ],
+      [
+        422,
+        "runner",
+        -16,
+        481
       ],
       [
         442,
@@ -699,6 +759,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         -16
       ],
       [
+        454,
+        "runner",
+        430,
+        546
+      ],
+      [
+        462,
+        "runner",
+        179,
+        -16
+      ],
+      [
         464,
         "runner",
         -16,
@@ -708,12 +780,24 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         476,
         "runner",
         430,
-        525
+        330
       ],
       [
         483,
         "runner",
-        185,
+        231,
+        -16
+      ],
+      [
+        488,
+        "runner",
+        430,
+        395
+      ],
+      [
+        495,
+        "runner",
+        280,
         -16
       ],
       [
@@ -729,6 +813,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         680
       ],
       [
+        620,
+        "walker",
+        336,
+        680
+      ],
+      [
         624,
         "walker",
         285,
@@ -741,15 +831,27 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         395
       ],
       [
+        636,
+        "walker",
+        231,
+        680
+      ],
+      [
         649,
         "walker",
         35,
         -16
       ],
       [
+        661,
+        "walker",
+        79,
+        -16
+      ],
+      [
         663,
         "walker",
-        235,
+        182,
         680
       ],
       [
@@ -757,6 +859,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         "walker",
         -16,
         265
+      ],
+      [
+        675,
+        "walker",
+        133,
+        680
       ],
       [
         684,
@@ -767,7 +875,19 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
       [
         693,
         "walker",
-        185,
+        280,
+        680
+      ],
+      [
+        696,
+        "walker",
+        241,
+        -16
+      ],
+      [
+        705,
+        "walker",
+        229,
         680
       ],
       [
@@ -783,6 +903,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         525
       ],
       [
+        819,
+        "walker",
+        430,
+        569
+      ],
+      [
         824,
         "walker",
         430,
@@ -795,6 +921,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         680
       ],
       [
+        836,
+        "walker",
+        430,
+        91
+      ],
+      [
         849,
         "walker",
         235,
@@ -803,8 +935,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
       [
         861,
         "walker",
-        430,
-        70
+        280,
+        -16
+      ],
+      [
+        861,
+        "walker",
+        191,
+        -16
       ],
       [
         869,
@@ -813,9 +951,21 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         680
       ],
       [
+        873,
+        "walker",
+        430,
+        330
+      ],
+      [
         880,
         "walker",
         135,
+        -16
+      ],
+      [
+        892,
+        "walker",
+        84,
         -16
       ],
       [
@@ -829,6 +979,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         "walker",
         285,
         680
+      ],
+      [
+        911,
+        "walker",
+        430,
+        546
       ],
       [
         1006,
@@ -857,7 +1013,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
           "aimAngle": 90,
           "range": 650,
           "screenPattern": true,
-          "hpMultiplier": 3.5
+          "hpMultiplier": 5
         }
       ],
       [
@@ -867,16 +1023,28 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         330
       ],
       [
+        1058,
+        "walker",
+        430,
+        286
+      ],
+      [
         1059,
         "walker",
         430,
-        265
+        460
       ],
       [
         1070,
         "walker",
         185,
         680
+      ],
+      [
+        1071,
+        "walker",
+        430,
+        525
       ],
       [
         1090,
@@ -891,10 +1059,22 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         590
       ],
       [
+        1102,
+        "walker",
+        229,
+        -16
+      ],
+      [
         1108,
         "walker",
         85,
         680
+      ],
+      [
+        1112,
+        "walker",
+        -16,
+        546
       ],
       [
         1126,
@@ -909,6 +1089,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         395
       ],
       [
+        1138,
+        "walker",
+        291,
+        -16
+      ],
+      [
+        1143,
+        "walker",
+        430,
+        439
+      ],
+      [
         1205,
         "runner",
         -16,
@@ -919,6 +1111,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         "runner",
         -16,
         135
+      ],
+      [
+        1230,
+        "runner",
+        -16,
+        179
       ],
       [
         1231,
@@ -933,6 +1131,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         -16
       ],
       [
+        1243,
+        "runner",
+        378,
+        -16
+      ],
+      [
         1256,
         "runner",
         285,
@@ -943,6 +1147,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         "runner",
         430,
         135
+      ],
+      [
+        1268,
+        "runner",
+        241,
+        680
+      ],
+      [
+        1277,
+        "runner",
+        430,
+        179
       ],
       [
         1403,
@@ -963,10 +1179,22 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         590
       ],
       [
+        1430,
+        "walker",
+        329,
+        -16
+      ],
+      [
         1440,
         "walker",
         185,
         -16
+      ],
+      [
+        1442,
+        "walker",
+        430,
+        546
       ],
       [
         1458,
@@ -981,10 +1209,22 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         70
       ],
       [
+        1470,
+        "walker",
+        35,
+        -16
+      ],
+      [
         1480,
         "walker",
-        335,
+        378,
         -16
+      ],
+      [
+        1480,
+        "walker",
+        430,
+        114
       ],
       [
         1602,
@@ -993,10 +1233,22 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         395
       ],
       [
+        1614,
+        "walker",
+        430,
+        439
+      ],
+      [
         1618,
         "walker",
         430,
         330
+      ],
+      [
+        1630,
+        "walker",
+        430,
+        286
       ],
       [
         1631,
@@ -1017,6 +1269,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         200
       ],
       [
+        1654,
+        "walker",
+        84,
+        -16
+      ],
+      [
+        1665,
+        "walker",
+        430,
+        244
+      ],
+      [
         1670,
         "walker",
         -16,
@@ -1035,6 +1299,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         525
       ],
       [
+        1693,
+        "walker",
+        279,
+        -16
+      ],
+      [
+        1704,
+        "walker",
+        430,
+        481
+      ],
+      [
         1705,
         "walker",
         185,
@@ -1043,116 +1319,53 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     ],
     "obstacles": [
       [
-        2,
-        -16,
-        1,
-        1,
-        "rock"
-      ],
-      [
-        4,
-        -18,
-        1,
-        1,
-        "sandbags"
-      ],
-      [
-        1,
-        -16,
-        1,
-        1,
-        "crate"
-      ],
-      [
-        4,
-        -9,
-        1,
-        1,
-        "barrel"
-      ],
-      [
         0,
-        -18,
-        1,
-        1,
-        "rock"
-      ],
-      [
-        1,
-        -8,
-        1,
-        1,
-        "rock"
-      ],
-      [
-        0,
-        -8,
+        -3,
         1,
         1,
         "road_barrier"
       ],
       [
-        2,
-        -10,
-        1,
-        1,
-        "crate"
-      ],
-      [
-        3,
-        -24,
-        1,
-        1,
-        "road_barrier"
-      ],
-      [
-        1,
-        -22,
-        1,
-        1,
-        "barrel"
-      ],
-      [
-        1,
+        4,
         -5,
         1,
         1,
-        "crate"
+        "concrete_barrier"
       ],
       [
-        2,
+        0,
         -6,
         1,
         1,
-        "barrel"
-      ],
-      [
-        1,
-        -25,
-        1,
-        1,
-        "sandbags"
-      ],
-      [
-        3,
-        -1,
-        1,
-        1,
         "sandbags"
       ],
       [
         4,
-        -14,
+        -8,
+        1,
+        1,
+        "generator"
+      ],
+      [
+        4,
+        -15,
         1,
         1,
         "barrel"
       ],
       [
+        0,
+        -22,
+        1,
+        1,
+        "concrete_barrier"
+      ],
+      [
         4,
-        -25,
+        -24,
         1,
         1,
-        "crate"
+        "sandbags"
       ],
       [
         0,
@@ -1163,7 +1376,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
       ],
       [
         4,
-        -12,
+        -17,
         1,
         1,
         "turret_base"
@@ -1174,6 +1387,34 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         1,
         1,
         "turret_base"
+      ],
+      [
+        0,
+        -12,
+        1,
+        1,
+        "road_barrier"
+      ],
+      [
+        0,
+        -16,
+        1,
+        1,
+        "concrete_barrier"
+      ],
+      [
+        4,
+        -19,
+        1,
+        1,
+        "generator"
+      ],
+      [
+        0,
+        -21,
+        1,
+        1,
+        "sandbags"
       ]
     ],
     "turrets": [
@@ -1184,43 +1425,43 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         "fire": "aimed",
         "angle": 90,
         "rotation": 180,
-        "range": 520,
+        "range": 650,
         "windup": 1,
-        "cooldown": 3.5840000000000005,
+        "cooldown": 2.8,
         "count": 1,
         "speed": 100,
         "spread": 0,
-        "damage": 15,
-        "hp": 180,
+        "damage": 30,
+        "hp": 500,
         "destructible": true,
         "aimMode": "track",
         "startTick": 162,
         "endTick": 4500,
         "radius": 5,
-        "life": 3.5,
+        "life": 5.5,
         "id": "turret-0"
       },
       {
         "col": 4,
-        "row": -12,
+        "row": -17,
         "kind": "gun_turret",
         "fire": "aimed",
         "angle": 90,
         "rotation": 180,
-        "range": 520,
+        "range": 650,
         "windup": 1,
-        "cooldown": 3.5840000000000005,
+        "cooldown": 2.8,
         "count": 1,
         "speed": 100,
         "spread": 0,
-        "damage": 15,
-        "hp": 180,
+        "damage": 30,
+        "hp": 500,
         "destructible": true,
         "aimMode": "track",
         "startTick": 522,
         "endTick": 4500,
         "radius": 5,
-        "life": 3.5,
+        "life": 5.5,
         "id": "turret-1"
       },
       {
@@ -1230,20 +1471,20 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         "fire": "aimed",
         "angle": 90,
         "rotation": 180,
-        "range": 520,
+        "range": 650,
         "windup": 1,
-        "cooldown": 3.5840000000000005,
+        "cooldown": 2.8,
         "count": 1,
         "speed": 100,
         "spread": 0,
-        "damage": 15,
-        "hp": 180,
+        "damage": 30,
+        "hp": 500,
         "destructible": true,
         "aimMode": "track",
         "startTick": 882,
         "endTick": 4500,
         "radius": 5,
-        "life": 3.5,
+        "life": 5.5,
         "id": "turret-2"
       }
     ],
@@ -1268,29 +1509,194 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         460
       ],
       [
-        30,
-        285,
-        420
+        135,
+        207,
+        440
       ],
       [
-        520,
-        129,
-        420
+        225,
+        165,
+        355
       ],
       [
-        1010,
-        285,
-        420
+        270,
+        207,
+        355
       ],
       [
-        1500,
-        129,
-        420
+        315,
+        207,
+        270
+      ],
+      [
+        405,
+        249,
+        270
+      ],
+      [
+        450,
+        309,
+        270
+      ],
+      [
+        495,
+        366,
+        270
+      ],
+      [
+        630,
+        366,
+        185
+      ],
+      [
+        675,
+        366,
+        100
+      ],
+      [
+        720,
+        165,
+        185
+      ],
+      [
+        765,
+        309,
+        185
+      ],
+      [
+        810,
+        366,
+        185
+      ],
+      [
+        855,
+        249,
+        185
+      ],
+      [
+        900,
+        249,
+        355
+      ],
+      [
+        945,
+        249,
+        185
+      ],
+      [
+        990,
+        309,
+        355
+      ],
+      [
+        1035,
+        207,
+        185
+      ],
+      [
+        1080,
+        48,
+        270
+      ],
+      [
+        1125,
+        48,
+        185
+      ],
+      [
+        1170,
+        48,
+        270
+      ],
+      [
+        1215,
+        105,
+        185
+      ],
+      [
+        1260,
+        48,
+        270
+      ],
+      [
+        1305,
+        48,
+        440
+      ],
+      [
+        1350,
+        48,
+        270
+      ],
+      [
+        1395,
+        105,
+        100
+      ],
+      [
+        1440,
+        366,
+        270
+      ],
+      [
+        1485,
+        366,
+        355
+      ],
+      [
+        1530,
+        366,
+        440
+      ],
+      [
+        1575,
+        366,
+        355
+      ],
+      [
+        1620,
+        309,
+        525
+      ],
+      [
+        1665,
+        207,
+        610
+      ],
+      [
+        1710,
+        105,
+        610
+      ],
+      [
+        1755,
+        48,
+        610
+      ],
+      [
+        1980,
+        249,
+        610
+      ],
+      [
+        2025,
+        366,
+        610
+      ],
+      [
+        2205,
+        366,
+        270
+      ],
+      [
+        2250,
+        48,
+        270
       ]
     ],
     "design": {
       "pattern": "mixed",
-      "terrain": "stone",
+      "terrain": "asphalt",
       "revision": 13,
       "combatProfile": "hybrid-v2",
       "background": {
@@ -1301,10 +1707,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
           {
             "start": 0,
             "end": 30,
-            "kind": "stone"
+            "kind": "asphalt"
           }
         ]
-      }
+      },
+      "balance": "horde-v1"
     }
   },
   "1-2": {
@@ -19575,7 +19982,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
   // Playtest-only stage; not a strict Lab certification.
-  const playtestFingerprints={"1-1":"2725d3d3","1-3":"7ac5ea2f","1-2":"c47845f7","2-2":"55555893","2-1":"c7cb89c6","4-1":"6d071725","3-4":"43d39d8b","4-3":"d686da54","3-3":"04605081","9-1":"ac083819","6-3":"3ab99fd4","3-1":"a2ad2b23","7-3":"ca416d2b","8-3":"e2d72e7c","5-3":"ea5b7eaa","7-0":"249e1fd8","7-4":"06c6b1d6","9-2":"2845590e","8-4":"26ada51b","7-2":"8bc8d08a","6-0":"7c2c3ff9","9-3":"9d24c6b6","5-1":"0e601791","10-2":"d6795aba"}; // 24 region-one playtest stages; NOT certified
+  const playtestFingerprints={"1-1":"99f79e4c","1-3":"7ac5ea2f","1-2":"c47845f7","2-2":"55555893","2-1":"c7cb89c6","4-1":"6d071725","3-4":"43d39d8b","4-3":"d686da54","3-3":"04605081","9-1":"ac083819","6-3":"3ab99fd4","3-1":"a2ad2b23","7-3":"ca416d2b","8-3":"e2d72e7c","5-3":"ea5b7eaa","7-0":"249e1fd8","7-4":"06c6b1d6","9-2":"2845590e","8-4":"26ada51b","7-2":"8bc8d08a","6-0":"7c2c3ff9","9-3":"9d24c6b6","5-1":"0e601791","10-2":"d6795aba"}; // 24 region-one playtest stages; NOT certified
   const playable=id=>certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
   const arenaTick=def=>def?Math.min(Number.isFinite(def.duration)?def.duration*60:Infinity,...def.spawns.filter(e=>e[1]==="boss").map(e=>e[0])):Infinity;
@@ -19605,7 +20012,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     return {hit:hit&&!blocked,blocked,reach,clearance:d-reach-12};
   }
   function zoneHit(g,t,q,kind,angle){const {hit:applied,blocked,reach,clearance}=zoneGeometry(g,t,q,kind,angle,g.x,g.y);g.threats.zoneAttacks=(g.threats.zoneAttacks||0)+1;
-    if(applied){g.hp-=t.damage*g.stats.armor;hurtFX(g);g.threats.zoneHits=(g.threats.zoneHits||0)+1;}
+    if(applied){g.hp-=t.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor;hurtFX(g);g.threats.zoneHits=(g.threats.zoneHits||0)+1;}
     if(g.trace)g.trace.push({event:"zone",tick:g.tick,source:t.id,kind,x:q.x,y:q.y,angle:angle*180/Math.PI,range:reach,spread:t.spread,hit:applied,blocked,clearance});
   }
   function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(t.hp<=0||g.tick<t.startTick||g.tick>t.endTick||q.y<TILE/2||q.y>680-TILE/2){t.warning=false;t.locked=null;continue;}
@@ -19640,7 +20047,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     const end=Math.min(1,wx,hx),rx=px-old.x,ry=py-old.y,ex=rx+(nx-g.x-rx)*end,ey=ry+(ny-g.y-ry)*end;
     const clear=Math.min(...hitZones.map(([ox,oy,r])=>segmentClearance(rx-ox,ry-oy,ex-ox,ey-oy,r+radius)));if(clear<(b.minClearance??Infinity)){b.minClearance=clear;b.closestTick=g.tick;}g.threats.minClearance=Math.min(g.threats.minClearance,clear);
     if(wx!==Infinity&&wx<=hx){if(barrel&&barrel.t<=wx+1e-9)explodeBarrel(g,barrel.o);endHostile(g,b,"blocked",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx);return;}
-    if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);g.hp-=b.damage*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
+    if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);g.hp-=b.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
     b.x=nx;b.y=ny;b.life-=dt;delete b.prevX;delete b.prevY;if(b.life<=0)endHostile(g,b,"expired");else if(b.x<-48||b.x>462||b.y<-48||b.y>728)endHostile(g,b,"offscreen");
   }
   function enemyDetour(g,e,r,goalX=g.x,goalY=g.y){
@@ -19864,7 +20271,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function start(s,mode,n){if(s.shop||!["stage","endless"].includes(mode))return null;if(mode==="stage"&&!selectable(s,n||{}))return null;const selected=mode==="stage"?atlasRecord(s.seed,n).n:null;return createBattle(s,mode,selected,selected?stageDefinition(selected.id):null);}
   // Offline verifier uses the same simulation, without requiring prior certification.
   function verificationStart(s,id,def){const [depth,lane]=id.split("-").map(Number);const n={...node(s.seed,depth,lane),tier:def.tier,duration:def.duration};return createBattle(s,"stage",n,def);}
-  function createBattle(s,mode,selected,def){const ps=petState(s),petId=ps.equipped,petLevel=ps.owned[petId],petQ=petStats(s,petId,petLevel);const policy=rules(s),lv=id=>s.skills[id]||0,ss=policy.skillStats,hp=100+lv("health")*ss.health;const hands=s.hands.map((slot,side)=>{const w=weapons.find(x=>x.id===slot.equipped)||weapons[0],wl=slot.owned[w.id]||1,z=policy.weaponStats[w.id];return {side,id:w.id,name:w.name,level:wl,fire:side*.12,angle:-Math.PI/2,fired:0,recoil:0,damage:z.damage*(1+(wl-1)*z.damageGrowth)*(1+lv("power")*ss.power),delay:z.delay/(1+lv("rapid")*ss.rapid),count:z.count+lv("multi")*ss.multi,spread:z.spread};});return {mode,node:selected,definition:def,economy:rules(s),endless:mode==="endless"?endlessInit(s):null,tick:0,spawnIndex:0,escaped:0,rng:random(selected?78127+selected.depth*9173+selected.lane*5311:78127+endlessRecord(s).checkpointTick),spawnRng:random(53891+endlessRecord(s).checkpointTick),obstacles:def?def.obstacles.map(([col,row,w,h,kind])=>({col,row,w,h,kind})):[],time:0,distance:0,arenaTick:arenaTick(def),scrollSpeed:forwardSpeed,hp,maxHp:hp,x:207,y:460,targetX:207,targetY:460,heading:-Math.PI/2,pet:{id:petId,level:petLevel,coat:ps.coat[petId]||0,stats:petQ,hp:petQ.maxHp,maxHp:petQ.maxHp,rest:0,hurtUntil:0,rollSeed:((s.seed||1)^0x5eeda11)>>>0,x:235,y:490,prevX:235,prevY:490,face:1,run:0,stride:0,mode:"roam",target:null,cooldown:.4,bite:0,attackAge:0,damage:0,hits:0,kills:0,roamIndex:0,roamX:null,roamY:null,roamUntil:0,travel:0},contactNext:0,earned:0,kills:0,enemies:[],shots:[],hostile:[],turrets:(def?.turrets||[]).map(t=>({...t,hp:t.hp??100,maxHp:t.hp??100,destructible:true,heading:radians(t.angle),locked:null,nextTick:t.startTick,fireTick:0,warning:false,shotIndex:0})),projectileId:0,poison:[],threats:{launched:0,hit:0,blocked:0,expired:0,offscreen:0,minClearance:Infinity},trace:null,fx:[],fxId:0,playerFlash:0,spawn:0,hands,bossSpawned:false,settled:false,result:null,stats:{speed:180*(1+lv("speed")*ss.speed),armor:1/(1+lv("armor")*ss.armor),regen:lv("regen")*ss.regen,crit:Math.min(1,lv("crit")*ss.crit)}};}
+  function createBattle(s,mode,selected,def){const ps=petState(s),petId=ps.equipped,petLevel=ps.owned[petId],petQ=petStats(s,petId,petLevel);const policy=rules(s),lv=id=>s.skills[id]||0,ss=policy.skillStats,hp=(100+lv("health")*ss.health)*(def?.design?.balance==="horde-v1"?2:1);const hands=s.hands.map((slot,side)=>{const w=weapons.find(x=>x.id===slot.equipped)||weapons[0],wl=slot.owned[w.id]||1,z=policy.weaponStats[w.id];return {side,id:w.id,name:w.name,level:wl,fire:side*.12,angle:-Math.PI/2,fired:0,recoil:0,damage:z.damage*(1+(wl-1)*z.damageGrowth)*(1+lv("power")*ss.power),delay:z.delay/(1+lv("rapid")*ss.rapid),count:z.count+lv("multi")*ss.multi,spread:z.spread};});return {mode,node:selected,definition:def,economy:rules(s),endless:mode==="endless"?endlessInit(s):null,tick:0,spawnIndex:0,escaped:0,rng:random(selected?78127+selected.depth*9173+selected.lane*5311:78127+endlessRecord(s).checkpointTick),spawnRng:random(53891+endlessRecord(s).checkpointTick),obstacles:def?def.obstacles.map(([col,row,w,h,kind])=>({col,row,w,h,kind})):[],time:0,distance:0,arenaTick:arenaTick(def),scrollSpeed:forwardSpeed,hp,maxHp:hp,x:207,y:460,targetX:207,targetY:460,heading:-Math.PI/2,pet:{id:petId,level:petLevel,coat:ps.coat[petId]||0,stats:petQ,hp:petQ.maxHp,maxHp:petQ.maxHp,rest:0,hurtUntil:0,rollSeed:((s.seed||1)^0x5eeda11)>>>0,x:235,y:490,prevX:235,prevY:490,face:1,run:0,stride:0,mode:"roam",target:null,cooldown:.4,bite:0,attackAge:0,damage:0,hits:0,kills:0,roamIndex:0,roamX:null,roamY:null,roamUntil:0,travel:0},contactNext:0,earned:0,kills:0,enemies:[],shots:[],hostile:[],turrets:(def?.turrets||[]).map(t=>({...t,hp:t.hp??100,maxHp:t.hp??100,destructible:true,heading:radians(t.angle),locked:null,nextTick:t.startTick,fireTick:0,warning:false,shotIndex:0})),projectileId:0,poison:[],threats:{launched:0,hit:0,blocked:0,expired:0,offscreen:0,minClearance:Infinity},trace:null,fx:[],fxId:0,playerFlash:0,spawn:0,hands,bossSpawned:false,settled:false,result:null,stats:{speed:180*(1+lv("speed")*ss.speed),armor:1/(1+lv("armor")*ss.armor),regen:lv("regen")*ss.regen,crit:Math.min(1,lv("crit")*ss.crit)}};}
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const motionModes=["chase","straight","zigzag","curve","dash","stationary","escort"];
   const attackModes=["native","aimed","fan","radial","cross"];
@@ -19897,7 +20304,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     for(let i=0;i<count;i++){const a=e.locked+(pattern==="radial"||pattern==="cross"?i*2*Math.PI/count:count===1?0:(i/(count-1)-.5)*radians(spread)),dx=Math.cos(a),dy=Math.sin(a),m=(e.type==="boss"?24:12)+b.radius+.2,px=e.x+dx*m,py=e.y+dy*m;if(wallHit(g,e.x,e.y,px,py,b.radius)!==Infinity)continue;launchHostile(g,{x:px,y:py,vx:dx*b.bulletSpeed,vy:dy*b.bulletSpeed,radius:b.radius,life:b.life,damage:e.damage*b.damageFactor,source:e.uid});}
     e.volleyIndex=(e.volleyIndex||0)+1;e.locked=null;e.attack=b.cooldown;return true;
   }
-  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;let x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);let b=fixed?.[4]??null;if(type==="boss"||type==="tank"){const big=type==="boss";b={motion:"stationary",attack:"fan",group:"fixed",member:0,heading:90,speedFactor:1,amplitude:0,period:5,activeSeconds:15,windup:.8,cooldown:big?2.4:2.1,count:big?7:4,spread:big?85:48,bulletSpeed:big?95:105,radius:big?6:5,life:5,damageFactor:.55,aimMode:"track",aimAngle:90,range:650,...b,motion:["stationary","zigzag","curve"].includes(b?.motion)?b.motion:"stationary",screenPattern:true};if(b.attack==="native")b.attack="fan";const cy=type==="tank"&&g.definition?.design?.finaleTank?125:84;const preferred=[Math.max(75,Math.min(339,x)),cy],options=[preferred,[207,cy],[103,cy],[311,cy],[207,145],[103,145],[311,145]];[x,y]=options.find(([a,c])=>!blocked(g,a,c,24)&&!g.enemies.some(z=>z.behavior?.screenPattern&&z.hp>0&&Math.hypot(z.x-a,z.y-c)<75))||options.find(([a,c])=>!blocked(g,a,c,24))||preferred;}const leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);const finaleHp=type==="tank"&&g.definition?.design?.finaleTank?(g.definition.design.finaleHp??3):1;const normalScale=(g.definition?.survival||g.mode==="endless")?Math.min(scale,1.5):scale;const hp=b?.screenPattern&&Number.isFinite(b.hpMultiplier)?enemies.walker.hp*clamp(b.hpMultiplier,3,4)*normalScale:e.hp*finaleHp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale);g.enemies.push({type,x,y,hp,maxHp:hp,speed:e.speed,damage:e.damage*scale,attack:0,behavior:b,bornTick:g.tick,uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
+  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;let x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);let b=fixed?.[4]??null;if(type==="boss"||type==="tank"){const big=type==="boss";b={motion:"stationary",attack:"fan",group:"fixed",member:0,heading:90,speedFactor:1,amplitude:0,period:5,activeSeconds:15,windup:.8,cooldown:big?2.4:2.1,count:big?7:4,spread:big?85:48,bulletSpeed:big?95:105,radius:big?6:5,life:5,damageFactor:.55,aimMode:"track",aimAngle:90,range:650,...b,motion:["stationary","zigzag","curve"].includes(b?.motion)?b.motion:"stationary",screenPattern:true};if(b.attack==="native")b.attack="fan";const cy=type==="tank"&&g.definition?.design?.finaleTank?125:84;const preferred=[Math.max(75,Math.min(339,x)),cy],options=[preferred,[207,cy],[103,cy],[311,cy],[207,145],[103,145],[311,145]];[x,y]=options.find(([a,c])=>!blocked(g,a,c,24)&&!g.enemies.some(z=>z.behavior?.screenPattern&&z.hp>0&&Math.hypot(z.x-a,z.y-c)<75))||options.find(([a,c])=>!blocked(g,a,c,24))||preferred;}const leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);const finaleHp=type==="tank"&&g.definition?.design?.finaleTank?(g.definition.design.finaleHp??3):1;const normalScale=(g.definition?.survival||g.mode==="endless")?Math.min(scale,1.5):scale;const hp=b?.screenPattern&&Number.isFinite(b.hpMultiplier)?enemies.walker.hp*clamp(b.hpMultiplier,3,15)*normalScale:e.hp*finaleHp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale);g.enemies.push({type,x,y,hp,maxHp:hp,speed:e.speed,damage:e.damage*scale,attack:0,behavior:b,bornTick:g.tick,uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
   // Presentation-only effect events. No random draws or combat stat changes.
   // Shared battle geometry: the hand, weapon grip, muzzle and shot use one heading.
   const battleWeaponArt={pistol:{cell:0,size:37,grip:[65,157],muzzle:[216,83]},rifle:{cell:1,size:48,grip:[86,155],muzzle:[232,85]},shotgun:{cell:3,size:48,grip:[86,145],muzzle:[234,83]}};
@@ -20003,7 +20410,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     for(const t of g.turrets){const q=turretCenter(g,t);if(t.hp<=0||q.y<0||q.y>680)continue;const d2=(q.x-g.x)**2+(q.y-g.y)**2;if(d2<aimDist){const tHit=segmentRect(g.x,g.y-7,q.x,q.y,{x:q.x-TILE/2,y:q.y-TILE/2,w:TILE,h:TILE});if(wallHit(g,g.x,g.y-7,q.x,q.y)<tHit-1e-6)continue;aimDist=d2;aimTarget={x:q.x,y:q.y+7};}}
     for(const o of g.obstacles){if(o.kind!=="barrel")continue;const q=barrelCenter(g,o),d2=(q.x-g.x)**2+(q.y-g.y)**2;if(q.y<0||q.y>680||d2>350**2)continue;const targets=barrelTargets(g,o);o.armed=targets.length>0;if(!o.armed)continue;const bh=barrelHit(g,g.x,g.y-7,q.x,q.y);if(bh?.o!==o||wallHit(g,g.x,g.y-7,q.x,q.y)<bh.t-1e-9)continue;const score=-1+Math.sqrt(d2)/1000;if(score<aimDist){aimDist=score;aimTarget={x:q.x,y:q.y+7};}}
     for(const w of g.hands){w.angle=aimTarget?Math.atan2(aimTarget.y-7-g.y,aimTarget.x-g.x):g.heading??-Math.PI/2;w.fire=Math.max(0,w.fire-dt);if(w.fire>0||(!aimTarget&&reserved))continue;const angle=w.angle,fs=fxStyles[w.id]||fxStyles.pistol;w.recoil=fs.recoil;const p=weaponPose(g,w);emitFX(g,"muzzle",p.mx,p.my,{side:w.side,angle,size:fs.size*Math.min(1.65,1+(w.level-1)*.08+Math.max(0,w.damage/(weapons.find(z=>z.id===w.id)?.damage||w.damage)-1)*.07),life:fs.flash,weapon:w.id});for(let i=0;i<w.count;i++){let a=angle+(i-(w.count-1)/2)*w.spread;const critical=g.rng()<st.crit;g.shots.push({side:w.side,weapon:w.id,level:w.level,critical,x:p.mx,y:p.my,vx:Math.cos(a)*450,vy:Math.sin(a)*450,life:1.5,damage:w.damage*(critical?2:1)});}w.fired++;w.fire=w.delay;}
-    for(const e of g.enemies){if(e.hp<=0||g.tick<(e.petStunUntil||0))continue;let x=g.x-e.x,y=g.y-e.y,dist=Math.hypot(x,y);e.attack-=dt;const ranged=e.type==="clown";if(!enemyMotion(g,e,dt)&&(dist>(ranged?125:14)||e.entryComplete!==true)){moveEnemy(g,e,x,y,dt);}if(enemyAttack(g,e)){if(!e.behavior?.screenPattern&&dist<23&&g.tick>=(e.contactNext??0)){g.hp-=e.damage*st.armor;hurtFX(g);e.contactNext=g.tick+48;}continue;}if(e.attack<=0){if(ranged&&dist<260){launchHostile(g,{x:e.x,y:e.y,vx:x/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),vy:y/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),life:g.definition?.design?.combatProfile==="hybrid-v2"?5:3,radius:g.definition?.design?.combatProfile==="hybrid-v2"?5:2,damage:e.damage,source:"clown"});emitFX(g,"hostile",e.x,e.y,{size:23,angle:Math.atan2(y,x)});e.attack=1.8;}else if(dist<23){if(g.tick>=(g.contactNext||0)){g.hp-=e.damage*st.armor;hurtFX(g);g.contactNext=g.tick+(g.definition?.survival?54:36);}e.attack=.4;}}}
+    for(const e of g.enemies){if(e.hp<=0||g.tick<(e.petStunUntil||0))continue;let x=g.x-e.x,y=g.y-e.y,dist=Math.hypot(x,y);e.attack-=dt;const ranged=e.type==="clown";if(!enemyMotion(g,e,dt)&&(dist>(ranged?125:14)||e.entryComplete!==true)){moveEnemy(g,e,x,y,dt);}if(enemyAttack(g,e)){if(!e.behavior?.screenPattern&&dist<23&&g.tick>=(e.contactNext??0)){g.hp-=(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor;hurtFX(g);e.contactNext=g.tick+48;}continue;}if(e.attack<=0){if(ranged&&dist<260){launchHostile(g,{x:e.x,y:e.y,vx:x/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),vy:y/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),life:g.definition?.design?.combatProfile==="hybrid-v2"?5:3,radius:g.definition?.design?.combatProfile==="hybrid-v2"?5:2,damage:e.damage,source:"clown"});emitFX(g,"hostile",e.x,e.y,{size:23,angle:Math.atan2(y,x)});e.attack=1.8;}else if(dist<23){if(g.tick>=((g.definition?.design?.balance==="horde-v1"?e.contactNext:g.contactNext)||0)){g.hp-=(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor;hurtFX(g);if(g.definition?.design?.balance==="horde-v1")e.contactNext=g.tick+54;else g.contactNext=g.tick+(g.definition?.survival?54:36);}e.attack=.4;}}}
     // Keep the horde readable instead of collapsing into a single sprite.
     if(g.definition?.survival||g.mode==="endless")for(let i=0;i<g.enemies.length;i++){const a=g.enemies[i];if(a.hp<=0||a.behavior?.screenPattern)continue;for(let j=i+1;j<g.enemies.length;j++){const b=g.enemies[j];if(b.hp<=0||b.behavior?.screenPattern)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),gap=a.type==="tank"||b.type==="tank"?24:17;if(d>=gap)continue;const ux=d>1e-6?dx/d:1,uy=d>1e-6?dy/d:0,m=Math.min(1.1,(gap-d)*.18);moveBody(g,a,a.x-ux*m,a.y-uy*m);moveBody(g,b,b.x+ux*m,b.y+uy*m);}}
     updateTurrets(g,dt);
