@@ -1,11 +1,16 @@
 name: Stage Lab regional production
 on:
   workflow_dispatch:
+    inputs:
+      recovery_attempt:
+        description: 'Bounded infrastructure retry (0 or 1)'
+        required: false
+        default: '0'
   schedule:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs', 'tools/stage-lab/regional-growth.cjs', 'tools/verify-stages.cjs', 'tools/stage-lab/causal-learning.cjs', 'index.html', 'tools/stage-lab/crowd-navigation-regression.cjs']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/*.cjs', 'tools/stage-core.cjs', 'tools/verify-stages.cjs', 'index.html']
 permissions:
   contents: write
   actions: write
@@ -27,6 +32,8 @@ jobs:
           node-version: '22'
       - name: Verify shared engine crowd navigation regression
         run: node tools/stage-lab/crowd-navigation-regression.cjs
+      - name: Preflight integrated research engine
+        run: node -e "require('./tools/stage-lab/research-timeline.cjs').engine(); console.log('Integrated research engine ready')"
       - name: Check whether all 24 stages are certified
         id: completion
         shell: bash
@@ -128,3 +135,9 @@ jobs:
           else
             echo "Regional production reached COMPLETE."
           fi
+
+      - name: Retry failed execution once from checkpoint
+        if: failure() && !cancelled() && inputs.recovery_attempt != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stage-lab-production.yml --ref main -f recovery_attempt=1
