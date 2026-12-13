@@ -1,88 +1,53 @@
 {
   "schema": 1,
-  "runId": "49094104206",
-  "runNumber": 39,
+  "runId": "49094343545",
+  "runNumber": 41,
   "runAttempt": 1,
-  "commit": "4aa3f920d065677bf62dc184feca08878f108e9a",
+  "commit": "4165a4e276ad36ca7637b1ed0639fd5364fd8186",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T09:44:36.999Z",
+  "updatedAt": "2026-12-13T09:44:57.674Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won"
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "done",
-      "attempt": 36,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 1,
-      "flags": [
-        "IDLE_DEATH_NOT_PROVEN",
-        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:chase",
-        "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "error": null
-      },
-      "best": "won"
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "done",
-      "attempt": 4,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 5,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "최고 잔여 체력 과다 / 압박 조정",
-        "action": "scale:large",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won"
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
-      "attempt": 2,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "복수 위협 동시 완화",
-        "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large",
-        "qualityReasons": [
-          "NO_CLEAR"
-        ],
-        "error": null
-      }
+      "browser": false
     },
     {
       "key": "boss",
