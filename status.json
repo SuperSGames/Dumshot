@@ -1,129 +1,63 @@
 {
   "schema": 1,
-  "runId": "49095263486",
-  "runNumber": 58,
+  "runId": "49096062900",
+  "runNumber": 60,
   "runAttempt": 1,
-  "commit": "bdd97b58198f505a82f66fa711a07276fdc03754",
-  "phase": "error",
-  "updatedAt": "2026-12-13T09:56:29.801Z",
-  "sampleQualityReady": false,
+  "commit": "41fd3e2bf6e9767d2fde5583b0c6f816fa0c26a5",
+  "phase": "analysis",
+  "updatedAt": "2026-12-13T10:03:32.362Z",
+  "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 76.44,
-      "maxHp": 200,
-      "idle": "lost"
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "done",
-      "attempt": 36,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 2,
-      "flags": [
-        "IDLE_DEATH_NOT_PROVEN"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:chase",
-        "qualityReasons": [
-          "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 54.7,
-      "maxHp": 200,
-      "idle": "timeout"
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "done",
-      "attempt": 4,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 5,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "최고 잔여 체력 과다 / 압박 조정",
-        "action": "scale:large",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 93.28,
-      "maxHp": 200,
-      "idle": "lost"
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "done",
-      "attempt": 36,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
-      "flags": [
-        "NO_TESTED_CLEAR",
-        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "복수 위협 동시 완화",
-        "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large",
-        "qualityReasons": [
-          "NO_CLEAR"
-        ],
-        "error": null
-      },
-      "best": "lost",
-      "reused": false,
-      "hp": 0,
-      "maxHp": 200,
-      "idle": "lost"
+      "flags": [],
+      "browser": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 1,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
-        "qualityReasons": [],
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 149.51,
-      "maxHp": 200,
-      "idle": "lost"
+      "browser": false
     }
-  ],
-  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
+  ]
 }
