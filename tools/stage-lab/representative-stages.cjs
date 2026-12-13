@@ -95,7 +95,7 @@ function build(){if(cache)return cache;const stages=[];
  for(const recipe of recipes){const history=[],base=controls[recipe.key];
   const compareProfile=SD.validate({}).profile;
   const neighborCheck=(q,ev)=>{if(!stages.length)return 0;const def=TL.prepare(L.compile(q.draft).definition,q.timeline).definition,v={normal:SD.vector(def),mirror:SD.vector(def,true)};let warnings=0;for(const other of stages){const o=TL.prepare(L.compile(other.draft).definition,other.timeline).definition,ov={normal:SD.vector(o),mirror:SD.vector(o,true)};if(SD.structure(v,ov,compareProfile).score>=compareProfile.nearThreshold||SD.play(ev.playbacks,other.playbacks)?.score>=compareProfile.playThreshold)warnings++;}return warnings;};
-  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:q=>evaluate(recipe,q),featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget:recipe.key==="boss"?1:18,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}))});
+  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:q=>evaluate(recipe,q),featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget:recipe.key==="boss"?1:36,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}))});
   history.push(...search.history);
   const a={...search.winner.design,...search.winner.evaluation,attempt:search.winner.design.draft.attempt,variant:search.winner.id};
   const pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];
