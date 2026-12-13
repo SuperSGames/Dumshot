@@ -4,9 +4,9 @@
   "runNumber": 81,
   "runAttempt": 1,
   "commit": "e23c64943045dfb90d6744436122f0ec1f93f151",
-  "phase": "diversity",
-  "updatedAt": "2026-12-13T11:42:04.216Z",
-  "sampleQualityReady": null,
+  "phase": "error",
+  "updatedAt": "2026-12-13T11:42:07.091Z",
+  "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
     {
@@ -109,7 +109,11 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 52.81,
+      "maxHp": 200,
+      "idle": "lost"
     }
-  ]
+  ],
+  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
 }
