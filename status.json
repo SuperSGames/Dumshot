@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "b0b988138c3ee7588cc997de12517034338e71cf",
   "phase": "browser",
-  "updatedAt": "2026-12-13T10:37:08.553Z",
+  "updatedAt": "2026-12-13T10:37:18.554Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -39,7 +39,7 @@
       "budget": 36,
       "winCount": 2,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
@@ -48,9 +48,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 81.98,
+      "hp": 81.97749999999999,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "blast",
@@ -60,7 +61,7 @@
       "budget": 36,
       "winCount": 5,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
@@ -69,9 +70,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 93.28,
+      "hp": 93.27590000000004,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "barrage",
