@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "45c878c6d3e3c96416c6f003e3d2297e2d514fcb",
   "phase": "browser",
-  "updatedAt": "2026-12-13T10:30:46.815Z",
+  "updatedAt": "2026-12-13T10:30:56.816Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -112,7 +112,8 @@
             0
           ]
         }
-      }
+      },
+      "browserError": "cross-runtime differences remain: edge:hp, idle:ticks,kills"
     },
     {
       "key": "formation",
@@ -133,7 +134,8 @@
       "reused": false,
       "hp": 81.98,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:79)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
     },
     {
       "key": "blast",
@@ -154,7 +156,8 @@
       "reused": false,
       "hp": 93.28,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:79)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
     },
     {
       "key": "barrage",
