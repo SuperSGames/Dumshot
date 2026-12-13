@@ -1,19 +1,19 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:13:23.528Z",
+  "updatedAt": "2026-12-13T14:14:20.821Z",
   "phase": "RECHECK",
-  "cohort": 57,
-  "steps": 6835,
+  "cohort": 58,
+  "steps": 6838,
   "workers": 2,
   "active": [
-    "1-15",
-    "1-3"
+    "1-3",
+    "1-6"
   ],
   "auditRevision": "crowd-navigation-4",
   "blocker": null,
   "counts": {
     "total": 24,
-    "local": 10,
+    "local": 11,
     "growth": 0,
     "strict": 0
   },
@@ -62,16 +62,16 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 5,
+        "revision": 6,
         "last": {
-          "kind": "rebuild-policy",
-          "revision": 5,
+          "kind": "pressure-window",
+          "revision": 6,
           "flags": [
             "IDLE_SURVIVED"
           ],
           "passed": false,
-          "reward": 0.03960999999999899,
-          "at": "2026-12-13T14:13:23.494Z"
+          "reward": 0,
+          "at": "2026-12-13T14:14:06.861Z"
         },
         "stats": {
           "replay-original": {
@@ -87,7 +87,7 @@
             "reward": 0
           },
           "pressure-window": {
-            "count": 1,
+            "count": 2,
             "reward": 0.17600000000000024
           },
           "rebuild-policy": {
@@ -342,16 +342,16 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 6,
+        "revision": 7,
         "last": {
-          "kind": "target-source",
-          "revision": 6,
+          "kind": "pressure-window",
+          "revision": 7,
           "flags": [
             "IDLE_CLEAR"
           ],
           "passed": false,
           "reward": 0,
-          "at": "2026-12-13T14:13:20.872Z"
+          "at": "2026-12-13T14:14:20.792Z"
         },
         "stats": {
           "replay-original": {
@@ -367,7 +367,7 @@
             "reward": 0
           },
           "pressure-window": {
-            "count": 1,
+            "count": 2,
             "reward": 0
           },
           "rebuild-policy": {
@@ -442,37 +442,36 @@
       "id": "1-15",
       "attempts": 0,
       "totalAttempts": 21,
-      "local": false,
+      "local": true,
       "growth": false,
       "strict": false,
-      "flags": [
-        "INPUT_SENSITIVE"
-      ],
+      "flags": [],
       "labRepairGate": {
-        "failures": 21,
+        "failures": 0,
         "limit": 15,
-        "epoch": 0,
-        "hold": {
+        "epoch": 1,
+        "hold": null,
+        "lastReview": {
           "token": "1:42:7-0:0:21:crowd-navigation-2",
-          "reason": "LAB_REPAIR_REQUIRED",
-          "flags": [
+          "failures": 21,
+          "diagnosis": [
             "INPUT_SENSITIVE"
-          ]
-        },
-        "lastReview": null
+          ],
+          "fix": "dodge-window",
+          "regression": "Full local screen passed",
+          "fingerprint": "bde4e2f0",
+          "policyRevision": 6
+        }
       },
       "labAdaptive": {
-        "revision": 5,
+        "revision": 6,
         "last": {
-          "kind": "rebuild-policy",
-          "revision": 5,
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ],
-          "passed": false,
-          "reward": -1,
-          "at": "2026-12-13T14:13:09.697Z"
+          "kind": "dodge-window",
+          "revision": 6,
+          "flags": [],
+          "passed": true,
+          "reward": 101,
+          "at": "2026-12-13T14:14:19.353Z"
         },
         "stats": {
           "replay-original": {
@@ -480,8 +479,8 @@
             "reward": 0
           },
           "dodge-window": {
-            "count": 2,
-            "reward": 0
+            "count": 3,
+            "reward": 10
           },
           "rebuild-policy": {
             "count": 2,
@@ -489,7 +488,7 @@
           }
         }
       },
-      "repair": "ADAPTIVE_POLICY_EXPERIMENT",
+      "repair": "ADAPTIVE_POLICY_VERIFIED",
       "learning": null
     },
     {
