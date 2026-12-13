@@ -40,6 +40,7 @@ function dispatch(endpoint,p){
  if(endpoint==="catalog")return catalog();
  if(endpoint==="researchcatalog")return L.researchCatalog();
  if(endpoint==="researchaudit")return L.researchAudit(p.draft,p.options??{});
+ if(endpoint==="researchtimelineplan")return L.researchTimelinePlan(p.draft);
  if(endpoint==="researchdiversity")return L.researchDiversity(p.draft,p.options??{});
  if(endpoint==="regionbatch")return regionCommand(p);
  if(endpoint==="editorseed")return L.draftCandidate(settingsWithPolicy({displayId:"1-1",seed:42,duration:34,difficulty:3,turretCount:1}));

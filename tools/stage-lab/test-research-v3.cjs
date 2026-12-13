@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.07");
+assert.equal(cat.version,"3.08");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -58,4 +58,12 @@ const pte=BP.prepare({...pf,turrets:[{id:"turret-test",kind:"gun_turret",fire:"a
 const ptg=PC.verificationStart(prep.state,d.id,pte.definition),pth=BP.hooks(pte);ptg.trace=[];pth.start(ptg);for(const w of ptg.hands)w.fire=999;ptg.pet.mode="rest";ptg.pet.rest=999;ptg.hp=ptg.maxHp=10000;
 for(let i=0;i<40;i++){pth.before(ptg);PC.step(ptg,PC.TICK);pth.after(ptg);}
 assert.equal(ptg.labBarrageMetrics.launched,1);pth.before(ptg);ptg.turrets=[];PC.step(ptg,PC.TICK);pth.after(ptg);assert.equal(ptg.labBarrageMetrics.cancelled,1);assert.equal(ptg.labBarrageMetrics.pending,0);
+const TL=require("./research-timeline.cjs"),plan=L.researchTimelinePlan(d);assert.ok(plan.spawns.length>0);const tank=plan.spawns.find(e=>e.type==="tank");assert.ok(tank);
+assert.throws(()=>TL.prepare(prep.definition,{spawns:[{id:"s0",tick:0}]}));assert.throws(()=>TL.prepare(prep.definition,{profiles:{bossDesign:{type:"tank"},barrage:{source:"tank"}}}));
+const tl=L.researchAudit(d,{timeline:{profiles:{movement:{type:"all"},formation:{members:2,layout:"line",swayAmplitude:0},bossDesign:{type:"tank",soloEnabled:false},...(plan.turrets.some(x=>["aimed","fan","radial","cross","spiral","sweep","homing"].includes(x.fire))?{barrage:{source:"turret"}}:{})}}});
+assert.ok(tl.experimentalOnly);assert.ok(tl.variant.frames.length>1);assert.ok(tl.variant.timelineMetrics.actualSpawns.length>0);assert.ok(tl.variant.movementMetrics);assert.ok(tl.variant.formationMetrics);assert.ok(tl.variant.bossMetrics);
+const te=TL.prepare({...bf,spawns:[[1,"boss",207,84],[5,"walker",150,-16]],obstacles:[],turrets:[]},{spawns:[{id:"s1",tick:10}],cues:[{source:"s0",tick:50,windup:20,shape:"fan",count:3},{source:"s0",tick:100,windup:20,shape:"aimed"}],profiles:{movement:{type:"all"}}});
+const TC=TL.engine(),tg=TC.verificationStart(prep.state,d.id,te.definition),th=TL.hooks(te);tg.trace=[];th.start(tg);for(const w of tg.hands)w.fire=999;tg.pet.mode="rest";tg.pet.rest=999;tg.hp=tg.maxHp=10000;
+for(let i=0;i<70&&!tg.result;i++){th.before(tg);TC.step(tg,TC.TICK);th.after(tg);}
+assert.equal(tg.labTimelineMetrics.actualSpawns.find(x=>x.id==="s1").tick,10);assert.equal(tg.labTimelineMetrics.cues.cue0.actualTick,50);assert.equal(tg.labTimelineMetrics.cues.cue0.warningTick,30);assert.equal(tg.labTimelineMetrics.cues.cue0.launched,3);assert.deepEqual(tg.trace.filter(e=>e.event==="launch").map(e=>e.tick),[50,50,50]);th.finish(tg);assert.equal(tg.labTimelineMetrics.cues.cue1.status,"not-reached");
 console.log("V3 research smoke passed (real engine, not stage certification)");
