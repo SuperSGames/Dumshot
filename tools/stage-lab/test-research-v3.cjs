@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.05");
+assert.equal(cat.version,"3.06");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -33,4 +33,15 @@ const config={members:2,maxGroups:1,layout:"line",centerY:95,gapX:64,swayAmplitu
 const q=F.prepare(fixture,config),g=FC.verificationStart(prep.state,d.id,q.definition),hooks=F.hooks(q);g.trace=[];hooks.start(g);for(const w of g.hands)w.fire=999;g.pet.mode="rest";g.pet.rest=999;g.hp=g.maxHp=10000;
 for(let i=0;i<600&&!g.result;i++){hooks.before(g);FC.step(g,FC.TICK);hooks.after(g);assert.ok(g.enemies.every(e=>!FC.blocked(g,e.x,e.y,12)));}
 assert.equal(g.labFormationMetrics.completedCycles,2);assert.equal(g.labFormationMetrics.transitions.released,2);assert.equal(g.labFormationMetrics.timeouts,0);assert.equal(g.labFormationMetrics.bullets,2);assert.ok(g.trace.some(e=>e.event==="warning"));assert.ok(g.trace.some(e=>e.event==="launch"));assert.equal(g.escaped,0);
+const BD=require("./research-boss.cjs");
+assert.throws(()=>BD.validate({phases:[{hpPercent:80}]}));assert.throws(()=>BD.validate({solo:{reinforceCount:1}}));assert.throws(()=>BD.instrument("bad"));
+const br=L.researchAudit(d,{bossDesign:{soloEnabled:false,phases:[{hpPercent:100,attacks:[{pattern:"fan",count:3}]},{hpPercent:50,attacks:[{pattern:"cross"}]}]}});
+assert.ok(br.experimentalOnly);assert.ok(br.variant.frames.length>1);assert.equal(br.variant.scheduled,br.baseline.scheduled);assert.ok(br.variant.bossMetrics.selected>0);
+const br2=L.researchAudit(d,{bossDesign:br.bossDesign});assert.deepEqual(br.variant.bossMetrics,br2.variant.bossMetrics);
+const BC=BD.engine(),bf={...prep.definition,duration:20,bossEncounter:true,survival:false,design:{combatProfile:"hybrid-v2"},spawns:[[1,"boss",207,84]],obstacles:[],turrets:[]};
+const bp=BD.prepare(bf,{type:"boss",soloEnabled:true,soloRequireSupport:true,soloMinTicks:0,phases:[{hpPercent:100,minTicks:0,pauseTicks:0,reinforceCount:2,reinforceDelay:1,reinforceSpacing:2,attacks:[{pattern:"aimed",windup:15,cooldown:18,repeat:1},{pattern:"fan",count:3,windup:15,cooldown:18}]},{hpPercent:50,minTicks:0,pauseTicks:0,attacks:[{pattern:"cross",windup:15,cooldown:18}]}],solo:{pauseTicks:0,attacks:[{pattern:"radial",count:6,windup:15,cooldown:18}]}});
+const bg=BC.verificationStart(prep.state,d.id,bp.definition),bh=BD.hooks(bp);bg.trace=[];bh.start(bg);for(const w of bg.hands)w.fire=999;bg.pet.mode="rest";bg.pet.rest=999;bg.hp=bg.maxHp=10000;
+for(let i=0;i<240&&!bg.result;i++){if(i===85){const e=bg.enemies.find(e=>e.type==="boss");e.hp=e.maxHp*.45;}if(i===140){for(const e of bg.enemies)if(e.type!=="boss")e.hp=0;}bh.before(bg);BC.step(bg,BC.TICK);bh.after(bg);}
+const bm=bg.labBossMetrics;assert.equal(bm.reinforcementQueued,2);assert.equal(bp.definition.spawns.length,3);assert.equal(bg.spawnIndex,3);assert.ok(bm.transitions["0"]);assert.ok(bm.transitions["1"]);assert.ok(bm.transitions.solo);assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="aimed"));assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="fan"));assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="cross"));assert.ok(bm.events.some(e=>e.event==="volley"&&e.pattern==="radial"));
+for(const e of bg.enemies)if(e.type==="boss")e.hp=0;BC.step(bg,BC.TICK);assert.equal(bg.result,"won");
 console.log("V3 research smoke passed (real engine, not stage certification)");
