@@ -21,6 +21,9 @@ on:
       - 'tools/stage-lab/game-bridge.cjs'
       - 'tools/stage-lab/test-game-bridge.cjs'
       - 'tools/stage-lab/test-game-bridge-browser.cjs'
+      - 'tools/stage-lab/representative-stages.cjs'
+      - 'tools/stage-lab/test-representative-stages.cjs'
+      - 'tools/stage-lab/test-representative-browser.cjs'
       - 'index.html'
       - 'tools/stage-lab/app.js'
       - 'tools/stage-lab/index.html'
@@ -56,3 +59,18 @@ jobs:
       - run: npm install --prefix "$RUNNER_TEMP/lab-browser" --no-audit --no-fund playwright-core@1.51.1
       - run: NODE_PATH="$RUNNER_TEMP/lab-browser/node_modules" node tools/stage-lab/test-research-browser.cjs
       - run: NODE_PATH="$RUNNER_TEMP/lab-browser/node_modules" node tools/stage-lab/test-game-bridge-browser.cjs
+  representative:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/stage-lab/test-representative-stages.cjs "$RUNNER_TEMP/representative-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: representative-five-stage-packs
+          path: ${{ runner.temp }}/representative-review
+      - run: npm install --prefix "$RUNNER_TEMP/lab-browser" --no-audit --no-fund playwright-core@1.51.1
+      - run: NODE_PATH="$RUNNER_TEMP/lab-browser/node_modules" node tools/stage-lab/test-representative-browser.cjs

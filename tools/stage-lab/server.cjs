@@ -40,6 +40,9 @@ function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse
 function dispatch(endpoint,p){
  if(endpoint==="catalog")return catalog();
  if(endpoint==="researchcatalog")return L.researchCatalog();
+ if(endpoint==="representativestages")return require("./representative-stages.cjs").list();
+ if(endpoint==="representativepack")return require("./representative-stages.cjs").get(p.key).pack;
+ if(endpoint==="representativepreview")return addPreview(require("./representative-stages.cjs").get(p.key).pack);
  if(endpoint==="gamepack")return bridge.makePack(p.draft,p.timeline??{},p.mode??"primary");
  if(endpoint==="gamepreview")return addPreview(p.pack??bridge.makePack(p.draft,p.timeline??{},p.mode??"primary"));
  if(endpoint==="researchaudit")return L.researchAudit(p.draft,p.options??{});
