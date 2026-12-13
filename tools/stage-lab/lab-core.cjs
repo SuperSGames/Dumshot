@@ -465,13 +465,18 @@ function stuckMonitor(){
   return null;
  };
 }
+function geometryWitness(g,e){
+ const x=e.x,y=e.y,r=e.type==="boss"?24:12;
+ const nearby=g.obstacles.map(o=>{const q=C.obstacleRect(g,o);return {col:o.col,row:o.row,kind:o.kind,distance:Math.hypot(Math.max(q.x-x,0,x-q.x-q.w),Math.max(q.y-y,0,y-q.y-q.h))};}).filter(o=>o.distance<=r+36).sort((a,b)=>a.distance-b.distance).slice(0,4);
+ return {tick:g.tick,x,y,type:e.type??"player",bornTick:e.bornTick??null,nearby};
+}
 function idleDeathTest(d,definition,state){
  const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
  for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){
-  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false;
-  while(!g.result&&g.tick<limit){g.targetX=mode==="real-no-input"?g.x:207;g.targetY=mode==="real-no-input"?g.y:460;C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap=true;if(stuck=monitor(g))break;}
+  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false,witness=null;
+  while(!g.result&&g.tick<limit){g.targetX=mode==="real-no-input"?g.x:207;g.targetY=mode==="real-no-input"?g.y:460;C.step(g,C.TICK);if(!overlap){const blocked=C.blocked(g,g.x,g.y)?g:g.enemies.find(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12));if(blocked){overlap=true;witness=geometryWitness(g,blocked);}}if(stuck=monitor(g)){const e=g.enemies.find(e=>e.uid===stuck.uid);if(e)witness=geometryWitness(g,e);break;}}
   const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&!overlap&&result==="lost"&&g.hp<=0&&g.escaped===0;
-  const row={seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED"};rows.push(row);
+  const row={seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED"};rows.push(row);
   if(!passed)return {...row,rows};
  }
  return {...rows[0],passed:true,rows,reason:null};
@@ -593,11 +598,21 @@ function repairLocalRoute(d,others=[],initial=null){
  return {draft:d,report,repaired:false};
 }
 // Target actual failure causes without throwing away otherwise usable geometry.
-function repairCombatCandidate(d,flags,round){
+function repairCombatCandidate(d,flags,round,witness=null){
  const q=copy(d),has=(...names)=>names.some(x=>flags.includes(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  if(!q.waves?.length||!q.turrets?.length)return null;
  const idle=has("IDLE_CLEAR","IDLE_SURVIVED","UPGRADED_IDLE_CLEAR","GROWTH_IDLE_NOT_DEAD","SIMPLE_ROUTE_WIN_RATE");
  const hard=has("ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN","GROWTH_ANSWER_FAIL","PREAUTHORED_ANSWER_FAILED","INPUT_SENSITIVE","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","PRECISION_ANSWER_FAILED","MINIMUM_BOSS_ROUTE_FAIL");
+ if(has("MONSTER_STUCK","MONSTER_OVERLAP","GROWTH_MONSTER_STUCK")&&witness){
+   const source=witness.nearby?.find(n=>q.obstacles.some(o=>o.col===n.col&&o.row===n.row));
+   if(!source)return null;
+   const o=q.obstacles.find(o=>o.col===source.col&&o.row===source.row),width=OBSTACLES[o.kind]??1;
+   const occupied=(col,row)=>[...q.obstacles.filter(x=>x!==o),...q.turrets].some(x=>x.row===row&&col<x.col+(OBSTACLES[x.kind]??1)&&col+width>x.col);
+   const offsets=[-2,2,-3,3,-4,4,-1,1],maxRow=-Math.ceil((680+C.stageDistance({duration:q.duration,spawns:[]},q.duration*60))/82.8)-2;
+   const choices=offsets.map(n=>o.row+n).filter(row=>row<=-1&&row>=maxRow&&!occupied(o.col,row));
+   if(!choices.length)return null;
+   o.row=choices[round%choices.length];q.revision=(q.revision??1)+1;return q;
+ }
  if(!idle&&!hard)return null;
  const pattern=q.waves.find(w=>w.screenPattern),turrets=q.turrets;
  if(idle){
