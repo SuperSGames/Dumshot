@@ -4,9 +4,9 @@
   "runNumber": 92,
   "runAttempt": 1,
   "commit": "b2bcb24b68a93b5f18003fff8f2b827b82d5bfc9",
-  "phase": "diversity",
-  "updatedAt": "2026-12-13T13:51:18.823Z",
-  "sampleQualityReady": null,
+  "phase": "browser-pending",
+  "updatedAt": "2026-12-13T13:51:31.219Z",
+  "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
     {
@@ -100,7 +100,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 124.56,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "boss",
@@ -121,7 +124,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 96.73,
+      "maxHp": 200,
+      "idle": "lost"
     }
   ]
 }
