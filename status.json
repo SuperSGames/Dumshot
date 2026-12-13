@@ -1,17 +1,20 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:33:10.095Z",
+  "updatedAt": "2026-12-13T12:33:59.903Z",
   "phase": "BUILD",
-  "cohort": 34,
-  "steps": 6466,
+  "cohort": 35,
+  "steps": 6474,
   "workers": 5,
   "active": [
     "1-8",
-    "1-18"
+    "1-13",
+    "1-20",
+    "1-14",
+    "1-3"
   ],
   "counts": {
     "total": 24,
-    "local": 16,
+    "local": 17,
     "growth": 0,
     "strict": 0
   },
@@ -29,7 +32,7 @@
     },
     {
       "id": "1-3",
-      "attempts": 18,
+      "attempts": 22,
       "totalAttempts": 1651,
       "local": false,
       "growth": false,
@@ -51,7 +54,7 @@
     },
     {
       "id": "1-5",
-      "attempts": 274,
+      "attempts": 275,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -59,7 +62,7 @@
       "flags": [
         "IDLE_SURVIVED"
       ],
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES"
+      "repair": "SWITCH_PRESSURE_GEOMETRY"
     },
     {
       "id": "1-4",
@@ -83,7 +86,7 @@
     },
     {
       "id": "1-8",
-      "attempts": 11,
+      "attempts": 12,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -92,7 +95,7 @@
         "CENTER_IDLE_CLEAR",
         "SIMPLE_ROUTE_WIN_RATE"
       ],
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES"
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES_RESEED"
     },
     {
       "id": "1-10",
@@ -106,15 +109,15 @@
     },
     {
       "id": "1-7",
-      "attempts": 112,
+      "attempts": 113,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
       "strict": false,
       "flags": [
-        "MONSTER_STUCK"
+        "IDLE_SURVIVED"
       ],
-      "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR"
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES"
     },
     {
       "id": "1-21",
@@ -191,15 +194,13 @@
     },
     {
       "id": "1-18",
-      "attempts": 73,
+      "attempts": 74,
       "totalAttempts": 0,
-      "local": false,
+      "local": true,
       "growth": false,
       "strict": false,
-      "flags": [
-        "PLAYTEST_HP_MARGIN"
-      ],
-      "repair": "RECOVER_DODGE_WINDOW"
+      "flags": [],
+      "repair": "TACTICAL_ROUTE_REVALIDATED"
     },
     {
       "id": "1-22",
