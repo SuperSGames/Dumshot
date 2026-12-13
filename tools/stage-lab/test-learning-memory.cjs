@@ -12,5 +12,9 @@ try{
  const changed=M.open("test","r2",{dir});assert.equal(changed.lookup(M.digest(first.winner.design)),null);const third=run(changed);assert.equal(third.stop,"QUALITY_GATES_MET");assert.equal(third.attempted,1);assert.ok(calls>prev);
  // An exact failure also reuses its measured evidence rather than running the engine again.
  assert.equal(restarted.lookup(M.digest(seed)).best.result,"lost");
+ const failedId=M.digest(seed);fs.rmSync(path.join(dir,"measurements","r1",failedId+".json"));assert.equal(restarted.lookup(failedId),null);assert.ok(restarted.failure(failedId).flags.includes("NO_CLEAR"));assert.equal(changed.failure(failedId),null);
+ const skipped=A.refine({seed,evaluate:(d,node)=>node.parent===null?{...evaluate(d,restarted),reusedEvaluation:true}:{knownFailure:{flags:["NO_CLEAR"]}},featureActive:()=>true,budget:1});
+ assert.ok(skipped.history.some(x=>x.skipped));assert.equal(skipped.attempted,0);
+
  console.log("Lab learning persistence passed: learned repairs, failed measurement reuse, saved frontier, revision invalidation.");
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
