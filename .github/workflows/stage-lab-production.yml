@@ -5,7 +5,7 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs', 'tools/stage-lab/regional-growth.cjs', 'tools/verify-stages.cjs']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs', 'tools/stage-lab/region-batch.cjs', 'tools/stage-lab/lab-core.cjs', 'tools/stage-lab/region-parallel.cjs', 'tools/stage-lab/produce.cjs', 'tools/stage-lab/regional-growth.cjs', 'tools/verify-stages.cjs', 'tools/stage-lab/causal-learning.cjs']
 permissions:
   contents: write
   actions: write

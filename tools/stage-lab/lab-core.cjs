@@ -9,6 +9,7 @@ const design=require("./design-audit.cjs");
 const experience=require("./experience.cjs");
 const investment=require("./investment.cjs");
 const solver=require("./solver.cjs");
+const causal=require("./causal-learning.cjs");
 function labFactory(C,verifyStage){
 const fs=require("node:fs"),path=require("node:path");
 function readRequiredRules(){const md=fs.readFileSync(path.join(__dirname,"STAGE_DESIGN_SPEC.md"),"utf8");for(const rule of ["IDLE_MUST_DIE","IDLE_REAL_INPUT_MULTI_SEED","STREET_HORDE_DAMAGE","LARGE_HP_5_BOSS_HP_10","NO_STUCK_MONSTERS","REGIONAL_GROWTH_REQUIRED","ADJACENT_REGION_OVERLAP"])if(!md.includes("<!-- LAB_REQUIRED_RULE: "+rule+" -->"))throw Error("필수 검증 규칙 누락: "+rule);return {idleMustDie:true,noStuckMonsters:true};}
@@ -500,7 +501,7 @@ function idleDeathTest(d,definition,state){
 }
 // Compare competing causal repairs against the exact failed scenario before
 // spending the full multi-seed, route and diversity verification budget.
-function measuredRepair(d,report,others=[],memory=[],turn=0){
+function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=[]){
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const flags=report.flags??[],isIdle=flags.some(f=>/IDLE_CLEAR|IDLE_SURVIVED|IDLE_NOT_DEAD|MONSTER_STUCK|MONSTER_OVERLAP/.test(f));
  if(!isIdle)return null;
  const def=compile(d).definition,primary=proven(d).state;
@@ -511,8 +512,8 @@ function measuredRepair(d,report,others=[],memory=[],turn=0){
  if(!failed)return null;
  const seed=failed.seed,mode=failed.mode;if(!Number.isInteger(seed)||!["real-no-input","fixed-origin"].includes(mode))return null;
  const before=idleSample(d,def,state,seed,mode,true),diag=before.diagnosis;
- const family=before.stuck||before.overlap?"crowd-or-geometry":"idle-pressure";
- const tried=new Set(memory.flatMap(q=>q.tried??[])),proposals=[],add=(kind,q)=>{if(!q)return;try{const b=compile(q);if(b.unsupported.length||!spawnQuality(b.definition).passed||!densityQuality(q,b.definition).passed)return;const key=C.fingerprint(b.definition);if(key===C.fingerprint(def)||tried.has(key)||proposals.some(x=>x.key===key))return;proposals.push({kind,draft:q,def:b.definition,key});}catch{}};
+ const family=before.stuck||before.overlap?"crowd-or-geometry":"idle-pressure",context=causal.contextOf(family,before),scenario=JSON.stringify([seed,mode,state]);
+ const tried=new Set([...memory.filter(q=>q.scenario===scenario).flatMap(q=>q.tried??[]),...seen.filter(q=>q.scenario===scenario).map(q=>q.key)]),proposals=[],add=(kind,q)=>{if(!q)return;try{const b=compile(q);if(b.unsupported.length||!spawnQuality(b.definition).passed||!densityQuality(q,b.definition).passed)return;const key=C.fingerprint(b.definition);if(key===C.fingerprint(def)||tried.has(key)||proposals.some(x=>x.key===key))return;proposals.push({kind,draft:q,def:b.definition,key});}catch{}};
  if(family==="crowd-or-geometry"){
   const w=before.witness;
   if(w){
@@ -524,6 +525,12 @@ function measuredRepair(d,report,others=[],memory=[],turn=0){
      if(next)q=next;
     }
     add("redistribute-observed-crowd",q);
+    // Disperse the whole observed timing group, not just the first jammed actor.
+    const spread=copy(d),births=new Set([w,...w.nearEnemies].map(e=>e.bornTick));
+    for(const wave of spread.waves){if(wave.screenPattern||!wave.entries?.length)continue;const hit=wave.entries.some(e=>births.has(e[0]));if(!hit)continue;
+     const last=wave.entries.at(-1)[0],limit=spread.duration*60;for(let i=0;i<wave.entries.length;i++){const e=wave.entries[i];e[0]=Math.min(limit-wave.entries.length+1+i,e[0]+i*(8+turn%3*4));if(i)e[0]=Math.max(e[0],wave.entries[i-1][0]+1);}
+     if(wave.entries.at(-1)[0]>limit||last>limit)continue;}
+    spread.revision=(spread.revision??1)+1;add("spread-observed-packet-timing",spread);
    }
   }
  }else{
@@ -544,18 +551,38 @@ function measuredRepair(d,report,others=[],memory=[],turn=0){
     add("relocate-zero-hit-turret",q);
    }
    if((target?.hits??0)>0){const q=copy(d),t=q.turrets[index];t.damage=clamp(t.damage*1.22,1,36);t.cooldown=clamp(t.cooldown*.84,1.9,8);q.revision=(q.revision??1)+1;add("increase-measured-hit-pressure",q);}
+   // Actual launches with no hits: try changing the attack coverage while
+   // preserving telegraph, object count, speed limits and all route gates.
+   if((target?.launched??0)>0&&(target?.hits??0)===0){
+    const q=copy(d),t=q.turrets[index];if(C.turretModes[t.kind]?.includes("fan")){Object.assign(t,{fire:"fan",count:3,spread:45,aimMode:"track",damage:clamp(t.damage*.8,1,36)});q.revision=(q.revision??1)+1;add("cover-missed-aim-line",q);}
+   }
+   const hit=diag.sources.filter(t=>t.kind==="turret"&&t.hits>0).sort((a,b)=>b.hits-a.hits)[0];
+   if(hit){const q=copy(d),t=q.turrets.find(t=>t.col===hit.col&&t.row===hit.row);if(t){t.cooldown=clamp(t.cooldown*.82,1.9,8);t.damage=clamp(t.damage*1.15,1,36);q.revision=(q.revision??1)+1;add("reinforce-proven-hit-source",q);}}
   }
   const pattern=d.waves.find(w=>w.screenPattern);
   if(pattern){const q=copy(d),w=q.waves.find(w=>w.screenPattern);w.aimMode="track";w.cooldown=clamp((w.cooldown??3)*.78,1.5,8);w.damageFactor=clamp((w.damageFactor??.55)*1.15,.1,1.25);q.revision=(q.revision??1)+1;add("vary-large-enemy-attack",q);}
  }
- const score=x=>x.passed?10000:family==="crowd-or-geometry"?(x.stuck||x.overlap?Math.min(90,x.seconds):200+(1-x.hp/Math.max(1,x.diagnosis?.maxHp??100))*50):(x.stuck||x.overlap||x.escaped?-100:(1-x.hp/Math.max(1,x.diagnosis?.maxHp??100))*100);
- const start=score(before),rows=[];let best=null;
- for(const q of proposals.slice(0,4)){const result=idleSample(q.draft,q.def,state,seed,mode,true),value=score(result);rows.push({kind:q.kind,key:q.key,score:value,result:result.result,hp:result.hp,seconds:result.seconds});if(value>start+0.01&&(!best||value>best.score))best={...q,score:value};}
- const learning={family,seed,mode,before:{result:before.result,hp:before.hp,seconds:before.seconds,score:start,diagnosis:diag,witness:before.witness},tried:rows.map(x=>x.key),rows,selected:best?.kind??null};
+ const start=causal.score(before,family),rows=[],improved=[];
+ const candidates=causal.choose(proposals,sharedStats,family,context,turn,5);
+ for(const q of candidates){
+  const result=idleSample(q.draft,q.def,state,seed,mode,true),value=causal.score(result,family);
+  const row={kind:q.kind,key:q.key,score:value,gain:value-start,result:result.result,hp:result.hp,seconds:result.seconds};rows.push(row);
+  if(value>start+.01)improved.push({...q,score:value,row});
+ }
+ improved.sort((a,b)=>b.score-a.score);
+ const learning={revision:causal.REVISION,family,context,scenario,seed,mode,before:{result:before.result,hp:before.hp,seconds:before.seconds,score:start,diagnosis:diag,witness:before.witness},tried:rows.map(x=>x.key),rows,selected:null};
+ // The first best single-seed repair may break another gate. Test up to
+ // two measured candidates on the full verifier; prefer a complete pass.
+ // Reject critical regressions instead of replacing a promising parent.
+ let best=null;
+ for(const q of improved.slice(0,2)){
+  const full=screenCandidate(q.draft,others);q.row.fullPassed=full.passed;q.row.fullFlags=full.flags;q.row.regressed=!full.passed&&causal.hasNewCritical(flags,full.flags);
+  if(q.row.regressed)continue;
+  if(!best||full.passed)best={...q,full};if(full.passed)break;
+ }
  if(!best)return {learning,improved:false};
- const full=screenCandidate(best.draft,others);
- learning.fullFlags=full.flags;learning.fullPassed=full.passed;
- return {learning,improved:true,draft:best.draft,report:full};
+ learning.selected=best.kind;learning.fullFlags=best.full.flags;learning.fullPassed=best.full.passed;
+ return {learning,improved:true,draft:best.draft,report:best.full};
 }
 
 function regionalGrowth(extraDrafts=[]){
