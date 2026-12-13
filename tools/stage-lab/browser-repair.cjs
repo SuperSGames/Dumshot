@@ -11,7 +11,7 @@ function replay(C,bridge,route,policy,trace=false,current=null){
  const q=bridge.report(g);return {initialTick,result:q.result,ticks:q.ticks,hp:q.hp,kills:q.kills,escaped:q.escaped,frames};
 }
 function differences(a,b){return ["result","ticks","kills","escaped","hp"].filter(k=>k==="hp"?(!Number.isFinite(a.hp)||!Number.isFinite(b.hp)||Math.abs(a.hp-b.hp)>.0051):a[k]!==b[k]);}
-function divergence(a,b){const n=Math.min(a.length,b.length);for(let i=0;i<n;i++)if(JSON.stringify(a[i])!==JSON.stringify(b[i]))return {tick:a[i][0],fields:a[i].map((x,j)=>x===b[i][j]?null:["tick","hp","x","y","petX","petY","petHP","kills","spawn","enemies","shots","hostile","enemyState","bulletState"][j]).filter(Boolean),node:a[i],browser:b[i]};return a.length===b.length?null:{tick:n,fields:["length"]};}
+function divergence(a,b){const n=Math.min(a.length,b.length);for(let i=0;i<n;i++)if(a[i].some((x,j)=>Math.abs(x-b[i][j])>1e-4))return {tick:a[i][0],fields:a[i].map((x,j)=>Math.abs(x-b[i][j])<=1e-4?null:["tick","hp","x","y","petX","petY","petHP","kills","spawn","enemies","shots","hostile","enemyState","bulletState"][j]).filter(Boolean),node:a[i],browser:b[i]};return a.length===b.length?null:{tick:n,fields:["length"]};}
 function candidates(pack,at){
  const ws=pack.draft.waves.map((w,i)=>({w,i})).filter(x=>!x.w.screenPattern&&Array.isArray(x.w.entries)&&x.w.entries.length&&x.w.tick<=at+60).sort((a,b)=>Math.abs(a.w.tick-at)-Math.abs(b.w.tick-at));
  const out=[];for(const delta of [1,-1,3,-3,6,-6]){const target=ws[0];if(!target)break;const d=clone(pack.draft),w=d.waves[target.i];if(w.entries.some(e=>e[0]+delta<1||e[0]+delta>d.duration*60))continue;w.entries=w.entries.map(e=>[e[0]+delta,...e.slice(1)]);w.tick=w.entries[0][0];out.push({draft:d,timeline:clone(pack.timeline),action:"wave-tick:"+target.i+":"+delta});}
@@ -36,8 +36,7 @@ async function verify({browser,page,post,list,packs,playbacks,errors,output}){
  async function compare(pack,s){const actual=await browserRuns(pack),expected=s.runs;return actual.map(a=>({policy:a.policy,expected:expected.find(x=>x.policy===a.policy),actual:a})).filter(x=>!x.expected||differences(x.expected,x.actual).length);}
  async function live(pack,s){await open(pack);const route=R.makeRoute(pack.draft,s.best.policy);
   // Start and pause within one native event-loop turn: no uncontrolled input ticks.
-  await page.evaluate(()=>{document.querySelector("#stage").click();document.querySelector("#pause").click();});
-  await page.locator("#resume").waitFor({timeout:10000});
+  await page.evaluate(()=>labBridge.armTestStart());await page.locator("#stage").click();await page.locator("#field").waitFor({timeout:45000});await page.locator("#pause").click();await page.locator("#resume").waitFor({timeout:10000});await page.evaluate(()=>{if(labBridge.game.tick!==0)throw Error("test start gate failed");labBridge.releaseTestStart();});
   const r=await page.evaluate(({source,route,policy})=>new Function("return ("+source+")")()(C,labBridge,route,policy,false,labBridge.game),{source:replay.toString(),route,policy:s.best.policy});
   await page.locator("#resume").click();await page.locator("#packRetry").waitFor({timeout:10000});
   if(await page.evaluate(()=>localStorage.getItem("dumshot-v010"))!==null)throw Error("live save modified");
@@ -51,7 +50,7 @@ async function verify({browser,page,post,list,packs,playbacks,errors,output}){
     if(bad.length){const diag=await diagnose(pack,s,bad[0]);mem.save({id:M.digest([chrome,pack.digest,"baseline"]),chrome,pack:pack.digest,action:"baseline",passed:false,diagnosis:diag,fields:bad.map(x=>({policy:x.policy,fields:differences(x.expected,x.actual)}))});
      // Never repair a runtime mismatch by changing expected HP, rounding tolerances, or skipping a route.
      const known=mem.records.filter(x=>x.chrome===chrome&&x.engine===pack.engineRevision&&x.passed&&x.design).map(x=>({...x.design,action:"learned:"+x.action}));
-     const fresh=candidates(pack,diag.first?.tick??s.best.ticks),options=[...known,...fresh].slice(0,7);
+     const fresh=[],options=[]; // Runtime/preview/report mismatch is a Lab defect, never a reason to mutate the stage.
      for(const d of options){
       const id=M.digest([chrome,pack.engineRevision,d.draft,d.timeline]);
       if(mem.records.some(x=>x.id===id&&!x.passed))continue;
@@ -69,7 +68,7 @@ async function verify({browser,page,post,list,packs,playbacks,errors,output}){
       }catch(e){mem.save({id,chrome,engine:pack.engineRevision,action:d.action,passed:false,flags:["REPAIR_ERROR"],error:String(e.message)});}
      }
     }
-    if(bad.length)throw Error("cross-runtime differences remain: "+bad.map(x=>x.policy+":"+differences(x.expected,x.actual)).join(", "));
+    if(bad.length)throw Error("LAB_RUNTIME_BLOCKER (stage unchanged): "+bad.map(x=>x.policy+":"+differences(x.expected,x.actual)).join(", "));
     if(s.flags.length)throw Error("engine quality flags: "+s.flags.join(","));
     const r=await live(pack,s);verified.push(s.key);console.log("BROWSER_STAGE "+JSON.stringify({key:s.key,result:r.result,ticks:r.ticks,hp:r.hp,kills:r.kills,escaped:r.escaped,allRoutes:7,repair:s.browserRepair??null}));
    }catch(e){failures.push({key:s.key,error:String(e.message)});console.log("BROWSER_FAILURE "+JSON.stringify(failures.at(-1)));}

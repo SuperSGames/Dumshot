@@ -8,9 +8,9 @@ function makePack(d,timeline={},mode="primary"){const src=sources(),prep=L.playt
 function resolve(pack,src=sources()){fail(pack&&pack.schema===1&&pack.kind==="dumshot-stage-pack"&&pack.status==="UNAPPROVED_GAME_TEST","invalid stage pack");const {digest,...payload}=pack;fail(digest===hash(JSON.stringify(payload)),"stage pack digest mismatch");fail(pack.engineRevision===src.revision,"engine revision changed; export again from current Lab");const prep=L.playtestPrepare(pack.draft,pack.mode),exp=TL.prepare(prep.definition,pack.timeline);fail(prep.id===pack.id&&prep.version===pack.gameVersion&&hash(JSON.stringify(exp.definition))===pack.compiledDigest&&hash(JSON.stringify(prep.state))===pack.buildDigest,"stage pack compilation mismatch");return {prep,exp,src};}
 function bridgeRuntime(C,TL,compiled,state,id,mode){
  const clone=x=>JSON.parse(JSON.stringify(x)),limit=Math.ceil((compiled.definition.duration+45)/C.TICK);
- let current=null,hook=null,inputs=[],finished=false,visual=[],lastMuzzle=[],lastHurt=-Infinity,audio=null,voices=0,soundTicks={},soundAllowed=true,vibrateAllowed=true;
+ let hold=false,current=null,hook=null,inputs=[],finished=false,visual=[],lastMuzzle=[],lastHurt=-Infinity,audio=null,voices=0,soundTicks={},soundAllowed=true,vibrateAllowed=true;
  function start(){hook=TL.hooks(clone(compiled));const g=C.verificationStart(hook.prepareState(clone(state)),id,clone(compiled.definition));g.trace=[];hook.start(g);current=g;inputs=[];finished=false;visual=[];lastMuzzle=[];lastHurt=-Infinity;soundTicks={};return g;}
- function step(g,dt){if(g!==current||g.result||finished)return;const x=g.targetX,y=g.targetY,last=inputs.at(-1);if(!last||last[1]!==x||last[2]!==y)inputs.push([g.tick,x,y]);hook.before(g);C.step(g,dt);hook.after(g);if(!g.result&&g.tick>=limit)g.result="timeout";if(g.result)finish(g);}
+ function step(g,dt){if(hold||g!==current||g.result||finished)return;const x=g.targetX,y=g.targetY,last=inputs.at(-1);if(!last||last[1]!==x||last[2]!==y)inputs.push([g.tick,x,y]);hook.before(g);C.step(g,dt);hook.after(g);if(!g.result&&g.tick>=limit)g.result="timeout";if(g.result)finish(g);}
  function finish(g){if(g!==current||finished)return;hook.finish(g);finished=true;}
  function report(g=current){if(!g)return null;return {id,mode,result:g.result??"stopped",ticks:g.tick,hp:g.hp,kills:g.kills,escaped:g.escaped,spawned:g.spawnIndex,scheduled:g.definition.spawns.length,route:clone(inputs),metrics:{movement:g.labMovementMetrics??null,formation:g.labFormationMetrics??null,boss:g.labBossMetrics??null,barrage:g.labBarrageMetrics??null,objects:g.labObjectMetrics??null,weapons:g.labWeaponMetrics??null,feel:g.labFeelMetrics??null,timeline:g.labTimelineMetrics??null}};}
  function unlock(prefs){soundAllowed=prefs?.sfx!==false;vibrateAllowed=prefs?.vibration!==false;try{const A=globalThis.AudioContext||globalThis.webkitAudioContext;if(A&&soundAllowed){audio??=new A();if(audio.state==="suspended")audio.resume().catch(()=>{});}}catch{}}
@@ -26,7 +26,7 @@ function bridgeRuntime(C,TL,compiled,state,id,mode){
  function shake(g){const p=g.labFeelProfile;if(!p)return [0,0];const a=Math.max(0,1-(g.tick-lastHurt)/p.general.shakeTicks)*p.general.shakePx;return [Math.sin(g.tick*2.3)*a,Math.cos(g.tick*1.7)*a];}
  function flash(g){return g.playerFlash*(g.labFeelProfile?.general.flashFactor??1);}
  function cueWarnings(g){return Object.values(g.labTimelineMetrics?.cues??{}).filter(c=>c.status==="warned").map(c=>{const s=[...g.enemies,...g.turrets].find(e=>e.labTimelineId===c.source&&e.hp>0);return s?{q:g.turrets.includes(s)?C.turretCenter(g,s):s,angle:c.angle}:null;}).filter(Boolean);}
- return {start,step,finish,report,unlock,recordFX,advanceVisual,effects,recoil,pose,shake,flash,cueWarnings,get game(){return current;}};
+ return {armTestStart(){hold=true;},releaseTestStart(){hold=false;},start,step,finish,report,unlock,recordFX,advanceVisual,effects,recoil,pose,shake,flash,cueWarnings,get game(){return current;}};
 }
 function runtime(res){const {prep,exp,src}=res;
  const factories=Object.entries(src.files).map(([k,v])=>json(k)+":function(module,exports,require){\n"+v+"\n}").join(",\n");

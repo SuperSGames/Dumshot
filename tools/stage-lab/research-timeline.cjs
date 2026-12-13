@@ -57,6 +57,7 @@ function instrument(html){
  patch("g.enemies.push({type,x,y,hp,maxHp:hp,speed:e.speed,","g.enemies.push({labTimelineId:fixed?.[5]??null,type,x,y,hp,maxHp:hp,speed:e.speed,");
  patch("formationY:leader?y-leader.y:0});}","formationY:leader?y-leader.y:0});labTSpawn(g,g.enemies.at(-1));}");
  patch("    for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);","    labTCues(g);for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);");
+ patch("const C=(function makeCore(){","const C=(function makeCore(){\n const Math=("+require("./deterministic-math.cjs").deterministicMath.toString()+")(globalThis.Math);");
  return html;
 }
 let cached=null;function engine(){if(!cached)cached=loadCore(instrument(fs.readFileSync(path.join(root,"index.html"),"utf8")));return cached;}

@@ -33,6 +33,8 @@ on:
       - 'tools/stage-lab/publish-progress.cjs'
       - 'tools/stage-lab/test-representative-browser.cjs'
       - 'tools/stage-lab/browser-repair.cjs'
+      - 'tools/stage-lab/deterministic-math.cjs'
+      - 'tools/stage-lab/test-deterministic-math.cjs'
       - 'tools/stage-lab/self-improve.cjs'
       - 'index.html'
       - 'tools/stage-lab/app.js'
@@ -95,6 +97,7 @@ jobs:
             lab-stage-v1-${{ runner.os }}-
       - run: node tools/stage-lab/test-adaptive-balance.cjs
       - run: node tools/stage-lab/test-learning-memory.cjs
+      - run: node tools/stage-lab/test-deterministic-math.cjs
       - run: node tools/stage-lab/publish-progress.cjs analysis "$RUNNER_TEMP/representative-review"
       - if: always() && !cancelled()
         uses: actions/cache/save@v4
