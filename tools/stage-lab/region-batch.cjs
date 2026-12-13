@@ -3,7 +3,7 @@ const copy=x=>JSON.parse(JSON.stringify(x));
 const {designRegion}=require("./region-design.cjs");
 const causal=require("./causal-learning.cjs");
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const AUDIT_REVISION="causal-region-1";
+const AUDIT_REVISION="crowd-navigation-2";
 const styles=["intercept","depth-shift","three-lane","diagonal"],patterns=["mixed","pincer","gauntlet","ambush","corridor","rear","crossfire"],terrains=["brick","dirt","stone","grass","asphalt"];
 function repairSettings(settings,flags=[],iteration=0){
  const s=copy(settings),t={density:1,spacing:16,clearance:22,entryClear:12,pressure:1,windup:1,turretOffset:0,frontBias:0,arenaAt:.58,cover:4,fireTempo:1,waveIntensity:1,turretHp:1,turretDamage:1,sustained:0,turretCadence:3.5,turretProjectileSpeed:100,sustainedDamage:24,fireLanes:0,...s.tuning},has=(...names)=>names.some(x=>flags.includes(x));let action="NEW_LAYOUT";
@@ -41,7 +41,7 @@ function factory(L){
  }
  function upgradeAudit(b){
   if(b.auditRevision===AUDIT_REVISION)return false;
-  b.auditRevision=AUDIT_REVISION;b.phase="RECHECK";b.blocker=null;b.recheckPending=b.stages.filter(s=>s.local?.passed&&s.draft).map(s=>s.id);invalidate(b);
+  b.auditRevision=AUDIT_REVISION;for(const s of b.stages){if(s.causalLearning?.length)s.previousEngineLearningCount=(s.previousEngineLearningCount??0)+s.causalLearning.length;delete s.causalLearning;delete s.causalTried;}b.phase="RECHECK";b.blocker=null;b.recheckPending=b.stages.filter(s=>s.local?.passed&&s.draft).map(s=>s.id);invalidate(b);
   for(const s of b.stages)if(!s.local?.passed){s.totalAttempts=(s.totalAttempts??0)+s.attempts;s.attempts=0;delete s.activeRepairRound;}
   return true;
  }
