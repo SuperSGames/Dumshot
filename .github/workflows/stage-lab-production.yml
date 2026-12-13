@@ -1,11 +1,14 @@
 name: Stage Lab regional production
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/region-design.cjs']
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: dumshot-stage-lab-region-1
   cancel-in-progress: false
@@ -13,25 +16,39 @@ jobs:
   region-1:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check whether all 24 stages are certified
+        id: completion
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const fs=require('fs');
+          const b=JSON.parse(fs.readFileSync('tools/stage-lab/region-batches/region-1-seed-42.json','utf8'));
+          const done=b.productionRevision===522&&b.phase==='COMPLETE'&&b.stages.length===24&&b.curve?.passed&&b.curve.cohort===b.cohort&&b.stages.every(s=>s.strict?.passed&&s.growth?.passed&&s.strict.cohort===b.cohort&&s.growth.cohort===b.cohort&&s.strict.fingerprint===s.local?.fingerprint)&&fs.existsSync('tools/stage-lab/region-batches/region-1-seed-42-qualified.json');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'done='+Boolean(done)+'\n');
+          NODE
       - name: Run horde-v1 regional production with tactical route repair (all 24 stages)
+        if: steps.completion.outputs.done != 'true'
         id: produce
         shell: bash
         run: |
           set +e
-          timeout --signal=TERM --kill-after=10s 18m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 720 --maxBudget 1000 > /tmp/stage-lab-production.log 2>&1
+          timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 2000 --maxBudget 1000 > /tmp/stage-lab-production.log 2>&1
           result=$?
           set -e
           echo "exit_code=$result" >> "$GITHUB_OUTPUT"
           tail -n 20 /tmp/stage-lab-production.log
           echo "Production process exit: $result"
       - name: Report persisted progress
-        if: always()
+        if: always() && steps.completion.outputs.done != 'true'
         shell: bash
         run: |
           node - <<'NODE'
@@ -71,6 +88,18 @@ jobs:
         if: always()
         run: |
           case "${{ steps.produce.outputs.exit_code }}" in
-            0|124) echo "Completed or bounded checkpoint pause." ;;
+            0|124) echo "Checkpoint saved; unfinished production continues." ;;
             *) exit 1 ;;
           esac
+      - name: Continue unfinished production from saved checkpoint
+        if: success() && steps.completion.outputs.done != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          phase=$(node -p "require('./tools/stage-lab/region-batches/region-1-seed-42.json').phase")
+          if test "$phase" != COMPLETE; then
+            gh workflow run stage-lab-production.yml --ref main
+          else
+            echo "Regional production reached COMPLETE."
+          fi
