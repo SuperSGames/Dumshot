@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "44ca2fd220373b5ff2900c90cd3c378cea569bc3",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T13:09:22.824Z",
+  "updatedAt": "2026-12-13T13:09:32.829Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 4,
+      "attempt": 5,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -28,21 +28,21 @@
         "source": "contact-runner",
         "repairOutcome": {
           "cause": "MEASURED_contact-runner",
-          "before": 1.15025,
-          "after": 1.0778,
+          "before": 1.0778,
+          "after": 1.10595,
           "newFailures": [],
           "sourceDamage": {
-            "before": 446.2850000000004,
-            "after": 409.3725000000003,
+            "before": 409.3725000000003,
+            "after": 439.6700000000003,
             "routes": 6,
             "shorterFailures": 0
           },
-          "improved": true,
+          "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 1.15025,
-              "after": 1.0778
+              "before": 1.0778,
+              "after": 1.10595
             },
             {
               "gate": "IDLE",
@@ -65,8 +65,14 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 1.0778,
+              "after": 1.10595
+            }
+          ],
+          "tradeoff": true,
           "action": "fix-contact-wave"
         },
         "error": null
