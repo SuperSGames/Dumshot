@@ -4,8 +4,8 @@
   "runNumber": 89,
   "runAttempt": 1,
   "commit": "22faaffb1dbf1cbc16308342441503a88a0eb38a",
-  "phase": "analysis",
-  "updatedAt": "2026-12-13T13:01:16.754Z",
+  "phase": "error",
+  "updatedAt": "2026-12-13T13:01:25.336Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -59,5 +59,6 @@
       "flags": [],
       "browser": false
     }
-  ]
+  ],
+  "error": "test-representative-stages.cjs exit 1"
 }
