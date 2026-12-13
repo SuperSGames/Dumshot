@@ -5,14 +5,14 @@
   "runAttempt": 1,
   "commit": "bf9a55ecdc7aca869c299dcc4a2237d31c2d59aa",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T09:47:07.242Z",
+  "updatedAt": "2026-12-13T09:47:17.685Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -22,32 +22,57 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "pending",
-      "attempt": 0,
+      "state": "running",
+      "attempt": 1,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "기존 실측 대조군",
+        "action": "control",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "error": null
+      }
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "pending",
-      "attempt": 0,
+      "state": "running",
+      "attempt": 1,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "기존 실측 대조군",
+        "action": "control",
+        "qualityReasons": [
+          "TOO_EASY"
+        ],
+        "error": null
+      }
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "pending",
-      "attempt": 0,
+      "state": "running",
+      "attempt": 4,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "이동 공략 실패 / 주요 위협 완화",
+        "action": "scale:chase",
+        "qualityReasons": [
+          "NO_CLEAR"
+        ],
+        "error": null
+      }
     },
     {
       "key": "boss",
