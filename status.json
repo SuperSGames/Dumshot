@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0119b592dab5ef392257586a4be446ee8daa5e64",
   "phase": "analysis",
-  "updatedAt": "2026-12-13T13:28:14.232Z",
+  "updatedAt": "2026-12-13T13:28:24.237Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,20 +13,57 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 1,
+      "attempt": 2,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
+        "action": "terminal-aimed-pressure",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "large-projectile",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 1.58985,
+          "after": 1.2926,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": true,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.58985,
+              "after": 1.2926
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "terminal-aimed-pressure"
+        },
         "error": null
       }
     },
