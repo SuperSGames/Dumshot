@@ -1,21 +1,22 @@
 {
-  "runId": "49113366330",
-  "updatedAt": "2026-12-13T13:14:23.763Z",
+  "runId": "49114081186",
+  "updatedAt": "2026-12-13T13:15:08.682Z",
   "phase": "RECHECK",
-  "cohort": 45,
-  "steps": 6778,
+  "cohort": 46,
+  "steps": 6779,
   "workers": 5,
   "active": [
     "1-4",
     "1-14",
     "1-22",
     "1-20",
-    "1-16"
+    "1-13"
   ],
   "auditRevision": "crowd-navigation-2",
+  "blocker": null,
   "counts": {
     "total": 24,
-    "local": 16,
+    "local": 15,
     "growth": 0,
     "strict": 0
   },
@@ -24,7 +25,6 @@
     "1-14",
     "1-22",
     "1-20",
-    "1-16",
     "1-13",
     "1-23",
     "1-11",
@@ -39,6 +39,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -52,6 +59,19 @@
       "flags": [
         "IDLE_CLEAR"
       ],
+      "labRepairGate": {
+        "failures": 1807,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:1-3:0:1807:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "IDLE_CLEAR"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "OPEN_TELEGRAPHED_FIRE_LANES_RESEED",
       "learning": null
     },
@@ -65,6 +85,19 @@
       "flags": [
         "MONSTER_STUCK"
       ],
+      "labRepairGate": {
+        "failures": 1656,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:1-2:0:1656:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "MONSTER_STUCK"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -78,6 +111,19 @@
       "flags": [
         "MONSTER_STUCK"
       ],
+      "labRepairGate": {
+        "failures": 318,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:2-2:0:318:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "MONSTER_STUCK"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -89,6 +135,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -100,6 +153,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -113,6 +173,19 @@
       "flags": [
         "MONSTER_STUCK"
       ],
+      "labRepairGate": {
+        "failures": 73,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:3-4:0:73:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "MONSTER_STUCK"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -124,6 +197,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -137,6 +217,19 @@
       "flags": [
         "MONSTER_STUCK"
       ],
+      "labRepairGate": {
+        "failures": 161,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:3-3:0:161:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "MONSTER_STUCK"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -148,6 +241,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -159,6 +259,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "TACTICAL_ROUTE_REVALIDATED",
       "learning": null
     },
@@ -172,6 +279,19 @@
       "flags": [
         "MONSTER_STUCK"
       ],
+      "labRepairGate": {
+        "failures": 15,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:3-1:0:15:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "MONSTER_STUCK"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -183,6 +303,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -194,6 +321,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -205,6 +339,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -218,6 +359,19 @@
       "flags": [
         "INPUT_SENSITIVE"
       ],
+      "labRepairGate": {
+        "failures": 21,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:7-0:0:21:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "INPUT_SENSITIVE"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "RECOVER_DODGE_WINDOW",
       "learning": null
     },
@@ -232,6 +386,20 @@
         "MONSTER_STUCK",
         "ALL_KILLS_PLAYTEST_FAILED"
       ],
+      "labRepairGate": {
+        "failures": 74,
+        "limit": 15,
+        "epoch": 0,
+        "hold": {
+          "token": "1:42:7-4:0:74:crowd-navigation-2",
+          "reason": "LAB_REPAIR_REQUIRED",
+          "flags": [
+            "MONSTER_STUCK",
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        },
+        "lastReview": null
+      },
       "repair": "OPEN_ENTRY_AND_SAFE_CORRIDOR",
       "learning": null
     },
@@ -243,6 +411,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -254,6 +429,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "TACTICAL_ROUTE_REVALIDATED",
       "learning": null
     },
@@ -261,11 +443,20 @@
       "id": "1-16",
       "attempts": 4,
       "totalAttempts": 0,
-      "local": true,
+      "local": false,
       "growth": false,
       "strict": false,
-      "flags": [],
-      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "flags": [
+        "INPUT_SENSITIVE"
+      ],
+      "labRepairGate": {
+        "failures": 4,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
+      "repair": "RECOVER_DODGE_WINDOW",
       "learning": null
     },
     {
@@ -276,6 +467,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "TACTICAL_ROUTE_REVALIDATED",
       "learning": null
     },
@@ -287,6 +485,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -298,6 +503,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     },
@@ -309,6 +521,13 @@
       "growth": false,
       "strict": false,
       "flags": [],
+      "labRepairGate": {
+        "failures": 0,
+        "limit": 15,
+        "epoch": 0,
+        "hold": null,
+        "lastReview": null
+      },
       "repair": "TACTICAL_ROUTE_REVALIDATED",
       "learning": null
     }
