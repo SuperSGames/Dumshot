@@ -3,7 +3,7 @@
 const {createHash}=require("node:crypto");
 const copy=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const {LIMIT}=require("./lab-repair-gate.cjs");
-const POLICY="causal-review-2";
+const POLICY="causal-review-3";
 function available(s,b){
  const p=s.labAdaptive;
  return !p?.escalation||p.audit!==b.auditRevision||p.policy!==POLICY||p.token!==s.labRepairGate?.hold?.token;
@@ -38,7 +38,14 @@ function review(L,b,s,repairSettings){
   const previous=p.best?.report??{flags:h.flags??s.lastFlags,witness:h.evidence?.witness,evidence:h.evidence?.evidence};
   const f=family(previous.flags),choices=f==="movement"?["target-source","relocate-crowd","rebuild-policy"]:f==="pressure"?["target-source","pressure-window","rebuild-policy"]:f==="dodge"?["target-source","dodge-window","rebuild-policy"]:["target-source","rebuild-policy"];
   // Reuse an exact replay only when the engine revision changed. Then prioritize underexplored effective strategies.
-  if(n===0){d=base;}else{
+  const pending=s.reviewCandidate;
+  if(pending)delete s.reviewCandidate;
+  if(pending?.token===h.token&&pending.draft?.id===s.id&&
+     pending.draft.progression?.mapSeed===b.mapSeed&&
+     pending.fingerprint===fingerprint(L,pending.draft)&&!p.seen.includes(pending.fingerprint)){
+   // Accept only the proposed input. Recompute every gate with current peers.
+   d=copy(pending.draft);kind="recheck-"+pending.strategy;
+  }else if(n===0){d=base;}else{
    // Diagnose the current failure, not the historical hold label. For idle failures
    // replay the exact failed seed/input and compare real damage sources.
    // Probe a route once per distinct layout after idle and placement checks.
@@ -94,6 +101,15 @@ if(require.main===module){
  assert.deepEqual(targets(batch),[]);
  assert.ok(exhausted.labRepairGate.hold);
  batch.auditRevision="new-engine";assert.deepEqual(targets(batch),["e"]);
+ const proposed={id:"p",v:2,progression:{mapSeed:42}};
+ const pending={id:"p",labRepairGate:{hold:{token:"p",candidate:{id:"p",v:0},flags:["IDLE_SURVIVED"]}},
+   reviewCandidate:{token:"p",fingerprint:fingerprint(L,proposed),draft:proposed,strategy:"probe"}};
+ const peers={stages:[pending],mapSeed:42};
+ const check=review({...L,screenCandidate:()=>({passed:false,flags:["INPUT_SENSITIVE"]})},peers,pending,repairSettings);
+ assert.equal(check.kind,"recheck-probe");
+ assert.equal(check.passed,false);
+ assert.equal(pending.reviewCandidate,undefined);
+ assert.ok(pending.labRepairGate.hold);
  console.log("Adaptive review regression passed");
 }
-module.exports={review,targets,mix,family};
+module.exports={review,targets,mix,family,fingerprint,POLICY};

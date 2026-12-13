@@ -570,7 +570,7 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
  }
  const start=causal.score(before,family),rows=[],improved=[];
  // Reserve a trial for a physically unreachable attack before tuning damage.
- const reach=proposals.find(q=>q.kind==="reachable-fan");
+ const reach=proposals.find(q=>q.kind==="reachable-fan"||q.kind==="tracked-cadence");
  const candidates=reach?[reach,...causal.choose(proposals.filter(q=>q!==reach),sharedStats,family,context,turn,4)]:causal.choose(proposals,sharedStats,family,context,turn,5);
  for(const q of candidates){
   const result=idleSample(q.draft,q.def,state,seed,mode,true),value=causal.score(result,family);
@@ -584,7 +584,13 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
  // Reject critical regressions instead of replacing a promising parent.
  let best=null;
  for(const q of improved.slice(0,2)){
-  const full=screenCandidate(q.draft,others);q.row.fullPassed=full.passed;q.row.fullFlags=full.flags;q.row.regressed=!full.passed&&causal.hasNewCritical(flags,full.flags);
+  let full=screenCandidate(q.draft,others);
+  // Separate a corrected idle failure from an obsolete authored route.
+  if(q.kind==="tracked-cadence"&&!full.passed&&full.basic?.primary?.passed&&full.basic?.minimum?.passed){
+   const route=repairLocalRoute(q.draft,others,full);
+   if(route.repaired){q.draft=route.draft;full=route.report;q.row.route=route.source;}
+  }
+  q.row.fullPassed=full.passed;q.row.fullFlags=full.flags;q.row.regressed=!full.passed&&causal.hasNewCritical(flags,full.flags);
   if(q.row.regressed)continue;
   if(!best||full.passed)best={...q,full};if(full.passed)break;
  }

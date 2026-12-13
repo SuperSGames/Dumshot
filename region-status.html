@@ -15,7 +15,9 @@ td,th{padding:10px;border-bottom:1px solid #28404b}th{color:#aac6d2}td:first-chi
 <header><h1>덤샷 · 지역 제작</h1><b id="state">기록 확인 중</b></header>
 <p id="meta"></p><div id="counts" class="cards"></div>
 <h2>작업자</h2><div id="jobs" class="cards"></div>
-<p id="clock"></p><p id="issue" class="warn"></p>
+<p id="clock"></p><details><summary>이전 엔진과 성능 비교</summary>
+<p>경로 탐색 충돌 검사 · v5.29 → v5.30<br>1-2에서 같은 7,194틱을 13.78초와 4.51초에 처리했습니다. 단일 비교에서 약 3.06배이며 전체 지역 속도는 별도로 측정합니다.</p>
+</details><p id="issue" class="warn"></p>
 <h2>스테이지별 검증</h2>
 <small>검사 횟수와 시간은 현재 프로세스의 작업 완료 기록입니다. 기초 통과 수에서 재검사 대기 판은 제외합니다.</small>
 <div class="scroll"><table><thead><tr><th>스테이지</th><th>단계</th><th>검사</th><th>최근 시간</th><th>최근 실패</th><th>수정 전략</th><th>정책 실험</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -42,7 +44,7 @@ function show(q){
   const row=document.createElement("tr"),a=s.labAdaptive;
   const phase=s.pending?"재검사":s.strict?"정밀 통과":s.growth?"성장 통과":s.local?"기초 통과":s.labRepairGate?.hold?"원인 분석":"제작";
   const last=a?.last;
-  row.append(...[s.id,phase,s.timing?.checks??0,duration(s.timing?.lastMs),last?.error||(last?.flags??s.flags??[]).join(", ")||"—",last?.kind??s.learning?.selected??s.repair??"—",a?.revision??0].map(v=>item("td",v)));
+  row.append(...[s.id,phase,s.timing?.checks??0,duration(s.timing?.lastMs),s.escalation||last?.error||(last?.flags??s.flags??[]).join(", ")||"—",last?.kind??s.learning?.selected??s.repair??"—",a?.revision??0].map(v=>item("td",v)));
   if(!s.local)row.children[1].className="warn";return row;
  }));
 }
