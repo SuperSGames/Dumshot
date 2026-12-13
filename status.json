@@ -1,15 +1,14 @@
 {
   "runId": "49114081186",
-  "updatedAt": "2026-12-13T13:22:41.732Z",
+  "updatedAt": "2026-12-13T13:24:43.982Z",
   "phase": "RECHECK",
   "cohort": 46,
-  "steps": 6783,
+  "steps": 6784,
   "workers": 5,
   "active": [
     "1-4",
     "1-14",
-    "1-23",
-    "1-24"
+    "1-23"
   ],
   "auditRevision": "crowd-navigation-2",
   "blocker": null,
@@ -22,8 +21,7 @@
   "recheckPending": [
     "1-4",
     "1-14",
-    "1-23",
-    "1-24"
+    "1-23"
   ],
   "stages": [
     {
@@ -523,7 +521,7 @@
         "hold": null,
         "lastReview": null
       },
-      "repair": "TACTICAL_ROUTE_REVALIDATED",
+      "repair": "CURRENT_ENGINE_REVALIDATED",
       "learning": null
     }
   ]
