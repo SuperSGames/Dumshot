@@ -60,7 +60,7 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Region 1 production checkpoint\n\n```json\n'+JSON.stringify(summary,null,2)+'\n```\n');
           NODE
       - name: Preserve actual checkpoint
-        if: always()
+        if: always() && steps.completion.outputs.done != 'true'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -76,7 +76,7 @@ jobs:
             git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.completion.outputs.done != 'true'
         with:
           name: region-1-production-${{ github.run_id }}
           path: |
@@ -85,10 +85,10 @@ jobs:
             tools/stage-lab/region-batches/region-1-seed-42-qualified.json
           retention-days: 7
       - name: Check execution status
-        if: always()
+        if: always() && steps.completion.outputs.done != 'true'
         run: |
           case "${{ steps.produce.outputs.exit_code }}" in
-            0|124) echo "Checkpoint saved; unfinished production continues." ;;
+            0|124|137) echo "Execution chunk ended; resume from persisted checkpoint." ;;
             *) exit 1 ;;
           esac
       - name: Continue unfinished production from saved checkpoint
