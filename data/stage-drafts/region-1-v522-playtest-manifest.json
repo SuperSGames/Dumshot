@@ -1,0 +1,788 @@
+{
+  "version": "5.22",
+  "region": 1,
+  "mapSeed": 42,
+  "scope": "Playtest only: stage 1-1 horde-v1 passed five-seed real/fixed idle death, normal replay, density and rhythm; strict/regional audit incomplete; other stages unchanged.",
+  "checkpointSteps": 711,
+  "counts": {
+    "total": 24,
+    "local": 14,
+    "prototype": 1,
+    "layoutOnly": 9,
+    "certified": 0
+  },
+  "stages": [
+    {
+      "id": "1-1",
+      "displayId": "1-1",
+      "source": "horde-v1",
+      "spawns": 71,
+      "objects": 19,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "99f79e4c",
+      "validation": {
+        "idle": [
+          {
+            "seed": 42,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 112,
+            "escaped": 0,
+            "seconds": 49.75,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 42,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 112,
+            "escaped": 0,
+            "seconds": 49.75,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 12345,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 72.1,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 12345,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 72.1,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 289971689,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 68.45,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 289971689,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 68.45,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 314159265,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 72.1,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 314159265,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 72.1,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 987654321,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 66.76666666666667,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          },
+          {
+            "seed": 987654321,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 115,
+            "escaped": 0,
+            "seconds": 66.76666666666667,
+            "stuck": null,
+            "overlap": false,
+            "reason": null
+          }
+        ],
+        "normal": {
+          "won": true,
+          "result": "won",
+          "kills": 117,
+          "escaped": 0,
+          "hp": 192,
+          "maxHp": 200,
+          "minHp": 192,
+          "minHpPercent": 96,
+          "earned": 119,
+          "damage": 8,
+          "movement": 4680.30476406903,
+          "overlaps": 0,
+          "ticks": 2360,
+          "threats": {
+            "launched": 18,
+            "hit": 0,
+            "blocked": 2,
+            "expired": 5,
+            "offscreen": 9,
+            "minClearance": 8.149651677623012
+          }
+        },
+        "rhythm": {
+          "passed": true,
+          "flags": [],
+          "stuck": null,
+          "result": "won",
+          "kills": 117,
+          "hp": 192,
+          "minHp": 192,
+          "seconds": 39.333333333333336,
+          "earlyMeanEnemies": 17.156598240469208,
+          "lateMeanEnemies": 0,
+          "peakBullets": 5,
+          "peakEnemies": 31,
+          "launchesBefore": 14,
+          "launchesAfter": 4,
+          "longestQuietSeconds": 0.45,
+          "crowd": {
+            "samples": 141,
+            "overlapSamples": 0,
+            "chainSamples": 13,
+            "peakOverlap": 0.2222222222222222,
+            "peakChain": 6,
+            "maxOverlapSeconds": 0,
+            "maxChainSeconds": 1.25,
+            "failures": [
+              {
+                "tick": 615,
+                "n": 14,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 930,
+                "n": 22,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 945,
+                "n": 23,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 960,
+                "n": 22,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 990,
+                "n": 20,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 1005,
+                "n": 19,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 1020,
+                "n": 19,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 1035,
+                "n": 17,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 1050,
+                "n": 17,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 1350,
+                "n": 22,
+                "overlap": 2,
+                "overlapRatio": 0.09090909090909091,
+                "chain": 6
+              },
+              {
+                "tick": 1470,
+                "n": 22,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              },
+              {
+                "tick": 1485,
+                "n": 23,
+                "overlap": 0,
+                "overlapRatio": 0,
+                "chain": 5
+              }
+            ]
+          },
+          "composition": {
+            "largeSamples": 90,
+            "mixedFraction": 0.9222222222222223,
+            "coverFraction": 0.06666666666666667,
+            "rangedShare": 0.08433734939759036,
+            "dualFraction": 0.8589743589743589,
+            "pressureRange": 10,
+            "pressureRows": [
+              {
+                "tick": 120,
+                "pressure": 0,
+                "directions": 0,
+                "mixed": 0
+              },
+              {
+                "tick": 240,
+                "pressure": 0.25,
+                "directions": 0.125,
+                "mixed": 0.125
+              },
+              {
+                "tick": 360,
+                "pressure": 1.05,
+                "directions": 0.375,
+                "mixed": 1
+              },
+              {
+                "tick": 480,
+                "pressure": 4.35,
+                "directions": 2.125,
+                "mixed": 1
+              },
+              {
+                "tick": 600,
+                "pressure": 2.5999999999999996,
+                "directions": 1,
+                "mixed": 1
+              },
+              {
+                "tick": 720,
+                "pressure": 3.499999999999999,
+                "directions": 1.375,
+                "mixed": 1
+              },
+              {
+                "tick": 840,
+                "pressure": 5.699999999999999,
+                "directions": 2.75,
+                "mixed": 1
+              },
+              {
+                "tick": 960,
+                "pressure": 8.1,
+                "directions": 3.375,
+                "mixed": 0.875
+              },
+              {
+                "tick": 1080,
+                "pressure": 9.475,
+                "directions": 3.625,
+                "mixed": 1
+              },
+              {
+                "tick": 1200,
+                "pressure": 6.475,
+                "directions": 1.375,
+                "mixed": 1
+              },
+              {
+                "tick": 1320,
+                "pressure": 9.725,
+                "directions": 2.25,
+                "mixed": 1
+              },
+              {
+                "tick": 1440,
+                "pressure": 10,
+                "directions": 1.625,
+                "mixed": 1
+              },
+              {
+                "tick": 1560,
+                "pressure": 8.875,
+                "directions": 2,
+                "mixed": 1
+              },
+              {
+                "tick": 1680,
+                "pressure": 9.475,
+                "directions": 2.75,
+                "mixed": 1
+              },
+              {
+                "tick": 1800,
+                "pressure": 3.85,
+                "directions": 1.125,
+                "mixed": 1
+              },
+              {
+                "tick": 1920,
+                "pressure": 1.75,
+                "directions": 0.625,
+                "mixed": 1
+              },
+              {
+                "tick": 2040,
+                "pressure": 4.3,
+                "directions": 0.875,
+                "mixed": 1
+              },
+              {
+                "tick": 2160,
+                "pressure": 5.05,
+                "directions": 1,
+                "mixed": 1
+              },
+              {
+                "tick": 2280,
+                "pressure": 1.9500000000000004,
+                "directions": 0.25,
+                "mixed": 0.75
+              },
+              {
+                "tick": 2360,
+                "pressure": 1.8,
+                "directions": 0,
+                "mixed": 0
+              }
+            ]
+          }
+        },
+        "density": {
+          "passed": true,
+          "flags": [],
+          "enemies": 117,
+          "objects": 14,
+          "minimumEnemies": 75,
+          "minimumObjects": 13,
+          "meanVisibleObjects": 5.180327868852459,
+          "lowObjectFraction": 0,
+          "maxSpawnGap": 2.1,
+          "arenaObjects": 4,
+          "arenaRatio": 0.09741176470588235,
+          "stopTick": 1800,
+          "entry": {
+            "passed": true,
+            "flags": [],
+            "repeated": 0,
+            "examples": [],
+            "sides": [
+              "right",
+              "rear",
+              "front",
+              "left"
+            ],
+            "singleSideWindows": 0,
+            "windows": 15
+          }
+        },
+        "certified": false
+      }
+    },
+    {
+      "id": "1-3",
+      "displayId": "1-3",
+      "source": "region-layout-proposal",
+      "spawns": 71,
+      "objects": 19,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "7ac5ea2f"
+    },
+    {
+      "id": "1-2",
+      "displayId": "1-2",
+      "source": "lab-collision-repair",
+      "spawns": 71,
+      "objects": 19,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "c47845f7",
+      "validation": {
+        "obstacle": {
+          "kind": "rock",
+          "col": 1,
+          "oldRow": -16,
+          "newRow": -15
+        },
+        "seed": 42,
+        "base": {
+          "won": true,
+          "minHpPercent": 100,
+          "overlaps": 0,
+          "idleResult": "lost",
+          "idleOverlaps": 0
+        },
+        "mixed": {
+          "hands": [
+            "shotgun",
+            "pistol"
+          ],
+          "skills": {
+            "power": 1
+          },
+          "won": true,
+          "minHpPercent": 100,
+          "overlaps": 0,
+          "idleResult": "lost",
+          "idleOverlaps": 0,
+          "routeLength": 27
+        },
+        "certified": false
+      }
+    },
+    {
+      "id": "2-2",
+      "displayId": "1-5",
+      "source": "region-layout-proposal",
+      "spawns": 87,
+      "objects": 21,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "55555893"
+    },
+    {
+      "id": "2-1",
+      "displayId": "1-4",
+      "source": "local-screen-passed",
+      "spawns": 87,
+      "objects": 24,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "c7cb89c6"
+    },
+    {
+      "id": "4-1",
+      "displayId": "1-9",
+      "source": "local-screen-passed",
+      "spawns": 88,
+      "objects": 21,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "6d071725"
+    },
+    {
+      "id": "3-4",
+      "displayId": "1-8",
+      "source": "local-screen-passed",
+      "spawns": 56,
+      "objects": 21,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "43d39d8b"
+    },
+    {
+      "id": "4-3",
+      "displayId": "1-10",
+      "source": "region-layout-proposal",
+      "spawns": 71,
+      "objects": 19,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "d686da54"
+    },
+    {
+      "id": "3-3",
+      "displayId": "1-7",
+      "source": "region-layout-proposal",
+      "spawns": 87,
+      "objects": 21,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "04605081"
+    },
+    {
+      "id": "9-1",
+      "displayId": "1-21",
+      "source": "local-screen-passed",
+      "spawns": 77,
+      "objects": 27,
+      "turrets": 4,
+      "duration": 52,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "ac083819"
+    },
+    {
+      "id": "6-3",
+      "displayId": "1-14",
+      "source": "local-screen-passed",
+      "spawns": 69,
+      "objects": 29,
+      "turrets": 4,
+      "duration": 46,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "3ab99fd4"
+    },
+    {
+      "id": "3-1",
+      "displayId": "1-6",
+      "source": "region-layout-proposal",
+      "spawns": 62,
+      "objects": 19,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "a2ad2b23"
+    },
+    {
+      "id": "7-3",
+      "displayId": "1-17",
+      "source": "local-screen-passed",
+      "spawns": 71,
+      "objects": 19,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "ca416d2b"
+    },
+    {
+      "id": "8-3",
+      "displayId": "1-19",
+      "source": "local-screen-passed",
+      "spawns": 64,
+      "objects": 23,
+      "turrets": 3,
+      "duration": 42,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "e2d72e7c"
+    },
+    {
+      "id": "5-3",
+      "displayId": "1-12",
+      "source": "local-screen-passed",
+      "spawns": 77,
+      "objects": 23,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "ea5b7eaa"
+    },
+    {
+      "id": "7-0",
+      "displayId": "1-15",
+      "source": "region-layout-proposal",
+      "spawns": 62,
+      "objects": 20,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "249e1fd8"
+    },
+    {
+      "id": "7-4",
+      "displayId": "1-18",
+      "source": "local-screen-passed",
+      "spawns": 68,
+      "objects": 21,
+      "turrets": 3,
+      "duration": 37,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "06c6b1d6"
+    },
+    {
+      "id": "9-2",
+      "displayId": "1-22",
+      "source": "local-screen-passed",
+      "spawns": 101,
+      "objects": 32,
+      "turrets": 4,
+      "duration": 57,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "2845590e"
+    },
+    {
+      "id": "8-4",
+      "displayId": "1-20",
+      "source": "local-screen-passed",
+      "spawns": 75,
+      "objects": 28,
+      "turrets": 4,
+      "duration": 47,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "26ada51b"
+    },
+    {
+      "id": "7-2",
+      "displayId": "1-16",
+      "source": "local-screen-passed",
+      "spawns": 55,
+      "objects": 19,
+      "turrets": 3,
+      "duration": 30,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "8bc8d08a"
+    },
+    {
+      "id": "6-0",
+      "displayId": "1-13",
+      "source": "region-layout-proposal",
+      "spawns": 88,
+      "objects": 21,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "7c2c3ff9"
+    },
+    {
+      "id": "9-3",
+      "displayId": "1-23",
+      "source": "region-layout-proposal",
+      "spawns": 138,
+      "objects": 35,
+      "turrets": 4,
+      "duration": 60,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "9d24c6b6"
+    },
+    {
+      "id": "5-1",
+      "displayId": "1-11",
+      "source": "local-screen-passed",
+      "spawns": 68,
+      "objects": 21,
+      "turrets": 3,
+      "duration": 38,
+      "boss": false,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "0e601791"
+    },
+    {
+      "id": "10-2",
+      "displayId": "1-24",
+      "source": "region-layout-proposal",
+      "spawns": 76,
+      "objects": 15,
+      "turrets": 3,
+      "duration": 40,
+      "boss": true,
+      "certified": false,
+      "layoutPassed": true,
+      "fingerprint": "d6795aba"
+    }
+  ]
+}
