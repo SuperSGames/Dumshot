@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),{loadCore,root}=require("../stage-core.cjs");
-const modules={movement:require("./research-movement.cjs"),formation:require("./research-formation.cjs"),bossDesign:require("./research-boss.cjs"),barrage:require("./research-barrage.cjs"),objectDesign:require("./research-objects.cjs"),weaponDesign:require("./research-weapons.cjs")};
+const modules={movement:require("./research-movement.cjs"),formation:require("./research-formation.cjs"),bossDesign:require("./research-boss.cjs"),barrage:require("./research-barrage.cjs"),objectDesign:require("./research-objects.cjs"),weaponDesign:require("./research-weapons.cjs"),feelDesign:require("./research-feel.cjs")};
 function timelineFactory(){
  const copy=x=>JSON.parse(JSON.stringify(x)),fail=(v,m)=>{if(!v)throw Error(m)},num=(x,a,b)=>typeof x==="number"&&Number.isFinite(x)&&x>=a&&x<=b,int=(x,a,b)=>Number.isInteger(x)&&num(x,a,b);
  const n=(label,min,max,step,value,integer=false)=>({label,min,max,step,value,integer}),en=(label,values,value)=>({label,values,value});
@@ -9,7 +9,7 @@ function timelineFactory(){
  function prepare(def,raw,modules){
   fail(raw&&typeof raw==="object"&&!Array.isArray(raw)&&Object.keys(raw).every(k=>["spawns","turrets","cues","profiles"].includes(k)),"invalid timeline object");
   let d=copy(def);const sourcePlan=plan(def),limit=(d.duration+45)*60,ids=new Set(),edits=[],profiles=raw.profiles??{},compiled={},normalized={spawns:[],turrets:[],cues:[],profiles:{}};
-  fail(profiles&&typeof profiles==="object"&&!Array.isArray(profiles)&&Object.keys(profiles).every(k=>["movement","formation","bossDesign","barrage","objectDesign","weaponDesign"].includes(k)),"invalid timeline profiles");
+  fail(profiles&&typeof profiles==="object"&&!Array.isArray(profiles)&&Object.keys(profiles).every(k=>["movement","formation","bossDesign","barrage","objectDesign","weaponDesign","feelDesign"].includes(k)),"invalid timeline profiles");
   for(const [i,e] of d.spawns.entries())e[5]="s"+i;
   for(const [i,t] of (d.turrets??[]).entries())t.labTimelineId="t"+i;
   const a=raw.spawns??[],b=raw.turrets??[],cs=raw.cues??[];
@@ -22,7 +22,7 @@ function timelineFactory(){
   for(const e of b){fail(e&&Object.keys(e).every(k=>["id","startTick","endTick"].includes(k))&&/^t\d+$/.test(e.id)&&!ids.has(e.id),"invalid/duplicate turret edit");const t=d.turrets[Number(e.id.slice(1))];fail(t&&t.labTimelineId===e.id,"unknown turret");ids.add(e.id);const startTick=e.startTick??t.startTick,endTick=e.endTick??t.endTick;fail(int(startTick,1,limit)&&int(endTick,startTick,limit),"turret time bounds");normalized.turrets.push({id:e.id,startTick,endTick});edits.push({id:e.id,kind:"turret",before:[t.startTick,t.endTick],after:[startTick,endTick]});t.startTick=startTick;t.endTick=endTick;}
   d.spawns.sort((a,b)=>a[0]-b[0]); // ID remains stable after sorting or formation retiming.
   if(profiles.movement!=null){compiled.movement=modules.movement.validate(profiles.movement);normalized.profiles.movement=compiled.movement;}
-  for(const k of ["formation","bossDesign","barrage","objectDesign","weaponDesign"]){if(profiles[k]==null)continue;const exp=modules[k].prepare(d,profiles[k]);d=exp.definition;compiled[k]=exp;normalized.profiles[k]=exp.profile;}
+  for(const k of ["formation","bossDesign","barrage","objectDesign","weaponDesign","feelDesign"]){if(profiles[k]==null)continue;const exp=modules[k].prepare(d,profiles[k]);d=exp.definition;compiled[k]=exp;normalized.profiles[k]=exp.profile;}
   // Explicit attack ownership, never silently let one profile shadow another.
   for(const e of d.spawns)fail(!(e[4]?.labBossKey&&e[4]?.labBarrageKey),"same boss has both boss-design and barrage profiles; choose distinct emitters");
   fail(!compiled.objectDesign||compiled.objectDesign.profile.coopMode==="native"||!(d.turrets??[]).some(t=>t.labBarrageKey),"turret cooperation conflicts with barrage profile");
@@ -49,7 +49,7 @@ const T=timelineFactory(),runtime="\n function labTControlled(g,s){return !!g.la
 function instrument(html){
  const patch=(a,b)=>{const i=html.indexOf(a);if(i<0||html.indexOf(a,i+a.length)!==-1)throw Error("timeline core anchor changed: "+a);html=html.slice(0,i)+b+html.slice(i+a.length);};
  // All profiles coexist in one core. Explicit cue ownership is checked before native or profile attacks.
- for(const k of ["movement","formation","bossDesign","barrage","objectDesign","weaponDesign"])html=modules[k].instrument(html);
+ for(const k of ["movement","formation","bossDesign","barrage","objectDesign","weaponDesign","feelDesign"])html=modules[k].instrument(html);
  const attack="  function enemyAttack(g,e){";
  patch(attack,runtime+"\n"+attack+"if(labTControlled(g,e))return true;");
  const turret="function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);";

@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.10");
+assert.equal(cat.version,"3.11");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -81,4 +81,7 @@ const wt=L.researchAudit(d,{timeline:{profiles:{movement:{type:"all"},weaponDesi
 const WC=WD.engine(),wf={...bf,spawns:[[1,"boss",207,84],[1,"walker",207,-16]],obstacles:[],turrets:[]},we=WD.prepare(wf,{left:{pierce:2,pierceFactor:.75},right:{enabled:false}}),wh=WD.hooks(we),wg=WC.verificationStart(wh.prepareState(prep.state),d.id,we.definition);wg.trace=[];wh.start(wg);wg.hands[0].fire=999;wg.pet.mode="rest";wg.pet.rest=999;wg.hp=wg.maxHp=10000;
 wh.before(wg);WC.step(wg,WC.TICK);wh.after(wg);const wboss=wg.enemies.find(x=>x.type==="boss");wboss.x=207;wboss.y=160;wboss.hp=wboss.maxHp=10000;const walker=wg.enemies.find(x=>x.type==="walker");walker.x=207;walker.y=245;walker.hp=walker.maxHp=1000;walker.entryComplete=true;walker.entered=true;walker.speed=0;wboss.speed=0;
 wg.shots.push({side:0,weapon:"pistol",level:1,x:207,y:300,vx:0,vy:-600,damage:40,life:1.5,labW:{id:1,seen:[],remaining:2,hit:false,ended:false}});wg.labWeaponMetrics.hands[0].projectiles=1;for(let i=0;i<35&&!wg.result;i++){wh.before(wg);WC.step(wg,WC.TICK);wh.after(wg);}wh.finish(wg);const wm=wg.labWeaponMetrics.hands[0];assert.ok(wm.enemyHits>=2);assert.equal(wm.hitProjectiles,1);assert.ok(wm.pierces>=2);assert.ok(wm.enemyDamage>=69&&wm.enemyDamage<=70.001);
+const FD=require("./research-feel.cjs");assert.throws(()=>FD.validate({general:{recoilFactor:5}}));assert.throws(()=>FD.instrument("bad"));
+const fe=L.researchAudit(d,{feelDesign:{general:{visual:false,audio:false,recoilFactor:0},effects:{zombieHit:{lifeFactor:2}}}});assert.ok(fe.experimentalOnly);assert.ok(fe.variant.frames.length>1);assert.ok(fe.baseline.feelMetrics.events.length>0);assert.equal(fe.variant.feelMetrics.events.length,fe.baseline.feelMetrics.events.length);assert.equal(fe.variant.feelMetrics.peakVisible,0);for(const k of ["result","hp","kills","ticks","peakBullets","travel"])assert.equal(fe.baseline[k],fe.variant[k]);assert.deepEqual(fe.baseline.killEvents,fe.variant.killEvents);assert.deepEqual(fe.baseline.frames.map(f=>[f.t,f.player,f.shots,f.enemies,f.hostile]),fe.variant.frames.map(f=>[f.t,f.player,f.shots,f.enemies,f.hostile]));
+const ft=L.researchAudit(d,{timeline:{profiles:{feelDesign:{general:{visual:false}},weaponDesign:{right:{enabled:false}}}}});assert.ok(ft.variant.feelMetrics);assert.ok(ft.variant.weaponMetrics);
 console.log("V3 research smoke passed (real engine, not stage certification)");

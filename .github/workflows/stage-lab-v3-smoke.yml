@@ -11,6 +11,8 @@ on:
       - 'tools/stage-lab/research-timeline.cjs'
       - 'tools/stage-lab/research-objects.cjs'
       - 'tools/stage-lab/research-weapons.cjs'
+      - 'tools/stage-lab/research-feel.cjs'
+      - 'tools/stage-lab/research-feel.js'
       - 'tools/stage-lab/test-research-v3.cjs'
       - 'tools/stage-lab/lab-core.cjs'
       - 'tools/stage-lab/server.cjs'
@@ -28,5 +30,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --check tools/stage-lab/research-v3.js
+      - run: node --check tools/stage-lab/research-feel.js
       - run: node --check tools/stage-lab/app.js
       - run: node tools/stage-lab/test-research-v3.cjs
