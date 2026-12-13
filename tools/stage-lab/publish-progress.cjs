@@ -21,10 +21,10 @@ function publish(force=false){if(!force&&(!dirty||Date.now()-last<10000))return 
 }
 function update(line){let m;
  if((m=line.match(/^LAB_PROGRESS (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(e.type==="diversity"){state.phase="diversity";}
- else if(r&&e.type==="stage-start"){r.state="running";r.budget=e.budget;}
+ else if(r&&e.type==="stage-start"){r.state="running";r.budget=e.budget;r.attempt=0;if(e.repair)state.phase="analysis";}
  else if(r&&e.type==="attempt"){r.attempt=e.attempt;r.last={reason:e.record.reason,action:e.record.action,qualityReasons:e.record.qualityReasons??[],error:e.record.error??null};}
- else if(r&&e.type==="stage-done"){Object.assign(r,{state:"done",attempt:e.attempt,flags:e.flags,winCount:e.winCount,best:e.best});}
- }else if((m=line.match(/^STAGE_RESULT (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)Object.assign(r,{state:"done",flags:e.flags,winCount:e.winCount,best:e.best.result,attempt:e.search.attempted,hp:e.best.hp,maxHp:e.best.maxHp,idle:e.idle.result});}
+ else if(r&&e.type==="stage-done"){Object.assign(r,{state:"done",attempt:e.attempt,flags:e.flags,winCount:e.winCount,best:e.best,reused:!!e.reused});}
+ }else if((m=line.match(/^STAGE_RESULT (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)Object.assign(r,{state:"done",flags:e.flags,winCount:e.winCount,best:e.best.result,attempt:r.reused?0:e.search.attempted,hp:e.best.hp,maxHp:e.best.maxHp,idle:e.idle.result});}
  else if((m=line.match(/^SAMPLE_QUALITY (.+)$/))){state.sampleQualityReady=JSON.parse(m[1]).ready;}
  else if((m=line.match(/^BROWSER_STAGE (.+)$/))){const e=JSON.parse(m[1]),r=state.stages.find(x=>x.key===e.key);if(r)r.browser=true;}
  else return;
@@ -32,7 +32,7 @@ function update(line){let m;
 }
 async function run(){if(phase==="finish"){state.phase=out==="success"&&state.sampleQualityReady!==null&&state.browserComplete?"done":"error";if(state.phase==="error")state.error="CI "+out+" / 필수 검수 또는 브라우저 결과 누락";await publish(true);return;}
  if(!["analysis","browser"].includes(phase))throw Error("invalid phase");state.phase=phase;await publish(true);
- const script=phase==="analysis"?"test-representative-stages.cjs":"test-representative-browser.cjs",args=[path.join(__dirname,script),...(phase==="analysis"?[out]:[])];
+ const script=phase==="analysis"?"test-representative-stages.cjs":"test-representative-browser.cjs",args=[path.join(__dirname,script),...(out?[out]:[])];
  const child=spawn(process.execPath,args,{stdio:["ignore","pipe","inherit"]});
  const lines=readline.createInterface({input:child.stdout});lines.on("line",line=>{console.log(line);try{update(line);}catch(e){console.error("Invalid progress line:",e.message);}});
  const timer=setInterval(()=>{dirty=true;publish().catch(e=>console.error("Lab status heartbeat:",e.message));},10000);
