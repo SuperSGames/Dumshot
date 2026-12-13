@@ -427,7 +427,7 @@
           "aimAngle": 90,
           "range": 650,
           "screenPattern": true,
-          "hpMultiplier": 3.5
+          "hpMultiplier": 5
         }
       ],
       [
@@ -801,6 +801,34 @@
         1,
         1,
         "turret_base"
+      ],
+      [
+        0,
+        -12,
+        1,
+        1,
+        "road_barrier"
+      ],
+      [
+        0,
+        -16,
+        1,
+        1,
+        "concrete_barrier"
+      ],
+      [
+        4,
+        -19,
+        1,
+        1,
+        "generator"
+      ],
+      [
+        0,
+        -21,
+        1,
+        1,
+        "sandbags"
       ]
     ],
     "turrets": [
@@ -1109,7 +1137,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 68.55,
+      "seconds": 59.63333333333333,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1122,7 +1150,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 68.55,
+      "seconds": 59.63333333333333,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1135,7 +1163,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 65.81666666666666,
+      "seconds": 60.95,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1148,7 +1176,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 65.81666666666666,
+      "seconds": 60.95,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1161,7 +1189,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 68.28333333333333,
+      "seconds": 63.083333333333336,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1174,7 +1202,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 68.28333333333333,
+      "seconds": 63.083333333333336,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1187,7 +1215,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 65.81666666666666,
+      "seconds": 60.95,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1200,7 +1228,7 @@
       "hp": 0,
       "kills": 115,
       "escaped": 0,
-      "seconds": 65.81666666666666,
+      "seconds": 60.95,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1211,9 +1239,9 @@
       "passed": true,
       "result": "lost",
       "hp": 0,
-      "kills": 113,
+      "kills": 115,
       "escaped": 0,
-      "seconds": 50.46666666666667,
+      "seconds": 63.083333333333336,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1224,9 +1252,9 @@
       "passed": true,
       "result": "lost",
       "hp": 0,
-      "kills": 113,
+      "kills": 115,
       "escaped": 0,
-      "seconds": 50.46666666666667,
+      "seconds": 63.083333333333336,
       "stuck": null,
       "overlap": false,
       "reason": null
@@ -1237,49 +1265,48 @@
     "result": "won",
     "kills": 117,
     "escaped": 0,
-    "hp": 103.4275,
+    "hp": 189.4275,
     "maxHp": 200,
-    "minHp": 103.4275,
-    "minHpPercent": 51.71375,
+    "minHp": 189.4275,
+    "minHpPercent": 94.71375,
     "earned": 119,
-    "damage": 96.5725,
-    "movement": 4918.9442380514765,
+    "damage": 10.572499999999991,
+    "movement": 4680.30476406903,
     "overlaps": 0,
-    "ticks": 2371,
+    "ticks": 2411,
     "threats": {
       "launched": 18,
-      "hit": 1,
-      "blocked": 1,
-      "expired": 6,
-      "offscreen": 8,
-      "minClearance": 1.4210854715202004e-14
+      "hit": 0,
+      "blocked": 2,
+      "expired": 7,
+      "offscreen": 9,
+      "minClearance": 8.149651677623012
     }
   },
   "rhythm": {
     "passed": false,
     "flags": [
-      "LIVE_LARGE_COVER_GAP",
       "INTRO_RHYTHM_FAILED"
     ],
     "stuck": null,
     "result": "won",
     "kills": 117,
-    "hp": 103.4275,
-    "minHp": 103.4275,
-    "seconds": 39.516666666666666,
-    "earlyMeanEnemies": 19.33841642228739,
+    "hp": 189.4275,
+    "minHp": 189.4275,
+    "seconds": 40.18333333333333,
+    "earlyMeanEnemies": 18.6,
     "lateMeanEnemies": 0,
     "peakBullets": 5,
-    "peakEnemies": 36,
+    "peakEnemies": 33,
     "launchesBefore": 14,
     "launchesAfter": 4,
     "longestQuietSeconds": 0.45,
     "crowd": {
       "samples": 144,
       "overlapSamples": 3,
-      "chainSamples": 5,
+      "chainSamples": 10,
       "peakOverlap": 0.3,
-      "peakChain": 5,
+      "peakChain": 6,
       "maxOverlapSeconds": 0.75,
       "maxChainSeconds": 0.75,
       "failures": [
@@ -1306,14 +1333,14 @@
         },
         {
           "tick": 555,
-          "n": 18,
+          "n": 17,
           "overlap": 0,
           "overlapRatio": 0,
           "chain": 5
         },
         {
           "tick": 570,
-          "n": 17,
+          "n": 16,
           "overlap": 0,
           "overlapRatio": 0,
           "chain": 5
@@ -1327,13 +1354,41 @@
         },
         {
           "tick": 735,
-          "n": 22,
+          "n": 21,
           "overlap": 0,
           "overlapRatio": 0,
           "chain": 5
         },
         {
           "tick": 750,
+          "n": 21,
+          "overlap": 2,
+          "overlapRatio": 0.09523809523809523,
+          "chain": 5
+        },
+        {
+          "tick": 1365,
+          "n": 23,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 6
+        },
+        {
+          "tick": 1380,
+          "n": 23,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 6
+        },
+        {
+          "tick": 1395,
+          "n": 23,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 6
+        },
+        {
+          "tick": 1425,
           "n": 22,
           "overlap": 0,
           "overlapRatio": 0,
@@ -1342,11 +1397,11 @@
       ]
     },
     "composition": {
-      "largeSamples": 89,
-      "mixedFraction": 1,
-      "coverFraction": 1,
-      "rangedShare": 0.075,
-      "dualFraction": 0.9044585987261147,
+      "largeSamples": 93,
+      "mixedFraction": 0.9354838709677419,
+      "coverFraction": 0.06451612903225806,
+      "rangedShare": 0.07045735475896168,
+      "dualFraction": 0.8679245283018868,
       "pressureRange": 10,
       "pressureRows": [
         {
@@ -1369,32 +1424,32 @@
         },
         {
           "tick": 480,
-          "pressure": 3.749999999999999,
+          "pressure": 3.899999999999999,
           "directions": 2.375,
           "mixed": 1
         },
         {
           "tick": 600,
-          "pressure": 1.0999999999999999,
-          "directions": 0.375,
+          "pressure": 1.25,
+          "directions": 0.5,
           "mixed": 1
         },
         {
           "tick": 720,
-          "pressure": 3.7999999999999994,
-          "directions": 1.625,
+          "pressure": 3.3499999999999996,
+          "directions": 1.375,
           "mixed": 1
         },
         {
           "tick": 840,
-          "pressure": 7.4,
-          "directions": 3.25,
+          "pressure": 7.1,
+          "directions": 3,
           "mixed": 1
         },
         {
           "tick": 960,
-          "pressure": 9.25,
-          "directions": 3.625,
+          "pressure": 8.95,
+          "directions": 3,
           "mixed": 0.875
         },
         {
@@ -1405,8 +1460,8 @@
         },
         {
           "tick": 1200,
-          "pressure": 7.249999999999999,
-          "directions": 1.5,
+          "pressure": 7.9750000000000005,
+          "directions": 1.625,
           "mixed": 1
         },
         {
@@ -1423,51 +1478,51 @@
         },
         {
           "tick": 1560,
-          "pressure": 7.7749999999999995,
-          "directions": 1.875,
+          "pressure": 8.575,
+          "directions": 2,
           "mixed": 1
         },
         {
           "tick": 1680,
           "pressure": 9.475,
-          "directions": 2.875,
+          "directions": 2.75,
           "mixed": 1
         },
         {
           "tick": 1800,
-          "pressure": 3.0999999999999996,
-          "directions": 1,
+          "pressure": 4.15,
+          "directions": 1.25,
           "mixed": 1
         },
         {
           "tick": 1920,
-          "pressure": 4.6000000000000005,
-          "directions": 0.875,
-          "mixed": 1
-        },
-        {
-          "tick": 2040,
-          "pressure": 6.775,
+          "pressure": 4.15,
           "directions": 1,
           "mixed": 1
         },
         {
+          "tick": 2040,
+          "pressure": 6.55,
+          "directions": 1.25,
+          "mixed": 1
+        },
+        {
           "tick": 2160,
-          "pressure": 4.9,
+          "pressure": 7.824999999999999,
           "directions": 1,
           "mixed": 1
         },
         {
           "tick": 2280,
-          "pressure": 3.4000000000000004,
-          "directions": 0.875,
+          "pressure": 3.1500000000000004,
+          "directions": 0.375,
           "mixed": 1
         },
         {
-          "tick": 2371,
-          "pressure": 2.533333333333333,
-          "directions": 1,
-          "mixed": 1
+          "tick": 2400,
+          "pressure": 1.6,
+          "directions": 0,
+          "mixed": 0.25
         }
       ]
     }
