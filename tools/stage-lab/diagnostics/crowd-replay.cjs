@@ -6,8 +6,8 @@ const read=()=>JSON.parse(fs.readFileSync(batchFile,"utf8"));
 const relevant=s=>s.labRepairGate?.hold?.flags?.some(f=>/MONSTER_(STUCK|OVERLAP)/.test(f));
 const list=b=>b.stages.filter(relevant).map(s=>({id:s.id,display:s.displayId,token:s.labRepairGate.hold.token}));
 const cp=x=>JSON.parse(JSON.stringify(x));
-function replay(C,L,d,definition,state,seed,mode){
- const g=C.verificationStart({...cp(state),seed},d.id,definition);g.labNoFX=true;
+function replay(C,L,d,definition,state,seed,mode,diagnose=false){
+ const g=C.verificationStart({...cp(state),seed},d.id,definition);g.labNoFX=true;if(diagnose)g.trace=[];
  const monitor=L.stuckMonitor(),limit=(d.duration+45)*60;let cursor=0,overlap=null,stuck=null;
  while(!g.result&&g.tick<limit){
   if(mode==="authored"){while(cursor+1<d.route.length&&d.route[cursor+1][0]<=g.tick)cursor++;g.targetX=d.route[cursor][1];g.targetY=d.route[cursor][2];}
@@ -18,7 +18,22 @@ function replay(C,L,d,definition,state,seed,mode){
   stuck=monitor(g);
   if(stuck){const e=g.enemies.find(e=>e.uid===stuck.uid);if(e)stuck={...stuck,player:{x:g.x,y:g.y},entryComplete:e.entryComplete,navRoute:e.navRoute??[],nearEnemies:g.enemies.filter(z=>z!==e&&z.hp>0&&Math.hypot(z.x-e.x,z.y-e.y)<45).map(z=>({x:z.x,y:z.y,type:z.type,bornTick:z.bornTick})).slice(0,8),nearby:g.obstacles.map(o=>{const q=C.obstacleRect(g,o);return {col:o.col,row:o.row,kind:o.kind,distance:Math.hypot(Math.max(q.x-e.x,0,e.x-q.x-q.w),Math.max(q.y-e.y,0,e.y-q.y-q.h))};}).filter(o=>o.distance<=48)};break;}
  }
- return {seed,mode,result:stuck?"stuck":g.result??"timeout",ticks:g.tick,spawned:g.spawnIndex??null,kills:g.kills,escaped:g.escaped,hp:g.hp,stuck,overlap};
+ let evidence;
+ if(diagnose&&(!g.result||(mode!=="authored"&&g.result!=="lost"))){
+  const launches=new Map(),sources={};
+  for(const event of g.trace){
+   if(event.event==="launch"){
+    launches.set(event.id,event.source);
+    (sources[event.source]??={shots:0,hits:0}).shots++;
+   }else if(event.event==="hit"&&launches.has(event.id)){
+    const q=sources[launches.get(event.id)];q.hits++;q.lastHit=event.tick;
+   }
+  }
+  evidence={player:[g.x,g.y],loadout:d.loadout,sources,
+   survivors:g.enemies.filter(e=>e.hp>0).map(({uid,type,hp,x,y,bornTick,entryComplete,behavior})=>({uid,type,hp,x,y,bornTick,entryComplete,pattern:behavior?.screenPattern})),
+   turrets:g.turrets.map(({id,hp,col,row})=>({id,hp,col,row}))};
+ }
+ return {evidence,seed,mode,result:stuck?"stuck":g.result??"timeout",ticks:g.tick,spawned:g.spawnIndex??null,kills:g.kills,escaped:g.escaped,hp:g.hp,stuck,overlap};
 }
 function main(){
  const b=read();if(process.argv.includes("--list")){console.log(JSON.stringify(list(b)));return;}

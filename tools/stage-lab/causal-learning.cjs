@@ -1,7 +1,7 @@
 "use strict";
 // Learn which repair operators worked in comparable observed failures.
 // No score, cache hit or historical success can certify a new stage.
-const REVISION="measured-portfolio-1";
+const REVISION="measured-portfolio-2";
 function contextOf(family,row){
  const d=row.diagnosis??{},w=row.witness;
  if(family==="crowd-or-geometry")return w?.nearby?.length?"obstacle":w?.nearEnemies?.length?(w.y>=620?"edge-crowd":"crowd"):"entry";

@@ -534,6 +534,7 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
    }
   }
  }else{
+  for(const q of require("./pressure-reach.cjs").repair(d,diag))add(q.kind,q.draft);
   const live=diag.sources.filter(t=>t.kind==="turret").sort((a,b)=>(b.visible-b.hits*5)-(a.visible-a.hits*5));
   const target=live[(turn%Math.max(1,Math.min(2,live.length)))]??null;
   const index=target?d.turrets.findIndex(t=>t.col===target.col&&t.row===target.row):turn%Math.max(1,d.turrets.length);
