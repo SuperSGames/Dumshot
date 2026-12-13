@@ -11,7 +11,7 @@ permissions:
   actions: write
 concurrency:
   group: dumshot-stage-lab-region-1
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   region-1:
     if: github.ref == 'refs/heads/main'
