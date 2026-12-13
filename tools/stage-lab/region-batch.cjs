@@ -35,7 +35,7 @@ function factory(L){
   const plan=L.regionPlan(region,mapSeed),policy=L.policyPreview(options.policy??L.growthCatalog().policy).policy,previous=options.previous??[],older=options.older??[];if(region>1&&!previous.length)throw Error("previous region evidence required");if(region>2&&!older.length)throw Error("two-back region evidence required");
   const blueprint=designRegion(plan,region,mapSeed,policy),designed=new Map(blueprint.entries.map(e=>[e.id,e]));
   const stages=plan.map(p=>{const e=designed.get(p.id);return {...p,concept:{title:e.title,role:e.role,intent:e.intent,graphDepth:e.graphDepth},attempts:0,phase:"BUILD",settings:copy(e.settings),draft:null,local:null,growth:null,strict:null,lastFlags:[],history:[]};});
-  return {schema:3,productionRevision:518,blueprint,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null,previous,older,curve:null};
+  return {schema:3,productionRevision:522,blueprint,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null,previous,older,curve:null};
  }
  function session(b){const key=b.region+":"+b.mapSeed+":"+b.cohort+":"+JSON.stringify(b.stages.map(s=>s.draft));if(cached?.key!==key)cached={key,value:L.regionalGrowth(b.stages.map(s=>s.draft).filter(Boolean))};return cached.value;}
  function invalidate(b){b.cohort++;cached=null;earlyCached=null;b.curve=null;for(const s of b.stages){s.growth=null;s.strict=null;}}
