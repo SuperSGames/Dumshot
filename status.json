@@ -4,60 +4,124 @@
   "runNumber": 82,
   "runAttempt": 1,
   "commit": "12cffa1b6a59eaa917f14e1f9398e0f26251b60d",
-  "phase": "analysis",
-  "updatedAt": "2026-12-13T11:44:10.323Z",
+  "phase": "diversity",
+  "updatedAt": "2026-12-13T11:44:20.335Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 52.82,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 56.62,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 61.38,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "pending",
+      "state": "done",
       "attempt": 0,
       "budget": 16,
-      "winCount": 0,
+      "winCount": 1,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     }
   ]
 }
