@@ -1,19 +1,16 @@
 {
   "runId": "49108700076",
-  "updatedAt": "2026-12-13T12:35:47.292Z",
+  "updatedAt": "2026-12-13T12:37:42.255Z",
   "phase": "BUILD",
-  "cohort": 35,
-  "steps": 6484,
+  "cohort": 36,
+  "steps": 6487,
   "workers": 5,
   "active": [
-    "1-8",
-    "1-13",
-    "1-14",
-    "1-20"
+    "1-14"
   ],
   "counts": {
     "total": 24,
-    "local": 17,
+    "local": 18,
     "growth": 0,
     "strict": 0
   },
@@ -85,7 +82,7 @@
     },
     {
       "id": "1-8",
-      "attempts": 12,
+      "attempts": 13,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -94,7 +91,7 @@
         "CENTER_IDLE_CLEAR",
         "SIMPLE_ROUTE_WIN_RATE"
       ],
-      "repair": "OPEN_TELEGRAPHED_FIRE_LANES_RESEED"
+      "repair": "SWITCH_PRESSURE_GEOMETRY"
     },
     {
       "id": "1-10",
@@ -213,15 +210,13 @@
     },
     {
       "id": "1-20",
-      "attempts": 49,
+      "attempts": 50,
       "totalAttempts": 0,
-      "local": false,
+      "local": true,
       "growth": false,
       "strict": false,
-      "flags": [
-        "PLAYTEST_HP_MARGIN"
-      ],
-      "repair": "RECOVER_DODGE_WINDOW"
+      "flags": [],
+      "repair": "TACTICAL_ROUTE_REVALIDATED"
     },
     {
       "id": "1-16",
@@ -235,7 +230,7 @@
     },
     {
       "id": "1-13",
-      "attempts": 23,
+      "attempts": 24,
       "totalAttempts": 0,
       "local": false,
       "growth": false,
@@ -244,7 +239,7 @@
         "ALL_KILLS_PLAYTEST_FAILED",
         "PLAYTEST_HP_MARGIN"
       ],
-      "repair": "RECOVER_DODGE_WINDOW"
+      "repair": "RECOVER_DODGE_WINDOW_RESEED"
     },
     {
       "id": "1-23",
