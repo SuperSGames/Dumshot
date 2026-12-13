@@ -1,23 +1,40 @@
 {
-  "runId": "49114081186",
-  "updatedAt": "2026-12-13T13:25:52.172Z",
+  "runId": "49115371441",
+  "updatedAt": "2026-12-13T13:28:08.383Z",
   "phase": "RECHECK",
-  "cohort": 46,
-  "steps": 6786,
+  "cohort": 48,
+  "steps": 6787,
   "workers": 5,
   "active": [
-    "1-4"
+    "1-1",
+    "1-4",
+    "1-9",
+    "1-21",
+    "1-14"
   ],
-  "auditRevision": "crowd-navigation-2",
+  "auditRevision": "crowd-navigation-3",
   "blocker": null,
   "counts": {
     "total": 24,
-    "local": 15,
+    "local": 14,
     "growth": 0,
     "strict": 0
   },
   "recheckPending": [
-    "1-4"
+    "1-1",
+    "1-4",
+    "1-9",
+    "1-21",
+    "1-14",
+    "1-17",
+    "1-19",
+    "1-12",
+    "1-22",
+    "1-20",
+    "1-13",
+    "1-23",
+    "1-11",
+    "1-24"
   ],
   "stages": [
     {
@@ -66,8 +83,8 @@
     },
     {
       "id": "1-2",
-      "attempts": 5,
-      "totalAttempts": 1651,
+      "attempts": 0,
+      "totalAttempts": 1656,
       "local": false,
       "growth": false,
       "strict": false,
@@ -182,24 +199,26 @@
       "id": "1-10",
       "attempts": 18,
       "totalAttempts": 0,
-      "local": true,
+      "local": false,
       "growth": false,
       "strict": false,
-      "flags": [],
+      "flags": [
+        "IDLE_CLEAR"
+      ],
       "labRepairGate": {
-        "failures": 0,
+        "failures": 1,
         "limit": 15,
         "epoch": 0,
         "hold": null,
         "lastReview": null
       },
-      "repair": "CURRENT_ENGINE_REVALIDATED",
+      "repair": "OPEN_TELEGRAPHED_FIRE_LANES",
       "learning": null
     },
     {
       "id": "1-7",
-      "attempts": 161,
-      "totalAttempts": 0,
+      "attempts": 0,
+      "totalAttempts": 161,
       "local": false,
       "growth": false,
       "strict": false,
@@ -260,8 +279,8 @@
     },
     {
       "id": "1-6",
-      "attempts": 15,
-      "totalAttempts": 0,
+      "attempts": 0,
+      "totalAttempts": 15,
       "local": false,
       "growth": false,
       "strict": false,
@@ -340,8 +359,8 @@
     },
     {
       "id": "1-15",
-      "attempts": 21,
-      "totalAttempts": 0,
+      "attempts": 0,
+      "totalAttempts": 21,
       "local": false,
       "growth": false,
       "strict": false,
@@ -366,8 +385,8 @@
     },
     {
       "id": "1-18",
-      "attempts": 74,
-      "totalAttempts": 0,
+      "attempts": 0,
+      "totalAttempts": 74,
       "local": false,
       "growth": false,
       "strict": false,
@@ -430,8 +449,8 @@
     },
     {
       "id": "1-16",
-      "attempts": 4,
-      "totalAttempts": 0,
+      "attempts": 0,
+      "totalAttempts": 4,
       "local": false,
       "growth": false,
       "strict": false,
