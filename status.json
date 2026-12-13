@@ -1,9 +1,9 @@
 {
   "runId": "49119005042",
-  "updatedAt": "2026-12-13T14:33:05.260Z",
+  "updatedAt": "2026-12-13T14:33:56.855Z",
   "phase": "RECHECK",
   "cohort": 58,
-  "steps": 7161,
+  "steps": 7174,
   "workers": 2,
   "active": [
     "1-3",
@@ -62,16 +62,18 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 65,
+        "revision": 66,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 65,
+          "revision": 66,
           "flags": [
-            "IDLE_SURVIVED"
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN",
+            "INTRO_RHYTHM_FAILED"
           ],
           "passed": false,
-          "reward": -1.6022200000000004,
-          "at": "2026-12-13T14:32:53.473Z"
+          "reward": -2,
+          "at": "2026-12-13T14:33:16.308Z"
         },
         "stats": {
           "replay-original": {
@@ -91,8 +93,8 @@
             "reward": 0.17600000000000024
           },
           "rebuild-policy": {
-            "count": 48,
-            "reward": -40.83145000000001
+            "count": 49,
+            "reward": -42.83145000000001
           },
           "dodge-window": {
             "count": 12,
@@ -346,16 +348,17 @@
         "lastReview": null
       },
       "labAdaptive": {
-        "revision": 271,
+        "revision": 283,
         "last": {
           "kind": "rebuild-policy",
-          "revision": 271,
+          "revision": 283,
           "flags": [
-            "IDLE_SURVIVED"
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
           ],
           "passed": false,
-          "reward": -1.6723500000000002,
-          "at": "2026-12-13T14:33:05.227Z"
+          "reward": -1,
+          "at": "2026-12-13T14:33:56.827Z"
         },
         "stats": {
           "replay-original": {
@@ -375,8 +378,8 @@
             "reward": 0
           },
           "rebuild-policy": {
-            "count": 260,
-            "reward": -296.2047
+            "count": 272,
+            "reward": -311.2531
           },
           "dodge-window": {
             "count": 12,
