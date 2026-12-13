@@ -149,20 +149,21 @@ function draftCandidate(input={}){
  const group=Math.min(5,2+Math.floor(d.difficulty/3));
  function wave(t,type,x,y,n=1,step=0,spacing=30){spacing=spacing===16?d.tuning.spacing:spacing;n=Math.min(n,1+Math.floor((d.duration*60-t)/Math.max(1,spacing)));d.waves.push({tick:t,formation:"line",type,count:Math.max(1,n),spacing,side:y>=680?"rear":x<0?"left":x>414?"right":"front",motion:"chase",attack:"native",offset:0,anchorX:x,anchorY:y,stepX:step,stepY:0,intent:y>=680?"intercept-before-escape":"front-pressure"});}
  // A new pressure packet every ~3 seconds, with long stages using larger waves rather than exceeding 36 slots.
- const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.ceil(d.duration*(d.tier===3?1.20+(d.difficulty-1)*.025:1.45+(d.difficulty-1)*.045)*d.tuning.density*d.tuning.waveIntensity);
- const packetSize=Math.min(8,Math.max(3,Math.ceil((targetEnemies-packetCount*.22)/packetCount)));
+ const packetCount=Math.min(26,Math.max(6,Math.ceil(d.duration/3.6))),targetEnemies=Math.min(215,Math.ceil(d.duration*(d.tier===3?1.8+(d.difficulty-1)*.035:3.1+(d.difficulty-1)*.07)*d.tuning.density*d.tuning.waveIntensity));
+ const packetSize=Math.min(13,Math.max(3,Math.ceil((targetEnemies-packetCount*.22)/packetCount)));
  const phaseOffset=Math.floor(layout()*4),sidePatterns={pincer:[1,3,1,0,3,2],corridor:[0,1,0,3,0,2],gauntlet:[0,2,1,3,0,2],ambush:[0,1,3,2,3,1],rear:[0,2,1,2,3,2],crossfire:[1,0,3,0,2,1]},sideOrder=sidePatterns[d.pattern]??[0,1,2,3],tankAt=Math.floor(packetCount*d.tuning.arenaAt),intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  for(let i=0;i<packetCount;i++){
   const t=12+Math.round(i*(d.duration*60-210)/Math.max(1,packetCount-1)),side=d.tuning.frontBias>0&&i%5<d.tuning.frontBias?0:sideOrder[(i+phaseOffset)%sideOrder.length];
   const type=i===0?"walker":i===tankAt?"tank":i%6===4&&!intro?"clown":i%4===2?"runner":i%7===5?"animal":"walker";
   if(type==="tank"){const boss=d.tier===3;wave(t,boss?"boss":"tank",207,84,1);Object.assign(d.waves.at(-1),{screenPattern:true,motion:intro&&Number(d.id.split("-")[0])===1?"stationary":boss?(d.attempt%2?"curve":"zigzag"):"zigzag",hpMultiplier:boss?4:3.5,amplitude:55,period:5,speedFactor:2,attack:"fan",heading:90,windup:boss?1.2:intro?1:.8,cooldown:(boss?2.8:intro?3.2:2.1)*d.tuning.fireTempo,bulletCount:boss?3:intro?2:4,bulletSpread:boss?62:intro?42:48,bulletSpeed:boss?85:intro?90:105,bulletRadius:boss?7:5,bulletLife:intro?3.5:5,damageFactor:boss?.42:intro?.45:.55,aimMode:"track",attackRange:650});wave(t+40,"walker",side%2?-16:430,260,packetSize,0,16);continue;}
   if(type==="clown"){wave(t,"clown",side%2?-16:430,160,1);wave(t+35,"walker",side%2?430:-16,470,packetSize,0,16);continue;}
-  const phase=d.phases.find(p=>t/60>=p.start&&t/60<p.end)||d.phases.at(-1);const pulse=[.85,1,1.18,.78,1.18][d.phases.indexOf(phase)]??1;const n=Math.max(3,Math.min(10,Math.round(packetSize*pulse)+(i%4===3?1:0)));
+  const phase=d.phases.find(p=>t/60>=p.start&&t/60<p.end)||d.phases.at(-1);const pulse=[.85,1,1.18,.78,1.18][d.phases.indexOf(phase)]??1;const n=Math.max(3,Math.min(14,Math.round(packetSize*pulse)+(i%4===3?1:0)));
   if(side===0)wave(t,type,side===0?70:130,-16,n,Math.min(40,Math.floor(270/Math.max(1,n-1))),16);
   else if(side===2)wave(t,type,330,680,n,-Math.min(35,Math.floor(270/Math.max(1,n-1))),16);
   else wave(t,type,side===1?-16:430,150+Math.round(layout()*370),n,0,16);
  }
- const obTypes=d.terrain==="dirt"?["crate","rock","sandbags","barrel"]:d.terrain==="asphalt"?["concrete_barrier","road_barrier","barrel","sandbags"]:["crate","barrel","rock","sandbags","road_barrier"];
+ const street=d.terrain==="asphalt"||d.terrain==="stone";
+ const obTypes=street?["concrete_barrier","road_barrier","generator","sandbags","barrel"]:d.terrain==="dirt"?["crate","rock","sandbags","barrel"]:["crate","barrel","rock","sandbags","road_barrier"];
  d.waves.sort((a,b)=>a.tick-b.tick);
  const scrollDef={duration:d.duration,spawns:d.waves.filter(w=>w.type==="boss").map(w=>[w.tick,"boss"])},arenaTick=C.arenaTick(scrollDef),distance=t=>C.stageDistance(scrollDef,t),arenaRow=Math.floor(distance(arenaTick)/82.8);
  if(input.turretEnabled!==false){
@@ -225,7 +226,9 @@ function draftCandidate(input={}){
  const authored=[];let px=207,py=460,ri=0;for(let tick=0;tick<=d.duration*60;tick+=6){while(ri+1<d.route.length&&d.route[ri+1][0]<=tick)ri++;const dx=d.route[ri][1]-px,dy=d.route[ri][2]-py,m=Math.hypot(dx,dy);if(m){px+=dx/m*Math.min(18,m);py+=dy/m*Math.min(18,m);}authored.push([tick,px,py]);}
  const fits=(col,row)=>{if(occupied.has(col+","+row))return false;const x=col*82.8;if(d.waves.some(w=>{if(!w.screenPattern)return false;const amp=w.motion==="stationary"?0:w.amplitude??55,vertical=w.motion==="curve"?25:0;return x+82.8>w.anchorX-amp-30&&x<w.anchorX+amp+30&&680+row*82.8+distance(w.tick)<w.anchorY+vertical+30&&680+(row+1)*82.8+distance(arenaTick)>w.anchorY-vertical-30;}))return false;const overlap=(t,a,b,r)=>{const y=680+row*82.8+distance(t);return a+r>x&&a-r<x+82.8&&b+r>y&&b-r<y+82.8;};if(authored.some(([t,a,b])=>overlap(t,a,b,d.tuning.clearance)))return false;
   return true;};
- const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;occupied.add(col+","+row);d.obstacles.push({col,row,kind:obTypes[Math.floor(layout()*obTypes.length)]});return true;};
+ const place=(col,row)=>{if(!fits(col,row))return false;const filled=Array.from({length:5},(_,x)=>occupied.has(x+","+row)).filter(Boolean).length;if(filled>=3)return false;let kind=obTypes[Math.floor(layout()*obTypes.length)],left=col;
+  if(street&&(col===0||col===4)&&filled<=1&&!d.obstacles.some(o=>o.kind==="wrecked_car"&&Math.abs(o.row-row)<5)&&Math.abs(row)%3===0){const start=col===0?0:3;if(fits(start,row)&&fits(start+1,row)){left=start;kind="wrecked_car";}}
+  const width=OBSTACLES[kind];for(let x=left;x<left+width;x++)occupied.add(x+","+row);d.obstacles.push({col:left,row,kind});return true;};
  // Cover first: optimize the least-covered live screen samples, then assign each entrance around cover.
  const times=Array.from({length:Math.ceil(arenaTick/30)+1},(_,i)=>Math.min(arenaTick,i*30));
  for(const w of d.waves.filter(w=>w.screenPattern))for(let dt=0;dt<=600;dt+=30)times.push(w.tick+dt);
@@ -236,12 +239,12 @@ function draftCandidate(input={}){
  while(d.obstacles.length<Math.min(42,targetObjects+12)){
   const need=samples.some(s=>s.count<(s.large?Math.max(3,s.need):s.need));if(!need&&d.obstacles.length>=targetObjects)break;
   let best=null,bestScore=-Infinity;
-  for(const q of candidates){if(occupied.has(q.col+","+q.row)||rowFill(q.row)>=2)continue;
+  for(const q of candidates){if(occupied.has(q.col+","+q.row)||rowFill(q.row)>=2||street&&q.col===2)continue;
    const benefit=q.seen.reduce((v,s)=>v+Math.max(0,s.need-s.count)*(s.large?2:1),0);
    const oversupply=q.seen.filter(s=>s.count>=s.need+2).length;
    const adjacent=d.obstacles.filter(o=>o.col===q.col&&Math.abs(o.row-q.row)<=1).length;
    const occlusion=fireLanes.filter(([tick,x,y,r])=>{const top=680+q.row*82.8+distance(tick);return x+r>q.col*82.8&&x-r<(q.col+1)*82.8&&y+r>top&&y-r<top+82.8;}).length;
-   const score=benefit-oversupply*.8-adjacent*4-occlusion*5+q.jitter+((q.col===0||q.col===4)?-.35:.2);
+   const score=benefit-oversupply*.8-adjacent*4-occlusion*5+q.jitter+(street?((q.col===0||q.col===4)?4:(q.col===2?-8:-1)):((q.col===0||q.col===4)?-.35:.2));
    if(score>bestScore){bestScore=score;best=q;}
   }
   if(!best||bestScore<=0&&d.obstacles.length>=targetObjects)break;
@@ -257,7 +260,7 @@ function draftCandidate(input={}){
     const sidePlan=i===0||i%3===1?preferred:others[(i+phaseOffset+d.attempt)%others.length],choices=[];
     for(const side of edgeNames)for(const [x,y] of edgeSlots[side]){
      if(previous.some(a=>Math.abs(t-a[0])<=60&&Math.hypot(x-a[1],y-a[2])<50))continue;
-     const e=[t,x,y];if([...d.turrets,...d.obstacles].some(o=>crosses(entranceSamples({...w,count:1,entries:[e]}),o.col,o.row)))continue;
+     const e=[t,x,y];const samples=entranceSamples({...w,count:1,entries:[e]});if([...d.turrets,...d.obstacles].some(o=>Array.from({length:OBSTACLES[o.kind]??1},(_,i)=>i).some(i=>crosses(samples,o.col+i,o.row))))continue;
      const recent=previous.filter(a=>Math.abs(t-a[0])<=150&&entrySide(a[1],a[2])===side).length;
      choices.push({e,score:(side===sidePlan?0:2)+recent*.55+layout()});
     }
