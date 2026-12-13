@@ -1,4 +1,4 @@
-name: Publish verified five-stage playtest
+name: Integrate verified five stages into game
 on:
   push:
     branches: [main]
@@ -10,9 +10,11 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -22,24 +24,15 @@ jobs:
           run-id: 49099114008
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/verified-packs
-      - name: Build actual verified previews
+      - name: Integrate exact verified game runtime
         run: |
-          node <<'NODE'
-          const fs=require('fs'),path=require('path'),assert=require('assert/strict'),B=require('./tools/stage-lab/game-bridge.cjs');
-          const src=path.join(process.env.RUNNER_TEMP,'verified-packs'),r=JSON.parse(fs.readFileSync(path.join(src,'report.json'),'utf8'));
-          assert.equal(r.sampleQualityReady,true);assert.equal(r.browserVerified.length,5);assert.equal(r.browserFailures.length,0);
-          const dir='lab-play';fs.mkdirSync(dir,{recursive:true});
-          const escape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-          for(const s of r.stages){assert.ok(r.browserVerified.includes(s.key));assert.equal(s.flags.length,0);const p=JSON.parse(fs.readFileSync(path.join(src,s.key+'.json'),'utf8'));B.resolve(p);fs.writeFileSync(path.join(dir,s.key+'.html'),B.buildPreview(p,{baseHref:'/'}));}
-          fs.writeFileSync(path.join(dir,'index.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>덤샷 대표 5판 테스트</title><style>body{margin:0;background:#222;color:#fff;font:18px system-ui,sans-serif}main{max-width:414px;margin:auto;padding:24px 16px}h1{font-size:25px}p{color:#ccc;line-height:1.5}a{display:block;color:#fff;background:#414141;border:1px solid #777;padding:20px 14px;margin:14px 0;text-decoration:none;border-radius:8px;font-weight:bold}small{display:block;color:#ddd;margin-top:6px;font-weight:normal}</style><main><h1>덤샷 대표 5판</h1><p>5개 전투를 원하는 순서로 직접 플레이하세요. 정식 진행도와 보상은 변경되지 않습니다.</p>'+r.stages.map((s,i)=>'<a href="'+escape(s.key)+'.html">'+(i+1)+'. '+escape(s.name)+'<small>'+escape(s.intent)+'</small></a>').join('')+'<p>자동 엔진·브라우저 검수 통과 · 재미 검수용</p><a href="../">게임 메인으로</a></main></html>');
-          const main=fs.readFileSync('index.html','utf8'),anchor='<button id="resetTest" class="resetTestButton';assert.ok(main.includes(anchor));const link='<a href="/lab-play/index.html" style="position:absolute;right:8px;top:64px;z-index:15;color:#fff;background:#333;padding:8px 12px;border-radius:7px;font-weight:bold;text-decoration:none">대표 5판 테스트</a>';if(!main.includes('href="/lab-play/index.html"'))fs.writeFileSync('index.html',main.replace(anchor,link+anchor));
-          console.log('Published exactly five browser-verified packs from run 49099114008');
-          NODE
-      - name: Store playable pages on main
+          git worktree add --detach "$RUNNER_TEMP/verified-source" b0b988138c3ee7588cc997de12517034338e71cf
+          node tools/stage-lab/integrate-five.cjs "$RUNNER_TEMP/verified-source" "$RUNNER_TEMP/verified-packs"
+      - name: Commit integrated game
         run: |
           git config user.name "Dumshot Lab"
           git config user.email "lab@users.noreply.github.com"
-          git add lab-play/ index.html
+          git add index.html assets/lab/five-runtime.js lab-play/
           git diff --cached --quiet && exit 0
-          git commit -m "Publish browser-verified representative five-stage playtest"
+          git commit -m "Integrate verified five stages into actual game stage menu v5.24"
           git push origin HEAD:main
