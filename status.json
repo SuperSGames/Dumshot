@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "runId": "49091049544",
+  "runNumber": 0,
+  "runAttempt": 1,
+  "phase": "done",
+  "updatedAt": "2026-12-13T09:13:10.090Z",
+  "sampleQualityReady": false,
+  "browserComplete": true,
+  "stages": [
+    {
+      "key": "horde",
+      "name": "포위망 돌파",
+      "attempt": 1,
+      "budget": 36,
+      "winCount": 2,
+      "flags": [],
+      "state": "done"
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "attempt": 36,
+      "budget": 36,
+      "winCount": 1,
+      "flags": [
+        "IDLE_DEATH_NOT_PROVEN",
+        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
+      ],
+      "state": "done"
+    },
+    {
+      "key": "blast",
+      "name": "폭발통 연쇄 골목",
+      "attempt": 4,
+      "budget": 36,
+      "winCount": 5,
+      "flags": [],
+      "state": "done"
+    },
+    {
+      "key": "barrage",
+      "name": "교차 탄막 도로",
+      "attempt": 36,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [
+        "NO_TESTED_CLEAR",
+        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
+      ],
+      "state": "done"
+    },
+    {
+      "key": "boss",
+      "name": "호위대 지휘관",
+      "attempt": 1,
+      "budget": 1,
+      "winCount": 2,
+      "flags": [],
+      "state": "done"
+    }
+  ],
+  "note": "이전 확인된 검수 결과; 새 게시 기능 적용 전 기록"
+}
