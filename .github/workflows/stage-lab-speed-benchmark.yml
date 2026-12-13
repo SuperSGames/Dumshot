@@ -1,0 +1,34 @@
+name: Stage Lab actual speed comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage-lab-speed-benchmark.yml', 'tools/stage-lab/benchmark-region-speed.cjs']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        stage: ['1-1','1-8','1-14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare old and optimized verification on identical real game inputs
+        run: |
+          git show 84fba3e0662026aaeae1471b258d3b692e7a4753:tools/verify-stages.cjs > tools/verify-stages-baseline.cjs
+          git show 6b4ef4a0aa8b09463688d69ce26014e18b9031e3:tools/stage-lab/region-batches/region-1-seed-42.json > /tmp/benchmark-region.json
+          node tools/stage-lab/benchmark-region-speed.cjs /tmp/benchmark-region.json "${{ matrix.stage }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: speed-${{ matrix.stage }}
+          path: benchmark-*.json
