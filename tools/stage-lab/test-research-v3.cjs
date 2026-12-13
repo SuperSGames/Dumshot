@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),{dispatch}=require("./server.cjs"),R=require("./research-v3.cjs").factory({});
 const d=dispatch("editorseed",{}),cat=L.researchCatalog();
-assert.equal(cat.version,"3.04");
+assert.equal(cat.version,"3.05");
 assert.ok(cat.domains.length>=9);
 for(const policy of cat.policies)assert.ok(R.validRoute(R.makeRoute(d,policy),d));
 const x=L.researchAudit(d,{mode:"primary",policy:"authored"});
@@ -23,4 +23,14 @@ assert.throws(()=>M.validate({type:"boss"}));assert.throws(()=>M.validate({type:
 const move=L.researchAudit(d,{movement:{type:"all",acceleration:180,turnRate:360,separationGap:35,recoveryTicks:12}});
 assert.ok(move.experimentalOnly);assert.equal(move.variantDraft,undefined);assert.ok(move.variant.frames.length>1);assert.ok(Object.values(move.variant.movementMetrics.byType).some(v=>v.steeringTicks>0));assert.equal(move.baseline.scheduled,move.variant.scheduled);
 const again=L.researchAudit(d,{movement:move.movement});assert.deepEqual(move.variant.movementMetrics,again.variant.movementMetrics);assert.equal(move.variant.result,again.variant.result);assert.equal(move.variant.hp,again.variant.hp);
+const F=require("./research-formation.cjs");
+assert.throws(()=>F.validate({type:"boss"}));assert.throws(()=>F.validate({members:2,maxAttackers:3}));assert.throws(()=>F.instrument("bad"));
+const f=L.researchAudit(d,{formation:{type:"walker",members:3,maxGroups:1,layout:"line",swayAmplitude:0,entrySpeed:200,cycles:1}});
+assert.ok(f.experimentalOnly);assert.ok(f.variant.frames.length>1);assert.ok(f.variant.formationMetrics.selected>0);assert.equal(f.variant.scheduled,f.baseline.scheduled);
+const f2=L.researchAudit(d,{formation:f.formation});assert.deepEqual(f.variant.formationMetrics,f2.variant.formationMetrics);
+const prep=L.playtestPrepare(d),FC=F.engine(),fixture={...prep.definition,duration:20,bossEncounter:false,survival:true,spawns:[[1,"walker",175,-16],[8,"walker",239,-16]],obstacles:[],turrets:[]};
+const config={members:2,maxGroups:1,layout:"line",centerY:95,gapX:64,swayAmplitude:0,entryCurve:"straight",entrySpeed:240,holdTicks:6,attackIntervalTicks:8,maxAttackers:1,warningTicks:15,diveCurve:"straight",diveTarget:"fixed",maxDiveY:220,diveSpeed:300,returnSpeed:280,holdSpeed:240,rejoinTicks:6,cycles:1,attackMode:"aimed",legTimeoutTicks:300};
+const q=F.prepare(fixture,config),g=FC.verificationStart(prep.state,d.id,q.definition),hooks=F.hooks(q);g.trace=[];hooks.start(g);for(const w of g.hands)w.fire=999;g.pet.mode="rest";g.pet.rest=999;g.hp=g.maxHp=10000;
+for(let i=0;i<600&&!g.result;i++){hooks.before(g);FC.step(g,FC.TICK);hooks.after(g);assert.ok(g.enemies.every(e=>!FC.blocked(g,e.x,e.y,12)));}
+assert.equal(g.labFormationMetrics.completedCycles,2);assert.equal(g.labFormationMetrics.transitions.released,2);assert.equal(g.labFormationMetrics.timeouts,0);assert.equal(g.labFormationMetrics.bullets,2);assert.ok(g.trace.some(e=>e.event==="warning"));assert.ok(g.trace.some(e=>e.event==="launch"));assert.equal(g.escaped,0);
 console.log("V3 research smoke passed (real engine, not stage certification)");
