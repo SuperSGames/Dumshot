@@ -46,16 +46,16 @@ function representativeStatus(){const rows=repStatus.stages,finished=rows.filter
 function startRepresentative(){
  if(repWorker||repResult)return representativeStatus();
  repStatus={state:"running",startedAt:new Date().toISOString(),endedAt:null,error:null,stages:representative.recipes.map(x=>({key:x.key,name:x.name,state:"pending",attempt:0,budget:x.key==="boss"?1:36,flags:[],best:null,winCount:0,last:null}))};
- const source='const {parentPort,workerData}=require("node:worker_threads");try{const R=require(workerData);const result=R.build(event=>parentPort.postMessage({event}));parentPort.postMessage({result});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}';
- let worker;try{worker=new Worker(source,{eval:true,workerData:require.resolve("./representative-stages.cjs")});}catch(e){repStatus.state="error";repStatus.error=e.message;repStatus.endedAt=new Date().toISOString();return representativeStatus();}
+ const source='const {parentPort,workerData}=require("node:worker_threads");(async()=>{try{const R=require(workerData);const result=await R.buildParallel(event=>parentPort.postMessage({event}));parentPort.postMessage({result});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}})();';
+ let worker;try{worker=new Worker(source,{eval:true,workerData:require.resolve("./representative-parallel.cjs")});}catch(e){repStatus.state="error";repStatus.error=e.message;repStatus.endedAt=new Date().toISOString();return representativeStatus();}
  repWorker=worker;
  const fail=error=>{if(repWorker!==worker)return;repWorker=null;repStatus.state="error";repStatus.error=String(error);repStatus.endedAt=new Date().toISOString();};
  worker.on("message",m=>{if(repWorker!==worker)return;if(m.error){fail(m.error);return;}
-  if(m.result){repResult=m.result;for(const row of repStatus.stages){const stage=repResult.stages.find(x=>x.key===row.key);Object.assign(row,{state:"done",flags:stage.flags,best:stage.best.result,winCount:stage.winCount,attempt:stage.search.attempted});}repStatus.state="done";repStatus.endedAt=new Date().toISOString();repWorker=null;return;}
+  if(m.result){repResult=m.result;for(const row of repStatus.stages){const stage=repResult.stages.find(x=>x.key===row.key);Object.assign(row,{state:"done",flags:stage.flags,best:stage.best.result,winCount:stage.winCount,attempt:row.reused?0:stage.search.attempted});}repStatus.state="done";repStatus.endedAt=new Date().toISOString();repWorker=null;return;}
   const e=m.event;if(!e)return;if(e.type==="diversity"){repStatus.state="diversity";return;}
-  const row=repStatus.stages.find(x=>x.key===e.key);if(!row)return;if(e.type==="stage-start")row.state="running";
+  const row=repStatus.stages.find(x=>x.key===e.key);if(!row)return;if(e.type==="stage-start"){row.state="running";row.attempt=0;row.budget=e.budget;if(e.repair)repStatus.state="running";}
   if(e.type==="attempt"){row.attempt=e.attempt;row.last={action:e.record.action,reason:e.record.reason,qualityReasons:e.record.qualityReasons??[],error:e.record.error??null,best:e.record.best,winCount:e.record.winCount};}
-  if(e.type==="stage-done")Object.assign(row,{state:"done",attempt:e.attempt,flags:e.flags,best:e.best,winCount:e.winCount});
+  if(e.type==="stage-done")Object.assign(row,{state:"done",attempt:e.attempt,flags:e.flags,best:e.best,winCount:e.winCount,reused:!!e.reused});
  });
  worker.on("error",e=>fail(e.message));worker.on("exit",code=>{if(repWorker===worker)fail("worker exited before result: "+code);});
  return representativeStatus();
