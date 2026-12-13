@@ -24,6 +24,7 @@ function regionCommand(p){const f=batchFile(p);let b=fs.existsSync(f)?JSON.parse
  if(p.action==="status")return R.summary(b);
  if(p.action==="step"){const r=R.step(b);checkpoint(f,b);return r;}
  if(p.action==="extend"){const r=R.extend(b,Number(p.more??100));checkpoint(f,b);return r;}
+ if(p.action==="recycle"){const r=R.recycle(b);checkpoint(f,b);return r;}
  if(p.action==="export")return R.exportBundle(b);
  throw Error("invalid batch action");
 }
