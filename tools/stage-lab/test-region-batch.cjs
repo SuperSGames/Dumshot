@@ -17,3 +17,18 @@ const api=(endpoint,p)=>{if(p.action==="start"){region=p.region;phase="BUILD";}i
 const result=run(["--from","1","--to","2"],api,{log:()=>{},save:(name,b)=>saved.push(b.region)});
 assert.equal(result.status,"COMPLETE");assert.deepEqual(saved,[1,2]);assert.equal(steps,2);
 console.log("region batch orchestration and sequential producer regression passed");
+
+// A held stage kept the parallel coordinator in RECHECK after the queue drained.
+const drained=runner.init({attempts:5});
+drained.phase="RECHECK";
+drained.recheckPending=[];
+drained.steps=2; // Next step would normally schedule adaptive review.
+const held=drained.stages[0], ready=drained.stages[1];
+held.labRepairGate={hold:{reason:"LAB_REPAIR_REQUIRED"}};
+assert.deepEqual(runner.parallelTargets(drained,3),[]);
+runner.step(drained);
+assert.equal(drained.phase,"BUILD");
+assert.ok(!Object.hasOwn(drained,"recheckPending"));
+assert.deepEqual(runner.parallelTargets(drained,3),[held.id,ready.id]);
+assert.ok(held.labRepairGate.hold);
+console.log("Drained recheck queue resumes normal work alongside held stages");

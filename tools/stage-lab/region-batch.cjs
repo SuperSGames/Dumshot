@@ -65,7 +65,7 @@ function factory(L){
   if(!b||b.schema!==3)throw Error("old batch requires rebuild for regional curve");upgradeAudit(b);if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
   // A held stage is not allowed to generate ordinary candidates. It gets a measured
   // adaptive policy experiment instead, even while other stages are being rechecked.
-  if(b.phase==="RECHECK"||b.phase==="BUILD"){
+  if(phaseForAdaptive(b)){
    const id=options.targetId??(b.steps%3===0?adaptive.targets(b)[0]:null),s=id&&b.stages.find(q=>q.id===id);
    if(s&&gate.blocked(s)){
     const r=adaptive.review(L,b,s,repairSettings);
@@ -146,7 +146,11 @@ function factory(L){
   b.phase="BUILD";b.blocker=null;b.budget=100;return summary(b);
  }
  function exportBundle(b){if(b.phase!=="COMPLETE"||!b.curve?.passed||b.curve.cohort!==b.cohort||b.stages.some(s=>!s.strict?.passed||s.strict.fingerprint!==s.local?.fingerprint||s.strict.cohort!==b.cohort||!s.growth?.passed||s.growth.cohort!==b.cohort))throw Error("region not certified");return {schema:3,blueprint:b.blueprint,region:b.region,mapSeed:b.mapSeed,cohort:b.cohort,curve:b.curve,stages:b.stages.map(s=>({displayId:s.displayId,draft:s.draft,local:s.local,growth:s.growth,strict:s.strict}))};}
- function phaseForAdaptive(b){return b.phase==="RECHECK"||b.phase==="BUILD";}
+ // With no rechecks left the coordinator needs an empty worker queue
+ // to call step() and transition to BUILD, even when review holds remain.
+ function phaseForAdaptive(b){
+  return b.phase==="BUILD"||(b.phase==="RECHECK"&&b.recheckPending?.length>0);
+ }
  function parallelTargets(b,limit){
   let ids=[];
   if(b.phase==="RECHECK")ids=b.recheckPending??[];
