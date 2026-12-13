@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "44ca2fd220373b5ff2900c90cd3c378cea569bc3",
   "phase": "diversity",
-  "updatedAt": "2026-12-13T13:09:52.838Z",
+  "updatedAt": "2026-12-13T13:10:02.843Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -136,7 +136,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 60.3,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "blast",
@@ -157,7 +160,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 57.38,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
