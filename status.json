@@ -1,175 +1,63 @@
 {
   "schema": 1,
-  "runId": "49115371337",
-  "runNumber": 91,
+  "runId": "49117555631",
+  "runNumber": 92,
   "runAttempt": 1,
-  "commit": "0119b592dab5ef392257586a4be446ee8daa5e64",
-  "phase": "done",
-  "updatedAt": "2026-12-13T13:30:17.227Z",
-  "sampleQualityReady": true,
-  "browserComplete": true,
+  "commit": "b2bcb24b68a93b5f18003fff8f2b827b82d5bfc9",
+  "phase": "analysis",
+  "updatedAt": "2026-12-13T13:49:17.594Z",
+  "sampleQualityReady": null,
+  "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
-      "attempt": 3,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 3,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
-        "action": "terminal-aimed-pressure",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.2926,
-          "after": 0,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": true,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.2926,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "terminal-aimed-pressure"
-        },
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 90.26450000000001,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "turret-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 65.44250000000001,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 3,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 61.38250000000002,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 3,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 124.56048399999997,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "done",
-      "attempt": 1,
+      "state": "pending",
+      "attempt": 0,
       "budget": 16,
-      "winCount": 1,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 52.81250000000001,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     }
   ]
 }
