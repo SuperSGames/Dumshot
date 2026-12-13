@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>덤샷 · 지역 제작 현황</title>
+<style>
+*{box-sizing:border-box}body{background:#0c151a;color:#e6f4f5;font:15px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:28px 16px}header,.cards{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between}h1,h2{margin:10px 0}h2{font-size:18px;margin-top:24px}
+small,p{color:#a6bdc6}b{color:#74e7bc}article,.scroll{background:#15242c;border:1px solid #29414b;border-radius:12px}
+article{padding:14px;flex:1;min-width:138px}strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+td,th{padding:10px;border-bottom:1px solid #28404b}th{color:#aac6d2}td:first-child{font-weight:bold}
+.warn{color:#ffd08c}a{color:#8ad5ff}
+</style>
+<main>
+<header><h1>덤샷 · 지역 제작</h1><b id="state">기록 확인 중</b></header>
+<p id="meta"></p><div id="counts" class="cards"></div>
+<h2>작업자</h2><div id="jobs" class="cards"></div>
+<p id="clock"></p><p id="issue" class="warn"></p>
+<h2>스테이지별 검증</h2>
+<small>검사 횟수와 시간은 현재 프로세스의 작업 완료 기록입니다. 기초 통과 수에서 재검사 대기 판은 제외합니다.</small>
+<div class="scroll"><table><thead><tr><th>스테이지</th><th>단계</th><th>검사</th><th>최근 시간</th><th>최근 실패</th><th>수정 전략</th><th>정책 실험</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const time=n=>new Date(n).toLocaleString("ko-KR");
+const duration=n=>n==null?"—":(n/1000).toFixed(1)+"초";
+function item(tag,value){const node=document.createElement(tag);node.textContent=value;return node}
+function card(label,value){const c=item("article",label);c.append(item("strong",value));return c}
+function show(q){
+ const age=Date.now()-Date.parse(q.updatedAt),stale=age>45000&&q.jobs.length>0;
+ el("state").textContent=stale?"갱신 지연 · 실행 확인 필요":q.jobs.length?"검증 중":q.phase==="COMPLETE"?"지역 검증 완료":"진행 중인 검사 없음";
+ el("meta").textContent=[q.region+"지역","시드 "+q.mapSeed,q.phase,"코호트 "+q.cohort,"엔진 "+q.engine,q.auditRevision,q.policy,q.commit?.slice(0,8)].join(" · ");
+ el("counts").replaceChildren(...[["전체",q.counts.total],["기초",q.counts.local],["성장",q.counts.growth],["정밀",q.counts.strict],["누적 단계",q.steps],["작업/분",q.rate.toFixed(2)]].map(x=>card(...x)));
+ const jobs=Array.from({length:q.workers},(_,i)=>{
+  const job=q.jobs.find(j=>j.worker===i);
+  return card("작업자 "+(i+1)+(job?" · "+job.task:""),job?job.stage+" · "+duration(Date.parse(q.updatedAt)-job.started):"대기");
+ });
+ el("jobs").replaceChildren(...jobs);
+ el("clock").textContent="체크포인트 "+time(q.checkpointAt)+" · 상태 갱신 "+time(q.updatedAt)+" · 경과 "+duration(Date.parse(q.updatedAt)-q.startedAt);
+ el("issue").textContent=q.errors.map(e=>e.error).join(" ")||q.blocker?.reason||"";
+ el("rows").replaceChildren(...q.stages.map(s=>{
+  const row=document.createElement("tr"),a=s.labAdaptive;
+  const phase=s.pending?"재검사":s.strict?"정밀 통과":s.growth?"성장 통과":s.local?"기초 통과":s.labRepairGate?.hold?"원인 분석":"제작";
+  const last=a?.last;
+  row.append(...[s.id,phase,s.timing?.checks??0,duration(s.timing?.lastMs),last?.error||(last?.flags??s.flags??[]).join(", ")||"—",last?.kind??s.learning?.selected??s.repair??"—",a?.revision??0].map(v=>item("td",v)));
+  if(!s.local)row.children[1].className="warn";return row;
+ }));
+}
+const seed=new URLSearchParams(location.search).get("seed")||"42";
+async function refresh(){
+ try{
+  if(!/^\d+$/.test(seed))throw Error("시드 오류");
+  const r=await fetch("/.cache/codex-lab/"+seed+".json",{cache:"no-store"});
+  if(!r.ok)throw Error("시드 "+seed+"의 로컬 기록 없음");
+  show(await r.json());
+ }catch(e){el("state").textContent=e.message}
+ setTimeout(refresh,5000);
+}
+refresh();
+</script></html>

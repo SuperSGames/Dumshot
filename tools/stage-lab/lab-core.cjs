@@ -476,7 +476,12 @@ function idleSample(d,definition,state,seed,mode,diagnose=false){
  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false,witness=null;
  const sources={},projectiles=new Map(),actors=new Map();let cursor=0,damage=0,edgeSamples=0,peakCrowd=0;
  if(diagnose)g.trace=[];
- const actor=(id,meta)=>sources[id]??=( {...meta,id,visible:0,launched:0,hits:0,wall:0,warnings:0,damage:0} );
+ const actor=(id,meta)=>{
+  const source=sources[id]??={...meta,id,visible:0,launched:0,hits:0,wall:0,warnings:0,damage:0};
+  // A warning may precede the first 30-tick actor sample.
+  if(source.kind==="unknown"&&meta.kind!=="unknown")Object.assign(source,meta);
+  return source;
+ };
  while(!g.result&&g.tick<limit){
   g.targetX=mode==="real-no-input"?g.x:207;g.targetY=mode==="real-no-input"?g.y:460;
   const hp=g.hp;
@@ -564,7 +569,9 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
   if(pattern){const q=copy(d),w=q.waves.find(w=>w.screenPattern);w.aimMode="track";w.cooldown=clamp((w.cooldown??3)*.78,1.5,8);w.damageFactor=clamp((w.damageFactor??.55)*1.15,.1,1.25);q.revision=(q.revision??1)+1;add("vary-large-enemy-attack",q);}
  }
  const start=causal.score(before,family),rows=[],improved=[];
- const candidates=causal.choose(proposals,sharedStats,family,context,turn,5);
+ // Reserve a trial for a physically unreachable attack before tuning damage.
+ const reach=proposals.find(q=>q.kind==="reachable-fan");
+ const candidates=reach?[reach,...causal.choose(proposals.filter(q=>q!==reach),sharedStats,family,context,turn,4)]:causal.choose(proposals,sharedStats,family,context,turn,5);
  for(const q of candidates){
   const result=idleSample(q.draft,q.def,state,seed,mode,true),value=causal.score(result,family);
   const row={kind:q.kind,key:q.key,score:value,gain:value-start,result:result.result,hp:result.hp,seconds:result.seconds};rows.push(row);

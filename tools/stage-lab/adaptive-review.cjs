@@ -2,6 +2,12 @@
 // Adaptive review lane: one measured experiment per dispatch; no blind reset of the 15-failure gate.
 const {createHash}=require("node:crypto");
 const copy=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const {LIMIT}=require("./lab-repair-gate.cjs");
+const POLICY="causal-review-2";
+function available(s,b){
+ const p=s.labAdaptive;
+ return !p?.escalation||p.audit!==b.auditRevision||p.policy!==POLICY||p.token!==s.labRepairGate?.hold?.token;
+}
 function score(r){
  if(r?.passed)return 10000;
  const flags=r?.flags??[],idle=[r?.basic?.primary,r?.basic?.minimum].filter(x=>x&&x.passed===false);
@@ -23,6 +29,8 @@ function proposal(L,s,base,kind,n,report,repairSettings){
 }
 function review(L,b,s,repairSettings){
  const h=s.labRepairGate.hold,p=s.labAdaptive?.token===h.token&&s.labAdaptive.audit===b.auditRevision?s.labAdaptive:createPolicy(s);p.audit=b.auditRevision;s.labAdaptive=p;
+ if(!available(s,b))return {passed:false,error:p.escalation};
+ if(p.policy!==POLICY){delete p.escalation;p.policy=POLICY;}
  const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft),original=h.candidate??s.seedCandidate??s.repairCandidate?.draft;
  const n=p.revision++;let kind="replay-original",d=null,r=null,key=null,err=null,preverified=null;
  try{
@@ -33,6 +41,12 @@ function review(L,b,s,repairSettings){
   if(n===0){d=base;}else{
    // Diagnose the current failure, not the historical hold label. For idle failures
    // replay the exact failed seed/input and compare real damage sources.
+   // Probe a route once per distinct layout after idle and placement checks.
+   if(f==="dodge"&&L.repairLocalRoute&&!p.routes?.includes(fingerprint(L,base))){
+    (p.routes??=[]).push(fingerprint(L,base));
+    const route=L.repairLocalRoute(base,others);
+    if(route.repaired){d=route.draft;kind="verified-route";preverified=route.report;}
+   }
    if(f==="pressure"&&typeof L.measuredRepair==="function"&&n%3!==0){
     const baseline=L.screenCandidate(base,others);
     const result=L.measuredRepair(base,baseline,others,p.measured??[],n,{},p.measuredTried??[]);
@@ -41,10 +55,15 @@ function review(L,b,s,repairSettings){
    }
    const rank=k=>{const t=p.stats[k]??{count:0,reward:0};return t.reward/(t.count+1)+2/Math.sqrt(1+t.count);};
    const order=choices.slice().sort((x,y)=>rank(y)-rank(x));
-   if(n%4===0)order.unshift("rebuild-policy");
-   if(!d)for(const k of [...new Set(order)]){for(let i=0;i<3;i++){try{const q=proposal(L,s,base,k,n+i,previous,repairSettings);if(!q)continue;const fp=fingerprint(L,q);if(p.seen.includes(fp))continue;d=q;key=fp;kind=k;break;}catch(e){const stat=p.stats[k]??={count:0,reward:0};stat.count++;stat.reward-=1;}}if(d)break;}
+   if(n%4===0&&!p.stats["rebuild-policy"])order.unshift("rebuild-policy");
+   if(!d)for(const k of [...new Set(order)]){
+    if((p.stats[k]?.count??0)>=LIMIT)continue;
+    for(let i=0;i<3&&(p.stats[k]?.count??0)<LIMIT;i++){try{const q=proposal(L,s,base,k,n+i,previous,repairSettings);if(!q)continue;const fp=fingerprint(L,q);if(p.seen.includes(fp))continue;d=q;key=fp;kind=k;break;}catch(e){const stat=p.stats[k]??={count:0,reward:0};stat.count++;stat.reward-=1;}}if(d)break;}
   }
-  if(!d)throw Error("No novel valid proposal; next policy revision explores a new seed");
+  if(!d){
+   p.escalation="No novel proposal within repair limit: "+previous.flags.join(",");
+   throw Error(p.escalation);
+  }
   key=key??fingerprint(L,d);if(p.seen.includes(key))throw Error("Duplicate experiment");
   p.seen.push(key); // exact definition identity, retained across checkpoints
   const full=preverified??L.screenCandidate(d,others);r=compact(full);
@@ -57,7 +76,7 @@ function review(L,b,s,repairSettings){
   return {passed:r.passed,draft:d,report:r,basic:full.basic??null,kind,revision:p.revision};
  }catch(e){err=String(e.message||e);p.last={kind,revision:p.revision,error:err,at:new Date().toISOString()};p.history.push(p.last);if(p.history.length>60)p.history.shift();return {passed:false,error:err,kind,revision:p.revision};}
 }
-function targets(b){return b.stages.filter(s=>s.labRepairGate?.hold&&!s.local?.passed).sort((a,z)=>(a.labAdaptive?.revision??0)-(z.labAdaptive?.revision??0)).map(s=>s.id);}
+function targets(b){return b.stages.filter(s=>s.labRepairGate?.hold&&!s.local?.passed&&available(s,b)).sort((a,z)=>(a.labAdaptive?.revision??0)-(z.labAdaptive?.revision??0)).map(s=>s.id);}
 function mix(normal,reviews,limit){const ids=[];let i=0,j=0;while(ids.length<limit&&(i<normal.length||j<reviews.length)){if(j<reviews.length)ids.push(reviews[j++]);for(let k=0;k<2&&i<normal.length&&ids.length<limit;k++)ids.push(normal[i++]);}return ids;}
 if(require.main===module){
  const assert=require("node:assert/strict"),s={id:"1",settings:{seed:1},lastFlags:["IDLE_CLEAR"],labRepairGate:{hold:{token:"t",flags:["IDLE_CLEAR"],candidate:{id:"1",v:0,turrets:[]}}}},b={stages:[s]};
@@ -67,6 +86,14 @@ if(require.main===module){
  const t={id:"2",settings:{seed:2},lastFlags:["MONSTER_STUCK"],labRepairGate:{hold:{token:"t2",flags:["MONSTER_STUCK"],candidate:{id:"2",v:0,turrets:[]}}}},b2={stages:[t]};
  let measured=0;const P={...L,screenCandidate:d=>({passed:d.v===3,flags:d.v===3?[]:["IDLE_SURVIVED"],baseline:{fingerprint:"z"},basic:{primary:{passed:d.v===3,hp:d.v===3?0:15,seed:42,mode:"real-no-input"}}}),measuredRepair:(d,r)=>{measured++;const draft={...d,v:3};return {improved:true,draft,report:P.screenCandidate(draft),learning:{selected:"actual-hit-pressure",tried:["a"],scenario:"seed42"}};}};
  assert.equal(review(P,b2,t,repairSettings).passed,false);assert.equal(t.labAdaptive.best.report.flags[0],"IDLE_SURVIVED");assert.equal(review(P,b2,t,repairSettings).passed,true);assert.equal(measured,1);assert.equal(t.labAdaptive.last.kind,"measured-actual-hit-pressure");assert.equal(t.labRepairGate.hold.token,"t2");
+ const exhausted={id:"e",settings:{seed:1},labRepairGate:{hold:{token:"e",candidate:{v:0},flags:["IDLE_CLEAR"]}}},batch={stages:[]};
+ batch.stages.push(exhausted);
+ const failing={...L,screenCandidate:()=>({passed:false,flags:["IDLE_CLEAR"]}),repairCombatCandidate:()=>null};
+ for(let i=0;i<LIMIT+3;i++)review(failing,batch,exhausted,repairSettings);
+ assert.equal(exhausted.labAdaptive.stats["rebuild-policy"].count,LIMIT);
+ assert.deepEqual(targets(batch),[]);
+ assert.ok(exhausted.labRepairGate.hold);
+ batch.auditRevision="new-engine";assert.deepEqual(targets(batch),["e"]);
  console.log("Adaptive review regression passed");
 }
 module.exports={review,targets,mix,family};

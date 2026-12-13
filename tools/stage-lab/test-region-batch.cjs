@@ -32,3 +32,11 @@ assert.ok(!Object.hasOwn(drained,"recheckPending"));
 assert.deepEqual(runner.parallelTargets(drained,3),[held.id,ready.id]);
 assert.ok(held.labRepairGate.hold);
 console.log("Drained recheck queue resumes normal work alongside held stages");
+const message={baseStage:runner.targetStamp(ready,"BUILD"),baseCohort:drained.cohort,
+ basePhase:"BUILD",id:ready.id,batch:{auditRevision:drained.auditRevision,
+ productionRevision:drained.productionRevision,stages:[structuredClone(ready)]}};
+assert.equal(runner.mergeCompleted(drained,{...message,batch:{...message.batch,auditRevision:"obsolete"}}).accepted,false);
+assert.equal(runner.mergeCompleted(drained,message).accepted,true);
+drained.stages[1].attempts++;
+assert.equal(runner.mergeCompleted(drained,message).accepted,false);
+console.log("Single-stage result accepted once and stale revisions rejected");

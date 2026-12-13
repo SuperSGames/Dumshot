@@ -27,6 +27,7 @@ if [[ ! -d $base/source ]]; then
   git archive "$rev" tools data index.html | tar -x -C "$tmp"
   mv "$tmp" "$base/source"
 fi
+export LAB_COMMIT="$rev" LAB_LIVE_PATH="$PWD/.cache/codex-lab/$seed.json"
 cd "$base/source"
 echo "Lab output: $PWD/tools/stage-lab/region-batches"
 node tools/stage-lab/produce.cjs --from 1 --to 1 --seed "$seed" --workers 3 --maxSteps "$steps"
