@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:06:45.864Z",
+  "updatedAt": "2026-12-14T13:06:55.867Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -114,48 +114,49 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 19,
+      "attempt": 21,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
+        "reason": "직전 실패 원인 직접 수정: SIGNATURE / 폭발 유효 처치 부족 / 폭발 반경·피해 강화",
+        "action": "scale:blast",
         "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY",
-          "WEAK_SIGNATURE"
+          "FRAGILE_CLEAR",
+          "TOO_EASY"
         ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-walker",
+        "cause": "MEASURED_large-projectile",
+        "source": "large-projectile",
         "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.97,
-          "after": 1.97,
-          "newFailures": [],
+          "cause": "SIGNATURE",
+          "before": 1,
+          "after": 0,
+          "newFailures": [
+            "FRAGILE_CLEAR"
+          ],
           "sourceDamage": null,
           "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
               "before": 0,
-              "after": 0
+              "after": 0.22039999999999998
             },
             {
               "gate": "IDLE",
-              "before": 1.97,
-              "after": 1.97
+              "before": 0,
+              "after": 0
             },
             {
               "gate": "TOO_EASY",
               "before": 0.13,
-              "after": 0.014249999999999985
+              "after": 0.13
             },
             {
               "gate": "WEAK_SIGNATURE",
               "before": 1,
-              "after": 1
+              "after": 0
             },
             {
               "gate": "SIMILAR",
@@ -163,9 +164,15 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "large-motion"
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0.22039999999999998
+            }
+          ],
+          "tradeoff": true,
+          "action": "scale:blast"
         },
         "error": null
       }
