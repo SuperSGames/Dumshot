@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "diversity",
-  "updatedAt": "2026-12-14T13:19:41.688Z",
+  "updatedAt": "2026-12-14T13:19:51.689Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 4,
+      "attempt": 5,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -24,7 +24,7 @@
         "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
         "action": "terminal-aimed-pressure",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
+          "NO_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
@@ -35,12 +35,12 @@
           "after": 2,
           "newFailures": [],
           "sourceDamage": null,
-          "improved": true,
+          "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 2.024390243902439,
-              "after": 1
+              "before": 1,
+              "after": 2.016260162601626
             },
             {
               "gate": "IDLE",
@@ -49,8 +49,8 @@
             },
             {
               "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0
+              "before": 0,
+              "after": 0.15000000000000002
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -63,8 +63,14 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 1,
+              "after": 2.016260162601626
+            }
+          ],
+          "tradeoff": true,
           "action": "terminal-aimed-pressure"
         },
         "error": null
@@ -76,7 +82,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 2,
+      "attempt": 4,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -84,10 +90,11 @@
       ],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
+        "action": "terminal-aimed-pressure",
         "qualityReasons": [
-          "IDLE_TIMEOUT"
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
@@ -111,8 +118,8 @@
             },
             {
               "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0
+              "before": 0.09959999999999991,
+              "after": 0.09959999999999991
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -127,7 +134,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "rebuild-terminal-pattern"
+          "action": "terminal-aimed-pressure"
         },
         "error": null
       },
