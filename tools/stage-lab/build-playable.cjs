@@ -30,6 +30,12 @@ let html=fs.readFileSync(path.join(root,"index.html"),"utf8")
  .replace('let s=read(),screen','let s=C.blank(),screen')
  .replace('resize();go(s.shop?(s.shop.resultPending?"result":"shop"):"home");','resize();fiveMenu();')
  .replace('"dumshot-v010"','"dumshot-offline-practice"');
+if(process.argv.includes("--web")){
+ html=html.replace('padding:100px 28px','padding:80px 28px')
+  .replace('<section style="background:#201b16ed','<a href="./" style="position:absolute;top:22px;left:28px;background:#201b16;color:#ffe8ab;border-radius:14px;font-size:21px;text-decoration:none;padding:9px 18px">‹ 메인</a><section style="background:#201b16ed');
+ fs.writeFileSync(process.argv[2],html,{flag:"wx"});
+ process.exit(0);
+}
 const files={};
 for(const [file] of html.matchAll(/assets\/[\w./-]+\.(?:png|webp|ttf|json)/g)){
  if(files[file])continue;
