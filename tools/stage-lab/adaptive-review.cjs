@@ -15,6 +15,20 @@ function score(r){
  return -flags.length*100-(flags.some(f=>/STUCK|OVERLAP/.test(f))?300:flags.some(f=>/IDLE_CLEAR|IDLE_SURVIVED/.test(f))?200:0)+pressure;
 }
 function family(flags){if(flags.some(f=>/STUCK|OVERLAP/.test(f)))return "movement";if(flags.some(f=>/IDLE|SIMPLE_ROUTE/.test(f)))return "pressure";if(flags.some(f=>/INPUT|HP_MARGIN|ANSWER|ALL_KILLS|PRECISION|RHYTHM/.test(f)))return "dodge";return "design";}
+// Turn a gate label plus measured witness into an actionable cause.  The old
+// review record only kept flags, which made later rounds choose from a broad
+// family and repeat unrelated repairs.  Keep this small, deterministic
+// diagnosis in the checkpoint so the next round can explain and reuse it.
+function diagnosis(report, flags){
+ const evidence=report?.evidence??{}, w=report?.witness??{};
+ const source=Object.entries(evidence.damageByCause??{}).sort((a,b)=>(b[1]?.amount??0)-(a[1]?.amount??0))[0];
+ let cause=source?.[0]??null;
+ if(!cause&&w.nearEnemies?.length)cause="crowd-pressure";
+ if(!cause&&w.stuck)cause="navigation-stall";
+ if(!cause&&flags.some(f=>/IDLE_TIMEOUT|IDLE_SURVIVED/.test(f)))cause="idle-survivor";
+ if(!cause&&flags.some(f=>/SIMPLE_ROUTE|INPUT/.test(f)))cause="input-window";
+ return {family:family(flags),cause:cause??"unattributed",flags:[...flags],sourceDamage:source?{kind:source[0],amount:source[1]?.amount??0,count:source[1]?.count??0}:null,witness:w?{tick:w.tick,x:w.x,y:w.y,stuck:w.stuck,nearby:w.nearby,nearEnemies:w.nearEnemies?.length??0}:null};
+}
 function createPolicy(s){const hold=s.labRepairGate.hold;return {token:hold.token,revision:0,baseline:null,best:null,history:[],seen:[],stats:{},last:null};}
 function fingerprint(L,d){const b=L.compile(d);if(b.unsupported?.length)throw Error(b.unsupported.join(","));return createHash("sha256").update(JSON.stringify([b.definition,d.route,d.loadout,d.progression])).digest("hex");}
 function compactIdle(x){return x?{passed:x.passed,seed:x.seed,mode:x.mode,result:x.result,hp:x.hp,seconds:x.seconds,reason:x.reason,witness:x.witness,stuck:x.stuck,overlap:x.overlap,escaped:x.escaped}:null;}
@@ -76,9 +90,10 @@ function review(L,b,s,repairSettings){
   const full=preverified??L.screenCandidate(d,others);r=compact(full);
   if(n===0)p.baseline=r;
   const reward=(score(r)-score(previous))/100;
+  const observed=diagnosis(r, r.flags??[]);
   const stat=p.stats[kind]??={count:0,reward:0};stat.count++;stat.reward+=clamp(reward,-10,10);
   if(!p.best||score(r)>score(p.best.report))p.best={draft:copy(d),report:r};
-  p.last={kind,revision:p.revision,flags:r.flags,passed:r.passed,reward,at:new Date().toISOString()};
+  p.last={kind,revision:p.revision,flags:r.flags,diagnosis:observed,passed:r.passed,reward,at:new Date().toISOString()};
   p.history.push(p.last);if(p.history.length>60)p.history.shift();
   return {passed:r.passed,draft:d,report:r,basic:full.basic??null,kind,revision:p.revision};
  }catch(e){err=String(e.message||e);p.last={kind,revision:p.revision,error:err,at:new Date().toISOString()};p.history.push(p.last);if(p.history.length>60)p.history.shift();return {passed:false,error:err,kind,revision:p.revision};}
@@ -112,4 +127,4 @@ if(require.main===module){
  assert.ok(pending.labRepairGate.hold);
  console.log("Adaptive review regression passed");
 }
-module.exports={review,targets,mix,family,fingerprint,POLICY};
+module.exports={review,targets,mix,family,diagnosis,fingerprint,POLICY};
