@@ -17,8 +17,18 @@
       "engine": "5.32",
       "passed": false,
       "flags": [
-        "PENDING"
-      ]
+        "MONSTER_STUCK"
+      ],
+      "stuck": {
+        "uid": "enemy-64-1126-37",
+        "type": "walker",
+        "tick": 1455,
+        "x": 46.05608627094718,
+        "y": 171.57291987266836,
+        "reason": "CHASE_STUCK"
+      },
+      "fingerprint": "53d8ed38",
+      "ms": 16006
     },
     {
       "stage": "1-4",
@@ -45,18 +55,28 @@
       "engine": "5.32",
       "passed": false,
       "flags": [
-        "INPUT_SENSITIVE"
+        "MONSTER_STUCK"
       ],
+      "stuck": {
+        "uid": "enemy-16-376-12",
+        "type": "walker",
+        "tick": 585,
+        "x": 46.20100834043803,
+        "y": 5.509622941901094,
+        "reason": "CHASE_STUCK"
+      },
       "fingerprint": "3fb9c97d",
-      "ms": 12100
+      "ms": 1767
     },
     {
       "stage": "1-10",
       "engine": "5.32",
       "passed": false,
       "flags": [
-        "PENDING"
-      ]
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "fingerprint": "d6cf9296",
+      "ms": 10223
     },
     {
       "stage": "1-6",
@@ -89,8 +109,11 @@
       "engine": "5.32",
       "passed": false,
       "flags": [
-        "PENDING"
-      ]
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "fingerprint": "6ec28086",
+      "ms": 10054
     }
   ]
 }

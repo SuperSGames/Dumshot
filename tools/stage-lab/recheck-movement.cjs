@@ -1,14 +1,27 @@
 "use strict";
 const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore();
 const rows=require("./reports/fresh-50-v7-drafts.json");
+// Exercise a low, off-centre hold before the expensive route matrix.
+function holdGate(draft){
+ const {id,state,definition}=L.playtestPrepare(draft);
+ const g=C.verificationStart({...structuredClone(state),seed:1},id,structuredClone(definition));
+ const monitor=L.stuckMonitor();
+ while(!g.result&&g.tick<(draft.duration+45)*60){
+  g.targetX=80;g.targetY=600;
+  C.step(g,C.TICK);
+  const stuck=monitor(g);
+  if(stuck)return {passed:false,flags:["MONSTER_STUCK"],stuck};
+ }
+ return null;
+}
 for(const [i,{stage,draft}] of rows.entries()){
- if(i%4!==Number(process.argv[2]))continue;
+ if(i%4!==Number(process.argv[2])&&stage!==process.argv[2])continue;
  const start=Date.now();
- const r=L.screenCandidate(draft,rows.filter(s=>s.stage!==stage).map(s=>s.draft));
- console.log(JSON.stringify({stage,engine:C.version,passed:r.passed,flags:r.flags,fingerprint:C.fingerprint(L.compile(draft).definition),ms:Date.now()-start}));
+ const r=holdGate(draft)??L.screenCandidate(draft,rows.filter(s=>s.stage!==stage).map(s=>s.draft));
+ console.log(JSON.stringify({stage,engine:C.version,passed:r.passed,flags:r.flags,stuck:r.stuck,fingerprint:C.fingerprint(L.compile(draft).definition),ms:Date.now()-start}));
 }
 
-// Only try new routes for failed layouts. Keep the other nine in the diversity check.
+// Try measured remedies, then route repair. Retain the other nine in the diversity check.
 if(process.argv[2]==="repair"){
  const entry=rows.find(x=>x.stage===process.argv[3]);
  const others=rows.filter(x=>x!==entry).map(x=>x.draft);
@@ -40,6 +53,7 @@ if(["merge","preview"].includes(process.argv[2])){
   assert.equal(row.engine,C.version);
   if(repair){
    assert(!initial.passed&&fixed&&fixed.id===draft.id);
+   assert.equal(holdGate(fixed),null,"repaired route failed hold check");
    row.initial=initial;
   }
   if(row.passed){
