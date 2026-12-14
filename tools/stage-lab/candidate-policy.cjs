@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-3";
+const revision="candidate-policy-5";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -19,7 +19,7 @@ function designScore(stage,d){
  return {bins,rhythm,coverage,variety,score:(rhythm+coverage+variety)/3};
 }
 function sharedRates(stages){
- const rates={};
+ const rates={profiles:require("./design-priors.cjs").learned(stages)};
  for(const stage of stages)for(const [key,row] of Object.entries(stage.repairStats??{})){
   if(!key.startsWith(revision+"/"))continue;
   const total=rates[key]??={attempts:0,wins:0};
@@ -63,14 +63,27 @@ function propose(L,stage,variant,others,preflight,rates={}){
   const targeted=base&&flags.length&&pass<2;
   const routeTrial=targeted&&pass===0&&L.previewRoute&&!/IDLE|SIMPLE_ROUTE/.test(cause);
   const windowTrial=routeTrial&&L.refineWindow&&variant!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route.length>10;
-  const strategy=windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
+  const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
+  const strategy=fresh?"learned-"+variant:windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
   try{
-   let draft;
-   if(windowTrial)draft=L.refineWindow(base,variant);
-   else if(routeTrial)draft=require("../combat-slice.cjs").sample(["tactical",base,variant,turn],()=>L.previewRoute(base,[0,4,5,1,2,3][(variant+turn*3)%6]));
+   let draft,probe;
+   if(fresh){
+    const {tuning,cadence,damageFactor,probe:preferred}=require("./design-priors.cjs").select(stage,variant,rates.profiles);
+    const raw=L.draftCandidate({...stage.settings,tuning,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
+    const large=raw.waves?.find(w=>w.screenPattern);
+    if(large&&cadence&&damageFactor){large.cooldown=cadence;large.damageFactor=damageFactor;}
+    const placement=preflight(raw);
+    if(!placement.passed){failures.push(...placement.flags);continue;}
+    probe=preferred??[0,3,1][variant];
+    draft=require("../combat-slice.cjs").sample(["fresh",raw,probe],()=>L.previewRoute(raw,probe))??raw;
+   }else if(windowTrial)draft=L.refineWindow(base,variant);
+   else if(routeTrial){
+    probe=[0,4,5,1,2,3][(variant+turn*3)%6];
+    draft=require("../combat-slice.cjs").sample(["tactical",base,variant,turn],()=>L.previewRoute(base,probe));
+   }
    else if(targeted)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
    else if(strategy==="seed")draft=structuredClone(base);
    else draft=L.draftCandidate({...stage.settings,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
@@ -82,9 +95,9 @@ function propose(L,stage,variant,others,preflight,rates={}){
    const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
    const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;
-   const margin=L.previewMargin?L.previewMargin(draft,cause.includes('MONSTER_STUCK')):0;
+   const margin=L.previewMargin?L.previewMargin(draft,fresh||cause.includes('MONSTER_STUCK')):0;
    const design=designScore(stage,draft);
-   return {draft,hash,key,strategy,variant,design,rate,similarity,
+   return {draft,hash,key,strategy,variant,probe,design,rate,similarity,
     margin,score:margin+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
   }catch(error){failures.push("INVALID_LAYOUT");}
  }

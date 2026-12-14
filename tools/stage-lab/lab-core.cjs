@@ -865,7 +865,7 @@ function previewRoute(d,variant){
  const def=compile(d).definition,state=proven(d).state;
  const simulate=require("./route-probability.cjs").simulate;
  const probe=require("./weapon-route-probe.cjs").factory(C,simulate);
- const result=probe.probe(d.id,def,state,{force:true,start:variant,limit:1});
+ const result=probe.probe(d.id,def,state,{force:true,start:variant,limit:1,tacticalOnly:true});
  const row=result.rows.filter(x=>x.name!=="authored"&&x.route.length>1&&x.route.length<=40)
   .sort((a,b)=>Number(b.proof.won)-Number(a.proof.won)||b.proof.minHpPercent-a.proof.minHpPercent)[0];
  if(!row)return null;
@@ -898,7 +898,7 @@ function previewMargin(d,geometry=false){
  if(!idle.passed)return -200;
  if(geometry){
   for(const mode of ["real-no-input","fixed-origin"]){
-   const row=slice.sample(["geometry",def,state,mode],()=>idleSample(d,def,state,state.seed,mode));
+   const row=slice.sample(["idle",d,def,state,state.seed,mode],()=>idleSample(d,def,state,state.seed,mode));
    if(!row.passed)return -200;
   }
   const rhythm=combatRhythm(d,def,state);

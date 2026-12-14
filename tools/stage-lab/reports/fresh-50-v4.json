@@ -1,0 +1,266 @@
+{
+  "engine": "5.31",
+  "policy": "candidate-policy-4 / measured-portfolio-3 / causal-review-3",
+  "mapSeed": 50,
+  "workers": 4,
+  "errors": [],
+  "scope": "Fresh LOCAL only, one attempt per stage",
+  "elapsedMs": 319334,
+  "wins": 2,
+  "total": 24,
+  "rate": 0.08333333333333333,
+  "rows": [
+    {
+      "stage": "1-1",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "913b67190944af4152426fd1c95d64bc1e92c686b3b808af9342c746daf237ac",
+      "passed": false,
+      "flags": [
+        "IDLE_CLEAR"
+      ]
+    },
+    {
+      "stage": "1-2",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "c023cfa09d4aa5451a0f49b177c8b27208f63500deebb1835dc0ee26fba0f3f6",
+      "passed": false,
+      "flags": [
+        "IDLE_CLEAR"
+      ]
+    },
+    {
+      "stage": "1-3",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "b0d0b185c176efc7b9397f78f684d5a41fd7dca623063904252a10ecf878a50b",
+      "passed": false,
+      "flags": [
+        "MONSTER_STUCK",
+        "ALL_KILLS_PLAYTEST_FAILED"
+      ]
+    },
+    {
+      "stage": "1-5",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "3c3a5015b6051055d3118988f8f999874d047eeac0dee7c46fb292b6e6775075",
+      "passed": false,
+      "flags": [
+        "SIMPLE_ROUTE_WIN_RATE"
+      ]
+    },
+    {
+      "stage": "1-8",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "29ce5cb1dc82ef90fe33bf39890f734257b4628d6aae0e02cfa8b70279e63a6b",
+      "passed": false,
+      "flags": [
+        "SIMPLE_ROUTE_WIN_RATE"
+      ]
+    },
+    {
+      "stage": "1-7",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "dc1d8535edfabefc9000aac992500d14ac0763ab37a38cf7897d084fd660422f",
+      "passed": true,
+      "fingerprint": "2a3ea57e",
+      "flags": []
+    },
+    {
+      "stage": "1-4",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "895d1a59e34fda167ac0e4ad986b246310a6b4e55ced838a4459492f0198948f",
+      "passed": false,
+      "flags": [
+        "SIMPLE_ROUTE_WIN_RATE"
+      ]
+    },
+    {
+      "stage": "1-22",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "bf438885376126b5537f075f77b153261a2537da72627e7612911a2a16b18180",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-16",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "fff8c11821f1047cfa002fb3b4012e9a242a82b000871fb08a0adf770cb1e0ca",
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-11",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "9cc6f27cf61b54671a9859808cf83384d329d5dbb3c73e8d7535d7c9a807c0da",
+      "passed": false,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-10",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "2e27cda0daff988b8cba8ea565ba57f9b4622cd24cfb66c344f9e968d4612ba2",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-6",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "cf502bdfa1b397dd3aeea4fffdfbe000153bf77f9e59dd3d31e733768754de0f",
+      "passed": false,
+      "flags": [
+        "IDLE_CLEAR"
+      ]
+    },
+    {
+      "stage": "1-14",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "58fb5ca2154c4ca122eaf4850b4dc280b65d930d923678d12c999a51ef3c4df6",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-23",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "94d55b34219e1e0a13912f5c7d4399ab89bb6c2ce4bb3c42e558710c7a23f448",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-15",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "1000f04f288d7af333ce36b17e1e0036d05481bf275dbd8355ff566fc82ced2e",
+      "passed": false,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-21",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "7d3916ea4e9ea89f83bf4c9cf9e93beefe51d4f7a8bc658102f4fa6dfb5f7a53",
+      "passed": false,
+      "flags": [
+        "CROWD_SINGLE_FILE",
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-19",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "a6df46e0f78efccc4e40725f684cccc2fe76ee3aa144660aa2820b56ebaf5c19",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-17",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "9d379327c9f1c28bf564e607f58e53360e46b12173117f31f2446e64ff459335",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-20",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "26083facc9a30bdc0784babac59518811a4898992008eb77ae458f78ee36087e",
+      "passed": true,
+      "fingerprint": "0e3d823b",
+      "flags": []
+    },
+    {
+      "stage": "1-9",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "12c14b79f9676c8508dae5ed6c491fa63a45e6c7e3471cc589a31e3a5a6403c1",
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-12",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "e0f01b738fcbfc61a13ef8a8b32f430cd528c4be8bb3f5b4f4890fea149945af",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-13",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "29dcabb5b286ad8e2a5aba7866151e56a10ad995164a3a3007186e075af8ad63",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "LIVE_LARGE_COVER_GAP"
+      ]
+    },
+    {
+      "stage": "1-18",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "32901a076ba5165bf8b62f03465b4da4eb70474c3af028c1ebd692c7606bc8aa",
+      "passed": false,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-24",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "a4c676be7eb5a4af0929728118409444ee01d4577c0e93f7ae75f028a4102762",
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "BOSS_RHYTHM_FAILED"
+      ]
+    }
+  ]
+}

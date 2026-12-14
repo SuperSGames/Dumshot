@@ -10,7 +10,7 @@ try{const R=require(workerData.module).factory(require(workerData.core));parentP
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
  ?{auditRevision:b.auditRevision,productionRevision:b.productionRevision,stages:b.stages.filter(s=>s.id===m.id)}
  :b;
-parentPort.postMessage({id:m.id,batch,baseCohort:m.baseCohort,basePhase:m.basePhase,baseSteps:m.baseSteps,baseStage:m.baseStage});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}`;
+parentPort.postMessage({evidence:m.candidateOnly?m.rows:undefined,id:m.id,batch,baseCohort:m.baseCohort,basePhase:m.basePhase,baseSteps:m.baseSteps,baseStage:m.baseStage});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}`;
 function slot(){
  const w=new Worker(workerSource,{eval:true,workerData:{slice:require.resolve("../combat-slice.cjs"),module:require.resolve("./region-batch.cjs"),core:require.resolve("./lab-core.cjs")}});let failure=null,pending=null;
  w.on("message",m=>{if(!pending){if(m.error)failure=Error(m.error);return;}const p=pending;pending=null;m.error?p.reject(Error(m.error)):p.resolve(m);});
@@ -74,17 +74,23 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
    }else work.push({...base,kind:phase});
   }
   const snapshot=structuredClone(b);
+  const lessons=new Map();
   const failures=[];
   async function drain(i){
    while(work.size&&!stopping){
     const [unit]=work.take();
     const {id,kind,variant}=unit;
+    // Freeze lessons at the first variant so retries and slices stay deterministic.
+    if(unit.candidateOnly&&!lessons.has(id)){
+     lessons.set(id,[...require("./design-priors.cjs").learned(b.stages),...(snapshot.designPriors??[])]);
+    }
+    const input=unit.candidateOnly?{...snapshot,designPriors:lessons.get(id)}:snapshot;
     const stage=snapshot.stages.find(x=>x.id===id).displayId;
     const started=Date.now();
     jobs.set(i,{worker:i,stage,task:kind,variant,started});
     let timer,result;
     try{
-     result=await Promise.race([pool[i].run({...unit,batch:snapshot,rows:unit.rows??{}}),
+     result=await Promise.race([pool[i].run({...unit,batch:input,rows:unit.rows??{}}),
       new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("30s timeout")),30000);})]);
     }catch(error){
      await pool[i].close();pool[i]=slot();
@@ -112,7 +118,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
      const best=require("./candidate-policy.cjs").choose(wave.map(x=>x.preview));
      const winner=best?wave.find(x=>x.preview===best):wave.find(x=>x.variant===0);
      if(winner.preview){
-      work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,choice:winner.preview,rows:{},retry:0});
+      work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,choice:winner.preview,rows:winner.result.evidence??{},retry:0});
       continue;
      }
      result=winner.result;
