@@ -1,0 +1,42 @@
+{
+  "engine": "5.33",
+  "wins": 2,
+  "rows": [
+    {
+      "stage": "1-6",
+      "engine": "5.33",
+      "fingerprint": "a9b7868a",
+      "passed": true,
+      "flags": [],
+      "payoff": {
+        "firstKillTick": 98,
+        "groups": 10,
+        "largest": 9
+      },
+      "rate": 0.22580645161290322,
+      "minPayoff": {
+        "firstKillTick": 98,
+        "groups": 10,
+        "largest": 9
+      }
+    },
+    {
+      "stage": "1-15",
+      "engine": "5.33",
+      "fingerprint": "2f9d87dd",
+      "passed": true,
+      "flags": [],
+      "payoff": {
+        "firstKillTick": 110,
+        "groups": 6,
+        "largest": 3
+      },
+      "rate": 0.2903225806451613,
+      "minPayoff": {
+        "firstKillTick": 110,
+        "groups": 6,
+        "largest": 3
+      }
+    }
+  ]
+}

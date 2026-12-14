@@ -123,6 +123,7 @@ function draftCandidate(input={}){
 
  const d=legacyDraft(input); // schema, settings, phase scaffolding only; discard legacy encounters.
  if(typeof input.regionBoss==="boolean")d.tier=input.regionBoss?3:Math.min(2,d.tier);
+ if(d.tier!==3&&input.packBurst!==false)d.packBurst=true;
  const tune=input.tuning??{},bounded=(x,a,b,f)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):f;
  d.tuning={density:bounded(tune.density,.85,1.4,1),spacing:Math.round(bounded(tune.spacing,8,28,16)),clearance:bounded(tune.clearance,22,38,22),entryClear:bounded(tune.entryClear,12,36,12),pressure:bounded(tune.pressure,.8,1.4,1),windup:bounded(tune.windup,.8,1.4,1),turretOffset:Math.round(bounded(tune.turretOffset,-2,2,0)),frontBias:Math.round(bounded(tune.frontBias,0,3,0)),arenaAt:bounded(tune.arenaAt,.48,.74,.58),cover:bounded(tune.cover,3,5,4),fireTempo:bounded(tune.fireTempo,.65,1.5,1),waveIntensity:bounded(tune.waveIntensity,.8,1.45,1),turretHp:bounded(tune.turretHp,1,3,1),turretDamage:bounded(tune.turretDamage,.8,1.8,1),sustained:bounded(tune.sustained,0,1,0),turretCadence:bounded(tune.turretCadence,2.5,5,3.5),turretProjectileSpeed:bounded(tune.turretProjectileSpeed,75,130,100),sustainedDamage:bounded(tune.sustainedDamage,16,32,24),fireLanes:bounded(tune.fireLanes,0,1,0)};
  const bg=C.background.forDraft({...d,background:input.background??{version:1,mode:"segments",variant:d.attempt}});d.background={version:bg.version,mode:bg.mode,variant:bg.variant};
@@ -322,7 +323,7 @@ function compile(d){
  const turrets=d.turrets.map((t,i)=>({...t,destructible:true,id:"turret-"+i,aimMode:t.aimMode??"track",startTick:t.startTick??1,endTick:t.endTick??d.duration*60,radius:t.radius??2,life:t.life??3}));
  const reward=d.rewards??{clearCoins:C.node(42,...d.id.split("-").map(Number)).coins,reward:"coin",discount:0,killCoins:{walker:1,runner:1,tank:3,clown:1,animal:1,boss:20}};
  fail(integer(reward.clearCoins,0,100000)&&["coin","skill","weapon"].includes(reward.reward)&&finite(reward.discount,0,.9)&&(reward.reward!=="coin"||reward.discount===0)&&TYPES.every(k=>integer(reward.killCoins?.[k],0,10000)),"reward settings");
- const definition={gridCols:5,tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(hybrid?{combatProfile:d.combatProfile,...(d.combatProfile==="hybrid-v2"?{balance:"horde-v1"}:{})}:{}),...(d.background?{background}:{}),...(d.finaleTank===true?{finaleTank:true,finaleHp:d.finaleHp??3}:{}),...(d.environment?{environment:copy(d.environment)}:{})}};
+ const definition={gridCols:5,tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(d.packBurst===true&&d.combatProfile==="hybrid-v2"&&d.tier!==3?{packBurst:true}:{}),...(hybrid?{combatProfile:d.combatProfile,...(d.combatProfile==="hybrid-v2"?{balance:"horde-v1"}:{})}:{}),...(d.background?{background}:{}),...(d.finaleTank===true?{finaleTank:true,finaleHp:d.finaleHp??3}:{}),...(d.environment?{environment:copy(d.environment)}:{})}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
@@ -635,12 +636,17 @@ function combatRhythm(d,definition,state,options={}){
  return require("../combat-slice.cjs").sample(["rhythm",d,definition,state,options],()=>simulateRhythm(d,definition,state,options));
 }
 function simulateRhythm(d,definition,state,options){
+ const payoff={firstKillTick:null,groups:0,largest:0};
  const g=C.verificationStart(copy(state),d.id,definition),stop=C.arenaTick(definition),last=definition.spawns.at(-1)[0],intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  g.trace=[];const feel=funAnalysis.hooks({});feel.start(g);const emitters=new Map(),projectiles=new Map(),damageBySource={},unattributed={amount:0,count:0};let traceCursor=0,witness=null;
  let i=0,minHp=g.hp,peakBullets=0,peakEnemies=0,early=0,late=0,earlyN=0,lateN=0,launchesBefore=0,launchesAfter=0,previousLaunches=0,quiet=0,longestQuiet=0,stuck=null;const monitor=stuckMonitor();
   let crowdSamples=0,overlapSamples=0,chainSamples=0,overlapRun=0,chainRun=0,maxOverlapRun=0,maxChainRun=0,peakOverlap=0,peakChain=0;const crowdFailures=[];
  let activeSamples=0,dualSamples=0,largeSamples=0,largeMixed=0,largeCoverMissing=0,nearPursuit=0,nearRanged=0,pressureRows=[],bucket={n:0,pressure:0,dirs:0,dual:0},emptyTail=0;
- for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];const beforeHp=g.hp;for(const e of g.enemies)emitters.set(e.uid,{kind:e.type,large:!!e.behavior?.screenPattern,bornTick:e.bornTick});for(const t of g.turrets)emitters.set(t.id,{kind:"turret",col:t.col,row:t.row});feel.before(g);C.step(g,C.TICK);feel.after(g);
+ for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];const beforeHp=g.hp;for(const e of g.enemies)emitters.set(e.uid,{kind:e.type,large:!!e.behavior?.screenPattern,bornTick:e.bornTick});for(const t of g.turrets)emitters.set(t.id,{kind:"turret",col:t.col,row:t.row});feel.before(g);const priorKills=g.kills;C.step(g,C.TICK);feel.after(g);
+  const group=g.kills-priorKills;
+  if(group>0)payoff.firstKillTick??=g.tick;
+  if(group>=2)payoff.groups++;
+  payoff.largest=Math.max(payoff.largest,group);
   const hits=[];for(;traceCursor<g.trace.length;traceCursor++){const e=g.trace[traceCursor];if(e.event==="launch")projectiles.set(e.id,e);if(e.event==="hit"){const l=projectiles.get(e.id);if(l)hits.push({...l,hitTick:e.tick});}}
   const loss=Math.max(0,beforeHp-g.hp),total=hits.reduce((n,e)=>n+Math.max(0,e.damage??0),0);if(loss>0&&total>0){for(const e of hits){const actor=emitters.get(e.source),category=actor?.large?"large":actor?.kind==="turret"?"turret":actor?.kind??"unknown",key=category+"|"+e.source,v=damageBySource[key]??={category,source:e.source,...actor,amount:0,count:0,peak:0,tick:e.hitTick};const amount=loss*(e.damage??0)/total;v.amount+=amount;v.count++;if(amount>v.peak){v.peak=amount;v.tick=e.hitTick;}}}else if(loss>0){unattributed.amount+=loss;unattributed.count++;}
   minHp=Math.min(minHp,g.hp);peakBullets=Math.max(peakBullets,g.hostile.length);if(stuck=monitor(g)){const e=g.enemies.find(x=>x.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}
@@ -650,6 +656,10 @@ function simulateRhythm(d,definition,state,options){
   if(g.tick<=last){if(g.tick<stop){early+=visible;earlyN++;}else{late+=visible;lateN++;}quiet=visible?0:quiet+1;longestQuiet=Math.max(longestQuiet,quiet);}
  }
  const before=early/Math.max(1,earlyN),after=late/Math.max(1,lateN),flags=[];
+ if(definition.design?.packBurst&&!options.growth&&g.result==="won"){
+  if(payoff.firstKillTick>240)flags.push("SLOW_FIRST_KILL");
+  if(payoff.groups<Math.ceil(d.duration/8))flags.push("SPARSE_MULTI_KILLS");
+ }
  if(maxOverlapRun>=4||overlapSamples/Math.max(1,crowdSamples)>.12)flags.push("CROWD_OVERLAP");if(maxChainRun>=6||chainSamples/Math.max(1,crowdSamples)>.18)flags.push("CROWD_SINGLE_FILE");
   if(stuck)flags.push("MONSTER_STUCK");if(g.result!=="won"||(definition.bossEncounter?!g.bossKilled:g.escaped||g.kills!==definition.spawns.length))flags.push("ALL_KILLS_PLAYTEST_FAILED");
  if(minHp<g.maxHp*(intro?.4:.25))flags.push("PLAYTEST_HP_MARGIN");
@@ -663,7 +673,7 @@ function simulateRhythm(d,definition,state,options){
  const experience={ticks:m.ticks,bursts:m.bursts.length,peakRollingKills:m.peakRollingKills,relief:m.reliefCount,
   dry:m.episodes.filter(e=>e.kind==="no-kill").length,emptyTicks:m.emptyTicks,nearBulletTicks:m.nearBulletTicks,
   warnings:m.warningEvents,launches:m.launchEvents,pressureTicks:m.pressureTicks};
- return {passed:!flags.length,flags,experience,stuck,witness,damageEvidence:{sources:Object.values(damageBySource).sort((a,b)=>b.amount-a.amount),unattributed},remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,bornTick:e.bornTick,screenPattern:!!e.behavior?.screenPattern})).slice(0,12),result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures},composition:{largeSamples,mixedFraction,coverFraction,rangedShare,dualFraction:dualSamples/Math.max(1,activeSamples),pressureRange,pressureRows}};
+ return {passed:!flags.length,flags,payoff,experience,stuck,witness,damageEvidence:{sources:Object.values(damageBySource).sort((a,b)=>b.amount-a.amount),unattributed},remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,bornTick:e.bornTick,screenPattern:!!e.behavior?.screenPattern})).slice(0,12),result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures},composition:{largeSamples,mixedFraction,coverFraction,rangedShare,dualFraction:dualSamples/Math.max(1,activeSamples),pressureRange,pressureRows}};
 }
 function assess(d,session=null){
  readRequiredRules();const built=compile(d);if(d.combatProfile!=="hybrid-v2")return {id:d.id,passed:false,qualityPassed:false,status:"LEGACY_COMBAT_PROFILE",strictWarnings:["Regenerate with hybrid-v2; legacy drafts remain replayable."]};if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};

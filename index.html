@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 5.32</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 5.33</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -565,7 +565,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
 </style></head><body><div id="app"></div><script src="assets/lab/five-runtime.js?v=525"></script>
 <script>const C=(function makeCore(){
-  const version="5.32";
+  const version="5.33";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20064,10 +20064,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    return 0;
   }
   function movePlayerDirect(g,tx,ty){
+   const y0=g.y;
    const dx=clamp(tx,12,402)-g.x,dy=clamp(ty,12,668)-g.y;
    const scale=Math.min(1,g.moveBudget/(Math.hypot(dx,dy)||1));
    const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)*scale/3));
    for(let i=0;i<n;i++)moveBody(g,g,g.x+dx*scale/n,g.y+dy*scale/n);
+   if(g.definition?.design?.packBurst)g.burstCharge=Math.min(120,(g.burstCharge||0)+Math.max(0,y0-g.y)*2);
   }
   function eject(g,b,r=12){
    if(!blocked(g,b.x,b.y,r))return;
@@ -20132,6 +20134,19 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   const environment=g=>g.definition?.design?.environment;
   const barrelConfig=g=>environment(g)||{radius:120,damage:95,selfDamage:0};
   function barrelCenter(g,o){const q=obstacleRect(g,o);return {x:q.x+q.w/2,y:q.y+q.h/2};}
+  // One impact per volley can burst a visible pack. No recursive triggers.
+  function packBurst(g,hit,damage){
+   if(!g.definition?.design?.packBurst||!(g.burstCharge>=120)||!enemyEntered(g,hit))return;
+   const targets=g.enemies.filter(e=>e.hp>0&&e.type!=="tank"&&e.type!=="boss"&&!e.behavior?.screenPattern&&
+    enemyEntered(g,e)&&Math.hypot(e.x-hit.x,e.y-hit.y)<=112&&visibleSegment(g,hit.x,hit.y,e.x,e.y,0));
+   if(!targets.some(e=>e!==hit))return;
+   g.burstCharge=0;
+   emitFX(g,"death",hit.x,hit.y-12,{size:210,life:.28});
+   for(const e of targets){
+    e.hp-=damage*2;e.flash=.115;
+    if(e.hp>0)e.playerWounded=true;
+   }
+  }
   function barrelTargets(g,o){const q=barrelCenter(g,o),r=barrelConfig(g).radius;return g.enemies.filter(e=>e.hp>0&&!e.behavior?.screenPattern&&enemyEntered(g,e)&&Math.hypot(e.x-q.x,e.y-q.y)<=r);}
   function barrelHit(g,x,y,nx,ny,r=0){let best=null;for(const o of g.obstacles){if(o.kind!=="barrel")continue;const t=maskSweep(g,o,x,y,nx,ny,r);if(t!==Infinity&&(!best||t<best.t))best={o,t};}return best;}
   function explodeBarrel(g,first){const cfg=barrelConfig(g);if(!first||first.kind!=="barrel"||!g.obstacles.includes(first))return false;const queue=[first],seen=new Set();while(queue.length){const o=queue.shift();if(seen.has(o)||!g.obstacles.includes(o))continue;seen.add(o);const q=barrelCenter(g,o),targets=barrelTargets(g,o);g.obstacles=g.obstacles.filter(z=>z!==o);g.barrelBlasts=(g.barrelBlasts||0)+1;emitFX(g,"death",q.x,q.y,{size:cfg.radius*2.25,life:.30});for(let i=0;i<2;i++)emitFX(g,"death",q.x+(i?32:-32),q.y-24,{size:112,life:.24,age:0});
@@ -20593,7 +20608,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     spreadEnemies(g,dt);
      for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0||!enemyEntered(g,e))continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}let turret=null;for(const z of g.turrets){if(z.hp<=0)continue;const q=turretCenter(g,z);if(q.y<0||q.y>680)continue;const u=segmentRect(b.x,b.y,nx,ny,{x:q.x-TILE/2,y:q.y-TILE/2,w:TILE,h:TILE});if(u!==Infinity&&u<=t+1e-9){turret=z;t=u;target=null;}}
     if(turret){const q=turretCenter(g,turret),a=Math.atan2(b.vy,b.vx);turret.hp-=b.damage;turret.flash=.085;b.life=0;emitFX(g,"wallHit",b.x+(nx-b.x)*t,b.y+(ny-b.y)*t,{size:49,angle:a,life:.12});if(turret.hp<=0){emitFX(g,"death",q.x,q.y,{size:135,life:.27});g.obstacles=g.obstacles.filter(o=>!(o.kind==="turret_base"&&o.col===turret.col&&o.row===turret.row));g.turrets=g.turrets.filter(z=>z!==turret);}continue;}
-    if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;if(e.hp>0)e.playerWounded=true;e.flash=.115;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);if(e.hp>0){const size=(b.critical?125:b.weapon==="shotgun"?86:b.weapon==="rifle"?105:98)*Math.min(1.45,1+Math.max(0,(b.level||1)-1)*.07);emitFX(g,"zombieHit",e.x+(hx-e.x)*.60,e.y-20+(hy-e.y+7)*.55,{size,angle:a,critical:b.critical,weapon:b.weapon,life:b.critical?.21:.17});}emitFX(g,b.critical?"crit":"damage",e.x+((g.fxId%5)-2)*9,e.y-22,{text:String(Math.round(b.damage))+(b.critical?"!":""),size:b.critical?39:26,drift:((g.fxId%7)-3)*12});b.life=0;continue;}if(wall!==Infinity){const barrel=barrelHit(g,b.x,b.y,nx,ny);if(!barrel||barrel.t>wall+1e-9||!explodeBarrel(g,barrel.o))emitFX(g,"wallHit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:27,angle:Math.atan2(b.vy,b.vx),life:.075});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
+    if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;packBurst(g,e,b.damage);if(e.hp>0)e.playerWounded=true;e.flash=.115;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);if(e.hp>0){const size=(b.critical?125:b.weapon==="shotgun"?86:b.weapon==="rifle"?105:98)*Math.min(1.45,1+Math.max(0,(b.level||1)-1)*.07);emitFX(g,"zombieHit",e.x+(hx-e.x)*.60,e.y-20+(hy-e.y+7)*.55,{size,angle:a,critical:b.critical,weapon:b.weapon,life:b.critical?.21:.17});}emitFX(g,b.critical?"crit":"damage",e.x+((g.fxId%5)-2)*9,e.y-22,{text:String(Math.round(b.damage))+(b.critical?"!":""),size:b.critical?39:26,drift:((g.fxId%7)-3)*12});b.life=0;continue;}if(wall!==Infinity){const barrel=barrelHit(g,b.x,b.y,nx,ny);if(!barrel||barrel.t>wall+1e-9||!explodeBarrel(g,barrel.o))emitFX(g,"wallHit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:27,angle:Math.atan2(b.vy,b.vx),life:.075});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
     for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);
     g.shots=g.shots.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);g.hostile=g.hostile.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);
     for(const e of g.enemies)if(e.hp<=0){emitFX(g,"death",e.x,e.y-(e.type==="boss"?34:e.type==="tank"?28:18),{size:e.type==="boss"?250:e.type==="tank"?230:130,life:e.type==="boss"?.82:e.type==="tank"?.78:.34});emitFX(g,"coin",e.x,e.y-16,{size:26,life:.48});if(e.type==="boss"||e.type==="tank"){for(let j=0;j<3;j++)emitFX(g,"death",e.x+(j-1)*40,e.y-35+Math.abs(j-1)*20,{size:145,life:.55+j*.07,age:-j*.09});}g.kills++;if(e.type==="boss")g.bossKilled=true;if(g.mode==="endless")endlessEarn(g,e.type);else g.earned+=g.definition?.economy?.killCoins?.[e.type]??g.economy.stage.killCoins[e.type];}
@@ -21481,7 +21496,15 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    function token(text,x,y,color,size){ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color;ctx.font=gameTextFont(size);outlineText(ctx,text,x,y,size);}
    for(const o of g.obstacles){const q=C.obstacleRect(g,o);if(q.y<680&&q.y+q.h>0&&o.kind!=="turret_base"&&!drawObstacle(ctx,o,q))token("장애물",q.x+q.w/2,q.y+q.h/2,"#d9b499",14);}
    const actors=g.enemies.map(e=>({y:e.y,enemy:e}));actors.push({y:g.y});if(g.pet)actors.push({y:g.pet.y,pet:true});actors.sort((a,b)=>a.y-b.y);
-   for(const a of actors){if(a.pet){drawBattleDog(ctx,g,blend);continue;}if(!a.enemy){if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined)token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
+   for(const a of actors){if(a.pet){drawBattleDog(ctx,g,blend);continue;}if(!a.enemy){
+    if(g.definition?.design?.packBurst){
+     const fill=(g.burstCharge||0)/120;
+     ctx.save();ctx.lineWidth=3;ctx.lineCap="round";
+     ctx.beginPath();ctx.arc(g.x,g.y,26,0,2*Math.PI);ctx.strokeStyle="#17232999";ctx.stroke();
+     ctx.beginPath();ctx.arc(g.x,g.y,26,-Math.PI/2,2*Math.PI*fill-Math.PI/2);
+     ctx.strokeStyle=fill>=1?"#ffcf43":"#65ffe6";ctx.stroke();ctx.restore();
+    }
+    if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined)token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
    for(const b of g.shots)drawProjectile(ctx,b);
    for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.flash>0)ctx.filter="brightness(1.8)";else if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-C.TILE/2,-C.TILE/2,C.TILE,C.TILE);ctx.restore();}if(turret.warning)token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);}
    drawFX(ctx,g,"front",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud();

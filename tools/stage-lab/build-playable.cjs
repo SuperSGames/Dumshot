@@ -1,9 +1,9 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore();
-const report=require("./reports/movement-532.json");
+const report=require("./reports/burst-533.json");
 const plan=require("./region-batches/region-1-seed-50.json");
-const stages=require("./reports/movement-532-drafts.json").map(({stage,draft,fingerprint})=>{
+const stages=require("./reports/burst-533-drafts.json").map(({stage,draft,fingerprint})=>{
  const row=report.rows.find(r=>r.stage===stage);
  const entry=plan.stages.find(s=>s.displayId===stage);
  assert(row?.passed&&row.fingerprint===fingerprint&&entry.id===draft.id&&C.version===report.engine);
@@ -17,7 +17,7 @@ let html=fs.readFileSync(path.join(root,"index.html"),"utf8")
  .replace(/<script src="assets\/lab\/five-runtime[^>]*><\/script>/,"")
  .replace(/function fiveMenu\(\).*?\n/,()=>`function fiveMenu(){
  cancelAnimationFrame(raf);screen="fiveMenu";fiveBattle=null;
- app.innerHTML='<main class="stageMap" style="padding:100px 28px 0;text-align:center"><section style="background:#201b16ed;border:3px solid #926445;border-radius:22px;padding:22px 16px;color:#ffe8ab"><h1 style="margin:0;font-size:34px">덤샷 · 1지역</h1><p style="font-size:19px;color:white">기초 검증 통과 · '+DumshotFive.stages.length+'판</p>'+DumshotFive.stages.map((s,i)=>'<button id="five'+i+'" style="font:inherit;font-size:22px;background:#ffcf78;color:#352313;border:2px solid #ad7140;border-radius:11px;width:100%;height:46px;margin:4px 0">'+s.name+'</button>').join("")+'<p style="margin:14px 0 0">드래그 이동 · 자동 사격</p></section></main>';
+ app.innerHTML='<main class="stageMap" style="padding:100px 28px 0;text-align:center"><section style="background:#201b16ed;border:3px solid #926445;border-radius:22px;padding:22px 16px;color:#ffe8ab"><h1 style="margin:0;font-size:34px">덤샷 · 1지역</h1><p style="font-size:19px;color:white">기초 검증 통과 · '+DumshotFive.stages.length+'판</p>'+DumshotFive.stages.map((s,i)=>'<button id="five'+i+'" style="font:inherit;font-size:22px;background:#ffcf78;color:#352313;border:2px solid #ad7140;border-radius:11px;width:100%;height:46px;margin:4px 0">'+s.name+'</button>').join("")+'<p style="margin:14px 0 0">드래그 이동 · 자동 사격</p><p style="font-size:16px;line-height:1.55;color:white">위로 이동해 금색 링을 채우세요.<br>적 무리에 명중하면 폭발합니다.</p></section></main>';
  DumshotFive.stages.forEach((s,i)=>bind("five"+i,()=>begin("five",s.key)));
  preparePage("battle").catch(()=>{});
 }

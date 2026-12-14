@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),C=require("../stage-core.cjs").loadCore(),L=require("./lab-core.cjs");
 const practice=process.argv.includes("--practice");
-const rows=practice?require("./reports/movement-532-drafts.json"):require("./reports/fresh-50-v7-drafts.json");
+const rows=practice?require("./reports/burst-533-drafts.json"):require("./reports/fresh-50-v7-drafts.json");
 assert(rows.length);
 let ticks=0,peak=0;
 for(const {stage,draft} of rows){
