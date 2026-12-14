@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:18:21.671Z",
+  "updatedAt": "2026-12-14T13:18:31.674Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -114,66 +114,21 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 21,
+      "attempt": 23,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: SIGNATURE / 폭발 유효 처치 부족 / 폭발 반경·피해 강화",
-        "action": "scale:blast",
+        "reason": "기존 실측 대조군",
+        "action": "control",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT",
           "TOO_EASY"
         ],
-        "cause": "MEASURED_large-projectile",
-        "source": "large-projectile",
-        "repairOutcome": {
-          "cause": "SIGNATURE",
-          "before": 1,
-          "after": 0,
-          "newFailures": [
-            "FRAGILE_CLEAR"
-          ],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0.22039999999999998
-            },
-            {
-              "gate": "IDLE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.13,
-              "after": 0.13
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 1,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0.22039999999999998
-            }
-          ],
-          "tradeoff": true,
-          "action": "scale:blast"
-        },
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "turret-projectile",
+        "repairOutcome": null,
         "error": null
       }
     },
