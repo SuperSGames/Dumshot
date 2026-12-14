@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:02:25.798Z",
+  "updatedAt": "2026-12-14T13:02:35.803Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -77,21 +77,20 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 13,
+      "attempt": 14,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "독립 배치 탐색 예약",
+        "reason": "4회 정체 / 독립 배치 우선",
         "action": "alternate",
         "qualityReasons": [
           "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT",
-          "WEAK_SIGNATURE"
+          "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "large-projectile",
+        "source": "turret-projectile",
         "repairOutcome": null,
         "error": null
       }
