@@ -6,7 +6,7 @@ const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
 const gate=require("./lab-repair-gate.cjs");
 const makeQueue=require("./work-queue.cjs").create;
 const workerSource=`const {parentPort,workerData}=require("node:worker_threads");
-try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0});// Only regional dependency checks can replace an entire batch.
+try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0,candidateOnly:!!m.candidateOnly,candidateDraft:m.candidateDraft??null});// Only regional dependency checks can replace an entire batch.
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
  ?{auditRevision:b.auditRevision,productionRevision:b.productionRevision,stages:b.stages.filter(s=>s.id===m.id)}
  :b;
@@ -49,7 +49,7 @@ function create(workers=5){
     console.log("REGION_WORKER_START "+JSON.stringify({phase,worker:i,stage:s.displayId,cohort:b.cohort}));
     const started=Date.now();
     jobs.set(i,{worker:i,stage:s.displayId,task:gate.blocked(s)?"LAB_REVIEW":phase,started});
-    const payload={id,variant:unit.variant,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase)};
+    const payload={id,variant:unit.variant,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase),candidateOnly:phase==="BUILD"&&candidateWaves.has(id)};
     const run=pool[i].run(payload);const timeout=new Promise((_,reject)=>setTimeout(()=>reject(Object.assign(Error("job exceeded 30s"),{timeout:true})),30000));
     active.set(i,Promise.race([run,timeout]).then(result=>({i,id,result,ms:Date.now()-started}),async error=>{if(error.timeout){await pool[i].close();pool[i]=slot();}return {i,id,error,unit,ms:Date.now()-started};}));
    }
@@ -63,7 +63,10 @@ function create(workers=5){
    let x=await Promise.race(active.values());active.delete(x.i);
    jobs.delete(x.i);
    const wave=candidateWaves.get(x.id);
-   if(wave){wave.results.push(x);if(wave.results.length<wave.expected){live();continue;}candidateWaves.delete(x.id);const score=y=>{if(y.error)return -1e9;const s=y.result?.batch?.stages?.find(z=>z.id===x.id);return (s?.local?.passed?100000:0)-(s?.lastFlags?.length??0)*100-(y.ms/1000);};x=wave.results.slice().sort((a,z)=>score(z)-score(a))[0];reserved.delete(x.id);completed++;}
+   if(wave){wave.results.push(x);if(wave.results.length<wave.expected){live();continue;}candidateWaves.delete(x.id);const score=y=>{if(y.error)return -1e9;const s=y.result?.batch?.stages?.find(z=>z.id===x.id);return (s?.candidatePreview?100000:0)-(s?.lastFlags?.length??0)*100-(y.ms/1000);};x=wave.results.slice().sort((a,z)=>score(z)-score(a))[0];
+    const preview=x.result?.batch?.stages?.find(z=>z.id===x.id)?.candidatePreview;
+    if(preview){const s=b.stages.find(z=>z.id===x.id),started=Date.now();jobs.set(x.i,{worker:x.i,stage:s.displayId,task:"combat-verify",started});const payload={id:x.id,variant:0,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase),candidateOnly:false,candidateDraft:preview.draft};const run=pool[x.i].run(payload),timeout=new Promise((_,reject)=>setTimeout(()=>reject(Object.assign(Error("job exceeded 30s"),{timeout:true})),30000));active.set(x.i,Promise.race([run,timeout]).then(result=>({i:x.i,id:x.id,result,ms:Date.now()-started}),async error=>{if(error.timeout){await pool[x.i].close();pool[x.i]=slot();}return {i:x.i,id:x.id,error,unit:{variant:0,retry:0},ms:Date.now()-started};}));live();continue;}
+    reserved.delete(x.id);completed++;}
    else{reserved.delete(x.id);completed++;}
    if(x.error){
     // Drain healthy slots and preserve their work before reporting a failed wave.
