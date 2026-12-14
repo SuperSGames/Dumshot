@@ -4,11 +4,11 @@
   "mapSeed": 50,
   "scope": "Fresh local screening, checkpoint resumed for unresolved stages. Latest screening short-circuit was verified separately.",
   "corpus": 24,
-  "resolved": 20,
-  "wins": 6,
+  "resolved": 22,
+  "wins": 7,
   "finalCertified": 0,
-  "elapsedMs": 933067,
-  "passedPerHour": 23.149463007479635,
+  "elapsedMs": 1053121,
+  "passedPerHour": 23.928874269908206,
   "complete": false,
   "runs": [
     {
@@ -20,9 +20,9 @@
     },
     {
       "workers": 3,
-      "elapsedMs": 290238,
-      "resolved": 3,
-      "newLocalPasses": 3,
+      "elapsedMs": 410292,
+      "resolved": 5,
+      "newLocalPasses": 4,
       "workerErrors": 1
     }
   ],
@@ -178,8 +178,9 @@
     },
     {
       "stage": "1-20",
-      "attempts": 0,
-      "passed": false,
+      "attempts": 1,
+      "passed": true,
+      "fingerprint": "e200cb86",
       "flags": []
     },
     {
@@ -209,9 +210,11 @@
     },
     {
       "stage": "1-18",
-      "attempts": 0,
+      "attempts": 1,
       "passed": false,
-      "flags": []
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
     },
     {
       "stage": "1-24",
