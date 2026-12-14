@@ -79,7 +79,7 @@ function review(L,b,s,repairSettings){
    if(n%4===0&&!p.stats["rebuild-policy"])order.unshift("rebuild-policy");
    if(!d)for(const k of [...new Set(order)]){
     if((p.stats[k]?.count??0)>=LIMIT)continue;
-    for(let i=0;i<3&&(p.stats[k]?.count??0)<LIMIT;i++){try{const q=proposal(L,s,base,k,n+i,previous,repairSettings);if(!q)continue;const fp=fingerprint(L,q);if(p.seen.includes(fp))continue;d=q;key=fp;kind=k;break;}catch(e){const stat=p.stats[k]??={count:0,reward:0};stat.count++;stat.reward-=1;}}if(d)break;}
+    for(let i=0;i<3&&(p.stats[k]?.count??0)<LIMIT;i++){try{const q=proposal(L,s,base,k,n+i,previous,repairSettings);if(!q)continue;const fp=fingerprint(L,q);if(p.seen.includes(fp))continue;d=q;key=fp;kind=k;break;}catch(e){if(e.message==="yield combat slice")throw e;const stat=p.stats[k]??={count:0,reward:0};stat.count++;stat.reward-=1;}}if(d)break;}
   }
   if(!d){
    p.escalation="No novel proposal within repair limit: "+previous.flags.join(",");
@@ -96,7 +96,7 @@ function review(L,b,s,repairSettings){
   p.last={kind,revision:p.revision,flags:r.flags,diagnosis:observed,passed:r.passed,reward,at:new Date().toISOString()};
   p.history.push(p.last);if(p.history.length>60)p.history.shift();
   return {passed:r.passed,draft:d,report:r,basic:full.basic??null,kind,revision:p.revision};
- }catch(e){err=String(e.message||e);p.last={kind,revision:p.revision,error:err,at:new Date().toISOString()};p.history.push(p.last);if(p.history.length>60)p.history.shift();return {passed:false,error:err,kind,revision:p.revision};}
+ }catch(e){if(e.message==="yield combat slice")throw e;err=String(e.message||e);p.last={kind,revision:p.revision,error:err,at:new Date().toISOString()};p.history.push(p.last);if(p.history.length>60)p.history.shift();return {passed:false,error:err,kind,revision:p.revision};}
 }
 function targets(b){return b.stages.filter(s=>s.labRepairGate?.hold&&!s.local?.passed&&available(s,b)).sort((a,z)=>(a.labAdaptive?.revision??0)-(z.labAdaptive?.revision??0)).map(s=>s.id);}
 function mix(normal,reviews,limit){const ids=[];let i=0,j=0;while(ids.length<limit&&(i<normal.length||j<reviews.length)){if(j<reviews.length)ids.push(reviews[j++]);for(let k=0;k<2&&i<normal.length&&ids.length<limit;k++)ids.push(normal[i++]);}return ids;}

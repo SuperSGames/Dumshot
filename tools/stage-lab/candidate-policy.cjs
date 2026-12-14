@@ -77,7 +77,7 @@ function plan(stage){
  const evidence=saved?.evidence??detail.evidence;
  const cause=flags.slice().sort().join("|")||"initial";
  const context=witness?.nearby?.length?"obstacle":witness?.nearEnemies?.length?"crowd":evidence?.sources?.[0]?.category??"unknown";
- return {flags,cause,context,witness,evidence,base:saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft};
+ return {flags,cause,context,witness,evidence,idleFailure:!!detail.idle,base:saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft};
 }
 function record(stage,choice,passed){
  const stats=stage.repairStats??={};
@@ -90,7 +90,7 @@ function record(stage,choice,passed){
  stage.lastChoice={...choice,passed};
 }
 function propose(L,stage,variant,others,preflight,rates={}){
- const {flags,cause,context,witness,evidence,base}=plan(stage);
+ const {flags,cause,context,witness,evidence,idleFailure,base}=plan(stage);
  const turn=(stage.totalAttempts??0)+stage.attempts;
  const tried=new Set(stage.triedCandidates);
  const prior=base&&fingerprint(base);
@@ -98,7 +98,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
  for(let pass=0;pass<3;pass++){
   const round=variant+3*pass;
   const targeted=base&&flags.length&&pass<2;
-  const routeTrial=targeted&&pass===0&&L.previewRoute&&!/IDLE|SIMPLE_ROUTE/.test(cause);
+  const routeTrial=targeted&&pass===0&&L.previewRoute&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
   const windowTrial=routeTrial&&L.refineWindow&&variant!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route.length>10;
   const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
   const strategy=fresh?"learned-"+variant:windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;

@@ -535,7 +535,9 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
  if(!failed&&flags.includes("CENTER_IDLE_CLEAR"))failed={seed:1,mode:"fixed-origin"};
  if(!failed)return null;
  const seed=failed.seed,mode=failed.mode;if(!Number.isInteger(seed)||!["real-no-input","fixed-origin"].includes(mode))return null;
- const before=idleSample(d,def,state,seed,mode,true),diag=before.diagnosis;
+ const sample=require("../combat-slice.cjs").sample;
+ const before=sample(["diagnose-idle",d,def,state,seed,mode],()=>idleSample(d,def,state,seed,mode,true));
+ const diag=before.diagnosis;
  const family=before.stuck||before.overlap?"crowd-or-geometry":"idle-pressure",context=causal.contextOf(family,before),scenario=JSON.stringify([seed,mode,state]);
  const tried=new Set([...memory.filter(q=>q.scenario===scenario).flatMap(q=>q.tried??[]),...seen.filter(q=>q.scenario===scenario).map(q=>q.key)]),proposals=[],add=(kind,q)=>{if(!q)return;try{const b=compile(q);if(b.unsupported.length||!spawnQuality(b.definition).passed||!densityQuality(q,b.definition).passed)return;const key=C.fingerprint(b.definition);if(key===C.fingerprint(def)||tried.has(key)||proposals.some(x=>x.key===key))return;proposals.push({kind,draft:q,def:b.definition,key});}catch{}};
  if(family==="crowd-or-geometry"){
@@ -592,7 +594,9 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
  const reach=proposals.find(q=>q.kind==="reachable-fan"||q.kind==="tracked-cadence");
  const candidates=reach?[reach,...causal.choose(proposals.filter(q=>q!==reach),sharedStats,family,context,turn,4)]:causal.choose(proposals,sharedStats,family,context,turn,5);
  for(const q of candidates){
-  const result=idleSample(q.draft,q.def,state,seed,mode,true),value=causal.score(result,family);
+  const result=sample(["measure-repair",q.draft,q.def,state,seed,mode],
+   ()=>idleSample(q.draft,q.def,state,seed,mode,true));
+  const value=causal.score(result,family);
   const row={kind:q.kind,key:q.key,score:value,gain:value-start,result:result.result,hp:result.hp,seconds:result.seconds};rows.push(row);
   if(value>start+.01)improved.push({...q,score:value,row});
  }
