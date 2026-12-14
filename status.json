@@ -5,33 +5,13 @@
   "runAttempt": 1,
   "commit": "fe3c140652085b642694046cd7fe311b5efd5855",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T12:56:33.160Z",
+  "updatedAt": "2026-12-14T12:56:43.161Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
-      "attempt": 0,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
-      "attempt": 0,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false
-    },
-    {
-      "key": "blast",
-      "name": "폭발통 연쇄 골목",
       "state": "running",
       "attempt": 1,
       "budget": 36,
@@ -42,11 +22,93 @@
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
         "qualityReasons": [
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      }
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "state": "running",
+      "attempt": 1,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      }
+    },
+    {
+      "key": "blast",
+      "name": "폭발통 연쇄 골목",
+      "state": "running",
+      "attempt": 3,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "직전 실패 원인 직접 수정: TOO_EASY / 최고 잔여 체력 과다 / 압박 조정",
+        "action": "scale:large",
+        "qualityReasons": [
           "TOO_EASY"
         ],
         "cause": "TOO_EASY",
         "source": "large-projectile",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "TOO_EASY",
+          "before": 0.13,
+          "after": 0.13,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.13,
+              "after": 0.13
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "scale:large"
+        },
         "error": null
       }
     },
