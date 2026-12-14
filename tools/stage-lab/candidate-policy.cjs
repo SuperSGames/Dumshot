@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-2";
+const revision="candidate-policy-3";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -61,13 +61,17 @@ function propose(L,stage,variant,others,preflight,rates={}){
  for(let pass=0;pass<3;pass++){
   const round=variant+3*pass;
   const targeted=base&&flags.length&&pass<2;
-  const strategy=pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
+  const routeTrial=targeted&&pass===0&&L.previewRoute&&!/IDLE|SIMPLE_ROUTE/.test(cause);
+  const windowTrial=routeTrial&&L.refineWindow&&variant!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route.length>10;
+  const strategy=windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
   try{
    let draft;
-   if(targeted)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
+   if(windowTrial)draft=L.refineWindow(base,variant);
+   else if(routeTrial)draft=require("../combat-slice.cjs").sample(["tactical",base,variant,turn],()=>L.previewRoute(base,[0,4,5,1,2,3][(variant+turn*3)%6]));
+   else if(targeted)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
    else if(strategy==="seed")draft=structuredClone(base);
    else draft=L.draftCandidate({...stage.settings,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
    if(!draft)continue;
@@ -78,9 +82,10 @@ function propose(L,stage,variant,others,preflight,rates={}){
    const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
    const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;
+   const margin=L.previewMargin?L.previewMargin(draft,cause.includes('MONSTER_STUCK')):0;
    const design=designScore(stage,draft);
    return {draft,hash,key,strategy,variant,design,rate,similarity,
-    score:rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
+    margin,score:margin+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
   }catch(error){failures.push("INVALID_LAYOUT");}
  }
  return {flags:[...new Set(failures.length?failures:["NO_NEW_CANDIDATE"])]};

@@ -861,6 +861,58 @@ function researchDiversity(d,opts={}){
  }
  return {summary:A.summarize(rows),rows};
 }
-return {measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+function previewRoute(d,variant){
+ const def=compile(d).definition,state=proven(d).state;
+ const simulate=require("./route-probability.cjs").simulate;
+ const probe=require("./weapon-route-probe.cjs").factory(C,simulate);
+ const result=probe.probe(d.id,def,state,{force:true,start:variant,limit:1});
+ const row=result.rows.filter(x=>x.name!=="authored"&&x.route.length>1&&x.route.length<=40)
+  .sort((a,b)=>Number(b.proof.won)-Number(a.proof.won)||b.proof.minHpPercent-a.proof.minHpPercent)[0];
+ if(!row)return null;
+ const q=copy(d);
+ q.route=row.route;q.routeStyle="custom";q.revision=(q.revision??1)+1;
+ q.answerPlan={version:1,method:"route-first",actions:q.route.slice(1).map(([tick,x,y])=>({tick,x,y,intent:"tactical reposition"}))};
+ return q;
+}
+function refineWindow(d,variant){
+ const shifts=[[0,-6,6],[0,6,-6],[-6,0,0],[6,0,0],[0,0,10],[0,0,-10],[-12,6,0],[12,-6,0],[0,12,0],[0,-12,0],[6,6,6],[-6,-6,-6],[0,3,0],[0,-3,0],[0,0,3],[0,0,-3],[3,0,0],[-3,0,0],[0,8,8],[0,-8,-8],[0,10,-10],[-9,0,6],[9,0,-6],[0,-10,10]];
+ let best=null;
+ for(let i=variant;i<shifts.length;i+=3){
+  if(i>=12&&best?.margin>=25)break;
+  const [dt,dx,dy]=shifts[i],q=copy(d);
+  q.route=q.route.map(([t,x,y],j)=>j?[Math.max(1,t+dt),Math.max(18,Math.min(396,x+dx)),Math.max(18,Math.min(662,y+dy))]:[t,x,y]);
+  q.routeStyle="custom";q.revision=(q.revision??1)+1;
+  q.answerPlan={version:1,method:"route-first",actions:q.route.slice(1).map(([tick,x,y])=>({tick,x,y,intent:"widen input window"}))};
+  const margin=previewMargin(q);
+  if(!best||margin>best.margin)best={q,margin};
+  if(margin>=45)break;
+ }
+ return best.q;
+}
+function previewMargin(d,geometry=false){
+ const def=compile(d).definition,state=proven(d).state;
+ const simulate=require("./route-probability.cjs").simulate;
+ const slice=require("../combat-slice.cjs");
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));let worst=100;
+ const idle=require("../combat-slice.cjs").sample(["idleProbe",def.spawns,def.turrets,def.obstacles,state,d.id,d.duration],()=>idleSample(d,def,state,1,"real-no-input"));
+ if(!idle.passed)return -200;
+ if(geometry){
+  for(const mode of ["real-no-input","fixed-origin"]){
+   const row=slice.sample(["geometry",def,state,mode],()=>idleSample(d,def,state,state.seed,mode));
+   if(!row.passed)return -200;
+  }
+  const rhythm=combatRhythm(d,def,state);
+  if(!rhythm.passed)return -150;
+ }
+ for(const dir of [0,-1,1]){
+  const route=d.route.map(([t,x,y],i)=>[i?Math.max(1,t+dir*6):0,clamp(x+dir*6,12,402),clamp(y-dir*6,12,668)]);
+  for(let i=1;i<route.length;i++)route[i][0]=Math.max(route[i][0],route[i-1][0]+1);
+  const r=slice.sample(["preview",d,state,dir],()=>simulate(C,d.id,def,route,{...state,seed:1}));
+  if(!r.won)return -100+dir*dir*50;
+  worst=Math.min(worst,r.minHpPercent);
+ }
+ return worst;
+}
+return {refineWindow,previewRoute,previewMargin,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

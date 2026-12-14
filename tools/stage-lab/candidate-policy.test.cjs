@@ -29,4 +29,11 @@ assert.deepEqual(batch,parallel);
 assert(stage.local.passed);
 for(let i=0;i<5;i++)policy.record(stage,stage.lastChoice,false);
 assert(stage.repairStats[choice.key].retired);
+const fragile={attempts:0,lastFlags:["INPUT_SENSITIVE"],settings:{seed:1},
+ seedCandidate:{route:Array(12).fill([0,207,460])}};
+const probes={...L,similarities:()=>[],previewRoute:()=>({v:2}),
+ refineWindow:(_,variant)=>({v:variant}),previewMargin:d=>[-200,52,21][d.v]};
+const choices=[0,1,2].map(i=>policy.propose(probes,fragile,i,[],()=>({passed:true})));
+assert.equal(policy.choose(choices).strategy,"window-1");
+assert.equal(policy.choose(choices.reverse()).margin,52);
 console.log("Mock design, witness, selection, single verification and retirement passed");
