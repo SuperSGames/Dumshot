@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:00:55.763Z",
+  "updatedAt": "2026-12-14T13:01:05.768Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,14 +13,14 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 8,
+      "attempt": 9,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
           "NO_CLEAR",
           "IDLE_TIMEOUT"
@@ -30,7 +30,7 @@
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
           "before": 1.9871500000000002,
-          "after": 1.9871500000000002,
+          "after": 2,
           "newFailures": [],
           "sourceDamage": null,
           "improved": false,
@@ -38,12 +38,12 @@
             {
               "gate": "CLEAR",
               "before": 2.016260162601626,
-              "after": 2.016260162601626
+              "after": 2.024390243902439
             },
             {
               "gate": "IDLE",
               "before": 1.9871500000000002,
-              "after": 1.9871500000000002
+              "after": 2
             },
             {
               "gate": "TOO_EASY",
@@ -61,9 +61,20 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "large-motion"
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 2.016260162601626,
+              "after": 2.024390243902439
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 2
+            }
+          ],
+          "tradeoff": true,
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       }
