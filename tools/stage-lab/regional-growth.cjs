@@ -49,6 +49,20 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const result={answer,route,source:route===def.route?"authored":"weapon-aware"};
   routeCache.set(key,result);return result;
  }
+ function* replayPredecessor(id,def,state,route){
+  const g=C.verificationStart(cp(state),id,{...def,route});
+  let i=0,overlap=0;
+  g.labNoFX=true;
+  while(!g.result&&g.tick<(def.duration+45)*60){
+   while(i+1<route.length&&route[i+1][0]<=g.tick)i++;
+   [,g.targetX,g.targetY]=route[i];
+   C.step(g,C.TICK);
+   if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;
+   if(g.tick%60===0)yield;
+  }
+  if(g.result!=="won"||(def.bossEncounter?!g.bossKilled:g.kills!==def.spawns.length||g.escaped)||overlap)return null;
+  return {mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};
+ }
  function buildStates(d,options={}){
   const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
   const seed=d.progression?.mapSeed??42,known=new Map(),invalid=[];
@@ -62,9 +76,14 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    try{
     for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
      const def=source.definition,k=id+"|"+C.fingerprint(def)+"|"+economy.key(economy.build(s))+"|"+C.fingerprint(s.labEconomy);
-     let game=memo.get(k);if(!game){const selected=answerFor(source.draft,def,s);const route=selected.route;const g=C.verificationStart(cp(s),id,{...def,route});let i=0,overlap=0;
-      while(!g.result&&g.tick<(def.duration+45)*60){while(i+1<route.length&&route[i+1][0]<=g.tick)i++;g.targetX=route[i][1];g.targetY=route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;}
-      if(g.result!=="won"||(def.bossEncounter?!g.bossKilled:g.kills!==def.spawns.length||g.escaped)||overlap)throw Error("predecessor replay failed "+id);game={mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};memo.set(k,game);
+     let game=memo.get(k);
+     if(!game){
+      const selected=answerFor(source.draft,def,s),route=selected.route;
+      const proof=require("../combat-slice.cjs").replay(["growth-predecessor",id,def,s,route],
+       ()=>replayPredecessor(id,def,s,route));
+      if(!proof)throw Error("predecessor replay failed "+id);
+      game=proof;
+      memo.set(k,game);
      }
      // finish() obtains the first-clear reward from stageData; expose only this candidate during settlement.
      const original=C.stageData[id],before=s.coins;C.stageData[id]=def;
@@ -73,7 +92,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
     }
     if(!C.pathOpen(s,C.node(seed,...d.id.split("-").map(Number))))throw Error("target not unlocked");
     states.push({mode,policy,shopSeed,route:route.slice(),build:economy.build(s),coins:s.coins,ledger,state:s});
-   }catch(e){errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",predecessor:/predecessor replay failed ([0-9]+-[0-4])/.exec(e.message)?.[1]??null,error:e.message,ledger});}
+   }catch(e){if(e.message==="yield combat slice")throw e;errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",predecessor:/predecessor replay failed ([0-9]+-[0-4])/.exec(e.message)?.[1]??null,error:e.message,ledger});}
   }
   const result={paths,states,errors,invalid};stateCache.set(cacheKey,result);return result;
  }

@@ -4,7 +4,12 @@ const {simulate}=require("./route-probability.cjs");
 function precisionFactory(C,simulate){
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),copy=x=>JSON.parse(JSON.stringify(x));
  function run(id,d,state,route,detail=false){
+  return require("../combat-slice.cjs").replay(["precision",C.version,id,d,state,route,detail],
+   ()=>inspectFrames(id,d,state,route,detail));
+ }
+ function* inspectFrames(id,d,state,route,detail){
   const g=C.verificationStart(copy(state),id,d);let i=0,overlap=0,minHp=g.hp,firstDamage=null,escape=null,minWall=Infinity,minEnemy=Infinity,peak={hostile:0,enemies:0},windows=[],prevHit=0;
+  g.labNoFX=true;
   if(detail)g.trace=[];
   for(let j=0;j<(d.duration+45)*60&&!g.result;j++){
    while(i+1<route.length&&route[i+1][0]<=g.tick)i++;
@@ -18,6 +23,7 @@ function precisionFactory(C,simulate){
     peak.hostile=Math.max(peak.hostile,g.hostile.length);peak.enemies=Math.max(peak.enemies,g.enemies.length);
     if(g.tick%30===0||g.result)windows.push({tick:g.tick,x:g.x,y:g.y,hp:g.hp,hostile:g.hostile.length,enemies:g.enemies.length,wallClearance:Number.isFinite(wall)?wall:null,enemyClearance:Number.isFinite(enemy)?enemy:null,kills:g.kills,escaped:g.escaped});
    }
+   if(g.tick%60===0)yield;
   }
   const result={won:g.result==="won"&&(d.survival||d.bossEncounter||g.kills===d.spawns.length&&!g.escaped)&&!overlap,result:g.result||"timeout",hp:g.hp,minHpPercent:100*minHp/g.maxHp,firstDamage,escape,overlap,kills:g.kills,ticks:g.tick,zoneHits:g.threats.zoneHits??0,zoneAttacks:g.threats.zoneAttacks??0,projectileHits:g.threats.hit,projectiles:g.threats.launched,clearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null};
   if(detail){const shots=new Map();for(const event of g.trace){if(event.event==="launch")shots.set(event.id,{...event,outcome:"active",minClearance:null});else if(shots.has(event.id)){const b=shots.get(event.id);b.outcome=event.event;b.endTick=event.tick;b.minClearance=event.minClearance;b.closestTick=event.closestTick??null;}}
@@ -26,6 +32,15 @@ function precisionFactory(C,simulate){
   return result;
  }
  function perturb(route,index,delay,dx,dy){const r=copy(route);const p=r[index];if(!p||index===0)return null;const t=p[0]+delay;if(t<=r[index-1][0]||(index+1<r.length&&t>=r[index+1][0]))return null;p[0]=t;p[1]=clamp(p[1]+dx,12,402);p[2]=clamp(p[2]+dy,12,668);return r;}
+ function scanStatic(id,d,state,{stopOnClear=false,simulateRoute=route=>run(id,d,state,route)}={}){
+  const rows=[];
+  for(const x of [24,69,138,207,276,345,390])for(const y of [30,115,205,295,385,475,565,655]){
+   const proof={x,y,...simulateRoute([[0,207,460],[1,x,y]])};
+   rows.push(proof);
+   if(stopOnClear&&proof.won)return {passed:false,rows,witness:proof};
+  }
+  return {passed:!rows.some(q=>q.won),rows};
+ }
  function analyze(id,d,state,options={}){
   const route=d.route;if(!Array.isArray(route)||route.length<2||route.length>40)throw Error("precision analysis needs 1..39 authored decisions");
   const full=options.full!==false,base=run(id,d,state,route,true),actions=[],cache=new Map();
@@ -43,10 +58,10 @@ function precisionFactory(C,simulate){
    const n=full?24:12,rows=[];for(let j=0;j<n;j++){const r=copy(route);for(let i=1;i<r.length;i++){const lo=r[i-1][0]+1,hi=i+1<route.length?route[i+1][0]-1:Math.round(d.duration*60);r[i][0]=clamp(route[i][0]+Math.round((rnd()*2-1)*dt),lo,hi);r[i][1]=clamp(route[i][1]+Math.round((rnd()*2-1)*px),12,402);r[i][2]=clamp(route[i][2]+Math.round((rnd()*2-1)*px),12,668);}rows.push(evalRoute(r));}
    combined.push({maxTickError:dt,maxPositionError:px,trials:n,wins:rows.filter(x=>x.won).length,minHpPercent:Math.min(...rows.map(x=>x.minHpPercent)),failures:rows.map((x,i)=>({sample:i,...x})).filter(x=>!x.won)});
   }
-  const staticTests=[];for(const x of [24,69,138,207,276,345,390])for(const y of [30,115,205,295,385,475,565,655]){const q=evalRoute([[0,207,460],[1,x,y]]);staticTests.push({x,y,...q});}
+  const staticTests=options.staticTests??scanStatic(id,d,state,{simulateRoute:evalRoute}).rows;
   const flags=[];if(!base.won)flags.push("PRECISION_ANSWER_FAILED");if(!actions.some(x=>x.essential))flags.push("NO_ESSENTIAL_ACTION");if(staticTests.some(x=>x.won))flags.push("STATIC_POSITION_CLEAR");if(actions.some(x=>x.timing.some(y=>Math.abs(y.ticks)<=6&&(y.invalid||!y.won))||x.position.some(y=>Math.abs(y.dx)+Math.abs(y.dy)<=6&&!y.won)))flags.push("LOCAL_INPUT_FRAGILE");if(combined[0].wins<combined[0].trials)flags.push("COMBINED_INPUT_FRAGILE");
   return {model:"actual 60Hz combat; finite sampled perturbations; not continuous safety proof or human success rate",base,actions,combined,staticTests,flags,uniqueReplays:cache.size+1,essentialActions:actions.filter(x=>x.essential).length};
  }
- return {analyze,inspect:(id,d,state,route=d.route)=>run(id,d,state,route,true)};
+ return {analyze,scanStatic,inspect:(id,d,state,route=d.route)=>run(id,d,state,route,true)};
 }
 module.exports=precisionFactory(loadCore(),simulate);

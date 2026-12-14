@@ -103,7 +103,9 @@ function verifyUncached(C,id,d,state=null,options={}){
     add(name,route);
     simpleWins+=Number(candidates.at(-1).won);
     if(fast&&Number.isFinite(options.maxSimpleWinRate)&&simpleWins/totalSimple>options.maxSimpleWinRate){
-      return {...reject("SIMPLE_ROUTE_WIN_RATE"),simpleWins,totalSimple};
+      const winner=candidates.at(-1);
+      return {...reject("SIMPLE_ROUTE_WIN_RATE"),simpleWins,totalSimple,
+        failedSimple:{name:winner.name,route:winner.route,hp:winner.minHpPercent,seed:1}};
     }
   }
   for(const y of [340,460,570])for(const bias of [0,1])add("avoid-"+y+"-"+bias,center,g=>{let best=null;for(const x of [55,115,175,235,295,355]){if(C.blocked(g,x,y,18))continue;let score=-Math.hypot(g.x-x,g.y-y)*.1+bias*x*.001;for(const e of g.enemies){let dist=Math.hypot(e.x-x,e.y-y);score+=Math.min(dist,180)*.06;if(dist<85)score-=(85-dist)*2;}for(const b of g.hostile){const dist=Math.hypot(b.x+b.vx*.22-x,b.y+b.vy*.22-y);if(dist<70)score-=(70-dist)*3;}if(!best||score>best.score)best={score,p:[x,y]};}return best?best.p:[207,y];});

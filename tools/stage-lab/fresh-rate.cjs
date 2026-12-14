@@ -12,7 +12,7 @@ function report(directory){
  const elapsedMs=Date.parse(live.updatedAt)-live.startedAt;
  const result={engine,policy,mapSeed,workers,errors,scope:"Fresh LOCAL only, one attempt per stage",
   elapsedMs,wins,total:rows.length,rate:wins/rows.length,
-  passedPerHour:wins*3600000/Math.max(1,elapsedMs),meetsTarget:wins*3600000>=20*elapsedMs,rows};
+  passedPerHour:wins*3600000/Math.max(1,elapsedMs),localScreeningReached20PerHour:wins*3600000>=20*elapsedMs,certifiedStages:0,rows};
  fs.writeFileSync(path.join(directory,"report.json"),JSON.stringify(result,null,2)+"\n");
  return result;
 }
@@ -24,7 +24,7 @@ async function main(){
  const file=path.join(directory,"region-1-seed-"+mapSeed+".json");
  fs.writeFileSync(file,JSON.stringify(b));
  console.log(directory,n);
- const pool=require("./region-parallel.cjs").create(4,{directory});
+ const pool=require("./region-parallel.cjs").create(4,{directory,basicOnly:true});
  try{
   const result=await pool.step(1,mapSeed,n);
   const rows=JSON.parse(fs.readFileSync(file)).stages;

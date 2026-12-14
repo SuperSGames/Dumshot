@@ -6,7 +6,7 @@ const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
 const gate=require("./lab-repair-gate.cjs");
 const makeQueue=require("./work-queue.cjs").create;
 const workerSource=`const {parentPort,workerData}=require("node:worker_threads");
-try{const R=require(workerData.module).factory(require(workerData.core));let progress;parentPort.on("message",m=>{try{const b=m.batch;const slice=require(workerData.slice);if(!m.resumeReplay)progress={};slice.begin(m.rows,12000,progress);let error;try{R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0,candidateOnly:!!m.candidateOnly,choice:m.choice});}catch(e){error=e;}if(slice.end()){parentPort.postMessage({rows:m.rows,replayPending:!!progress.iterator});return;}if(error)throw error;// Only regional dependency checks can replace an entire batch.
+try{const R=require(workerData.module).factory(require(workerData.core));let progress;parentPort.on("message",m=>{try{const b=m.batch;const slice=require(workerData.slice);if(!m.resumeReplay)progress={};slice.begin(m.rows,12000,progress);let error;try{R.step(b,{targetId:m.id,deferGrowth:m.basicOnly,deferCrossStageRepair:true,repairVariant:m.variant??0,candidateOnly:!!m.candidateOnly,choice:m.choice});}catch(e){error=e;}if(slice.end()){parentPort.postMessage({rows:m.rows,replayPending:!!progress.iterator});return;}if(error)throw error;// Only regional dependency checks can replace an entire batch.
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
  ?{auditRevision:b.auditRevision,productionRevision:b.productionRevision,stages:b.stages.filter(s=>s.id===m.id)}
  :b;
@@ -18,7 +18,7 @@ function slot(){
  w.on("exit",code=>{failure=Error("regional worker exited "+code);if(pending){pending.reject(failure);pending=null;}});
  return {run(m){if(failure)return Promise.reject(failure);return new Promise((resolve,reject)=>{pending={resolve,reject};w.postMessage(m);});},close:()=>w.terminate(),terminate:()=>w.terminate()};
 }
-function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
+function create(workers=5,{directory=path.join(__dirname,"region-batches"),basicOnly=false}={}){
  if(!Number.isInteger(workers)||workers<1||workers>24)throw Error("workers 1..24");
 
  const startedAt=Date.now(),jobs=new Map(),timings=new Map(),errors=[];
@@ -54,12 +54,12 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
    const now=Date.now(),pending=new Set(b.recheckPending??[]);
    const status={region,mapSeed,engine,policy,previews,queued:work.size,commit:process.env.LAB_COMMIT??process.env.GITHUB_SHA,
     startedAt,checkpointAt:fs.statSync(f).mtimeMs,finished,errors,jobs:[...jobs.values()],
-    rate:finished*60000/Math.max(1,now-startedAt),newLocalPasses,passedPerHour:newLocalPasses*3600000/Math.max(1,now-startedAt),runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
+    rate:finished*60000/Math.max(1,now-startedAt),newLocalPasses,localPassesPerHour:newLocalPasses*3600000/Math.max(1,now-startedAt),certifiedStages:R.certified(b)?b.stages.length:0,runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
    const out=process.env.LAB_LIVE_PATH||path.join(path.dirname(f),"region-live-status.json");
    fs.writeFileSync(out+".tmp",JSON.stringify(status)+"\n");fs.renameSync(out+".tmp",out);
   };
   const allowed=repairIds;
-  const targets=repairIds??(process.env.LAB_RECHECK_ONLY==='1'?(b.recheckPending??[]):R.parallelTargets(b,b.stages.length)).filter(id=>!allowed||allowed.includes(id)).slice(0,remaining);
+  const targets=repairIds??(process.env.LAB_RECHECK_ONLY==='1'?(b.recheckPending??[]):R.parallelTargets(b,b.stages.length,{basicOnly})).filter(id=>!allowed||allowed.includes(id)).slice(0,remaining);
   if(!targets.length){
    if(!allowed&&!process.env.LAB_RECHECK_ONLY&&!stopping){R.step(b);save();completed++;}
    live();return {summary:R.summary(b),steps:completed};
@@ -68,7 +68,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
   for(const id of new Set(targets)){
    const s=b.stages.find(x=>x.id===id);
    reserved.add(id);
-   const base={id,batch:b,basePhase:phase,baseStage:R.targetStamp(s,phase),baseCohort:b.cohort,baseSteps:b.steps};
+   const base={id,batch:b,basicOnly,basePhase:phase,baseStage:R.targetStamp(s,phase),baseCohort:b.cohort,baseSteps:b.steps};
    if(phase==="BUILD"&&!gate.blocked(s)){
     waves.set(id,[]);
     for(const variant of [0,1,2])work.push({...base,kind:"repair-candidate",variant,candidateOnly:true});
