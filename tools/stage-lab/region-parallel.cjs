@@ -4,6 +4,7 @@
 const fs=require("node:fs"),path=require("node:path"),{Worker}=require("node:worker_threads");
 const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
 const gate=require("./lab-repair-gate.cjs");
+const makeQueue=require("./work-queue.cjs").create;
 const workerSource=`const {parentPort,workerData}=require("node:worker_threads");
 try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;R.step(b,{targetId:m.id,deferGrowth:true});// Only regional dependency checks can replace an entire batch.
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
@@ -27,7 +28,7 @@ function create(workers=5){
  async function step(region,mapSeed,remaining=workers){
   const f=path.join(__dirname,"region-batches","region-"+region+"-seed-"+mapSeed+".json");
   let b=JSON.parse(fs.readFileSync(f,"utf8"));R.upgradeAudit(b);
-  const phase=b.phase,active=new Map(),reserved=new Set(),attempted=new Set(),limit=remaining;let completed=0,scheduled=0;
+  const phase=b.phase,active=new Map(),reserved=new Set(),attempted=new Set(),work=makeQueue(),limit=remaining;let completed=0,scheduled=0;
   const save=()=>{fs.writeFileSync(f+".tmp",JSON.stringify(b,null,2)+"\n");fs.renameSync(f+".tmp",f);};
   const live=()=>{
    const now=Date.now(),pending=new Set(b.recheckPending??[]);
@@ -39,8 +40,8 @@ function create(workers=5){
   };
   function fill(){
    if(b.phase!==phase||stopping){live();return;}
-   const candidates=R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id));
-   candidates.sort((a,z)=>Number(attempted.has(a))-Number(attempted.has(z)));
+   for(const id of R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id)))work.push({id,kind:gate.blocked(b.stages.find(s=>s.id===id))?"repair":"stage",variant:b.stages.find(s=>s.id===id)?.attempts??0});
+   const candidates=work.take(pool.length).map(x=>x.id);
    for(let i=0;i<pool.length&&scheduled<limit;i++){
     if(active.has(i)||!candidates.length)continue;
     const id=candidates.shift(),s=b.stages.find(x=>x.id===id);reserved.add(id);attempted.add(id);scheduled++;
