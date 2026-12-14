@@ -929,7 +929,6 @@ function refineWindow(d,variant){
 function previewMargin(d,geometry=false,observed=null){
  const def=compile(d).definition,state=proven(d).state;
  const simulate=require("./route-probability.cjs").simulate;
- const slice=require("../combat-slice.cjs");
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));let worst=100;
  const idle=idleEvidence(d,def,state,1,"real-no-input");
  if(!idle.passed){if(observed)observed.flags=[idle.reason];return -200;}
@@ -948,7 +947,7 @@ function previewMargin(d,geometry=false,observed=null){
  for(const dir of [0,-1,1]){
   const route=d.route.map(([t,x,y],i)=>[i?Math.max(1,t+dir*6):0,clamp(x+dir*6,12,402),clamp(y-dir*6,12,668)]);
   for(let i=1;i<route.length;i++)route[i][0]=Math.max(route[i][0],route[i-1][0]+1);
-  const r=slice.sample(["preview",d,state,dir],()=>simulate(C,d.id,def,route,{...state,seed:1}));
+  const r=simulate(C,d.id,def,route,{...state,seed:1});
   if(!r.won)return -100+dir*dir*50;
   worst=Math.min(worst,r.minHpPercent);
  }

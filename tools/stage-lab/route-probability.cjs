@@ -1,5 +1,9 @@
 "use strict";
+const {replay}=require("../combat-slice.cjs");
 function simulate(C,id,d,route,state=null){
+ return replay(["route-probability",C.version,id,d,route,state],()=>simulateFrames(C,id,d,route,state));
+}
+function* simulateFrames(C,id,d,route,state){
  const g=C.verificationStart(state?JSON.parse(JSON.stringify(state)):C.blank(),id,d);let i=0,minHp=g.hp,overlaps=0,movement=0,damage=0;
  g.labNoFX=true;
  for(let j=0;j<Math.ceil((d.duration+45)/C.TICK)&&!g.result;j++){
@@ -7,6 +11,7 @@ function simulate(C,id,d,route,state=null){
   g.targetX=route[i][1];g.targetY=route[i][2];let x=g.x,y=g.y,hp=g.hp;C.step(g,C.TICK);
   minHp=Math.min(minHp,g.hp);damage+=Math.max(0,hp-g.hp);movement+=Math.hypot(g.x-x,g.y-y);
   if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlaps++;
+  if(g.tick%60===0)yield;
  }
  return {won:g.result==="won"&&(d.survival||d.bossEncounter||g.kills===d.spawns.length&&g.escaped===0)&&!overlaps,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:g.hp,maxHp:g.maxHp,minHp,minHpPercent:100*minHp/g.maxHp,earned:g.earned,damage,movement,overlaps,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null}};
 }

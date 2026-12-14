@@ -1,6 +1,6 @@
 "use strict";
 // Weapon-aware, visible-state tactical probes; never substitutes for strict authored-route proof.
-const {sample,replay}=require("../combat-slice.cjs");
+const {replay}=require("../combat-slice.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function factory(C,simulate){
  function probe(id,def,state,{limit=4,force=false,start=0,tacticalOnly=false}={}){
@@ -34,7 +34,7 @@ function factory(C,simulate){
     }
     return route;
    });
-   const proof=sample(["tactical-proof",id,def,route,state],()=>simulate(C,id,def,route,state));rows.push({name:"tactical-"+variant,proof,route});
+   const proof=simulate(C,id,def,route,state);rows.push({name:"tactical-"+variant,proof,route});
   }
   // A long successful route is valuable: reduce redundant inputs and replay the result.
   const long=rows.filter(x=>x.proof.won&&x.proof.minHpPercent>=40&&x.route.length>40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent).slice(0,2);
@@ -50,7 +50,7 @@ function factory(C,simulate){
     }
     route.splice(best,1);
    }
-   const proof=sample(["tactical-proof",id,def,route,state],()=>simulate(C,id,def,route,state));
+   const proof=simulate(C,id,def,route,state);
    rows.push({name:row.name+"-compact-"+bias,proof,route});
    if(proof.won&&proof.minHpPercent>=40)break;
   }
