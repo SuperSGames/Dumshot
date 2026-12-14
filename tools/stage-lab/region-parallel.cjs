@@ -77,6 +77,27 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
   const snapshot=structuredClone(b);
   const lessons=new Map();
   const failures=[];
+  function settlePreview(unit,stage,result){
+   const {id,variant}=unit,wave=waves.get(id);
+   const preview=result?.batch.stages[0].candidatePreview;
+   wave.push({result,variant,preview});
+   previews.push({stage,variant,margin:preview?.margin,fit:preview?.design?.fit?.score,
+    flags:preview?.design?.observed?.flags??result?.batch.stages[0].lastFlags??["WORKER_FAILED"],trial:preview?.revisionTrial});
+   if(wave.length<3)return null;
+   waves.delete(id);
+   lessons.delete(id);
+   const best=require("./candidate-policy.cjs").choose(wave.map(row=>row.preview));
+   const winner=best?wave.find(row=>row.preview===best):wave.filter(row=>row.result).sort((a,z)=>a.variant-z.variant)[0];
+   if(!winner){
+    failures.push({stage,kind:"repair-candidate",error:"all three candidate jobs failed"});
+    return null;
+   }
+   if(!winner.preview)return winner.result;
+   previews.find(row=>row.stage===stage&&row.variant===winner.variant).selected=true;
+   work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,
+    choice:winner.preview,rows:winner.result.evidence??{},retry:0});
+   return null;
+  }
   async function drain(i){
    while(work.size&&!stopping){
     const [unit]=work.take();
@@ -100,8 +121,10 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
      await pool[i].close();pool[i]=slot();
      errors.push({id,kind,error:error.message});
      if(!unit.retry)work.push({...unit,retry:1});
+     else if(unit.candidateOnly)result=settlePreview(unit,stage,null);
      else failures.push({stage,kind,error:error.message});
-     continue;
+     if(!result)continue;
+     unit.candidateOnly=false;
     }finally{clearTimeout(timer);jobs.delete(i);}
     const ms=Date.now()-started;
     console.log(JSON.stringify({stage,kind,variant,ms,resume:!!result.rows}));
@@ -109,29 +132,18 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
     timing.jobs++;timing.totalMs+=ms;timing.maxMs=Math.max(ms,timing.maxMs);
     timings.set(id,timing);
     if(result.rows){
-     if(Object.keys(result.rows).length<=Object.keys(unit.rows??{}).length){
-      failures.push({stage,kind,error:"no progress"});continue;
-     }
-     work.push({...unit,rows:result.rows,slice:(unit.slice??0)+1,retry:0});
-     continue;
-    }
-    if(unit.candidateOnly){
-     const wave=waves.get(id);
-     wave.push({result,variant,preview:result.batch.stages[0].candidatePreview});
-     const preview=wave.at(-1).preview;
-     previews.push({stage,variant,margin:preview?.margin,fit:preview?.design?.fit?.score,
-      flags:preview?.design?.observed?.flags??result.batch.stages[0].lastFlags,trial:preview?.revisionTrial});
-     if(wave.length<3)continue;
-     const best=require("./candidate-policy.cjs").choose(wave.map(x=>x.preview));
-     const winner=best?wave.find(x=>x.preview===best):wave.find(x=>x.variant===0);
-     waves.delete(id);
-     lessons.delete(id);
-     if(winner.preview){
-      previews.find(row=>row.stage===stage&&row.variant===winner.variant).selected=true;
-      work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,choice:winner.preview,rows:winner.result.evidence??{},retry:0});
+     if(Object.keys(result.rows).length>Object.keys(unit.rows??{}).length){
+      work.push({...unit,rows:result.rows,slice:(unit.slice??0)+1,retry:0});
       continue;
      }
-     result=winner.result;
+     if(unit.candidateOnly)result=settlePreview(unit,stage,null);
+     else failures.push({stage,kind,error:"no progress"});
+     if(!result)continue;
+     unit.candidateOnly=false;
+    }
+    if(unit.candidateOnly){
+     result=settlePreview(unit,stage,result);
+     if(!result)continue;
     }
     if((phase==="GROWTH"||phase==="STRICT")&&(b.phase!==phase||b.cohort!==result.baseCohort)){
      reserved.delete(id);

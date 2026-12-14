@@ -1,6 +1,7 @@
 "use strict";
 function simulate(C,id,d,route,state=null){
  const g=C.verificationStart(state?JSON.parse(JSON.stringify(state)):C.blank(),id,d);let i=0,minHp=g.hp,overlaps=0,movement=0,damage=0;
+ g.labNoFX=true;
  for(let j=0;j<Math.ceil((d.duration+45)/C.TICK)&&!g.result;j++){
   while(i+1<route.length&&route[i+1][0]<=g.tick)i++;
   g.targetX=route[i][1];g.targetY=route[i][2];let x=g.x,y=g.y,hp=g.hp;C.step(g,C.TICK);

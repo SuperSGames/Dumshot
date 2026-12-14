@@ -35,6 +35,7 @@ function verifyUncached(C,id,d,state=null,options={}){
   function simulateRoute(route,policy,seed){
     check(route.length&&route.every((p,i)=>Array.isArray(p)&&p.length===3&&Number.isInteger(p[0])&&(i?p[0]>route[i-1][0]:p[0]===0)&&Number.isFinite(p[1])&&Number.isFinite(p[2])&&p[1]>=12&&p[1]<=402&&p[2]>=12&&p[2]<=668),"invalid route");
     const st=state?JSON.parse(JSON.stringify(state)):C.blank();st.seed=seed;const g=C.verificationStart(st,id,d);let i=0,minHp=g.hp,damage=0,movement=0,playerOverlap=0,enemyOverlap=0,peak=0;const record=route.map(p=>p.slice());
+    g.labNoFX=true;
     for(let j=0;j<limit&&!g.result;j++){
       if(policy&&g.tick%30===0){const p=policy(g),last=record.at(-1);if(last[1]!==p[0]||last[2]!==p[1]){if(last[0]===g.tick)record.pop();record.push([g.tick,...p]);}}
       while(i+1<record.length&&record[i+1][0]<=g.tick)i++;

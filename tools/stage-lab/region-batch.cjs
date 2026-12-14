@@ -6,7 +6,7 @@ const gate=require("./lab-repair-gate.cjs");
 const adaptive=require("./adaptive-review.cjs");
 const triage=require("./failure-triage.cjs");
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const AUDIT_REVISION="pack-burst-9";
+const AUDIT_REVISION="collision-cache-10";
 const styles=["intercept","depth-shift","three-lane","diagonal"],patterns=["mixed","pincer","gauntlet","ambush","corridor","rear","crossfire"],terrains=["brick","dirt","stone","grass","asphalt"];
 function repairSettings(settings,flags=[],iteration=0){
  const s=copy(settings),t={density:1,spacing:16,clearance:22,entryClear:12,pressure:1,windup:1,turretOffset:0,frontBias:0,arenaAt:.58,cover:4,fireTempo:1,waveIntensity:1,turretHp:1,turretDamage:1,sustained:0,turretCadence:3.5,turretProjectileSpeed:100,sustainedDamage:24,fireLanes:0,...s.tuning},has=(...names)=>names.some(x=>flags.includes(x));let action="NEW_LAYOUT";
@@ -92,7 +92,7 @@ function factory(L){
    const i=options.targetId?b.recheckPending.indexOf(options.targetId):0;if(i<0)throw Error("recheck target missing");const id=b.recheckPending.splice(i,1)[0];if(!id){delete b.recheckPending;b.phase="BUILD";return summary(b);}
    const s=b.stages.find(x=>x.id===id);try{const r=L.screenCandidate(s.draft,b.stages.filter(x=>x!==s&&x.draft).map(x=>x.draft));if(r.passed){s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic};s.lastFlags=[];s.phase="LOCAL_ONLY";s.history.push({phase:"RECHECK",action:"CURRENT_ENGINE_REVALIDATED"});}
    else{const witness=r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;s.seedCandidate=copy(s.draft);failStage(b,s,r.flags,{witness,evidence},"RECHECK");b.phase="RECHECK";}}
-   catch(e){s.seedCandidate=copy(s.draft);failStage(b,s,["INVALID_LAYOUT"],{error:e.message},"RECHECK");b.phase="RECHECK";}
+   catch(e){if(e.message==="yield combat slice")throw e;s.seedCandidate=copy(s.draft);failStage(b,s,["INVALID_LAYOUT"],{error:e.message},"RECHECK");b.phase="RECHECK";}
    return summary(b);
   }
   if(b.phase==="BUILD"){
@@ -132,7 +132,7 @@ function factory(L){
     }
     if(!r.passed){const round=(s.activeRepairRound??-1)+1;delete s.activeRepairRound;const witness=r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;s.repairCandidate={draft:copy(d),round,witness,evidence};failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null,layout:r.density?.flags??[],idle:r.basic?.primary?.result??null,witness,evidence,rhythm:r.basic?.rhythm?.flags??[] },"BUILD",d);}
     else{delete s.activeRepairRound;delete s.repairCandidate;let early=null;if(!options.deferGrowth&&connected(s)&&typeof L.candidateGrowth==="function"){const candidates=[...(b.previous??[]),...(b.older??[]),...others],key=b.cohort;if(earlyCached?.key!==key)earlyCached={key,session:L.candidateGrowth(candidates)};early=earlyCached.session.audit(d,L.compile(d).definition,{shortestOnly:true,fast:true});if(!early.passed&&!early.flags.includes("GROWTH_PATH_UNPROVEN")){const dep=early.errors?.find(e=>e.predecessor),source=dep&&b.stages.find(q=>q.id===dep.predecessor);if(source){failStage(b,source,["GROWTH_PATH_REPLAY_FAILED"],{requiredBy:s.displayId,error:dep.error},"EARLY_GROWTH");return summary(b);}const failure=early.rows?.find(x=>x.answer&&!x.answer.passed);let probe=null;if(failure&&typeof L.weaponRouteProbe==="function"){const actual=earlyCached.session.buildStates(d,{shortestOnly:true}).states.find(x=>x.mode===failure.mode&&x.policy===failure.policy&&x.shopSeed===failure.shopSeed);if(actual){const p=L.weaponRouteProbe(d,actual.state,2);probe={policy:failure.policy,alternativeWon:p.passed,name:p.best.name,hp:p.best.proof.minHpPercent,kills:p.best.proof.kills,route:p.passed?p.best.route:null};}}failStage(b,s,early.flags,{probe,builds:early.rows?.map(x=>({policy:x.policy,build:x.build,coins:x.coins,idle:x.idle?.result,answer:x.answer?.result})),errors:early.errors},"EARLY_GROWTH");return summary(b);}}s.draft=d;s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic,earlyGrowth:early?.passed?{passed:true,uniqueBuilds:early.uniqueBuilds,rows:early.rows.map(x=>({policy:x.policy,shopSeed:x.shopSeed,build:x.build,coins:x.coins}))}:null};s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}
-   }catch(e){failStage(b,s,["INVALID_LAYOUT"],{error:e.message},"BUILD");}
+   }catch(e){if(e.message==="yield combat slice")throw e;failStage(b,s,["INVALID_LAYOUT"],{error:e.message},"BUILD");}
    return summary(b);
   }
   if(b.phase==="GROWTH"){
@@ -144,7 +144,7 @@ function factory(L){
      else failStage(b,s,q.flags,{failed:q.rows?.filter(x=>!x.passed).map(x=>({mode:x.mode,policy:x.policy,build:x.build,idle:x.idle?.result,answer:x.answer?.result}))},"GROWTH");
     }else if(q.paths.missing.length){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"MISSING_REGION_PREDECESSORS",missing:q.paths.missing};}
     else{s.growth={passed:true,cohort:b.cohort,uniqueBuilds:q.uniqueBuilds,rows:q.rows.map(x=>({mode:x.mode,policy:x.policy,shopSeed:x.shopSeed,coins:x.coins,build:x.build,idle:x.idle.result,hp:x.answer.hp,kills:x.answer.kills}))};s.phase="GROWTH_PASSED";}
-   }catch(e){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_ERROR",error:e.message};}
+   }catch(e){if(e.message==="yield combat slice")throw e;b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_ERROR",error:e.message};}
    return summary(b);
   }
   if(b.phase==="STRICT"){
@@ -152,7 +152,7 @@ function factory(L){
    try{const q=L.assess(s.draft,session(b)),similar=L.similarities(s.draft,b.stages.filter(x=>x!==s).map(x=>x.draft)).filter(x=>x.score>=.85);
     if(!q.qualityPassed||similar.length){const flags=[...(q.strictWarnings??q.unsupported??[]),...(similar.length?["DUPLICATE"]:[])];if(flags.includes("GROWTH_COVERAGE_INCOMPLETE")){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_COVERAGE_INCOMPLETE",flags};}else failStage(b,s,flags,{status:q.status,simpleWinRate:q.simpleWinRate??null},"STRICT");}
     else{s.strict={passed:true,cohort:b.cohort,fingerprint:q.fingerprint??s.local.fingerprint,flags:[]};s.phase="QUALIFIED";}
-   }catch(e){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"STRICT_ERROR",error:e.message};}
+   }catch(e){if(e.message==="yield combat slice")throw e;b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"STRICT_ERROR",error:e.message};}
    return summary(b);
   }
   if(b.phase==="CURVE"){

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 5.33</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>덤샷 5.34</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10130f;color:#f2f0e3;font-family:var(--game-font)}#app{width:414px;height:896px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#252a24;padding:10px 12px;display:flex;flex-direction:column;gap:10px}button{font:inherit;color:inherit;background:#40493b;border:1px solid #747c68;padding:12px;cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:1;filter:grayscale(.82) brightness(.76);cursor:default}button.chosen{border:2px solid #f3df91}header{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px}header small{font-size:12px}header b{font-size:20px}.back{padding:4px 12px;font-size:24px}.home{display:flex;flex:1;flex-direction:column;justify-content:center;gap:18px;text-align:center}.logo{width:100%;max-height:350px;object-fit:contain}.home button{font-size:24px;padding:20px}.home small,.foot{font-size:12px;color:#b9bcae;text-align:center}.mapScroll{flex:1;min-height:0;overflow:auto}.mapRows{display:flex;flex-direction:column;gap:0}.mapRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.node{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;background:transparent}.nodeMark{line-height:1;color:#e5d299}.tier1{font-size:32px}.tier2{font-size:38px}.tier3{font-size:50px;color:#ef9277}.links{text-align:center;color:#808775;letter-spacing:6px;height:24px}.detail{min-height:150px;max-height:220px;overflow:auto;padding:8px;border-top:1px solid #77806a}.detail p{margin:5px 0}.preview{width:100%;height:70px;object-fit:contain}.shopScroll{flex:1;min-height:0;overflow:auto}.shopScroll h2{font-size:20px;margin:14px 0 6px}.offer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #555c50}.offer small{display:block;color:#c2c8b7}.offer button{padding:8px}.hud{font-size:14px;text-align:center}canvas{width:390px;height:640.58px;touch-action:none;background:#1a201a;align-self:center;display:block}p{margin:8px 0}#enter,#continue{font-size:20px}
 .mapRow{margin-bottom:8px}.node{font-size:11px;min-height:100px}.node small{font-size:10px}.node.locked{opacity:1;filter:grayscale(.82) brightness(.76)}.node.open{border-color:#b8d88b}.node.checkpoint{border-color:#ef9277}.edges{color:#e4d6a0}.handTabs{display:flex;gap:8px}.handTabs button{flex:1}.node.cleared{border-color:#739bbd;color:#a7d7f4}.node.cleared .nodeMark{color:#a7d7f4}.node.open{background:#344435}.mapScroll .handTabs button{font-size:12px;padding:8px 2px}.node small.edges{font-size:9px}
 /* Rix Yeoljeongdo by Fontrix. Do Hyeon remains a local fallback (SIL OFL 1.1). Fixed 414x896 logical pixels. */
@@ -565,7 +565,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
 </style></head><body><div id="app"></div><script src="assets/lab/five-runtime.js?v=525"></script>
 <script>const C=(function makeCore(){
-  const version="5.33";
+  const version="5.34";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20016,20 +20016,38 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    }return false;
   }
   function blocked(g,x,y,r=12){return g.obstacles.some(o=>maskPoint(g,o,x,y,r));}
+  const maskRowEnds=new WeakMap();
+  function maskRowEnd(mask,j){
+    let ends=maskRowEnds.get(mask);
+    if(!ends){
+      const rows=mask[5];ends=new Uint16Array(rows.length);
+      ends[rows.length-1]=rows.length;
+      for(let i=rows.length-2;i>=0;i--){
+        const next=rows[i+1];
+        ends[i]=rows[i].length===next.length&&rows[i].every((x,k)=>x===next[k])?ends[i+1]:i+1;
+      }
+      maskRowEnds.set(mask,ends);
+    }
+    return ends[j];
+  }
   function maskSweep(g,o,x,y,nx,ny,r=0,anyHit=false){
    if(outsideRows(g,o,Math.min(y,ny)-r,Math.max(y,ny)+r))return Infinity;
    const m=obstacleMask(g,o);if(!m)return Infinity;const q=obstacleRect(g,o),s=q.h/256;
    const bounds={x:q.x+m[1]*s-r,y:q.y+m[2]*s-r,w:(m[3]-m[1])*s+2*r,h:(m[4]-m[2])*s+2*r};
    if(segmentRect(x,y,nx,ny,bounds)===Infinity)return Infinity;
    const lo=Math.max(m[2],Math.floor((Math.min(y,ny)-r-q.y)/s)),hi=Math.min(m[4],Math.floor((Math.max(y,ny)+r-q.y)/s)+1);
+   const minX=Math.min(x,nx)-r,maxX=Math.max(x,nx)+r;
    let best=Infinity;
-   for(let j=lo;j<hi;j++){const row=m[5][j],top=q.y+j*s,bottom=top+s;
+   // Adjacent identical rows form one solid strip, even after radius expansion.
+   for(let j=lo;j<hi;){
+    const end=Math.min(hi,maskRowEnd(m,j)),row=m[5][j],top=q.y+j*s,height=(end-j)*s,bottom=top+height;
+    j=end;
     for(let i=0;i<row.length;i+=2){const left=q.x+row[i]*s,right=q.x+row[i+1]*s;
-     if(Math.max(x,nx)+r<left||Math.min(x,nx)-r>right)continue;
-     const broad=segmentRect(x,y,nx,ny,{x:left-r,y:top-r,w:right-left+2*r,h:s+2*r});if(broad>=best)continue;
+     if(maxX<left||minX>right)continue;
+     const broad=segmentRect(x,y,nx,ny,{x:left-r,y:top-r,w:right-left+2*r,h:height+2*r});if(broad>=best)continue;
      if(!r){if(anyHit)return broad;best=broad;continue;}
      // Rounded Minkowski expansion: two strips and the four corner circles.
-     let hit=Math.min(segmentRect(x,y,nx,ny,{x:left-r,y:top,w:right-left+2*r,h:s}),segmentRect(x,y,nx,ny,{x:left,y:top-r,w:right-left,h:s+2*r}));
+     let hit=Math.min(segmentRect(x,y,nx,ny,{x:left-r,y:top,w:right-left+2*r,h:height}),segmentRect(x,y,nx,ny,{x:left,y:top-r,w:right-left,h:height+2*r}));
      if(hit>0)for(const cx of [left,right])for(const cy of [top,bottom])hit=Math.min(hit,circleSweep(x-cx,y-cy,nx-cx,ny-cy,r));
      if(anyHit&&hit!==Infinity)return hit;best=Math.min(best,hit);if(best===0)return 0;
     }
@@ -20175,25 +20193,46 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   }
   const navEdges=new WeakMap();
   function enemyDetour(g,e,r,goalX=g.x,goalY=g.y){
-    // Visibility graph of inflated obstacle corners. Every edge is collision-tested.
-    const nodes=[[e.x,e.y],[goalX,goalY]],seen=new Set(),margin=r+4;
-    for(const o of g.obstacles){const q=obstacleRect(g,o);if(q.y+q.h<-45||q.y>725)continue;
-      for(const x of [q.x-margin,q.x+q.w+margin])for(const y of [q.y-margin,q.y+q.h+margin]){
-        if(x<-22||x>436||y<-22||y>702||blocked(g,x,y,r))continue;
-        const k=x+":"+y;if(!seen.has(k)){seen.add(k);nodes.push([x,y]);}
+    // The caller has already ruled out a direct edge to the goal.
+    // Keep visibility for ordered corner pairs because the mask sweep is directional.
+    let caches=navEdges.get(g);
+    if(!caches){caches=new Map();navEdges.set(g,caches);}
+    let cache=caches.get(r);
+    if(cache?.tick!==g.tick){
+      const geometry=g.obstacles.map(o=>[o.col,o.row,o.w,o.h,obstacleMask(g,o)]);
+      const same=cache&&cache.distance===g.distance&&cache.geometry.length===geometry.length&&
+        geometry.every((obstacle,i)=>obstacle.every((value,j)=>value===cache.geometry[i][j]));
+      if(!same){
+        const corners=[],seen=new Set(),margin=r+4;
+        for(const o of g.obstacles){
+          const q=obstacleRect(g,o);if(q.y+q.h<-45||q.y>725)continue;
+          for(const x of [q.x-margin,q.x+q.w+margin])for(const y of [q.y-margin,q.y+q.h+margin]){
+            if(x<-22||x>436||y<-22||y>702||blocked(g,x,y,r))continue;
+            const key=x+":"+y;
+            if(!seen.has(key)){seen.add(key);corners.push([x,y]);}
+          }
+        }
+        cache={distance:g.distance,geometry,corners,edges:new Map()};
+        caches.set(r,cache);
       }
+      cache.tick=g.tick;
+      cache.goals=new Map();
     }
-    // Only corners are shared. Never cache moving starts or goals.
-    let cache=navEdges.get(g);
-    if(!cache||cache.tick!==g.tick||cache.radius!==r||cache.count!==g.obstacles.length||cache.distance!==g.distance){
-      cache={tick:g.tick,radius:r,count:g.obstacles.length,distance:g.distance,edges:new Map()};
-      navEdges.set(g,cache);
+    const goalKey=goalX+":"+goalY;
+    let goalLinks=cache.goals.get(goalKey);
+    if(!goalLinks){
+      goalLinks=cache.corners.map(([x,y])=>visibleSegment(g,x,y,goalX,goalY,r));
+      cache.goals.set(goalKey,goalLinks);
     }
+    if(!goalLinks.includes(true))return [];
+    const nodes=[[e.x,e.y],[goalX,goalY],...cache.corners];
     const n=nodes.length,dist=Array(n).fill(Infinity),prev=Array(n).fill(-1),done=Array(n).fill(false);dist[0]=0;
     for(let k=0;k<n;k++){let u=-1;for(let j=0;j<n;j++)if(!done[j]&&(u<0||dist[j]<dist[u]))u=j;
       if(u<0||!Number.isFinite(dist[u])||u===1)break;done[u]=true;
       for(let j=1;j<n;j++){if(done[j]||j===u)continue;const a=nodes[u],b=nodes[j],cost=dist[u]+Math.hypot(b[0]-a[0],b[1]-a[1]);if(cost>=dist[j])continue;
-        if(u>=2&&j>=2){
+        if(j===1){
+          if(u<2||!goalLinks[u-2])continue;
+        }else if(u>=2){
           const key=u*n+j;
           if(!cache.edges.has(key))cache.edges.set(key,visibleSegment(g,a[0],a[1],b[0],b[1],r));
           if(!cache.edges.get(key))continue;
@@ -20738,7 +20777,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 
  const background=Object.freeze({version:7,cols:5,tileSize:82.8,rows:14,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
-  return {version,background,skills,weapons,enemies,cap,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {version,background,skills,weapons,enemies,cap,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const $=id=>document.getElementById(id), app=$("app"),labPreview=new URLSearchParams(location.search).get("lab")==="1",saveKey=labPreview?"dumshot-lab-preview-522":"dumshot-v010",read=()=>{let x;try{x=C.migrate(JSON.parse(localStorage.getItem(saveKey)))}catch{x=C.blank()}if(labPreview)x.seed=42;return x},persist=()=>{try{localStorage.setItem(saveKey,JSON.stringify(s))}catch{}};
  let fiveBattle=null,fiveKey=null;let s=read(),screen="home",shopHand=0,mapPage=C.frontierRegion(s),selected=null,g=null,raf=0,last=0,keys=new Set(),drag=false;

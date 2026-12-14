@@ -9,8 +9,10 @@ function report(directory){
   experience:s.lastChoice?.design?.observed,fit:s.lastChoice?.design?.fit,passed:!!s.local?.passed,fingerprint:s.local?.fingerprint,flags:s.lastFlags}));
  if(!rows.length||live.finished!==rows.length||live.active.length||rows.some(s=>s.attempts!==1))throw Error("Incomplete first pass");
  const wins=rows.filter(r=>r.passed).length;
+ const elapsedMs=Date.parse(live.updatedAt)-live.startedAt;
  const result={engine,policy,mapSeed,workers,errors,scope:"Fresh LOCAL only, one attempt per stage",
-  elapsedMs:Date.parse(live.updatedAt)-live.startedAt,wins,total:rows.length,rate:wins/rows.length,rows};
+  elapsedMs,wins,total:rows.length,rate:wins/rows.length,
+  passedPerHour:wins*3600000/Math.max(1,elapsedMs),meetsTarget:wins*3600000>=20*elapsedMs,rows};
  fs.writeFileSync(path.join(directory,"report.json"),JSON.stringify(result,null,2)+"\n");
  return result;
 }

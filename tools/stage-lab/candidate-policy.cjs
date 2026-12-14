@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-7";
+const revision="candidate-policy-8";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -106,7 +106,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
   try{
-   let draft,probe;
+   let draft,probe,earlyTrial,earlyFailure;
    if(fresh){
     const priors=require("./design-priors.cjs"),profile=priors.select(stage,variant,rates.profiles);
     const {tuning,cadence,damageFactor,probe:preferred}=profile;
@@ -117,11 +117,29 @@ function propose(L,stage,variant,others,preflight,rates={}){
     const placement=preflight(raw);
     if(!placement.passed){failures.push(...placement.flags);continue;}
     probe=preferred??[0,3,1][variant];
-    draft=require("../combat-slice.cjs").sample(["fresh",raw,probe],()=>L.previewRoute(raw,probe))??raw;
+    draft=raw;
+    // A route cannot repair a failed no-input battle. Test a measured remedy
+    // before spending tactical-search time on an unusable layout.
+    const idleProof=L.previewIdle?.(draft);
+    if(idleProof&&!idleProof.passed){
+     const method=idleProof.stuck||idleProof.overlap?"relocate-blocker":"tracked-pressure";
+     const flags=[idleProof.reason];
+     earlyTrial={method,flags,before:-200,accepted:false};
+     const past=rates.outcomes?.[trialKey(stage,earlyTrial)];
+     if(!past||past.attempts<3||past.wins/past.attempts>=.25){
+      const adjusted=L.repairCombatCandidate?.(draft,flags,round,idleProof.witness);
+      if(adjusted&&preflight(adjusted).passed&&L.previewIdle(adjusted).passed){
+       draft=adjusted;
+       earlyTrial.accepted=true;
+      }
+     }
+     if(!earlyTrial.accepted)earlyFailure=idleProof;
+    }
+    if(!earlyFailure)draft=L.previewRoute(draft,probe)??draft;
    }else if(windowTrial)draft=L.refineWindow(base,variant);
    else if(routeTrial){
     probe=[0,4,5,1,2,3][(variant+turn*3)%6];
-    draft=require("../combat-slice.cjs").sample(["tactical",base,variant,turn],()=>L.previewRoute(base,probe));
+    draft=L.previewRoute(base,probe);
    }
    else if(targeted)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
    else if(strategy==="seed")draft=structuredClone(base);
@@ -134,9 +152,10 @@ function propose(L,stage,variant,others,preflight,rates={}){
    let similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
    const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;
-   let observed={},revisionTrial;
-   let margin=L.previewMargin?L.previewMargin(draft,true,observed):0;
-   if(fresh&&margin<25&&L.repairCombatCandidate){
+   let observed=earlyFailure?{flags:[earlyFailure.reason]}:{},revisionTrial=earlyTrial;
+   let margin=earlyFailure?-200:L.previewMargin?L.previewMargin(draft,true,observed):0;
+   if(earlyTrial?.accepted)earlyTrial.after=margin;
+   if(fresh&&!earlyFailure&&margin<25&&L.repairCombatCandidate){
     const flags=observed.flags?.length?observed.flags:["INPUT_SENSITIVE"];
     const idle=flags.some(f=>/IDLE_CLEAR|IDLE_SURVIVED/.test(f));
     const hard=flags.some(f=>/ALL_KILLS|HP_MARGIN/.test(f));
@@ -148,7 +167,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
      try{
       const adjusted=(idle||hard)?L.repairCombatCandidate(draft,flags,idle?variant:1):draft;
       if(adjusted&&preflight(adjusted).passed){
-       const revised=idle?adjusted:require("../combat-slice.cjs").sample(["alternate",adjusted,alternate],()=>L.previewRoute(adjusted,alternate));
+       const revised=idle?adjusted:L.previewRoute(adjusted,alternate);
        if(revised&&preflight(revised).passed&&!tried.has(fingerprint(revised))){
         const sim=Math.max(0,...L.similarities(revised,others).map(x=>x.score));
         if(sim<.85){
@@ -175,7 +194,10 @@ function propose(L,stage,variant,others,preflight,rates={}){
    const quality=fit&&margin>=40?40+10*fit.score:margin;
    return {draft,hash,key,strategy,variant,probe,revisionTrial,design,rate,similarity,
     margin,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
-  }catch(error){failures.push("INVALID_LAYOUT");}
+  }catch(error){
+   if(error.message==="yield combat slice")throw error;
+   failures.push("INVALID_LAYOUT");
+  }
  }
  return {flags:[...new Set(failures.length?failures:["NO_NEW_CANDIDATE"])]};
 }

@@ -476,6 +476,7 @@ function geometryWitness(g,e){
 function idleSample(d,definition,state,seed,mode,diagnose=false){
  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false,witness=null;
  const sources={},projectiles=new Map(),actors=new Map();let cursor=0,damage=0,edgeSamples=0,peakCrowd=0;
+ g.labNoFX=true;
  if(diagnose)g.trace=[];
  const actor=(id,meta)=>{
   const source=sources[id]??={...meta,id,visible:0,launched:0,hits:0,wall:0,warnings:0,damage:0};
@@ -501,10 +502,25 @@ function idleSample(d,definition,state,seed,mode,diagnose=false){
  return {seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED",...(diagnose?{diagnosis:{player:{x:g.x,y:g.y},hp:g.hp,maxHp:g.maxHp,damage,edgeSamples,peakCrowd,remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,bornTick:e.bornTick})).slice(0,12),threats:{...g.threats},sources:Object.values(sources)}}:{})};
 }
 const idleMemo=require("../combat-memo.cjs")(48);
-function idleDeathTest(d,definition,state){
+function idleEvidence(d,definition,state,seed,mode){
  const sample=idleMemo(C,d.id,definition,state);
+ // A replay with separate input ignores the authored route and editor revision.
+ const {route,design,...combat}=definition;
+ const {revision,...rules}=design??{};
+ return sample([seed,mode,d.duration],()=>require("../combat-slice.cjs").sample(
+  ["idle",d.id,combat,rules,state,seed,mode],()=>idleSample(d,definition,state,seed,mode)));
+}
+function previewIdle(d){
+ const definition=compile(d).definition,state=proven(d).state;
+ for(const [seed,mode] of [[1,"real-no-input"],[state.seed,"real-no-input"],[state.seed,"fixed-origin"]]){
+  const row=idleEvidence(d,definition,state,seed,mode);
+  if(!row.passed)return row;
+ }
+ return {passed:true};
+}
+function idleDeathTest(d,definition,state){
  const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
- for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=sample([seed,mode,d.duration],()=>require("../combat-slice.cjs").sample(["idle",d,definition,state,seed,mode],()=>idleSample(d,definition,state,seed,mode)));rows.push(row);if(!row.passed)return {...row,rows};}
+ for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=idleEvidence(d,definition,state,seed,mode);rows.push(row);if(!row.passed)return {...row,rows};}
  return {...rows[0],passed:true,rows,reason:null};
 }
 // Compare competing causal repairs against the exact failed scenario before
@@ -909,11 +925,11 @@ function previewMargin(d,geometry=false,observed=null){
  const simulate=require("./route-probability.cjs").simulate;
  const slice=require("../combat-slice.cjs");
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));let worst=100;
- const idle=require("../combat-slice.cjs").sample(["idleProbe",def.spawns,def.turrets,def.obstacles,state,d.id,d.duration],()=>idleSample(d,def,state,1,"real-no-input"));
+ const idle=idleEvidence(d,def,state,1,"real-no-input");
  if(!idle.passed){if(observed)observed.flags=[idle.reason];return -200;}
  if(geometry){
   for(const mode of ["real-no-input","fixed-origin"]){
-   const row=slice.sample(["idle",d,def,state,state.seed,mode],()=>idleSample(d,def,state,state.seed,mode));
+   const row=idleEvidence(d,def,state,state.seed,mode);
    if(!row.passed){if(observed)observed.flags=[row.reason];return -200;}
   }
   const rhythm=combatRhythm(d,def,state);
@@ -932,6 +948,6 @@ function previewMargin(d,geometry=false,observed=null){
  }
  return worst;
 }
-return {refineWindow,previewRoute,previewMargin,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {refineWindow,previewRoute,previewMargin,previewIdle,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
