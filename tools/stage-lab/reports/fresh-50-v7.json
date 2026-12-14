@@ -1,0 +1,1212 @@
+{
+  "engine": "5.31",
+  "policy": "candidate-policy-7 / measured-portfolio-3 / causal-review-3",
+  "mapSeed": 50,
+  "workers": 4,
+  "errors": [],
+  "scope": "Fresh LOCAL only, one attempt per stage",
+  "elapsedMs": 415753,
+  "wins": 10,
+  "total": 24,
+  "rate": 0.4166666666666667,
+  "rows": [
+    {
+      "stage": "1-1",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "913b67190944af4152426fd1c95d64bc1e92c686b3b808af9342c746daf237ac",
+      "trial": {
+        "method": "alternate-route",
+        "flags": [
+          "INPUT_SENSITIVE"
+        ],
+        "before": 17.637499999999996,
+        "accepted": true,
+        "after": 84.42375
+      },
+      "margin": 84.42375,
+      "experience": {
+        "ticks": 2313,
+        "bursts": 45,
+        "peakRollingKills": 6,
+        "relief": 6,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 23,
+        "warnings": 12,
+        "launches": 17,
+        "pressureTicks": 258,
+        "rangedShare": 0.09903713892709766,
+        "mixedFraction": 0.9195402298850575,
+        "coverMissing": 0,
+        "pressureRange": 9.55,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9883268482490273,
+          "mixedCombat": 0.9195402298850575,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.33012379642365886
+        },
+        "score": 0.8911415535082491
+      },
+      "passed": false,
+      "flags": [
+        "IDLE_CLEAR"
+      ]
+    },
+    {
+      "stage": "1-2",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "ef1900fa3f0b6946bfe568d3ed7bae4d47eed496d34a4a839de4fd45986e3765",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN",
+          "LIVE_LARGE_COVER_GAP"
+        ],
+        "before": -150,
+        "accepted": false,
+        "after": -150
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 4500,
+        "bursts": 31,
+        "peakRollingKills": 6,
+        "relief": 1,
+        "dry": 1,
+        "emptyTicks": 27,
+        "nearBulletTicks": 125,
+        "warnings": 23,
+        "launches": 38,
+        "pressureTicks": 1839,
+        "rangedShare": 0.07304785894206549,
+        "mixedFraction": 0.5101214574898786,
+        "coverMissing": 0.8582995951417004,
+        "pressureRange": 9.6,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN",
+          "LIVE_LARGE_COVER_GAP"
+        ]
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.16,
+          "continuity": 0.954,
+          "mixedCombat": 0.5101214574898786,
+          "cover": 0.1417004048582996,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.24349286314021834
+        },
+        "score": 0.5727592464983423
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "LIVE_LARGE_COVER_GAP"
+      ]
+    },
+    {
+      "stage": "1-3",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "e0ea57b6acdec24887d10991d1a4697680becfc2b55f5b83dc51762437d7b247",
+      "margin": 45.69499999999999,
+      "experience": {
+        "ticks": 2283,
+        "bursts": 37,
+        "peakRollingKills": 8,
+        "relief": 3,
+        "dry": 0,
+        "emptyTicks": 11,
+        "nearBulletTicks": 12,
+        "warnings": 16,
+        "launches": 22,
+        "pressureTicks": 528,
+        "rangedShare": 0.0660024906600249,
+        "mixedFraction": 0.9294117647058824,
+        "coverMissing": 0,
+        "pressureRange": 10,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.9461235216819974,
+          "continuity": 0.9951817783618047,
+          "mixedCombat": 0.9294117647058824,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.22000830220008294
+        },
+        "score": 0.8701036238499668
+      },
+      "passed": true,
+      "fingerprint": "9f382bab",
+      "flags": []
+    },
+    {
+      "stage": "1-5",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "28ae18e7ce86a1ba655e83f7b5ed782fa1518a8c86b839cdbd858e6d835a687c",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "MONSTER_STUCK",
+          "ALL_KILLS_PLAYTEST_FAILED"
+        ],
+        "before": -150,
+        "accepted": true,
+        "after": 13.814999999999998
+      },
+      "margin": 13.814999999999998,
+      "experience": {
+        "ticks": 2999,
+        "bursts": 35,
+        "peakRollingKills": 6,
+        "relief": 6,
+        "dry": 0,
+        "emptyTicks": 28,
+        "nearBulletTicks": 118,
+        "warnings": 14,
+        "launches": 18,
+        "pressureTicks": 917,
+        "rangedShare": 0.06132075471698113,
+        "mixedFraction": 0.9568965517241379,
+        "coverMissing": 0,
+        "pressureRange": 10,
+        "flags": [],
+        "dominant": "turret"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9906635545181727,
+          "mixedCombat": 0.9568965517241379,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.2044025157232704
+        },
+        "score": 0.8788518031379401
+      },
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-8",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "6c4da4960e94733a06ad8dae2dbef53b6d51d3e230df429cc523948fe99c1dbf",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": true,
+        "after": 61.22499999999997
+      },
+      "margin": 61.22499999999997,
+      "experience": {
+        "ticks": 3004,
+        "bursts": 45,
+        "peakRollingKills": 6,
+        "relief": 9,
+        "dry": 0,
+        "emptyTicks": 28,
+        "nearBulletTicks": 0,
+        "warnings": 12,
+        "launches": 15,
+        "pressureTicks": 1149,
+        "rangedShare": 0.022413793103448276,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 9.7,
+        "flags": []
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9906790945406125,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.07471264367816088
+        },
+        "score": 0.8664845340312534
+      },
+      "passed": false,
+      "flags": [
+        "SIMPLE_ROUTE_WIN_RATE"
+      ]
+    },
+    {
+      "stage": "1-7",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "164afe9448df181ce3568de6a54011aa0a571196453454eaa248a3605ace91d6",
+      "margin": 44.59374999999999,
+      "experience": {
+        "ticks": 2830,
+        "bursts": 50,
+        "peakRollingKills": 6,
+        "relief": 4,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 11,
+        "warnings": 18,
+        "launches": 23,
+        "pressureTicks": 497,
+        "rangedShare": 0.07578740157480315,
+        "mixedFraction": 0.957983193277311,
+        "coverMissing": 0,
+        "pressureRange": 9.7,
+        "flags": []
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9904593639575971,
+          "mixedCombat": 0.957983193277311,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.25262467191601057
+        },
+        "score": 0.8858667470215599
+      },
+      "passed": true,
+      "fingerprint": "53d8ed38",
+      "flags": []
+    },
+    {
+      "stage": "1-4",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "291495951b4587550a7fdc59bd04b1ce08da474fce582a44c4c3555e24690606",
+      "margin": 44.80999999999999,
+      "experience": {
+        "ticks": 2856,
+        "bursts": 42,
+        "peakRollingKills": 6,
+        "relief": 6,
+        "dry": 0,
+        "emptyTicks": 28,
+        "nearBulletTicks": 20,
+        "warnings": 17,
+        "launches": 20,
+        "pressureTicks": 705,
+        "rangedShare": 0.040438079191238416,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 9.7,
+        "flags": [],
+        "dominant": "turret"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9901960784313726,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.1347935973041281
+        },
+        "score": 0.8749985251050715
+      },
+      "passed": true,
+      "fingerprint": "eed2e002",
+      "flags": []
+    },
+    {
+      "stage": "1-22",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "a61251e2c2420b7c45e9382b95cfd47121429ae6b73d33ae2a68a615f0fc8363",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": false,
+        "after": -150
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 1606,
+        "bursts": 8,
+        "peakRollingKills": 4,
+        "relief": 2,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 52,
+        "warnings": 6,
+        "launches": 23,
+        "pressureTicks": 26,
+        "rangedShare": 0.40298507462686567,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 7.116666666666665,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "dominant": "unknown"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.8966376089663761,
+          "continuity": 0.9831880448318805,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 0.8966376089663761,
+          "balance": 0.6567164179104477
+        },
+        "score": 0.9190256686678687
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-16",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "504327e0099f82f0ff1982e3760264f3847a853935b06379c60646191876dd65",
+      "margin": 29.646250000000006,
+      "experience": {
+        "ticks": 2250,
+        "bursts": 24,
+        "peakRollingKills": 5,
+        "relief": 8,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 14,
+        "warnings": 13,
+        "launches": 38,
+        "pressureTicks": 358,
+        "rangedShare": 0.18814432989690721,
+        "mixedFraction": 0.9583333333333334,
+        "coverMissing": 0.052083333333333336,
+        "pressureRange": 9.6,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.988,
+          "mixedCombat": 0.9583333333333334,
+          "cover": 0.9479166666666666,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.627147766323024
+        },
+        "score": 0.9316282523318604
+      },
+      "passed": true,
+      "fingerprint": "9d6bdaba",
+      "flags": []
+    },
+    {
+      "stage": "1-11",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "0091d99c31f6945bd28b1acd0fb13a4bf5f9a049c1b8e7555636d63460394be0",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": true,
+        "after": 37.307500000000005
+      },
+      "margin": 37.307500000000005,
+      "experience": {
+        "ticks": 2611,
+        "bursts": 40,
+        "peakRollingKills": 5,
+        "relief": 7,
+        "dry": 0,
+        "emptyTicks": 11,
+        "nearBulletTicks": 89,
+        "warnings": 13,
+        "launches": 39,
+        "pressureTicks": 88,
+        "rangedShare": 0.3607085346215781,
+        "mixedFraction": 0.9619047619047619,
+        "coverMissing": 0.0380952380952381,
+        "pressureRange": 9.85,
+        "flags": [],
+        "dominant": "turret"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.995787054768288,
+          "mixedCombat": 0.9619047619047619,
+          "cover": 0.9619047619047619,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.797638217928073
+        },
+        "score": 0.9596049709294121
+      },
+      "passed": true,
+      "fingerprint": "3fb9c97d",
+      "flags": []
+    },
+    {
+      "stage": "1-10",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "609b1a24bd75fc5cb361d14287045739a8d4cb879853b0086a298ca2609750a4",
+      "margin": 42.85119999999999,
+      "experience": {
+        "ticks": 2083,
+        "bursts": 18,
+        "peakRollingKills": 5,
+        "relief": 2,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 18,
+        "warnings": 9,
+        "launches": 24,
+        "pressureTicks": 105,
+        "rangedShare": 0.2601279317697228,
+        "mixedFraction": 0.9764705882352941,
+        "coverMissing": 0.047058823529411764,
+        "pressureRange": 8.25,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.6913106096975515,
+          "continuity": 0.9870379260681709,
+          "mixedCombat": 0.9764705882352941,
+          "cover": 0.9529411764705882,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.8670931058990761
+        },
+        "score": 0.9249790580529543
+      },
+      "passed": true,
+      "fingerprint": "d6cf9296",
+      "flags": []
+    },
+    {
+      "stage": "1-6",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "4f884bca9ca6e0a3a78a70640e66f1028e459df127e3182ba3168918b83dea6e",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": true,
+        "after": 84.595
+      },
+      "margin": 84.595,
+      "experience": {
+        "ticks": 3204,
+        "bursts": 62,
+        "peakRollingKills": 6,
+        "relief": 5,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 18,
+        "warnings": 17,
+        "launches": 23,
+        "pressureTicks": 677,
+        "rangedShare": 0.08810172570390554,
+        "mixedFraction": 0.9453125,
+        "coverMissing": 0,
+        "pressureRange": 9.7,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9915730337078652,
+          "mixedCombat": 0.9453125,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.29367241901301844
+        },
+        "score": 0.890079707531555
+      },
+      "passed": true,
+      "fingerprint": "abbc982a",
+      "flags": []
+    },
+    {
+      "stage": "1-14",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "5f93a7b8f9fec2d962888e9f7f319ad4f4de1ce1168f297da232d261634a21c6",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": true,
+        "after": 51.70000000000001
+      },
+      "margin": 51.70000000000001,
+      "experience": {
+        "ticks": 2594,
+        "bursts": 37,
+        "peakRollingKills": 6,
+        "relief": 10,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 34,
+        "warnings": 13,
+        "launches": 37,
+        "pressureTicks": 1036,
+        "rangedShare": 0.07310870947234584,
+        "mixedFraction": 0.9243697478991597,
+        "coverMissing": 0,
+        "pressureRange": 10,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9895913646877409,
+          "mixedCombat": 0.9243697478991597,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.24369569824115278
+        },
+        "score": 0.8796652586897219
+      },
+      "passed": true,
+      "fingerprint": "8067697d",
+      "flags": []
+    },
+    {
+      "stage": "1-23",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "700d66f9fe73d2d571da583013d660d8f62d508f4f8f9649977be1f8918dfc65",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "CROWD_SINGLE_FILE",
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": false,
+        "after": -150
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 3215,
+        "bursts": 30,
+        "peakRollingKills": 6,
+        "relief": 6,
+        "dry": 0,
+        "emptyTicks": 11,
+        "nearBulletTicks": 227,
+        "warnings": 13,
+        "launches": 47,
+        "pressureTicks": 841,
+        "rangedShare": 0.23101604278074866,
+        "mixedFraction": 1,
+        "coverMissing": 0.039603960396039604,
+        "pressureRange": 9.975,
+        "flags": [
+          "CROWD_SINGLE_FILE",
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9965785381026439,
+          "mixedCombat": 1,
+          "cover": 0.9603960396039604,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.7700534759358288
+        },
+        "score": 0.9610040076632048
+      },
+      "passed": false,
+      "flags": [
+        "CROWD_SINGLE_FILE",
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-15",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "c8ad42ea88d2ee27400817f5cf65857a232a6163625366465ce778386d8c0a1e",
+      "margin": 67.11714999999998,
+      "experience": {
+        "ticks": 2095,
+        "bursts": 17,
+        "peakRollingKills": 6,
+        "relief": 2,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 0,
+        "warnings": 7,
+        "launches": 24,
+        "pressureTicks": 41,
+        "rangedShare": 0.29455445544554454,
+        "mixedFraction": 0.9534883720930233,
+        "coverMissing": 0,
+        "pressureRange": 8.575,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.6873508353221958,
+          "continuity": 0.9871121718377088,
+          "mixedCombat": 0.9534883720930233,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.9818481848184818
+        },
+        "score": 0.9442570805816298
+      },
+      "passed": true,
+      "fingerprint": "3d89c597",
+      "flags": []
+    },
+    {
+      "stage": "1-21",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "03ca6d64867b65ba8430f66337bd393f7515b85f85a750ea9265a10acc4d2d7c",
+      "trial": {
+        "method": "alternate-route",
+        "flags": [
+          "INPUT_SENSITIVE"
+        ],
+        "before": -50,
+        "accepted": false,
+        "after": -150
+      },
+      "margin": -50,
+      "experience": {
+        "ticks": 3519,
+        "bursts": 35,
+        "peakRollingKills": 6,
+        "relief": 11,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 139,
+        "warnings": 13,
+        "launches": 51,
+        "pressureTicks": 980,
+        "rangedShare": 0.11850946854001222,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 10,
+        "flags": [],
+        "dominant": "turret"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9923273657289002,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.39503156180004073
+        },
+        "score": 0.9124798467898486
+      },
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-19",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "dcee2d7ae958e246e425e3faaadadb44c8053409973b01152228e316647e54c9",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": false,
+        "after": -150
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 2985,
+        "bursts": 62,
+        "peakRollingKills": 5,
+        "relief": 6,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 420,
+        "warnings": 15,
+        "launches": 57,
+        "pressureTicks": 546,
+        "rangedShare": 0.3497854077253219,
+        "mixedFraction": 0.8992248062015504,
+        "coverMissing": 0,
+        "pressureRange": 9.7,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9909547738693467,
+          "mixedCombat": 0.8992248062015504,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.8340486409155936
+        },
+        "score": 0.9606040315694987
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-17",
+      "attempts": 1,
+      "strategy": "learned-2",
+      "hash": "a22fd3743255b7de36d8ccedee86840baee636db858529eb21bcd4ee1bb4a7bf",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": false,
+        "after": -150
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 1714,
+        "bursts": 29,
+        "peakRollingKills": 5,
+        "relief": 2,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 166,
+        "warnings": 8,
+        "launches": 26,
+        "pressureTicks": 975,
+        "rangedShare": 0.20969560315670802,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 9.55,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "dominant": "unknown"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.8401400233372229,
+          "continuity": 0.9842473745624271,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.6989853438556934
+        },
+        "score": 0.9319103916793348
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-20",
+      "attempts": 1,
+      "strategy": "learned-1",
+      "hash": "db3c2854f7aed69e28f7fa21f38baf8a994c25edf0b6c8c477ceb3e959252d9b",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": false,
+        "after": -200
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 2221,
+        "bursts": 24,
+        "peakRollingKills": 6,
+        "relief": 2,
+        "dry": 0,
+        "emptyTicks": 11,
+        "nearBulletTicks": 0,
+        "warnings": 10,
+        "launches": 38,
+        "pressureTicks": 155,
+        "rangedShare": 0.35294117647058826,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 9.75,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.6483565961278703,
+          "continuity": 0.995047276001801,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.8235294117647057
+        },
+        "score": 0.9238476119849109
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-9",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "afaab0bc9cf77e347ec4c48696d83a27ac42db080cccad165350cdc60100767a",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": false
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 1501,
+        "bursts": 13,
+        "peakRollingKills": 5,
+        "relief": 4,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 13,
+        "warnings": 9,
+        "launches": 31,
+        "pressureTicks": 132,
+        "rangedShare": 0.14666666666666667,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 8.05,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "dominant": "turret"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9820119920053297,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.48888888888888893
+        },
+        "score": 0.9244144115563169
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-12",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "3c1fdb7fa73b10b98ceba2573b5b2d652fd999b5717985213504480035a91b8c",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": false
+      },
+      "margin": -150,
+      "experience": {
+        "ticks": 1141,
+        "bursts": 12,
+        "peakRollingKills": 6,
+        "relief": 3,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 0,
+        "warnings": 10,
+        "launches": 29,
+        "pressureTicks": 56,
+        "rangedShare": 0.2842465753424658,
+        "mixedFraction": 1,
+        "coverMissing": 0,
+        "pressureRange": 7.650000000000001,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9763365468886941,
+          "mixedCombat": 1,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.9474885844748859
+        },
+        "score": 0.989117875909083
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-13",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "3f55b8722d7608e7c2393374443ee912b2e07f5260f5424979bae1939375def5",
+      "margin": 46.974999999999994,
+      "experience": {
+        "ticks": 2714,
+        "bursts": 30,
+        "peakRollingKills": 5,
+        "relief": 2,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 84,
+        "warnings": 14,
+        "launches": 43,
+        "pressureTicks": 214,
+        "rangedShare": 0.3534201954397394,
+        "mixedFraction": 0.954954954954955,
+        "coverMissing": 0,
+        "pressureRange": 9.85,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.5305821665438467,
+          "continuity": 0.9900515843773029,
+          "mixedCombat": 0.954954954954955,
+          "cover": 1,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.8219326818675352
+        },
+        "score": 0.8996459125348056
+      },
+      "passed": true,
+      "fingerprint": "6ec28086",
+      "flags": []
+    },
+    {
+      "stage": "1-18",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "f712059c0c51eb8cfb5ddb1d784ddd52a173acf250b5f86d8401ad5bf026b241",
+      "trial": {
+        "method": "alternate-route",
+        "flags": [
+          "INPUT_SENSITIVE"
+        ],
+        "before": -50,
+        "accepted": false
+      },
+      "margin": -50,
+      "experience": {
+        "ticks": 2605,
+        "bursts": 43,
+        "peakRollingKills": 6,
+        "relief": 3,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 60,
+        "warnings": 15,
+        "launches": 54,
+        "pressureTicks": 72,
+        "rangedShare": 0.41272430668841764,
+        "mixedFraction": 0.9433962264150944,
+        "coverMissing": 0.07547169811320754,
+        "pressureRange": 8.349999999999998,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 0.8291746641074856,
+          "continuity": 0.9896353166986565,
+          "mixedCombat": 0.9433962264150944,
+          "cover": 0.9245283018867925,
+          "variation": 1,
+          "horde": 1,
+          "balance": 0.6242523110386078
+        },
+        "score": 0.9015695457352338
+      },
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-24",
+      "attempts": 1,
+      "strategy": "learned-0",
+      "hash": "17f37a2651a25f658e2b18e35308a4094a8c8975540de07903c421dd82bb84fa",
+      "trial": {
+        "method": "dodge-window",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "before": -150,
+        "accepted": true,
+        "after": 4.214199999999998
+      },
+      "margin": 4.214199999999998,
+      "experience": {
+        "ticks": 2865,
+        "bursts": 5,
+        "peakRollingKills": 4,
+        "relief": 2,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 108,
+        "warnings": 11,
+        "launches": 38,
+        "pressureTicks": 37,
+        "rangedShare": 0.47644927536231885,
+        "mixedFraction": 0.9186991869918699,
+        "coverMissing": 0,
+        "pressureRange": 5.8999999999999995,
+        "flags": [],
+        "dominant": "unknown"
+      },
+      "fit": {
+        "boss": true,
+        "factors": {
+          "pressureRelief": 0.5026178010471204,
+          "continuity": 0.9905759162303664,
+          "mixedCombat": 0.9186991869918699,
+          "cover": 1,
+          "variation": 1,
+          "barrage": 0.3769633507853403,
+          "telegraph": 0.2894736842105263
+        },
+        "score": 0.7254757056093177
+      },
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    }
+  ],
+  "runNotes": "Seed 50 first pass, three candidates with one optional internal repair each. FIFO queue before priority scheduling and strategy retirement. No prior seed 50 drafts."
+}

@@ -102,6 +102,7 @@ function factory(L){
    if(!s){const held=pending.filter(gate.blocked),other=pending.filter(q=>!gate.blocked(q));if(!other.length&&adaptive.targets(b).length){const s=held.find(q=>q.id===adaptive.targets(b)[0]);const r=adaptive.review(L,b,s,repairSettings);if(r.passed){gate.acceptAdaptive(s,r);s.draft=copy(r.draft);s.local={passed:true,fingerprint:r.report.fingerprint,simpleWinRate:r.report.simpleWinRate,basic:r.basic};s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}return summary(b);}b.phase="BLOCKED";b.blocker={displayId:pending[0].displayId,reason:other.length?"CANDIDATE_BUDGET_EXHAUSTED":"LAB_REPAIR_REQUIRED",remaining:pending.map(q=>({displayId:q.displayId,flags:q.lastFlags,labRepairGate:gate.summary(q)})),held:held.map(q=>q.displayId)};return summary(b);}
    const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft);
    const rates=policy.sharedRates(b.stages);
+   if(b.trialOutcomes)rates.outcomes=b.trialOutcomes;
    rates.profiles.push(...(b.designPriors??[]));
    const propose=v=>policy.propose(L,s,v,others,preflight,rates);
    if(options.candidateOnly){

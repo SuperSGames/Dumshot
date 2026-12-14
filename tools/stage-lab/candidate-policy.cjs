@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-6";
+const revision="candidate-policy-7";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -40,8 +40,23 @@ function experienceFit(m,boss){
  const values=Object.values(factors);
  return {boss,factors,score:values.reduce((a,b)=>a+b,0)/values.length};
 }
+function trialOutcomes(stages){
+ const results={};
+ for(const stage of stages){
+  const trial=stage.lastChoice?.revisionTrial;
+  if(!trial||!stage.lastChoice.key?.startsWith(revision+"/"))continue;
+  const key=trialKey(stage,trial);
+  const stats=results[key]??={attempts:0,wins:0};
+  stats.attempts++;
+  if(trial.accepted&&stage.lastChoice.passed&&stage.local?.passed)stats.wins++;
+ }
+ return results;
+}
+function trialKey(stage,trial){
+ return [stage.boss?"boss":"regular",trial.method,...trial.flags.slice().sort()].join("/");
+}
 function sharedRates(stages){
- const rates={profiles:require("./design-priors.cjs").learned(stages)};
+ const rates={outcomes:trialOutcomes(stages),profiles:require("./design-priors.cjs").learned(stages)};
  for(const stage of stages)for(const [key,row] of Object.entries(stage.repairStats??{})){
   if(!key.startsWith(revision+"/"))continue;
   const total=rates[key]??={attempts:0,wins:0};
@@ -93,10 +108,12 @@ function propose(L,stage,variant,others,preflight,rates={}){
   try{
    let draft,probe;
    if(fresh){
-    const {tuning,cadence,damageFactor,probe:preferred}=require("./design-priors.cjs").select(stage,variant,rates.profiles);
+    const priors=require("./design-priors.cjs"),profile=priors.select(stage,variant,rates.profiles);
+    const {tuning,cadence,damageFactor,probe:preferred}=profile;
     const raw=L.draftCandidate({...stage.settings,tuning,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
     const large=raw.waves?.find(w=>w.screenPattern);
     if(large&&cadence&&damageFactor){large.cooldown=cadence;large.damageFactor=damageFactor;}
+    priors.transferTiming(raw,profile);
     const placement=preflight(raw);
     if(!placement.passed){failures.push(...placement.flags);continue;}
     probe=preferred??[0,3,1][variant];
@@ -110,21 +127,53 @@ function propose(L,stage,variant,others,preflight,rates={}){
    else if(strategy==="seed")draft=structuredClone(base);
    else draft=L.draftCandidate({...stage.settings,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
    if(!draft)continue;
-   const hash=fingerprint(draft);
+   let hash=fingerprint(draft);
    if(tried.has(hash)||(flags.length&&hash===prior))continue;
    const check=preflight(draft);
    if(!check.passed){failures.push(...check.flags);continue;}
-   const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
+   let similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
    const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;
-   const observed={};
-   const margin=L.previewMargin?L.previewMargin(draft,true,observed):0;
+   let observed={},revisionTrial;
+   let margin=L.previewMargin?L.previewMargin(draft,true,observed):0;
+   if(fresh&&margin<25&&L.repairCombatCandidate){
+    const flags=observed.flags?.length?observed.flags:["INPUT_SENSITIVE"];
+    const idle=flags.some(f=>/IDLE_CLEAR|IDLE_SURVIVED/.test(f));
+    const hard=flags.some(f=>/ALL_KILLS|HP_MARGIN/.test(f));
+    const method=idle?"tracked-pressure":hard?"dodge-window":"alternate-route";
+    const alternate=[3,0,2][variant];
+    const past=rates.outcomes?.[trialKey(stage,{method,flags})];
+    if(!past||past.attempts<3||past.wins/past.attempts>=.25){
+     revisionTrial={method,flags,before:margin,accepted:false};
+     try{
+      const adjusted=(idle||hard)?L.repairCombatCandidate(draft,flags,idle?variant:1):draft;
+      if(adjusted&&preflight(adjusted).passed){
+       const revised=idle?adjusted:require("../combat-slice.cjs").sample(["alternate",adjusted,alternate],()=>L.previewRoute(adjusted,alternate));
+       if(revised&&preflight(revised).passed&&!tried.has(fingerprint(revised))){
+        const sim=Math.max(0,...L.similarities(revised,others).map(x=>x.score));
+        if(sim<.85){
+         const metrics={},next=L.previewMargin(revised,true,metrics);
+         revisionTrial.after=next;
+         if(next>margin){
+          draft=revised;hash=fingerprint(draft);similarity=sim;observed=metrics;margin=next;
+          revisionTrial.accepted=true;
+          if(!idle)probe=alternate;
+         }
+        }
+       }
+      }
+     }catch(error){
+      if(error.message==="yield combat slice")throw error;
+      revisionTrial.error=error.message;
+     }
+    }
+   }
    const design=designScore(stage,draft);
    const fit=experienceFit(observed,stage.boss===true||draft.tier===3);
    if(fit)Object.assign(design,{observed,fit});
    // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
    const quality=fit&&margin>=40?40+10*fit.score:margin;
-   return {draft,hash,key,strategy,variant,probe,design,rate,similarity,
+   return {draft,hash,key,strategy,variant,probe,revisionTrial,design,rate,similarity,
     margin,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
   }catch(error){failures.push("INVALID_LAYOUT");}
  }
@@ -133,4 +182,4 @@ function propose(L,stage,variant,others,preflight,rates={}){
 function choose(rows){
  return rows.filter(x=>x?.draft).sort((a,b)=>b.score-a.score||a.variant-b.variant)[0];
 }
-module.exports={experienceFit,propose,choose,record,plan,revision,sharedRates,designScore};
+module.exports={trialOutcomes,experienceFit,propose,choose,record,plan,revision,sharedRates,designScore};

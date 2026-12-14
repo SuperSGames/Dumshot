@@ -1,0 +1,168 @@
+[
+  {
+    "cadence": 3.528000000000001,
+    "damageFactor": 0.55,
+    "tier": 2,
+    "difficulty": 5,
+    "duration": 38,
+    "tuning": {
+      "density": 1.04,
+      "spacing": 26,
+      "clearance": 38,
+      "entryClear": 19,
+      "pressure": 0.8,
+      "windup": 1.4,
+      "turretOffset": 0,
+      "frontBias": 0,
+      "arenaAt": 0.48,
+      "cover": 4,
+      "fireTempo": 1.5,
+      "waveIntensity": 0.8,
+      "turretHp": 1,
+      "turretDamage": 0.8,
+      "sustained": 1,
+      "turretCadence": 4.45,
+      "turretProjectileSpeed": 100,
+      "sustainedDamage": 16,
+      "fireLanes": 0
+    },
+    "probe": 2,
+    "bulletSpeed": 96.60000000000001,
+    "timing": [
+      {
+        "kind": "dual_gun_turret",
+        "fire": "fan",
+        "windup": 1.2,
+        "cooldown": 4.45,
+        "speed": 100
+      },
+      {
+        "kind": "gun_turret",
+        "fire": "fan",
+        "windup": 1.3499999999999999,
+        "cooldown": 5.251,
+        "speed": 90
+      },
+      {
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "windup": 1.2,
+        "cooldown": 4.45,
+        "speed": 100
+      }
+    ]
+  },
+  {
+    "cadence": 3.5840000000000005,
+    "damageFactor": 0.45,
+    "tier": 1,
+    "difficulty": 4,
+    "duration": 46,
+    "tuning": {
+      "density": 1.22,
+      "spacing": 16,
+      "clearance": 24,
+      "entryClear": 26,
+      "pressure": 0.92,
+      "windup": 1.1600000000000001,
+      "turretOffset": 1,
+      "frontBias": 0,
+      "arenaAt": 0.5,
+      "cover": 4,
+      "fireTempo": 1,
+      "waveIntensity": 1.29,
+      "turretHp": 1,
+      "turretDamage": 1,
+      "sustained": 1,
+      "turretCadence": 3.75,
+      "turretProjectileSpeed": 120,
+      "sustainedDamage": 31,
+      "fireLanes": 1
+    },
+    "probe": 2,
+    "bulletSpeed": 82.8,
+    "timing": [
+      {
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "windup": 1.2,
+        "cooldown": 3.75,
+        "speed": 120
+      },
+      {
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "windup": 1.3499999999999999,
+        "cooldown": 4.425,
+        "speed": 108
+      },
+      {
+        "kind": "fortified_gun_turret",
+        "fire": "aimed",
+        "windup": 1.2,
+        "cooldown": 3.75,
+        "speed": 120
+      },
+      {
+        "kind": "dual_gun_turret",
+        "fire": "aimed",
+        "windup": 1.2,
+        "cooldown": 3.75,
+        "speed": 120
+      }
+    ]
+  },
+  {
+    "cadence": 3.5840000000000005,
+    "damageFactor": 0.45,
+    "tier": 2,
+    "difficulty": 5,
+    "duration": 30,
+    "tuning": {
+      "density": 1.22,
+      "spacing": 16,
+      "clearance": 24,
+      "entryClear": 26,
+      "pressure": 0.92,
+      "windup": 1.1600000000000001,
+      "turretOffset": 1,
+      "frontBias": 0,
+      "arenaAt": 0.5,
+      "cover": 4,
+      "fireTempo": 1,
+      "waveIntensity": 1.29,
+      "turretHp": 1,
+      "turretDamage": 1,
+      "sustained": 1,
+      "turretCadence": 3.75,
+      "turretProjectileSpeed": 120,
+      "sustainedDamage": 31,
+      "fireLanes": 1
+    },
+    "probe": 2,
+    "bulletSpeed": 96.60000000000001,
+    "timing": [
+      {
+        "kind": "dual_gun_turret",
+        "fire": "fan",
+        "windup": 1.2,
+        "cooldown": 3.75,
+        "speed": 120
+      },
+      {
+        "kind": "gun_turret",
+        "fire": "fan",
+        "windup": 1.3499999999999999,
+        "cooldown": 4.425,
+        "speed": 108
+      },
+      {
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "windup": 1.2,
+        "cooldown": 3.75,
+        "speed": 120
+      }
+    ]
+  }
+]

@@ -5,7 +5,8 @@ function report(directory){
  const {engine,policy,mapSeed,workers,errors}=live;
  const batch=JSON.parse(fs.readFileSync(path.join(directory,"region-1-seed-"+mapSeed+".json")));
  const rows=batch.stages.map(s=>({stage:s.displayId,attempts:s.attempts,strategy:s.lastChoice?.strategy,
-  hash:s.lastChoice?.hash,passed:!!s.local?.passed,fingerprint:s.local?.fingerprint,flags:s.lastFlags}));
+  hash:s.lastChoice?.hash,trial:s.lastChoice?.revisionTrial,margin:s.lastChoice?.margin,
+  experience:s.lastChoice?.design?.observed,fit:s.lastChoice?.design?.fit,passed:!!s.local?.passed,fingerprint:s.local?.fingerprint,flags:s.lastFlags}));
  if(!rows.length||live.finished!==rows.length||live.active.length||rows.some(s=>s.attempts!==1))throw Error("Incomplete first pass");
  const wins=rows.filter(r=>r.passed).length;
  const result={engine,policy,mapSeed,workers,errors,scope:"Fresh LOCAL only, one attempt per stage",

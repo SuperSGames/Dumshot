@@ -5,17 +5,33 @@ function profile(d){
  return {...(large?{cadence:large.cooldown,damageFactor:large.damageFactor}:{}),tier:d.tier,difficulty:d.difficulty,duration:d.duration,tuning:{...d.tuning}};
 }
 function learned(stages){
- return stages.filter(s=>s.local?.passed&&s.draft?.tuning&&s.lastChoice?.passed&&s.lastChoice.key?.match(/^candidate-policy-\d+\/(?!initial\/)/)).map(s=>{
+ return stages.filter(s=>s.local?.passed&&s.draft?.tuning&&s.lastChoice?.passed&&(s.lastChoice.revisionTrial?.accepted||s.lastChoice.key?.match(/^candidate-policy-\d+\/(?!initial\/)/))).map(s=>{
   const row=profile(s.draft);
   if(Number.isInteger(s.lastChoice.probe))row.probe=s.lastChoice.probe;
+  if(s.lastChoice.revisionTrial?.accepted){
+   const d=s.draft;
+   row.bulletSpeed=d.waves?.find(w=>w.screenPattern)?.bulletSpeed;
+   row.timing=d.turrets?.map(({kind,fire,windup,cooldown,speed})=>({kind,fire,windup,cooldown,speed}));
+  }
   return row;
  });
+}
+function transferTiming(d,p){
+ if(d.tier!==p.tier||d.difficulty!==p.difficulty)return;
+ const large=d.waves?.find(w=>w.screenPattern);
+ if(large&&Number.isFinite(p.bulletSpeed))large.bulletSpeed=p.bulletSpeed;
+ for(const [i,t] of (d.turrets??[]).entries()){
+  const old=p.timing?.[i];
+  if(old&&old.kind===t.kind&&old.fire===t.fire){
+   for(const k of ["windup","cooldown","speed"])if(Number.isFinite(old[k]))t[k]=old[k];
+  }
+ }
 }
 function select(stage,variant,recent=[]){
  const difficulty=stage.settings?.difficulty??stage.difficulty;
  const tier=stage.boss?3:Math.min(stage.tier,2);
  const distance=p=>Math.abs(p.difficulty-difficulty)*3+Math.abs(p.duration-stage.duration)/10+Number(p.tier!==tier)*5;
- const unique=new Map([...recent,...require("./design-priors.json")].map(p=>[JSON.stringify(p),p]));
+ const unique=new Map([...recent,...require("./design-priors-v7.json"),...require("./design-priors.json")].map(p=>[JSON.stringify(p),p]));
  const pool=[...unique.values()].sort((a,b)=>distance(a)-distance(b));
  return pool[variant%pool.length];
 }
@@ -33,4 +49,4 @@ function collect(directory,auditRevision,productionRevision){
  }
  return profiles;
 }
-module.exports={profile,learned,select,collect};
+module.exports={transferTiming,profile,learned,select,collect};

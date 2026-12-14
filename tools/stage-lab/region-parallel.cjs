@@ -49,9 +49,10 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
    source=JSON.stringify(output,null,2)+"\n";
    fs.writeFileSync(f+".tmp",source);fs.renameSync(f+".tmp",f);
   };
+  const previews=[];
   const live=()=>{
    const now=Date.now(),pending=new Set(b.recheckPending??[]);
-   const status={region,mapSeed,engine,policy,commit:process.env.LAB_COMMIT??process.env.GITHUB_SHA,
+   const status={region,mapSeed,engine,policy,previews,queued:work.size,commit:process.env.LAB_COMMIT??process.env.GITHUB_SHA,
     startedAt,checkpointAt:fs.statSync(f).mtimeMs,finished,errors,jobs:[...jobs.values()],
     rate:finished*60000/Math.max(1,now-startedAt),runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
    const out=process.env.LAB_LIVE_PATH||path.join(path.dirname(f),"region-live-status.json");
@@ -82,9 +83,12 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
     const {id,kind,variant}=unit;
     // Freeze lessons at the first variant so retries and slices stay deterministic.
     if(unit.candidateOnly&&!lessons.has(id)){
-     lessons.set(id,[...require("./design-priors.cjs").learned(b.stages),...(snapshot.designPriors??[])]);
+     lessons.set(id,{
+      designPriors:[...require("./design-priors.cjs").learned(b.stages),...(snapshot.designPriors??[])],
+      trialOutcomes:require("./candidate-policy.cjs").trialOutcomes(b.stages)
+     });
     }
-    const input=unit.candidateOnly?{...snapshot,designPriors:lessons.get(id)}:snapshot;
+    const input=unit.candidateOnly?{...snapshot,...lessons.get(id)}:snapshot;
     const stage=snapshot.stages.find(x=>x.id===id).displayId;
     const started=Date.now();
     jobs.set(i,{worker:i,stage,task:kind,variant,started});
@@ -114,10 +118,16 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
     if(unit.candidateOnly){
      const wave=waves.get(id);
      wave.push({result,variant,preview:result.batch.stages[0].candidatePreview});
+     const preview=wave.at(-1).preview;
+     previews.push({stage,variant,margin:preview?.margin,fit:preview?.design?.fit?.score,
+      flags:preview?.design?.observed?.flags??result.batch.stages[0].lastFlags,trial:preview?.revisionTrial});
      if(wave.length<3)continue;
      const best=require("./candidate-policy.cjs").choose(wave.map(x=>x.preview));
      const winner=best?wave.find(x=>x.preview===best):wave.find(x=>x.variant===0);
+     waves.delete(id);
+     lessons.delete(id);
      if(winner.preview){
+      previews.find(row=>row.stage===stage&&row.variant===winner.variant).selected=true;
       work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,choice:winner.preview,rows:winner.result.evidence??{},retry:0});
       continue;
      }

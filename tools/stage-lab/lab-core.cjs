@@ -900,17 +900,17 @@ function previewMargin(d,geometry=false,observed=null){
  const slice=require("../combat-slice.cjs");
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));let worst=100;
  const idle=require("../combat-slice.cjs").sample(["idleProbe",def.spawns,def.turrets,def.obstacles,state,d.id,d.duration],()=>idleSample(d,def,state,1,"real-no-input"));
- if(!idle.passed)return -200;
+ if(!idle.passed){if(observed)observed.flags=[idle.reason];return -200;}
  if(geometry){
   for(const mode of ["real-no-input","fixed-origin"]){
    const row=slice.sample(["idle",d,def,state,state.seed,mode],()=>idleSample(d,def,state,state.seed,mode));
-   if(!row.passed)return -200;
+   if(!row.passed){if(observed)observed.flags=[row.reason];return -200;}
   }
   const rhythm=combatRhythm(d,def,state);
   if(observed)Object.assign(observed,rhythm.experience,{
    rangedShare:rhythm.composition.rangedShare,mixedFraction:rhythm.composition.mixedFraction,
    coverMissing:rhythm.composition.coverFraction,pressureRange:rhythm.composition.pressureRange,
-   flags:rhythm.flags});
+   flags:rhythm.flags,dominant:rhythm.damageEvidence.sources[0]?.category});
   if(!rhythm.passed)return -150;
  }
  for(const dir of [0,-1,1]){
