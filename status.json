@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:16:01.632Z",
+  "updatedAt": "2026-12-14T13:16:11.637Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -32,26 +32,26 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 22,
+      "attempt": 23,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:chase",
+        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
+        "source": "large-projectile",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
           "before": 2,
           "after": 2,
           "newFailures": [
-            "TOO_EASY"
+            "FRAGILE_CLEAR"
           ],
           "sourceDamage": null,
           "improved": false,
@@ -59,7 +59,7 @@
             {
               "gate": "CLEAR",
               "before": 0,
-              "after": 0
+              "after": 0.024400000000000005
             },
             {
               "gate": "IDLE",
@@ -69,7 +69,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0,
-              "after": 0.024249999999999994
+              "after": 0
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -82,9 +82,15 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "scale:chase"
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0.024400000000000005
+            }
+          ],
+          "tradeoff": true,
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       }
