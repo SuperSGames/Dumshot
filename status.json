@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "diversity",
-  "updatedAt": "2026-12-14T13:20:01.692Z",
+  "updatedAt": "2026-12-14T13:20:11.693Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 6,
+      "attempt": 7,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -21,10 +21,10 @@
       ],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치",
+        "action": "expose-terminal-large",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
+          "NO_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
@@ -40,7 +40,7 @@
             {
               "gate": "CLEAR",
               "before": 1,
-              "after": 1
+              "after": 2.008130081300813
             },
             {
               "gate": "IDLE",
@@ -50,7 +50,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0,
-              "after": 0
+              "after": 0.15000000000000002
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -63,9 +63,15 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "large-motion"
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 1,
+              "after": 2.008130081300813
+            }
+          ],
+          "tradeoff": true,
+          "action": "expose-terminal-large"
         },
         "error": null
       },
@@ -76,7 +82,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 5,
+      "attempt": 6,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -84,11 +90,10 @@
       ],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
+        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
+          "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
@@ -113,7 +118,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0.09959999999999991,
-              "after": 0.07200000000000006
+              "after": 0
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -128,7 +133,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "large-motion"
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       },
