@@ -45,6 +45,9 @@ function designRegion(plan,region,mapSeed,policy){
  const v=boss?first[23]:region===1&&i<23?first[i]:first[1+((i-1+region*3)%22+22)%22];
  const [title,pattern,terrain,routeStyle,intent]=v;
  const tuning={...profiles[pattern]};if(role==="elite"){tuning.waveIntensity=clamp(tuning.waveIntensity+.12,.8,1.45);tuning.cover=clamp(tuning.cover+.25,3,5);}if(region>1)tuning.waveIntensity=clamp(tuning.waveIntensity+(region-1)*.025,.8,1.45);
+ if(region===1&&role==="intro"){
+  Object.assign(tuning,{density:1.2,spacing:18,pressure:.92,windup:1.15,waveIntensity:.95});
+ }
  const target=p.curveTarget??100,difficulty=clamp(Math.round(3+(region-1)*.6+(target-(p.curveBand?.min??100))/25),3,10);
  const settings={displayId:p.displayId,seed:(mapSeed+i*7919)%2147483648,duration:p.duration,difficulty,regionBoss:boss,pattern,terrain,routeStyle,attempt:0,turretCount:boss?3:role==="elite"?4:3,tuning,progression:{mapSeed,shopSeed:42,purchases:[],policy}};
  return {id:p.id,displayId:p.displayId,title,role,intent,graphDepth,links:p.links??[],target,settings};

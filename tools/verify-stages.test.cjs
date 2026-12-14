@@ -31,3 +31,30 @@ assert.equal(hold(fast).ticks,1);
 assert.equal(hold(full).ticks,120);
 assert(fastSteps<steps);
 console.log("Screening and full verification agreed, with full evidence preserved");
+
+// Repeated sweeps can pass even if the same exact input was rejected at 35%.
+const movingCore={...C,
+ step(g){
+  if(g.lastTargetX!==undefined&&g.lastTargetX!==g.targetX)g.changedTarget=true;
+  g.lastTargetX=g.targetX;
+  g.tick++;
+  if(g.tick<500)return;
+  g.result=g.changedTarget?"won":"lost";
+  if(g.result==="won"){g.escaped=0;g.kills=g.spawnIndex=def.spawns.length;}
+  else g.hp=0;
+ }
+};
+assert.deepEqual(verifyStage(movingCore,id,def,state,{fastReject:true,maxSimpleWinRate:.35}).warnings,["SIMPLE_ROUTE_WIN_RATE"]);
+const moving=verifyStage(movingCore,id,def,state,{fastReject:true,maxSimpleWinRate:1});
+assert(moving.passed);
+assert(moving.candidateSummary.some(x=>x.name.startsWith("sweep-")&&x.won));
+assert(!moving.candidateSummary.some(x=>x.name.startsWith("hold-")&&x.won));
+const L=require("./stage-lab/lab-core.cjs");
+for(const seed of [42,50,12345]){
+ const [entry,...others]=L.regionPlan(1,seed);
+ assert.equal(entry.displayId,"1-1");
+ const candidate=n=>({id:n.id,tier:n.tier,displayId:"1-1",criteria:{maxSimpleWinRate:.35},progression:{mapSeed:seed}});
+ assert.equal(L.simpleRouteLimit(candidate(entry)),1);
+ for(const n of others)assert.equal(L.simpleRouteLimit(candidate(n)),.35);
+}
+console.log("Only the opening tutorial changes the cap on repeated movement");

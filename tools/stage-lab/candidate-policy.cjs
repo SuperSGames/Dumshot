@@ -91,6 +91,9 @@ function record(stage,choice,passed){
 }
 function propose(L,stage,variant,others,preflight,rates={}){
  const {flags,cause,context,witness,evidence,idleFailure,idleScenario,base}=plan(stage);
+ const tutorial=L.allowsRepeatedMovement?.({
+  id:stage.id,tier:stage.tier,progression:stage.settings?.progression
+ })??false;
  const turn=(stage.totalAttempts??0)+stage.attempts;
  const tried=new Set(stage.triedCandidates);
  const prior=base&&fingerprint(base);
@@ -109,11 +112,11 @@ function propose(L,stage,variant,others,preflight,rates={}){
    let draft,probe,earlyTrial,earlyFailure;
    if(fresh){
     const priors=require("./design-priors.cjs"),profile=priors.select(stage,variant,rates.profiles);
-    const {tuning,cadence,damageFactor,probe:preferred}=profile;
+    const {tuning,cadence,damageFactor,probe:preferred}=tutorial&&variant===0?{tuning:stage.settings.tuning}:profile;
     const raw=L.draftCandidate({...stage.settings,tuning,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
     const large=raw.waves?.find(w=>w.screenPattern);
     if(large&&cadence&&damageFactor){large.cooldown=cadence;large.damageFactor=damageFactor;}
-    priors.transferTiming(raw,profile);
+    if(!tutorial||variant!==0)priors.transferTiming(raw,profile);
     const placement=preflight(raw);
     if(!placement.passed){failures.push(...placement.flags);continue;}
     probe=preferred??[0,3,1][variant];
@@ -195,7 +198,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
    const fit=experienceFit(observed,stage.boss===true||draft.tier===3);
    if(fit)Object.assign(design,{observed,fit});
    // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
-   const quality=fit&&margin>=40?40+10*fit.score:margin;
+   const quality=!tutorial&&fit&&margin>=40?40+10*fit.score:margin;
    return {draft,hash,key,strategy,variant,probe,revisionTrial,design,rate,similarity,
     margin,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
   }catch(error){
