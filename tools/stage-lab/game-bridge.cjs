@@ -36,7 +36,8 @@ function runtime(res){const {prep,exp,src}=res;
 function buildPreview(pack,{baseHref="/"}={}){
  const res=resolve(pack);let html=TL.instrument(res.src.html);
  // The live game has a temporary five-stage menu; Lab previews must run only their own pack.
- if(html.includes("globalThis.DumshotFive?fiveMenu():go(")){
+ if(html.includes('fiveBattle=mode==="five"?')){
+  html=html.replace('bind("stage",()=>location.assign("./play.html"));','bind("stage",()=>globalThis.DumshotFive?fiveMenu():go("map"));');
   html=html.replace(/<script src="assets\/lab\/five-runtime\.js[^"]*"><\/script>\s*/,"");
   const normalize=(a,b)=>{fail(html.includes(a),"integrated game preview anchor changed: "+a.slice(0,80));html=html.replace(a,b);};
   normalize('bind("stage",()=>globalThis.DumshotFive?fiveMenu():go("map"));','bind("stage",()=>go("map"));');
