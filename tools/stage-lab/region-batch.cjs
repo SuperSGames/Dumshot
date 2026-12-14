@@ -130,7 +130,17 @@ function factory(L){
      failStage(b,s,parent.flags,{rejected:r.flags,strategy:meta.strategy,witness:parent.witness,evidence:parent.evidence},"REPAIR_REGRESSION",parent.base);
      return summary(b);
     }
-    if(!r.passed){const round=(s.activeRepairRound??-1)+1;delete s.activeRepairRound;const witness=r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;s.repairCandidate={draft:copy(d),round,witness,evidence};failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null,layout:r.density?.flags??[],idle:r.basic?.primary?.result??null,witness,evidence,rhythm:r.basic?.rhythm?.flags??[] },"BUILD",d);}
+    if(!r.passed){
+     const round=(s.activeRepairRound??-1)+1;
+     delete s.activeRepairRound;
+     const idle=[r.basic?.primary,r.basic?.minimum].find(row=>row?.passed===false);
+     const witness=idle?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null;
+     const evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;
+     const idleScenario=idle?{seed:idle.seed,mode:idle.mode,minimum:idle!==r.basic.primary}:null;
+     s.repairCandidate={draft:copy(d),round,witness,evidence};
+     failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null,layout:r.density?.flags??[],
+      idle:idle?.result??null,idleScenario,witness,evidence,rhythm:r.basic?.rhythm?.flags??[]},"BUILD",d);
+    }
     else{delete s.activeRepairRound;delete s.repairCandidate;let early=null;if(!options.deferGrowth&&connected(s)&&typeof L.candidateGrowth==="function"){const candidates=[...(b.previous??[]),...(b.older??[]),...others],key=b.cohort;if(earlyCached?.key!==key)earlyCached={key,session:L.candidateGrowth(candidates)};early=earlyCached.session.audit(d,L.compile(d).definition,{shortestOnly:true,fast:true});if(!early.passed&&!early.flags.includes("GROWTH_PATH_UNPROVEN")){const dep=early.errors?.find(e=>e.predecessor),source=dep&&b.stages.find(q=>q.id===dep.predecessor);if(source){failStage(b,source,["GROWTH_PATH_REPLAY_FAILED"],{requiredBy:s.displayId,error:dep.error},"EARLY_GROWTH");return summary(b);}const failure=early.rows?.find(x=>x.answer&&!x.answer.passed);let probe=null;if(failure&&typeof L.weaponRouteProbe==="function"){const actual=earlyCached.session.buildStates(d,{shortestOnly:true}).states.find(x=>x.mode===failure.mode&&x.policy===failure.policy&&x.shopSeed===failure.shopSeed);if(actual){const p=L.weaponRouteProbe(d,actual.state,2);probe={policy:failure.policy,alternativeWon:p.passed,name:p.best.name,hp:p.best.proof.minHpPercent,kills:p.best.proof.kills,route:p.passed?p.best.route:null};}}failStage(b,s,early.flags,{probe,builds:early.rows?.map(x=>({policy:x.policy,build:x.build,coins:x.coins,idle:x.idle?.result,answer:x.answer?.result})),errors:early.errors},"EARLY_GROWTH");return summary(b);}}s.draft=d;s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic,earlyGrowth:early?.passed?{passed:true,uniqueBuilds:early.uniqueBuilds,rows:early.rows.map(x=>({policy:x.policy,shopSeed:x.shopSeed,build:x.build,coins:x.coins}))}:null};s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}
    }catch(e){if(e.message==="yield combat slice")throw e;failStage(b,s,["INVALID_LAYOUT"],{error:e.message},"BUILD");}
    return summary(b);

@@ -37,3 +37,20 @@ const choices=[0,1,2].map(i=>policy.propose(probes,fragile,i,[],()=>({passed:tru
 assert.equal(policy.choose(choices).strategy,"window-1");
 assert.equal(policy.choose(choices.reverse()).margin,52);
 console.log("Mock design, witness, selection, single verification and retirement passed");
+
+const failedInput={seed:12345,mode:"fixed-origin",minimum:true};
+const idleStage={...fragile,lastFlags:["MONSTER_STUCK"],history:[
+ {flags:["MONSTER_STUCK"],detail:{idle:"stuck",idleScenario:failedInput}}
+]};
+const idleCandidates={
+ ...probes,
+ repairCombatCandidate:(_base,_flags,variant)=>({v:variant}),
+ previewRoute:()=>assert.fail("A new player's route cannot fix a no-input failure"),
+ previewIdle:(draft,scenario)=>{
+  assert.deepEqual(scenario,failedInput);
+  return {passed:draft.v===2,reason:"MONSTER_STUCK"};
+ },
+ previewMargin:()=>32
+};
+const repairs=[0,1,2].map(i=>policy.propose(idleCandidates,idleStage,i,[],()=>({passed:true})));
+assert.equal(policy.choose(repairs).variant,2);

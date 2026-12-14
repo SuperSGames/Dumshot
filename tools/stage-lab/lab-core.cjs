@@ -511,9 +511,13 @@ function idleEvidence(d,definition,state,seed,mode){
  return sample([seed,mode,d.duration],()=>require("../combat-slice.cjs").replay(
   ["idle",d.id,combat,rules,state,seed,mode],()=>idleFrames(d,definition,state,seed,mode)));
 }
-function previewIdle(d){
- const definition=compile(d).definition,state=proven(d).state;
- for(const [seed,mode] of [[1,"real-no-input"],[state.seed,"real-no-input"],[state.seed,"fixed-origin"]]){
+function previewIdle(d,scenario=null){
+ const definition=compile(d).definition;
+ const state=scenario?.minimum
+  ? economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state
+  : proven(d).state;
+ const inputs=scenario?[[scenario.seed,scenario.mode]]:[[1,"real-no-input"],[state.seed,"real-no-input"],[state.seed,"fixed-origin"]];
+ for(const [seed,mode] of inputs){
   const row=idleEvidence(d,definition,state,seed,mode);
   if(!row.passed)return row;
  }

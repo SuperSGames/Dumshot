@@ -77,7 +77,7 @@ function plan(stage){
  const evidence=saved?.evidence??detail.evidence;
  const cause=flags.slice().sort().join("|")||"initial";
  const context=witness?.nearby?.length?"obstacle":witness?.nearEnemies?.length?"crowd":evidence?.sources?.[0]?.category??"unknown";
- return {flags,cause,context,witness,evidence,idleFailure:!!detail.idle,base:saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft};
+ return {flags,cause,context,witness,evidence,idleFailure:!!detail.idleScenario||!!detail.idle&&detail.idle!=="lost",idleScenario:detail.idleScenario,base:saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft};
 }
 function record(stage,choice,passed){
  const stats=stage.repairStats??={};
@@ -90,7 +90,7 @@ function record(stage,choice,passed){
  stage.lastChoice={...choice,passed};
 }
 function propose(L,stage,variant,others,preflight,rates={}){
- const {flags,cause,context,witness,evidence,idleFailure,base}=plan(stage);
+ const {flags,cause,context,witness,evidence,idleFailure,idleScenario,base}=plan(stage);
  const turn=(stage.totalAttempts??0)+stage.attempts;
  const tried=new Set(stage.triedCandidates);
  const prior=base&&fingerprint(base);
@@ -152,6 +152,10 @@ function propose(L,stage,variant,others,preflight,rates={}){
    let similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
    const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;
+   if(!fresh&&idleScenario&&L.previewIdle){
+    const proof=L.previewIdle(draft,idleScenario);
+    if(!proof.passed)earlyFailure=proof;
+   }
    let observed=earlyFailure?{flags:[earlyFailure.reason]}:{},revisionTrial=earlyTrial;
    let margin=earlyFailure?-200:L.previewMargin?L.previewMargin(draft,true,observed):0;
    if(earlyTrial?.accepted)earlyTrial.after=margin;
