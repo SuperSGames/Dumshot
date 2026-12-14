@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T12:59:05.719Z",
+  "updatedAt": "2026-12-14T12:59:15.723Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -72,7 +72,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 2,
+      "attempt": 3,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -92,11 +92,11 @@
           "after": 2,
           "newFailures": [],
           "sourceDamage": null,
-          "improved": true,
+          "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 0.2188,
+              "before": 0,
               "after": 0
             },
             {
@@ -199,21 +199,69 @@
       "key": "boss",
       "name": "호위대 지휘관",
       "state": "running",
-      "attempt": 1,
+      "attempt": 2,
       "budget": 16,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
+        "reason": "직전 실패 원인 직접 수정: MEASURED_large-projectile / 실제 통로 정체 concrete_barrier / 해당 장애물 위치 개선",
+        "action": "fix-obstacle-stall",
         "qualityReasons": [
           "NO_CLEAR",
           "WEAK_SIGNATURE"
         ],
         "cause": "MEASURED_large-projectile",
         "source": "large-projectile",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "MEASURED_large-projectile",
+          "before": 1.072463768115942,
+          "after": 1.0869565217391304,
+          "newFailures": [],
+          "sourceDamage": {
+            "before": 526.8325000000001,
+            "after": 353.92,
+            "routes": 6,
+            "shorterFailures": 2
+          },
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 1.072463768115942,
+              "after": 1.0869565217391304
+            },
+            {
+              "gate": "IDLE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.15000000000000002,
+              "after": 0.15000000000000002
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 1,
+              "after": 1
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 1.072463768115942,
+              "after": 1.0869565217391304
+            }
+          ],
+          "tradeoff": true,
+          "action": "fix-obstacle-stall"
+        },
         "error": null
       }
     }
