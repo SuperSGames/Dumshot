@@ -1,167 +1,48 @@
 {
   "schema": 1,
-  "runId": "49291216073",
-  "runNumber": 94,
+  "runId": "49291505912",
+  "runNumber": 95,
   "runAttempt": 1,
-  "commit": "fe3c140652085b642694046cd7fe311b5efd5855",
+  "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T12:57:53.182Z",
+  "updatedAt": "2026-12-14T12:58:04.298Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
-      "attempt": 6,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "잔존 일반 적이 도달하지 못함 / 추격 기동 수정",
-        "action": "repair-idle-pursuit",
-        "qualityReasons": [
-          "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.9871500000000002,
-          "after": 2,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 2.016260162601626,
-              "after": 1.1693
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.9871500000000002,
-              "after": 2
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [
-            {
-              "gate": "IDLE",
-              "before": 1.9871500000000002,
-              "after": 2
-            }
-          ],
-          "tradeoff": true,
-          "action": "repair-idle-pursuit"
-        },
-        "error": null
-      }
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 7,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
-        "action": "terminal-aimed-pressure",
-        "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
-          "newFailures": [
-            "TOO_EASY"
-          ],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 2,
-              "after": 2
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0.09959999999999991
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "terminal-aimed-pressure"
-        },
-        "error": null
-      }
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "running",
-      "attempt": 9,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "4회 정체 / 독립 배치 우선",
-        "action": "alternate",
-        "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY",
-          "WEAK_SIGNATURE"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-walker",
-        "repairOutcome": null,
-        "error": null
-      }
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -171,66 +52,12 @@
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "running",
-      "attempt": 3,
+      "state": "pending",
+      "attempt": 0,
       "budget": 16,
       "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_large-projectile / 이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:large",
-        "qualityReasons": [
-          "NO_CLEAR",
-          "WEAK_SIGNATURE"
-        ],
-        "cause": "MEASURED_large-projectile",
-        "source": "large-projectile",
-        "repairOutcome": {
-          "cause": "MEASURED_large-projectile",
-          "before": 1.072463768115942,
-          "after": 1.072463768115942,
-          "newFailures": [],
-          "sourceDamage": {
-            "before": 526.8325000000001,
-            "after": 526.8325000000001,
-            "routes": 6,
-            "shorterFailures": 0
-          },
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 1.072463768115942,
-              "after": 1.072463768115942
-            },
-            {
-              "gate": "IDLE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0.15000000000000002
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 1,
-              "after": 1
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "scale:large"
-        },
-        "error": null
-      }
+      "browser": false
     }
   ]
 }
