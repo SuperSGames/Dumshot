@@ -6,13 +6,13 @@ const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
 const gate=require("./lab-repair-gate.cjs");
 const makeQueue=require("./work-queue.cjs").create;
 const workerSource=`const {parentPort,workerData}=require("node:worker_threads");
-try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0,candidateOnly:!!m.candidateOnly,candidateDraft:m.candidateDraft??null});// Only regional dependency checks can replace an entire batch.
+try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;const slice=require(workerData.slice);slice.begin(m.rows);let error;try{R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0,candidateOnly:!!m.candidateOnly,choice:m.choice});}catch(e){error=e;}if(slice.end()){parentPort.postMessage({rows:m.rows});return;}if(error)throw error;// Only regional dependency checks can replace an entire batch.
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
  ?{auditRevision:b.auditRevision,productionRevision:b.productionRevision,stages:b.stages.filter(s=>s.id===m.id)}
  :b;
 parentPort.postMessage({id:m.id,batch,baseCohort:m.baseCohort,basePhase:m.basePhase,baseSteps:m.baseSteps,baseStage:m.baseStage});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}`;
 function slot(){
- const w=new Worker(workerSource,{eval:true,workerData:{module:require.resolve("./region-batch.cjs"),core:require.resolve("./lab-core.cjs")}});let failure=null,pending=null;
+ const w=new Worker(workerSource,{eval:true,workerData:{slice:require.resolve("../combat-slice.cjs"),module:require.resolve("./region-batch.cjs"),core:require.resolve("./lab-core.cjs")}});let failure=null,pending=null;
  w.on("message",m=>{if(!pending){if(m.error)failure=Error(m.error);return;}const p=pending;pending=null;m.error?p.reject(Error(m.error)):p.resolve(m);});
  w.on("error",e=>{failure=e;if(pending){pending.reject(e);pending=null;}});
  w.on("exit",code=>{failure=Error("regional worker exited "+code);if(pending){pending.reject(failure);pending=null;}});
@@ -20,17 +20,35 @@ function slot(){
 }
 function create(workers=5){
  if(!Number.isInteger(workers)||workers<1||workers>24)throw Error("workers 1..24");
- const COMBAT_TIMEOUT_MS=60000;
+
  const startedAt=Date.now(),jobs=new Map(),timings=new Map(),errors=[];
  const engine=require("../stage-core.cjs").loadCore().version;
  const policy=[require("./causal-learning.cjs").REVISION,require("./adaptive-review.cjs").POLICY].join(" / ");
  let finished=0;
  let pool=Array.from({length:workers},slot);let stopping=false;const stop=()=>{stopping=true;};process.on("SIGTERM",stop);process.on("SIGINT",stop);
- async function step(region,mapSeed,remaining=workers){
+ async function step(region,mapSeed,remaining=workers,repairIds=null){
   const f=path.join(__dirname,"region-batches","region-"+region+"-seed-"+mapSeed+".json");
-  let b=JSON.parse(fs.readFileSync(f,"utf8"));R.upgradeAudit(b);
-  const phase=b.phase,active=new Map(),reserved=new Set(),attempted=new Set(),work=makeQueue(),candidateWaves=new Map(),limit=remaining;let completed=0,scheduled=0;
-  const save=()=>{fs.writeFileSync(f+".tmp",JSON.stringify(b,null,2)+"\n");fs.renameSync(f+".tmp",f);};
+  let source=fs.readFileSync(f,"utf8");
+  let b=JSON.parse(source);
+  R.upgradeAudit(b);
+  const boundary={phase:b.phase,blocker:b.blocker};
+  if(repairIds){
+   if(!["BUILD","RECHECK"].includes(b.phase))throw Error("not in local repair phase");
+   for(const id of repairIds){
+    const s=b.stages.find(x=>x.id===id);
+    if(!s||s.local?.passed||gate.blocked(s)||!s.lastFlags?.length||s.attempts>=b.budget)throw Error("ineligible repair "+id);
+   }
+   b.phase="BUILD";
+  }
+  const phase=b.phase,reserved=new Set(),work=makeQueue();
+  let completed=0;
+  const save=()=>{
+   if(fs.readFileSync(f,"utf8")!==source)throw Error("checkpoint changed externally");
+   const output=repairIds?{...b,...boundary}:b;
+   if(repairIds&&output.recheckPending)output.recheckPending=output.recheckPending.filter(id=>!output.stages.find(s=>s.id===id)?.local?.passed);
+   source=JSON.stringify(output,null,2)+"\\n";
+   fs.writeFileSync(f+".tmp",source);fs.renameSync(f+".tmp",f);
+  };
   const live=()=>{
    const now=Date.now(),pending=new Set(b.recheckPending??[]);
    const status={region,mapSeed,engine,policy,commit:process.env.LAB_COMMIT??process.env.GITHUB_SHA,
@@ -39,54 +57,82 @@ function create(workers=5){
    const out=process.env.LAB_LIVE_PATH||path.join(path.dirname(f),"region-live-status.json");
    fs.writeFileSync(out+".tmp",JSON.stringify(status)+"\n");fs.renameSync(out+".tmp",out);
   };
-  function fill(){
-   if(b.phase!==phase||stopping){live();return;}
-   const allow=process.env.LAB_TARGET_IDS?new Set(process.env.LAB_TARGET_IDS.split(",").filter(Boolean)):null;
-   for(const id of R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id)&&(!allow||allow.has(id)))){const s=b.stages.find(x=>x.id===id),kind=gate.blocked(s)?"repair":"stage";const variants=phase==="BUILD"?[0,1,2]:[s?.attempts??0];for(const variant of variants)work.push({id,kind,variant});}
-   const units=work.take(pool.length),candidates=units.map(x=>x.targetId??x.id);
-   if(phase==="BUILD"){for(const id of new Set(candidates)){const n=candidates.filter(x=>x===id).length;if(n>1)candidateWaves.set(id,{expected:n,results:[]});}}
-   for(let i=0;i<pool.length&&scheduled<limit;i++){
-    if(active.has(i)||!candidates.length)continue;
-    const id=candidates.shift(),unit=units.find(x=>(x.targetId??x.id)===id&&!x._claimed);if(!unit)continue;unit._claimed=true;const s=b.stages.find(x=>x.id===id);reserved.add(id);attempted.add(id);scheduled++;
-    console.log("REGION_WORKER_START "+JSON.stringify({phase,worker:i,stage:s.displayId,cohort:b.cohort}));
+  const allowed=repairIds;
+  const targets=repairIds??(process.env.LAB_RECHECK_ONLY==='1'?(b.recheckPending??[]):R.parallelTargets(b,b.stages.length)).filter(id=>!allowed||allowed.includes(id)).slice(0,remaining);
+  if(!targets.length){
+   if(!allowed&&!process.env.LAB_RECHECK_ONLY&&!stopping){R.step(b);save();completed++;}
+   live();return {summary:R.summary(b),steps:completed};
+  }
+  const waves=new Map();
+  for(const id of new Set(targets)){
+   const s=b.stages.find(x=>x.id===id);
+   reserved.add(id);
+   const base={id,batch:b,basePhase:phase,baseStage:R.targetStamp(s,phase),baseCohort:b.cohort,baseSteps:b.steps};
+   if(phase==="BUILD"&&!gate.blocked(s)){
+    waves.set(id,[]);
+    for(const variant of [0,1,2])work.push({...base,kind:"repair-candidate",variant,candidateOnly:true});
+   }else work.push({...base,kind:phase});
+  }
+  const snapshot=structuredClone(b);
+  const failures=[];
+  async function drain(i){
+   while(work.size&&!stopping){
+    const [unit]=work.take();
+    const {id,kind,variant}=unit;
+    const stage=snapshot.stages.find(x=>x.id===id).displayId;
     const started=Date.now();
-    jobs.set(i,{worker:i,stage:s.displayId,task:gate.blocked(s)?"LAB_REVIEW":phase,started});
-    const payload={id,variant:unit.variant,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase),candidateOnly:phase==="BUILD"&&candidateWaves.has(id)};
-    const run=pool[i].run(payload);const timeout=new Promise((_,reject)=>setTimeout(()=>reject(Object.assign(Error("job exceeded 30s"),{timeout:true})),30000));
-    active.set(i,Promise.race([run,timeout]).then(result=>({i,id,result,ms:Date.now()-started}),async error=>{if(error.timeout){await pool[i].close();pool[i]=slot();}return {i,id,error,unit,ms:Date.now()-started};}));
+    jobs.set(i,{worker:i,stage,task:kind,variant,started});
+    let timer,result;
+    try{
+     result=await Promise.race([pool[i].run({...unit,batch:snapshot,rows:unit.rows??{}}),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("30s timeout")),30000);})]);
+    }catch(error){
+     await pool[i].close();pool[i]=slot();
+     errors.push({id,kind,error:error.message});
+     if(!unit.retry)work.push({...unit,retry:1});
+     else failures.push({stage,kind,error:error.message});
+     continue;
+    }finally{clearTimeout(timer);jobs.delete(i);}
+    const ms=Date.now()-started;
+    console.log(JSON.stringify({stage,kind,variant,ms,resume:!!result.rows}));
+    if(result.rows){
+     if(Object.keys(result.rows).length<=Object.keys(unit.rows??{}).length){
+      failures.push({stage,kind,error:"no progress"});continue;
+     }
+     work.push({...unit,rows:result.rows,slice:(unit.slice??0)+1,retry:0});
+     continue;
+    }
+    if(unit.candidateOnly){
+     const wave=waves.get(id);
+     wave.push({result,variant,preview:result.batch.stages[0].candidatePreview});
+     if(wave.length<3)continue;
+     const best=require("./candidate-policy.cjs").choose(wave.map(x=>x.preview));
+     const winner=best?wave.find(x=>x.preview===best):wave.find(x=>x.variant===0);
+     if(winner.preview){
+      work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,choice:winner.preview,rows:{},retry:0});
+      continue;
+     }
+     result=winner.result;
+    }
+    if((phase==="GROWTH"||phase==="STRICT")&&(b.phase!==phase||b.cohort!==result.baseCohort)){
+     reserved.delete(id);
+     continue;
+    }
+    const merged=R.mergeCompleted(b,result);
+    if(!merged.accepted){failures.push({stage,kind,error:"stale"});continue;}
+    b=merged.batch;completed++;finished++;reserved.delete(id);
+    timings.set(id,{lastMs:ms});
+    save();live();
+    console.log("REGION_WORKER_DONE "+JSON.stringify({stage,local:!!b.stages.find(s=>s.id===id).local?.passed}));
    }
-   live();
   }
-  fill();
-  const timer=setInterval(live,15000);
+  live();
+  const timer=setInterval(live,5000);
   try{
-  if(!active.size){if(process.env.LAB_RECHECK_ONLY==="1"||process.env.LAB_REPAIR_ONLY==="1"){save();live();return {summary:R.summary(b),steps:0};}R.step(b);save();live();return {summary:R.summary(b),steps:1};}
-   while(active.size){
-   let x=await Promise.race(active.values());active.delete(x.i);
-   jobs.delete(x.i);
-   const wave=candidateWaves.get(x.id);
-   if(wave){wave.results.push(x);if(wave.results.length<wave.expected){live();continue;}candidateWaves.delete(x.id);const score=y=>{if(y.error)return -1e9;const s=y.result?.batch?.stages?.find(z=>z.id===x.id);return (s?.candidatePreview?100000:0)-(s?.lastFlags?.length??0)*100-(y.ms/1000);};x=wave.results.slice().sort((a,z)=>score(z)-score(a))[0];
-    const preview=x.result?.batch?.stages?.find(z=>z.id===x.id)?.candidatePreview;
-    if(preview){const s=b.stages.find(z=>z.id===x.id),started=Date.now();jobs.set(x.i,{worker:x.i,stage:s.displayId,task:"combat-verify",started,timeoutMs:COMBAT_TIMEOUT_MS});const payload={id:x.id,variant:0,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase),candidateOnly:false,candidateDraft:preview.draft};const run=pool[x.i].run(payload),timeout=new Promise((_,reject)=>setTimeout(()=>reject(Object.assign(Error("combat verify exceeded bounded 60s"),{timeout:true})),COMBAT_TIMEOUT_MS));active.set(x.i,Promise.race([run,timeout]).then(result=>({i:x.i,id:x.id,result,ms:Date.now()-started}),async error=>{if(error.timeout){await pool[x.i].close();pool[x.i]=slot();}return {i:x.i,id:x.id,error,unit:{variant:0,retry:0,candidateDraft:preview.draft},ms:Date.now()-started};}));live();continue;}
-    reserved.delete(x.id);completed++;}
-   else{reserved.delete(x.id);completed++;}
-   if(x.error){
-    // Drain healthy slots and preserve their work before reporting a failed wave.
-    if(x.error.timeout){if(x.unit?.candidateDraft){const held=b.stages.find(s=>s.id===x.id);if(held)held.repairCandidate={draft:x.unit.candidateDraft,round:held.activeRepairRound??0,timeout:true};}work.push({id:x.id,kind:phase==="BUILD"?"repair":"stage",variant:x.unit?.variant??0,retry:(x.unit?.retry??0)+1});reserved.delete(x.id);save();live();fill();continue;}
-    errors.push({worker:x.i,id:x.id,error:x.error.message});
-    live();continue;
-   }
-   const timing=timings.get(x.id)??{checks:0,totalMs:0};
-   timing.checks++;timing.totalMs+=x.ms;timing.lastMs=x.ms;timings.set(x.id,timing);
-   finished++;
-   const m=R.mergeCompleted(b,x.result);b=m.batch;save();
-   const s=b.stages.find(y=>y.id===x.id);
-   console.log("REGION_WORKER_DONE "+JSON.stringify({phase,worker:x.i,stage:s.displayId,elapsedMs:x.ms,accepted:m.accepted,flags:s.lastFlags,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed}));
-   if(errors.length)live();else fill();
-  }
-  if(errors.length)throw Error(JSON.stringify(errors));
-  return {summary:R.summary(b),steps:completed};
-  }finally{clearInterval(timer);}
+   await Promise.all(pool.map((_,i)=>drain(i)));
+   if(failures.length)throw Error(JSON.stringify(failures));
+   return {summary:R.summary(b),steps:completed};
+  }finally{clearInterval(timer);live();}
  }
  return {step,close:()=>{process.off("SIGTERM",stop);process.off("SIGINT",stop);return Promise.all(pool.map(x=>x.close()));}};
 }

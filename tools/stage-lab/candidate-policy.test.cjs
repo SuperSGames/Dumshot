@@ -1,0 +1,32 @@
+"use strict";
+const assert=require("node:assert/strict");
+const policy=require("./candidate-policy.cjs");
+const flags=["MONSTER_STUCK"], witness={nearby:[{}]};
+const stage={id:"x",attempts:0,settings:{seed:1},lastFlags:flags,history:[{flags,detail:{witness}}],seedCandidate:{v:99}};
+const batch={schema:3,phase:"BUILD",steps:0,cohort:0,budget:10,stages:[stage],auditRevision:"crowd-navigation-6"};
+let screens=0;
+const L={
+ repairCombatCandidate:(base,f,v,w)=>{assert.deepEqual(w,witness);return {v};},
+ draftCandidate:({seed})=>({v:seed}),
+ compile:d=>({definition:d}),spawnQuality:()=>({passed:true}),densityQuality:()=>({passed:true}),
+ similarities:d=>[{score:[.7,.1,.5][d.v]??0}],
+ screenCandidate:d=>{screens++;assert.equal(d.v,1);return {passed:true,baseline:{fingerprint:"test"}};}
+};
+const R=require("./region-batch.cjs").factory(L);
+const rows=[2,0,1].map(repairVariant=>{
+ const b=structuredClone(batch);
+ R.step(b,{candidateOnly:true,targetId:"x",repairVariant});
+ return b.stages[0].candidatePreview;
+});
+assert.equal(screens,0);
+assert.equal(new Set(rows.map(x=>x.hash)).size,3);
+const choice=policy.choose(rows);
+const parallel=structuredClone(batch);
+R.step(parallel,{targetId:"x",choice});
+R.step(batch,{targetId:"x"});
+assert.equal(screens,2);
+assert.deepEqual(batch,parallel);
+assert(stage.local.passed);
+for(let i=0;i<5;i++)policy.record(stage,stage.lastChoice,false);
+assert(stage.repairStats[choice.key].retired);
+console.log("Mock design, witness, selection, single verification and retirement passed");

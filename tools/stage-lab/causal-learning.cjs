@@ -17,10 +17,11 @@ function collect(stages,exclude){
    const key=e.family+"|"+e.context+"|"+row.kind,t=stats[key]??={attempts:0,positive:0,fullPass:0,regress:0,gain:0};
    t.attempts++;t.positive+=+(row.gain>0);t.gain+=Math.max(-1,Math.min(1,row.gain/100));
    t.fullPass+=+(row.fullPassed===true);t.regress+=+(row.regressed===true);
-   t.successRate=t.fullPass/t.attempts;
+   t.verified=(t.verified??0)+Number(typeof row.fullPassed==="boolean");
+   t.successRate=t.verified?t.fullPass/t.verified:null;
    // A strategy that repeatedly fails for the same cause is removed from the
    // normal portfolio. It can only return through an explicit future revision.
-   t.discarded=t.attempts>=3&&(t.successRate<.25||t.regress/t.attempts>=.5);
+   t.discarded=t.verified>=3&&(t.successRate<.25||t.regress/t.verified>=.5);
   }
  }}
  return stats;
@@ -33,7 +34,7 @@ function priority(stats,family,context,kind){
 }
 function choose(proposals,stats,family,context,turn,limit=5){
  const groups=new Map();
- for(const p of proposals){const q=groups.get(p.kind)??[];q.push(p);groups.set(p.kind,q);}
+ for(const p of proposals){if(stats?.[family+"|"+context+"|"+p.kind]?.discarded)continue;const q=groups.get(p.kind)??[];q.push(p);groups.set(p.kind,q);}
  const kinds=[...groups.keys()].sort((a,b)=>priority(stats,family,context,b)-priority(stats,family,context,a)||a.localeCompare(b));
  // First test distinct mechanisms, then variants; reserve one exploration
  // slot for a lower-ranked mechanism when the portfolio exceeds the budget.

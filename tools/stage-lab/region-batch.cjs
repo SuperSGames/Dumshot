@@ -74,18 +74,8 @@ function factory(L){
   return {passed:true,compiled,definition:compiled.definition,density};
  }
  function combatVerify(d,others){return L.screenCandidate(d,others);}
- function repairCandidate(d,report,others,stage){
-  const witness=report?.basic?.primary?.witness??report?.basic?.minimum?.witness??report?.basic?.rhythm?.witness??report?.basic?.minimumRhythm?.witness??null;
-  const evidence=report?.basic?.rhythm?.damageEvidence??report?.basic?.minimumRhythm?.damageEvidence??null;
-  if(L.measuredRepair){const measured=L.measuredRepair(d,report,others,stage?.causalLearning??[],stage?.attempts??0,causal.collect([],stage?.id),stage?.causalTried??[]);if(measured)return measured;}
-  if(L.repairLocalRoute){const repaired=L.repairLocalRoute(d,others,report);if(repaired?.repaired)return {draft:repaired.draft,report:repaired.report};}
-  return null;
- }
+ const policy=require("./candidate-policy.cjs");
  function step(b,options={}){
-  // Repair variants are first-class work units. Persist the selected variant
-  // on the target stage so subsequent repair generation consumes it instead
-  // of silently treating every worker job as the same attempt.
-  if(Number.isInteger(options.repairVariant)&&options.targetId){const target=b.stages.find(s=>s.id===options.targetId);if(target){target.activeRepairRound=options.repairVariant;if(b.phase==="BUILD"&&options.repairVariant>0&&target.settings){target.settings={...target.settings,seed:((target.settings.seed??42)+options.repairVariant*104729)%2147483648};}}}
   if(!b||b.schema!==3)throw Error("old batch requires rebuild for regional curve");upgradeAudit(b);if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
   // A held stage is not allowed to generate ordinary candidates. It gets a measured
   // adaptive policy experiment instead, even while other stages are being rechecked.
@@ -110,20 +100,25 @@ function factory(L){
    if(!pending.length){b.phase="GROWTH";return summary(b);}
    const eligible=pending.filter(q=>!gate.blocked(q)&&q.attempts<b.budget&&(!options.targetId||q.id===options.targetId)),known=new Set(b.stages.filter(q=>q.local?.passed).map(q=>q.id)),reachable=new Set(),queue=[];const entry=b.blueprint?.entry;if(known.has(entry)){reachable.add(entry);queue.push(entry);}const links=new Map(b.stages.map(q=>[q.id,q.links??[]]));for(let i=0;i<queue.length;i++)for(const id of links.get(queue[i])??[])if(known.has(id)&&!reachable.has(id)){reachable.add(id);queue.push(id);}const connected=q=>q.id===entry||q.links?.some(id=>reachable.has(id));const prototype=q=>q.prototype&&q.prototype.next<q.prototype.limit,prioritize=b.steps%4===0;const bossTurn=b.steps%10===0;const s=eligible.sort((a,z)=>Number(!!z.seedCandidate)-Number(!!a.seedCandidate)||(bossTurn?Number(z.boss)-Number(a.boss):0)||(prioritize?Number(!!prototype(z))-Number(!!prototype(a))||Number(connected(z))-Number(connected(a)):0)||a.attempts-z.attempts||Number(a.boss)-Number(z.boss))[0];
    if(!s){const held=pending.filter(gate.blocked),other=pending.filter(q=>!gate.blocked(q));if(!other.length&&adaptive.targets(b).length){const s=held.find(q=>q.id===adaptive.targets(b)[0]);const r=adaptive.review(L,b,s,repairSettings);if(r.passed){gate.acceptAdaptive(s,r);s.draft=copy(r.draft);s.local={passed:true,fingerprint:r.report.fingerprint,simpleWinRate:r.report.simpleWinRate,basic:r.basic};s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}return summary(b);}b.phase="BLOCKED";b.blocker={displayId:pending[0].displayId,reason:other.length?"CANDIDATE_BUDGET_EXHAUSTED":"LAB_REPAIR_REQUIRED",remaining:pending.map(q=>({displayId:q.displayId,flags:q.lastFlags,labRepairGate:gate.summary(q)})),held:held.map(q=>q.displayId)};return summary(b);}
-   s.attempts++;try{let d;if(options.candidateDraft)d=copy(options.candidateDraft);else if(s.seedCandidate){d=copy(s.seedCandidate);delete s.seedCandidate;}else if(s.repairCandidate&&L.repairCombatCandidate){const saved=s.repairCandidate;delete s.repairCandidate;d=saved.measured?copy(saved.draft):L.repairCombatCandidate(saved.draft,s.lastFlags,saved.round,saved.witness,saved.evidence)??L.draftCandidate(s.settings);s.activeRepairRound=saved.round;}else if(s.prototype&&s.prototype.next<s.prototype.limit){const v=s.prototype.next++,q=copy(s.prototype.draft);q.revision=(q.revision??1)+v+1;const phases=[-48,-24,0,24,48,72],cadences=[-.55,-.25,.25],speeds=[-10,15];for(const [i,t] of q.turrets.entries()){t.startTick=Math.max(60,t.startTick+phases[v%6]+(i%2?12:0));t.cooldown=clamp(t.cooldown+cadences[Math.floor(v/6)%3],1.9,8);t.speed=clamp(t.speed+speeds[Math.floor(v/18)],75,150);}d=q;}else d=L.draftCandidate(s.settings);const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft);
-    // Phase 0: reject structural candidates without entering the 60Hz battle
-    // engine. This is the critical split between cheap diagnosis and expensive
-    // combat verification.
-    let r;try{if(options.candidateOnly&&s.lastFlags?.length&&L.repairCombatCandidate){const detail=s.lastDiagnosis??s.history?.at(-1)?.detail??{};const witness=detail.witness??s.history?.slice().reverse().find(h=>h.detail?.witness)?.detail?.witness??null;const evidence=detail.evidence??s.history?.slice().reverse().find(h=>h.detail?.evidence)?.detail?.evidence??null;const repaired=L.repairCombatCandidate(d,s.lastFlags,options.repairVariant??0,witness,evidence);if(repaired)d=repaired;}const p=preflight(d);if(options.candidateOnly){if(p.passed)s.candidatePreview={draft:copy(d),preflight:{passed:true},repairVariant:options.repairVariant??0};else{delete s.candidatePreview;failStage(b,s,p.flags,{layout:p.density?.flags??[]} ,"PREFLIGHT",d);}return summary(b);}r=p.passed?combatVerify(d,others):p;}catch(e){r={passed:false,flags:["INVALID_LAYOUT"],density:{flags:[e.message]}}}
-   let measured=null;if(!r.passed&&L.measuredRepair){measured=L.measuredRepair(d,r,others,s.causalLearning??[],s.attempts,causal.collect(b.stages,s.id),s.causalTried??[]);if(measured){s.causalLearning=[...(s.causalLearning??[]),measured.learning].slice(-30);s.causalTried=[...(s.causalTried??[]),...(measured.learning.tried??[]).map(key=>({scenario:measured.learning.scenario,key}))].slice(-300);if(measured.improved){d=measured.draft;r=measured.report;s.history.push({phase:"BUILD",action:"MEASURED_CAUSAL_REPAIR",attempt:s.attempts,detail:{strategy:measured.learning.selected,before:measured.learning.before.score,fullFlags:r.flags}});}}}if(!r.passed&&L.repairLocalRoute){const repaired=L.repairLocalRoute(d,others,r);if(repaired.repaired){d=repaired.draft;r=repaired.report;s.history.push({phase:"BUILD",flags:[],action:"TACTICAL_ROUTE_REVALIDATED",attempt:s.attempts});}}
-    // Keep a good geometry instead of discarding it for a marginal simple-route or timing failure.
-    if(!r.passed&&r.flags.length&&r.flags.every(f=>["SIMPLE_ROUTE_WIN_RATE","INPUT_SENSITIVE"].includes(f))){
-     for(const v of [{phase:24,cadence:-.35,speed:10},{phase:-24,cadence:.25,speed:-10},{phase:48,cadence:-.15,speed:0}]){
-      const q=copy(d);q.revision=(q.revision??1)+1;for(const t of q.turrets){t.startTick=Math.max(60,t.startTick+v.phase);t.cooldown=clamp(t.cooldown+v.cadence,1.9,8);t.speed=clamp(t.speed+v.speed,75,150);}
-      const z=L.screenCandidate(q,others);if(z.passed){d=q;r=z;s.history.push({phase:"BUILD",flags:[],action:"PRESERVE_GEOMETRY_REFINE_FIRE_TIMING",attempt:s.attempts});break;}
-     }
-    }
-    if(!r.passed){const round=(s.activeRepairRound??-1)+1;delete s.activeRepairRound;const witness=r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;if(measured){if(measured.improved&&round<6)s.repairCandidate={draft:copy(d),round,witness,evidence,measured:true};else delete s.repairCandidate;}else if(round<6&&L.repairCombatCandidate&&L.repairCombatCandidate(d,r.flags,round,witness,evidence))s.repairCandidate={draft:copy(d),round,witness,evidence};else delete s.repairCandidate;failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null,layout:r.density?.flags??[],idle:r.basic?.primary?.result??null,witness,evidence,rhythm:r.basic?.rhythm?.flags??[] },"BUILD",d);}
+   const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft);
+   const propose=v=>policy.propose(L,s,v,others,preflight);
+   if(options.candidateOnly){
+    const preview=propose(options.repairVariant);
+    if(preview.draft)s.candidatePreview=preview;
+    else {s.attempts++;failStage(b,s,preview.flags,null,"PREFLIGHT");}
+    return summary(b);
+   }
+   const choice=options.choice??(options.candidateDraft?{draft:options.candidateDraft}:policy.choose([0,1,2].map(propose)));
+   s.attempts++;
+   if(!choice){failStage(b,s,["NO_NEW_CANDIDATE"],null,"PREFLIGHT");return summary(b);}
+   const {draft:d,...meta}=choice;
+   delete s.seedCandidate;
+   delete s.repairCandidate;
+   try{
+    const check=preflight(d);
+    const r=check.passed?combatVerify(d,others):check;
+    if(meta.key)policy.record(s,meta,r.passed);
+    if(!r.passed){const round=(s.activeRepairRound??-1)+1;delete s.activeRepairRound;const witness=r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;s.repairCandidate={draft:copy(d),round,witness,evidence};failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null,layout:r.density?.flags??[],idle:r.basic?.primary?.result??null,witness,evidence,rhythm:r.basic?.rhythm?.flags??[] },"BUILD",d);}
     else{delete s.activeRepairRound;delete s.repairCandidate;let early=null;if(!options.deferGrowth&&connected(s)&&typeof L.candidateGrowth==="function"){const candidates=[...(b.previous??[]),...(b.older??[]),...others],key=b.cohort;if(earlyCached?.key!==key)earlyCached={key,session:L.candidateGrowth(candidates)};early=earlyCached.session.audit(d,L.compile(d).definition,{shortestOnly:true,fast:true});if(!early.passed&&!early.flags.includes("GROWTH_PATH_UNPROVEN")){const dep=early.errors?.find(e=>e.predecessor),source=dep&&b.stages.find(q=>q.id===dep.predecessor);if(source){failStage(b,source,["GROWTH_PATH_REPLAY_FAILED"],{requiredBy:s.displayId,error:dep.error},"EARLY_GROWTH");return summary(b);}const failure=early.rows?.find(x=>x.answer&&!x.answer.passed);let probe=null;if(failure&&typeof L.weaponRouteProbe==="function"){const actual=earlyCached.session.buildStates(d,{shortestOnly:true}).states.find(x=>x.mode===failure.mode&&x.policy===failure.policy&&x.shopSeed===failure.shopSeed);if(actual){const p=L.weaponRouteProbe(d,actual.state,2);probe={policy:failure.policy,alternativeWon:p.passed,name:p.best.name,hp:p.best.proof.minHpPercent,kills:p.best.proof.kills,route:p.passed?p.best.route:null};}}failStage(b,s,early.flags,{probe,builds:early.rows?.map(x=>({policy:x.policy,build:x.build,coins:x.coins,idle:x.idle?.result,answer:x.answer?.result})),errors:early.errors},"EARLY_GROWTH");return summary(b);}}s.draft=d;s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic,earlyGrowth:early?.passed?{passed:true,uniqueBuilds:early.uniqueBuilds,rows:early.rows.map(x=>({policy:x.policy,shopSeed:x.shopSeed,build:x.build,coins:x.coins}))}:null};s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}
    }catch(e){failStage(b,s,["INVALID_LAYOUT"],{error:e.message},"BUILD");}
    return summary(b);

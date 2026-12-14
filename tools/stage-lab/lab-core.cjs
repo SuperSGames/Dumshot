@@ -503,7 +503,7 @@ const idleMemo=require("../combat-memo.cjs")(48);
 function idleDeathTest(d,definition,state){
  const sample=idleMemo(C,d.id,definition,state);
  const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
- for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=sample([seed,mode,d.duration],()=>idleSample(d,definition,state,seed,mode));rows.push(row);if(!row.passed)return {...row,rows};}
+ for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=sample([seed,mode,d.duration],()=>require("../combat-slice.cjs").sample(["idle",d,definition,state,seed,mode],()=>idleSample(d,definition,state,seed,mode)));rows.push(row);if(!row.passed)return {...row,rows};}
  return {...rows[0],passed:true,rows,reason:null};
 }
 // Compare competing causal repairs against the exact failed scenario before
@@ -632,6 +632,9 @@ function newDraft(input={}){
  const d=draftCandidate(input),q=mandatoryGate(d);fail(q.passed,"필수 검증 탈락: "+q.flags.join(", "));return d;
 }
 function combatRhythm(d,definition,state,options={}){
+ return require("../combat-slice.cjs").sample(["rhythm",d,definition,state,options],()=>simulateRhythm(d,definition,state,options));
+}
+function simulateRhythm(d,definition,state,options){
  const g=C.verificationStart(copy(state),d.id,definition),stop=C.arenaTick(definition),last=definition.spawns.at(-1)[0],intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  g.trace=[];const emitters=new Map(),projectiles=new Map(),damageBySource={},unattributed={amount:0,count:0};let traceCursor=0,witness=null;
  let i=0,minHp=g.hp,peakBullets=0,peakEnemies=0,early=0,late=0,earlyN=0,lateN=0,launchesBefore=0,launchesAfter=0,previousLaunches=0,quiet=0,longestQuiet=0,stuck=null;const monitor=stuckMonitor();
