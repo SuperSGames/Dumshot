@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 const policy=require("./candidate-policy.cjs");
 const flags=["MONSTER_STUCK"], witness={nearby:[{}]};
 const stage={id:"x",attempts:0,settings:{seed:1},lastFlags:flags,history:[{flags,detail:{witness}}],seedCandidate:{v:99}};
-const batch={schema:3,phase:"BUILD",steps:0,cohort:0,budget:10,stages:[stage],auditRevision:"collision-bounds-7"};
+const batch={schema:3,phase:"BUILD",steps:0,cohort:0,budget:10,stages:[stage],auditRevision:"player-speed-8"};
 let screens=0;
 const L={
  repairCombatCandidate:(base,f,v,w)=>{assert.deepEqual(w,witness);return {v};},
