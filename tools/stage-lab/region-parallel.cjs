@@ -40,7 +40,7 @@ function create(workers=5){
   };
   function fill(){
    if(b.phase!==phase||stopping){live();return;}
-   for(const id of R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id))){const s=b.stages.find(x=>x.id===id),kind=gate.blocked(s)?"repair":"stage";const variants=(phase==="BUILD"||kind==="repair")?[0,1,2]:[s?.attempts??0];for(const variant of variants)work.push({id,kind,variant});}
+   for(const id of R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id))){const s=b.stages.find(x=>x.id===id),kind=gate.blocked(s)?"repair":"stage";const variants=phase==="BUILD"?[0,1,2]:[s?.attempts??0];for(const variant of variants)work.push({id,kind,variant});}
    const units=work.take(pool.length),candidates=units.map(x=>x.targetId??x.id);
    if(phase==="BUILD"){for(const id of new Set(candidates)){const n=candidates.filter(x=>x===id).length;if(n>1)candidateWaves.set(id,{expected:n,results:[]});}}
    for(let i=0;i<pool.length&&scheduled<limit;i++){
@@ -58,7 +58,7 @@ function create(workers=5){
   fill();
   const timer=setInterval(live,15000);
   try{
-  if(!active.size){R.step(b);save();live();return {summary:R.summary(b),steps:1};}
+  if(!active.size){if(process.env.LAB_RECHECK_ONLY==="1"){save();live();return {summary:R.summary(b),steps:0};}R.step(b);save();live();return {summary:R.summary(b),steps:1};}
    while(active.size){
    let x=await Promise.race(active.values());active.delete(x.i);
    jobs.delete(x.i);
