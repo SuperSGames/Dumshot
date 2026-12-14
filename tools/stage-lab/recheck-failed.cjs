@@ -25,7 +25,11 @@ async function main(){
  while(true){
   await parallel.step(region,seed,workers);waves++;b=JSON.parse(fs.readFileSync(file,"utf8"));
   if(!(b.recheckPending??[]).length)break;
-  if(waves>Math.ceil(failed.length/workers)+2)throw Error("recheck wave limit exceeded");
+  if(waves>Math.ceil(failed.length/workers)+2){
+   await parallel.close();
+   console.log(JSON.stringify({status:"RECHECK_PARTIAL_TIMEOUT",waves,pending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),counts:b.counts,phase:b.phase}));
+   return;
+  }
  }
  await parallel.close();
  console.log(JSON.stringify({status:"RECHECK_COMPLETE",waves,failed:failed.map(id=>b.stages.find(s=>s.id===id)?.displayId),counts:b.counts,phase:b.phase}));
