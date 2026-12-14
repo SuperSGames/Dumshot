@@ -6,7 +6,7 @@ const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
 const gate=require("./lab-repair-gate.cjs");
 const makeQueue=require("./work-queue.cjs").create;
 const workerSource=`const {parentPort,workerData}=require("node:worker_threads");
-try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;R.step(b,{targetId:m.id,deferGrowth:true});// Only regional dependency checks can replace an entire batch.
+try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0});// Only regional dependency checks can replace an entire batch.
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
  ?{auditRevision:b.auditRevision,productionRevision:b.productionRevision,stages:b.stages.filter(s=>s.id===m.id)}
  :b;
@@ -40,15 +40,15 @@ function create(workers=5){
   };
   function fill(){
    if(b.phase!==phase||stopping){live();return;}
-   for(const id of R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id)))work.push({id,kind:gate.blocked(b.stages.find(s=>s.id===id))?"repair":"stage",variant:b.stages.find(s=>s.id===id)?.attempts??0});
-   const candidates=work.take(pool.length).map(x=>x.id);
+   for(const id of R.parallelTargets(b,b.stages.length).filter(id=>!reserved.has(id))){const s=b.stages.find(x=>x.id===id),kind=gate.blocked(s)?"repair":"stage";for(const variant of kind==="repair"?[0,1,2]:[s?.attempts??0])work.push({id,kind,variant});}
+   const units=work.take(pool.length),candidates=units.map(x=>x.id);
    for(let i=0;i<pool.length&&scheduled<limit;i++){
     if(active.has(i)||!candidates.length)continue;
     const id=candidates.shift(),s=b.stages.find(x=>x.id===id);reserved.add(id);attempted.add(id);scheduled++;
     console.log("REGION_WORKER_START "+JSON.stringify({phase,worker:i,stage:s.displayId,cohort:b.cohort}));
     const started=Date.now();
     jobs.set(i,{worker:i,stage:s.displayId,task:gate.blocked(s)?"LAB_REVIEW":phase,started});
-    active.set(i,pool[i].run({id,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase)}).then(result=>({i,id,result,ms:Date.now()-started}),error=>({i,id,error,ms:Date.now()-started})));
+    const unit=units[i];active.set(i,pool[i].run({id,variant:unit.variant,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase)}).then(result=>({i,id,result,ms:Date.now()-started}),error=>({i,id,error,ms:Date.now()-started})));
    }
    live();
   }
