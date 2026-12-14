@@ -5,7 +5,9 @@ cd "$(git rev-parse --show-toplevel)"
 seed=${1:-42}
 steps=${2:-6}
 [[ $seed =~ ^(0|[1-9][0-9]{0,9})$ && $seed -le 2147483647 && $steps =~ ^[1-9][0-9]{0,5}$ ]] || exit 2
-[[ $(node -p 'process.versions.node.split(".")[0]') == 22 ]] || { echo 'Use Node 22' >&2; exit 1; }
+NODE22=${NODE22:-/workspace/.dumshot-tools/node_modules/node/bin/node}
+[[ -x $NODE22 ]] || NODE22=$(command -v node)
+[[ $($NODE22 -p 'process.versions.node.split(".")[0]') == 22 ]] || { echo 'Use Node 22' >&2; exit 1; }
 rev=$(git rev-parse HEAD)
 base=".cache/codex-lab/$rev/$seed"
 mkdir -p "$base"
@@ -30,4 +32,4 @@ fi
 export LAB_COMMIT="$rev" LAB_LIVE_PATH="$PWD/.cache/codex-lab/$seed.json"
 cd "$base/source"
 echo "Lab output: $PWD/tools/stage-lab/region-batches"
-node tools/stage-lab/produce.cjs --from 1 --to 1 --seed "$seed" --workers 3 --maxSteps "$steps"
+"$NODE22" tools/stage-lab/produce.cjs --from 1 --to 1 --seed "$seed" --workers 3 --maxSteps "$steps"
