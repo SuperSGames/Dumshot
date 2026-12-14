@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "fe3c140652085b642694046cd7fe311b5efd5855",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T12:56:53.164Z",
+  "updatedAt": "2026-12-14T12:57:03.166Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -72,7 +72,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 2,
+      "attempt": 3,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -92,11 +92,11 @@
           "after": 2,
           "newFailures": [],
           "sourceDamage": null,
-          "improved": true,
+          "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 0.2188,
+              "before": 0,
               "after": 0
             },
             {
@@ -131,14 +131,14 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 4,
+      "attempt": 5,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: TOO_EASY / 최고 잔여 체력 과다 / 압박 조정",
-        "action": "scale:turret",
+        "reason": "최고 잔여 체력 과다 / 압박 조정",
+        "action": "scale:large",
         "qualityReasons": [
           "TOO_EASY"
         ],
@@ -180,7 +180,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "scale:turret"
+          "action": "scale:large"
         },
         "error": null
       }
