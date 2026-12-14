@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:02:45.804Z",
+  "updatedAt": "2026-12-14T13:02:55.805Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,63 +13,21 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 19,
+      "attempt": 20,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "실제 통로 정체 crate / 해당 장애물 위치 개선",
-        "action": "fix-obstacle-stall",
+        "reason": "4회 정체 / 독립 배치 우선",
+        "action": "alternate",
         "qualityReasons": [
-          "NO_CLEAR"
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
         ],
-        "cause": "MEASURED_large-projectile",
-        "source": "large-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 0,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 1.1693,
-              "after": 2.428861788617886
-            },
-            {
-              "gate": "IDLE",
-              "before": 2,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0.15000000000000002
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 1.1693,
-              "after": 2.428861788617886
-            }
-          ],
-          "tradeoff": true,
-          "action": "fix-obstacle-stall"
-        },
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-runner",
+        "repairOutcome": null,
         "error": null
       }
     },
@@ -77,7 +35,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 15,
+      "attempt": 16,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -96,11 +54,11 @@
           "after": 2,
           "newFailures": [],
           "sourceDamage": null,
-          "improved": false,
+          "improved": true,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 0,
+              "before": 0.2188,
               "after": 0
             },
             {
@@ -167,63 +125,19 @@
       "key": "boss",
       "name": "호위대 지휘관",
       "state": "running",
-      "attempt": 5,
+      "attempt": 7,
       "budget": 16,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_large-projectile / 이동 공략 실패 / 주요 위협 완화",
-        "action": "scale:large",
-        "qualityReasons": [
-          "NO_CLEAR"
-        ],
-        "cause": "MEASURED_large-projectile",
-        "source": "large-projectile",
-        "repairOutcome": {
-          "cause": "MEASURED_large-projectile",
-          "before": 1.2934782608695652,
-          "after": 1.2934782608695652,
-          "newFailures": [],
-          "sourceDamage": {
-            "before": 537.8125,
-            "after": 537.8125,
-            "routes": 6,
-            "shorterFailures": 0
-          },
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 1.2934782608695652,
-              "after": 1.2934782608695652
-            },
-            {
-              "gate": "IDLE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0.15000000000000002
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "scale:large"
-        },
-        "error": null
+        "reason": "직전 실패 원인 직접 수정: MEASURED_large-projectile / 실제 통로 정체 concrete_barrier / 해당 장애물 위치 개선",
+        "action": "fix-obstacle-stall",
+        "qualityReasons": [],
+        "cause": null,
+        "source": null,
+        "repairOutcome": null,
+        "error": "invalid dispersed spawn entries"
       }
     }
   ]
