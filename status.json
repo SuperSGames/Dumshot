@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T12:58:55.718Z",
+  "updatedAt": "2026-12-14T12:59:05.719Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -131,13 +131,13 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 3,
+      "attempt": 5,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: TOO_EASY / 최고 잔여 체력 과다 / 압박 조정",
+        "reason": "최고 잔여 체력 과다 / 압박 조정",
         "action": "scale:large",
         "qualityReasons": [
           "TOO_EASY"
