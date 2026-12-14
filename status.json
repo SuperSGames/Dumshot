@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:17:51.663Z",
+  "updatedAt": "2026-12-14T13:18:01.666Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -35,15 +35,17 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 35,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
-      "winCount": 0,
-      "flags": [],
+      "winCount": 2,
+      "flags": [
+        "IDLE_DEATH_NOT_PROVEN"
+      ],
       "browser": false,
       "last": {
-        "reason": "복수 위협 동시 완화",
-        "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large",
+        "reason": "이동 공략 실패 / 주요 위협 완화",
+        "action": "scale:chase",
         "qualityReasons": [
           "FRAGILE_CLEAR",
           "IDLE_TIMEOUT",
@@ -75,7 +77,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0.09959999999999991,
-              "after": 0.1271500000000001
+              "after": 0.11060000000000003
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -101,10 +103,12 @@
             }
           ],
           "tradeoff": true,
-          "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large"
+          "action": "scale:chase"
         },
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "blast",
