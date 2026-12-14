@@ -24,7 +24,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
  const startedAt=Date.now(),jobs=new Map(),timings=new Map(),errors=[];
  const engine=require("../stage-core.cjs").loadCore().version;
  const policy=[require("./candidate-policy.cjs").revision,require("./causal-learning.cjs").REVISION,require("./adaptive-review.cjs").POLICY].join(" / ");
- let finished=0;
+ let finished=0,newLocalPasses=0;
  let pool=Array.from({length:workers},slot);let stopping=false;const stop=()=>{stopping=true;};process.on("SIGTERM",stop);process.on("SIGINT",stop);
  async function step(region,mapSeed,remaining=workers,repairIds=null){
   const f=path.join(directory,"region-"+region+"-seed-"+mapSeed+".json");
@@ -54,7 +54,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
    const now=Date.now(),pending=new Set(b.recheckPending??[]);
    const status={region,mapSeed,engine,policy,previews,queued:work.size,commit:process.env.LAB_COMMIT??process.env.GITHUB_SHA,
     startedAt,checkpointAt:fs.statSync(f).mtimeMs,finished,errors,jobs:[...jobs.values()],
-    rate:finished*60000/Math.max(1,now-startedAt),runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
+    rate:finished*60000/Math.max(1,now-startedAt),newLocalPasses,passedPerHour:newLocalPasses*3600000/Math.max(1,now-startedAt),runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
    const out=process.env.LAB_LIVE_PATH||path.join(path.dirname(f),"region-live-status.json");
    fs.writeFileSync(out+".tmp",JSON.stringify(status)+"\n");fs.renameSync(out+".tmp",out);
   };
@@ -129,7 +129,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
      unit.candidateOnly=false;
     }finally{clearTimeout(timer);jobs.delete(i);}
     const ms=Date.now()-started;
-    console.log(JSON.stringify({stage,kind,variant,ms,resume:!!result.rows}));
+    console.log(JSON.stringify({stage,kind,variant,ms,resume:!!result.rows,replayPending:!!result.replayPending}));
     const timing=timings.get(id)??{jobs:0,totalMs:0,maxMs:0};
     timing.jobs++;timing.totalMs+=ms;timing.maxMs=Math.max(ms,timing.maxMs);
     timings.set(id,timing);
@@ -155,12 +155,15 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
      reserved.delete(id);
      continue;
     }
+    const hadLocalPass=b.stages.find(s=>s.id===id)?.local?.passed;
     const merged=R.mergeCompleted(b,result);
     if(!merged.accepted){failures.push({stage,kind,error:"stale"});continue;}
     b=merged.batch;completed++;finished++;reserved.delete(id);
+    const local=!!b.stages.find(s=>s.id===id)?.local?.passed;
+    if(phase==="BUILD"&&local&&!hadLocalPass)newLocalPasses++;
     timing.lastMs=ms;
     save();live();
-    console.log("REGION_WORKER_DONE "+JSON.stringify({stage,local:!!b.stages.find(s=>s.id===id).local?.passed}));
+    console.log("REGION_WORKER_DONE "+JSON.stringify({stage,local}));
    }
   }
   live();
