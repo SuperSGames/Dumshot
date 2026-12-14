@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "diversity",
-  "updatedAt": "2026-12-14T13:21:51.716Z",
+  "updatedAt": "2026-12-14T13:22:01.717Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 15,
+      "attempt": 16,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -31,21 +31,21 @@
         "source": "contact-runner",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.86815,
-          "after": 1.85525,
+          "before": 1.85525,
+          "after": 1.86815,
           "newFailures": [],
           "sourceDamage": null,
-          "improved": true,
+          "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
               "before": 2.5360934959349595,
-              "after": 2.5360934959349595
+              "after": 2.5833333333333335
             },
             {
               "gate": "IDLE",
-              "before": 1.86815,
-              "after": 1.85525
+              "before": 1.85525,
+              "after": 1.86815
             },
             {
               "gate": "TOO_EASY",
@@ -63,8 +63,19 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 2.5360934959349595,
+              "after": 2.5833333333333335
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.85525,
+              "after": 1.86815
+            }
+          ],
+          "tradeoff": true,
           "action": "expose-terminal-large"
         },
         "error": null
@@ -76,7 +87,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 19,
+      "attempt": 21,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -85,7 +96,7 @@
       "browser": false,
       "last": {
         "reason": "최고 잔여 체력 과다 / 압박 조정",
-        "action": "scale:chase",
+        "action": "scale:formation",
         "qualityReasons": [
           "IDLE_TIMEOUT",
           "TOO_EASY"
@@ -113,7 +124,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0.09959999999999991,
-              "after": 0.03444999999999998
+              "after": 0.09959999999999991
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -128,7 +139,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "scale:chase"
+          "action": "scale:formation"
         },
         "error": null
       },
