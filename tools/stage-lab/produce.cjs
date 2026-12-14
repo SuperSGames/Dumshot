@@ -7,8 +7,9 @@ function run(args=[],api=dispatch,io={log:console.log,save:(name,value)=>{const 
  for(const [k,v] of Object.entries(opts))if(!Number.isInteger(v)||v<(k==="seed"?0:1))throw Error("Invalid "+k);
  if(opts.from>opts.to||opts.to>100||opts.attempts>opts.maxBudget||opts.maxBudget>1000||opts.seed>2147483647)throw Error("Invalid production bounds");
  let steps=0;
+ let previous=[],older=[];
  for(let region=opts.from;region<=opts.to;region++){
-  const a={region,mapSeed:opts.seed};let q=api("regionbatch",{...a,action:"start",attempts:opts.attempts});
+  const a={region,mapSeed:opts.seed,previous,older};let q=api("regionbatch",{...a,action:"start",attempts:opts.attempts});
   const report=()=>io.log(JSON.stringify({region,phase:q.phase,counts:q.counts,steps,blocker:q.blocker,latest:q.stages?.filter(s=>s.lastFlags?.length).map(s=>({id:s.displayId,attempts:s.attempts,flags:s.lastFlags,repair:s.lastRepair}))}));
   report();
   while(q.phase!=="COMPLETE"){
@@ -19,7 +20,7 @@ function run(args=[],api=dispatch,io={log:console.log,save:(name,value)=>{const 
    }
    q=api("regionbatch",{...a,action:"step"});steps++;report();
   }
-  const bundle=api("regionbatch",{...a,action:"export"});io.save("region-"+region+"-seed-"+opts.seed+"-qualified.json",bundle);
+  const bundle=api("regionbatch",{...a,action:"export"});io.save("region-"+region+"-seed-"+opts.seed+"-qualified.json",bundle);older=previous;previous=bundle.stages.map(s=>s.draft);
   if(stop()||steps>=opts.maxSteps)return {status:"PAUSED",region:region+1,steps};
  }
  return {status:"COMPLETE",steps,from:opts.from,to:opts.to};
@@ -31,16 +32,17 @@ async function runParallel(args){
  for(const [k,v] of Object.entries(opts))if(!Number.isInteger(v)||v<(k==="seed"?0:1))throw Error("Invalid "+k);
  if(opts.from>opts.to||opts.to>100||opts.attempts>opts.maxBudget||opts.maxBudget>1000||opts.workers>24)throw Error("Invalid bounds");
  let stopping=false,steps=0;process.on("SIGINT",()=>{stopping=true;});process.on("SIGTERM",()=>{stopping=true;});
+ let previous=[],older=[];
  const pool=require("./region-parallel.cjs").create(opts.workers);
  try{for(let region=opts.from;region<=opts.to;region++){
-  const a={region,mapSeed:opts.seed};let q=dispatch("regionbatch",{...a,action:"start",attempts:opts.attempts});
+  const a={region,mapSeed:opts.seed,previous,older};let q=dispatch("regionbatch",{...a,action:"start",attempts:opts.attempts});
   while(q.phase!=="COMPLETE"){
    console.log(JSON.stringify({region,phase:q.phase,counts:q.counts,steps,blocker:q.blocker,latest:q.stages.filter(s=>s.lastFlags?.length).map(s=>({id:s.displayId,attempts:s.attempts,flags:s.lastFlags,repair:s.lastRepair}))}));
    if(stopping||steps>=opts.maxSteps)return {status:"PAUSED",region,steps,counts:q.counts};
    if(q.phase==="BLOCKED"){if(q.blocker?.reason!=="CANDIDATE_BUDGET_EXHAUSTED")return {status:"BLOCKED",region,steps,blocker:q.blocker};q=opts.maxBudget<=q.budget?dispatch("regionbatch",{...a,action:"recycle"}):dispatch("regionbatch",{...a,action:"extend",more:Math.min(opts.attempts,opts.maxBudget-q.budget)});steps++;continue;}
    const next=await pool.step(region,opts.seed,opts.maxSteps-steps);q=next.summary;steps+=next.steps;
   }
-  const bundle=dispatch("regionbatch",{...a,action:"export"}),f=path.join(__dirname,"region-batches","region-"+region+"-seed-"+opts.seed+"-qualified.json");fs.writeFileSync(f+".tmp",JSON.stringify(bundle,null,2)+"\n");fs.renameSync(f+".tmp",f);
+  const bundle=dispatch("regionbatch",{...a,action:"export"}),f=path.join(__dirname,"region-batches","region-"+region+"-seed-"+opts.seed+"-qualified.json");fs.writeFileSync(f+".tmp",JSON.stringify(bundle,null,2)+"\n");fs.renameSync(f+".tmp",f);older=previous;previous=bundle.stages.map(s=>s.draft);
  }return {status:"COMPLETE",steps};}finally{await pool.close();}
 }
 if(require.main===module&&process.argv.includes("--workers"))runParallel(process.argv.slice(2)).then(r=>{console.log(JSON.stringify(r));if(r.status==="BLOCKED")process.exitCode=2;}).catch(e=>{console.error(e.stack);process.exitCode=1;});
