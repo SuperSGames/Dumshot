@@ -8,10 +8,11 @@ const alternativeMemo=require("./combat-memo.cjs")(24);
 function verifyStage(C,id,d,state=null,options={}){
  let memo=verifyMemo.get(C);if(!memo){memo=new Map();verifyMemo.set(C,memo);}
  const key=JSON.stringify([id,d,state]),fast=!!options.fastReject;
- const hit=memo.get(key)??(fast?memo.get("reject:"+key):null);
+ const rejectKey="reject:"+JSON.stringify(options.maxSimpleWinRate??null)+":"+key;
+ const hit=memo.get(key)??(fast?memo.get(rejectKey):null);
  if(hit)return JSON.parse(JSON.stringify(hit));
  const result=verifyUncached(C,id,d,state,options);
- memo.set(result.partial?"reject:"+key:key,JSON.parse(JSON.stringify(result)));
+ memo.set(result.partial?rejectKey:key,JSON.parse(JSON.stringify(result)));
  if(memo.size>64)memo.delete(memo.keys().next().value);
  return result;
 }
@@ -74,8 +75,20 @@ function verifyUncached(C,id,d,state=null,options={}){
     }
     preflight={replays:replays.map(({name,...q})=>q),variants,deterministic};
   }
-  for(const x of [80,138,276,334])for(const y of [350,500,600])add("hold-"+x+"-"+y,[[0,x,y]]);
-  for(const y of [380,480,590])for(const period of [120,240,360])for(const reverse of [false,true]){let route=[[0,reverse?330:84,y]];for(let t=period;t<limit;t+=period)route.push([t,((t/period)%2===1)!==reverse?330:84,y]);add("sweep-"+y+"-"+period+"-"+reverse,route);}
+  const simpleRoutes=[];
+  for(const x of [80,138,276,334])for(const y of [350,500,600])simpleRoutes.push(["hold-"+x+"-"+y,[[0,x,y]]]);
+  for(const y of [380,480,590])for(const period of [120,240,360])for(const reverse of [false,true]){let route=[[0,reverse?330:84,y]];for(let t=period;t<limit;t+=period)route.push([t,((t/period)%2===1)!==reverse?330:84,y]);simpleRoutes.push(["sweep-"+y+"-"+period+"-"+reverse,route]);}
+  // Once the wins already exceed the final denominator's cap, no remaining
+  // losses can rescue a screening candidate. Full certification runs every route.
+  const totalSimple=simpleRoutes.length+1;
+  let simpleWins=Number(candidates[0].won);
+  for(const [name,route] of simpleRoutes){
+    add(name,route);
+    simpleWins+=Number(candidates.at(-1).won);
+    if(fast&&Number.isFinite(options.maxSimpleWinRate)&&simpleWins/totalSimple>options.maxSimpleWinRate){
+      return {...reject("SIMPLE_ROUTE_WIN_RATE"),simpleWins,totalSimple};
+    }
+  }
   for(const y of [340,460,570])for(const bias of [0,1])add("avoid-"+y+"-"+bias,center,g=>{let best=null;for(const x of [55,115,175,235,295,355]){if(C.blocked(g,x,y,18))continue;let score=-Math.hypot(g.x-x,g.y-y)*.1+bias*x*.001;for(const e of g.enemies){let dist=Math.hypot(e.x-x,e.y-y);score+=Math.min(dist,180)*.06;if(dist<85)score-=(85-dist)*2;}for(const b of g.hostile){const dist=Math.hypot(b.x+b.vx*.22-x,b.y+b.vy*.22-y);if(dist<70)score-=(70-dist)*3;}if(!best||score>best.score)best={score,p:[x,y]};}return best?best.p:[207,y];});
   const wins=candidates.filter(v=>v.won).sort((a,b)=>b.minHp-a.minHp||a.damage-b.damage||a.ticks-b.ticks||a.movement-b.movement);
   function jitter(route,dir){return route.map(([t,x,y],i)=>[i?Math.max(1,t+dir*6):0,Math.max(12,Math.min(402,x+dir*6)),Math.max(12,Math.min(668,y-dir*6))]).map((p,i,a)=>{if(i&&p[0]<=a[i-1][0])p[0]=a[i-1][0]+1;return p;});}
