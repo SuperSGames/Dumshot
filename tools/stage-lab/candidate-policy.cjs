@@ -1,6 +1,33 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-1";
+const revision="candidate-policy-2";
+// Cheap design priors only. Never substitute for a battle proof.
+function designScore(stage,d){
+ const bins=[0,0,0,0],sides=new Set();
+ for(const wave of d.waves??[])for(const [tick,x,y] of wave.entries??[]){
+  const bin=Math.min(3,Math.floor(4*tick/(60*d.duration)));
+  bins[bin]++;
+  sides.add(x<0?"left":x>414?"right":y<0?"top":"bottom");
+ }
+ const peak=Math.max(1,...bins);
+ const contrast=(peak-Math.min(...bins))/peak;
+ const role=stage.concept?.role;
+ const target=role==="intro"?.35:role==="detour"?.65:.5;
+ const rhythm=1-Math.abs(contrast-target);
+ const coverage=bins.filter(Boolean).length/4;
+ const variety=sides.size/4;
+ return {bins,rhythm,coverage,variety,score:(rhythm+coverage+variety)/3};
+}
+function sharedRates(stages){
+ const rates={};
+ for(const stage of stages)for(const [key,row] of Object.entries(stage.repairStats??{})){
+  if(!key.startsWith(revision+"/"))continue;
+  const total=rates[key]??={attempts:0,wins:0};
+  total.attempts+=row.attempts;
+  total.wins+=row.wins;
+ }
+ return rates;
+}
 function fingerprint(d){
  const {revision,...content}=d;
  return createHash("sha256").update(JSON.stringify(content)).digest("hex");
@@ -25,7 +52,7 @@ function record(stage,choice,passed){
  stage.triedCandidates=[...(stage.triedCandidates??[]),choice.hash].slice(-100);
  stage.lastChoice={...choice,passed};
 }
-function propose(L,stage,variant,others,preflight){
+function propose(L,stage,variant,others,preflight,rates={}){
  const {flags,cause,context,witness,evidence,base}=plan(stage);
  const turn=(stage.totalAttempts??0)+stage.attempts;
  const tried=new Set(stage.triedCandidates);
@@ -36,7 +63,7 @@ function propose(L,stage,variant,others,preflight){
   const targeted=base&&flags.length&&pass<2;
   const strategy=pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
-  const stats=stage.repairStats?.[key];
+  const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
   try{
    let draft;
@@ -50,8 +77,10 @@ function propose(L,stage,variant,others,preflight){
    if(!check.passed){failures.push(...check.flags);continue;}
    const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
-   const rate=stats?(stats.wins+1)/(stats.attempts+2):.5;
-   return {draft,hash,key,strategy,variant,score:rate+1-similarity+Number(!!targeted||strategy==="seed")};
+   const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;
+   const design=designScore(stage,draft);
+   return {draft,hash,key,strategy,variant,design,rate,similarity,
+    score:rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
   }catch(error){failures.push("INVALID_LAYOUT");}
  }
  return {flags:[...new Set(failures.length?failures:["NO_NEW_CANDIDATE"])]};
@@ -59,4 +88,4 @@ function propose(L,stage,variant,others,preflight){
 function choose(rows){
  return rows.filter(x=>x?.draft).sort((a,b)=>b.score-a.score||a.variant-b.variant)[0];
 }
-module.exports={propose,choose,record,plan,revision};
+module.exports={propose,choose,record,plan,revision,sharedRates,designScore};

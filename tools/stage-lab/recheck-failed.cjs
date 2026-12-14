@@ -1,37 +1,34 @@
 "use strict";
-// Revalidate only failed stages from an existing regional checkpoint. This
-// command never enters BUILD/GROWTH/STRICT and never touches already-local
-// stages; it is the gate before any full-region rebuild is authorized.
-const fs=require("node:fs"),path=require("node:path");
-const region=Number(process.argv[2]??1),seed=Number(process.argv[3]??42),workers=Number(process.argv[4]??3);
-const file=path.join(__dirname,"region-batches",`region-${region}-seed-${seed}.json`);
-const parallel=require("./region-parallel.cjs").create(workers);
-const batch=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
-function save(b){const tmp=file+".tmp";fs.writeFileSync(tmp,JSON.stringify(b,null,2)+"\n");fs.renameSync(tmp,file);}
-async function main(){
- let b=JSON.parse(fs.readFileSync(file,"utf8"));
- batch.upgradeAudit(b);
- const failed=[];
- for(const s of b.stages){
-  if(s.local?.passed)continue;
-  if(!s.draft&&s.seedCandidate)s.draft=s.seedCandidate;
-  if(!s.draft&&s.repairCandidate?.draft)s.draft=s.repairCandidate.draft;
-  if(s.draft)failed.push(s.id);
+// Diagnostic runs never overwrite old-engine evidence or the production queue.
+const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
+async function run([region="1",seed="42",workers="3",list,ref]){
+ if(![region,seed].every(x=>/^\d+$/.test(x)))throw Error("invalid region or seed");
+ const file="region-"+region+"-seed-"+seed+".json";
+ if(ref&&!/^[a-f0-9]{7,40}$/.test(ref))throw Error("expected git commit hash");
+ const batch=JSON.parse(ref?require("node:child_process").execFileSync("git",["show",ref+":tools/stage-lab/region-batches/"+file],{cwd:__dirname,maxBuffer:64000000}):fs.readFileSync(path.join(__dirname,"region-batches",file),"utf8"));
+ const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
+ R.upgradeAudit(batch);
+ const selected=list?.split(",");
+ const failed=batch.stages.filter(s=>!s.local?.passed&&s.lastFlags?.length&&(!selected||selected.includes(s.displayId)));
+ if(selected&&selected.length!==failed.length)throw Error("unknown or passed targets");
+ const pending=[],missing=[];
+ for(const s of failed){
+  s.draft??=s.repairCandidate?.draft??s.seedCandidate??s.labRepairGate?.hold?.candidate;
+  if(s.draft)pending.push(s.id);else missing.push(s.displayId);
  }
- if(!failed.length){console.log(JSON.stringify({status:"NO_FAILED_STAGES",phase:b.phase}));await parallel.close();return;}
- b.phase="RECHECK";b.blocker=null;b.recheckPending=failed;save(b);
+ if(!pending.length)return {checked:0,missing};
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),"dumshot-recheck-"));
+ console.log(directory);
+ const out=path.join(directory,file);
+ fs.writeFileSync(out,JSON.stringify({...batch,phase:"RECHECK",recheckPending:pending}));
  process.env.LAB_RECHECK_ONLY="1";
- let waves=0;
- while(true){
-  await parallel.step(region,seed,workers);waves++;b=JSON.parse(fs.readFileSync(file,"utf8"));
-  if(!(b.recheckPending??[]).length)break;
-  if(waves>Math.ceil(failed.length/workers)+2){
-   await parallel.close();
-   console.log(JSON.stringify({status:"RECHECK_PARTIAL_TIMEOUT",waves,pending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),counts:b.counts,phase:b.phase}));
-   return;
-  }
- }
- await parallel.close();
- console.log(JSON.stringify({status:"RECHECK_COMPLETE",waves,failed:failed.map(id=>b.stages.find(s=>s.id===id)?.displayId),counts:b.counts,phase:b.phase}));
+ const pool=require("./region-parallel.cjs").create(Number(workers),{directory});
+ const start=performance.now();
+ try{
+  await pool.step(Number(region),Number(seed),pending.length);
+  const result=JSON.parse(fs.readFileSync(out,"utf8"));
+  if(result.recheckPending.length)throw Error("incomplete recheck");
+  return {ms:Math.round(performance.now()-start),missing,results:result.stages.filter(s=>pending.includes(s.id)).map(s=>[s.displayId,!!s.local?.passed,s.lastFlags])};
+ }finally{await pool.close();}
 }
-main().catch(async e=>{try{await parallel.close();}catch{}console.error(e.stack);process.exitCode=1;});
+run(process.argv.slice(2)).then(result=>console.log(JSON.stringify(result))).catch(e=>{console.error(e);process.exitCode=1;});
