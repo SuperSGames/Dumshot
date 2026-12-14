@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:05:05.835Z",
+  "updatedAt": "2026-12-14T13:05:15.841Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -36,24 +36,47 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 24,
+      "attempt": 25,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
+        "reason": "기존 실측 대조군",
+        "action": "control",
         "qualityReasons": [
           "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      }
+    },
+    {
+      "key": "blast",
+      "name": "폭발통 연쇄 골목",
+      "state": "running",
+      "attempt": 16,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT",
+          "WEAK_SIGNATURE"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "large-projectile",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
+          "before": 1.97,
+          "after": 1.97,
           "newFailures": [
             "FRAGILE_CLEAR"
           ],
@@ -63,22 +86,22 @@
             {
               "gate": "CLEAR",
               "before": 0,
-              "after": 0.024400000000000005
+              "after": 1
             },
             {
               "gate": "IDLE",
-              "before": 2,
-              "after": 2
+              "before": 1.97,
+              "after": 1.97
             },
             {
               "gate": "TOO_EASY",
-              "before": 0,
+              "before": 0.13,
               "after": 0
             },
             {
               "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
+              "before": 1,
+              "after": 1
             },
             {
               "gate": "SIMILAR",
@@ -90,35 +113,12 @@
             {
               "gate": "CLEAR",
               "before": 0,
-              "after": 0.024400000000000005
+              "after": 1
             }
           ],
           "tradeoff": true,
           "action": "rebuild-terminal-pattern"
         },
-        "error": null
-      }
-    },
-    {
-      "key": "blast",
-      "name": "폭발통 연쇄 골목",
-      "state": "running",
-      "attempt": 15,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "4회 정체 / 독립 배치 우선",
-        "action": "alternate",
-        "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY",
-          "WEAK_SIGNATURE"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-walker",
-        "repairOutcome": null,
         "error": null
       }
     },
