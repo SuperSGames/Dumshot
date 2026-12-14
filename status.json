@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:16:11.637Z",
+  "updatedAt": "2026-12-14T13:16:21.641Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,26 +13,77 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 30,
+      "attempt": 31,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실측 contact-runner 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산",
-        "action": "fix-contact-wave",
-        "qualityReasons": [],
-        "cause": null,
-        "source": null,
-        "repairOutcome": null,
-        "error": "invalid dispersed spawn entries"
+        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
+        "qualityReasons": [
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "large-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 1.9871500000000002,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 1.08795,
+              "after": 2.024390243902439
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0,
+              "after": 0.15000000000000002
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 1.08795,
+              "after": 2.024390243902439
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 2
+            }
+          ],
+          "tradeoff": true,
+          "action": "rebuild-terminal-pattern"
+        },
+        "error": null
       }
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 23,
+      "attempt": 24,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -99,22 +150,67 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 15,
+      "attempt": 16,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "4회 정체 / 독립 배치 우선",
-        "action": "alternate",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT",
-          "TOO_EASY",
           "WEAK_SIGNATURE"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-walker",
-        "repairOutcome": null,
+        "source": "large-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 1.97,
+          "after": 1.97,
+          "newFailures": [
+            "FRAGILE_CLEAR"
+          ],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 1
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.97,
+              "after": 1.97
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.13,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 1,
+              "after": 1
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "tradeoff": true,
+          "action": "rebuild-terminal-pattern"
+        },
         "error": null
       }
     },
