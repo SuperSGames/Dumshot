@@ -1,7 +1,7 @@
 "use strict";
 // Learn which repair operators worked in comparable observed failures.
 // No score, cache hit or historical success can certify a new stage.
-const REVISION="measured-portfolio-2";
+const REVISION="measured-portfolio-3";
 function contextOf(family,row){
  const d=row.diagnosis??{},w=row.witness;
  if(family==="crowd-or-geometry")return w?.nearby?.length?"obstacle":w?.nearEnemies?.length?(w.y>=620?"edge-crowd":"crowd"):"entry";
@@ -17,6 +17,10 @@ function collect(stages,exclude){
    const key=e.family+"|"+e.context+"|"+row.kind,t=stats[key]??={attempts:0,positive:0,fullPass:0,regress:0,gain:0};
    t.attempts++;t.positive+=+(row.gain>0);t.gain+=Math.max(-1,Math.min(1,row.gain/100));
    t.fullPass+=+(row.fullPassed===true);t.regress+=+(row.regressed===true);
+   t.successRate=t.fullPass/t.attempts;
+   // A strategy that repeatedly fails for the same cause is removed from the
+   // normal portfolio. It can only return through an explicit future revision.
+   t.discarded=t.attempts>=3&&(t.successRate<.25||t.regress/t.attempts>=.5);
   }
  }}
  return stats;
@@ -24,6 +28,7 @@ function collect(stages,exclude){
 function priority(stats,family,context,kind){
  const t=stats?.[family+"|"+context+"|"+kind];
  if(!t)return 0.65; // explore unmeasured operators rather than assume failure
+ if(t.discarded)return -1e6;
  return (t.positive+1)/(t.attempts+2)+2*t.fullPass/(t.attempts+2)-t.regress/(t.attempts+2)+t.gain/(t.attempts+2)*.4;
 }
 function choose(proposals,stats,family,context,turn,limit=5){

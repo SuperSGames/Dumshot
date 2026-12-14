@@ -62,11 +62,30 @@ function factory(L){
  s.settings=next.settings;s.history.push({phase,flags:s.lastFlags,action:next.action,attempt:s.attempts,...(detail?{detail}: {})});if(s.history.length>30)s.history.shift();const changed=!!s.draft;s.draft=null;s.local=null;s.phase="BUILD";if(changed)invalidate(b);b.phase="BUILD";}
  function adoptCandidate(b,d){const s=b.stages.find(q=>q.id===d.id);if(!s||gate.blocked(s)||s.local?.passed||Boolean(s.boss)!==(d.tier===3)||(d.progression?.mapSeed??42)!==b.mapSeed)return false;if(JSON.stringify(d.progression?.policy)!==JSON.stringify(b.policy))return false;const planned=b.blueprint?.entries.find(e=>e.id===d.id)?.settings;if(planned&&(d.pattern!==planned.pattern||d.terrain!==planned.terrain||d.duration!==planned.duration))return false;const r=L.screenCandidate(d,b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft));if(!r.passed)return false;s.draft=copy(d);s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic};s.phase="LOCAL_ONLY";s.lastFlags=[];s.history.push({phase:"IMPORT",action:"REVALIDATED_SAVED_CANDIDATE",attempt:s.attempts});invalidate(b);b.phase="BUILD";return true;}
  function summary(b){return {concept:b.blueprint?.concept,region:b.region,mapSeed:b.mapSeed,phase:b.phase,cohort:b.cohort,steps:b.steps,budget:b.budget,blocker:b.blocker,counts:{total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length},stages:b.stages.map(s=>({id:s.id,displayId:s.displayId,boss:s.boss,concept:s.concept,attempts:s.attempts,lastDiagnosis:s.lastDiagnosis??null,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,status:gate.blocked(s)?"LAB_REVIEW":s.strict?.passed?"QUALIFIED":s.growth?.passed?"GROWTH_PASSED":s.local?.passed?"LOCAL_ONLY":"PENDING",lastFlags:s.lastFlags,lastRepair:s.history.at(-1)?.action??null}))};}
+ // The build pipeline is intentionally split into cheap structural preflight,
+ // repair-candidate generation, and the expensive combat verifier. Keeping
+ // these boundaries explicit lets regional workers schedule candidates without
+ // paying for a full simulation when the layout is already invalid.
+ function preflight(d){
+  const compiled=L.compile(d),spawn=L.spawnQuality(compiled.definition),density=L.densityQuality(d,compiled.definition);
+  if(compiled.unsupported?.length)return {passed:false,flags:["INVALID_LAYOUT"],density:{flags:compiled.unsupported}};
+  if(!spawn.passed)return {passed:false,flags:["SPAWN_GEOMETRY"],density:spawn};
+  if(!density.passed)return {passed:false,flags:density.flags?.length?density.flags:["LOW_OBJECT_DENSITY"],density};
+  return {passed:true,compiled,definition:compiled.definition,density};
+ }
+ function combatVerify(d,others){return L.screenCandidate(d,others);}
+ function repairCandidate(d,report,others,stage){
+  const witness=report?.basic?.primary?.witness??report?.basic?.minimum?.witness??report?.basic?.rhythm?.witness??report?.basic?.minimumRhythm?.witness??null;
+  const evidence=report?.basic?.rhythm?.damageEvidence??report?.basic?.minimumRhythm?.damageEvidence??null;
+  if(L.measuredRepair){const measured=L.measuredRepair(d,report,others,stage?.causalLearning??[],stage?.attempts??0,causal.collect([],stage?.id),stage?.causalTried??[]);if(measured)return measured;}
+  if(L.repairLocalRoute){const repaired=L.repairLocalRoute(d,others,report);if(repaired?.repaired)return {draft:repaired.draft,report:repaired.report};}
+  return null;
+ }
  function step(b,options={}){
   // Repair variants are first-class work units. Persist the selected variant
   // on the target stage so subsequent repair generation consumes it instead
   // of silently treating every worker job as the same attempt.
-  if(Number.isInteger(options.repairVariant)&&options.targetId){const target=b.stages.find(s=>s.id===options.targetId);if(target)target.activeRepairRound=options.repairVariant;}
+  if(Number.isInteger(options.repairVariant)&&options.targetId){const target=b.stages.find(s=>s.id===options.targetId);if(target){target.activeRepairRound=options.repairVariant;if(b.phase==="BUILD"&&options.repairVariant>0&&target.settings){target.settings={...target.settings,seed:((target.settings.seed??42)+options.repairVariant*104729)%2147483648};}}}
   if(!b||b.schema!==3)throw Error("old batch requires rebuild for regional curve");upgradeAudit(b);if(["COMPLETE","BLOCKED"].includes(b.phase))return summary(b);b.steps++;b.blocker=null;
   // A held stage is not allowed to generate ordinary candidates. It gets a measured
   // adaptive policy experiment instead, even while other stages are being rechecked.
@@ -95,7 +114,7 @@ function factory(L){
     // Phase 0: reject structural candidates without entering the 60Hz battle
     // engine. This is the critical split between cheap diagnosis and expensive
     // combat verification.
-    let r;try{const compiled=L.compile(d),spawn=L.spawnQuality(compiled.definition),density=L.densityQuality(d,compiled.definition);if(compiled.unsupported?.length)r={passed:false,flags:["INVALID_LAYOUT"],density:{flags:compiled.unsupported}};else if(!spawn.passed)r={passed:false,flags:["SPAWN_GEOMETRY"],density:spawn};else if(!density.passed)r={passed:false,flags:density.flags?.length?density.flags:["LOW_OBJECT_DENSITY"],density};else r=L.screenCandidate(d,others);}catch(e){r={passed:false,flags:["INVALID_LAYOUT"],density:{flags:[e.message]}}}
+    let r;try{const p=preflight(d);r=p.passed?combatVerify(d,others):p;}catch(e){r={passed:false,flags:["INVALID_LAYOUT"],density:{flags:[e.message]}}}
    let measured=null;if(!r.passed&&L.measuredRepair){measured=L.measuredRepair(d,r,others,s.causalLearning??[],s.attempts,causal.collect(b.stages,s.id),s.causalTried??[]);if(measured){s.causalLearning=[...(s.causalLearning??[]),measured.learning].slice(-30);s.causalTried=[...(s.causalTried??[]),...(measured.learning.tried??[]).map(key=>({scenario:measured.learning.scenario,key}))].slice(-300);if(measured.improved){d=measured.draft;r=measured.report;s.history.push({phase:"BUILD",action:"MEASURED_CAUSAL_REPAIR",attempt:s.attempts,detail:{strategy:measured.learning.selected,before:measured.learning.before.score,fullFlags:r.flags}});}}}if(!r.passed&&L.repairLocalRoute){const repaired=L.repairLocalRoute(d,others,r);if(repaired.repaired){d=repaired.draft;r=repaired.report;s.history.push({phase:"BUILD",flags:[],action:"TACTICAL_ROUTE_REVALIDATED",attempt:s.attempts});}}
     // Keep a good geometry instead of discarding it for a marginal simple-route or timing failure.
     if(!r.passed&&r.flags.length&&r.flags.every(f=>["SIMPLE_ROUTE_WIN_RATE","INPUT_SENSITIVE"].includes(f))){
