@@ -66,12 +66,12 @@ function create(workers=5){
    const wave=candidateWaves.get(x.id);
    if(wave){wave.results.push(x);if(wave.results.length<wave.expected){live();continue;}candidateWaves.delete(x.id);const score=y=>{if(y.error)return -1e9;const s=y.result?.batch?.stages?.find(z=>z.id===x.id);return (s?.candidatePreview?100000:0)-(s?.lastFlags?.length??0)*100-(y.ms/1000);};x=wave.results.slice().sort((a,z)=>score(z)-score(a))[0];
     const preview=x.result?.batch?.stages?.find(z=>z.id===x.id)?.candidatePreview;
-    if(preview){const s=b.stages.find(z=>z.id===x.id),started=Date.now();jobs.set(x.i,{worker:x.i,stage:s.displayId,task:"combat-verify",started});const payload={id:x.id,variant:0,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase),candidateOnly:false,candidateDraft:preview.draft};const run=pool[x.i].run(payload),timeout=new Promise((_,reject)=>setTimeout(()=>reject(Object.assign(Error("job exceeded 30s"),{timeout:true})),30000));active.set(x.i,Promise.race([run,timeout]).then(result=>({i:x.i,id:x.id,result,ms:Date.now()-started}),async error=>{if(error.timeout){await pool[x.i].close();pool[x.i]=slot();}return {i:x.i,id:x.id,error,unit:{variant:0,retry:0},ms:Date.now()-started};}));live();continue;}
+    if(preview){const s=b.stages.find(z=>z.id===x.id),started=Date.now();jobs.set(x.i,{worker:x.i,stage:s.displayId,task:"combat-verify",started});const payload={id:x.id,variant:0,batch:b,baseCohort:b.cohort,basePhase:b.phase,baseSteps:b.steps,baseStage:R.targetStamp(s,phase),candidateOnly:false,candidateDraft:preview.draft};const run=pool[x.i].run(payload),timeout=new Promise((_,reject)=>setTimeout(()=>reject(Object.assign(Error("job exceeded 30s"),{timeout:true})),30000));active.set(x.i,Promise.race([run,timeout]).then(result=>({i:x.i,id:x.id,result,ms:Date.now()-started}),async error=>{if(error.timeout){await pool[x.i].close();pool[x.i]=slot();}return {i:x.i,id:x.id,error,unit:{variant:0,retry:0,candidateDraft:preview.draft},ms:Date.now()-started};}));live();continue;}
     reserved.delete(x.id);completed++;}
    else{reserved.delete(x.id);completed++;}
    if(x.error){
     // Drain healthy slots and preserve their work before reporting a failed wave.
-    if(x.error.timeout){work.push({id:x.id,kind:phase==="BUILD"?"repair":"stage",variant:x.unit?.variant??0,retry:(x.unit?.retry??0)+1});reserved.delete(x.id);live();fill();continue;}
+    if(x.error.timeout){if(x.unit?.candidateDraft){const held=b.stages.find(s=>s.id===x.id);if(held)held.repairCandidate={draft:x.unit.candidateDraft,round:held.activeRepairRound??0,timeout:true};}work.push({id:x.id,kind:phase==="BUILD"?"repair":"stage",variant:x.unit?.variant??0,retry:(x.unit?.retry??0)+1});reserved.delete(x.id);save();live();fill();continue;}
     errors.push({worker:x.i,id:x.id,error:x.error.message});
     live();continue;
    }
