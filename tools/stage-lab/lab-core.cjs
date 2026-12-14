@@ -750,14 +750,14 @@ function repairCombatCandidate(d,flags,round,witness=null,evidence=null){
     const def=compile(q).definition,others=def.spawns.filter(e=>Math.abs(e[0]-event[0])<=60&&!(e[0]===event[0]&&e[2]===event[1]&&e[3]===event[2])),slots=[...Array.from({length:8},(_,i)=>[35+i*49,-16]),...Array.from({length:8},(_,i)=>[35+i*49,680]),...Array.from({length:9},(_,i)=>[-16,70+i*65]),...Array.from({length:9},(_,i)=>[430,70+i*65])];
     const safe=([x,y])=>{if(others.some(e=>Math.hypot(x-e[2],y-e[3])<42))return false;const tx=x<0?70:x>414?344:x,ty=y<0?80:y>=680?596:y,speed=witness.type==="runner"?82:witness.type==="animal"?90:witness.type==="clown"?37:57;for(let i=0;i<=12;i++){const t=i/12,px=x+(tx-x)*t,py=y+(ty-y)*t,dist=C.stageDistance(def,event[0]+t*Math.hypot(tx-x,ty-y)/speed*60);if(def.obstacles.some(([c,row,w,h])=>px+18>c*82.8&&px-18<(c+w)*82.8&&py+18>680+row*82.8+dist&&py-18<680+(row+h)*82.8+dist))return false;}return true;};
     const choices=slots.filter(s=>Math.hypot(s[0]-event[1],s[1]-event[2])>=42&&safe(s)&&!(witness.y>=620&&s[1]>=680)).sort((a,b)=>{const score=v=>Math.hypot(v[0]-event[1],v[1]-event[2])+(v[1]>=680?150:0);return score(a)-score(b);});
-    if(!choices.length)return null;[event[1],event[2]]=choices[round%choices.length];q.revision=(q.revision??1)+1;return q;
+    if(!choices.length)return null;[event[1],event[2]]=choices[round%choices.length];q.revision=(q.revision??1)+1;try{compile(q);}catch{return null;}return q;
    }
    const o=q.obstacles.find(o=>o.col===source.col&&o.row===source.row),width=OBSTACLES[o.kind]??1;
    const occupied=(col,row)=>[...q.obstacles.filter(x=>x!==o),...q.turrets].some(x=>x.row===row&&col<x.col+(OBSTACLES[x.kind]??1)&&col+width>x.col);
    const offsets=[-2,2,-3,3,-4,4,-1,1],maxRow=-Math.ceil((680+C.stageDistance({duration:q.duration,spawns:[]},q.duration*60))/82.8)-2;
    const choices=offsets.map(n=>o.row+n).filter(row=>row<=-1&&row>=maxRow&&!occupied(o.col,row));
    if(!choices.length)return null;
-   o.row=choices[round%choices.length];q.revision=(q.revision??1)+1;return q;
+   o.row=choices[round%choices.length];q.revision=(q.revision??1)+1;try{compile(q);}catch{return null;}return q;
  }
  if(!idle&&!hard)return null;
  const pattern=q.waves.find(w=>w.screenPattern),turrets=q.turrets;
