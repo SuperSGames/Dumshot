@@ -5,31 +5,32 @@
   "runAttempt": 1,
   "commit": "0045271d6ae93ea637dbb1a12e6d722f756ca770",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:04:55.834Z",
+  "updatedAt": "2026-12-14T13:05:05.835Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
-      "attempt": 32,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
-      "winCount": 0,
-      "flags": [],
+      "winCount": 1,
+      "flags": [
+        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
+      ],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
-        "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
+        "reason": "실제 통로 정체 crate / 해당 장애물 위치 개선",
+        "action": "fix-obstacle-stall",
+        "qualityReasons": [],
+        "cause": null,
+        "source": null,
         "repairOutcome": null,
-        "error": null
-      }
+        "error": "invalid dispersed spawn entries"
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "formation",
