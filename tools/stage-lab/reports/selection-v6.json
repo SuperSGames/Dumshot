@@ -1,0 +1,137 @@
+{
+  "stage": "1-3",
+  "selected": 0,
+  "rows": [
+    {
+      "hash": "e0ea57b6acdec24887d10991d1a4697680becfc2b55f5b83dc51762437d7b247",
+      "key": "candidate-policy-6/initial/unknown/learned-0",
+      "strategy": "learned-0",
+      "variant": 0,
+      "probe": 0,
+      "design": {
+        "bins": [
+          22,
+          29,
+          30,
+          24
+        ],
+        "rhythm": 0.7666666666666666,
+        "coverage": 1,
+        "variety": 1,
+        "score": 0.9222222222222222,
+        "observed": {
+          "ticks": 2283,
+          "bursts": 37,
+          "peakRollingKills": 8,
+          "relief": 3,
+          "dry": 0,
+          "emptyTicks": 11,
+          "nearBulletTicks": 12,
+          "warnings": 16,
+          "launches": 22,
+          "pressureTicks": 528,
+          "rangedShare": 0.0660024906600249,
+          "mixedFraction": 0.9294117647058824,
+          "coverMissing": 0,
+          "pressureRange": 10,
+          "flags": []
+        },
+        "fit": {
+          "boss": false,
+          "factors": {
+            "pressureRelief": 0.9461235216819974,
+            "continuity": 0.9951817783618047,
+            "mixedCombat": 0.9294117647058824,
+            "cover": 1,
+            "variation": 1,
+            "horde": 1,
+            "balance": 0.22000830220008294
+          },
+          "score": 0.8701036238499668
+        }
+      },
+      "rate": 0.5,
+      "similarity": 0.1476853526220615,
+      "margin": 45.69499999999999,
+      "score": 50.97557310809983
+    },
+    {
+      "hash": "897045e6b56fffc16ee71fdf1106fc220d86ec791e45673ae3d65f4c06d642f0",
+      "key": "candidate-policy-6/initial/unknown/learned-1",
+      "strategy": "learned-1",
+      "variant": 1,
+      "probe": 3,
+      "design": {
+        "bins": [
+          25,
+          28,
+          32,
+          25
+        ],
+        "rhythm": 0.71875,
+        "coverage": 1,
+        "variety": 1,
+        "score": 0.90625,
+        "observed": {
+          "ticks": 2443,
+          "bursts": 35,
+          "peakRollingKills": 6,
+          "relief": 5,
+          "dry": 0,
+          "emptyTicks": 11,
+          "nearBulletTicks": 0,
+          "warnings": 16,
+          "launches": 22,
+          "pressureTicks": 464,
+          "rangedShare": 0.09827213822894168,
+          "mixedFraction": 0.9541284403669725,
+          "coverMissing": 0.12844036697247707,
+          "pressureRange": 9.7,
+          "flags": [
+            "CROWD_SINGLE_FILE"
+          ]
+        },
+        "fit": {
+          "boss": false,
+          "factors": {
+            "pressureRelief": 1,
+            "continuity": 0.9954973393368809,
+            "mixedCombat": 0.9541284403669725,
+            "cover": 0.8715596330275229,
+            "variation": 1,
+            "horde": 1,
+            "balance": 0.32757379409647225
+          },
+          "score": 0.8783941724039783
+        }
+      },
+      "rate": 0.5,
+      "similarity": 0.08700055927881473,
+      "margin": -150,
+      "score": -147.6807505592788
+    },
+    {
+      "hash": "3ea27cacaaf12db33ee21f060c87ec8c9364a0900871dcc45c8922a295ba4069",
+      "key": "candidate-policy-6/initial/unknown/learned-2",
+      "strategy": "learned-2",
+      "variant": 2,
+      "probe": 1,
+      "design": {
+        "bins": [
+          25,
+          31,
+          30,
+          25
+        ],
+        "rhythm": 0.6935483870967742,
+        "coverage": 1,
+        "variety": 1,
+        "score": 0.8978494623655914
+      },
+      "rate": 0.5,
+      "similarity": 0.14598746081504702,
+      "margin": -200,
+      "score": -197.74813799844944
+    }
+  ]
+}

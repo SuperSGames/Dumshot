@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-5";
+const revision="candidate-policy-6";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -17,6 +17,28 @@ function designScore(stage,d){
  const coverage=bins.filter(Boolean).length/4;
  const variety=sides.size/4;
  return {bins,rhythm,coverage,variety,score:(rhythm+coverage+variety)/3};
+}
+// Ranking heuristics, never certification or a human enjoyment rating.
+function experienceFit(m,boss){
+ if(!m.ticks)return null;
+ const cap=x=>Math.max(0,Math.min(1,x));
+ const seconds=m.ticks/60;
+ const factors={
+  pressureRelief:cap(m.relief*12/seconds),
+  continuity:cap(1-m.emptyTicks/m.ticks-m.dry*3/seconds),
+  mixedCombat:m.mixedFraction,
+  cover:1-m.coverMissing,
+  variation:cap(m.pressureRange/5)
+ };
+ if(boss){
+  factors.barrage=cap(m.nearBulletTicks*10/m.ticks);
+  factors.telegraph=m.launches?cap(m.warnings/m.launches):0;
+ }else{
+  factors.horde=cap(m.bursts*3/seconds);
+  factors.balance=cap(1-Math.abs(m.rangedShare-.3)/.3);
+ }
+ const values=Object.values(factors);
+ return {boss,factors,score:values.reduce((a,b)=>a+b,0)/values.length};
 }
 function sharedRates(stages){
  const rates={profiles:require("./design-priors.cjs").learned(stages)};
@@ -95,10 +117,15 @@ function propose(L,stage,variant,others,preflight,rates={}){
    const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
    const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;
-   const margin=L.previewMargin?L.previewMargin(draft,fresh||cause.includes('MONSTER_STUCK')):0;
+   const observed={};
+   const margin=L.previewMargin?L.previewMargin(draft,true,observed):0;
    const design=designScore(stage,draft);
+   const fit=experienceFit(observed,stage.boss===true||draft.tier===3);
+   if(fit)Object.assign(design,{observed,fit});
+   // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
+   const quality=fit&&margin>=40?40+10*fit.score:margin;
    return {draft,hash,key,strategy,variant,probe,design,rate,similarity,
-    margin,score:margin+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
+    margin,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
   }catch(error){failures.push("INVALID_LAYOUT");}
  }
  return {flags:[...new Set(failures.length?failures:["NO_NEW_CANDIDATE"])]};
@@ -106,4 +133,4 @@ function propose(L,stage,variant,others,preflight,rates={}){
 function choose(rows){
  return rows.filter(x=>x?.draft).sort((a,b)=>b.score-a.score||a.variant-b.variant)[0];
 }
-module.exports={propose,choose,record,plan,revision,sharedRates,designScore};
+module.exports={experienceFit,propose,choose,record,plan,revision,sharedRates,designScore};

@@ -636,11 +636,11 @@ function combatRhythm(d,definition,state,options={}){
 }
 function simulateRhythm(d,definition,state,options){
  const g=C.verificationStart(copy(state),d.id,definition),stop=C.arenaTick(definition),last=definition.spawns.at(-1)[0],intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
- g.trace=[];const emitters=new Map(),projectiles=new Map(),damageBySource={},unattributed={amount:0,count:0};let traceCursor=0,witness=null;
+ g.trace=[];const feel=funAnalysis.hooks({});feel.start(g);const emitters=new Map(),projectiles=new Map(),damageBySource={},unattributed={amount:0,count:0};let traceCursor=0,witness=null;
  let i=0,minHp=g.hp,peakBullets=0,peakEnemies=0,early=0,late=0,earlyN=0,lateN=0,launchesBefore=0,launchesAfter=0,previousLaunches=0,quiet=0,longestQuiet=0,stuck=null;const monitor=stuckMonitor();
   let crowdSamples=0,overlapSamples=0,chainSamples=0,overlapRun=0,chainRun=0,maxOverlapRun=0,maxChainRun=0,peakOverlap=0,peakChain=0;const crowdFailures=[];
  let activeSamples=0,dualSamples=0,largeSamples=0,largeMixed=0,largeCoverMissing=0,nearPursuit=0,nearRanged=0,pressureRows=[],bucket={n:0,pressure:0,dirs:0,dual:0},emptyTail=0;
- for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];const beforeHp=g.hp;for(const e of g.enemies)emitters.set(e.uid,{kind:e.type,large:!!e.behavior?.screenPattern,bornTick:e.bornTick});for(const t of g.turrets)emitters.set(t.id,{kind:"turret",col:t.col,row:t.row});C.step(g,C.TICK);
+ for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];const beforeHp=g.hp;for(const e of g.enemies)emitters.set(e.uid,{kind:e.type,large:!!e.behavior?.screenPattern,bornTick:e.bornTick});for(const t of g.turrets)emitters.set(t.id,{kind:"turret",col:t.col,row:t.row});feel.before(g);C.step(g,C.TICK);feel.after(g);
   const hits=[];for(;traceCursor<g.trace.length;traceCursor++){const e=g.trace[traceCursor];if(e.event==="launch")projectiles.set(e.id,e);if(e.event==="hit"){const l=projectiles.get(e.id);if(l)hits.push({...l,hitTick:e.tick});}}
   const loss=Math.max(0,beforeHp-g.hp),total=hits.reduce((n,e)=>n+Math.max(0,e.damage??0),0);if(loss>0&&total>0){for(const e of hits){const actor=emitters.get(e.source),category=actor?.large?"large":actor?.kind==="turret"?"turret":actor?.kind??"unknown",key=category+"|"+e.source,v=damageBySource[key]??={category,source:e.source,...actor,amount:0,count:0,peak:0,tick:e.hitTick};const amount=loss*(e.damage??0)/total;v.amount+=amount;v.count++;if(amount>v.peak){v.peak=amount;v.tick=e.hitTick;}}}else if(loss>0){unattributed.amount+=loss;unattributed.count++;}
   minHp=Math.min(minHp,g.hp);peakBullets=Math.max(peakBullets,g.hostile.length);if(stuck=monitor(g)){const e=g.enemies.find(x=>x.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}
@@ -658,7 +658,12 @@ function simulateRhythm(d,definition,state,options){
  if(!options.growth&&largeSamples>=4&&mixedFraction<.45)flags.push("LIVE_LARGE_SOLO_PHASE");if(!options.growth&&largeCoverMissing>=3&&coverFraction>.15)flags.push("LIVE_LARGE_COVER_GAP");if(!options.growth&&activeSamples>=24&&pressureRange<1.2)flags.push("FLAT_PRESSURE_RHYTHM");
  if(!options.growth&&intro&&(before<2.5||after>before*1.6+1||peakBullets>8||peakEnemies>45||longestQuiet>240))flags.push("INTRO_RHYTHM_FAILED");
  if(!options.growth&&intro&&d.turrets.length&&g.threats.launched<1)flags.push("INTRO_BOSS_DID_NOT_FIRE");if(!options.growth&&d.tier===3&&(launchesAfter<1||peakBullets>12||longestQuiet>300||after>before*1.8+3))flags.push("BOSS_RHYTHM_FAILED");
- return {passed:!flags.length,flags,stuck,witness,damageEvidence:{sources:Object.values(damageBySource).sort((a,b)=>b.amount-a.amount),unattributed},remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,bornTick:e.bornTick,screenPattern:!!e.behavior?.screenPattern})).slice(0,12),result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures},composition:{largeSamples,mixedFraction,coverFraction,rangedShare,dualFraction:dualSamples/Math.max(1,activeSamples),pressureRange,pressureRows}};
+ feel.finish(g);
+ const m=g.labFunMetrics;
+ const experience={ticks:m.ticks,bursts:m.bursts.length,peakRollingKills:m.peakRollingKills,relief:m.reliefCount,
+  dry:m.episodes.filter(e=>e.kind==="no-kill").length,emptyTicks:m.emptyTicks,nearBulletTicks:m.nearBulletTicks,
+  warnings:m.warningEvents,launches:m.launchEvents,pressureTicks:m.pressureTicks};
+ return {passed:!flags.length,flags,experience,stuck,witness,damageEvidence:{sources:Object.values(damageBySource).sort((a,b)=>b.amount-a.amount),unattributed},remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,bornTick:e.bornTick,screenPattern:!!e.behavior?.screenPattern})).slice(0,12),result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures},composition:{largeSamples,mixedFraction,coverFraction,rangedShare,dualFraction:dualSamples/Math.max(1,activeSamples),pressureRange,pressureRows}};
 }
 function assess(d,session=null){
  readRequiredRules();const built=compile(d);if(d.combatProfile!=="hybrid-v2")return {id:d.id,passed:false,qualityPassed:false,status:"LEGACY_COMBAT_PROFILE",strictWarnings:["Regenerate with hybrid-v2; legacy drafts remain replayable."]};if(built.unsupported.length)return {id:d.id,passed:false,qualityPassed:false,status:"ENGINE_UNSUPPORTED",unsupported:built.unsupported};
@@ -889,7 +894,7 @@ function refineWindow(d,variant){
  }
  return best.q;
 }
-function previewMargin(d,geometry=false){
+function previewMargin(d,geometry=false,observed=null){
  const def=compile(d).definition,state=proven(d).state;
  const simulate=require("./route-probability.cjs").simulate;
  const slice=require("../combat-slice.cjs");
@@ -902,6 +907,10 @@ function previewMargin(d,geometry=false){
    if(!row.passed)return -200;
   }
   const rhythm=combatRhythm(d,def,state);
+  if(observed)Object.assign(observed,rhythm.experience,{
+   rangedShare:rhythm.composition.rangedShare,mixedFraction:rhythm.composition.mixedFraction,
+   coverMissing:rhythm.composition.coverFraction,pressureRange:rhythm.composition.pressureRange,
+   flags:rhythm.flags});
   if(!rhythm.passed)return -150;
  }
  for(const dir of [0,-1,1]){

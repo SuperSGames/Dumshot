@@ -1,0 +1,206 @@
+[
+  {
+    "stage": "1-3",
+    "margin": 45.69499999999999,
+    "observed": {
+      "ticks": 2283,
+      "bursts": 37,
+      "peakRollingKills": 8,
+      "relief": 3,
+      "dry": 0,
+      "emptyTicks": 11,
+      "nearBulletTicks": 12,
+      "warnings": 16,
+      "launches": 22,
+      "pressureTicks": 528,
+      "rangedShare": 0.0660024906600249,
+      "mixedFraction": 0.9294117647058824,
+      "coverMissing": 0,
+      "pressureRange": 10,
+      "flags": []
+    },
+    "fit": {
+      "boss": false,
+      "factors": {
+        "pressureRelief": 0.9461235216819974,
+        "continuity": 0.9951817783618047,
+        "mixedCombat": 0.9294117647058824,
+        "cover": 1,
+        "variation": 1,
+        "horde": 1,
+        "balance": 0.22000830220008294
+      },
+      "score": 0.8701036238499668
+    }
+  },
+  {
+    "stage": "1-7",
+    "margin": 44.59374999999999,
+    "observed": {
+      "ticks": 2830,
+      "bursts": 50,
+      "peakRollingKills": 6,
+      "relief": 4,
+      "dry": 0,
+      "emptyTicks": 27,
+      "nearBulletTicks": 11,
+      "warnings": 18,
+      "launches": 23,
+      "pressureTicks": 497,
+      "rangedShare": 0.07578740157480315,
+      "mixedFraction": 0.957983193277311,
+      "coverMissing": 0,
+      "pressureRange": 9.7,
+      "flags": []
+    },
+    "fit": {
+      "boss": false,
+      "factors": {
+        "pressureRelief": 1,
+        "continuity": 0.9904593639575971,
+        "mixedCombat": 0.957983193277311,
+        "cover": 1,
+        "variation": 1,
+        "horde": 1,
+        "balance": 0.25262467191601057
+      },
+      "score": 0.8858667470215599
+    }
+  },
+  {
+    "stage": "1-16",
+    "margin": 29.646250000000006,
+    "observed": {
+      "ticks": 2250,
+      "bursts": 24,
+      "peakRollingKills": 5,
+      "relief": 8,
+      "dry": 0,
+      "emptyTicks": 27,
+      "nearBulletTicks": 14,
+      "warnings": 13,
+      "launches": 38,
+      "pressureTicks": 358,
+      "rangedShare": 0.18814432989690721,
+      "mixedFraction": 0.9583333333333334,
+      "coverMissing": 0.052083333333333336,
+      "pressureRange": 9.6,
+      "flags": []
+    },
+    "fit": {
+      "boss": false,
+      "factors": {
+        "pressureRelief": 1,
+        "continuity": 0.988,
+        "mixedCombat": 0.9583333333333334,
+        "cover": 0.9479166666666666,
+        "variation": 1,
+        "horde": 1,
+        "balance": 0.627147766323024
+      },
+      "score": 0.9316282523318604
+    }
+  },
+  {
+    "stage": "1-10",
+    "margin": 42.85119999999999,
+    "observed": {
+      "ticks": 2083,
+      "bursts": 18,
+      "peakRollingKills": 5,
+      "relief": 2,
+      "dry": 0,
+      "emptyTicks": 27,
+      "nearBulletTicks": 18,
+      "warnings": 9,
+      "launches": 24,
+      "pressureTicks": 105,
+      "rangedShare": 0.2601279317697228,
+      "mixedFraction": 0.9764705882352941,
+      "coverMissing": 0.047058823529411764,
+      "pressureRange": 8.25,
+      "flags": []
+    },
+    "fit": {
+      "boss": false,
+      "factors": {
+        "pressureRelief": 0.6913106096975515,
+        "continuity": 0.9870379260681709,
+        "mixedCombat": 0.9764705882352941,
+        "cover": 0.9529411764705882,
+        "variation": 1,
+        "horde": 1,
+        "balance": 0.8670931058990761
+      },
+      "score": 0.9249790580529543
+    }
+  },
+  {
+    "stage": "1-15",
+    "margin": 67.11714999999998,
+    "observed": {
+      "ticks": 2095,
+      "bursts": 17,
+      "peakRollingKills": 6,
+      "relief": 2,
+      "dry": 0,
+      "emptyTicks": 27,
+      "nearBulletTicks": 0,
+      "warnings": 7,
+      "launches": 24,
+      "pressureTicks": 41,
+      "rangedShare": 0.29455445544554454,
+      "mixedFraction": 0.9534883720930233,
+      "coverMissing": 0,
+      "pressureRange": 8.575,
+      "flags": []
+    },
+    "fit": {
+      "boss": false,
+      "factors": {
+        "pressureRelief": 0.6873508353221958,
+        "continuity": 0.9871121718377088,
+        "mixedCombat": 0.9534883720930233,
+        "cover": 1,
+        "variation": 1,
+        "horde": 1,
+        "balance": 0.9818481848184818
+      },
+      "score": 0.9442570805816298
+    }
+  },
+  {
+    "stage": "1-13",
+    "margin": 46.974999999999994,
+    "observed": {
+      "ticks": 2714,
+      "bursts": 30,
+      "peakRollingKills": 5,
+      "relief": 2,
+      "dry": 0,
+      "emptyTicks": 27,
+      "nearBulletTicks": 84,
+      "warnings": 14,
+      "launches": 43,
+      "pressureTicks": 214,
+      "rangedShare": 0.3534201954397394,
+      "mixedFraction": 0.954954954954955,
+      "coverMissing": 0,
+      "pressureRange": 9.85,
+      "flags": []
+    },
+    "fit": {
+      "boss": false,
+      "factors": {
+        "pressureRelief": 0.5305821665438467,
+        "continuity": 0.9900515843773029,
+        "mixedCombat": 0.954954954954955,
+        "cover": 1,
+        "variation": 1,
+        "horde": 1,
+        "balance": 0.8219326818675352
+      },
+      "score": 0.8996459125348056
+    }
+  }
+]
