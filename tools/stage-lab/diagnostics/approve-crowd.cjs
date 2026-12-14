@@ -1,7 +1,7 @@
 "use strict";
 // Admit only an independently replayed, unchanged held candidate after a new engine fix.
 const fs=require("node:fs"),path=require("node:path");
-const dir=path.join(__dirname,".."),batch=JSON.parse(fs.readFileSync(path.join(dir,"region-batches/region-1-seed-42.json"),"utf8"));
+const dir=path.join(__dirname,".."),batch=JSON.parse(fs.readFileSync(path.join(dir,"region-batches/region-1-seed-50.json"),"utf8"));
 const report=JSON.parse(fs.readFileSync(process.argv[2],"utf8")),file=path.join(dir,"lab-repair-approvals.json");
 const approvals=JSON.parse(fs.readFileSync(file,"utf8")),C=require("../../stage-core.cjs").loadCore(),L=require("../lab-core.cjs");
 const valid=(r,s,fingerprint)=>r.complete===true&&r.passed===true&&r.expected>=30&&r.rows?.length===r.expected&&r.stuck===0&&r.overlap===0&&r.timeouts===0&&r.escaped===0&&r.rows.every(x=>!x.stuck&&!x.overlap&&x.result!=="timeout"&&!x.escaped)&&r.token===s.labRepairGate?.hold?.token&&r.version===C.version&&r.fingerprint===fingerprint;

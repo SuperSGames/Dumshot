@@ -2,7 +2,7 @@
 // Resumable foreground producer. Ctrl+C stops after the current synchronous check.
 const fs=require("node:fs"),path=require("node:path"),{dispatch}=require("./server.cjs");
 function run(args=[],api=dispatch,io={log:console.log,save:(name,value)=>{const dir=path.join(__dirname,"region-batches");fs.mkdirSync(dir,{recursive:true});const f=path.join(dir,name),tmp=f+".tmp";fs.writeFileSync(tmp,JSON.stringify(value,null,2)+"\n");fs.renameSync(tmp,f);}},stop=()=>false){
- const opts={from:1,to:100,seed:42,attempts:100,maxSteps:10000,maxBudget:1000};
+ const opts={from:1,to:100,seed:50,attempts:100,maxSteps:10000,maxBudget:1000};
  for(let i=0;i<args.length;i+=2){const key=args[i].replace(/^--/,"");if(!Object.hasOwn(opts,key)||i+1>=args.length)throw Error("Unknown option: "+args[i]);opts[key]=Number(args[i+1]);}
  for(const [k,v] of Object.entries(opts))if(!Number.isInteger(v)||v<(k==="seed"?0:1))throw Error("Invalid "+k);
  if(opts.from>opts.to||opts.to>100||opts.attempts>opts.maxBudget||opts.maxBudget>1000||opts.seed>2147483647)throw Error("Invalid production bounds");
@@ -27,7 +27,7 @@ function run(args=[],api=dispatch,io={log:console.log,save:(name,value)=>{const 
 }
 if(require.main===module&&!process.argv.includes("--workers")){try{let stopping=false;process.on("SIGINT",()=>{stopping=true;});process.on("SIGTERM",()=>{stopping=true;});const r=run(process.argv.slice(2),dispatch,undefined,()=>stopping);console.log(JSON.stringify(r));if(r.status==="BLOCKED")process.exitCode=2;}catch(e){console.error(e.stack);process.exitCode=1;}}
 async function runParallel(args){
- const opts={from:1,to:1,seed:42,attempts:100,maxSteps:2000,maxBudget:1000,workers:5};
+ const opts={from:1,to:1,seed:50,attempts:100,maxSteps:2000,maxBudget:1000,workers:5};
  for(let i=0;i<args.length;i+=2){const k=args[i].replace(/^--/,"");if(!Object.hasOwn(opts,k)||i+1>=args.length)throw Error("Unknown option "+args[i]);opts[k]=Number(args[i+1]);}
  for(const [k,v] of Object.entries(opts))if(!Number.isInteger(v)||v<(k==="seed"?0:1))throw Error("Invalid "+k);
  if(opts.from>opts.to||opts.to>100||opts.attempts>opts.maxBudget||opts.maxBudget>1000||opts.workers>24)throw Error("Invalid bounds");

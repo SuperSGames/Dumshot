@@ -3,7 +3,7 @@
 const fs=require("node:fs"),assert=require("node:assert/strict");
 const {loadCore}=require("../../stage-core.cjs"),L=require("../lab-core.cjs"),E=require("../economy.cjs");
 const {replay}=require("./crowd-replay.cjs");
-const batch=require("../region-batches/region-1-seed-42.json");
+const batch=require("../region-batches/region-1-seed-50.json");
 const s=batch.stages.find(x=>x.displayId===process.argv[3]);
 const draft=s.draft??s.labRepairGate?.hold?.candidate??s.seedCandidate;
 const {definition}=L.compile(draft),{state}=E.resolve(s.id,draft.progression??{});

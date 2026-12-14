@@ -52,8 +52,8 @@ jobs:
         run: |
           node - <<'NODE'
           const fs=require('fs');
-          const b=JSON.parse(fs.readFileSync('tools/stage-lab/region-batches/region-1-seed-42.json','utf8'));
-          const done=b.productionRevision===522&&b.auditRevision==='crowd-navigation-4'&&b.phase==='COMPLETE'&&b.stages.length===24&&b.curve?.passed&&b.curve.cohort===b.cohort&&b.stages.every(s=>s.strict?.passed&&s.growth?.passed&&s.strict.cohort===b.cohort&&s.growth.cohort===b.cohort&&s.strict.fingerprint===s.local?.fingerprint)&&fs.existsSync('tools/stage-lab/region-batches/region-1-seed-42-qualified.json');
+          const b=JSON.parse(fs.readFileSync('tools/stage-lab/region-batches/region-1-seed-50.json','utf8'));
+          const done=b.productionRevision===522&&b.auditRevision==='crowd-navigation-4'&&b.phase==='COMPLETE'&&b.stages.length===24&&b.curve?.passed&&b.curve.cohort===b.cohort&&b.stages.every(s=>s.strict?.passed&&s.growth?.passed&&s.strict.cohort===b.cohort&&s.growth.cohort===b.cohort&&s.strict.fingerprint===s.local?.fingerprint)&&fs.existsSync('tools/stage-lab/region-batches/region-1-seed-50-qualified.json');
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'done='+Boolean(done)+'\n');
           NODE
       - name: Run latest causal regional production (all 24 stages)
@@ -85,7 +85,7 @@ jobs:
           publisher=$!
           set +e
           case "$LAB_WORKERS" in 2|5) ;; *) LAB_WORKERS=5 ;; esac
-          timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --from 1 --to 1 --attempts 100 --maxSteps 2000 --maxBudget 1000 --workers "$LAB_WORKERS" 2>&1 | tee /tmp/stage-lab-production.log
+          timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --seed 50 --from 1 --to 1 --attempts 100 --maxSteps 2000 --maxBudget 1000 --workers "$LAB_WORKERS" 2>&1 | tee /tmp/stage-lab-production.log
           result=${PIPESTATUS[0]}
           kill "$publisher" 2>/dev/null || true
           wait "$publisher" 2>/dev/null || true
@@ -100,7 +100,7 @@ jobs:
         run: |
           node - <<'NODE'
           const fs=require('fs');
-          const p='tools/stage-lab/region-batches/region-1-seed-42.json';
+          const p='tools/stage-lab/region-batches/region-1-seed-50.json';
           const b=JSON.parse(fs.readFileSync(p,'utf8'));
           const summary={region:b.region,phase:b.phase,steps:b.steps,total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length,blocker:b.blocker,stages:b.stages.map(s=>({id:s.displayId,attempts:s.attempts,flags:s.lastFlags,labRepairGate:s.labRepairGate?{failures:s.labRepairGate.failures,hold:s.labRepairGate.hold?.token}:null}))};
           console.log(JSON.stringify(summary,null,2));
@@ -113,9 +113,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/stage-lab/region-batches/region-1-seed-42.json
-          if test -f tools/stage-lab/region-batches/region-1-seed-42-qualified.json; then
-            git add tools/stage-lab/region-batches/region-1-seed-42-qualified.json
+          git add tools/stage-lab/region-batches/region-1-seed-50.json
+          if test -f tools/stage-lab/region-batches/region-1-seed-50-qualified.json; then
+            git add tools/stage-lab/region-batches/region-1-seed-50-qualified.json
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Checkpoint region 1 production run ${GITHUB_RUN_ID}"
@@ -139,8 +139,8 @@ jobs:
             /tmp/stage-lab-production.log
             /tmp/stage-lab-preflight.log
             /tmp/stage-lab-health.json
-            tools/stage-lab/region-batches/region-1-seed-42.json
-            tools/stage-lab/region-batches/region-1-seed-42-qualified.json
+            tools/stage-lab/region-batches/region-1-seed-50.json
+            tools/stage-lab/region-batches/region-1-seed-50-qualified.json
           retention-days: 7
       - name: Check execution status
         if: always() && steps.completion.outputs.done != 'true'
@@ -155,7 +155,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          phase=$(node -p "require('./tools/stage-lab/region-batches/region-1-seed-42.json').phase")
+          phase=$(node -p "require('./tools/stage-lab/region-batches/region-1-seed-50.json').phase")
           if test "$phase" != COMPLETE; then
             gh workflow run stage-lab-production.yml --ref main
           else

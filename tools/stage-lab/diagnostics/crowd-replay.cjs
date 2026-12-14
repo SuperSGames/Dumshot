@@ -1,7 +1,7 @@
 "use strict";
 // Independent, read-only diagnosis. Never clears a hold or certifies a stage.
 const fs=require("node:fs"),path=require("node:path");
-const batchFile=path.join(__dirname,"../region-batches/region-1-seed-42.json");
+const batchFile=path.join(__dirname,"../region-batches/region-1-seed-50.json");
 const read=()=>JSON.parse(fs.readFileSync(batchFile,"utf8"));
 const relevant=s=>s.labRepairGate?.hold?.flags?.some(f=>/MONSTER_(STUCK|OVERLAP)/.test(f));
 const list=b=>b.stages.filter(relevant).map(s=>({id:s.id,display:s.displayId,token:s.labRepairGate.hold.token}));

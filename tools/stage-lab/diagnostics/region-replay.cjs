@@ -2,7 +2,7 @@
 // Independent diagnostics only. Never modifies a batch or authorizes a release.
 const {Worker,isMainThread,parentPort,workerData}=require("node:worker_threads");
 const fs=require("node:fs");
-const batch=JSON.parse(fs.readFileSync(process.argv[2]||require.resolve("../region-batches/region-1-seed-42.json")));
+const batch=JSON.parse(fs.readFileSync(process.argv[2]||require.resolve("../region-batches/region-1-seed-50.json")));
 if(isMainThread){
  const workers=Number(process.argv[3]||3);
  if(!Number.isInteger(workers)||workers<1||workers>24)throw Error("invalid worker count");
