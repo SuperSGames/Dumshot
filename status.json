@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "diversity",
-  "updatedAt": "2026-12-14T13:20:11.693Z",
+  "updatedAt": "2026-12-14T13:20:21.694Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 7,
+      "attempt": 11,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -21,59 +21,13 @@
       ],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치",
-        "action": "expose-terminal-large",
-        "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 1,
-              "after": 2.008130081300813
-            },
-            {
-              "gate": "IDLE",
-              "before": 2,
-              "after": 2
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0.15000000000000002
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 1,
-              "after": 2.008130081300813
-            }
-          ],
-          "tradeoff": true,
-          "action": "expose-terminal-large"
-        },
-        "error": null
+        "reason": "실측 contact-runner 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산",
+        "action": "fix-contact-wave",
+        "qualityReasons": [],
+        "cause": null,
+        "source": null,
+        "repairOutcome": null,
+        "error": "invalid dispersed spawn entries"
       },
       "best": "won",
       "reused": false
@@ -82,7 +36,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 6,
+      "attempt": 8,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -90,51 +44,15 @@
       ],
       "browser": false,
       "last": {
-        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
+        "reason": "기존 실측 대조군",
+        "action": "control",
         "qualityReasons": [
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 2,
-              "after": 2
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.09959999999999991,
-              "after": 0
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "rebuild-terminal-pattern"
-        },
+        "source": "large-projectile",
+        "repairOutcome": null,
         "error": null
       },
       "best": "won",
