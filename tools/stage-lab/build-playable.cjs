@@ -1,9 +1,9 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore();
-const report=require("./reports/fresh-50-v7.json");
+const report=require("./reports/movement-532.json");
 const plan=require("./region-batches/region-1-seed-50.json");
-const stages=require("./reports/fresh-50-v7-drafts.json").map(({stage,draft,fingerprint})=>{
+const stages=require("./reports/movement-532-drafts.json").map(({stage,draft,fingerprint})=>{
  const row=report.rows.find(r=>r.stage===stage);
  const entry=plan.stages.find(s=>s.displayId===stage);
  assert(row?.passed&&row.fingerprint===fingerprint&&entry.id===draft.id&&C.version===report.engine);
