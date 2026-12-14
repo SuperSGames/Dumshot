@@ -8,7 +8,7 @@ const file=path.join(__dirname,"region-batches",`region-${region}-seed-${seed}.j
 function save(b){const tmp=file+".tmp";fs.writeFileSync(tmp,JSON.stringify(b,null,2)+"\n");fs.renameSync(tmp,file);}
 async function main(){
  let b=JSON.parse(fs.readFileSync(file,"utf8"));b.phase="BUILD";delete b.recheckPending;b.blocker=null;
- for(const id of ids){const s=b.stages.find(x=>x.id===id);if(!s)throw Error("unknown target "+id);if(!s.draft)s.draft=s.seedCandidate??s.repairCandidate?.draft??null;}
+ for(const id of ids){const s=b.stages.find(x=>x.id===id);if(!s)throw Error("unknown target "+id);if(s.repairCandidate?.draft){s.seedCandidate=s.repairCandidate.draft;delete s.repairCandidate;}if(!s.draft)s.draft=s.seedCandidate??null;}
  save(b);process.env.LAB_REPAIR_ONLY="1";process.env.LAB_TARGET_IDS=ids.join(",");
  const result=await parallel.step(region,seed,workers);await parallel.close();
  b=JSON.parse(fs.readFileSync(file,"utf8"));
