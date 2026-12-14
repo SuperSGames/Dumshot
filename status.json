@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
   "phase": "analysis",
-  "updatedAt": "2026-12-14T13:09:51.508Z",
+  "updatedAt": "2026-12-14T13:10:01.510Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,21 +13,46 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 0,
+      "attempt": 1,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      }
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 0,
+      "attempt": 1,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      }
     },
     {
       "key": "blast",
