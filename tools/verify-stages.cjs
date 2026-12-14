@@ -9,10 +9,11 @@ function verifyStage(C,id,d,state=null,options={}){
  let memo=verifyMemo.get(C);if(!memo){memo=new Map();verifyMemo.set(C,memo);}
  const key=JSON.stringify([id,d,state]),fast=!!options.fastReject;
  const rejectKey="reject:"+JSON.stringify(options.maxSimpleWinRate??null)+":"+key;
- const hit=memo.get(key)??(fast?memo.get(rejectKey):null);
+ const screenKey="screen:"+key;
+ const hit=memo.get(key)??(fast?(memo.get(screenKey)??memo.get(rejectKey)):null);
  if(hit)return JSON.parse(JSON.stringify(hit));
  const result=verifyUncached(C,id,d,state,options);
- memo.set(result.partial?rejectKey:key,JSON.parse(JSON.stringify(result)));
+ memo.set(result.partial?rejectKey:fast?screenKey:key,JSON.parse(JSON.stringify(result)));
  if(memo.size>64)memo.delete(memo.keys().next().value);
  return result;
 }
@@ -29,13 +30,15 @@ function verifyUncached(C,id,d,state=null,options={}){
   const ids=new Set();for(const t of d.turrets||[]){const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;check(C.turretModes[t.kind]?.includes(t.fire)&&typeof t.id==="string"&&!ids.has(t.id)&&["fixed","track"].includes(t.aimMode)&&Number.isInteger(t.startTick)&&Number.isInteger(t.endTick)&&t.startTick>=1&&t.endTick<=Math.round((d.duration+45)/C.TICK)&&t.endTick>t.startTick&&num(t.angle,0,360)&&num(t.rotation,1,360)&&num(t.range,40,680)&&num(t.windup,.1,5)&&num(t.cooldown,.15,10)&&Number.isInteger(t.count)&&num(t.count,1,24)&&num(t.speed,30,500)&&num(t.spread,0,360)&&num(t.damage,1,100)&&num(t.radius,1,8)&&num(t.life,.1,6)&&t.destructible===true&&num(t.hp,1,5000),"unsupported or invalid turret");ids.add(t.id);check(d.obstacles.some(o=>o[0]===t.col&&o[1]===t.row&&o[2]===1&&o[3]===1&&o[4]==="turret_base"),"missing turret collision base");}
   for(const [i,e] of d.spawns.entries()){check(Array.isArray(e)&&(e.length===4||e.length===5),"spawn format");const [t,k,x,y]=e;check(Number.isInteger(t)&&t>0&&t<=Math.round(d.duration/C.TICK)&&Object.hasOwn(C.enemies,k)&&Number.isFinite(x)&&Number.isFinite(y)&&x>=-30&&x<=444&&y>=-30&&y<=710&&(!i||t>=d.spawns[i-1][0]),"spawn data");if(e.length===5)C.validateBehavior(e[4]);const radius=k==="boss"||k==="tank"?24:12;check(k==="boss"||k==="tank"||!d.obstacles.some(([col,row,w,h])=>{let sy=680+row*C.TILE+C.stageDistance(d,t);return x+radius>col*C.TILE&&x-radius<(col+w)*C.TILE&&y+radius>sy&&y-radius<sy+h*C.TILE;}),"spawn inside obstacle at tick "+t);}
   const limit=Math.ceil((d.duration+45)/C.TICK);
-  function run(route,policy=null,seed=1){
-    return require("./combat-slice.cjs").replay(["route",id,d,state,route,seed,policy?candidates.length:null],()=>simulateRoute(route,policy,seed));
+  function run(route,policy=null,seed=1,proof="full"){
+    return require("./combat-slice.cjs").replay(["route",id,d,state,route,seed,policy?candidates.length:null,proof],
+      ()=>simulateRoute(route,policy,seed,proof));
   }
-  function* simulateRoute(route,policy,seed){
+  function* simulateRoute(route,policy,seed,proof){
     check(route.length&&route.every((p,i)=>Array.isArray(p)&&p.length===3&&Number.isInteger(p[0])&&(i?p[0]>route[i-1][0]:p[0]===0)&&Number.isFinite(p[1])&&Number.isFinite(p[2])&&p[1]>=12&&p[1]<=402&&p[2]>=12&&p[2]<=668),"invalid route");
     const st=state?JSON.parse(JSON.stringify(state)):C.blank();st.seed=seed;const g=C.verificationStart(st,id,d);let i=0,minHp=g.hp,damage=0,movement=0,playerOverlap=0,enemyOverlap=0,peak=0;const record=route.map(p=>p.slice());
     g.labNoFX=true;
+    let rejected=null;
     for(let j=0;j<limit&&!g.result;j++){
       if(policy&&g.tick%30===0){const p=policy(g),last=record.at(-1);if(last[1]!==p[0]||last[2]!==p[1]){if(last[0]===g.tick)record.pop();record.push([g.tick,...p]);}}
       while(i+1<record.length&&record[i+1][0]<=g.tick)i++;
@@ -43,16 +46,25 @@ function verifyUncached(C,id,d,state=null,options={}){
       minHp=Math.min(minHp,g.hp);damage+=Math.max(0,hp-g.hp);movement+=Math.hypot(x-g.x,y-g.y);if(C.blocked(g,g.x,g.y))playerOverlap++;
       for(const e of g.enemies)if(C.blocked(g,e.x,e.y,e.type==="boss"?24:12))enemyOverlap++;
       peak=Math.max(peak,g.enemies.length);
+      // These failures are cumulative. Later ticks cannot make the same
+      // replay eligible. Keep full per-route telemetry on certification.
+      if(proof!=="full"&&(playerOverlap||enemyOverlap)){
+        rejected="collision";break;
+      }
+      if(proof==="authored"&&Math.round(100000*minHp/g.maxHp)<25000){
+        rejected="hp-margin";break;
+      }
       if(g.tick%60===0)yield;
     }
     const round=v=>Math.round(v*1000)/1000;
-    return {won:g.result==="won"&&(d.bossEncounter?g.bossKilled:!g.escaped&&g.spawnIndex===d.spawns.length&&g.enemies.length===0)&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),maxHp:g.maxHp,minHp:round(minHp),minHpPercent:round(100*minHp/g.maxHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
+    return {won:!rejected&&g.result==="won"&&(d.bossEncounter?g.bossKilled:!g.escaped&&g.spawnIndex===d.spawns.length&&g.enemies.length===0)&&!playerOverlap&&!enemyOverlap,result:rejected??g.result??"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),maxHp:g.maxHp,minHp:round(minHp),minHpPercent:round(100*minHp/g.maxHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
   }
   const center=[[0,207,460]],candidates=[];
   const alternative=alternativeMemo(C,id,d,state);
   function add(name,route,policy=null){
     // Always replay the authored solution, its determinism check and jitter.
-    const proof=name==="authored"?run(route,policy):alternative([name,route,1],()=>run(route,policy));
+    const mode=fast&&name!=="idle"?(name==="authored"?"authored":"alternative"):"full";
+    const proof=name==="authored"?run(route,policy,1,mode):alternative([name,route,1,mode],()=>run(route,policy,1,mode));
     candidates.push({name,...proof});
   }
   add("idle",center);
@@ -68,14 +80,14 @@ function verifyUncached(C,id,d,state=null,options={}){
   if(fast){
     const seeds=[1,78,123456],replays=[authored];
     for(const seed of seeds.slice(1)){
-      const row=run(authored.route,null,seed);
+      const row=run(authored.route,null,seed,"authored");
       if(!row.won||row.minHpPercent<25)return reject("PREAUTHORED_ANSWER_FAILED");
       replays.push(row);
     }
-    const deterministic=JSON.stringify(run(authored.route,null,1))===JSON.stringify(Object.fromEntries(Object.entries(authored).filter(([k])=>k!=="name")));
+    const deterministic=JSON.stringify(run(authored.route,null,1,"authored"))===JSON.stringify(Object.fromEntries(Object.entries(authored).filter(([k])=>k!=="name")));
     if(!deterministic)return reject("PREAUTHORED_ANSWER_FAILED");
     const variants=[];for(const seed of seeds)for(const dir of [-1,1]){
-      const q={...run(jitter(authored.route,dir),null,seed),seed,dir};variants.push(q);
+      const q={...run(jitter(authored.route,dir),null,seed,"authored"),seed,dir};variants.push(q);
       if(!q.won||q.minHpPercent<25)return {...reject("INPUT_SENSITIVE"),failedInput:{seed,dir,minHpPercent:q.minHpPercent,result:q.result}};
     }
     preflight={replays:replays.map(({name,...q})=>q),variants,deterministic};
