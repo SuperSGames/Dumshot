@@ -1,0 +1,170 @@
+{
+  "engine": "5.34",
+  "mapSeed": 50,
+  "total": 24,
+  "counts": {
+    "initialLocal": 9,
+    "productionGrowth": 0,
+    "productionStrict": 0,
+    "certified": 0
+  },
+  "growthPath": [
+    {
+      "stage": "1-4",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    },
+    {
+      "stage": "1-22",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    },
+    {
+      "stage": "1-16",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    },
+    {
+      "stage": "1-10",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    },
+    {
+      "stage": "1-6",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    },
+    {
+      "stage": "1-15",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    },
+    {
+      "stage": "1-17",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    },
+    {
+      "stage": "1-20",
+      "flags": [
+        "GROWTH_PATH_UNPROVEN"
+      ],
+      "missing": [
+        "1-1"
+      ]
+    }
+  ],
+  "entry": {
+    "stage": "1-1",
+    "initialIdle": {
+      "seed": 12345,
+      "mode": "real-no-input",
+      "passed": false,
+      "result": "won",
+      "hp": 200,
+      "kills": 112,
+      "escaped": 0,
+      "seconds": 37.666666666666664,
+      "stuck": null,
+      "overlap": false,
+      "witness": null,
+      "reason": "IDLE_CLEAR"
+    },
+    "successfulIdleRepairTrial": {
+      "kind": "increase-measured-hit-pressure",
+      "key": "365e7ec7",
+      "score": 10000,
+      "gain": 9900.96625,
+      "result": "lost",
+      "hp": 0,
+      "seconds": 37.4,
+      "fullPassed": false,
+      "fullFlags": [
+        "SIMPLE_ROUTE_WIN_RATE"
+      ],
+      "regressed": false
+    },
+    "lastProductionRepair": {
+      "attempts": 6,
+      "flags": [
+        "SIMPLE_ROUTE_WIN_RATE"
+      ]
+    },
+    "provisionalShortestGrowth": {
+      "builds": 1,
+      "rows": 9,
+      "passed": true,
+      "localPassed": false
+    }
+  },
+  "composition": {
+    "before": [
+      [
+        "1-16",
+        [
+          "MIXED_PRESSURE_REQUIRED"
+        ]
+      ],
+      [
+        "1-10",
+        [
+          "MIXED_PRESSURE_REQUIRED"
+        ]
+      ],
+      [
+        "1-15",
+        [
+          "MIXED_PRESSURE_REQUIRED"
+        ]
+      ],
+      [
+        "1-21",
+        [
+          "MIXED_PRESSURE_REQUIRED"
+        ]
+      ]
+    ],
+    "tested": 72,
+    "schemaErrors": 0,
+    "compositionErrors": []
+  },
+  "precision": {
+    "stage": "1-15",
+    "reason": "STATIC_POSITION_CLEAR",
+    "tested": 13,
+    "x": 69,
+    "y": 385,
+    "hp": 53.62999999999998,
+    "kills": 87,
+    "ticks": 2195
+  },
+  "scope": "Recorded local and diagnostic runs. The provisional 1-1 combat clearance supplies diagnostic purchases only. No accepted growth route or certified bundle yet."
+}
