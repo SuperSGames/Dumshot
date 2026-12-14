@@ -1,0 +1,226 @@
+{
+  "engine": "5.34",
+  "auditRevision": "collision-cache-10",
+  "mapSeed": 50,
+  "scope": "Fresh local screening, checkpoint resumed for unresolved stages. Latest screening short-circuit was verified separately.",
+  "corpus": 24,
+  "resolved": 20,
+  "wins": 6,
+  "finalCertified": 0,
+  "elapsedMs": 933067,
+  "passedPerHour": 23.149463007479635,
+  "complete": false,
+  "runs": [
+    {
+      "workers": 4,
+      "elapsedMs": 642829,
+      "resolved": 17,
+      "newLocalPasses": 3,
+      "workerErrors": 23
+    },
+    {
+      "workers": 3,
+      "elapsedMs": 290238,
+      "resolved": 3,
+      "newLocalPasses": 3,
+      "workerErrors": 1
+    }
+  ],
+  "holdReplay": {
+    "stage": "1-7",
+    "input": [
+      80,
+      600
+    ],
+    "ticks": 2100,
+    "baseline": "5.33",
+    "baselineCpuMs": 60119,
+    "optimized": "5.34",
+    "optimizedCpuMs": 4081,
+    "matchingCombatHash": true,
+    "collisionQueriesCompared": 27000
+  },
+  "rows": [
+    {
+      "stage": "1-1",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "IDLE_CLEAR"
+      ]
+    },
+    {
+      "stage": "1-2",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "MONSTER_STUCK"
+      ]
+    },
+    {
+      "stage": "1-3",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "MONSTER_STUCK"
+      ]
+    },
+    {
+      "stage": "1-5",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "IDLE_CLEAR"
+      ]
+    },
+    {
+      "stage": "1-8",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "MONSTER_STUCK"
+      ]
+    },
+    {
+      "stage": "1-7",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "IDLE_CLEAR"
+      ]
+    },
+    {
+      "stage": "1-4",
+      "attempts": 0,
+      "passed": false,
+      "flags": []
+    },
+    {
+      "stage": "1-22",
+      "attempts": 1,
+      "passed": true,
+      "fingerprint": "88e3cdbe",
+      "flags": []
+    },
+    {
+      "stage": "1-16",
+      "attempts": 1,
+      "passed": true,
+      "fingerprint": "ac2882fb",
+      "flags": []
+    },
+    {
+      "stage": "1-11",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-10",
+      "attempts": 1,
+      "passed": true,
+      "fingerprint": "485e9453",
+      "flags": []
+    },
+    {
+      "stage": "1-6",
+      "attempts": 1,
+      "passed": true,
+      "fingerprint": "24d7b6e1",
+      "flags": []
+    },
+    {
+      "stage": "1-14",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-23",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-15",
+      "attempts": 1,
+      "passed": true,
+      "fingerprint": "d3233716",
+      "flags": []
+    },
+    {
+      "stage": "1-21",
+      "attempts": 0,
+      "passed": false,
+      "flags": []
+    },
+    {
+      "stage": "1-19",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-17",
+      "attempts": 1,
+      "passed": true,
+      "fingerprint": "d46aede3",
+      "flags": []
+    },
+    {
+      "stage": "1-20",
+      "attempts": 0,
+      "passed": false,
+      "flags": []
+    },
+    {
+      "stage": "1-9",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "MONSTER_STUCK"
+      ]
+    },
+    {
+      "stage": "1-12",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "stage": "1-13",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "INPUT_SENSITIVE"
+      ]
+    },
+    {
+      "stage": "1-18",
+      "attempts": 0,
+      "passed": false,
+      "flags": []
+    },
+    {
+      "stage": "1-24",
+      "attempts": 1,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    }
+  ]
+}
