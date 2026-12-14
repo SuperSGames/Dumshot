@@ -1,6 +1,6 @@
 "use strict";
 // Weapon-aware, visible-state tactical probes; never substitutes for strict authored-route proof.
-const {sample}=require("../combat-slice.cjs");
+const {sample,replay}=require("../combat-slice.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function factory(C,simulate){
  function probe(id,def,state,{limit=4,force=false,start=0,tacticalOnly=false}={}){
@@ -10,7 +10,7 @@ function factory(C,simulate){
   const ids=state.hands.map(h=>h.equipped),short=ids.filter(x=>x==="shotgun").length,range=short===2?105:short===1?150:215;
   const adaptive=Math.max(60,Math.ceil((def.duration+25)*60/39/15)*15),periods=[30,45,60,30,adaptive,adaptive+15];
   for(let variant=start;variant<Math.min(start+limit,periods.length);variant++){
-   const route=sample(["tactical-drive",id,def,state,variant],()=>{
+   const route=replay(["tactical-drive",id,def,state,variant],function*(){
     const g=C.verificationStart(cp(state),id,def),route=[[0,207,460]],period=periods[variant],desired=range+[0,30,-20,0,25,-15][variant];
     g.labNoFX=true;
     while(!g.result&&g.tick<(def.duration+45)*60){
@@ -30,6 +30,7 @@ function factory(C,simulate){
       if(best){const prev=route.at(-1);if(prev[1]!==best.x||prev[2]!==best.y){if(variant<4||route.length<40)route.push([g.tick,best.x,best.y]);else{best.x=prev[1];best.y=prev[2];}}g.targetX=best.x;g.targetY=best.y;}
      }
      C.step(g,C.TICK);
+     if(g.tick%60===0)yield;
     }
     return route;
    });

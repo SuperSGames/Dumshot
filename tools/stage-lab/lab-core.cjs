@@ -473,7 +473,7 @@ function geometryWitness(g,e){
  return {tick:g.tick,x,y,type:e.type??"player",bornTick:e.bornTick??null,nearby,player:{x:g.x,y:g.y},entryComplete:e.entryComplete??null,navRoute:e.navRoute??[],nearEnemies:g.enemies.filter(z=>z!==e&&z.hp>0&&Math.hypot(z.x-x,z.y-y)<45).map(z=>({type:z.type,bornTick:z.bornTick,x:z.x,y:z.y})).slice(0,8)};
 }
 // A failure scenario is replayable on its exact seed, build and input mode.
-function idleSample(d,definition,state,seed,mode,diagnose=false){
+function* idleFrames(d,definition,state,seed,mode,diagnose=false){
  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false,witness=null;
  const sources={},projectiles=new Map(),actors=new Map();let cursor=0,damage=0,edgeSamples=0,peakCrowd=0;
  g.labNoFX=true;
@@ -497,6 +497,7 @@ function idleSample(d,definition,state,seed,mode,diagnose=false){
   if(diagnose){damage+=Math.max(0,hp-g.hp);for(;cursor<g.trace.length;cursor++){const e=g.trace[cursor],q=actor(e.source,actors.get(e.source)??{kind:"unknown"});if(e.event==="warning")q.warnings++;if(e.event==="launch"){q.launched++;projectiles.set(e.id,e);}if(e.event==="hit"){q.hits++;q.damage+=projectiles.get(e.id)?.damage??0;}if(e.event==="wall"||e.event==="blocked")q.wall++;}}
   if(!overlap){const blocked=C.blocked(g,g.x,g.y)?g:g.enemies.find(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12));if(blocked){overlap=true;witness=geometryWitness(g,blocked);}}
   if(stuck=monitor(g)){const e=g.enemies.find(e=>e.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}
+  if(g.tick%60===0)yield;
  }
  const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&!overlap&&result==="lost"&&g.hp<=0&&g.escaped===0;
  return {seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED",...(diagnose?{diagnosis:{player:{x:g.x,y:g.y},hp:g.hp,maxHp:g.maxHp,damage,edgeSamples,peakCrowd,remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,bornTick:e.bornTick})).slice(0,12),threats:{...g.threats},sources:Object.values(sources)}}:{})};
@@ -507,8 +508,8 @@ function idleEvidence(d,definition,state,seed,mode){
  // A replay with separate input ignores the authored route and editor revision.
  const {route,design,...combat}=definition;
  const {revision,...rules}=design??{};
- return sample([seed,mode,d.duration],()=>require("../combat-slice.cjs").sample(
-  ["idle",d.id,combat,rules,state,seed,mode],()=>idleSample(d,definition,state,seed,mode)));
+ return sample([seed,mode,d.duration],()=>require("../combat-slice.cjs").replay(
+  ["idle",d.id,combat,rules,state,seed,mode],()=>idleFrames(d,definition,state,seed,mode)));
 }
 function previewIdle(d){
  const definition=compile(d).definition,state=proven(d).state;
@@ -535,8 +536,8 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
  if(!failed&&flags.includes("CENTER_IDLE_CLEAR"))failed={seed:1,mode:"fixed-origin"};
  if(!failed)return null;
  const seed=failed.seed,mode=failed.mode;if(!Number.isInteger(seed)||!["real-no-input","fixed-origin"].includes(mode))return null;
- const sample=require("../combat-slice.cjs").sample;
- const before=sample(["diagnose-idle",d,def,state,seed,mode],()=>idleSample(d,def,state,seed,mode,true));
+ const replay=require("../combat-slice.cjs").replay;
+ const before=replay(["diagnose-idle",d,def,state,seed,mode],()=>idleFrames(d,def,state,seed,mode,true));
  const diag=before.diagnosis;
  const family=before.stuck||before.overlap?"crowd-or-geometry":"idle-pressure",context=causal.contextOf(family,before),scenario=JSON.stringify([seed,mode,state]);
  const tried=new Set([...memory.filter(q=>q.scenario===scenario).flatMap(q=>q.tried??[]),...seen.filter(q=>q.scenario===scenario).map(q=>q.key)]),proposals=[],add=(kind,q)=>{if(!q)return;try{const b=compile(q);if(b.unsupported.length||!spawnQuality(b.definition).passed||!densityQuality(q,b.definition).passed)return;const key=C.fingerprint(b.definition);if(key===C.fingerprint(def)||tried.has(key)||proposals.some(x=>x.key===key))return;proposals.push({kind,draft:q,def:b.definition,key});}catch{}};
@@ -594,8 +595,8 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
  const reach=proposals.find(q=>q.kind==="reachable-fan"||q.kind==="tracked-cadence");
  const candidates=reach?[reach,...causal.choose(proposals.filter(q=>q!==reach),sharedStats,family,context,turn,4)]:causal.choose(proposals,sharedStats,family,context,turn,5);
  for(const q of candidates){
-  const result=sample(["measure-repair",q.draft,q.def,state,seed,mode],
-   ()=>idleSample(q.draft,q.def,state,seed,mode,true));
+  const result=replay(["measure-repair",q.draft,q.def,state,seed,mode],
+   ()=>idleFrames(q.draft,q.def,state,seed,mode,true));
   const value=causal.score(result,family);
   const row={kind:q.kind,key:q.key,score:value,gain:value-start,result:result.result,hp:result.hp,seconds:result.seconds};rows.push(row);
   if(value>start+.01)improved.push({...q,score:value,row});
@@ -653,9 +654,9 @@ function newDraft(input={}){
  const d=draftCandidate(input),q=mandatoryGate(d);fail(q.passed,"필수 검증 탈락: "+q.flags.join(", "));return d;
 }
 function combatRhythm(d,definition,state,options={}){
- return require("../combat-slice.cjs").sample(["rhythm",d,definition,state,options],()=>simulateRhythm(d,definition,state,options));
+ return require("../combat-slice.cjs").replay(["rhythm",d,definition,state,options],()=>simulateRhythm(d,definition,state,options));
 }
-function simulateRhythm(d,definition,state,options){
+function* simulateRhythm(d,definition,state,options){
  const payoff={firstKillTick:null,groups:0,largest:0};
  const g=C.verificationStart(copy(state),d.id,definition),stop=C.arenaTick(definition),last=definition.spawns.at(-1)[0],intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  g.trace=[];const feel=funAnalysis.hooks({});feel.start(g);const emitters=new Map(),projectiles=new Map(),damageBySource={},unattributed={amount:0,count:0};let traceCursor=0,witness=null;
@@ -674,6 +675,7 @@ function simulateRhythm(d,definition,state,options){
   if(g.tick%15===0){const ordinary=g.enemies.filter(e=>e.hp>0&&!e.behavior?.screenPattern&&e.x>=0&&e.x<=414&&e.y>=0&&e.y<=680),large=g.enemies.some(e=>e.hp>0&&e.behavior?.screenPattern),near=ordinary.filter(e=>Math.hypot(e.x-g.x,e.y-g.y)<180),ranged=g.hostile.filter(e=>Math.hypot(e.x-g.x,e.y-g.y)<180),sectors=new Set(near.map(e=>Math.floor((Math.atan2(e.y-g.y,e.x-g.x)+Math.PI)/(Math.PI/2))%4));const cover=g.obstacles.filter(o=>{const r=C.obstacleRect(g,o);return o.kind!=="turret_base"&&r.y<650&&r.y+r.h>30;}).length;const dual=ordinary.length>0&&(large||g.hostile.length>0);activeSamples+=+(ordinary.length>0||large||g.hostile.length>0);dualSamples+=+dual;largeSamples+=+large;largeMixed+=+(large&&ordinary.length>0);largeCoverMissing+=+(large&&cover<3);nearPursuit+=near.length;nearRanged+=ranged.length;bucket.n++;bucket.pressure+=Math.min(10,near.length*1.2+ranged.length*.8+(large?1:0));bucket.dirs+=sectors.size;bucket.dual+=+dual;if(g.tick%120===0){pressureRows.push({tick:g.tick,pressure:bucket.pressure/bucket.n,directions:bucket.dirs/bucket.n,mixed:bucket.dual/bucket.n});bucket={n:0,pressure:0,dirs:0,dual:0};}const q=crowdFrame(g.enemies);if(q.n>=4){crowdSamples++;const badOverlap=q.overlap>=3&&q.overlapRatio>=.25,badChain=q.chain>=5;overlapSamples+=+badOverlap;chainSamples+=+badChain;overlapRun=badOverlap?overlapRun+1:0;chainRun=badChain?chainRun+1:0;maxOverlapRun=Math.max(maxOverlapRun,overlapRun);maxChainRun=Math.max(maxChainRun,chainRun);peakOverlap=Math.max(peakOverlap,q.overlapRatio);peakChain=Math.max(peakChain,q.chain);if((badOverlap||badChain)&&crowdFailures.length<12)crowdFailures.push({tick:g.tick,...q});}else{overlapRun=0;chainRun=0;}}
    const delta=g.threats.launched-previousLaunches;previousLaunches=g.threats.launched;if(g.tick<stop)launchesBefore+=delta;else launchesAfter+=delta;
   if(g.tick<=last){if(g.tick<stop){early+=visible;earlyN++;}else{late+=visible;lateN++;}quiet=visible?0:quiet+1;longestQuiet=Math.max(longestQuiet,quiet);}
+  if(g.tick%60===0)yield;
  }
  const before=early/Math.max(1,earlyN),after=late/Math.max(1,lateN),flags=[];
  if(definition.design?.packBurst&&!options.growth&&g.result==="won"){

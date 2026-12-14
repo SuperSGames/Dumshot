@@ -6,7 +6,7 @@ const R=require("./region-batch.cjs").factory(require("./lab-core.cjs"));
 const gate=require("./lab-repair-gate.cjs");
 const makeQueue=require("./work-queue.cjs").create;
 const workerSource=`const {parentPort,workerData}=require("node:worker_threads");
-try{const R=require(workerData.module).factory(require(workerData.core));parentPort.on("message",m=>{try{const b=m.batch;const slice=require(workerData.slice);slice.begin(m.rows);let error;try{R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0,candidateOnly:!!m.candidateOnly,choice:m.choice});}catch(e){error=e;}if(slice.end()){parentPort.postMessage({rows:m.rows});return;}if(error)throw error;// Only regional dependency checks can replace an entire batch.
+try{const R=require(workerData.module).factory(require(workerData.core));let progress;parentPort.on("message",m=>{try{const b=m.batch;const slice=require(workerData.slice);if(!m.resumeReplay)progress={};slice.begin(m.rows,12000,progress);let error;try{R.step(b,{targetId:m.id,deferGrowth:true,repairVariant:m.variant??0,candidateOnly:!!m.candidateOnly,choice:m.choice});}catch(e){error=e;}if(slice.end()){parentPort.postMessage({rows:m.rows,replayPending:!!progress.iterator});return;}if(error)throw error;// Only regional dependency checks can replace an entire batch.
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
  ?{auditRevision:b.auditRevision,productionRevision:b.productionRevision,stages:b.stages.filter(s=>s.id===m.id)}
  :b;
@@ -95,12 +95,14 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
    if(!winner.preview)return winner.result;
    previews.find(row=>row.stage===stage&&row.variant===winner.variant).selected=true;
    work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,
-    choice:winner.preview,rows:winner.result.evidence??{},retry:0});
+    choice:winner.preview,rows:winner.result.evidence??{},resumeReplay:false,retry:0});
    return null;
   }
   async function drain(i){
-   while(work.size&&!stopping){
-    const [unit]=work.take();
+   // A suspended battle still owns its engine state and RNG on this worker.
+   let resume;
+   while((resume||work.size)&&!stopping){
+    const unit=resume??work.take()[0];resume=null;
     const {id,kind,variant}=unit;
     // Freeze lessons at the first variant so retries and slices stay deterministic.
     if(unit.candidateOnly&&!lessons.has(id)){
@@ -120,7 +122,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
     }catch(error){
      await pool[i].close();pool[i]=slot();
      errors.push({id,kind,error:error.message});
-     if(!unit.retry)work.push({...unit,retry:1});
+     if(!unit.retry)work.push({...unit,resumeReplay:false,retry:1});
      else if(unit.candidateOnly)result=settlePreview(unit,stage,null);
      else failures.push({stage,kind,error:error.message});
      if(!result)continue;
@@ -132,8 +134,12 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches")}={}){
     timing.jobs++;timing.totalMs+=ms;timing.maxMs=Math.max(ms,timing.maxMs);
     timings.set(id,timing);
     if(result.rows){
+     if(result.replayPending){
+      resume={...unit,rows:result.rows,slice:(unit.slice??0)+1,resumeReplay:true,retry:0};
+      continue;
+     }
      if(Object.keys(result.rows).length>Object.keys(unit.rows??{}).length){
-      work.push({...unit,rows:result.rows,slice:(unit.slice??0)+1,retry:0});
+      work.push({...unit,rows:result.rows,slice:(unit.slice??0)+1,resumeReplay:false,retry:0});
       continue;
      }
      if(unit.candidateOnly)result=settlePreview(unit,stage,null);

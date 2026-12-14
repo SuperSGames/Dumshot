@@ -30,9 +30,9 @@ function verifyUncached(C,id,d,state=null,options={}){
   for(const [i,e] of d.spawns.entries()){check(Array.isArray(e)&&(e.length===4||e.length===5),"spawn format");const [t,k,x,y]=e;check(Number.isInteger(t)&&t>0&&t<=Math.round(d.duration/C.TICK)&&Object.hasOwn(C.enemies,k)&&Number.isFinite(x)&&Number.isFinite(y)&&x>=-30&&x<=444&&y>=-30&&y<=710&&(!i||t>=d.spawns[i-1][0]),"spawn data");if(e.length===5)C.validateBehavior(e[4]);const radius=k==="boss"||k==="tank"?24:12;check(k==="boss"||k==="tank"||!d.obstacles.some(([col,row,w,h])=>{let sy=680+row*C.TILE+C.stageDistance(d,t);return x+radius>col*C.TILE&&x-radius<(col+w)*C.TILE&&y+radius>sy&&y-radius<sy+h*C.TILE;}),"spawn inside obstacle at tick "+t);}
   const limit=Math.ceil((d.duration+45)/C.TICK);
   function run(route,policy=null,seed=1){
-    return require("./combat-slice.cjs").sample(["route",id,d,state,route,seed,policy?candidates.length:null],()=>simulateRoute(route,policy,seed));
+    return require("./combat-slice.cjs").replay(["route",id,d,state,route,seed,policy?candidates.length:null],()=>simulateRoute(route,policy,seed));
   }
-  function simulateRoute(route,policy,seed){
+  function* simulateRoute(route,policy,seed){
     check(route.length&&route.every((p,i)=>Array.isArray(p)&&p.length===3&&Number.isInteger(p[0])&&(i?p[0]>route[i-1][0]:p[0]===0)&&Number.isFinite(p[1])&&Number.isFinite(p[2])&&p[1]>=12&&p[1]<=402&&p[2]>=12&&p[2]<=668),"invalid route");
     const st=state?JSON.parse(JSON.stringify(state)):C.blank();st.seed=seed;const g=C.verificationStart(st,id,d);let i=0,minHp=g.hp,damage=0,movement=0,playerOverlap=0,enemyOverlap=0,peak=0;const record=route.map(p=>p.slice());
     g.labNoFX=true;
@@ -43,6 +43,7 @@ function verifyUncached(C,id,d,state=null,options={}){
       minHp=Math.min(minHp,g.hp);damage+=Math.max(0,hp-g.hp);movement+=Math.hypot(x-g.x,y-g.y);if(C.blocked(g,g.x,g.y))playerOverlap++;
       for(const e of g.enemies)if(C.blocked(g,e.x,e.y,e.type==="boss"?24:12))enemyOverlap++;
       peak=Math.max(peak,g.enemies.length);
+      if(g.tick%60===0)yield;
     }
     const round=v=>Math.round(v*1000)/1000;
     return {won:g.result==="won"&&(d.bossEncounter?g.bossKilled:!g.escaped&&g.spawnIndex===d.spawns.length&&g.enemies.length===0)&&!playerOverlap&&!enemyOverlap,result:g.result||"timeout",kills:g.kills,escaped:g.escaped,hp:round(g.hp),maxHp:g.maxHp,minHp:round(minHp),minHpPercent:round(100*minHp/g.maxHp),damage:round(damage),movement:round(movement),playerOverlap,enemyOverlap,peak,ticks:g.tick,threats:{...g.threats,minClearance:Number.isFinite(g.threats.minClearance)?g.threats.minClearance:null},route:record};
