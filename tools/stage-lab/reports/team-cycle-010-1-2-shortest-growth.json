@@ -1,0 +1,191 @@
+{
+  "displayId": "1-2",
+  "proofRevision": "01891f1727a2d3010c487a6b40eaba0487d9150877b0b1d2aa70e9b5c2521b4c",
+  "scope": "exact shortest diagnostic; not full growth proof",
+  "passed": true,
+  "flags": [],
+  "balance": {
+    "revision": "ordinary-80-v1",
+    "ordinaryBuilds": 7,
+    "ordinaryExceptions": 0,
+    "allowedOrdinaryExceptions": 1,
+    "minimumException": false,
+    "stressExceptions": [],
+    "passed": true
+  },
+  "partial": false,
+  "errors": [],
+  "rows": [
+    {
+      "policy": "save",
+      "shopSeed": 42,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "authored",
+      "hp": 121.91200000000002,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "weapon",
+      "shopSeed": 42,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 3,
+        "rightLevel": 2,
+        "skills": {}
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "authored",
+      "hp": 192.85500000000002,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "shotgun",
+      "shopSeed": 42,
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "tactical-2",
+      "hp": 164.28250000000003,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "rifle",
+      "shopSeed": 42,
+      "build": {
+        "left": "rifle",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "tactical-0-compact-1",
+      "hp": 189.4275,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "split",
+      "shopSeed": 42,
+      "build": {
+        "left": "shotgun",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "pack-aware",
+      "hp": 58.94100000000009,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "skill",
+      "shopSeed": 42,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "authored",
+      "hp": 192.85500000000002,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "skill",
+      "shopSeed": 97,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "authored",
+      "hp": 192.85500000000002,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "mixed",
+      "shopSeed": 42,
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "authored",
+      "hp": 105.62200000000003,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    },
+    {
+      "policy": "mixed",
+      "shopSeed": 97,
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": null,
+      "answer": "won",
+      "routeSource": "authored",
+      "hp": 105.62200000000003,
+      "kills": 106,
+      "flags": [],
+      "passed": true
+    }
+  ],
+  "elapsedMs": 100943
+}

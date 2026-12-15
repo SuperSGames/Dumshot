@@ -104,3 +104,20 @@ const noFingerprint=factory({...fake,assess:()=>({qualityPassed:true})});noFinge
 let calls=0;const lightweight=factory({...fake,fingerprintDraft:d=>{calls++;return fake.fingerprintDraft(d);}});lightweight.summary(lightweight.init());assert.equal(calls,0,'BUILD summary must not compile drafts');
 console.log('Full draft/cohort identity, plan, migration and stale-worker proof checks passed');
 const missingFingerprint=structuredClone(b);delete missingFingerprint.stages[0].strict.fingerprint;runner.upgradeAudit(missingFingerprint);const missingFingerprintSummary=runner.summary(missingFingerprint);assert.equal(missingFingerprint.phase,'BLOCKED');assert.equal(missingFingerprintSummary.counts.strict,1);assert.equal(missingFingerprintSummary.stages[0].status,'GROWTH_PASSED');
+// Real orchestration shape: failing a predecessor must keep its draft and
+// exact legal acquisition state, not misattribute failure to the target.
+{
+ const scenario={reason:"ACTIVE_ANSWER_FAILED",flags:["MONSTER_STUCK"],state:{seed:42},route:[[0,207,460]],witness:{reason:"CHASE_STUCK",nearby:[{col:3,row:-22}]},build:{left:"shotgun",right:"rifle"}};
+ const F={...fake,regionalGrowth:()=>({audit:d=>d.id==="1-2"?{passed:false,flags:["GROWTH_PATH_REPLAY_FAILED"],errors:[{predecessor:"1-1",error:"predecessor replay failed 1-1",failure:scenario}]}:{passed:true,paths:{missing:[]},uniqueBuilds:1,rows:[]}})};
+ const R=factory(F),q=R.init({attempts:5});
+ for(let i=0;i<10&&q.phase!=="GROWTH";i++)R.step(q,{deferGrowth:true});
+ assert.equal(q.phase,"GROWTH");
+ const original=structuredClone(q.stages[0].draft);
+ R.step(q,{targetId:"1-2"});
+ const source=q.stages[0],target=q.stages[1];
+ assert.equal(q.phase,"BUILD");assert.equal(source.draft,null);assert(target.draft);
+ assert.deepEqual(source.repairCandidate.draft,original);
+ assert.deepEqual(source.repairCandidate.growthScenario,scenario);
+ assert(source.lastFlags.includes("MONSTER_STUCK"));
+}
+console.log("Cross-stage growth failure retains exact acquired state and original source draft for repair");
