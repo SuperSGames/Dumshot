@@ -54,4 +54,42 @@ function candidate(d,round=0){
  q.revision=(q.revision??1)+1;
  return q;
 }
-module.exports={applicable,candidate};
+// Mixed-source evidence: adjust the specific large actor only if it accounts
+// for a substantial second damage component, never an arbitrary large wave.
+function mixedActor(d,flags,evidence){
+ if(!applicable(flags,evidence))return null;
+ const total=evidence.unattributed.amount+(evidence.sources??[]).reduce((n,s)=>n+Math.max(0,s.amount??0),0);
+ const source=(evidence.sources??[]).filter(s=>s.category==="large"&&s.large&&Number.isFinite(s.amount)&&s.amount>=total*.25&&s.count>=2&&Number.isInteger(s.bornTick)).sort((a,b)=>b.amount-a.amount)[0];
+ if(!source)return null;
+ const matches=d.waves.map((w,i)=>w.screenPattern&&w.tick===source.bornTick&&w.type===source.kind&&w.aimMode==="track"?i:-1).filter(i=>i>=0);
+ return matches.length===1?{source,index:matches[0]}:null;
+}
+function jointCandidate(d,flags,evidence,round){
+ const actor=mixedActor(d,flags,evidence);if(!actor)return null;
+ // Preserve the source's position, HP, bullet count, all entry slots and
+ // damage. Increase readability/dodge opportunity rather than flatten HP.
+ const q=candidate(d,round);if(!q)return null;
+ const hits=q.waves.filter(w=>w.screenPattern&&w.tick===actor.source.bornTick&&w.type===actor.source.kind);
+ if(hits.length!==1)return null;
+ const w=hits[0],mode=round%3;
+ if(!Number.isFinite(w.windup)||!Number.isFinite(w.cooldown))return null;
+ if(mode!==1)w.windup=Math.min(2,Math.round((w.windup+.35)*100)/100);
+ if(mode!==0)w.cooldown=Math.min(8,Math.round(w.cooldown*1.15*100)/100);
+ return q;
+}
+// A clear with only the active HP floor missed is a route search problem
+// before it is a content problem. Nudge the input window nearest an observed
+// damaging attack. Keep the original stage and all other inputs intact.
+function routeRepair(g,variant){
+ if(!Array.isArray(g?.route)||g.route.length<3||g.flags?.length!==1||g.flags[0]!=="PLAYTEST_HP_MARGIN")return null;
+ const src=(g.evidence?.sources??[]).filter(s=>Number.isInteger(s.tick)).sort((a,b)=>b.peak-a.peak)[0];
+ if(!src)return null;
+ const idx=g.route.findLastIndex((p,i)=>i>0&&p[0]<=src.tick);
+ if(idx<1)return null;
+ const r=structuredClone(g.route), shifts=[[-16,0,0],[0,24,0],[0,-24,0],[16,0,0],[0,0,24],[0,0,-24]];
+ const [dt,dx,dy]=shifts[variant%shifts.length],p=r[idx];
+ p[0]=Math.max(r[idx-1][0]+1,Math.min(r[idx+1]?.[0]-1||Infinity,p[0]+dt));
+ p[1]=Math.max(18,Math.min(396,p[1]+dx));p[2]=Math.max(18,Math.min(662,p[2]+dy));
+ return JSON.stringify(r)===JSON.stringify(g.route)?null:r;
+}
+module.exports={applicable,candidate,mixedActor,jointCandidate,routeRepair};

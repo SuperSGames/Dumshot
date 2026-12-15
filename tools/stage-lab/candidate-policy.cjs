@@ -1,7 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
 const contactRepair=require("./growth-contact-repair.cjs");
-const revision="candidate-policy-13";
+const revision="candidate-policy-14";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -121,9 +121,13 @@ function fingerprint(d){
  return createHash("sha256").update(JSON.stringify(content)).digest("hex");
 }
 function plan(stage){
- const flags=stage.lastFlags??[];
- const detail=stage.history?.findLast(h=>h.flags?.some(f=>flags.includes(f)))?.detail??{};
  const saved=stage.repairCandidate;
+ // A failed portfolio is not a new combat observation. Keep the exact
+ // acquired-build source diagnosis rather than replacing it with a generic
+ // NO_NEW_CANDIDATE or an unrelated rejected proposal flag.
+ const flags=saved?.growthScenario?.state&&stage.history?.at(-1)?.phase==="PREFLIGHT"&&saved.growthScenario.flags?.length?
+  [...new Set(["GROWTH_PATH_REPLAY_FAILED",...saved.growthScenario.flags])]:stage.lastFlags??[];
+ const detail=stage.history?.findLast(h=>h.flags?.some(f=>flags.includes(f)))?.detail??{};
  const witness=saved?.witness??detail.witness;
  const evidence=saved?.evidence??detail.evidence;
  const cause=flags.slice().sort().join("|")||"initial";
@@ -176,10 +180,40 @@ function propose(L,stage,variant,others,preflight,rates={}){
  const tried=new Set(stage.triedCandidates);
  const prior=base&&fingerprint(base);
  const failures=[],lessons=[];
+ const scenario=growthScenario?.state?createHash("sha256").update(JSON.stringify([L.proofRevision?.()??revision,growthScenario.state])).digest("hex"):null;
+ const rejected=new Set((stage.causalLearning??[]).filter(e=>e.revision===revision&&e.scenario===scenario).map(e=>e.hash));
+ const skip=h=>tried.has(h)||rejected.has(h);
+ function reject(h,flags,gate){
+  if(!scenario||rejected.has(h))return;
+  rejected.add(h);lessons.push({revision,scenario,hash:h,gate,flags:[...new Set(flags??[])]});
+ }
+ // Near-miss clear: a route hint is a different correction even when the
+ // geometry hash is unchanged. Keep ordinary stage content and baseline
+ // route intact; candidate adoption still runs the full local screen.
+ if(base&&growthScenario?.state&&!witness&&L.candidateGrowth&&L.basicGate){
+  const routeSession=L.candidateGrowth([]);
+  if(routeSession.repairWitness)for(const i of [variant,variant+3]){
+   const route=contactRepair.routeRepair(growthScenario,i);if(!route)continue;
+   const hash=createHash("sha256").update(JSON.stringify([prior,route])).digest("hex");
+   if(skip(hash))continue;
+   try{
+    const compiled=L.compile(base),r=routeSession.repairWitness(base,compiled.definition,growthScenario.state,route);
+    if(!r?.answer.passed){reject(hash,r?.answer.flags??["GROWTH_ANSWER_FAIL"],"witness-route");continue;}
+    const draft={...base,growthAnswerHints:[r.hint,...(base.growthAnswerHints??[]).filter(h=>h.key!==r.hint.key)].slice(0,8)};
+    const check=preflight(draft),basic=check.passed&&L.basicGate(draft,compiled);
+    if(!check.passed||!basic.passed){reject(hash,check.passed?basic.flags:check.flags,"basic");continue;}
+    const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));if(similarity>=.85)continue;
+    const strategy="acquired-route-window-"+i,key=[revision,cause,context,strategy].join("/");
+    const design=designScore(stage,draft),margin=L.previewMargin?L.previewMargin(draft,true):0;
+    return {draft,hash,key,strategy,variant,design,similarity,margin,lessons,score:margin+design.score+5,revisionTrial:{method:"acquired-route-window",flags,before:null,accepted:true,exactHP:r.answer.hp}};
+   }catch(error){if(error.message==="yield combat slice")throw error;}
+  }
+ }
  for(let pass=0;pass<3;pass++){
   const round=variant+3*pass;
   const targeted=base&&flags.length&&pass<2;
   const contactTrial=targeted&&growthScenario?.state&&!witness&&contactRepair.applicable(flags,evidence);
+  const mixedTrial=contactTrial&&variant!==2&&contactRepair.mixedActor(base,flags,evidence);
   // A repeated no-input failure needs measured attack reach/geometry, not more blind tuning.
   const measuredTrial=targeted&&pass===0&&variant===0&&turn>=1&&idleScenario&&L.previewIdle&&L.measuredRepair;
   const routeTrial=targeted&&pass===0&&L.previewRoute&&!growthScenario&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
@@ -193,7 +227,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
    ![1,2].some(v=>!legacyWindow(v)&&legacyProbe(v)===4);
   const windowTrial=!adaptiveTrial&&legacyWindow(variant);
   const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
-  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:adaptiveTrial?"adaptive-route-4":windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:contactTrial?"mixed-contact-"+round:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
+  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:adaptiveTrial?"adaptive-route-4":windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:mixedTrial?"joint-contact-large-"+round:contactTrial?"mixed-contact-"+round:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
@@ -303,6 +337,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
      }
      if(!draft)draft=L.repairBlockerCorridor?.(base,witness,round);
     }
+    if(!draft&&mixedTrial)draft=contactRepair.jointCandidate(base,flags,evidence,round);
     if(!draft&&contactTrial)draft=contactRepair.candidate(base,round);
     if(!draft)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
    }
@@ -310,15 +345,15 @@ function propose(L,stage,variant,others,preflight,rates={}){
    else draft=L.draftCandidate({...stage.settings,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
    if(!draft)continue;
    let hash=fingerprint(draft);
-   if(tried.has(hash)||(flags.length&&hash===prior))continue;
+   if(skip(hash)||(flags.length&&hash===prior))continue;
    const check=preflight(draft);
-   if(!check.passed){failures.push(...check.flags);continue;}
+   if(!check.passed){reject(hash,check.flags,"preflight");failures.push(...check.flags);continue;}
    if(growthScenario?.state){
     let compiled=L.compile(draft);
     // A contact-mix trial can improve one weapon route while making the
     // baseline crowd/idle play unacceptably worse. Reject that inexpensive
     // gate before spending a full exact-build tactical portfolio.
-    if(contactTrial&&L.basicGate){
+    if(L.basicGate){
      let basic=L.basicGate(draft,compiled);
      // A new speed mix may invalidate only the original movement answer.
      // Try at most two bounded local routes before rejecting that design. An
@@ -326,16 +361,17 @@ function propose(L,stage,variant,others,preflight,rates={}){
      if(!basic.passed&&basic.primary?.passed&&basic.minimum?.passed&&L.previewRoute&&basic.flags?.every(f=>/ALL_KILLS|HP_MARGIN|CROWD_SINGLE_FILE|INTRO_RHYTHM|LIVE_LARGE/.test(f))){
       for(const routeVariant of [(round+5)%6,(round+4)%6]){
       const alternate=L.previewRoute(draft,routeVariant),altHash=alternate&&fingerprint(alternate);
-      if(alternate&&!tried.has(altHash)&&preflight(alternate).passed){
+      if(alternate&&!skip(altHash)&&preflight(alternate).passed){
        const altCompile=L.compile(alternate),alt=L.basicGate(alternate,altCompile);
-       if(alt.passed){draft=alternate;compiled=altCompile;basic=alt;hash=altHash;break;}
+       if(alt.passed){reject(hash,basic.flags,"basic");draft=alternate;compiled=altCompile;basic=alt;hash=altHash;break;}
+       reject(altHash,alt.flags,"basic");
       }
       }
      }
-     if(!basic.passed){failures.push(...basic.flags);continue;}
+     if(!basic.passed){reject(hash,basic.flags,"basic");failures.push(...basic.flags);continue;}
     }
-    const exact=L.candidateGrowth([]).answerFor(draft,compiled.definition,growthScenario.state);
-    if(!exact.answer.passed){failures.push(...(exact.answer.flags??["GROWTH_ANSWER_FAIL"]));continue;}
+    const exact=L.candidateGrowth([]).answerFor(draft,compiled.definition,growthScenario.state,{suggestedRoute:growthScenario.route});
+    if(!exact.answer.passed){reject(hash,exact.answer.flags??["GROWTH_ANSWER_FAIL"],"acquired-build");failures.push(...(exact.answer.flags??["GROWTH_ANSWER_FAIL"]));continue;}
     if(exact.hint){const hints=Array.isArray(draft.growthAnswerHints)?draft.growthAnswerHints:[];draft={...draft,growthAnswerHints:[exact.hint,...hints.filter(h=>h?.key!==exact.hint.key)].slice(0,8)};}
    }
    let similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));

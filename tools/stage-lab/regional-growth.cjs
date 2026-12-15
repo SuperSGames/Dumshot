@@ -59,8 +59,14 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;
  let shortestRejects=0,hintAttempts=0,hintWins=0;
  // The authored path is a baseline, not a mandatory input for every weapon build.
- function answerFor(d,def,state){
-  const hintKey=[d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|"),key=hintKey;
+ function routeKey(d,def,state){return [d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");}
+ function repairWitness(d,def,state,route){
+  if(!validHintRoute(route,def.duration))return null;
+  const answer=runNormal({...d,route},{...def,route},state,{growth:true});
+  return {answer,route,...(answer.passed?{hint:{key:routeKey(d,def,state),route:cp(route)}}:{})};
+ }
+ function answerFor(d,def,state,options={}){
+  const hintKey=routeKey(d,def,state),key=hintKey;
   if(routeCache.has(key))return routeCache.get(key);
   let route=def.route,answer=runNormal({...d,route},def,state,{growth:true}),source="authored",nearMiss=null;
   function tryRoute(row){
@@ -77,6 +83,9 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    const hint=(Array.isArray(d.growthAnswerHints)?d.growthAnswerHints:[]).find(h=>h?.key===hintKey&&validHintRoute(h.route,def.duration));
    if(hint){hintAttempts++;if(tryRoute({name:"design-hint",route:hint.route}))hintWins++;}
   }
+  // A failing route from the old geometry may work after a causal repair.
+  // It is an input suggestion, not a previous pass: real independent replay.
+  if(!answer.passed&&validHintRoute(options.suggestedRoute,def.duration))tryRoute({name:"repair-witness",route:options.suggestedRoute});
   // Try one bounded, visible-state pack-aware drive before scanning six
   // legacy movement strategies. Every drive still requires an independent
   // normal-input replay; a drive's own win is not proof of no stuck enemies.
@@ -198,6 +207,6 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
- return {buildStates,audit,answerFor,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins})};
+ return {buildStates,audit,answerFor,repairWitness,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins})};
 }
 module.exports={factory,growthTier,movementBalance,BALANCE_REVISION};

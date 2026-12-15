@@ -1,0 +1,1281 @@
+{
+  "scope": "actual independent acquired-build causal experiments; not full certification",
+  "sourceCheckpoint": "a8bd06b70badeae73debfefcad63945425327abd",
+  "variants": [
+    {
+      "scope": "same acquired build and failing input: diagnostic only",
+      "mode": "base",
+      "displayId": "1-5",
+      "elapsedMs": 3500,
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": false,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 47.92200000000006,
+      "kills": 136,
+      "result": "won",
+      "damageEvidence": {
+        "sources": [
+          {
+            "category": "large",
+            "source": "enemy-61-1047-29",
+            "kind": "tank",
+            "large": true,
+            "bornTick": 1047,
+            "amount": 53.50799999999998,
+            "count": 2,
+            "peak": 26.75399999999999,
+            "tick": 1328
+          }
+        ],
+        "unattributed": {
+          "amount": 98.56999999999994,
+          "count": 46
+        }
+      }
+    },
+    {
+      "scope": "same acquired build and failing input: diagnostic only",
+      "mode": "0",
+      "displayId": "1-5",
+      "elapsedMs": 3413,
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 116,
+      "result": "lost",
+      "damageEvidence": {
+        "sources": [
+          {
+            "category": "large",
+            "source": "enemy-61-1047-29",
+            "kind": "tank",
+            "large": true,
+            "bornTick": 1047,
+            "amount": 104.53999999999999,
+            "count": 4,
+            "peak": 26.754000000000005,
+            "tick": 1587
+          }
+        ],
+        "unattributed": {
+          "amount": 95.46000000000001,
+          "count": 47
+        }
+      }
+    },
+    {
+      "scope": "same acquired build and failing input: diagnostic only",
+      "mode": "1",
+      "displayId": "1-5",
+      "elapsedMs": 3383,
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 117,
+      "result": "lost",
+      "damageEvidence": {
+        "sources": [
+          {
+            "category": "unknown",
+            "source": "clown",
+            "amount": 96.32600000000001,
+            "count": 3,
+            "peak": 46.80000000000001,
+            "tick": 1034
+          },
+          {
+            "category": "large",
+            "source": "enemy-61-1047-30",
+            "kind": "tank",
+            "large": true,
+            "bornTick": 1047,
+            "amount": 26.75399999999999,
+            "count": 1,
+            "peak": 26.75399999999999,
+            "tick": 1345
+          }
+        ],
+        "unattributed": {
+          "amount": 76.92000000000002,
+          "count": 37
+        }
+      }
+    },
+    {
+      "scope": "same acquired build and failing input: diagnostic only",
+      "mode": "2",
+      "displayId": "1-5",
+      "elapsedMs": 2310,
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 70,
+      "result": "lost",
+      "damageEvidence": {
+        "sources": [
+          {
+            "category": "large",
+            "source": "enemy-61-1047-30",
+            "kind": "tank",
+            "large": true,
+            "bornTick": 1047,
+            "amount": 151.26999999999998,
+            "count": 6,
+            "peak": 26.753999999999998,
+            "tick": 1817
+          }
+        ],
+        "unattributed": {
+          "amount": 48.72999999999999,
+          "count": 23
+        }
+      }
+    },
+    {
+      "scope": "same acquired build and failing input: diagnostic only",
+      "mode": "contact0",
+      "displayId": "1-5",
+      "elapsedMs": 3614,
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 118,
+      "result": "lost",
+      "damageEvidence": {
+        "sources": [
+          {
+            "category": "large",
+            "source": "enemy-61-1047-29",
+            "kind": "tank",
+            "large": true,
+            "bornTick": 1047,
+            "amount": 100.54,
+            "count": 5,
+            "peak": 26.753999999999998,
+            "tick": 2597
+          }
+        ],
+        "unattributed": {
+          "amount": 99.46,
+          "count": 49
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "i": 0,
+      "ms": 3484,
+      "hp": 0,
+      "minHp": 0,
+      "kills": 121,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "passed": false,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          105,
+          249,
+          355
+        ],
+        [
+          210,
+          207,
+          440
+        ],
+        [
+          315,
+          309,
+          270
+        ],
+        [
+          420,
+          165,
+          185
+        ],
+        [
+          525,
+          309,
+          100
+        ],
+        [
+          630,
+          207,
+          185
+        ],
+        [
+          735,
+          207,
+          100
+        ],
+        [
+          840,
+          105,
+          185
+        ],
+        [
+          945,
+          105,
+          355
+        ],
+        [
+          1050,
+          309,
+          270
+        ],
+        [
+          1155,
+          165,
+          100
+        ],
+        [
+          1244,
+          105,
+          185
+        ],
+        [
+          1365,
+          309,
+          100
+        ],
+        [
+          1470,
+          366,
+          100
+        ],
+        [
+          1575,
+          165,
+          185
+        ],
+        [
+          1680,
+          48,
+          100
+        ],
+        [
+          1785,
+          207,
+          270
+        ],
+        [
+          1890,
+          366,
+          185
+        ],
+        [
+          1995,
+          366,
+          270
+        ],
+        [
+          2100,
+          207,
+          440
+        ],
+        [
+          2205,
+          105,
+          355
+        ],
+        [
+          2310,
+          105,
+          185
+        ],
+        [
+          2415,
+          105,
+          100
+        ],
+        [
+          2520,
+          48,
+          100
+        ],
+        [
+          2625,
+          249,
+          100
+        ],
+        [
+          2730,
+          48,
+          100
+        ],
+        [
+          2835,
+          207,
+          100
+        ],
+        [
+          2940,
+          249,
+          185
+        ],
+        [
+          3045,
+          309,
+          100
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ms": 3654,
+      "hp": 16.978000000000016,
+      "minHp": 16.978000000000016,
+      "kills": 136,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "passed": false,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          105,
+          249,
+          355
+        ],
+        [
+          210,
+          207,
+          440
+        ],
+        [
+          315,
+          309,
+          270
+        ],
+        [
+          420,
+          165,
+          185
+        ],
+        [
+          525,
+          309,
+          100
+        ],
+        [
+          630,
+          207,
+          185
+        ],
+        [
+          735,
+          207,
+          100
+        ],
+        [
+          840,
+          105,
+          185
+        ],
+        [
+          945,
+          105,
+          355
+        ],
+        [
+          1050,
+          309,
+          270
+        ],
+        [
+          1155,
+          165,
+          100
+        ],
+        [
+          1260,
+          129,
+          185
+        ],
+        [
+          1365,
+          309,
+          100
+        ],
+        [
+          1470,
+          366,
+          100
+        ],
+        [
+          1575,
+          165,
+          185
+        ],
+        [
+          1680,
+          48,
+          100
+        ],
+        [
+          1785,
+          207,
+          270
+        ],
+        [
+          1890,
+          366,
+          185
+        ],
+        [
+          1995,
+          366,
+          270
+        ],
+        [
+          2100,
+          207,
+          440
+        ],
+        [
+          2205,
+          105,
+          355
+        ],
+        [
+          2310,
+          105,
+          185
+        ],
+        [
+          2415,
+          105,
+          100
+        ],
+        [
+          2520,
+          48,
+          100
+        ],
+        [
+          2625,
+          249,
+          100
+        ],
+        [
+          2730,
+          48,
+          100
+        ],
+        [
+          2835,
+          207,
+          100
+        ],
+        [
+          2940,
+          249,
+          185
+        ],
+        [
+          3045,
+          309,
+          100
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ms": 3664,
+      "hp": 63.216000000000044,
+      "minHp": 63.216000000000044,
+      "kills": 136,
+      "flags": [],
+      "passed": true,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          105,
+          249,
+          355
+        ],
+        [
+          210,
+          207,
+          440
+        ],
+        [
+          315,
+          309,
+          270
+        ],
+        [
+          420,
+          165,
+          185
+        ],
+        [
+          525,
+          309,
+          100
+        ],
+        [
+          630,
+          207,
+          185
+        ],
+        [
+          735,
+          207,
+          100
+        ],
+        [
+          840,
+          105,
+          185
+        ],
+        [
+          945,
+          105,
+          355
+        ],
+        [
+          1050,
+          309,
+          270
+        ],
+        [
+          1155,
+          165,
+          100
+        ],
+        [
+          1260,
+          81,
+          185
+        ],
+        [
+          1365,
+          309,
+          100
+        ],
+        [
+          1470,
+          366,
+          100
+        ],
+        [
+          1575,
+          165,
+          185
+        ],
+        [
+          1680,
+          48,
+          100
+        ],
+        [
+          1785,
+          207,
+          270
+        ],
+        [
+          1890,
+          366,
+          185
+        ],
+        [
+          1995,
+          366,
+          270
+        ],
+        [
+          2100,
+          207,
+          440
+        ],
+        [
+          2205,
+          105,
+          355
+        ],
+        [
+          2310,
+          105,
+          185
+        ],
+        [
+          2415,
+          105,
+          100
+        ],
+        [
+          2520,
+          48,
+          100
+        ],
+        [
+          2625,
+          249,
+          100
+        ],
+        [
+          2730,
+          48,
+          100
+        ],
+        [
+          2835,
+          207,
+          100
+        ],
+        [
+          2940,
+          249,
+          185
+        ],
+        [
+          3045,
+          309,
+          100
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ms": 2271,
+      "hp": 0,
+      "minHp": 0,
+      "kills": 122,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "passed": false,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          105,
+          249,
+          355
+        ],
+        [
+          210,
+          207,
+          440
+        ],
+        [
+          315,
+          309,
+          270
+        ],
+        [
+          420,
+          165,
+          185
+        ],
+        [
+          525,
+          309,
+          100
+        ],
+        [
+          630,
+          207,
+          185
+        ],
+        [
+          735,
+          207,
+          100
+        ],
+        [
+          840,
+          105,
+          185
+        ],
+        [
+          945,
+          105,
+          355
+        ],
+        [
+          1050,
+          309,
+          270
+        ],
+        [
+          1155,
+          165,
+          100
+        ],
+        [
+          1276,
+          105,
+          185
+        ],
+        [
+          1365,
+          309,
+          100
+        ],
+        [
+          1470,
+          366,
+          100
+        ],
+        [
+          1575,
+          165,
+          185
+        ],
+        [
+          1680,
+          48,
+          100
+        ],
+        [
+          1785,
+          207,
+          270
+        ],
+        [
+          1890,
+          366,
+          185
+        ],
+        [
+          1995,
+          366,
+          270
+        ],
+        [
+          2100,
+          207,
+          440
+        ],
+        [
+          2205,
+          105,
+          355
+        ],
+        [
+          2310,
+          105,
+          185
+        ],
+        [
+          2415,
+          105,
+          100
+        ],
+        [
+          2520,
+          48,
+          100
+        ],
+        [
+          2625,
+          249,
+          100
+        ],
+        [
+          2730,
+          48,
+          100
+        ],
+        [
+          2835,
+          207,
+          100
+        ],
+        [
+          2940,
+          249,
+          185
+        ],
+        [
+          3045,
+          309,
+          100
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ms": 3268,
+      "hp": 28.438000000000017,
+      "minHp": 28.438000000000017,
+      "kills": 136,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "passed": false,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          105,
+          249,
+          355
+        ],
+        [
+          210,
+          207,
+          440
+        ],
+        [
+          315,
+          309,
+          270
+        ],
+        [
+          420,
+          165,
+          185
+        ],
+        [
+          525,
+          309,
+          100
+        ],
+        [
+          630,
+          207,
+          185
+        ],
+        [
+          735,
+          207,
+          100
+        ],
+        [
+          840,
+          105,
+          185
+        ],
+        [
+          945,
+          105,
+          355
+        ],
+        [
+          1050,
+          309,
+          270
+        ],
+        [
+          1155,
+          165,
+          100
+        ],
+        [
+          1260,
+          105,
+          209
+        ],
+        [
+          1365,
+          309,
+          100
+        ],
+        [
+          1470,
+          366,
+          100
+        ],
+        [
+          1575,
+          165,
+          185
+        ],
+        [
+          1680,
+          48,
+          100
+        ],
+        [
+          1785,
+          207,
+          270
+        ],
+        [
+          1890,
+          366,
+          185
+        ],
+        [
+          1995,
+          366,
+          270
+        ],
+        [
+          2100,
+          207,
+          440
+        ],
+        [
+          2205,
+          105,
+          355
+        ],
+        [
+          2310,
+          105,
+          185
+        ],
+        [
+          2415,
+          105,
+          100
+        ],
+        [
+          2520,
+          48,
+          100
+        ],
+        [
+          2625,
+          249,
+          100
+        ],
+        [
+          2730,
+          48,
+          100
+        ],
+        [
+          2835,
+          207,
+          100
+        ],
+        [
+          2940,
+          249,
+          185
+        ],
+        [
+          3045,
+          309,
+          100
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ms": 4312,
+      "hp": 2.462000000000028,
+      "minHp": 2.462000000000028,
+      "kills": 136,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "passed": false,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          105,
+          249,
+          355
+        ],
+        [
+          210,
+          207,
+          440
+        ],
+        [
+          315,
+          309,
+          270
+        ],
+        [
+          420,
+          165,
+          185
+        ],
+        [
+          525,
+          309,
+          100
+        ],
+        [
+          630,
+          207,
+          185
+        ],
+        [
+          735,
+          207,
+          100
+        ],
+        [
+          840,
+          105,
+          185
+        ],
+        [
+          945,
+          105,
+          355
+        ],
+        [
+          1050,
+          309,
+          270
+        ],
+        [
+          1155,
+          165,
+          100
+        ],
+        [
+          1260,
+          105,
+          161
+        ],
+        [
+          1365,
+          309,
+          100
+        ],
+        [
+          1470,
+          366,
+          100
+        ],
+        [
+          1575,
+          165,
+          185
+        ],
+        [
+          1680,
+          48,
+          100
+        ],
+        [
+          1785,
+          207,
+          270
+        ],
+        [
+          1890,
+          366,
+          185
+        ],
+        [
+          1995,
+          366,
+          270
+        ],
+        [
+          2100,
+          207,
+          440
+        ],
+        [
+          2205,
+          105,
+          355
+        ],
+        [
+          2310,
+          105,
+          185
+        ],
+        [
+          2415,
+          105,
+          100
+        ],
+        [
+          2520,
+          48,
+          100
+        ],
+        [
+          2625,
+          249,
+          100
+        ],
+        [
+          2730,
+          48,
+          100
+        ],
+        [
+          2835,
+          207,
+          100
+        ],
+        [
+          2940,
+          249,
+          185
+        ],
+        [
+          3045,
+          309,
+          100
+        ]
+      ]
+    }
+  ],
+  "scheduler": [
+    {
+      "stage": "1-5",
+      "kind": "repair-candidate",
+      "variant": 2,
+      "ms": 7792,
+      "resume": false,
+      "replayPending": false,
+      "replay": {
+        "kind": "route-probability",
+        "completed": 19,
+        "cacheHits": 0,
+        "diskHits": 0,
+        "diskErrors": 0,
+        "conflict": false,
+        "replayPending": false,
+        "replayYields": 0
+      }
+    },
+    {
+      "stage": "1-5",
+      "kind": "repair-candidate",
+      "variant": 0,
+      "ms": 10726,
+      "resume": false,
+      "replayPending": false,
+      "replay": {
+        "kind": "idle",
+        "completed": 5,
+        "cacheHits": 0,
+        "diskHits": 0,
+        "diskErrors": 0,
+        "conflict": false,
+        "replayPending": false,
+        "replayYields": 0
+      }
+    },
+    {
+      "stage": "1-5",
+      "kind": "repair-candidate",
+      "variant": 1,
+      "ms": 12265,
+      "resume": true,
+      "replayPending": true,
+      "replay": {
+        "kind": "tactical-drive-proof-v1",
+        "completed": 18,
+        "cacheHits": 0,
+        "diskHits": 0,
+        "diskErrors": 0,
+        "conflict": false,
+        "replayPending": true,
+        "replayYields": 6
+      }
+    },
+    {
+      "stage": "1-5",
+      "kind": "combat-verify",
+      "variant": 2,
+      "ms": 4590,
+      "resume": false,
+      "replayPending": false,
+      "replay": {
+        "kind": "route",
+        "completed": 11,
+        "cacheHits": 0,
+        "diskHits": 0,
+        "diskErrors": 0,
+        "conflict": false,
+        "replayPending": false,
+        "replayYields": 0
+      }
+    },
+    "REGION_WORKER_DONE {\"stage\":\"1-5\",\"local\":true}",
+    {
+      "scope": "actual candidate and local verification only",
+      "elapsedMs": 12664,
+      "counts": {
+        "certified": 0,
+        "total": 24,
+        "local": 24,
+        "legacyLocal": 0,
+        "growth": 0,
+        "strict": 0
+      },
+      "steps": 1
+    }
+  ]
+}

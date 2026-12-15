@@ -78,7 +78,9 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
    if(!allowed&&!process.env.LAB_RECHECK_ONLY&&!stopping){R.step(b);save();completed++;}
    live();return {summary:R.summary(b),steps:completed};
   }
-  const waves=new Map();
+  const waves=new Map(),supersededPreviews=new Set();
+  const previewStamp=u=>u.id+"/"+u.generation;
+  const superseded=u=>u.candidateOnly&&supersededPreviews.has(previewStamp(u));
   function enqueue(id){
    if(reserved.has(id)||scheduled>=remaining)return false;
    const s=b.stages.find(x=>x.id===id);
@@ -110,10 +112,15 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
    wave.push({result,variant,preview});
    previews.push({stage,variant,margin:preview?.margin,fit:preview?.design?.fit?.score,
     flags:preview?.design?.observed?.flags??result?.batch.stages[0].lastFlags??["WORKER_FAILED"],trial:preview?.revisionTrial});
-   if(wave.length<3)return null;
+   // A route-only repair has already passed the acquired build and local
+   // basic gate without changing the stage. Do not wait for expensive
+   // geometry alternatives; full production verification remains mandatory.
+   const routeReady=preview?.strategy?.startsWith("acquired-route-window-")&&preview.revisionTrial?.accepted===true&&Number.isFinite(preview.revisionTrial.exactHP)&&preview.margin>=25;
+   if(wave.length<3&&!routeReady)return null;
+   if(routeReady)supersededPreviews.add(previewStamp(unit));
    waves.delete(id);
    lessons.delete(id);
-   const best=require("./candidate-policy.cjs").choose(wave.map(row=>row.preview));
+   const best=routeReady?preview:require("./candidate-policy.cjs").choose(wave.map(row=>row.preview));
    const winner=best?wave.find(row=>row.preview===best):wave.filter(row=>row.result).sort((a,z)=>a.variant-z.variant)[0];
    if(!winner){
     failures.push({stage,kind:"repair-candidate",error:"all three candidate jobs failed"});
@@ -148,6 +155,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     // is available, so small cohorts retain full worker utilization.
     const activePreviewIds=diversePreviewDispatch&&phase==="BUILD"?new Set([...jobs.values()].filter(j=>j.task==="repair-candidate").map(j=>j.id)):null;
     const unit=resume??work.take(1,activePreviewIds?job=>job.kind!=="repair-candidate"||!activePreviewIds.has(job.id):null)[0];resume=null;
+    if(superseded(unit))continue;
     if(staleProofWork(unit)){discardStale(unit);continue;}
     const snapshot=snapshots.get(unit.id);
     const {id,kind,variant}=unit;
@@ -168,6 +176,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
       new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("30s timeout")),30000);})]);
     }catch(error){
      await pool[i].close();pool[i]=slotFactory(journal);
+     if(superseded(unit))continue;
      if(staleProofWork(unit)){discardStale(unit);continue;}
      errors.push({id,kind,error:error.message});
      if(!unit.retry){work.push({...unit,resumeReplay:false,retry:1});notify();}
@@ -182,6 +191,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     timing.jobs++;timing.totalMs+=ms;timing.maxMs=Math.max(ms,timing.maxMs);
     if(result.telemetry){timing.replayCompleted=(timing.replayCompleted??0)+result.telemetry.completed;timing.replayCacheHits=(timing.replayCacheHits??0)+result.telemetry.cacheHits;timing.replayDiskHits=(timing.replayDiskHits??0)+(result.telemetry.diskHits??0);timing.lastReplay=result.telemetry;}
     timings.set(id,timing);
+    if(superseded(unit))continue;
     if(staleProofWork(unit)){discardStale(unit);continue;}
     if(result.rows){
      if(result.replayPending){
