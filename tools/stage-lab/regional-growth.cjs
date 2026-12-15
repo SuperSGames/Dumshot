@@ -25,6 +25,9 @@ function movementBalance(rows){
   minimumException:ordinary.some(x=>x.minimum&&x.exception),stressExceptions:stress,
   passed:ordinary.length>0&&exceptions<=allowed&&!ordinary.some(x=>x.minimum&&x.exception)};
 }
+function validHintRoute(route,duration){
+ return Array.isArray(route)&&route.length>=2&&route.length<=40&&route.every((p,i)=>Array.isArray(p)&&p.length===3&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<=(duration+45)*60&&Number.isFinite(p[1])&&p[1]>=12&&p[1]<=402&&Number.isFinite(p[2])&&p[2]>=12&&p[2]<=668&&(i?p[0]>route[i-1][0]:p[0]===0&&p[1]===207&&p[2]===460));
+}
 function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function pathsFor(d,known,priorOnly=false){
   const seed=d.progression?.mapSeed??42,target=C.node(seed,...d.id.split("-").map(Number)),atlas=C.atlasGrow(seed,0,0,target.chapter),records=atlas.byId,start=atlas.regions[0].start.n.id;
@@ -54,18 +57,25 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   }return bought;
  }
  const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;
+ let shortestRejects=0,hintAttempts=0,hintWins=0;
  // The authored path is a baseline, not a mandatory input for every weapon build.
  function answerFor(d,def,state){
-  const key=[d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");
+  const hintKey=[d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|"),key=hintKey;
   if(routeCache.has(key))return routeCache.get(key);
   let route=def.route,answer=runNormal({...d,route},def,state,{growth:true}),source="authored",nearMiss=null;
   function tryRoute(row){
-   if(!row.proof.won||row.route.length<2||row.route.length>40)return false;
+   if(row.proof&&!row.proof.won||!validHintRoute(row.route,def.duration))return false;
    const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
    if(checked.passed){route=row.route;answer=checked;source=row.name;return true;}
    if(!nearMiss||Number(!!checked.witness)>Number(!!nearMiss.answer.witness)||!!checked.witness===!!nearMiss.answer.witness&&checked.kills>nearMiss.answer.kills)
     nearMiss={route:row.route,answer:checked,source:row.name};
    return false;
+  }
+  // A prior exact design-time solution is only a route suggestion. Replay it
+  // independently on this attained state; bad/stale hints cannot pass a gate.
+  if(!answer.passed){
+   const hint=(Array.isArray(d.growthAnswerHints)?d.growthAnswerHints:[]).find(h=>h?.key===hintKey&&validHintRoute(h.route,def.duration));
+   if(hint){hintAttempts++;if(tryRoute({name:"design-hint",route:hint.route}))hintWins++;}
   }
   // Try one bounded, visible-state pack-aware drive before scanning six
   // legacy movement strategies. Every drive still requires an independent
@@ -82,7 +92,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
     if(answer.passed)break;
    }
   }
-  const result={answer,route,source,nearMiss};
+  const result={answer,route,source,nearMiss,...(answer.passed&&source!=="authored"?{hint:{key:hintKey,route:cp(route)}}:{})};
   routeCache.set(key,result);return result;
  }
  function* replayPredecessor(id,def,state,route){
@@ -155,6 +165,16 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const result={paths,states,errors,invalid};stateCache.set(cacheKey,result);return result;
  }
  function audit(d,definition,options={}){
+  // Fast production may reject a target before building unrelated extended
+  // predecessor chains. Every ordinary shortest-path gate must pass anyway;
+  // the extended panel cannot repair a shortest active, geometry, or balance
+  // failure. Successful shortest evidence is NOT returned as a full pass.
+  // The full build panel/target evidence is still evaluated below, with the
+  // existing exact route/settlement/target memo retained across both phases.
+  if(options.fast&&!options.shortestOnly){
+   const early=audit(d,definition,{...options,shortestOnly:true});
+   if(!early.passed){shortestRejects++;return {...early,partial:true,scope:"shortest path rejected before extended panel; not full growth certification"};}
+  }
   const pack=buildStates(d,options),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);
   const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:movementBalance(rows),scope:options.shortestOnly?"actual shortest reachable clear path; early design gate only":"actual connected first-clear paths; ordinary movement panel and separately observed jackpot/completionist growth; unbounded farming excluded"});
   if(options.fast&&flags.length)return result(true);
@@ -178,6 +198,6 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
- return {buildStates,audit,answerFor,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays})};
+ return {buildStates,audit,answerFor,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins})};
 }
 module.exports={factory,growthTier,movementBalance,BALANCE_REVISION};

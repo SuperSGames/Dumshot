@@ -1,0 +1,62 @@
+{
+  "scope": "actual route portfolio only, not strict stage certification",
+  "stage": "1-16",
+  "raw": "3d9238863631ed41d5dcffb978af6b3d2dd12502bbba1258ca46e955d91edb92",
+  "exactFullReport": true,
+  "local": {
+    "mode": "local",
+    "ms": 6526,
+    "telemetry": {
+      "kind": "route",
+      "completed": 11,
+      "cacheHits": 0,
+      "diskHits": 0,
+      "diskErrors": 0,
+      "conflict": false,
+      "replayPending": false,
+      "replayYields": 0
+    },
+    "passed": null,
+    "localPassed": true,
+    "candidates": 2,
+    "seedAudit": 3,
+    "jitter": 6
+  },
+  "warm": {
+    "mode": "strict-warm",
+    "ms": 37941,
+    "telemetry": {
+      "kind": "route",
+      "completed": 37,
+      "cacheHits": 0,
+      "diskHits": 11,
+      "diskErrors": 0,
+      "conflict": false,
+      "replayPending": false,
+      "replayYields": 0
+    },
+    "passed": true,
+    "candidates": 38,
+    "seedAudit": 3,
+    "jitter": 6
+  },
+  "cold": {
+    "mode": "strict-cold",
+    "ms": 33807,
+    "telemetry": {
+      "kind": "route",
+      "completed": 48,
+      "cacheHits": 0,
+      "diskHits": 0,
+      "diskErrors": 0,
+      "conflict": false,
+      "replayPending": false,
+      "replayYields": 0
+    },
+    "passed": true,
+    "candidates": 38,
+    "seedAudit": 3,
+    "jitter": 6
+  },
+  "speedup": 0.8910413536807148
+}

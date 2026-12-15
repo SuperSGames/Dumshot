@@ -1,0 +1,3803 @@
+{
+  "scope": "actual shortest predecessor states 9/9; partial target growth diagnostic only; timed out generic route search, no complete candidate growth acceptance",
+  "draftFingerprint": "3714d86b",
+  "revisions": [
+    "aa3b911696bc879816165d1d19536d4507c3305976297b6119cbeaed6fb898ce"
+  ],
+  "predecessors": {
+    "paths": {
+      "reachable": true,
+      "shortest": [
+        "1-1",
+        "1-2"
+      ],
+      "extended": [
+        "1-1",
+        "1-2",
+        "1-3",
+        "2-3",
+        "3-3",
+        "3-2",
+        "9-1",
+        "7-3",
+        "5-1",
+        "4-3",
+        "2-4",
+        "6-4",
+        "8-4",
+        "8-1",
+        "7-4",
+        "8-3",
+        "6-1",
+        "8-0",
+        "4-1",
+        "5-4",
+        "10-2",
+        "7-2",
+        "9-4"
+      ],
+      "missing": []
+    },
+    "errors": [],
+    "states": [
+      {
+        "mode": "shortest",
+        "policy": "save",
+        "shopSeed": 42,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        },
+        "coins": 318,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "armor"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [],
+            "remaining": 162,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [],
+            "remaining": 318,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "weapon",
+        "shopSeed": 42,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 4,
+          "rightLevel": 3,
+          "skills": {}
+        },
+        "coins": 4,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "armor"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "pistol",
+                "side": 0,
+                "level": 2,
+                "price": 44
+              },
+              {
+                "kind": "weapon",
+                "id": "pistol",
+                "side": 1,
+                "level": 2,
+                "price": 44
+              },
+              {
+                "kind": "weapon",
+                "id": "pistol",
+                "side": 0,
+                "level": 3,
+                "price": 59
+              }
+            ],
+            "remaining": 15,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 3,
+              "rightLevel": 2,
+              "skills": {}
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "pistol",
+                "side": 1,
+                "level": 3,
+                "price": 74
+              },
+              {
+                "kind": "weapon",
+                "id": "pistol",
+                "side": 0,
+                "level": 4,
+                "price": 93
+              }
+            ],
+            "remaining": 4,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 4,
+              "rightLevel": 3,
+              "skills": {}
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "shotgun",
+        "shopSeed": 42,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "shotgun",
+          "right": "shotgun",
+          "leftLevel": 2,
+          "rightLevel": 1,
+          "skills": {}
+        },
+        "coins": 97,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "armor"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "shotgun",
+                "side": 0,
+                "level": 1,
+                "price": 56
+              },
+              {
+                "kind": "weapon",
+                "id": "shotgun",
+                "side": 1,
+                "level": 1,
+                "price": 56
+              }
+            ],
+            "remaining": 50,
+            "build": {
+              "left": "shotgun",
+              "right": "shotgun",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "shotgun",
+                "side": 0,
+                "level": 2,
+                "price": 109
+              }
+            ],
+            "remaining": 97,
+            "build": {
+              "left": "shotgun",
+              "right": "shotgun",
+              "leftLevel": 2,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "rifle",
+        "shopSeed": 42,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "rifle",
+          "right": "rifle",
+          "leftLevel": 2,
+          "rightLevel": 1,
+          "skills": {}
+        },
+        "coins": 66,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "armor"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "rifle",
+                "side": 0,
+                "level": 1,
+                "price": 64
+              },
+              {
+                "kind": "weapon",
+                "id": "rifle",
+                "side": 1,
+                "level": 1,
+                "price": 64
+              }
+            ],
+            "remaining": 34,
+            "build": {
+              "left": "rifle",
+              "right": "rifle",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "rifle",
+                "side": 0,
+                "level": 2,
+                "price": 124
+              }
+            ],
+            "remaining": 66,
+            "build": {
+              "left": "rifle",
+              "right": "rifle",
+              "leftLevel": 2,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "split",
+        "shopSeed": 42,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "shotgun",
+          "right": "rifle",
+          "leftLevel": 2,
+          "rightLevel": 1,
+          "skills": {}
+        },
+        "coins": 89,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "armor"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "shotgun",
+                "side": 0,
+                "level": 1,
+                "price": 56
+              },
+              {
+                "kind": "weapon",
+                "id": "rifle",
+                "side": 1,
+                "level": 1,
+                "price": 64
+              }
+            ],
+            "remaining": 42,
+            "build": {
+              "left": "shotgun",
+              "right": "rifle",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": null
+            },
+            "offers": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "weapon",
+                "id": "shotgun",
+                "side": 0,
+                "level": 2,
+                "price": 109
+              }
+            ],
+            "remaining": 89,
+            "build": {
+              "left": "shotgun",
+              "right": "rifle",
+              "leftLevel": 2,
+              "rightLevel": 1,
+              "skills": {}
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill",
+        "shopSeed": 42,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {
+            "power": 2
+          }
+        },
+        "coins": 241,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "armor"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 30,
+                "after": 1
+              }
+            },
+            "offers": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 1,
+                "price": 30
+              }
+            ],
+            "remaining": 132,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 1
+              }
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 47,
+                "after": 2
+              }
+            },
+            "offers": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 2,
+                "price": 47
+              }
+            ],
+            "remaining": 241,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill",
+        "shopSeed": 97,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {
+            "power": 2
+          }
+        },
+        "coins": 241,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "rapid"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 30,
+                "after": 1
+              }
+            },
+            "offers": [
+              "speed",
+              "power",
+              "rapid"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 1,
+                "price": 30
+              }
+            ],
+            "remaining": 132,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 1
+              }
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "rapid"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 47,
+                "after": 2
+              }
+            },
+            "offers": [
+              "speed",
+              "power",
+              "rapid"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 2,
+                "price": 47
+              }
+            ],
+            "remaining": 241,
+            "build": {
+              "left": "pistol",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "mixed",
+        "shopSeed": 42,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "shotgun",
+          "right": "rifle",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {
+            "power": 2
+          }
+        },
+        "coins": 105,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "armor"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 30,
+                "after": 1
+              }
+            },
+            "offers": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 1,
+                "price": 30
+              },
+              {
+                "kind": "weapon",
+                "id": "shotgun",
+                "side": 0,
+                "level": 1,
+                "price": 56
+              }
+            ],
+            "remaining": 76,
+            "build": {
+              "left": "shotgun",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 1
+              }
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "rapid",
+                "health",
+                "power"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 47,
+                "after": 2
+              }
+            },
+            "offers": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 2,
+                "price": 47
+              },
+              {
+                "kind": "weapon",
+                "id": "rifle",
+                "side": 1,
+                "level": 1,
+                "price": 80
+              }
+            ],
+            "remaining": 105,
+            "build": {
+              "left": "shotgun",
+              "right": "rifle",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "mode": "shortest",
+        "policy": "mixed",
+        "shopSeed": 97,
+        "route": [
+          "1-1",
+          "1-2"
+        ],
+        "build": {
+          "left": "shotgun",
+          "right": "rifle",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {
+            "power": 2
+          }
+        },
+        "coins": 105,
+        "ledger": [
+          {
+            "id": "1-1",
+            "earned": 162,
+            "killCoins": 114,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "rapid"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 30,
+                "after": 1
+              }
+            },
+            "offers": [
+              "speed",
+              "power",
+              "rapid"
+            ],
+            "discount": {
+              "kind": "weapon",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 1,
+                "price": 30
+              },
+              {
+                "kind": "weapon",
+                "id": "shotgun",
+                "side": 0,
+                "level": 1,
+                "price": 56
+              }
+            ],
+            "remaining": 76,
+            "build": {
+              "left": "shotgun",
+              "right": "pistol",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 1
+              }
+            }
+          },
+          {
+            "id": "1-2",
+            "earned": 156,
+            "killCoins": 108,
+            "clearCoins": 48,
+            "slot": {
+              "version": 2,
+              "reels": [
+                "speed",
+                "power",
+                "rapid"
+              ],
+              "kind": "single",
+              "id": null,
+              "match": 1,
+              "claimed": {
+                "id": "power",
+                "price": 47,
+                "after": 2
+              }
+            },
+            "offers": [
+              "speed",
+              "power",
+              "rapid"
+            ],
+            "discount": {
+              "kind": "skill",
+              "amount": 0.2
+            },
+            "purchases": [
+              {
+                "kind": "skill",
+                "id": "power",
+                "level": 2,
+                "price": 47
+              },
+              {
+                "kind": "weapon",
+                "id": "rifle",
+                "side": 1,
+                "level": 1,
+                "price": 80
+              }
+            ],
+            "remaining": 105,
+            "build": {
+              "left": "shotgun",
+              "right": "rifle",
+              "leftLevel": 1,
+              "rightLevel": 1,
+              "skills": {
+                "power": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "mode": "shortest",
+      "policy": "save",
+      "shopSeed": 42,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          240,
+          207,
+          440
+        ],
+        [
+          360,
+          249,
+          525
+        ],
+        [
+          480,
+          165,
+          355
+        ],
+        [
+          960,
+          207,
+          355
+        ],
+        [
+          1200,
+          249,
+          355
+        ],
+        [
+          1440,
+          309,
+          440
+        ],
+        [
+          1560,
+          165,
+          440
+        ],
+        [
+          1680,
+          165,
+          525
+        ],
+        [
+          1920,
+          309,
+          610
+        ],
+        [
+          2640,
+          309,
+          525
+        ],
+        [
+          2760,
+          165,
+          270
+        ]
+      ],
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "coins": 318,
+      "ledger": [
+        {
+          "id": "1-1",
+          "earned": 162,
+          "killCoins": 114,
+          "clearCoins": 48,
+          "slot": {
+            "version": 2,
+            "reels": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "kind": "single",
+            "id": null,
+            "match": 1,
+            "claimed": null
+          },
+          "offers": [
+            "speed",
+            "power",
+            "armor"
+          ],
+          "discount": {
+            "kind": "weapon",
+            "amount": 0.2
+          },
+          "purchases": [],
+          "remaining": 162,
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          }
+        },
+        {
+          "id": "1-2",
+          "earned": 156,
+          "killCoins": 108,
+          "clearCoins": 48,
+          "slot": {
+            "version": 2,
+            "reels": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "kind": "single",
+            "id": null,
+            "match": 1,
+            "claimed": null
+          },
+          "offers": [
+            "rapid",
+            "health",
+            "power"
+          ],
+          "discount": {
+            "kind": "skill",
+            "amount": 0.2
+          },
+          "purchases": [],
+          "remaining": 318,
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          }
+        }
+      ],
+      "tier": "ordinary",
+      "jackpots": 0,
+      "buildKey": "[\"pistol\",\"pistol\",1,1,[]]|e19f4092",
+      "idle": {
+        "seed": 50,
+        "mode": "real-no-input",
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 132,
+        "escaped": 0,
+        "seconds": 51.983333333333334,
+        "stuck": null,
+        "overlap": false,
+        "witness": null,
+        "reason": null,
+        "rows": [
+          {
+            "seed": 50,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 132,
+            "escaped": 0,
+            "seconds": 51.983333333333334,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 50,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 132,
+            "escaped": 0,
+            "seconds": 51.983333333333334,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 42,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 51.983333333333334,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 42,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 51.983333333333334,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 12345,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 52.78333333333333,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 12345,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 52.78333333333333,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 289971689,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 53.983333333333334,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 289971689,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 53.983333333333334,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 314159265,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 52.78333333333333,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 314159265,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 133,
+            "escaped": 0,
+            "seconds": 52.78333333333333,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 987654321,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 130,
+            "escaped": 0,
+            "seconds": 53.416666666666664,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 987654321,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 130,
+            "escaped": 0,
+            "seconds": 53.416666666666664,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          }
+        ]
+      },
+      "answer": {
+        "passed": true,
+        "flags": [],
+        "settlement": {
+          "mode": "stage",
+          "node": {
+            "id": "2-1",
+            "depth": 2,
+            "lane": 1,
+            "tier": 1,
+            "chapter": 1,
+            "region": "폐허 도시",
+            "pattern": "빠른 습격",
+            "checkpoint": false,
+            "types": [
+              "walker",
+              "runner",
+              "animal",
+              "tank"
+            ],
+            "duration": 38,
+            "coins": 53,
+            "reward": "coin",
+            "discount": 0
+          },
+          "earned": 138,
+          "kills": 136,
+          "time": 47.79999999999857,
+          "settled": false,
+          "result": "won",
+          "bossKilled": false,
+          "escaped": 0,
+          "spawnIndex": 136,
+          "enemiesRemaining": 0,
+          "tick": 2868
+        },
+        "payoff": {
+          "firstKillTick": 98,
+          "groups": 0,
+          "largest": 1
+        },
+        "experience": {
+          "ticks": 2868,
+          "bursts": 58,
+          "peakRollingKills": 6,
+          "relief": 4,
+          "dry": 0,
+          "emptyTicks": 28,
+          "nearBulletTicks": 39,
+          "warnings": 18,
+          "launches": 21,
+          "pressureTicks": 783
+        },
+        "stuck": null,
+        "witness": null,
+        "damageEvidence": {
+          "sources": [
+            {
+              "category": "large",
+              "source": "enemy-61-1047-16",
+              "kind": "tank",
+              "large": true,
+              "bornTick": 1047,
+              "amount": 24.569999999999993,
+              "count": 1,
+              "peak": 24.569999999999993,
+              "tick": 1784
+            }
+          ],
+          "unattributed": {
+            "amount": 0,
+            "count": 0
+          }
+        },
+        "remaining": [],
+        "result": "won",
+        "kills": 136,
+        "hp": 175.43,
+        "minHp": 175.43,
+        "seconds": 47.8,
+        "earlyMeanEnemies": 14.201230228471001,
+        "lateMeanEnemies": 0,
+        "peakBullets": 4,
+        "peakEnemies": 22,
+        "launchesBefore": 17,
+        "launchesAfter": 4,
+        "longestQuietSeconds": 0.45,
+        "crowd": {
+          "samples": 163,
+          "overlapSamples": 0,
+          "chainSamples": 13,
+          "peakOverlap": 0,
+          "peakChain": 6,
+          "maxOverlapSeconds": 0,
+          "maxChainSeconds": 2.25,
+          "chainRatio": 0.07975460122699386,
+          "advisories": [
+            "TEMPORARY_PURSUIT_CHAIN"
+          ],
+          "failures": [
+            {
+              "tick": 555,
+              "n": 10,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 570,
+              "n": 10,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 585,
+              "n": 11,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 600,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 615,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 630,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 645,
+              "n": 11,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 660,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 675,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 1455,
+              "n": 20,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 1680,
+              "n": 17,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 6
+            },
+            {
+              "tick": 2460,
+              "n": 10,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            }
+          ]
+        },
+        "composition": {
+          "largeSamples": 122,
+          "mixedFraction": 0.8770491803278688,
+          "coverFraction": 0,
+          "rangedShare": 0.12032710280373832,
+          "dualFraction": 0.6789473684210526,
+          "pressureRange": 10,
+          "pressureRows": [
+            {
+              "tick": 120,
+              "pressure": 0,
+              "directions": 0,
+              "mixed": 0
+            },
+            {
+              "tick": 240,
+              "pressure": 0.15,
+              "directions": 0.125,
+              "mixed": 0
+            },
+            {
+              "tick": 360,
+              "pressure": 0.44999999999999996,
+              "directions": 0.375,
+              "mixed": 0
+            },
+            {
+              "tick": 480,
+              "pressure": 0.44999999999999996,
+              "directions": 0.375,
+              "mixed": 0
+            },
+            {
+              "tick": 600,
+              "pressure": 2.8999999999999995,
+              "directions": 1.5,
+              "mixed": 0.75
+            },
+            {
+              "tick": 720,
+              "pressure": 4.8,
+              "directions": 2.125,
+              "mixed": 0.625
+            },
+            {
+              "tick": 840,
+              "pressure": 6.9,
+              "directions": 3.375,
+              "mixed": 0.875
+            },
+            {
+              "tick": 960,
+              "pressure": 9.649999999999999,
+              "directions": 4,
+              "mixed": 0
+            },
+            {
+              "tick": 1080,
+              "pressure": 9.350000000000001,
+              "directions": 3.625,
+              "mixed": 0.875
+            },
+            {
+              "tick": 1200,
+              "pressure": 9.4,
+              "directions": 3.375,
+              "mixed": 1
+            },
+            {
+              "tick": 1320,
+              "pressure": 8.475,
+              "directions": 1.875,
+              "mixed": 1
+            },
+            {
+              "tick": 1440,
+              "pressure": 7.975,
+              "directions": 2.5,
+              "mixed": 1
+            },
+            {
+              "tick": 1560,
+              "pressure": 10,
+              "directions": 2.5,
+              "mixed": 1
+            },
+            {
+              "tick": 1680,
+              "pressure": 10,
+              "directions": 3,
+              "mixed": 1
+            },
+            {
+              "tick": 1800,
+              "pressure": 9.55,
+              "directions": 3.25,
+              "mixed": 1
+            },
+            {
+              "tick": 1920,
+              "pressure": 10,
+              "directions": 3.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2040,
+              "pressure": 7.274999999999999,
+              "directions": 2.625,
+              "mixed": 1
+            },
+            {
+              "tick": 2160,
+              "pressure": 4.95,
+              "directions": 1.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2280,
+              "pressure": 3.4999999999999996,
+              "directions": 1.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2400,
+              "pressure": 2.55,
+              "directions": 0.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2520,
+              "pressure": 1.6,
+              "directions": 0.5,
+              "mixed": 1
+            },
+            {
+              "tick": 2640,
+              "pressure": 1.15,
+              "directions": 0.125,
+              "mixed": 1
+            },
+            {
+              "tick": 2760,
+              "pressure": 1,
+              "directions": 0,
+              "mixed": 0
+            },
+            {
+              "tick": 2868,
+              "pressure": 1.457142857142857,
+              "directions": 0,
+              "mixed": 0
+            }
+          ]
+        }
+      },
+      "movementException": false,
+      "routeSource": "authored",
+      "passed": true
+    },
+    {
+      "mode": "shortest",
+      "policy": "weapon",
+      "shopSeed": 42,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          240,
+          207,
+          440
+        ],
+        [
+          360,
+          249,
+          525
+        ],
+        [
+          480,
+          165,
+          355
+        ],
+        [
+          960,
+          207,
+          355
+        ],
+        [
+          1200,
+          249,
+          355
+        ],
+        [
+          1440,
+          309,
+          440
+        ],
+        [
+          1560,
+          165,
+          440
+        ],
+        [
+          1680,
+          165,
+          525
+        ],
+        [
+          1920,
+          309,
+          610
+        ],
+        [
+          2640,
+          309,
+          525
+        ],
+        [
+          2760,
+          165,
+          270
+        ]
+      ],
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 4,
+        "rightLevel": 3,
+        "skills": {}
+      },
+      "coins": 4,
+      "ledger": [
+        {
+          "id": "1-1",
+          "earned": 162,
+          "killCoins": 114,
+          "clearCoins": 48,
+          "slot": {
+            "version": 2,
+            "reels": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "kind": "single",
+            "id": null,
+            "match": 1,
+            "claimed": null
+          },
+          "offers": [
+            "speed",
+            "power",
+            "armor"
+          ],
+          "discount": {
+            "kind": "weapon",
+            "amount": 0.2
+          },
+          "purchases": [
+            {
+              "kind": "weapon",
+              "id": "pistol",
+              "side": 0,
+              "level": 2,
+              "price": 44
+            },
+            {
+              "kind": "weapon",
+              "id": "pistol",
+              "side": 1,
+              "level": 2,
+              "price": 44
+            },
+            {
+              "kind": "weapon",
+              "id": "pistol",
+              "side": 0,
+              "level": 3,
+              "price": 59
+            }
+          ],
+          "remaining": 15,
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 3,
+            "rightLevel": 2,
+            "skills": {}
+          }
+        },
+        {
+          "id": "1-2",
+          "earned": 156,
+          "killCoins": 108,
+          "clearCoins": 48,
+          "slot": {
+            "version": 2,
+            "reels": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "kind": "single",
+            "id": null,
+            "match": 1,
+            "claimed": null
+          },
+          "offers": [
+            "rapid",
+            "health",
+            "power"
+          ],
+          "discount": {
+            "kind": "skill",
+            "amount": 0.2
+          },
+          "purchases": [
+            {
+              "kind": "weapon",
+              "id": "pistol",
+              "side": 1,
+              "level": 3,
+              "price": 74
+            },
+            {
+              "kind": "weapon",
+              "id": "pistol",
+              "side": 0,
+              "level": 4,
+              "price": 93
+            }
+          ],
+          "remaining": 4,
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 4,
+            "rightLevel": 3,
+            "skills": {}
+          }
+        }
+      ],
+      "tier": "ordinary",
+      "jackpots": 0,
+      "buildKey": "[\"pistol\",\"pistol\",4,3,[]]|e19f4092",
+      "idle": {
+        "seed": 987654321,
+        "mode": "fixed-origin",
+        "passed": false,
+        "result": "won",
+        "hp": 200,
+        "kills": 136,
+        "escaped": 0,
+        "seconds": 44.35,
+        "stuck": null,
+        "overlap": false,
+        "witness": null,
+        "reason": "IDLE_CLEAR",
+        "rows": [
+          {
+            "seed": 50,
+            "mode": "real-no-input",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 50,
+            "mode": "fixed-origin",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 42,
+            "mode": "real-no-input",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 42,
+            "mode": "fixed-origin",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 12345,
+            "mode": "real-no-input",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 12345,
+            "mode": "fixed-origin",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 289971689,
+            "mode": "real-no-input",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 289971689,
+            "mode": "fixed-origin",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 314159265,
+            "mode": "real-no-input",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 314159265,
+            "mode": "fixed-origin",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 987654321,
+            "mode": "real-no-input",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          },
+          {
+            "seed": 987654321,
+            "mode": "fixed-origin",
+            "passed": false,
+            "result": "won",
+            "hp": 200,
+            "kills": 136,
+            "escaped": 0,
+            "seconds": 44.35,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": "IDLE_CLEAR"
+          }
+        ]
+      },
+      "answer": {
+        "passed": true,
+        "flags": [],
+        "settlement": {
+          "mode": "stage",
+          "node": {
+            "id": "2-1",
+            "depth": 2,
+            "lane": 1,
+            "tier": 1,
+            "chapter": 1,
+            "region": "폐허 도시",
+            "pattern": "빠른 습격",
+            "checkpoint": false,
+            "types": [
+              "walker",
+              "runner",
+              "animal",
+              "tank"
+            ],
+            "duration": 38,
+            "coins": 53,
+            "reward": "coin",
+            "discount": 0
+          },
+          "earned": 138,
+          "kills": 136,
+          "time": 47.266666666665266,
+          "settled": false,
+          "result": "won",
+          "bossKilled": false,
+          "escaped": 0,
+          "spawnIndex": 136,
+          "enemiesRemaining": 0,
+          "tick": 2836
+        },
+        "payoff": {
+          "firstKillTick": 82,
+          "groups": 1,
+          "largest": 2
+        },
+        "experience": {
+          "ticks": 2836,
+          "bursts": 69,
+          "peakRollingKills": 6,
+          "relief": 0,
+          "dry": 1,
+          "emptyTicks": 28,
+          "nearBulletTicks": 39,
+          "warnings": 16,
+          "launches": 19,
+          "pressureTicks": 0
+        },
+        "stuck": null,
+        "witness": null,
+        "damageEvidence": {
+          "sources": [
+            {
+              "category": "large",
+              "source": "enemy-61-1047-11",
+              "kind": "tank",
+              "large": true,
+              "bornTick": 1047,
+              "amount": 24.569999999999993,
+              "count": 1,
+              "peak": 24.569999999999993,
+              "tick": 1784
+            }
+          ],
+          "unattributed": {
+            "amount": 0,
+            "count": 0
+          }
+        },
+        "remaining": [],
+        "result": "won",
+        "kills": 136,
+        "hp": 175.43,
+        "minHp": 175.43,
+        "seconds": 47.266666666666666,
+        "earlyMeanEnemies": 9.369507908611599,
+        "lateMeanEnemies": 0,
+        "peakBullets": 4,
+        "peakEnemies": 15,
+        "launchesBefore": 15,
+        "launchesAfter": 4,
+        "longestQuietSeconds": 0.45,
+        "crowd": {
+          "samples": 145,
+          "overlapSamples": 0,
+          "chainSamples": 5,
+          "peakOverlap": 0,
+          "peakChain": 5,
+          "maxOverlapSeconds": 0,
+          "maxChainSeconds": 1.25,
+          "chainRatio": 0.034482758620689655,
+          "advisories": [],
+          "failures": [
+            {
+              "tick": 555,
+              "n": 9,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 570,
+              "n": 8,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 585,
+              "n": 9,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 600,
+              "n": 10,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 615,
+              "n": 9,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            }
+          ]
+        },
+        "composition": {
+          "largeSamples": 120,
+          "mixedFraction": 0.825,
+          "coverFraction": 0,
+          "rangedShare": 0.3382899628252788,
+          "dualFraction": 0.5531914893617021,
+          "pressureRange": 6.249999999999999,
+          "pressureRows": [
+            {
+              "tick": 120,
+              "pressure": 0,
+              "directions": 0,
+              "mixed": 0
+            },
+            {
+              "tick": 240,
+              "pressure": 0.15,
+              "directions": 0.125,
+              "mixed": 0
+            },
+            {
+              "tick": 360,
+              "pressure": 0.44999999999999996,
+              "directions": 0.375,
+              "mixed": 0
+            },
+            {
+              "tick": 480,
+              "pressure": 0.44999999999999996,
+              "directions": 0.375,
+              "mixed": 0
+            },
+            {
+              "tick": 600,
+              "pressure": 1.95,
+              "directions": 1.375,
+              "mixed": 0
+            },
+            {
+              "tick": 720,
+              "pressure": 0.6,
+              "directions": 0.375,
+              "mixed": 0
+            },
+            {
+              "tick": 840,
+              "pressure": 1.2999999999999998,
+              "directions": 0.875,
+              "mixed": 0.125
+            },
+            {
+              "tick": 960,
+              "pressure": 2.8499999999999996,
+              "directions": 2.125,
+              "mixed": 0
+            },
+            {
+              "tick": 1080,
+              "pressure": 2.425,
+              "directions": 1.125,
+              "mixed": 0.875
+            },
+            {
+              "tick": 1200,
+              "pressure": 2.35,
+              "directions": 0.375,
+              "mixed": 1
+            },
+            {
+              "tick": 1320,
+              "pressure": 3.3000000000000007,
+              "directions": 0,
+              "mixed": 1
+            },
+            {
+              "tick": 1440,
+              "pressure": 4.2,
+              "directions": 1.125,
+              "mixed": 1
+            },
+            {
+              "tick": 1560,
+              "pressure": 6.249999999999999,
+              "directions": 1.5,
+              "mixed": 1
+            },
+            {
+              "tick": 1680,
+              "pressure": 3.9499999999999993,
+              "directions": 1.625,
+              "mixed": 1
+            },
+            {
+              "tick": 1800,
+              "pressure": 3.8,
+              "directions": 1.875,
+              "mixed": 1
+            },
+            {
+              "tick": 1920,
+              "pressure": 4.6,
+              "directions": 2.25,
+              "mixed": 1
+            },
+            {
+              "tick": 2040,
+              "pressure": 2.25,
+              "directions": 0.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2160,
+              "pressure": 2.2499999999999996,
+              "directions": 0.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2280,
+              "pressure": 2.15,
+              "directions": 0.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2400,
+              "pressure": 1.5,
+              "directions": 0.25,
+              "mixed": 1
+            },
+            {
+              "tick": 2520,
+              "pressure": 1,
+              "directions": 0,
+              "mixed": 1
+            },
+            {
+              "tick": 2640,
+              "pressure": 1,
+              "directions": 0,
+              "mixed": 0
+            },
+            {
+              "tick": 2760,
+              "pressure": 1,
+              "directions": 0,
+              "mixed": 0
+            },
+            {
+              "tick": 2836,
+              "pressure": 1.64,
+              "directions": 0,
+              "mixed": 0
+            }
+          ]
+        }
+      },
+      "movementException": true,
+      "routeSource": "authored",
+      "passed": true
+    },
+    {
+      "mode": "shortest",
+      "policy": "skill",
+      "shopSeed": 42,
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          240,
+          207,
+          440
+        ],
+        [
+          360,
+          249,
+          525
+        ],
+        [
+          480,
+          165,
+          355
+        ],
+        [
+          960,
+          207,
+          355
+        ],
+        [
+          1200,
+          249,
+          355
+        ],
+        [
+          1440,
+          309,
+          440
+        ],
+        [
+          1560,
+          165,
+          440
+        ],
+        [
+          1680,
+          165,
+          525
+        ],
+        [
+          1920,
+          309,
+          610
+        ],
+        [
+          2640,
+          309,
+          525
+        ],
+        [
+          2760,
+          165,
+          270
+        ]
+      ],
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 2
+        }
+      },
+      "coins": 241,
+      "ledger": [
+        {
+          "id": "1-1",
+          "earned": 162,
+          "killCoins": 114,
+          "clearCoins": 48,
+          "slot": {
+            "version": 2,
+            "reels": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "kind": "single",
+            "id": null,
+            "match": 1,
+            "claimed": {
+              "id": "power",
+              "price": 30,
+              "after": 1
+            }
+          },
+          "offers": [
+            "speed",
+            "power",
+            "armor"
+          ],
+          "discount": {
+            "kind": "weapon",
+            "amount": 0.2
+          },
+          "purchases": [
+            {
+              "kind": "skill",
+              "id": "power",
+              "level": 1,
+              "price": 30
+            }
+          ],
+          "remaining": 132,
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {
+              "power": 1
+            }
+          }
+        },
+        {
+          "id": "1-2",
+          "earned": 156,
+          "killCoins": 108,
+          "clearCoins": 48,
+          "slot": {
+            "version": 2,
+            "reels": [
+              "rapid",
+              "health",
+              "power"
+            ],
+            "kind": "single",
+            "id": null,
+            "match": 1,
+            "claimed": {
+              "id": "power",
+              "price": 47,
+              "after": 2
+            }
+          },
+          "offers": [
+            "rapid",
+            "health",
+            "power"
+          ],
+          "discount": {
+            "kind": "skill",
+            "amount": 0.2
+          },
+          "purchases": [
+            {
+              "kind": "skill",
+              "id": "power",
+              "level": 2,
+              "price": 47
+            }
+          ],
+          "remaining": 241,
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {
+              "power": 2
+            }
+          }
+        }
+      ],
+      "tier": "ordinary",
+      "jackpots": 0,
+      "buildKey": "[\"pistol\",\"pistol\",1,1,[[\"power\",2]]]|e19f4092",
+      "idle": {
+        "seed": 50,
+        "mode": "real-no-input",
+        "passed": true,
+        "result": "lost",
+        "hp": 0,
+        "kills": 131,
+        "escaped": 0,
+        "seconds": 50.266666666666666,
+        "stuck": null,
+        "overlap": false,
+        "witness": null,
+        "reason": null,
+        "rows": [
+          {
+            "seed": 50,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 50,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 42,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 42,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 12345,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 12345,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 289971689,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 289971689,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 314159265,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 314159265,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 987654321,
+            "mode": "real-no-input",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          },
+          {
+            "seed": 987654321,
+            "mode": "fixed-origin",
+            "passed": true,
+            "result": "lost",
+            "hp": 0,
+            "kills": 131,
+            "escaped": 0,
+            "seconds": 50.266666666666666,
+            "stuck": null,
+            "overlap": false,
+            "witness": null,
+            "reason": null
+          }
+        ]
+      },
+      "answer": {
+        "passed": true,
+        "flags": [],
+        "settlement": {
+          "mode": "stage",
+          "node": {
+            "id": "2-1",
+            "depth": 2,
+            "lane": 1,
+            "tier": 1,
+            "chapter": 1,
+            "region": "폐허 도시",
+            "pattern": "빠른 습격",
+            "checkpoint": false,
+            "types": [
+              "walker",
+              "runner",
+              "animal",
+              "tank"
+            ],
+            "duration": 38,
+            "coins": 53,
+            "reward": "coin",
+            "discount": 0
+          },
+          "earned": 138,
+          "kills": 136,
+          "time": 47.266666666665266,
+          "settled": false,
+          "result": "won",
+          "bossKilled": false,
+          "escaped": 0,
+          "spawnIndex": 136,
+          "enemiesRemaining": 0,
+          "tick": 2836
+        },
+        "payoff": {
+          "firstKillTick": 98,
+          "groups": 1,
+          "largest": 2
+        },
+        "experience": {
+          "ticks": 2836,
+          "bursts": 46,
+          "peakRollingKills": 6,
+          "relief": 3,
+          "dry": 0,
+          "emptyTicks": 28,
+          "nearBulletTicks": 39,
+          "warnings": 17,
+          "launches": 20,
+          "pressureTicks": 483
+        },
+        "stuck": null,
+        "witness": null,
+        "damageEvidence": {
+          "sources": [
+            {
+              "category": "large",
+              "source": "enemy-61-1047-15",
+              "kind": "tank",
+              "large": true,
+              "bornTick": 1047,
+              "amount": 24.569999999999993,
+              "count": 1,
+              "peak": 24.569999999999993,
+              "tick": 1784
+            }
+          ],
+          "unattributed": {
+            "amount": 0,
+            "count": 0
+          }
+        },
+        "remaining": [],
+        "result": "won",
+        "kills": 136,
+        "hp": 175.43,
+        "minHp": 175.43,
+        "seconds": 47.266666666666666,
+        "earlyMeanEnemies": 12.833479789103691,
+        "lateMeanEnemies": 0,
+        "peakBullets": 4,
+        "peakEnemies": 20,
+        "launchesBefore": 16,
+        "launchesAfter": 4,
+        "longestQuietSeconds": 0.45,
+        "crowd": {
+          "samples": 163,
+          "overlapSamples": 0,
+          "chainSamples": 9,
+          "peakOverlap": 0,
+          "peakChain": 5,
+          "maxOverlapSeconds": 0,
+          "maxChainSeconds": 2.25,
+          "chainRatio": 0.05521472392638037,
+          "advisories": [
+            "TEMPORARY_PURSUIT_CHAIN"
+          ],
+          "failures": [
+            {
+              "tick": 555,
+              "n": 10,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 570,
+              "n": 10,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 585,
+              "n": 11,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 600,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 615,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 630,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 645,
+              "n": 11,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 660,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            },
+            {
+              "tick": 675,
+              "n": 12,
+              "overlap": 0,
+              "overlapRatio": 0,
+              "chain": 5
+            }
+          ]
+        },
+        "composition": {
+          "largeSamples": 120,
+          "mixedFraction": 0.8916666666666667,
+          "coverFraction": 0,
+          "rangedShare": 0.14678899082568808,
+          "dualFraction": 0.6542553191489362,
+          "pressureRange": 10,
+          "pressureRows": [
+            {
+              "tick": 120,
+              "pressure": 0,
+              "directions": 0,
+              "mixed": 0
+            },
+            {
+              "tick": 240,
+              "pressure": 0.15,
+              "directions": 0.125,
+              "mixed": 0
+            },
+            {
+              "tick": 360,
+              "pressure": 0.44999999999999996,
+              "directions": 0.375,
+              "mixed": 0
+            },
+            {
+              "tick": 480,
+              "pressure": 0.44999999999999996,
+              "directions": 0.375,
+              "mixed": 0
+            },
+            {
+              "tick": 600,
+              "pressure": 2.8999999999999995,
+              "directions": 1.5,
+              "mixed": 0.75
+            },
+            {
+              "tick": 720,
+              "pressure": 4.8,
+              "directions": 2.125,
+              "mixed": 0.625
+            },
+            {
+              "tick": 840,
+              "pressure": 6.249999999999999,
+              "directions": 3.375,
+              "mixed": 0.125
+            },
+            {
+              "tick": 960,
+              "pressure": 8.95,
+              "directions": 4,
+              "mixed": 0
+            },
+            {
+              "tick": 1080,
+              "pressure": 7.824999999999999,
+              "directions": 3.5,
+              "mixed": 0.875
+            },
+            {
+              "tick": 1200,
+              "pressure": 7.3,
+              "directions": 3,
+              "mixed": 1
+            },
+            {
+              "tick": 1320,
+              "pressure": 6.15,
+              "directions": 1.625,
+              "mixed": 1
+            },
+            {
+              "tick": 1440,
+              "pressure": 6.324999999999999,
+              "directions": 2.25,
+              "mixed": 1
+            },
+            {
+              "tick": 1560,
+              "pressure": 10,
+              "directions": 2.5,
+              "mixed": 1
+            },
+            {
+              "tick": 1680,
+              "pressure": 9.55,
+              "directions": 2.875,
+              "mixed": 1
+            },
+            {
+              "tick": 1800,
+              "pressure": 8.55,
+              "directions": 3,
+              "mixed": 1
+            },
+            {
+              "tick": 1920,
+              "pressure": 8.875,
+              "directions": 3.75,
+              "mixed": 1
+            },
+            {
+              "tick": 2040,
+              "pressure": 3.4499999999999997,
+              "directions": 1.5,
+              "mixed": 1
+            },
+            {
+              "tick": 2160,
+              "pressure": 2.3999999999999995,
+              "directions": 1,
+              "mixed": 1
+            },
+            {
+              "tick": 2280,
+              "pressure": 2.15,
+              "directions": 0.875,
+              "mixed": 1
+            },
+            {
+              "tick": 2400,
+              "pressure": 1.5,
+              "directions": 0.25,
+              "mixed": 1
+            },
+            {
+              "tick": 2520,
+              "pressure": 1,
+              "directions": 0,
+              "mixed": 1
+            },
+            {
+              "tick": 2640,
+              "pressure": 1.15,
+              "directions": 0.125,
+              "mixed": 1
+            },
+            {
+              "tick": 2760,
+              "pressure": 1,
+              "directions": 0,
+              "mixed": 0
+            },
+            {
+              "tick": 2836,
+              "pressure": 1.64,
+              "directions": 0,
+              "mixed": 0
+            }
+          ]
+        }
+      },
+      "movementException": false,
+      "routeSource": "authored",
+      "passed": true
+    }
+  ],
+  "independentKnownShotgun": {
+    "revision": "aa3b911696bc879816165d1d19536d4507c3305976297b6119cbeaed6fb898ce",
+    "scope": "independent known route replay current state",
+    "build": {
+      "left": "shotgun",
+      "right": "shotgun",
+      "leftLevel": 2,
+      "rightLevel": 1,
+      "skills": {}
+    },
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        105,
+        207,
+        525
+      ],
+      [
+        315,
+        249,
+        525
+      ],
+      [
+        525,
+        309,
+        610
+      ],
+      [
+        630,
+        165,
+        525
+      ],
+      [
+        840,
+        105,
+        525
+      ],
+      [
+        945,
+        105,
+        355
+      ],
+      [
+        1050,
+        165,
+        270
+      ],
+      [
+        1155,
+        105,
+        185
+      ],
+      [
+        1365,
+        48,
+        100
+      ],
+      [
+        1470,
+        249,
+        100
+      ],
+      [
+        1575,
+        105,
+        100
+      ],
+      [
+        1680,
+        105,
+        270
+      ],
+      [
+        1785,
+        48,
+        355
+      ],
+      [
+        1995,
+        207,
+        440
+      ],
+      [
+        2100,
+        309,
+        440
+      ],
+      [
+        2205,
+        366,
+        525
+      ],
+      [
+        2310,
+        207,
+        525
+      ],
+      [
+        2415,
+        165,
+        610
+      ],
+      [
+        2520,
+        309,
+        610
+      ],
+      [
+        2625,
+        207,
+        440
+      ],
+      [
+        2730,
+        165,
+        355
+      ],
+      [
+        2835,
+        165,
+        270
+      ],
+      [
+        2940,
+        105,
+        185
+      ],
+      [
+        3150,
+        249,
+        185
+      ],
+      [
+        3255,
+        309,
+        185
+      ],
+      [
+        3360,
+        366,
+        185
+      ],
+      [
+        3465,
+        165,
+        270
+      ],
+      [
+        3675,
+        249,
+        185
+      ],
+      [
+        3780,
+        309,
+        185
+      ]
+    ],
+    "r": {
+      "passed": true,
+      "flags": [],
+      "settlement": {
+        "mode": "stage",
+        "node": {
+          "id": "2-1",
+          "depth": 2,
+          "lane": 1,
+          "tier": 1,
+          "chapter": 1,
+          "region": "폐허 도시",
+          "pattern": "빠른 습격",
+          "checkpoint": false,
+          "types": [
+            "walker",
+            "runner",
+            "animal",
+            "tank"
+          ],
+          "duration": 38,
+          "coins": 53,
+          "reward": "coin",
+          "discount": 0
+        },
+        "earned": 138,
+        "kills": 136,
+        "time": 63.29999999999769,
+        "settled": false,
+        "result": "won",
+        "bossKilled": false,
+        "escaped": 0,
+        "spawnIndex": 136,
+        "enemiesRemaining": 0,
+        "tick": 3798
+      },
+      "payoff": {
+        "firstKillTick": 158,
+        "groups": 7,
+        "largest": 5
+      },
+      "experience": {
+        "ticks": 3798,
+        "bursts": 31,
+        "peakRollingKills": 8,
+        "relief": 3,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 112,
+        "warnings": 21,
+        "launches": 29,
+        "pressureTicks": 2790
+      },
+      "stuck": null,
+      "witness": null,
+      "damageEvidence": {
+        "sources": [
+          {
+            "category": "large",
+            "source": "enemy-61-1047-35",
+            "kind": "tank",
+            "large": true,
+            "bornTick": 1047,
+            "amount": 24.570000000000007,
+            "count": 1,
+            "peak": 24.570000000000007,
+            "tick": 3170
+          }
+        ],
+        "unattributed": {
+          "amount": 110.37999999999997,
+          "count": 53
+        }
+      },
+      "remaining": [],
+      "result": "won",
+      "kills": 136,
+      "hp": 65.05000000000003,
+      "minHp": 65.05000000000003,
+      "seconds": 63.3,
+      "earlyMeanEnemies": 32.680579964850615,
+      "lateMeanEnemies": 0,
+      "peakBullets": 4,
+      "peakEnemies": 61,
+      "launchesBefore": 17,
+      "launchesAfter": 12,
+      "longestQuietSeconds": 0.45,
+      "crowd": {
+        "samples": 235,
+        "overlapSamples": 0,
+        "chainSamples": 7,
+        "peakOverlap": 0.08695652173913043,
+        "peakChain": 5,
+        "maxOverlapSeconds": 0,
+        "maxChainSeconds": 1,
+        "chainRatio": 0.029787234042553193,
+        "advisories": [],
+        "failures": [
+          {
+            "tick": 555,
+            "n": 18,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 570,
+            "n": 18,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 585,
+            "n": 19,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 600,
+            "n": 19,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 750,
+            "n": 23,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 765,
+            "n": 25,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 780,
+            "n": 24,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          }
+        ]
+      },
+      "composition": {
+        "largeSamples": 184,
+        "mixedFraction": 0.9565217391304348,
+        "coverFraction": 0,
+        "rangedShare": 0.03694759719874426,
+        "dualFraction": 0.7936507936507936,
+        "pressureRange": 9.4,
+        "pressureRows": [
+          {
+            "tick": 120,
+            "pressure": 0.6,
+            "directions": 0.25,
+            "mixed": 0
+          },
+          {
+            "tick": 240,
+            "pressure": 3.5999999999999996,
+            "directions": 1.875,
+            "mixed": 0
+          },
+          {
+            "tick": 360,
+            "pressure": 2.55,
+            "directions": 1.5,
+            "mixed": 0
+          },
+          {
+            "tick": 480,
+            "pressure": 5.55,
+            "directions": 3.25,
+            "mixed": 0
+          },
+          {
+            "tick": 600,
+            "pressure": 7.449999999999999,
+            "directions": 2.75,
+            "mixed": 0.875
+          },
+          {
+            "tick": 720,
+            "pressure": 9.5,
+            "directions": 3.25,
+            "mixed": 0.625
+          },
+          {
+            "tick": 840,
+            "pressure": 10,
+            "directions": 3,
+            "mixed": 0.875
+          },
+          {
+            "tick": 960,
+            "pressure": 10,
+            "directions": 3.125,
+            "mixed": 0
+          },
+          {
+            "tick": 1080,
+            "pressure": 10,
+            "directions": 3.875,
+            "mixed": 1
+          },
+          {
+            "tick": 1200,
+            "pressure": 10,
+            "directions": 3.25,
+            "mixed": 1
+          },
+          {
+            "tick": 1320,
+            "pressure": 10,
+            "directions": 3.875,
+            "mixed": 1
+          },
+          {
+            "tick": 1440,
+            "pressure": 10,
+            "directions": 3,
+            "mixed": 1
+          },
+          {
+            "tick": 1560,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 1680,
+            "pressure": 10,
+            "directions": 3.625,
+            "mixed": 1
+          },
+          {
+            "tick": 1800,
+            "pressure": 10,
+            "directions": 3.875,
+            "mixed": 1
+          },
+          {
+            "tick": 1920,
+            "pressure": 10,
+            "directions": 2.5,
+            "mixed": 1
+          },
+          {
+            "tick": 2040,
+            "pressure": 10,
+            "directions": 4,
+            "mixed": 1
+          },
+          {
+            "tick": 2160,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2280,
+            "pressure": 10,
+            "directions": 2.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2400,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2520,
+            "pressure": 10,
+            "directions": 3.25,
+            "mixed": 1
+          },
+          {
+            "tick": 2640,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2760,
+            "pressure": 10,
+            "directions": 3.5,
+            "mixed": 1
+          },
+          {
+            "tick": 2880,
+            "pressure": 10,
+            "directions": 2.625,
+            "mixed": 1
+          },
+          {
+            "tick": 3000,
+            "pressure": 8.674999999999999,
+            "directions": 1.625,
+            "mixed": 1
+          },
+          {
+            "tick": 3120,
+            "pressure": 10,
+            "directions": 1.625,
+            "mixed": 1
+          },
+          {
+            "tick": 3240,
+            "pressure": 10,
+            "directions": 2,
+            "mixed": 1
+          },
+          {
+            "tick": 3360,
+            "pressure": 10,
+            "directions": 2,
+            "mixed": 1
+          },
+          {
+            "tick": 3480,
+            "pressure": 10,
+            "directions": 1.25,
+            "mixed": 1
+          },
+          {
+            "tick": 3600,
+            "pressure": 9.075,
+            "directions": 2.375,
+            "mixed": 1
+          },
+          {
+            "tick": 3720,
+            "pressure": 3.8500000000000005,
+            "directions": 1,
+            "mixed": 0.625
+          },
+          {
+            "tick": 3798,
+            "pressure": 1.64,
+            "directions": 0,
+            "mixed": 0
+          }
+        ]
+      }
+    }
+  },
+  "measurements": [
+    {
+      "source": "panel",
+      "event": "idle",
+      "policy": "save",
+      "shopSeed": 42,
+      "passed": true,
+      "reason": null,
+      "ms": 6311
+    },
+    {
+      "source": "authored",
+      "event": "row",
+      "policy": "save",
+      "shopSeed": 42,
+      "passed": true,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": "lost",
+      "answer": {
+        "passed": true,
+        "hp": 175.43,
+        "kills": 136,
+        "flags": []
+      },
+      "ms": 6760
+    },
+    {
+      "source": "panel",
+      "event": "idle",
+      "policy": "weapon",
+      "shopSeed": 42,
+      "passed": false,
+      "reason": "IDLE_CLEAR",
+      "ms": 2257
+    },
+    {
+      "source": "authored",
+      "event": "row",
+      "policy": "weapon",
+      "shopSeed": 42,
+      "passed": true,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 4,
+        "rightLevel": 3,
+        "skills": {}
+      },
+      "idle": "won",
+      "answer": {
+        "passed": true,
+        "hp": 175.43,
+        "kills": 136,
+        "flags": []
+      },
+      "ms": 2642
+    },
+    {
+      "source": "panel",
+      "event": "idle",
+      "policy": "shotgun",
+      "shopSeed": 42,
+      "passed": true,
+      "reason": null,
+      "ms": 17543
+    },
+    {
+      "source": "shotgun",
+      "event": "idle",
+      "n": 2,
+      "policy": "shotgun",
+      "passed": true,
+      "reason": null,
+      "ms": 23505
+    },
+    {
+      "source": "rifle",
+      "event": "idle",
+      "n": 3,
+      "policy": "rifle",
+      "passed": true,
+      "reason": null,
+      "ms": 20999
+    },
+    {
+      "source": "skills",
+      "event": "idle",
+      "n": 5,
+      "policy": "skill",
+      "passed": true,
+      "reason": null,
+      "ms": 5749
+    },
+    {
+      "source": "authored",
+      "event": "row",
+      "n": 5,
+      "policy": "skill",
+      "passed": true,
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 2
+        }
+      },
+      "idle": "lost",
+      "answer": {
+        "passed": true,
+        "hp": 175.43,
+        "kills": 136,
+        "flags": []
+      },
+      "ms": 6365
+    },
+    {
+      "source": "skills",
+      "event": "idle",
+      "n": 7,
+      "policy": "mixed",
+      "passed": true,
+      "reason": null,
+      "ms": 9050
+    },
+    {
+      "source": "known-shotgun",
+      "scope": "independent known route replay, current actual acquired state, not automatic search",
+      "passed": true,
+      "flags": [],
+      "hp": 65.05000000000003,
+      "kills": 136,
+      "ms": 7822
+    }
+  ],
+  "complete": false
+}

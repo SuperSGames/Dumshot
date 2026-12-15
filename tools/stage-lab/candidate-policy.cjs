@@ -1,7 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
 const contactRepair=require("./growth-contact-repair.cjs");
-const revision="candidate-policy-12";
+const revision="candidate-policy-13";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -117,7 +117,7 @@ function learn(stage,lessons=[]){
  if(prior.length)stage.causalLearning=prior.slice(-30);
 }
 function fingerprint(d){
- const {revision,...content}=d;
+ const {revision,growthAnswerHints,...content}=d;
  return createHash("sha256").update(JSON.stringify(content)).digest("hex");
 }
 function plan(stage){
@@ -336,6 +336,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
     }
     const exact=L.candidateGrowth([]).answerFor(draft,compiled.definition,growthScenario.state);
     if(!exact.answer.passed){failures.push(...(exact.answer.flags??["GROWTH_ANSWER_FAIL"]));continue;}
+    if(exact.hint){const hints=Array.isArray(draft.growthAnswerHints)?draft.growthAnswerHints:[];draft={...draft,growthAnswerHints:[exact.hint,...hints.filter(h=>h?.key!==exact.hint.key)].slice(0,8)};}
    }
    let similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}

@@ -36,6 +36,14 @@ function verifyUncached(C,id,d,state=null,options={}){
     return require("./combat-slice.cjs").replay(["route",id,d,state,route,seed,policy?candidates.length:null,proof],
       ()=>simulateRoute(route,policy,seed,proof));
   }
+  // Local authored replays use early rejection; a completed route is exactly
+  // the same telemetry as the full strict simulation. Share its durable
+  // occurrence-indexed record, but any early rejection must still run to
+  // completion for strict reports. Repeated seeds keep distinct occurrences.
+  function authoredTerminal(route,seed=1){
+    const measured=run(route,null,seed,"authored");
+    return ["collision","hp-margin"].includes(measured.result)?run(route,null,seed,"full"):measured;
+  }
   function* simulateRoute(route,policy,seed,proof){
     check(route.length&&route.every((p,i)=>Array.isArray(p)&&p.length===3&&Number.isInteger(p[0])&&(i?p[0]>route[i-1][0]:p[0]===0)&&Number.isFinite(p[1])&&Number.isFinite(p[2])&&p[1]>=12&&p[1]<=402&&p[2]>=12&&p[2]<=668),"invalid route");
     const st=state?JSON.parse(JSON.stringify(state)):C.blank();st.seed=seed;const g=C.verificationStart(st,id,d);let i=0,minHp=g.hp,damage=0,movement=0,playerOverlap=0,enemyOverlap=0,peak=0;const record=route.map(p=>p.slice());
@@ -66,7 +74,7 @@ function verifyUncached(C,id,d,state=null,options={}){
   function add(name,route,policy=null){
     // Always replay the authored solution, its determinism check and jitter.
     const mode=fast&&name!=="idle"?(name==="authored"?"authored":"alternative"):"full";
-    const proof=name==="authored"?run(route,policy,1,mode):alternative([name,route,1,mode],()=>run(route,policy,1,mode));
+    const proof=name==="authored"?(fast?run(route,policy,1,mode):authoredTerminal(route)):alternative([name,route,1,mode],()=>run(route,policy,1,mode));
     candidates.push({name,...proof});
   }
   add("idle",center);
@@ -125,7 +133,7 @@ function verifyUncached(C,id,d,state=null,options={}){
   const wins=candidates.filter(v=>v.won).sort((a,b)=>b.minHp-a.minHp||a.damage-b.damage||a.ticks-b.ticks||a.movement-b.movement);
   function jitter(route,dir){return route.map(([t,x,y],i)=>[i?Math.max(1,t+dir*6):0,Math.max(12,Math.min(402,x+dir*6)),Math.max(12,Math.min(668,y-dir*6))]).map((p,i,a)=>{if(i&&p[0]<=a[i-1][0])p[0]=a[i-1][0]+1;return p;});}
   let solution=null,robustness=[],seedAudit=[];
-  for(const w of wins.filter(w=>w.name==="authored")){const seeds=[1,78,123456],replays=preflight?.replays??seeds.map(seed=>run(w.route,null,seed));seedAudit=replays.map((v,i)=>({seed:seeds[i],won:v.won,hp:v.minHpPercent,kills:v.kills,ticks:v.ticks,enemyOverlap:v.enemyOverlap,playerOverlap:v.playerOverlap}));const deterministic=preflight?.deterministic??(JSON.stringify(run(w.route,null,1))===JSON.stringify(replays[0]));if(!deterministic||!replays.every(v=>v.won&&v.minHpPercent>=25))continue;const variants=preflight?.variants??seeds.flatMap(seed=>[-1,1].map(dir=>({...run(jitter(w.route,dir),null,seed),seed,dir})));if(!solution||variants.filter(v=>v.won&&v.minHpPercent>=25).length>robustness.filter(v=>v.won&&v.minHpPercent>=25).length){solution={name:w.name,...replays.reduce((a,b)=>a.minHpPercent<=b.minHpPercent?a:b)};robustness=variants;}if(variants.every(v=>v.won&&v.minHpPercent>=25))break;}
+  for(const w of wins.filter(w=>w.name==="authored")){const seeds=[1,78,123456],replays=preflight?.replays??seeds.map(seed=>authoredTerminal(w.route,seed));seedAudit=replays.map((v,i)=>({seed:seeds[i],won:v.won,hp:v.minHpPercent,kills:v.kills,ticks:v.ticks,enemyOverlap:v.enemyOverlap,playerOverlap:v.playerOverlap}));const deterministic=preflight?.deterministic??(JSON.stringify(authoredTerminal(w.route,1))===JSON.stringify(replays[0]));if(!deterministic||!replays.every(v=>v.won&&v.minHpPercent>=25))continue;const variants=preflight?.variants??seeds.flatMap(seed=>[-1,1].map(dir=>({...authoredTerminal(jitter(w.route,dir),seed),seed,dir})));if(!solution||variants.filter(v=>v.won&&v.minHpPercent>=25).length>robustness.filter(v=>v.won&&v.minHpPercent>=25).length){solution={name:w.name,...replays.reduce((a,b)=>a.minHpPercent<=b.minHpPercent?a:b)};robustness=variants;}if(variants.every(v=>v.won&&v.minHpPercent>=25))break;}
   const warnings=[];if(candidates[0].won)warnings.push("CENTER_IDLE_CLEAR");if(solution&&solution.minHpPercent<25)warnings.push("LOW_HP_MARGIN");if(solution&&robustness.some(v=>!v.won))warnings.push("INPUT_SENSITIVE");if(wins.length<2)warnings.push("FEW_FOUND_ROUTES");if(!solution)warnings.push("PREAUTHORED_ANSWER_FAILED");
   const passed=!!solution&&solution.minHpPercent>=25&&robustness.every(v=>v.won&&v.minHpPercent>=25)&&!candidates[0].won;
   return {id,fingerprint:C.fingerprint(d),passed,qualityPassed:passed&&!warnings.includes("CENTER_IDLE_CLEAR"),baseline:state?{hands:state.hands,skills:state.skills}:"dual Lv1 pistols, no skills",candidateCount:candidates.length,successfulCandidates:wins.length,idleClear:candidates[0].won,warnings,seedAudit,solution,robustness:robustness.map(({route,...v})=>v),alternatives:wins.filter(w=>solution&&JSON.stringify(w.route)!==JSON.stringify(solution.route)).slice(0,3).map(({name,minHp,kills,ticks,route})=>({name,minHp,kills,ticks,route})),candidateSummary:candidates.map(({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks})=>({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks})),failureSummary:candidates.slice(0,3).map(({name,result,playerOverlap,enemyOverlap,kills})=>({name,result,playerOverlap,enemyOverlap,kills}))};

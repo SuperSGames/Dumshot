@@ -1,0 +1,1 @@
+{"scope":"independent actual acquired-build hint replay only","id":"2-1","elapsedMs":6122,"source":"design-hint","kills":136,"hp":65.05000000000003,"flags":[],"stats":{"prepared":0,"predecessorReplays":0,"cachedTargets":0,"settlementReuses":0,"settlementReplays":0,"shortestRejects":0,"hintAttempts":1,"hintWins":1}}
