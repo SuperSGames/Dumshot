@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "cycle": 5,
-  "baseline": "9ca7ee66c54c46550a80177067c7f0de07dc6e47",
+  "cycle": 6,
+  "baseline": "5e97b8efccd546c6dc43be1c6d762cdd4be95810",
   "engine": "5.34",
   "items": [
     {
@@ -100,18 +100,38 @@
     {
       "id": "GEN-008",
       "priority": "P1",
-      "status": "planned",
+      "status": "accepted",
       "problem": "Sparse multi-kill and generic clown source damage attribution can defeat blind timing repairs.",
       "acceptance": "Separate known damage category from actor identity; no arbitrary source repair. Test one packBurst-aware adaptive route on measured sparse multi-kill cases with unchanged minimum equipment, idle, rhythm, and full local/regional gates. Measure complete local passes per wall time across roles.",
-      "notes": "Fresh 1-5 failure IDLE_CLEAR; measured steady-reachable-fan improves selected witness but full gate still IDLE_CLEAR. Preserve failure, investigate cross-seed/build generalization."
+      "notes": "Fresh 1-5 failure IDLE_CLEAR; measured steady-reachable-fan improves selected witness but full gate still IDLE_CLEAR. Preserve failure, investigate cross-seed/build generalization.",
+      "evidence": "reports/team-cycle-006-review.json",
+      "decision": "Pack-aware 1-14 and cluster-dodge 1-13 full current local passes with unchanged combat, explicit bounded recovery lane and production cohort recheck. 1-5 also passed measured combined repair; actor attribution and broad pressure strategy still require separate audit. No default portfolio change."
     },
     {
       "id": "PERF-002",
       "priority": "P1",
       "status": "planned",
       "problem": "Successful local proof still has expensive alternative-route replays; 1-11 full local took 82.656s.",
-      "acceptance": "Profile bounded actual multi-stage cohort; cache or parallelize identical-input replay only with independent full evidence and no omitted required replays. Compare qualified local passes per wall time, no synthetic pass count, preserve growth and region certification."
+      "acceptance": "Profile bounded actual multi-stage cohort; cache or parallelize identical-input replay only with independent full evidence and no omitted required replays. Compare qualified local passes per wall time, no synthetic pass count, preserve growth and region certification.",
+      "evidence": "reports/team-cycle-006-review.json",
+      "notes": "Actual 13 rechecks in 197.717s with four workers; three additional in 58.904s (three workers). CPU sample identifies collision mask as bottleneck; exact shared no-collision route memo promising in synthetic regression, real strict replay gain not yet tested. Retain proof revision and do not promote unverified optimization."
+    },
+    {
+      "id": "INT-004",
+      "priority": "P1",
+      "status": "accepted",
+      "problem": "Earlier actual local passes remained disconnected pilots; stale proof entries needed current engine recheck.",
+      "acceptance": "Stage frozen-plan candidate drafts only with no local pass metadata, recheck production gate and coordinator cohort diversity; current proof and compiled fingerprint independently verified.",
+      "evidence": "reports/team-cycle-006-review.json",
+      "decision": "16/24 actual checkpoint local passes, 0 legacy and 0 growth/strict/region certification. New recovery lane explicitly delegates proof to existing production verifier."
+    },
+    {
+      "id": "PERF-003",
+      "priority": "P1",
+      "status": "planned",
+      "problem": "Proof revision hashes generation-only modules and forces expensive current-local recheck after every generation policy source change.",
+      "acceptance": "Conservative dependency audit; separate local proof/replay/full growth revisions only with complete dependency binding, migration requiring real recheck, independent changed-gate regressions. Never retroactively rebind stale proofs. Until proven, use added generation-only lane and unchanged adopted proof pipeline."
     }
   ],
-  "lastReview": "reports/team-cycle-005-review.json"
+  "lastReview": "reports/team-cycle-006-review.json"
 }
