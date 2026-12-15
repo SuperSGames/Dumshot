@@ -143,6 +143,7 @@ function factory(L){
    const rates=policy.sharedRates(b.stages);
    if(b.trialOutcomes)rates.outcomes=b.trialOutcomes;
    rates.profiles.push(...(b.designPriors??[]));
+   rates.planSettings=b.blueprint?.entries?.find(e=>e.id===s.id)?.settings;
    const propose=v=>policy.propose(L,s,v,others,preflight,rates);
    if(options.candidateOnly){
     const preview=propose(options.repairVariant);

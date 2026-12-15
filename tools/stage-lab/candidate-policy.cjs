@@ -113,6 +113,22 @@ function pinnedFreshScenario(L,d,proof){
  if(trace.passed||trace.reason!==proof.reason||!Number.isFinite(trace.camera?.maxDrift)||trace.camera.maxDrift<24)return null;
  return {scenario,maxDrift:trace.camera.maxDrift};
 }
+// Rebuild a failed recipe against its frozen regional blueprint. The base
+// can have a tactical (custom) answer, so use the original authored placement
+// route when it cannot be regenerated. Refuse a pressure/profile mismatch.
+function targetedPinRecipe(L,base,plan){
+ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ if(!plan||!base.tuning||plan.displayId!==base.displayId||
+  !["duration","difficulty","pattern","terrain","progression"].every(k=>equal(plan[k],base[k])))return null;
+ const d=L.draftCandidate({...plan,progression:base.progression,routeStyle:base.routeStyle==="custom"?plan.routeStyle:base.routeStyle,
+  seed:base.seed,attempt:base.attempt,tuning:base.tuning,turretCount:base.turretCount,packBurst:base.packBurst,pinSafeCover:true});
+ const large=d.waves?.find(w=>w.screenPattern),old=base.waves?.find(w=>w.screenPattern);
+ if(large&&old)for(const k of ["cooldown","damageFactor","bulletSpeed"])if(Number.isFinite(old[k]))large[k]=old[k];
+ require("./design-priors.cjs").transferTiming(d,{tier:base.tier,difficulty:base.difficulty,timing:base.turrets});
+ if(!["id","displayId","tier","difficulty","duration","pattern","terrain","progression","criteria","rewards","tuning","turrets"].every(k=>equal(d[k],base[k])))return null;
+ const composition=q=>q.waves.map(w=>[w.type,w.count,w.screenPattern]);
+ return equal(composition(d),composition(base))?d:null;
+}
 function propose(L,stage,variant,others,preflight,rates={}){
  const {flags,cause,context,witness,evidence,idleFailure,idleScenario,base}=plan(stage);
  const tutorial=L.allowsRepeatedMovement?.({
@@ -128,9 +144,17 @@ function propose(L,stage,variant,others,preflight,rates={}){
   // A repeated no-input failure needs measured attack reach/geometry, not more blind tuning.
   const measuredTrial=targeted&&pass===0&&variant===0&&turn>=1&&idleScenario&&L.previewIdle&&L.measuredRepair;
   const routeTrial=targeted&&pass===0&&L.previewRoute&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
-  const windowTrial=routeTrial&&L.refineWindow&&variant!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route.length>10;
+  const legacyProbe=v=>[0,4,5,1,2,3][(v+turn*3)%6];
+  const legacyWindow=v=>routeTrial&&L.refineWindow&&v!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route?.length>10;
+  // Measured tactical-4 improved three real fragile paths and passed full
+  // local verification on 1-11. Reserve just one slot when other slots
+  // would omit it; keep the remaining window/route search and full gate.
+  const adaptiveTrial=routeTrial&&variant===0&&base.route?.length>1&&
+   /ALL_KILLS_PLAYTEST_FAILED|PLAYTEST_HP_MARGIN|PREAUTHORED_ANSWER_FAILED|INPUT_SENSITIVE/.test(cause)&&
+   ![1,2].some(v=>!legacyWindow(v)&&legacyProbe(v)===4);
+  const windowTrial=!adaptiveTrial&&legacyWindow(variant);
   const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
-  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
+  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:adaptiveTrial?"adaptive-route-4":windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
@@ -206,10 +230,33 @@ function propose(L,stage,variant,others,preflight,rates={}){
     if(!earlyFailure)draft=L.previewRoute(draft,probe)??draft;
    }else if(windowTrial)draft=L.refineWindow(base,variant);
    else if(routeTrial){
-    probe=[0,4,5,1,2,3][(variant+turn*3)%6];
+    probe=adaptiveTrial?4:legacyProbe(variant);
     draft=L.previewRoute(base,probe);
    }
-   else if(targeted)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
+   else if(targeted){
+    // Preserve two original alternatives and replace only the third repair
+    // when the exact idle failure shows a substantial real scroll hold.
+    if(!tutorial&&variant===2&&pass===0&&idleScenario&&rates.planSettings&&L.previewCameraTrace&&L.previewIdle&&L.previewRoute&&
+     !["asphalt","stone"].includes(base.terrain)&&base.obstacles?.some(o=>o.col===2)&&flags.some(f=>/MONSTER_STUCK|MONSTER_OVERLAP/.test(f))){
+     const trial={method:"targeted-pin-redesign",flags,before:-200,accepted:false},past=rates.outcomes?.[trialKey(stage,trial)];
+     if(!past||past.attempts<3||past.wins/past.attempts>=.25){
+      try{
+       const trace=L.previewCameraTrace(base,idleScenario);
+       if(!trace.passed&&flags.includes(trace.reason)&&trace.camera?.maxDrift>=24){
+        const q=targetedPinRecipe(L,base,rates.planSettings);
+        pinTrial={...trial,scenario:idleScenario,maxDrift:trace.camera.maxDrift};
+        if(q&&fingerprint(q)!==prior&&!tried.has(fingerprint(q))&&preflight(q).passed&&
+         Math.max(0,...L.similarities(q,others).map(x=>x.score))<.85&&L.previewIdle(q,idleScenario).passed&&L.previewIdle(q).passed){
+         probe=Number.isInteger(stage.lastChoice?.probe)?Math.max(0,Math.min(5,stage.lastChoice.probe)):0;
+         draft=L.previewRoute(q,probe)??q;
+         pinTrial.accepted=true;earlyTrial=pinTrial;
+        }
+       }
+      }catch(error){if(error.message==="yield combat slice")throw error;}
+     }
+    }
+    if(!draft)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
+   }
    else if(strategy==="seed")draft=structuredClone(base);
    else draft=L.draftCandidate({...stage.settings,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
    if(!draft)continue;
@@ -264,7 +311,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
    if(fit)Object.assign(design,{observed,fit});
    // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
    const quality=!tutorial&&fit&&margin>=40?40+10*fit.score:margin;
-   const selectedStrategy=pinTrial?.accepted?"pin-safe-redesign":strategy;
+   const selectedStrategy=pinTrial?.accepted?pinTrial.method:strategy;
    const selectedKey=pinTrial?.accepted?[revision,cause,context,selectedStrategy].join("/"):key;
    const selectedShared=rates[selectedKey],selectedRate=selectedKey===key?rate:selectedShared?(selectedShared.wins+1)/(selectedShared.attempts+2):.5;
    return {draft,hash,key:selectedKey,strategy:selectedStrategy,variant,probe,revisionTrial,...(pinTrial?{pinTrial}:{}),design,rate:selectedRate,similarity,

@@ -48,3 +48,32 @@ const outcomes=Q.trialOutcomes([
 assert.deepEqual(outcomes["regular/pin-safe-redesign/MONSTER_STUCK"],{attempts:3,wins:1});
 assert.deepEqual(outcomes["regular/alternate-route/INPUT_SENSITIVE"],{attempts:2,wins:1});
 console.log("Independent pin and route outcome accounting, exact deduplication and verified wins passed");
+
+// Targeted repair is a separate third-slot alternate, not an unrestricted
+// rebuild. Route on the regenerated plan only after exact and all-idle pass.
+function targetedMock(opts={}){
+ const scenario={seed:50,mode:"real-no-input",minimum:false};
+ const plan={id:"target",displayId:"1-2",duration:30,terrain:"dirt",difficulty:2,pattern:"mixed",progression:{level:1},routeStyle:"arc"};
+ const recipe={...plan,tier:1,tuning:{dummy:1},seed:123,attempt:2,turretCount:0,turrets:[],criteria:{},rewards:{},waves:[{type:"walker",count:4}],route:[[0,207,460]],obstacles:[{col:2}]};
+ const stage={id:plan.id,tier:1,attempts:0,settings:plan,seedCandidate:recipe,lastFlags:["MONSTER_STUCK"],history:[{flags:["MONSTER_STUCK"],detail:{idleScenario:scenario}}]};
+ const calls={build:0,trace:0,route:0,repair:0,exact:0,all:0};
+ const engine={
+  draftCandidate(input){calls.build++;assert.equal(input.seed,recipe.seed);assert.equal(input.attempt,recipe.attempt);assert.equal(input.routeStyle,plan.routeStyle);
+   return {...recipe,obstacles:[{col:1}],...(opts.changed?{waves:[{type:"walker",count:3}]}:{})};},
+  previewCameraTrace(d,idle){calls.trace++;assert.deepEqual(idle,scenario);return {passed:false,reason:"MONSTER_STUCK",camera:{maxDrift:opts.drift??100}};},
+  previewIdle(d,idle){if(idle){calls.exact++;assert.deepEqual(idle,scenario);}else calls.all++;
+   return {passed:d.obstacles[0].col===1&&(idle?opts.exact!==false:opts.all!==false),reason:"MONSTER_STUCK"};},
+  previewRoute(d){calls.route++;return {...d,route:[[0,207,460],[60,260,400]]};},
+  repairCombatCandidate(){calls.repair++;return {...recipe,obstacles:[{col:3}]};},
+  similarities:d=>opts.duplicate&&d.obstacles[0].col===1?[{score:.9}]:[],
+  previewMargin:()=>50
+ };
+ const rates={profiles:[],planSettings:opts.noPlan?undefined:opts.wrongPlan?{...plan,difficulty:3}:plan};
+ const row=Q.propose(engine,stage,opts.variant??2,[],()=>({passed:true}),rates);
+ return {row,calls};
+}
+x=targetedMock();assert.equal(x.row.strategy,"targeted-pin-redesign");assert.equal(x.row.margin,50);assert(x.row.pinTrial.accepted);assert.deepEqual(x.calls,{build:1,trace:1,route:1,repair:0,exact:2,all:1});
+for(const options of [{exact:false},{all:false},{duplicate:true},{wrongPlan:true},{changed:true},{drift:10},{variant:1},{noPlan:true}]){
+ x=targetedMock(options);assert.notEqual(x.row.strategy,"targeted-pin-redesign",JSON.stringify(options));assert.equal(x.calls.route,0);assert.equal(x.calls.repair,1);
+}
+console.log("Targeted third-slot frozen recipe, exact+all idle, composition, duplicate and legacy fallback tests passed");

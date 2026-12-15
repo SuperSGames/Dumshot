@@ -92,3 +92,17 @@ assert.equal(causal.repairRegressed(["MONSTER_STUCK"],laterGate,false),true);
 assert.equal(causal.repairRegressed(["MONSTER_STUCK"],laterGate,true),false);
 assert.equal(laterGate.passed,false);
 console.log("A corrected failed scenario may expose a later gate, but never becomes a pass");
+
+// One bounded adaptive slot for authored-route failures; unchanged window
+// and other tactical alternatives, no new route for an idle failure.
+const routeCalls=[];
+const adaptive={...probes,previewRoute:(_,v)=>{routeCalls.push(v);return {v:10+v};},previewMargin:()=>55};
+const a0=policy.propose(adaptive,fragile,0,[],()=>({passed:true}));
+assert.equal(a0.strategy,"adaptive-route-4");assert.equal(a0.probe,4);
+assert.equal(policy.propose(adaptive,fragile,1,[],()=>({passed:true})).strategy,"window-1");
+assert.equal(policy.propose(adaptive,fragile,2,[],()=>({passed:true})).probe,5);
+assert.deepEqual(routeCalls,[4,5]);
+const short={...fragile,lastFlags:["ALL_KILLS_PLAYTEST_FAILED"],seedCandidate:{route:[[0,207,460],[60,250,400]]}};
+assert.notEqual(policy.propose(adaptive,short,0,[],()=>({passed:true})).strategy,"adaptive-route-4");
+assert.equal(policy.propose(adaptive,short,1,[],()=>({passed:true})).probe,4);
+console.log("Adaptive route candidate coverage without duplicate probes or replacing other slots passed");
