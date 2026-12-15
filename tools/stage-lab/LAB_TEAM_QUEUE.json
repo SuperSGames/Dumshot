@@ -105,7 +105,7 @@
       "acceptance": "Separate known damage category from actor identity; no arbitrary source repair. Test one packBurst-aware adaptive route on measured sparse multi-kill cases with unchanged minimum equipment, idle, rhythm, and full local/regional gates. Measure complete local passes per wall time across roles.",
       "notes": "Fresh 1-5 failure IDLE_CLEAR; measured steady-reachable-fan improves selected witness but full gate still IDLE_CLEAR. Preserve failure, investigate cross-seed/build generalization.",
       "evidence": "reports/team-cycle-006-review.json",
-      "decision": "Pack-aware 1-14 and cluster-dodge 1-13 full current local passes with unchanged combat, explicit bounded recovery lane and production cohort recheck. 1-5 also passed measured combined repair; actor attribution and broad pressure strategy still require separate audit. No default portfolio change."
+      "decision": "Pack-aware 1-14 and cluster-dodge 1-13 full current local passes with unchanged combat, explicit bounded recovery lane and production cohort recheck. 1-5 also passed measured combined repair; actor attribution and broad pressure strategy still require separate audit. No default portfolio change. Additional 1-24 cluster-dodge candidate passed production recheck after failed normal candidate; 1-19 pack cluster attempt and 1-9 pack-aware drive failed, 1-21 preview failed. Do not promote failed profiles."
     },
     {
       "id": "PERF-002",
@@ -123,7 +123,7 @@
       "problem": "Earlier actual local passes remained disconnected pilots; stale proof entries needed current engine recheck.",
       "acceptance": "Stage frozen-plan candidate drafts only with no local pass metadata, recheck production gate and coordinator cohort diversity; current proof and compiled fingerprint independently verified.",
       "evidence": "reports/team-cycle-006-review.json",
-      "decision": "16/24 actual checkpoint local passes, 0 legacy and 0 growth/strict/region certification. New recovery lane explicitly delegates proof to existing production verifier."
+      "decision": "18/24 exact current checkpoint local proofs after continuation, 0 legacy, 0 growth/strict/region certification. 1-18 standard pipeline and 1-24 bounded recovery admitted through actual production gates/merge; six remain."
     },
     {
       "id": "PERF-003",
