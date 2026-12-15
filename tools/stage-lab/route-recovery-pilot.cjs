@@ -11,9 +11,9 @@ function kindFor(stage){
  if(!base.packBurst&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN/.test(cause))return "cluster-dodge";
  return null;
 }
-function drive(C,id,def,state,kind){
+function drive(C,id,def,state,kind,profile={}){
  const pack=kind==="pack-aware",clear=C.visibleSegment??((g,x,y,nx,ny,r)=>C.wallHit(g,x,y,nx,ny,r)===Infinity);
- const short=state.hands.filter(h=>h.equipped==="shotgun").length,desired=(short===2?105:short===1?150:215)+25;
+ const short=state.hands.filter(h=>h.equipped==="shotgun").length,desired=profile.desired??((short===2?105:short===1?150:215)+25);
  const period=Math.max(60,Math.ceil((def.duration+25)*60/39/15)*15);
  const g=C.verificationStart(structuredClone(state),id,def),route=[[0,207,460]],metrics=tracker(C,def,g);g.labNoFX=true;
  let groups=0,bursts=0;
@@ -29,18 +29,18 @@ function drive(C,id,def,state,kind){
    let best=null;
    for(const [x,y] of positions){
     if(C.blocked(g,x,y,18)||!clear(g,g.x,g.y,x,y,12))continue;
-    let score=-Math.hypot(x-g.x,y-g.y)*(pack ? .07 : .08),bestShot=-180;
+    let score=-Math.hypot(x-g.x,y-g.y)*(profile.move??(pack ? .07 : .08)),bestShot=-180;
     const reachable=Math.min(Math.max(0,g.y-y),period*C.TICK*(g.stats?.speed??180));
-    if(targets.length&&def.design?.packBurst)score+=(pack ? .2 : .1)*Math.min(missing,reachable*2);
+    if(targets.length&&def.design?.packBurst)score+=(profile.charge??(pack ? .2 : .1))*Math.min(missing,reachable*2);
     for(const e of targets){
-     const dist=Math.hypot(e.x-x,e.y-y),v=90-Math.abs(dist-desired)*.45+(e.behavior?.screenPattern?12:0)+(missing<=reachable*2&&entered(e)?4*Math.min(4,clusters.get(e)):0);
+     const dist=Math.hypot(e.x-x,e.y-y),v=90-Math.abs(dist-desired)*.45+(e.behavior?.screenPattern?12:0)+(missing<=reachable*2&&entered(e)?(profile.group??4)*Math.min(4,clusters.get(e)):0);
      if(v>bestShot&&clear(g,x,y-7,e.x,e.y-7,0))bestShot=v;
-     score-=Math.max(0,(pack?88:100)-dist)*2.8;
+     score-=Math.max(0,(profile.near??(pack?88:100))-dist)*2.8;
     }
     if(targets.length)score+=bestShot;else score-=Math.abs(y-400)*.09;
     for(const z of g.hostile){
      const vx=z.vx,vy=z.vy,len=vx*vx+vy*vy,t=clamp(((x-z.x)*vx+(y-z.y)*vy)/Math.max(1,len),0,.75);
-     score-=Math.max(0,55-Math.hypot(x-z.x-vx*t,y-z.y-vy*t))*(pack?4:6);
+     score-=Math.max(0,55-Math.hypot(x-z.x-vx*t,y-z.y-vy*t))*(profile.avoid??(pack?4:6));
     }
     if(!best||score>best.score)best={x,y,score};
    }

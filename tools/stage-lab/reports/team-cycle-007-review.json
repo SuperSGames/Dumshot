@@ -3,14 +3,14 @@
   "baseline": "8f1296cfc6b4b640416529c8506b93997e450012",
   "engine": "5.34",
   "proofRevision": "436ea1c0414d3ca8d72a24f2225fbafa02bdf64a446e0752145e7396cc254b1d",
-  "boundCurrentLocal": 23,
+  "boundCurrentLocal": 24,
   "total": 24,
   "legacyLocal": 0,
   "growth": 0,
   "strict": 0,
   "certified": 0,
-  "phase": "BUILD",
-  "checkpointSHA256": "7d050c200066583f7495af7982c0c92d154656462845d91e3832e2290996c743",
+  "phase": "GROWTH",
+  "checkpointSHA256": "6847f56c81b63a5217f195011c2081aa1554b5cbb33cf15824dff6a928863682",
   "currentIds": [
     "1-1",
     "1-2",
@@ -27,6 +27,7 @@
     "1-14",
     "1-23",
     "1-15",
+    "1-21",
     "1-19",
     "1-17",
     "1-20",
@@ -36,9 +37,7 @@
     "1-18",
     "1-24"
   ],
-  "remainingIds": [
-    "1-21"
-  ],
+  "remainingIds": [],
   "newPasses": [
     [
       "1-4",
@@ -59,9 +58,13 @@
     [
       "1-9",
       "f2037c66"
+    ],
+    [
+      "1-21",
+      "5cc17cdc"
     ]
   ],
-  "proofCheck": "All 23 current localMatches and compiled fingerprints checked; production RECHECK and coordinator diversity merge only. No gate relaxed.",
+  "proofCheck": "All 24 current localMatches and compiled fingerprints checked; normal production RECHECK and coordinator diversity merge only. No gate relaxed.",
   "productionRuns": [
     {
       "ids": [
@@ -85,6 +88,13 @@
         "1-9"
       ],
       "elapsedMs": 44894,
+      "workers": 1
+    },
+    {
+      "ids": [
+        "1-21"
+      ],
+      "elapsedMs": 108040,
       "workers": 1
     }
   ],
@@ -117,6 +127,13 @@
         "route": "alternative",
         "oldMs": 23075,
         "newMs": 18634,
+        "exactEqual": true
+      },
+      {
+        "stage": "1-19",
+        "route": "authored",
+        "oldMs": 489,
+        "newMs": 329,
         "exactEqual": true
       }
     ],
@@ -196,12 +213,42 @@
   "labChanges": [
     "Exact checked replay cache transfer, no imported proof bits",
     "Opt-in foreground local streaming, no batch wait for unrelated retry",
-    "Bounded input recovery and chained measured pin-pressure candidate lanes, normal production gate required"
+    "Bounded input recovery and chained measured pin-pressure candidate lanes, normal production gate required",
+    "Witness corridor + bounded pack-aware drive recovery, exact 1-21 qualified candidate"
   ],
   "limits": [
-    "1-21 geometry fixed in pilot but full local not yet passed",
+    "All 24 local proofs current; growth phase starts next.",
     "Full region growth and strict not run",
     "Row-index experiment not adopted; broader differential tests and proof migration required",
     "Streaming regression synthetic, not actual cohort speed claim"
-  ]
+  ],
+  "corridorPack": {
+    "id": "1-21",
+    "witness": "entry walker near road barrier",
+    "original": [
+      0,
+      -23
+    ],
+    "moved": [
+      1,
+      -21
+    ],
+    "geometryRound": 4,
+    "kills": 143,
+    "driveHP": 51.775,
+    "previewHP": 43.855,
+    "jitterPass": 9,
+    "overlaps": 0,
+    "groups": 11,
+    "bursts": 9,
+    "profile": {
+      "desired": 190,
+      "charge": 0.3,
+      "near": 75,
+      "avoid": 5,
+      "move": 0.06,
+      "group": 5
+    },
+    "exactCompiledCandidate": true
+  }
 }

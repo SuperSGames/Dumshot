@@ -145,7 +145,7 @@
       "priority": "P1",
       "status": "accepted",
       "problem": "Measured input fragile stages and chained geometry/idle failures need cause-specific candidates.",
-      "decision": "Source-only projectile adjustment / coupled path shift reproduced qualified 1-19, 1-23, 1-9. Pin+fan+pack recovery reproduces actual qualified 1-8. Default portfolio unchanged, foreground candidate lane only.",
+      "decision": "Source-only projectile adjustment / coupled path shift reproduced qualified 1-19, 1-23, 1-9. Pin+fan+pack recovery reproduces actual qualified 1-8. Default portfolio unchanged, foreground candidate lane only. Witness corridor+pack profile reproduces actual qualified 1-21.",
       "evidence": "reports/team-cycle-007-review.json"
     },
     {
@@ -153,7 +153,7 @@
       "priority": "P1",
       "status": "accepted",
       "problem": "Local pass must be bound to current production checkpoint, not diagnostic screen.",
-      "decision": "23/24 production-local proofs merged and independently checked. 1-21 still pending; no growth/strict certification.",
+      "decision": "24/24 production-local proofs merged and independently checked. Ready for growth, strict and curve; no region certification yet.",
       "evidence": "reports/team-cycle-007-review.json"
     }
   ],

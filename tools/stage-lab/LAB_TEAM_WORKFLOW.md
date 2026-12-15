@@ -176,3 +176,14 @@ replays with the current revision; never import pilot proof flags. Compare
 current draft fingerprints, independently verify cohort diversity and keep
 growth/strict gates separate. A cold run is not equivalent to warm replay
 reuse. See cycle 7 review for evidence and unresolved collision optimization.
+
+For measured entry/blocker witnesses with pack burst enabled, an additional
+foreground candidate lane preflights relocated geometry, exact idle checks
+when a seed witness exists, default idle and a bounded tighter pack route:
+`node tools/stage-lab/corridor-pack-recovery-pilot.cjs CHECKPOINT SCRATCH 3`.
+The successful region checkpoint is now 24/24 current local, at GROWTH;
+continue with the production growth and strict phases before certification.
+
+The shadow-only row index experiment is reproducible with
+`node tools/stage-lab/diagnostics/row-index-ab.cjs 1-4 both`.
+No production engine changes are made by the diagnostic.

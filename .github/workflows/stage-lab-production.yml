@@ -51,6 +51,7 @@ jobs:
           node tools/stage-lab/test-replay-cache-transfer.cjs
           node tools/stage-lab/test-input-recovery-pilot.cjs
           node tools/stage-lab/test-pin-pressure-recovery-pilot.cjs
+          node tools/stage-lab/test-corridor-pack-recovery-pilot.cjs
           node tools/stage-lab/test-region-batch.cjs
           node tools/stage-lab/diagnostics/proof-binding-regression.cjs
           node tools/stage-lab/diagnostics/proof-cache-regression.cjs
