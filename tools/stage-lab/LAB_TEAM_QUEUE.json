@@ -95,14 +95,15 @@
       "problem": "Corrected geometry may expose idle clear/survival, sparse multi-kills or fragile authored route.",
       "acceptance": "Use measured damage reach, group timing and route robustness feedback to select bounded next strategy; maintain all idle, composition, HP, growth, variety and strict gates. Measure true local and region success, not just faster rejection.",
       "evidence": "reports/team-cycle-005-review.json",
-      "notes": "Tactical4 improved 3 checkpoints; 1-11 actually passes full local (82.656s), exact policy output combat definition and authored route equal to measured candidate; actual portfolio selects adaptive4. Use one missing portfolio slot, other variants and all gates preserved. 1-4 full timeout, 1-14 inadequate HP. Broad speed still unproven."
+      "notes": "Tactical4 improved 3 checkpoints; 1-11 actually passes full local (82.656s), exact policy output combat definition and authored route equal to measured candidate; actual portfolio selects adaptive4. Use one missing portfolio slot, other variants and all gates preserved. 1-4 full timeout, 1-14 inadequate HP. Broad speed still unproven. Legacy window0 also passed 1-11, but proposal 15.930s vs 9.131s on independent cold trials (~43% reduction); no incremental passing count attributed to this case."
     },
     {
       "id": "GEN-008",
       "priority": "P1",
       "status": "planned",
       "problem": "Sparse multi-kill and generic clown source damage attribution can defeat blind timing repairs.",
-      "acceptance": "Separate known damage category from actor identity; no arbitrary source repair. Test one packBurst-aware adaptive route on measured sparse multi-kill cases with unchanged minimum equipment, idle, rhythm, and full local/regional gates. Measure complete local passes per wall time across roles."
+      "acceptance": "Separate known damage category from actor identity; no arbitrary source repair. Test one packBurst-aware adaptive route on measured sparse multi-kill cases with unchanged minimum equipment, idle, rhythm, and full local/regional gates. Measure complete local passes per wall time across roles.",
+      "notes": "Fresh 1-5 failure IDLE_CLEAR; measured steady-reachable-fan improves selected witness but full gate still IDLE_CLEAR. Preserve failure, investigate cross-seed/build generalization."
     },
     {
       "id": "PERF-002",
