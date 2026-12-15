@@ -1,0 +1,142 @@
+{
+  "displayId": "1-22",
+  "state": {
+    "pet": {
+      "equipped": "shepherd",
+      "owned": {
+        "shepherd": 1
+      },
+      "coat": {
+        "shepherd": 0
+      }
+    },
+    "cosmetics": {
+      "face": [
+        0
+      ],
+      "outfit": [
+        0
+      ]
+    },
+    "coins": 121,
+    "skills": {},
+    "hands": [
+      {
+        "owned": {
+          "pistol": 1,
+          "shotgun": 4
+        },
+        "equipped": "shotgun"
+      },
+      {
+        "owned": {
+          "pistol": 1,
+          "shotgun": 3
+        },
+        "equipped": "shotgun"
+      }
+    ],
+    "depth": 3,
+    "lane": 2,
+    "seed": 50,
+    "cleared": [
+      "1-1",
+      "1-3",
+      "2-3",
+      "3-3",
+      "3-2"
+    ],
+    "best": 0,
+    "endless": {
+      "bestTick": 0,
+      "checkpointTick": 0,
+      "carry": 0
+    },
+    "discount": null,
+    "shop": null,
+    "lastStage": "3-2",
+    "mapVersion": 3,
+    "labEconomy": {
+      "schema": 1,
+      "priceGrowth": 0.55,
+      "weaponLevelCap": 20,
+      "weaponStats": {
+        "pistol": {
+          "damage": 24,
+          "delay": 0.27,
+          "count": 1,
+          "spread": 0.12,
+          "damageGrowth": 0.28
+        },
+        "shotgun": {
+          "damage": 10,
+          "delay": 0.8,
+          "count": 4,
+          "spread": 0.22,
+          "damageGrowth": 0.28
+        },
+        "rifle": {
+          "damage": 9,
+          "delay": 0.19,
+          "count": 1,
+          "spread": 0.08,
+          "damageGrowth": 0.28
+        }
+      },
+      "skillStats": {
+        "power": 0.15,
+        "rapid": 0.17,
+        "speed": 0.08,
+        "health": 20,
+        "armor": 0.16,
+        "multi": 1,
+        "regen": 0.5,
+        "crit": 0.08
+      },
+      "weaponPrices": {
+        "pistol": 35,
+        "shotgun": 70,
+        "rifle": 80
+      },
+      "skillPrices": {
+        "power": 30,
+        "rapid": 35,
+        "speed": 25,
+        "health": 30,
+        "armor": 35,
+        "multi": 55,
+        "regen": 45,
+        "crit": 40
+      },
+      "stage": {
+        "base": 18,
+        "perDepth": 5,
+        "perTier": 25,
+        "bossMultiplier": 1.45,
+        "killCoins": {
+          "walker": 1,
+          "runner": 1,
+          "tank": 3,
+          "clown": 1,
+          "animal": 1,
+          "boss": 20
+        },
+        "failedKillPercent": 100
+      },
+      "endless": {
+        "checkpointMeters": 100,
+        "revisitPercent": 5,
+        "newPercent": 100,
+        "checkpointBonus": 100,
+        "killCoins": {
+          "walker": 1,
+          "runner": 1,
+          "tank": 3,
+          "clown": 1,
+          "animal": 1,
+          "boss": 20
+        }
+      }
+    }
+  }
+}

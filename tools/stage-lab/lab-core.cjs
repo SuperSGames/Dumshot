@@ -115,7 +115,7 @@ function crowdFrame(enemies){
 
  function densityQuality(d,definition){
   const n=definition.spawns.length,objects=definition.obstacles.length,seconds=d.duration,stop=C.arenaTick(definition),arenaDistance=C.stageDistance(definition,stop);
-  const minimumEnemies=Math.ceil(seconds*(d.tier===3?1.8:2.5)),minimumObjects=Math.max(7,Math.ceil(Math.min(seconds,stop/60)*.25)+5),flags=[];
+  const minimumEnemies=Math.ceil(seconds*(d.criteria?.minEnemyRate??(d.tier===3?1.8:2.5))),minimumObjects=Math.max(7,Math.ceil(Math.min(seconds,stop/60)*.25)+5),flags=[];
   if(n<minimumEnemies)flags.push("DENSITY_TOO_FEW_ENEMIES");if(objects<minimumObjects)flags.push("DENSITY_TOO_FEW_OBJECTS");
   let visible=0,empty=0,samples=0;
   for(let t=0;t<=seconds;t+=.5){const k=definition.obstacles.filter(([c,row,w,h])=>{const y=680+row*82.8+C.stageDistance(definition,t*60);return y<650&&y+h*82.8>30;}).length;visible+=k;empty+=+(k<2);samples++;}
@@ -302,6 +302,7 @@ function compile(d){
  fail(integer(d.duration,20,90)&&integer(d.tier,1,3)&&integer(d.difficulty,1,10)&&PATTERNS.includes(d.pattern)&&THEMES.includes(d.terrain),"draft settings");
  fail(Array.isArray(d.obstacles)&&d.obstacles.length<=64&&Array.isArray(d.waves)&&d.waves.length>0&&d.waves.length<=36&&Array.isArray(d.turrets)&&d.turrets.length<=20,"draft limits");
  fail(d.criteria&&finite(d.criteria.minHp,1,100)&&finite(d.criteria.maxSimpleWinRate,0,1)&&typeof d.criteria.requireMovement==="boolean"&&typeof d.criteria.requireAlternative==="boolean","criteria");
+ if(d.criteria.minEnemyRate!==undefined)fail(d.tier!==3&&finite(d.criteria.minEnemyRate,2,2.5),"nonboss enemy rate 2..2.5 per second");
  fail(d.loadout&&["pistol","shotgun","rifle"].includes(d.loadout.left)&&["pistol","shotgun","rifle"].includes(d.loadout.right)&&integer(d.loadout.leftLevel,1,20)&&integer(d.loadout.rightLevel,1,20)&&d.loadout.skills&&Object.entries(d.loadout.skills).every(([k,v])=>C.skills.some(s=>s.id===k)&&integer(v,0,5)),"loadout");
  fail(Array.isArray(d.route)&&d.route.length>0&&d.route.length<=400&&d.route.every((p,i)=>Array.isArray(p)&&p.length===3&&integer(p[0],0,(d.duration+45)*60)&&(i?p[0]>d.route[i-1][0]:p[0]===0)&&finite(p[1],12,402)&&finite(p[2],12,668)),"route");
  function validateSegments(items,key,validate){fail(Array.isArray(items)&&items.length>0&&items.length<=36,key+" count");let end=0;for(const p of items){fail(p&&finite(p.start,0,d.duration)&&finite(p.end,0,d.duration)&&p.start===end&&p.end>p.start&&validate(p),key+" must be ordered, contiguous, valid");end=p.end;}fail(end===d.duration,key+" must cover full duration");}
