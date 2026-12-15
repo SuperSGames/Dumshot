@@ -1,0 +1,51 @@
+{
+  "scope": "identical stage and exact attained rifle state, independent cold replay portfolios; shared background load",
+  "out": [
+    {
+      "label": "baseline",
+      "ms": 28065,
+      "passed": false,
+      "kills": 76,
+      "hp": 0,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "source": "authored",
+      "replays": 7,
+      "stats": {
+        "prepared": 0,
+        "predecessorReplays": 0,
+        "cachedTargets": 0,
+        "settlementReuses": 0,
+        "settlementReplays": 0,
+        "shortestRejects": 0,
+        "hintAttempts": 0,
+        "hintWins": 0
+      }
+    },
+    {
+      "label": "improved",
+      "ms": 6548,
+      "passed": true,
+      "kills": 136,
+      "hp": 62.32000000000005,
+      "flags": [],
+      "source": "verified-peer-route",
+      "replays": 2,
+      "stats": {
+        "prepared": 0,
+        "predecessorReplays": 0,
+        "cachedTargets": 0,
+        "settlementReuses": 0,
+        "settlementReplays": 0,
+        "shortestRejects": 0,
+        "hintAttempts": 0,
+        "hintWins": 0,
+        "peerAttempts": 1,
+        "peerWins": 1,
+        "shortestStateReuses": 0
+      }
+    }
+  ]
+}

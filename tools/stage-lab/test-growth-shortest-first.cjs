@@ -25,3 +25,9 @@ const earlySession=factory(F,E,compile,()=>({passed:false,reason:"MONSTER_OVERLA
 const early=earlySession.audit({...draft(target),tag:"stream-first"},definition,{fast:true,captureStates:true});assert(!early.passed);assert.equal(settles,1);assert.equal(early.rows.length,1);assert(early.rows[0].state);
 const fullPack=earlySession.buildStates(draft(target),{shortestOnly:true});assert.equal(fullPack.states.length,9);assert.equal(settles,10);
 console.log("First target failure settles 1/9 paths; truncated state collection never reused as complete");
+assert.equal(pass.session.stats().shortestStateReuses,9);
+assert.equal(pass.session.stats().cachedTargets,2);
+let minimumSettles=0;
+const minC={...C,finish:(s,g)=>{minimumSettles++;return C.finish(s,g);}},m=factory(minC,E,compile,()=>({passed:false,reason:"IDLE_CLEAR",result:"won"}),d=>({passed:true,kills:1,hp:100,result:"won",settlement:{mode:"stage",node:{id:d.id},earned:1,time:1,settled:false,result:"won",kills:1,escaped:0,spawnIndex:1,enemiesRemaining:0}}),()=>[draft(first),draft(extension)]);
+const min=m.audit({...draft(target),tag:"minimum-clear-early"},definition,{fast:true});
+assert(!min.passed);assert.deepEqual(min.flags,["UPGRADED_IDLE_CLEAR"]);assert.equal(min.rows.length,1);assert(min.rows[0].answer.passed);assert.equal(minimumSettles,1);console.log("Minimum movement exception cannot be offset: one settlement, active proof retained.");

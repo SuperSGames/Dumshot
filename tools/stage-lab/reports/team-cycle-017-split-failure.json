@@ -1,0 +1,808 @@
+{
+  "scope": "diagnostic shortest-path early gate; not full growth or certification",
+  "proofRevision": "8ff7e9b12271d04721d7c6041a51c3f40fff8524404e3844136f6304c9f335b5",
+  "cohortDigest": "e324d0eece5185a91b06638e131f5564e920b270c76e5c4d106c5a2c24809e17",
+  "displayId": "1-4",
+  "elapsedMs": 145,
+  "rows": [
+    {
+      "policy": "save",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": true,
+      "source": "authored",
+      "hp": 175.43,
+      "kills": 136,
+      "flags": []
+    },
+    {
+      "policy": "weapon",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 4,
+        "rightLevel": 3,
+        "skills": {}
+      },
+      "passed": true,
+      "source": "authored",
+      "hp": 175.43,
+      "kills": 136,
+      "flags": []
+    },
+    {
+      "policy": "shotgun",
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 2,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": true,
+      "source": "design-hint",
+      "hp": 65.05000000000003,
+      "kills": 136,
+      "flags": []
+    },
+    {
+      "policy": "rifle",
+      "build": {
+        "left": "rifle",
+        "right": "rifle",
+        "leftLevel": 2,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": true,
+      "source": "verified-peer-route",
+      "hp": 62.32000000000005,
+      "kills": 136,
+      "flags": []
+    },
+    {
+      "policy": "split",
+      "build": {
+        "left": "shotgun",
+        "right": "rifle",
+        "leftLevel": 2,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "passed": false,
+      "source": "authored",
+      "hp": 0,
+      "kills": 57,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    }
+  ],
+  "failure": {
+    "reason": "ACTIVE_ANSWER_FAILED",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ],
+    "witness": null,
+    "evidence": {
+      "sources": [
+        {
+          "category": "large",
+          "source": "enemy-61-1047-29",
+          "kind": "tank",
+          "large": true,
+          "bornTick": 1047,
+          "amount": 24.57,
+          "count": 1,
+          "peak": 24.57,
+          "tick": 3170
+        }
+      ],
+      "unattributed": {
+        "amount": 175.42999999999992,
+        "count": 79
+      }
+    },
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        105,
+        207,
+        525
+      ],
+      [
+        315,
+        249,
+        525
+      ],
+      [
+        525,
+        309,
+        610
+      ],
+      [
+        630,
+        165,
+        525
+      ],
+      [
+        840,
+        105,
+        525
+      ],
+      [
+        945,
+        105,
+        355
+      ],
+      [
+        1050,
+        165,
+        270
+      ],
+      [
+        1155,
+        105,
+        185
+      ],
+      [
+        1365,
+        48,
+        100
+      ],
+      [
+        1470,
+        249,
+        100
+      ],
+      [
+        1575,
+        105,
+        100
+      ],
+      [
+        1680,
+        105,
+        270
+      ],
+      [
+        1785,
+        48,
+        355
+      ],
+      [
+        1995,
+        207,
+        440
+      ],
+      [
+        2100,
+        309,
+        440
+      ],
+      [
+        2205,
+        366,
+        525
+      ],
+      [
+        2310,
+        207,
+        525
+      ],
+      [
+        2415,
+        165,
+        610
+      ],
+      [
+        2520,
+        309,
+        610
+      ],
+      [
+        2625,
+        207,
+        440
+      ],
+      [
+        2730,
+        165,
+        355
+      ],
+      [
+        2835,
+        165,
+        270
+      ],
+      [
+        2940,
+        105,
+        185
+      ],
+      [
+        3150,
+        249,
+        185
+      ],
+      [
+        3255,
+        309,
+        185
+      ],
+      [
+        3360,
+        366,
+        185
+      ],
+      [
+        3465,
+        165,
+        270
+      ],
+      [
+        3675,
+        249,
+        185
+      ],
+      [
+        3780,
+        309,
+        185
+      ]
+    ],
+    "source": "verified-peer-route",
+    "build": {
+      "left": "shotgun",
+      "right": "rifle",
+      "leftLevel": 2,
+      "rightLevel": 1,
+      "skills": {}
+    },
+    "state": {
+      "pet": {
+        "equipped": "shepherd",
+        "owned": {
+          "shepherd": 1
+        },
+        "coat": {
+          "shepherd": 0
+        }
+      },
+      "cosmetics": {
+        "face": [
+          0
+        ],
+        "outfit": [
+          0
+        ]
+      },
+      "coins": 89,
+      "skills": {},
+      "hands": [
+        {
+          "owned": {
+            "pistol": 1,
+            "shotgun": 2
+          },
+          "equipped": "shotgun"
+        },
+        {
+          "owned": {
+            "pistol": 1,
+            "rifle": 1
+          },
+          "equipped": "rifle"
+        }
+      ],
+      "depth": 1,
+      "lane": 2,
+      "seed": 50,
+      "cleared": [
+        "1-1",
+        "1-2"
+      ],
+      "best": 0,
+      "endless": {
+        "bestTick": 0,
+        "checkpointTick": 0,
+        "carry": 0
+      },
+      "discount": null,
+      "shop": null,
+      "lastStage": "1-2",
+      "mapVersion": 3,
+      "labEconomy": {
+        "schema": 1,
+        "priceGrowth": 0.55,
+        "weaponLevelCap": 20,
+        "weaponStats": {
+          "pistol": {
+            "damage": 24,
+            "delay": 0.27,
+            "count": 1,
+            "spread": 0.12,
+            "damageGrowth": 0.28
+          },
+          "shotgun": {
+            "damage": 10,
+            "delay": 0.8,
+            "count": 4,
+            "spread": 0.22,
+            "damageGrowth": 0.28
+          },
+          "rifle": {
+            "damage": 9,
+            "delay": 0.19,
+            "count": 1,
+            "spread": 0.08,
+            "damageGrowth": 0.28
+          }
+        },
+        "skillStats": {
+          "power": 0.15,
+          "rapid": 0.17,
+          "speed": 0.08,
+          "health": 20,
+          "armor": 0.16,
+          "multi": 1,
+          "regen": 0.5,
+          "crit": 0.08
+        },
+        "weaponPrices": {
+          "pistol": 35,
+          "shotgun": 70,
+          "rifle": 80
+        },
+        "skillPrices": {
+          "power": 30,
+          "rapid": 35,
+          "speed": 25,
+          "health": 30,
+          "armor": 35,
+          "multi": 55,
+          "regen": 45,
+          "crit": 40
+        },
+        "stage": {
+          "base": 18,
+          "perDepth": 5,
+          "perTier": 25,
+          "bossMultiplier": 1.45,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          },
+          "failedKillPercent": 100
+        },
+        "endless": {
+          "checkpointMeters": 100,
+          "revisitPercent": 5,
+          "newPercent": 100,
+          "checkpointBonus": 100,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          }
+        }
+      }
+    }
+  },
+  "experiments": [
+    {
+      "name": "0.log",
+      "results": [
+        {
+          "variant": 0,
+          "ms": 6653,
+          "passed": false,
+          "hp": 0,
+          "kills": 109,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1.log",
+      "results": [
+        {
+          "variant": 1,
+          "ms": 5945,
+          "passed": false,
+          "hp": 0,
+          "kills": 123,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2.log",
+      "results": [
+        {
+          "variant": 2,
+          "ms": 6839,
+          "passed": false,
+          "hp": 0,
+          "kills": 133,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3.log",
+      "results": [
+        {
+          "variant": 3,
+          "ms": 5920,
+          "passed": false,
+          "hp": 0,
+          "kills": 106,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4.log",
+      "results": [
+        {
+          "variant": 4,
+          "ms": 5448,
+          "passed": false,
+          "hp": 0,
+          "kills": 106,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5.log",
+      "results": [
+        {
+          "variant": 5,
+          "ms": 4183,
+          "passed": false,
+          "hp": 0,
+          "kills": 77,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6.log",
+      "results": [
+        {
+          "variant": 6,
+          "ms": 4499,
+          "passed": false,
+          "hp": 0,
+          "kills": 80,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mix-0.log",
+      "results": [
+        {
+          "variant": 0,
+          "ms": 3656,
+          "passed": false,
+          "hp": 6.859999999999999,
+          "kills": 136,
+          "flags": [
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mix-1.log",
+      "results": [
+        {
+          "variant": 1,
+          "ms": 2599,
+          "passed": false,
+          "hp": 0,
+          "kills": 62,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mix-2.log",
+      "results": [
+        {
+          "variant": 2,
+          "ms": 4373,
+          "passed": false,
+          "hp": 0,
+          "kills": 130,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mix-3.log",
+      "results": [
+        {
+          "variant": 3,
+          "ms": 4069,
+          "passed": false,
+          "hp": 6.859999999999999,
+          "kills": 136,
+          "flags": [
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mix-4.log",
+      "results": [
+        {
+          "variant": 4,
+          "ms": 3605,
+          "passed": false,
+          "hp": 0,
+          "kills": 84,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mix-5.log",
+      "results": [
+        {
+          "variant": 5,
+          "ms": 2590,
+          "passed": false,
+          "hp": 0,
+          "kills": 60,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standoff-0.log",
+      "results": [
+        {
+          "variant": 0,
+          "ms": 3170,
+          "passed": false,
+          "hp": 0,
+          "kills": 58,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standoff-1.log",
+      "results": [
+        {
+          "variant": 1,
+          "ms": 2134,
+          "passed": false,
+          "hp": 0,
+          "kills": 48,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standoff-2.log",
+      "results": [
+        {
+          "variant": 2,
+          "ms": 2404,
+          "passed": false,
+          "hp": 0,
+          "kills": 53,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standoff-3.log",
+      "results": [
+        {
+          "variant": 3,
+          "ms": 1531,
+          "passed": false,
+          "hp": 0,
+          "kills": 47,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standoff-4.log",
+      "results": [
+        {
+          "variant": 4,
+          "ms": 2156,
+          "passed": false,
+          "hp": 0,
+          "kills": 50,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standoff-5.log",
+      "results": [
+        {
+          "variant": 5,
+          "ms": 3031,
+          "passed": false,
+          "hp": 0,
+          "kills": 58,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "window-0.log",
+      "results": [
+        {
+          "variant": 0,
+          "ms": 4493,
+          "passed": false,
+          "hp": 0,
+          "kills": 132,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "window-1.log",
+      "results": [
+        {
+          "variant": 1,
+          "ms": 5034,
+          "passed": false,
+          "hp": 0,
+          "kills": 132,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "window-2.log",
+      "results": [
+        {
+          "variant": 2,
+          "ms": 4983,
+          "passed": false,
+          "hp": 6.859999999999999,
+          "kills": 136,
+          "flags": [
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "window-3.log",
+      "results": [
+        {
+          "variant": 3,
+          "ms": 5006,
+          "passed": false,
+          "hp": 2.8599999999999994,
+          "kills": 136,
+          "flags": [
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "window-4.log",
+      "results": [
+        {
+          "variant": 4,
+          "ms": 4563,
+          "passed": false,
+          "hp": 0,
+          "kills": 133,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "window-5.log",
+      "results": [
+        {
+          "variant": 5,
+          "ms": 4643,
+          "passed": false,
+          "hp": 0,
+          "kills": 123,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      ]
+    }
+  ]
+}

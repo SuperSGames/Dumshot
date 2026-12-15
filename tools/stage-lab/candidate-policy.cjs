@@ -1,7 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
 const contactRepair=require("./growth-contact-repair.cjs");
-const revision="candidate-policy-16";
+const revision="candidate-policy-17";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -209,8 +209,10 @@ function propose(L,stage,variant,others,preflight,rates={}){
  // route intact; candidate adoption still runs the full local screen.
  if(base&&growthScenario?.state&&!witness&&L.candidateGrowth&&L.basicGate){
   const routeSession=L.candidateGrowth([]);
-  if(routeSession.repairWitness)for(const i of [variant,variant+3]){
-   const route=contactRepair.routeRepair(growthScenario,i);if(!route)continue;
+  const peerHints=(base.growthAnswerHints??[]).filter(h=>Array.isArray(h?.route)&&JSON.stringify(h.route)!==JSON.stringify(growthScenario.route));
+  const routeTrials=[...(variant<2&&peerHints[variant]?[{id:"peer-"+variant,route:peerHints[variant].route,method:"acquired-peer-route"}]:[]),...[variant,variant+3].map(i=>({id:i,route:contactRepair.routeRepair(growthScenario,i),method:"acquired-route-window"}))];
+  if(routeSession.repairWitness)for(const trial of routeTrials){
+   const {id:i,route,method}=trial;if(!route)continue;
    const hash=createHash("sha256").update(JSON.stringify([prior,route])).digest("hex");
    if(skip(hash))continue;
    try{
@@ -223,7 +225,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
     const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));if(similarity>=.85)continue;
     const strategy="acquired-route-window-"+i,key=[revision,cause,context,strategy].join("/");
     const design=designScore(stage,draft),margin=L.previewMargin?L.previewMargin(draft,true):0;
-    return {draft,hash,key,strategy,variant,design,similarity,margin,lessons,score:margin+design.score+5,revisionTrial:{method:"acquired-route-window",flags,before:null,accepted:true,exactHP:r.answer.hp}};
+    return {draft,hash,key,strategy,variant,design,similarity,margin,lessons,score:margin+design.score+5,revisionTrial:{method,flags,before:null,accepted:true,exactHP:r.answer.hp}};
    }catch(error){if(error.message==="yield combat slice")throw error;}
   }
  }

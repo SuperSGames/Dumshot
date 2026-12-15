@@ -57,9 +57,28 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   }return bought;
  }
  const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;
- let shortestRejects=0,hintAttempts=0,hintWins=0;
+ let shortestRejects=0,hintAttempts=0,hintWins=0,peerAttempts=0,peerWins=0,shortestStateReuses=0;
+ const verifiedRoutes=new Map();
  // The authored path is a baseline, not a mandatory input for every weapon build.
  function routeKey(d,def,state){return [d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");}
+ function routeFamily(d,def,state){return [d.id,C.fingerprint(def),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");}
+ function rememberRoute(d,def,state,selected){
+  if(!selected?.answer?.passed||selected.source==="authored"||!validHintRoute(selected.route,def.duration))return;
+  const key=routeFamily(d,def,state),rows=verifiedRoutes.get(key)??[],route=JSON.stringify(selected.route);
+  if(!rows.some(r=>r.key===route))rows.push({key:route,route:cp(selected.route),build:economy.build(state),hp:selected.answer.hp??0});
+  verifiedRoutes.set(key,rows.slice(-12));
+ }
+ function peerRoutes(d,def,state){
+  const build=economy.build(state),distance=b=>Number(build.left!==b.left)*10+Number(build.right!==b.right)*10+Math.abs((build.leftLevel??1)-(b.leftLevel??1))+Math.abs((build.rightLevel??1)-(b.rightLevel??1))+Object.keys({...build.skills,...b.skills}).reduce((n,k)=>n+Math.abs((build.skills?.[k]??0)-(b.skills?.[k]??0)),0);
+  const prefix=d.id+"|"+C.fingerprint(def)+"|",suffix="|"+C.fingerprint(state.labEconomy??C.economyPolicy);
+  const saved=[];
+  for(const h of d.growthAnswerHints??[]){
+   if(typeof h?.key!=="string"||!h.key.startsWith(prefix)||!h.key.endsWith(suffix)||!validHintRoute(h.route,def.duration))continue;
+   try{const [left,right,leftLevel,rightLevel,skills]=JSON.parse(h.key.slice(prefix.length,-suffix.length));saved.push({key:JSON.stringify(h.route),route:h.route,build:{left,right,leftLevel,rightLevel,skills:Object.fromEntries(skills)},hp:0});}catch{}
+  }
+  const distinct=new Map([...saved,...(verifiedRoutes.get(routeFamily(d,def,state))??[])].map(r=>[r.key,r]));
+  return [...distinct.values()].sort((a,b)=>distance(a.build)-distance(b.build)||b.hp-a.hp);
+ }
  function repairWitness(d,def,state,route){
   if(!validHintRoute(route,def.duration))return null;
   const answer=runNormal({...d,route},{...def,route},state,{growth:true});
@@ -69,8 +88,10 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const hintKey=routeKey(d,def,state),key=hintKey;
   if(routeCache.has(key))return routeCache.get(key);
   let route=def.route,answer=runNormal({...d,route},def,state,{growth:true}),source="authored",nearMiss=null;
+  const attempted=new Set([JSON.stringify(route)]);
   function tryRoute(row){
    if(row.proof&&!row.proof.won||!validHintRoute(row.route,def.duration))return false;
+   const routeId=JSON.stringify(row.route);if(attempted.has(routeId))return false;attempted.add(routeId);
    const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
    if(checked.passed){route=row.route;answer=checked;source=row.name;return true;}
    if(!nearMiss||Number(!!checked.witness)>Number(!!nearMiss.answer.witness)||!!checked.witness===!!nearMiss.answer.witness&&checked.kills>nearMiss.answer.kills)
@@ -86,6 +107,14 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   // A failing route from the old geometry may work after a causal repair.
   // It is an input suggestion, not a previous pass: real independent replay.
   if(!answer.passed&&validHintRoute(options.suggestedRoute,def.duration))tryRoute({name:"repair-witness",route:options.suggestedRoute});
+  // A different attained build may use a previously successful route, but
+  // only after independent full combat on this exact state. Limit to two
+  // similar builds and retain all fallback strategies on failure.
+  if(!answer.passed){let remaining=2;for(const peer of peerRoutes(d,def,state)){
+   if(attempted.has(peer.key))continue;
+   if(!remaining--)break;peerAttempts++;
+   if(tryRoute({name:"verified-peer-route",route:peer.route})){peerWins++;break;}
+  }}
   // Try one bounded, visible-state pack-aware drive before scanning six
   // legacy movement strategies. Every drive still requires an independent
   // normal-input replay; a drive's own win is not proof of no stuck enemies.
@@ -95,14 +124,14 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   }
   if(!answer.passed){
    const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate);
-   for(const [start,limit] of [[0,4],[4,2]]){
+   for(const [start,limit] of [[4,2],[0,4]]){
     const p=probe.probe(d.id,def,state,{start,limit,force:true,tacticalOnly:true});
     for(const row of p.rows.filter(x=>x.proof.won).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent))if(tryRoute(row))break;
     if(answer.passed)break;
    }
   }
   const result={answer,route,source,nearMiss,...(answer.passed&&source!=="authored"?{hint:{key:hintKey,route:cp(route)}}:{})};
-  routeCache.set(key,result);return result;
+  rememberRoute(d,def,state,result);routeCache.set(key,result);return result;
  }
  function* replayPredecessor(id,def,state,route){
   const g=C.verificationStart(cp(state),id,{...def,route});
@@ -132,7 +161,20 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const plans=(options.shortestOnly?[["shortest",paths.shortest]]:[["shortest",paths.shortest],["extended",paths.extended]]).filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));
 
   let partial=false;
-  panel: for(const [mode,route] of plans)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
+  // The shortest panel was already settled with identical economy inputs.
+  // Retain all nine actual state/ledger rows; never reuse partial or failed
+  // panels. Evaluate them against the full gate before extended acquisition.
+  const shortest=options.shortestOnly?null:stateCache.get(JSON.stringify([d.id,d.progression??{},!!options.priorOnly,true]));
+  let remaining=plans;
+  if(shortest&&!shortest.errors.length&&shortest.states.length===9&&JSON.stringify(shortest.paths.shortest)===JSON.stringify(paths.shortest)){
+   remaining=plans.slice(1);
+   for(const state of shortest.states){
+    states.push(state);shortestStateReuses++;
+    if(options.onState&&options.onState(state)===false){partial=true;break;}
+   }
+  }
+  if(partial)remaining=[];
+  panel: for(const [mode,route] of remaining)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
    const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];
    try{
     for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
@@ -201,12 +243,15 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
     // defect is never an acceptable movement exception.
     const cleanNonDeath=!idle.passed&&["IDLE_CLEAR","IDLE_SURVIVED"].includes(idle.reason)&&!idle.stuck&&!idle.overlap&&!idle.escaped;
     const selected=options.fast&&!idle.passed&&!cleanNonDeath?null:exactMemo("answer:"+exact,()=>answerFor(d,definition,state));
-    cache.set(k,{idle,answer:selected?.answer??null,selected,cleanNonDeath});}
+    rememberRoute(d,definition,state,selected);cache.set(k,{idle,answer:selected?.answer??null,selected,cleanNonDeath});}
    const {idle,answer,selected,cleanNonDeath}=cache.get(k);
    const tier=growthTier(proof),hasTimeout=idle.reason==="IDLE_SURVIVED"||idle.rows?.some(r=>r.reason==="IDLE_SURVIVED");
    const movementException=cleanNonDeath&&(tier.tier!=="ordinary"||!hasTimeout);
    if(!idle.passed&&!movementException)flags.push(idle.stuck||idle.overlap||idle.reason==="MONSTER_STUCK"||idle.reason==="MONSTER_OVERLAP"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");
    if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
+   // A saving/minimum ordinary movement exception cannot be offset by any
+   // later build. Still retain the independently checked active answer.
+   if(options.fast&&tier.tier==="ordinary"&&proof.policy==="save"&&movementException)flags.push("UPGRADED_IDLE_CLEAR");
    rows.push({...proof,...tier,buildKey:k,idle,answer,movementException,...(options.captureStates?{state:cp(state)}:{}),...(answer&&!answer.passed?{failure:{reason:"ACTIVE_ANSWER_FAILED",flags:(selected?.nearMiss?.answer??answer).flags??[],witness:(selected?.nearMiss?.answer??answer).witness??null,evidence:(selected?.nearMiss?.answer??answer).damageEvidence??null,route:selected?.nearMiss?.route??selected?.route,source:selected?.nearMiss?.source??selected?.source,build:proof.build,state:cp(state)}}:{}),route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
    return !(options.fast&&flags.length);
   }
@@ -220,6 +265,6 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
- return {buildStates,audit,answerFor,repairWitness,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins})};
+ return {buildStates,audit,answerFor,repairWitness,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,peerAttempts,peerWins,shortestStateReuses})};
 }
 module.exports={factory,growthTier,movementBalance,BALANCE_REVISION};
