@@ -1,0 +1,282 @@
+{
+  "scope": "actual full growth panel on entry only, not region certification",
+  "elapsedMs": 3592,
+  "passed": true,
+  "flags": [],
+  "rows": 22,
+  "uniqueBuilds": 1,
+  "coverage": {
+    "revision": "catalog-pairwise-v2",
+    "coreOnly": false,
+    "plannedPolicies": 22,
+    "expectedRows": 22,
+    "observedRows": 22,
+    "complete": true,
+    "extraObserved": 13,
+    "extraAttained": 0,
+    "notAttained": [
+      {
+        "mode": "shortest",
+        "policy": "pair:pistol:shotgun"
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:pistol:rifle"
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:shotgun:pistol"
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:rifle:pistol"
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:rifle:shotgun"
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:armor"
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:multi"
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:regen"
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:crit"
+      },
+      {
+        "mode": "shortest",
+        "policy": "synergy:power:health"
+      },
+      {
+        "mode": "shortest",
+        "policy": "synergy:power:armor"
+      },
+      {
+        "mode": "shortest",
+        "policy": "hybrid:pistol:speed"
+      },
+      {
+        "mode": "shortest",
+        "policy": "hybrid:pistol:health"
+      }
+    ],
+    "extra": [
+      {
+        "mode": "shortest",
+        "policy": "pair:pistol:shotgun",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:pistol:rifle",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:shotgun:pistol",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:rifle:pistol",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "pair:rifle:shotgun",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:armor",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:multi",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:regen",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "skill:crit",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "synergy:power:health",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "synergy:power:armor",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "hybrid:pistol:speed",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      },
+      {
+        "mode": "shortest",
+        "policy": "hybrid:pistol:health",
+        "attained": false,
+        "passed": null,
+        "actualBuildPassed": true,
+        "build": {
+          "left": "pistol",
+          "right": "pistol",
+          "leftLevel": 1,
+          "rightLevel": 1,
+          "skills": {}
+        }
+      }
+    ],
+    "weaponRisk": {
+      "scope": "theoretical projectile output without hit rate, crit, targeting, collision or overkill; diagnostic only",
+      "baselineNominalDps": 177.78,
+      "risks": []
+    }
+  },
+  "stats": {
+    "prepared": 2,
+    "predecessorReplays": 0,
+    "cachedTargets": 2,
+    "settlementReuses": 0,
+    "settlementReplays": 0,
+    "shortestRejects": 0,
+    "hintAttempts": 0,
+    "hintWins": 0,
+    "peerAttempts": 0,
+    "peerWins": 0,
+    "shortestStateReuses": 9
+  },
+  "checkpointCounts": {
+    "certified": 0,
+    "total": 24,
+    "local": 23,
+    "legacyLocal": 0,
+    "growth": 0,
+    "strict": 0
+  }
+}

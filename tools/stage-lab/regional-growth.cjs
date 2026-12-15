@@ -2,7 +2,76 @@
 // Regional growth uses real map adjacency, real predecessor clears and real shop transactions.
 // Candidate definitions are read-only evidence, never installed as certified stages.
 const cp=x=>JSON.parse(JSON.stringify(x));
-const policies=["save","weapon","shotgun","rifle","split","skill","mixed"];
+const coverage=(()=>{
+// Catalog-driven, bounded interaction coverage. These are purchase intentions,
+// not fabricated builds. Only real settled paths can supply attained states.
+const CORE=["save","weapon","shotgun","rifle","split","skill","mixed"];
+const revision="catalog-pairwise-v2";
+const ids=xs=>[...new Set((xs??[]).map(x=>x?.id).filter(x=>typeof x==="string"&&/^[a-zA-Z0-9_-]+$/.test(x)))];
+function corePlans(){return CORE.flatMap(policy=>(policy==="skill"||policy==="mixed"?[42,97]:[42]).map(shopSeed=>({policy,shopSeed,kind:"core"})));}
+function plans(C,d,{coreOnly=false}={}){
+ const core=corePlans(),weapons=ids(C.weapons),skills=ids(C.skills);
+ if(coreOnly)return core;
+ const [depth,lane]=String(d.id).split("-").map(Number),ordinal=Math.max(0,((depth||1)-1)*5+(lane||0)),extra=[];
+ const legacy=new Set(["pistol:pistol","shotgun:shotgun","rifle:rifle","shotgun:rifle"]);
+ // Small catalogs: all ordered pairs on each stage. Large ones: diagonal
+ // and rotating ordered pairs; each offset is covered across N stage slots.
+ for(let i=0;i<weapons.length;i++)for(const j of weapons.length<=4?weapons.map((_,j)=>j):[...new Set([i,(i+ordinal%weapons.length)%weapons.length])]){
+  const left=weapons[i],right=weapons[j];if(legacy.has(left+":"+right))continue;
+  extra.push({policy:"pair:"+left+":"+right,shopSeed:42,kind:"pair",left,right});
+ }
+ // Rotate targeted skills independently of weapon pairs; no Cartesian
+ // product of all skill levels. Actual offers/coins still decide purchases.
+ const n=Math.min(4,skills.length);
+ for(let i=0;i<n;i++){const skill=skills[(ordinal*n+i)%skills.length];extra.push({policy:"skill:"+skill,shopSeed:[42,97,211,563][i],kind:"skill",skill});}
+ // Sample interactions independently rather than crossing every possible
+ // skill vector with every weapon pair. Rotate two pairs per stage slot.
+ const synergies=skills.flatMap((a,i)=>skills.slice(i+1).map(b=>[a,b]));
+ for(let i=0;i<Math.min(2,synergies.length);i++){
+  const [a,b]=synergies[(ordinal*2+i)%synergies.length];extra.push({policy:"synergy:"+a+":"+b,shopSeed:i?97:42,kind:"synergy",skills:[a,b]});
+ }
+ if(weapons.length&&skills.length)for(let i=0;i<Math.min(2,weapons.length*skills.length);i++){
+  const k=(ordinal*2+i)%(weapons.length*skills.length),weapon=weapons[Math.floor(k/skills.length)],skill=skills[k%skills.length];
+  extra.push({policy:"hybrid:"+weapon+":"+skill,shopSeed:i?97:42,kind:"hybrid",weapon,skill});
+ }
+ return [...core,...extra];
+}
+function nominalDamage(build,policy){
+ if(!build||!policy?.weaponStats)return null;
+ const ss=policy.skillStats??{},skills=build.skills??{},hand=(id,level)=>{
+  const w=policy.weaponStats[id];if(!w||!(w.delay>0)||!Number.isFinite(w.damageGrowth))return null;
+  return w.damage*(1+(Math.max(1,level??1)-1)*w.damageGrowth)*(1+(skills.power??0)*(ss.power??0))*(w.count+(skills.multi??0)*(ss.multi??0))/w.delay*(1+(skills.rapid??0)*(ss.rapid??0));
+ };
+ const l=hand(build.left,build.leftLevel),r=hand(build.right,build.rightLevel);return l===null||r===null?null:Math.round((l+r)*100)/100;
+}
+function weaponRisk(C,d,rows){
+ const policy=d.progression?.policy??C.economyPolicy,baseline=rows.find(r=>r.mode==="shortest"&&r.policy==="save"&&r.answer?.passed);
+ const floor=nominalDamage(baseline?.build,policy),risks=[];
+ if(floor>0)for(const r of rows){const damage=nominalDamage(r.build,policy);if(r.answer?.passed===false&&damage!==null&&damage<floor*.8)risks.push({mode:r.mode,policy:r.policy,build:r.build,nominalDps:damage,baselineNominalDps:floor,kills:r.answer.kills,hp:r.answer.hp,reason:"LOW_NOMINAL_DAMAGE_WITH_ACTIVE_FAILURE"});}
+ return {scope:"theoretical projectile output without hit rate, crit, targeting, collision or overkill; diagnostic only",baselineNominalDps:floor,risks};
+}
+function describe(C,d,rows,{coreOnly=false,expectedModes=null}={}){
+ const plan=plans(C,d,{coreOnly}),byPolicy=new Map(plan.map(p=>[p.policy,p])),extra=rows.filter(r=>byPolicy.get(r.policy)?.kind!=="core").map(r=>{
+  const p=byPolicy.get(r.policy);if(!p)return null;
+  const has=skill=>(r.build?.skills?.[skill]??0)>0;
+  const attained=p.kind==="pair"?r.build?.left===p.left&&r.build?.right===p.right:p.kind==="synergy"?p.skills.every(has):p.kind==="hybrid"?(r.build?.left===p.weapon||r.build?.right===p.weapon)&&has(p.skill):has(p.skill);
+  return {mode:r.mode,policy:r.policy,attained,passed:attained?!!r.passed:null,actualBuildPassed:!!r.passed,build:r.build};
+ }).filter(Boolean);
+ const modes=expectedModes??[...new Set(rows.map(r=>r.mode))],expected=plan.length*modes.length;
+ return {revision,coreOnly,plannedPolicies:plan.length,expectedRows:expected,observedRows:rows.length,complete:rows.length===expected&&expected>0,extraObserved:extra.length,extraAttained:extra.filter(r=>r.attained).length,notAttained:extra.filter(r=>!r.attained).map(r=>({mode:r.mode,policy:r.policy})),extra,weaponRisk:weaponRisk(C,d,rows)};
+}
+function policySpec(policy){
+ if(typeof policy!=="string")return null;
+ const parts=policy.split(":");
+ if(parts.length===3&&parts[0]==="pair")return {kind:"pair",left:parts[1],right:parts[2]};
+ if(parts.length===2&&parts[0]==="skill")return {kind:"skill",skill:parts[1]};
+ if(parts.length===3&&parts[0]==="synergy")return {kind:"synergy",skills:parts.slice(1)};
+ if(parts.length===3&&parts[0]==="hybrid")return {kind:"hybrid",weapon:parts[1],skill:parts[2]};
+ return null;
+}
+return {revision,corePlans,plans,describe,policySpec,nominalDamage,weaponRisk};
+
+})();
 const exactCombatMemo=new Map();
 function exactMemo(key,calculate){if(exactCombatMemo.has(key))return cp(exactCombatMemo.get(key));const v=calculate();exactCombatMemo.set(key,cp(v));if(exactCombatMemo.size>128)exactCombatMemo.delete(exactCombatMemo.keys().next().value);return v;}
 // The sampled build panel is not a population probability. Rare power spikes
@@ -48,12 +117,13 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function purchase(s,policy){
   const bought=[];
   function buy(kind,id,side){const before=s.coins;const ok=kind==="skill"?C.buySkill(s,id):C.buyWeapon(s,side,id,true);if(ok)bought.push({kind,id,...(kind==="weapon"?{side,level:s.hands[side].owned[id]}:{level:s.skills[id]}),price:before-s.coins});return ok;}
-  if(policy==="mixed"||policy==="skill"){
-   const offers=(s.shop?.offers??[]).slice().sort((a,b)=>["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(a)-["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(b));
-   for(const id of offers){if(C.skillPrice(s,id)<=s.coins&&buy("skill",id)&&policy==="mixed")break;}
+  const spec=coverage.policySpec(policy);
+  if(policy==="mixed"||policy==="skill"||["skill","synergy","hybrid"].includes(spec?.kind)){
+   const offers=(s.shop?.offers??[]).filter(id=>spec?.kind==="synergy"?spec.skills.includes(id):!["skill","hybrid"].includes(spec?.kind)||id===spec.skill).slice().sort((a,b)=>["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(a)-["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(b));
+   for(const id of offers){if(C.skillPrice(s,id)<=s.coins&&buy("skill",id)&&(policy==="mixed"||spec?.kind==="hybrid"))break;}
   }
-  if(["weapon","shotgun","rifle","split","mixed"].includes(policy)){
-   for(let n=0;n<40;n++){const choices=[0,1].map(side=>({side,id:policy==="shotgun"?"shotgun":policy==="rifle"?"rifle":policy==="split"||policy==="mixed"?(side===0?"shotgun":"rifle"):s.hands[side].equipped})).filter(q=>(s.hands[q.side].owned[q.id]??0)<s.labEconomy.weaponLevelCap&&C.weaponPrice(s,q.side,q.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side);if(!choices.length||!buy("weapon",choices[0].id,choices[0].side)||policy==="mixed")break;}
+  if(["weapon","shotgun","rifle","split","mixed"].includes(policy)||["pair","hybrid"].includes(spec?.kind)){
+   for(let n=0;n<40;n++){const choices=[0,1].map(side=>({side,id:spec?.kind==="pair"?(side===0?spec.left:spec.right):spec?.kind==="hybrid"?spec.weapon:policy==="shotgun"?"shotgun":policy==="rifle"?"rifle":policy==="split"||policy==="mixed"?(side===0?"shotgun":"rifle"):s.hands[side].equipped})).filter(q=>(s.hands[q.side].owned[q.id]??0)<s.labEconomy.weaponLevelCap&&C.weaponPrice(s,q.side,q.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side);if(!choices.length||!buy("weapon",choices[0].id,choices[0].side)||policy==="mixed"||spec?.kind==="hybrid")break;}
   }return bought;
  }
  const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;
@@ -83,6 +153,26 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   if(!validHintRoute(route,def.duration))return null;
   const answer=runNormal({...d,route},{...def,route},state,{growth:true});
   return {answer,route,...(answer.passed?{hint:{key:routeKey(d,def,state),route:cp(route)}}:{})};
+ }
+ // Isolate a possible global weapon-stat issue before rebuilding a stage.
+ // This is an A/B counterfactual, never an attained-growth pass or a
+ // production economy mutation. Only the equipped nonstarter weapons are
+ // changed; route, seed, levels, skills, prices, stage and all other stats
+ // stay constant. Stop at the first measured active pass.
+ function weaponSensitivity(d,def,scenario){
+  if(!scenario?.state?.labEconomy||!validHintRoute(scenario.route,def.duration))return {experimentalOnly:true,rows:[],reason:"MISSING_EXACT_STATE_OR_ROUTE"};
+  const original=scenario.state,build=economy.build(original),ids=[...new Set([build.left,build.right])].filter(id=>id!=="pistol"&&original.labEconomy.weaponStats?.[id]);
+  if(!ids.length)return {experimentalOnly:true,rows:[],reason:"NO_NONSTARTER_EQUIPPED"};
+  const rows=[];
+  for(const factor of [1,1.1,1.2,1.3]){
+   const state=cp(original),p=state.labEconomy;
+   for(const id of ids)p.weaponStats[id].damage=Math.round(p.weaponStats[id].damage*factor*1000)/1000;
+   state.labEconomy=C.validateEconomy(p);
+   const r=repairWitness(d,def,state,scenario.route),a=r.answer;
+   rows.push({factor,weaponIds:ids,nominalDps:coverage.nominalDamage(build,p),passed:a.passed,hp:a.hp,kills:a.kills,flags:a.flags});
+   if(a.passed)break;
+  }
+  return {experimentalOnly:true,scope:"fixed attained build and route; hypothetical damage only; actual acquisition, idle, other stages and full balance unverified",rows};
  }
  function answerFor(d,def,state,options={}){
   const hintKey=routeKey(d,def,state),key=hintKey;
@@ -148,7 +238,8 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   return {mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};
  }
  function buildStates(d,options={}){
-  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly]);
+  const coreOnly=options.coreOnly??!!options.shortestOnly,policyPlans=coverage.plans(C,d,{coreOnly});
+  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly,coreOnly]);
   if(stateCache.has(cacheKey)){
    const cached=stateCache.get(cacheKey);
    if(options.onState&&!cached.errors.length)for(let i=0;i<cached.states.length;i++)if(options.onState(cached.states[i])===false)return {...cached,states:cached.states.slice(0,i+1),partial:true};
@@ -164,17 +255,18 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   // The shortest panel was already settled with identical economy inputs.
   // Retain all nine actual state/ledger rows; never reuse partial or failed
   // panels. Evaluate them against the full gate before extended acquisition.
-  const shortest=options.shortestOnly?null:stateCache.get(JSON.stringify([d.id,d.progression??{},!!options.priorOnly,true]));
-  let remaining=plans;
+  const shortest=options.shortestOnly&&coreOnly?null:stateCache.get(JSON.stringify([d.id,d.progression??{},!!options.priorOnly,true,true]));
+  let remaining=plans,reusedShortest=false;
   if(shortest&&!shortest.errors.length&&shortest.states.length===9&&JSON.stringify(shortest.paths.shortest)===JSON.stringify(paths.shortest)){
-   remaining=plans.slice(1);
+   reusedShortest=true;
    for(const state of shortest.states){
     states.push(state);shortestStateReuses++;
     if(options.onState&&options.onState(state)===false){partial=true;break;}
    }
   }
   if(partial)remaining=[];
-  panel: for(const [mode,route] of remaining)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
+  panel: for(const [mode,route] of remaining)for(const {policy,shopSeed,kind} of policyPlans){
+   if(reusedShortest&&mode==="shortest"&&kind==="core")continue;
    const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];
    try{
     for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
@@ -233,7 +325,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   // The full build panel/target evidence is still evaluated below, with the
   // existing exact route/settlement/target memo retained across both phases.
   if(options.fast&&!options.shortestOnly){
-   const early=audit(d,definition,{...options,shortestOnly:true});
+   const early=audit(d,definition,{...options,shortestOnly:true,coreOnly:true});
    if(!early.passed){shortestRejects++;return {...early,partial:true,scope:"shortest path rejected before extended panel; not full growth certification"};}
   }
   const cache=new Map(),rows=[],flags=[];
@@ -257,14 +349,15 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   }
   const pack=buildStates(d,options.fast?{...options,onState:evaluate}:options);
   flags.push(...pack.errors.map(x=>x.reason));
-  const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:movementBalance(rows),scope:options.shortestOnly?"actual shortest reachable clear path; early design gate only":"actual connected first-clear paths; ordinary movement panel and separately observed jackpot/completionist growth; unbounded farming excluded"});
+  const coreOnly=options.coreOnly??!!options.shortestOnly,expectedModes=options.shortestOnly||JSON.stringify(pack.paths.shortest)===JSON.stringify(pack.paths.extended)?["shortest"]:["shortest","extended"];
+  const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:{...movementBalance(rows),...(C.weapons?.length?{coverage:coverage.describe(C,d,rows,{coreOnly,expectedModes})}:{})},scope:options.shortestOnly?"actual shortest reachable clear path; early design gate only":"actual connected first-clear paths; sampled catalog interaction coverage, ordinary movement and separate jackpot/completionist growth; not exhaustive; unbounded farming excluded"});
   if(options.fast&&(flags.length||pack.partial))return result(true);
   if(!options.fast)for(const state of pack.states)evaluate(state);
   const balance=movementBalance(rows);
   if(!balance.ordinaryBuilds)flags.push("GROWTH_COVERAGE_INCOMPLETE");
-  else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");
+  else if(!balance.passed||!movementBalance(rows.filter(r=>!coverage.policySpec(r.policy))).passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
- return {buildStates,audit,answerFor,repairWitness,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,peerAttempts,peerWins,shortestStateReuses})};
+ return {buildStates,audit,answerFor,repairWitness,weaponSensitivity,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,peerAttempts,peerWins,shortestStateReuses})};
 }
-module.exports={factory,growthTier,movementBalance,BALANCE_REVISION};
+module.exports={factory,growthTier,movementBalance,BALANCE_REVISION,coverage};

@@ -1,0 +1,48 @@
+{
+  "experimentalOnly": true,
+  "scope": "fixed attained build and route; hypothetical damage only; actual acquisition, idle, other stages and full balance unverified",
+  "rows": [
+    {
+      "factor": 1,
+      "weaponIds": [
+        "shotgun",
+        "rifle"
+      ],
+      "nominalDps": 111.37,
+      "passed": false,
+      "hp": 0,
+      "kills": 109,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "factor": 1.1,
+      "weaponIds": [
+        "shotgun",
+        "rifle"
+      ],
+      "nominalDps": 122.51,
+      "passed": false,
+      "hp": 3.560000000000038,
+      "kills": 136,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ]
+    },
+    {
+      "factor": 1.2,
+      "weaponIds": [
+        "shotgun",
+        "rifle"
+      ],
+      "nominalDps": 133.64,
+      "passed": true,
+      "hp": 101.05000000000007,
+      "kills": 136,
+      "flags": []
+    }
+  ],
+  "elapsedMs": 6489
+}
