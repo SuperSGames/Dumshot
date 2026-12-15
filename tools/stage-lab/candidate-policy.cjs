@@ -90,7 +90,7 @@ function plan(stage){
  const evidence=saved?.evidence??detail.evidence;
  const cause=flags.slice().sort().join("|")||"initial";
  const context=witness?.nearby?.length?"obstacle":witness?.nearEnemies?.length?"crowd":evidence?.sources?.[0]?.category??"unknown";
- return {flags,cause,context,witness,evidence,idleFailure:!!detail.idleScenario||!!detail.idle&&detail.idle!=="lost",idleScenario:detail.idleScenario,base:saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft};
+ return {flags,cause,context,witness,evidence,growthScenario:saved?.growthScenario??detail.growthScenario??null,idleFailure:!!detail.idleScenario||!!detail.idle&&detail.idle!=="lost",idleScenario:detail.idleScenario,base:saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft};
 }
 function record(stage,choice,passed){
  const stats=stage.repairStats??={};
@@ -130,7 +130,7 @@ function targetedPinRecipe(L,base,plan){
  return equal(composition(d),composition(base))?d:null;
 }
 function propose(L,stage,variant,others,preflight,rates={}){
- const {flags,cause,context,witness,evidence,idleFailure,idleScenario,base}=plan(stage);
+ const {flags,cause,context,witness,evidence,growthScenario,idleFailure,idleScenario,base}=plan(stage);
  const tutorial=L.allowsRepeatedMovement?.({
   id:stage.id,tier:stage.tier,progression:stage.settings?.progression
  })??false;
@@ -143,7 +143,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
   const targeted=base&&flags.length&&pass<2;
   // A repeated no-input failure needs measured attack reach/geometry, not more blind tuning.
   const measuredTrial=targeted&&pass===0&&variant===0&&turn>=1&&idleScenario&&L.previewIdle&&L.measuredRepair;
-  const routeTrial=targeted&&pass===0&&L.previewRoute&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
+  const routeTrial=targeted&&pass===0&&L.previewRoute&&!growthScenario&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
   const legacyProbe=v=>[0,4,5,1,2,3][(v+turn*3)%6];
   const legacyWindow=v=>routeTrial&&L.refineWindow&&v!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route?.length>10;
   // Measured tactical-4 improved three real fragile paths and passed full
@@ -255,6 +255,15 @@ function propose(L,stage,variant,others,preflight,rates={}){
       }catch(error){if(error.message==="yield combat slice")throw error;}
      }
     }
+    if(!draft&&growthScenario?.state&&witness?.nearby?.length){
+     // Preserve layout and pressure, move only the observed blocker; every
+     // candidate repeats the exact acquired build before normal local screen.
+     if(variant===0&&pass===0&&witness.reason==="CHASE_STUCK"){
+      const p=require("./growth-interior-corridor-pilot.cjs").propose(L,base,growthScenario.state,growthScenario.route,witness,4);
+      if(p.draft)draft=p.draft;
+     }
+     if(!draft)draft=L.repairBlockerCorridor?.(base,witness,round);
+    }
     if(!draft)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
    }
    else if(strategy==="seed")draft=structuredClone(base);
@@ -264,6 +273,10 @@ function propose(L,stage,variant,others,preflight,rates={}){
    if(tried.has(hash)||(flags.length&&hash===prior))continue;
    const check=preflight(draft);
    if(!check.passed){failures.push(...check.flags);continue;}
+   if(growthScenario?.state){
+    const exact=L.candidateGrowth([]).answerFor(draft,L.compile(draft).definition,growthScenario.state);
+    if(!exact.answer.passed){failures.push(...(exact.answer.flags??["GROWTH_ANSWER_FAIL"]));continue;}
+   }
    let similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));
    if(similarity>=.85){failures.push("DUPLICATE");continue;}
    const rate=shared?(shared.wins+1)/(shared.attempts+2):.5;

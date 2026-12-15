@@ -58,15 +58,31 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function answerFor(d,def,state){
   const key=[d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");
   if(routeCache.has(key))return routeCache.get(key);
-  let route=def.route,answer=runNormal({...d,route},def,state,{growth:true});
+  let route=def.route,answer=runNormal({...d,route},def,state,{growth:true}),source="authored",nearMiss=null;
+  function tryRoute(row){
+   if(!row.proof.won||row.route.length<2||row.route.length>40)return false;
+   const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
+   if(checked.passed){route=row.route;answer=checked;source=row.name;return true;}
+   if(!nearMiss||Number(!!checked.witness)>Number(!!nearMiss.answer.witness)||!!checked.witness===!!nearMiss.answer.witness&&checked.kills>nearMiss.answer.kills)
+    nearMiss={route:row.route,answer:checked,source:row.name};
+   return false;
+  }
+  // Try one bounded, visible-state pack-aware drive before scanning six
+  // legacy movement strategies. Every drive still requires an independent
+  // normal-input replay; a drive's own win is not proof of no stuck enemies.
+  if(!answer.passed&&def.design?.packBurst){
+   const r=require("./route-recovery-pilot.cjs").drive(C,d.id,def,state,"pack-aware");
+   tryRoute({...r,name:"pack-aware"});
+  }
   if(!answer.passed){
-   const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,def,state,{limit:def.duration>=35?6:4,force:true});
-   for(const row of probe.rows.filter(x=>x.proof.won&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
-    const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
-    if(checked.passed){route=row.route;answer=checked;break;}
+   const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate);
+   for(const [start,limit] of [[0,4],[4,2]]){
+    const p=probe.probe(d.id,def,state,{start,limit,force:true,tacticalOnly:true});
+    for(const row of p.rows.filter(x=>x.proof.won).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent))if(tryRoute(row))break;
+    if(answer.passed)break;
    }
   }
-  const result={answer,route,source:route===def.route?"authored":"weapon-aware"};
+  const result={answer,route,source,nearMiss};
   routeCache.set(key,result);return result;
  }
  function* replayPredecessor(id,def,state,route){
@@ -99,9 +115,16 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
      let game=memo.get(k);
      if(!game){
       const selected=answerFor(source.draft,def,s),route=selected.route;
+      const failure=(reason)=>{
+       const measured=selected.nearMiss?.answer??selected.answer;
+       const e=Error("predecessor replay failed "+id);
+       e.growthFailure={reason,flags:measured.flags??[],witness:measured.witness??null,evidence:measured.damageEvidence??null,route:selected.nearMiss?.route??route,source:selected.nearMiss?.source??selected.source,build:economy.build(s),state:cp(s),result:measured.result,hp:measured.hp,kills:measured.kills};
+       return e;
+      };
+      if(!selected.answer.passed)throw failure("ACTIVE_ANSWER_FAILED");
       const proof=require("../combat-slice.cjs").replay(["growth-predecessor",id,def,s,route],
        ()=>replayPredecessor(id,def,s,route));
-      if(!proof)throw Error("predecessor replay failed "+id);
+      if(!proof)throw failure("GEOMETRY_OR_REPLAY_FAILED");
       game=proof;
       memo.set(k,game);
      }
@@ -112,7 +135,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
     }
     if(!C.pathOpen(s,C.node(seed,...d.id.split("-").map(Number))))throw Error("target not unlocked");
     states.push({mode,policy,shopSeed,route:route.slice(),build:economy.build(s),coins:s.coins,ledger,state:s});
-   }catch(e){if(e.message==="yield combat slice")throw e;errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",predecessor:/predecessor replay failed ([0-9]+-[0-4])/.exec(e.message)?.[1]??null,error:e.message,ledger});}
+   }catch(e){if(e.message==="yield combat slice")throw e;errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",predecessor:/predecessor replay failed ([0-9]+-[0-4])/.exec(e.message)?.[1]??null,error:e.message,ledger,...(e.growthFailure?{failure:e.growthFailure}:{})});}
   }
   const result={paths,states,errors,invalid};stateCache.set(cacheKey,result);return result;
  }
@@ -132,7 +155,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    const movementException=cleanNonDeath&&(tier.tier!=="ordinary"||!hasTimeout);
    if(!idle.passed&&!movementException)flags.push(idle.stuck||idle.overlap||idle.reason==="MONSTER_STUCK"||idle.reason==="MONSTER_OVERLAP"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");
    if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
-   rows.push({...proof,...tier,buildKey:k,idle,answer,movementException,route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
+   rows.push({...proof,...tier,buildKey:k,idle,answer,movementException,...(answer&&!answer.passed?{failure:{reason:"ACTIVE_ANSWER_FAILED",flags:(selected?.nearMiss?.answer??answer).flags??[],witness:(selected?.nearMiss?.answer??answer).witness??null,evidence:(selected?.nearMiss?.answer??answer).damageEvidence??null,route:selected?.nearMiss?.route??selected?.route,source:selected?.nearMiss?.source??selected?.source,build:proof.build,state:cp(state)}}:{}),route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
    if(options.fast&&flags.length)return result(true);
   }
   const balance=movementBalance(rows);

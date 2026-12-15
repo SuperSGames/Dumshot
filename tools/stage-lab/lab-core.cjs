@@ -809,7 +809,7 @@ function* simulateRhythm(d,definition,state,options){
  const payoff={firstKillTick:null,groups:0,largest:0};
  const g=C.verificationStart(copy(state),d.id,definition),stop=C.arenaTick(definition),last=definition.spawns.at(-1)[0],intro=Number(d.id.split("-")[0])<=3&&d.tier!==3;
  g.trace=[];const feel=funAnalysis.hooks({});feel.start(g);const emitters=new Map(),projectiles=new Map(),damageBySource={},unattributed={amount:0,count:0};let traceCursor=0,witness=null;
- let i=0,minHp=g.hp,peakBullets=0,peakEnemies=0,early=0,late=0,earlyN=0,lateN=0,launchesBefore=0,launchesAfter=0,previousLaunches=0,quiet=0,longestQuiet=0,stuck=null;const monitor=stuckMonitor();
+ let i=0,minHp=g.hp,geometryOverlap=false,peakBullets=0,peakEnemies=0,early=0,late=0,earlyN=0,lateN=0,launchesBefore=0,launchesAfter=0,previousLaunches=0,quiet=0,longestQuiet=0,stuck=null;const monitor=stuckMonitor();
   let crowdSamples=0,overlapSamples=0,chainSamples=0,overlapRun=0,chainRun=0,maxOverlapRun=0,maxChainRun=0,peakOverlap=0,peakChain=0;const crowdFailures=[];
  let activeSamples=0,dualSamples=0,largeSamples=0,largeMixed=0,largeCoverMissing=0,nearPursuit=0,nearRanged=0,pressureRows=[],bucket={n:0,pressure:0,dirs:0,dual:0},emptyTail=0;
  for(let j=0;j<(d.duration+45)*60&&!g.result;j++){while(i+1<d.route.length&&d.route[i+1][0]<=g.tick)i++;g.targetX=d.route[i][1];g.targetY=d.route[i][2];const beforeHp=g.hp;for(const e of g.enemies)emitters.set(e.uid,{kind:e.type,large:!!e.behavior?.screenPattern,bornTick:e.bornTick});for(const t of g.turrets)emitters.set(t.id,{kind:"turret",col:t.col,row:t.row});feel.before(g);const priorKills=g.kills;C.step(g,C.TICK);feel.after(g);
@@ -819,7 +819,9 @@ function* simulateRhythm(d,definition,state,options){
   payoff.largest=Math.max(payoff.largest,group);
   const hits=[];for(;traceCursor<g.trace.length;traceCursor++){const e=g.trace[traceCursor];if(e.event==="launch")projectiles.set(e.id,e);if(e.event==="hit"){const l=projectiles.get(e.id);if(l)hits.push({...l,hitTick:e.tick});}}
   const loss=Math.max(0,beforeHp-g.hp),total=hits.reduce((n,e)=>n+Math.max(0,e.damage??0),0);if(loss>0&&total>0){for(const e of hits){const actor=emitters.get(e.source),category=actor?.large?"large":actor?.kind==="turret"?"turret":actor?.kind??"unknown",key=category+"|"+e.source,v=damageBySource[key]??={category,source:e.source,...actor,amount:0,count:0,peak:0,tick:e.hitTick};const amount=loss*(e.damage??0)/total;v.amount+=amount;v.count++;if(amount>v.peak){v.peak=amount;v.tick=e.hitTick;}}}else if(loss>0){unattributed.amount+=loss;unattributed.count++;}
-  minHp=Math.min(minHp,g.hp);peakBullets=Math.max(peakBullets,g.hostile.length);if(stuck=monitor(g)){const e=g.enemies.find(x=>x.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}
+  minHp=Math.min(minHp,g.hp);
+  if(options.growth){const blocked=C.blocked(g,g.x,g.y)?g:g.enemies.find(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12));if(blocked){geometryOverlap=true;witness=geometryWitness(g,blocked);break;}}
+  peakBullets=Math.max(peakBullets,g.hostile.length);if(stuck=monitor(g)){const e=g.enemies.find(x=>x.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}
   const visible=g.enemies.filter(e=>e.hp>0&&e.x>=0&&e.x<=414&&e.y>=0&&e.y<=680).length;peakEnemies=Math.max(peakEnemies,visible);
   if(g.tick%15===0){const ordinary=g.enemies.filter(e=>e.hp>0&&!e.behavior?.screenPattern&&e.x>=0&&e.x<=414&&e.y>=0&&e.y<=680),large=g.enemies.some(e=>e.hp>0&&e.behavior?.screenPattern),near=ordinary.filter(e=>Math.hypot(e.x-g.x,e.y-g.y)<180),ranged=g.hostile.filter(e=>Math.hypot(e.x-g.x,e.y-g.y)<180),sectors=new Set(near.map(e=>Math.floor((Math.atan2(e.y-g.y,e.x-g.x)+Math.PI)/(Math.PI/2))%4));const cover=g.obstacles.filter(o=>{const r=C.obstacleRect(g,o);return o.kind!=="turret_base"&&r.y<650&&r.y+r.h>30;}).length;const dual=ordinary.length>0&&(large||g.hostile.length>0);activeSamples+=+(ordinary.length>0||large||g.hostile.length>0);dualSamples+=+dual;largeSamples+=+large;largeMixed+=+(large&&ordinary.length>0);largeCoverMissing+=+(large&&cover<3);nearPursuit+=near.length;nearRanged+=ranged.length;bucket.n++;bucket.pressure+=Math.min(10,near.length*1.2+ranged.length*.8+(large?1:0));bucket.dirs+=sectors.size;bucket.dual+=+dual;if(g.tick%120===0){pressureRows.push({tick:g.tick,pressure:bucket.pressure/bucket.n,directions:bucket.dirs/bucket.n,mixed:bucket.dual/bucket.n});bucket={n:0,pressure:0,dirs:0,dual:0};}const q=crowdFrame(g.enemies);if(q.n>=4){crowdSamples++;const badOverlap=q.overlap>=3&&q.overlapRatio>=.25,badChain=q.chain>=5;overlapSamples+=+badOverlap;chainSamples+=+badChain;overlapRun=badOverlap?overlapRun+1:0;chainRun=badChain?chainRun+1:0;maxOverlapRun=Math.max(maxOverlapRun,overlapRun);maxChainRun=Math.max(maxChainRun,chainRun);peakOverlap=Math.max(peakOverlap,q.overlapRatio);peakChain=Math.max(peakChain,q.chain);if((badOverlap||badChain)&&crowdFailures.length<12)crowdFailures.push({tick:g.tick,...q});}else{overlapRun=0;chainRun=0;}}
    const delta=g.threats.launched-previousLaunches;previousLaunches=g.threats.launched;if(g.tick<stop)launchesBefore+=delta;else launchesAfter+=delta;
@@ -832,8 +834,9 @@ function* simulateRhythm(d,definition,state,options){
   if(payoff.groups<Math.ceil(d.duration/8))flags.push("SPARSE_MULTI_KILLS");
  }
  if(maxOverlapRun>=4||overlapSamples/Math.max(1,crowdSamples)>.12)flags.push("CROWD_OVERLAP");if(maxChainRun>=6||chainSamples/Math.max(1,crowdSamples)>.18)flags.push("CROWD_SINGLE_FILE");
-  if(stuck)flags.push("MONSTER_STUCK");if(g.result!=="won"||(definition.bossEncounter?!g.bossKilled:g.escaped||g.kills!==definition.spawns.length))flags.push("ALL_KILLS_PLAYTEST_FAILED");
- if(minHp<g.maxHp*(intro?.4:.25))flags.push("PLAYTEST_HP_MARGIN");
+  if(stuck)flags.push("MONSTER_STUCK");if(geometryOverlap)flags.push("MONSTER_OVERLAP");if(g.result!=="won"||(definition.bossEncounter?!g.bossKilled:g.escaped||g.kills!==definition.spawns.length))flags.push("ALL_KILLS_PLAYTEST_FAILED");
+ // Keep the forgiving tutorial baseline, but acquired weapon builds use the documented 25% active-clear floor.
+ if(minHp<g.maxHp*((intro&&!options.growth) ? .4 : .25))flags.push("PLAYTEST_HP_MARGIN");
  if(bucket.n)pressureRows.push({tick:g.tick,pressure:bucket.pressure/bucket.n,directions:bucket.dirs/bucket.n,mixed:bucket.dual/bucket.n});
  const mixedFraction=largeMixed/Math.max(1,largeSamples),coverFraction=largeCoverMissing/Math.max(1,largeSamples),rangedShare=nearRanged/Math.max(1,nearPursuit+nearRanged),pressureRange=pressureRows.length?Math.max(...pressureRows.map(p=>p.pressure))-Math.min(...pressureRows.map(p=>p.pressure)):0;
  if(!options.growth&&largeSamples>=4&&mixedFraction<.45)flags.push("LIVE_LARGE_SOLO_PHASE");if(!options.growth&&largeCoverMissing>=3&&coverFraction>.15)flags.push("LIVE_LARGE_COVER_GAP");if(!options.growth&&activeSamples>=24&&pressureRange<1.2)flags.push("FLAT_PRESSURE_RHYTHM");
@@ -844,7 +847,7 @@ function* simulateRhythm(d,definition,state,options){
  const experience={ticks:m.ticks,bursts:m.bursts.length,peakRollingKills:m.peakRollingKills,relief:m.reliefCount,
   dry:m.episodes.filter(e=>e.kind==="no-kill").length,emptyTicks:m.emptyTicks,nearBulletTicks:m.nearBulletTicks,
   warnings:m.warningEvents,launches:m.launchEvents,pressureTicks:m.pressureTicks};
- return {passed:!flags.length,flags,payoff,experience,stuck,witness,damageEvidence:{sources:Object.values(damageBySource).sort((a,b)=>b.amount-a.amount),unattributed},remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,bornTick:e.bornTick,screenPattern:!!e.behavior?.screenPattern})).slice(0,12),result:stuck?"stuck":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures},composition:{largeSamples,mixedFraction,coverFraction,rangedShare,dualFraction:dualSamples/Math.max(1,activeSamples),pressureRange,pressureRows}};
+ return {passed:!flags.length,flags,payoff,experience,stuck,witness,damageEvidence:{sources:Object.values(damageBySource).sort((a,b)=>b.amount-a.amount),unattributed},remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,bornTick:e.bornTick,screenPattern:!!e.behavior?.screenPattern})).slice(0,12),result:stuck?"stuck":geometryOverlap?"overlap":g.result??"timeout",kills:g.kills,hp:g.hp,minHp,seconds:g.tick/60,earlyMeanEnemies:before,lateMeanEnemies:after,peakBullets,peakEnemies,launchesBefore,launchesAfter,longestQuietSeconds:longestQuiet/60,crowd:{samples:crowdSamples,overlapSamples,chainSamples,peakOverlap,peakChain,maxOverlapSeconds:maxOverlapRun*.25,maxChainSeconds:maxChainRun*.25,failures:crowdFailures},composition:{largeSamples,mixedFraction,coverFraction,rangedShare,dualFraction:dualSamples/Math.max(1,activeSamples),pressureRange,pressureRows}};
 }
 function requiredComposition(d,def){
  const flags=[],boss=d.tier===3,depth=Number(d.id.split("-")[0]);
@@ -962,11 +965,10 @@ function moveBlockerCorridor(d,witness,round=0){
  const source=witness.nearby.find(n=>objects.some(o=>o.col===n.col&&o.row===n.row));
  const o=source&&objects.find(x=>x.col===source.col&&x.row===source.row);if(!o)return null;
  const width=OBSTACLES[o.kind]??1,side=o.col===0?1:o.col+width===5?-1:0;
- if(!side)return null;
  const occupied=(col,row)=>objects.some(x=>x!==o&&x.row===row&&col<x.col+(OBSTACLES[x.kind]??1)&&col+width>x.col);
- const candidates=[];for(const offset of [1,2])for(const rowOffset of [0,-1,1,-2,2]){
-  const col=o.col+side*offset,row=o.row+rowOffset;
-  if(col<1||col+width>4||row>-1||occupied(col,row))continue;
+ const candidates=[];for(const direction of side?[side]:[-1,1])for(const offset of [1,2])for(const rowOffset of [0,-1,1,-2,2]){
+  const col=o.col+direction*offset,row=o.row+rowOffset;
+  if(col<(side?1:0)||col+width>(side?4:5)||row>-1||occupied(col,row))continue;
   candidates.push([col,row]);
  }
  if(!candidates.length)return null;

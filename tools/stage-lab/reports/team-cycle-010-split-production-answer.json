@@ -1,0 +1,206 @@
+{
+  "scope": "actual acquired split build; production answer solver, no full growth certification",
+  "proofRevision": "01891f1727a2d3010c487a6b40eaba0487d9150877b0b1d2aa70e9b5c2521b4c",
+  "displayId": "1-2",
+  "build": {
+    "left": "shotgun",
+    "right": "rifle",
+    "leftLevel": 1,
+    "rightLevel": 1,
+    "skills": {}
+  },
+  "ledger": [
+    {
+      "id": "1-1",
+      "earned": 162,
+      "killCoins": 114,
+      "clearCoins": 48,
+      "slot": {
+        "version": 2,
+        "reels": [
+          "speed",
+          "power",
+          "armor"
+        ],
+        "kind": "single",
+        "id": null,
+        "match": 1,
+        "claimed": null
+      },
+      "offers": [
+        "speed",
+        "power",
+        "armor"
+      ],
+      "discount": {
+        "kind": "weapon",
+        "amount": 0.2
+      },
+      "purchases": [
+        {
+          "kind": "weapon",
+          "id": "shotgun",
+          "side": 0,
+          "level": 1,
+          "price": 56
+        },
+        {
+          "kind": "weapon",
+          "id": "rifle",
+          "side": 1,
+          "level": 1,
+          "price": 64
+        }
+      ],
+      "remaining": 42,
+      "build": {
+        "left": "shotgun",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      }
+    }
+  ],
+  "source": "pack-aware",
+  "passed": true,
+  "result": "won",
+  "flags": [],
+  "kills": 106,
+  "expected": 106,
+  "hp": 58.94100000000009,
+  "minHp": 58.94100000000009,
+  "route": [
+    [
+      0,
+      207,
+      460
+    ],
+    [
+      90,
+      309,
+      355
+    ],
+    [
+      180,
+      309,
+      270
+    ],
+    [
+      270,
+      249,
+      185
+    ],
+    [
+      360,
+      105,
+      185
+    ],
+    [
+      540,
+      48,
+      100
+    ],
+    [
+      630,
+      48,
+      185
+    ],
+    [
+      720,
+      249,
+      185
+    ],
+    [
+      810,
+      366,
+      100
+    ],
+    [
+      900,
+      165,
+      185
+    ],
+    [
+      990,
+      105,
+      100
+    ],
+    [
+      1080,
+      207,
+      270
+    ],
+    [
+      1170,
+      249,
+      100
+    ],
+    [
+      1260,
+      366,
+      100
+    ],
+    [
+      1350,
+      48,
+      185
+    ],
+    [
+      1440,
+      366,
+      100
+    ],
+    [
+      1530,
+      105,
+      100
+    ],
+    [
+      1620,
+      105,
+      270
+    ],
+    [
+      1710,
+      249,
+      185
+    ],
+    [
+      1800,
+      309,
+      100
+    ],
+    [
+      1890,
+      366,
+      100
+    ],
+    [
+      1980,
+      165,
+      270
+    ],
+    [
+      2070,
+      48,
+      185
+    ],
+    [
+      2160,
+      48,
+      100
+    ],
+    [
+      2340,
+      207,
+      270
+    ],
+    [
+      2430,
+      366,
+      185
+    ]
+  ],
+  "witness": null
+}

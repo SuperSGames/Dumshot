@@ -12,6 +12,9 @@ function kindFor(stage){
  return null;
 }
 function drive(C,id,def,state,kind,profile={}){
+ return require("../combat-slice.cjs").replay(["growth-visible-drive-v1",id,def,state,kind,profile],()=>driveFrames(C,id,def,state,kind,profile));
+}
+function* driveFrames(C,id,def,state,kind,profile={}){
  const pack=kind==="pack-aware",clear=C.visibleSegment??((g,x,y,nx,ny,r)=>C.wallHit(g,x,y,nx,ny,r)===Infinity);
  const short=state.hands.filter(h=>h.equipped==="shotgun").length,desired=profile.desired??((short===2?105:short===1?150:215)+25);
  const period=Math.max(60,Math.ceil((def.duration+25)*60/39/15)*15);
@@ -48,6 +51,7 @@ function drive(C,id,def,state,kind,profile={}){
   }
   const target=route.at(-1);g.targetX=target[1];g.targetY=target[2];const k=g.kills,c=g.burstCharge;metrics.step();
   if(g.kills-k>=2)groups++;if(c>=120&&g.burstCharge<120)bursts++;
+  if(g.tick%60===0)yield;
  }
  return {route,proof:metrics.result(),groups,bursts};
 }
