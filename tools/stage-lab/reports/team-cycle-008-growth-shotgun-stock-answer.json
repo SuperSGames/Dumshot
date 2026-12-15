@@ -1,0 +1,369 @@
+{
+  "answer": {
+    "passed": true,
+    "flags": [],
+    "payoff": {
+      "firstKillTick": 126,
+      "groups": 11,
+      "largest": 5
+    },
+    "experience": {
+      "ticks": 2366,
+      "bursts": 21,
+      "peakRollingKills": 13,
+      "relief": 2,
+      "dry": 0,
+      "emptyTicks": 28,
+      "nearBulletTicks": 29,
+      "warnings": 10,
+      "launches": 12,
+      "pressureTicks": 1370
+    },
+    "stuck": null,
+    "witness": null,
+    "damageEvidence": {
+      "sources": [],
+      "unattributed": {
+        "amount": 35.71749999999997,
+        "count": 17
+      }
+    },
+    "remaining": [],
+    "result": "won",
+    "kills": 106,
+    "hp": 164.28250000000003,
+    "minHp": 164.28250000000003,
+    "seconds": 39.43333333333333,
+    "earlyMeanEnemies": 22.717561521252797,
+    "lateMeanEnemies": 0,
+    "peakBullets": 4,
+    "peakEnemies": 39,
+    "launchesBefore": 12,
+    "launchesAfter": 0,
+    "longestQuietSeconds": 0.45,
+    "crowd": {
+      "samples": 142,
+      "overlapSamples": 0,
+      "chainSamples": 5,
+      "peakOverlap": 0.13333333333333333,
+      "peakChain": 5,
+      "maxOverlapSeconds": 0,
+      "maxChainSeconds": 1.25,
+      "failures": [
+        {
+          "tick": 600,
+          "n": 17,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 615,
+          "n": 18,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 630,
+          "n": 18,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 645,
+          "n": 18,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 660,
+          "n": 18,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        }
+      ]
+    },
+    "composition": {
+      "largeSamples": 22,
+      "mixedFraction": 1,
+      "coverFraction": 0,
+      "rangedShare": 0.03441295546558704,
+      "dualFraction": 0.5064102564102564,
+      "pressureRange": 9.85,
+      "pressureRows": [
+        {
+          "tick": 120,
+          "pressure": 0.15,
+          "directions": 0.125,
+          "mixed": 0
+        },
+        {
+          "tick": 240,
+          "pressure": 1.5,
+          "directions": 0.875,
+          "mixed": 0
+        },
+        {
+          "tick": 360,
+          "pressure": 2.4499999999999997,
+          "directions": 1.5,
+          "mixed": 1
+        },
+        {
+          "tick": 480,
+          "pressure": 2.0999999999999996,
+          "directions": 1.625,
+          "mixed": 0.75
+        },
+        {
+          "tick": 600,
+          "pressure": 5.55,
+          "directions": 2.25,
+          "mixed": 1
+        },
+        {
+          "tick": 720,
+          "pressure": 8.45,
+          "directions": 3.125,
+          "mixed": 0.875
+        },
+        {
+          "tick": 840,
+          "pressure": 9.8,
+          "directions": 2,
+          "mixed": 1
+        },
+        {
+          "tick": 960,
+          "pressure": 10,
+          "directions": 3.625,
+          "mixed": 1
+        },
+        {
+          "tick": 1080,
+          "pressure": 10,
+          "directions": 3.5,
+          "mixed": 1
+        },
+        {
+          "tick": 1200,
+          "pressure": 10,
+          "directions": 3,
+          "mixed": 1
+        },
+        {
+          "tick": 1320,
+          "pressure": 9.15,
+          "directions": 2.75,
+          "mixed": 1
+        },
+        {
+          "tick": 1440,
+          "pressure": 10,
+          "directions": 2.625,
+          "mixed": 1
+        },
+        {
+          "tick": 1560,
+          "pressure": 10,
+          "directions": 2.875,
+          "mixed": 0.25
+        },
+        {
+          "tick": 1680,
+          "pressure": 10,
+          "directions": 3.625,
+          "mixed": 0
+        },
+        {
+          "tick": 1800,
+          "pressure": 10,
+          "directions": 3.625,
+          "mixed": 0
+        },
+        {
+          "tick": 1920,
+          "pressure": 9.8,
+          "directions": 2.625,
+          "mixed": 0
+        },
+        {
+          "tick": 2040,
+          "pressure": 10,
+          "directions": 2.75,
+          "mixed": 0
+        },
+        {
+          "tick": 2160,
+          "pressure": 9.8,
+          "directions": 2,
+          "mixed": 0
+        },
+        {
+          "tick": 2280,
+          "pressure": 8.1,
+          "directions": 1.375,
+          "mixed": 0
+        },
+        {
+          "tick": 2366,
+          "pressure": 3.12,
+          "directions": 1.2,
+          "mixed": 0
+        }
+      ]
+    }
+  },
+  "route": [
+    [
+      0,
+      207,
+      460
+    ],
+    [
+      60,
+      249,
+      100
+    ],
+    [
+      120,
+      309,
+      270
+    ],
+    [
+      180,
+      249,
+      100
+    ],
+    [
+      240,
+      165,
+      185
+    ],
+    [
+      300,
+      207,
+      100
+    ],
+    [
+      360,
+      309,
+      100
+    ],
+    [
+      420,
+      249,
+      100
+    ],
+    [
+      600,
+      309,
+      100
+    ],
+    [
+      660,
+      165,
+      270
+    ],
+    [
+      720,
+      105,
+      270
+    ],
+    [
+      840,
+      105,
+      355
+    ],
+    [
+      900,
+      165,
+      185
+    ],
+    [
+      960,
+      249,
+      100
+    ],
+    [
+      1020,
+      105,
+      100
+    ],
+    [
+      1200,
+      207,
+      185
+    ],
+    [
+      1260,
+      309,
+      100
+    ],
+    [
+      1380,
+      366,
+      185
+    ],
+    [
+      1500,
+      366,
+      100
+    ],
+    [
+      1560,
+      105,
+      100
+    ],
+    [
+      1620,
+      165,
+      185
+    ],
+    [
+      1680,
+      105,
+      270
+    ],
+    [
+      1740,
+      207,
+      185
+    ],
+    [
+      1800,
+      249,
+      100
+    ],
+    [
+      1920,
+      366,
+      185
+    ],
+    [
+      1980,
+      366,
+      100
+    ],
+    [
+      2160,
+      207,
+      100
+    ],
+    [
+      2280,
+      366,
+      100
+    ],
+    [
+      2340,
+      309,
+      100
+    ]
+  ],
+  "source": "weapon-aware"
+}

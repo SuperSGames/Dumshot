@@ -52,6 +52,11 @@ jobs:
           node tools/stage-lab/test-input-recovery-pilot.cjs
           node tools/stage-lab/test-pin-pressure-recovery-pilot.cjs
           node tools/stage-lab/test-corridor-pack-recovery-pilot.cjs
+          node tools/stage-lab/test-stale-proof-work.cjs
+          node tools/stage-lab/test-proof-phase-produce.cjs
+          node tools/stage-lab/test-growth-shortest-cohort.cjs
+          node tools/stage-lab/test-growth-idle-recovery-pilot.cjs
+          node tools/stage-lab/test-growth-dodge-recovery-pilot.cjs
           node tools/stage-lab/test-region-batch.cjs
           node tools/stage-lab/diagnostics/proof-binding-regression.cjs
           node tools/stage-lab/diagnostics/proof-cache-regression.cjs

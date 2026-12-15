@@ -20015,7 +20015,27 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     for(let i=0;i<row.length;i+=2){const dx=Math.max(row[i]-px,px-row[i+1],0);if(r===0?px>=row[i]&&px<row[i+1]&&py>=y0&&py<y0+1:dx*dx<remain)return true;}
    }return false;
   }
-  function blocked(g,x,y,r=12){return g.obstacles.some(o=>maskPoint(g,o,x,y,r));}
+  // Lab verification only: conservative broad phase; original exact mask
+  // tests and original obstacle ordering remain authoritative.
+  const obstacleRangeMemo=new WeakMap();
+  const noNearbyObstacles=[];
+  function nearbyObstacles(g,lo,hi){
+   if(!g.labNoFX||!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi||!Number.isFinite(g.distance)||Math.abs(g.distance)>1e9)return g.obstacles;
+   let bucket=obstacleRangeMemo.get(g.obstacles);
+   if(!bucket){
+    let min=Infinity,max=-Infinity,valid=true;
+    for(const o of g.obstacles){if(!Number.isSafeInteger(o.row)||!Number.isSafeInteger(o.h)||o.h<0||Math.abs(o.row)>1e6||o.h>1e6){valid=false;break;}min=Math.min(min,o.row);max=Math.max(max,o.row+o.h);}
+    bucket={map:new Map(),lo:min,hi:max,valid};obstacleRangeMemo.set(g.obstacles,bucket);
+   }
+   if(!bucket.valid)return g.obstacles;
+   // Extra row conservatively includes epsilon and FP boundary contacts.
+   const a=Math.max(bucket.lo-1,Math.floor((lo-680-g.distance)/TILE)-1),b=Math.min(bucket.hi+1,Math.floor((hi-680-g.distance)/TILE)+1);
+   if(a>b)return noNearbyObstacles;
+   let map=bucket.map.get(a);if(!map){map=new Map();bucket.map.set(a,map);}
+   let rows=map.get(b);if(!rows){rows=g.obstacles.filter(o=>o.row<=b&&o.row+o.h>=a);map.set(b,rows);}
+   return rows;
+  }
+  function blocked(g,x,y,r=12){return nearbyObstacles(g,y-r,y+r).some(o=>maskPoint(g,o,x,y,r));}
   const maskRowEnds=new WeakMap();
   function maskRowEnd(mask,j){
     let ends=maskRowEnds.get(mask);
@@ -20117,7 +20137,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     }
     return lo;
   }
-  function wallHit(g,x,y,nx,ny,r=0){let t=Infinity;for(const o of g.obstacles){t=Math.min(t,maskSweep(g,o,x,y,nx,ny,r));if(t===0)break;}return t;}
+  function wallHit(g,x,y,nx,ny,r=0){let t=Infinity;for(const o of nearbyObstacles(g,Math.min(y,ny)-r,Math.max(y,ny)+r)){t=Math.min(t,maskSweep(g,o,x,y,nx,ny,r));if(t===0)break;}return t;}
   // Relative swept-circle test: no tunneling through the moving player.
   function circleSweep(x,y,nx,ny,r){const dx=nx-x,dy=ny-y,a=dx*dx+dy*dy,c=x*x+y*y-r*r;if(c<=0)return 0;if(a<1e-12)return Infinity;const b=2*(x*dx+y*dy),disc=b*b-4*a*c;if(disc<0)return Infinity;const t=(-b-Math.sqrt(disc))/(2*a);return t>=0&&t<=1?t:Infinity;}
   function segmentClearance(x,y,nx,ny,r){const dx=nx-x,dy=ny-y,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,-(x*dx+y*dy)/den)):0;return Math.hypot(x+dx*t,y+dy*t)-r;}
@@ -20188,7 +20208,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   }
   // Navigation only needs visibility. Projectile sweeps still find the first impact.
   function visibleSegment(g,x,y,nx,ny,r){
-    for(const o of g.obstacles)if(maskSweep(g,o,x,y,nx,ny,r,true)!==Infinity)return false;
+    for(const o of nearbyObstacles(g,Math.min(y,ny)-r,Math.max(y,ny)+r))if(maskSweep(g,o,x,y,nx,ny,r,true)!==Infinity)return false;
     return true;
   }
   const navEdges=new WeakMap();

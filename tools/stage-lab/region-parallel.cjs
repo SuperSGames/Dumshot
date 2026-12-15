@@ -45,7 +45,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
    b.phase="BUILD";
   }
   const phase=b.phase,reserved=new Set(),work=makeQueue();
-  let completed=0,scheduled=0;
+  let completed=0,scheduled=0,discardedStale=0;
   const streaming=streamingEnabled&&phase==="BUILD"&&!repairIds&&(!basicOnly||localStreaming)&&process.env.LAB_RECHECK_ONLY!=="1";
   const window=streaming?Math.min(remaining,workers*2):remaining;
   const snapshots=new Map(),waiters=new Set();
@@ -67,7 +67,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
    // mutating the completed-job accumulator (finally accounts for each job).
    const elapsedBusy=busyByWorker.map((v,i)=>v+(jobs.has(i)?Math.max(0,now-jobs.get(i).started):0));
    const status={region,mapSeed,engine,policy,previews,queued:work.size,commit:process.env.LAB_COMMIT??process.env.GITHUB_SHA,
-    startedAt,streaming,scheduled,replayRevision:journal?.revision,workerBusyMs:elapsedBusy,workerUtilization:Math.max(0,Math.min(1,elapsedBusy.reduce((n,v)=>n+v,0)/Math.max(1,workers*(now-startedStep)))),checkpointAt:fs.statSync(f).mtimeMs,finished,errors,jobs:[...jobs.values()],
+    startedAt,streaming,scheduled,discardedStale,replayRevision:journal?.revision,workerBusyMs:elapsedBusy,workerUtilization:Math.max(0,Math.min(1,elapsedBusy.reduce((n,v)=>n+v,0)/Math.max(1,workers*(now-startedStep)))),checkpointAt:fs.statSync(f).mtimeMs,finished,errors,jobs:[...jobs.values()],
     rate:finished*60000/Math.max(1,now-startedAt),newLocalPasses,localPassesPerHour:newLocalPasses*3600000/Math.max(1,now-startedAt),certifiedStages:summary.counts.certified??(R.certified(b)?b.stages.length:0),runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:{...summary.counts},recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:current.get(s.id)?.localCurrent??(!!s.local?.passed&&!pending.has(s.id)),status:current.get(s.id)?.status,growth:current.get(s.id)?.growthCurrent??!!s.growth?.passed,strict:current.get(s.id)?.strictCurrent??!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
    const out=process.env.LAB_LIVE_PATH||path.join(path.dirname(f),"region-live-status.json");
    fs.writeFileSync(out+".tmp",JSON.stringify(status)+"\n");fs.renameSync(out+".tmp",out);
@@ -127,6 +127,14 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     choice:{...winner.preview,lessons:measured},rows:winner.result.evidence??{},resumeReplay:false,retry:0});
    notify();return null;
   }
+  // In a proof phase a failed dependency can change the cohort. Existing
+  // workers may finish their current bounded slice, but that immutable job
+  // must never be resumed or regenerated against an obsolete proof context.
+  const staleProofWork=unit=>["GROWTH","STRICT","CURVE"].includes(unit.basePhase)&&
+   (b.phase!==unit.basePhase||b.cohort!==unit.baseCohort||unit.baseProofContext!==R.proofContext(b));
+  function discardStale(unit){
+   discardedStale++;reserved.delete(unit.id);snapshots.delete(unit.id);lessons.delete(unit.id);notify();
+  }
   async function drain(i){
    // A suspended battle still owns its engine state and RNG on this worker.
    let resume;
@@ -135,6 +143,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     // Refill immediately on a completed stage instead of leaving all but the straggler idle.
     if(!resume&&!work.size){if(!jobs.size)break;await wait();continue;}
     const unit=resume??work.take()[0];resume=null;
+    if(staleProofWork(unit)){discardStale(unit);continue;}
     const snapshot=snapshots.get(unit.id);
     const {id,kind,variant}=unit;
     // Freeze lessons at the first variant so retries and slices stay deterministic.
@@ -154,6 +163,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
       new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("30s timeout")),30000);})]);
     }catch(error){
      await pool[i].close();pool[i]=slotFactory(journal);
+     if(staleProofWork(unit)){discardStale(unit);continue;}
      errors.push({id,kind,error:error.message});
      if(!unit.retry){work.push({...unit,resumeReplay:false,retry:1});notify();}
      else if(unit.candidateOnly)result=settlePreview(unit,stage,null);
@@ -167,6 +177,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     timing.jobs++;timing.totalMs+=ms;timing.maxMs=Math.max(ms,timing.maxMs);
     if(result.telemetry){timing.replayCompleted=(timing.replayCompleted??0)+result.telemetry.completed;timing.replayCacheHits=(timing.replayCacheHits??0)+result.telemetry.cacheHits;timing.replayDiskHits=(timing.replayDiskHits??0)+(result.telemetry.diskHits??0);timing.lastReplay=result.telemetry;}
     timings.set(id,timing);
+    if(staleProofWork(unit)){discardStale(unit);continue;}
     if(result.rows){
      if(result.replayPending){
       resume={...unit,rows:result.rows,slice:(unit.slice??0)+1,resumeReplay:true,retry:0};
@@ -184,10 +195,6 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     if(unit.candidateOnly){
      result=settlePreview(unit,stage,result);
      if(!result)continue;
-    }
-    if((phase==="GROWTH"||phase==="STRICT")&&(b.phase!==phase||b.cohort!==result.baseCohort)){
-     reserved.delete(id);snapshots.delete(id);notify();
-     continue;
     }
     const hadLocalPass=b.stages.find(s=>s.id===id)?.local?.passed;
     const merged=R.mergeCompleted(b,result);
@@ -208,6 +215,6 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
    return {summary:R.summary(b),steps:completed};
   }finally{clearInterval(timer);live();}
  }
- return {step,close:()=>{process.off("SIGTERM",stop);process.off("SIGINT",stop);return Promise.all(pool.map(x=>x.close())).then(result=>{if(journal)journalModule.prune(journal.directory);return result;});}};
+ return {step,requestStop:stop,close:()=>{process.off("SIGTERM",stop);process.off("SIGINT",stop);return Promise.all(pool.map(x=>x.close())).then(result=>{if(journal)journalModule.prune(journal.directory);return result;});}};
 }
 module.exports={create};

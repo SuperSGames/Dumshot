@@ -187,3 +187,32 @@ continue with the production growth and strict phases before certification.
 The shadow-only row index experiment is reproducible with
 `node tools/stage-lab/diagnostics/row-index-ab.cjs 1-4 both`.
 No production engine changes are made by the diagnostic.
+
+## Growth-first triage and collision acceleration (cycle 8)
+
+The lab-only conservative obstacle row filter is now in the engine. It
+never changes the narrow-phase masks or iteration order, and the live game
+path still visits the original array. All 24 original drafts were screened
+from scratch under the new proof revision before adoption. Compare
+`diagnostics/row-index-full-state-ab.cjs` using
+`ROW_INDEX_BASELINE_HTML` and `ROW_INDEX_SHADOW_HTML`; the exact pre-adoption
+patch is retained in `diagnostics/row-index-engine.patch`. Old proof rows
+remain isolated by revision.
+
+Run bounded foreground proof checks and shortest-path diagnostic triage
+before spending on full extended-path proofs:
+
+```sh
+node tools/stage-lab/proof-phase-produce.cjs CHECKPOINT SCRATCH 4 4 120000
+node tools/stage-lab/growth-shortest-cohort.cjs CHECKPOINT EVIDENCE_DIR 3 6 6
+node tools/stage-lab/growth-evidence-probe.cjs CHECKPOINT 1-5 EVIDENCE.json 6 shortest
+node tools/stage-lab/growth-idle-recovery-pilot.cjs CHECKPOINT EVIDENCE.json CANDIDATE.json
+```
+
+The bounded proof runner verifies source and proof-revision identity when
+resuming. Stale growth/strict jobs stop at the current slice rather than
+continuing obsolete replays. The shortest-path triage never grants a growth
+pass; it retains real upgraded state, witness, route, ledger and exact
+predecessor errors. A passing candidate must still undergo full local,
+growth, strict and curve checks. Do not promote a failed or incomplete
+diagnostic, or replay prior-revision evidence as a current proof.

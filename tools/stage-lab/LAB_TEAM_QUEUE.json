@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "cycle": 7,
-  "baseline": "8f1296cfc6b4b640416529c8506b93997e450012",
+  "cycle": 8,
+  "baseline": "55b4f21ee8731d12298b747e82eaedb83f2eaf4b",
   "engine": "5.34",
   "items": [
     {
@@ -110,11 +110,12 @@
     {
       "id": "PERF-002",
       "priority": "P1",
-      "status": "planned",
+      "status": "accepted",
       "problem": "Successful local proof still has expensive alternative-route replays; 1-11 full local took 82.656s.",
       "acceptance": "Profile bounded actual multi-stage cohort; cache or parallelize identical-input replay only with independent full evidence and no omitted required replays. Compare qualified local passes per wall time, no synthetic pass count, preserve growth and region certification.",
-      "evidence": "reports/team-cycle-007-review.json",
-      "notes": "1-4 exact warm recheck 1.012s, 60 disk hits; full cold straggler expensive. Same two real routes exact row-index A/B 821→612ms, 23075→18634ms, but no production engine edit. More differential tests before source-proof migration."
+      "evidence": "reports/team-cycle-008-review.json",
+      "notes": "1-4 exact warm recheck 1.012s, 60 disk hits; full cold straggler expensive. Same two real routes exact row-index A/B 821→612ms, 23075→18634ms, but no production engine edit. More differential tests before source-proof migration.",
+      "decision": "Conservative row broad-phase, labNoFX only; exact boundary/state/RNG comparisons and all 24 current local rechecks before adoption. Cold migration took ~394s; no claim of a full cohort speed ratio."
     },
     {
       "id": "INT-004",
@@ -155,7 +156,31 @@
       "problem": "Local pass must be bound to current production checkpoint, not diagnostic screen.",
       "decision": "24/24 production-local proofs merged and independently checked. Ready for growth, strict and curve; no region certification yet.",
       "evidence": "reports/team-cycle-007-review.json"
+    },
+    {
+      "id": "INT-007",
+      "priority": "P1",
+      "status": "accepted",
+      "problem": "Obsolete proof jobs continued after cohort invalidation and long proof runs needed safe foreground resume.",
+      "decision": "Abort stale queue/continuation at bounded slice, reject stale proof context and source/revision mismatch. Regression and actual growth entry proof pass.",
+      "evidence": "reports/team-cycle-008-review.json"
+    },
+    {
+      "id": "GEN-010",
+      "priority": "P1",
+      "status": "accepted",
+      "problem": "Full growth checks spent time on extended paths before exposing short-path failures; repair lost upgraded state and predecessor errors.",
+      "decision": "Bounded shortest-path cohort diagnostic, retain exact state/ledger/route and errors. Candidate-only source-specific idle pressure repair reproduced 1-5 exact failure and 12-row upgraded idle pass. 1-2 actual growth repair locally verified on new engine; full growth remains pending. 1-2 and 1-5 pressure repairs passed production local and adopted; 1-2 legal shotgun stock answer still passes (82.14%) and idle 12/12. 1-3 still fails increased pressure local preview. Complete region growth remains unproven.",
+      "evidence": "reports/team-cycle-008-review.json"
+    },
+    {
+      "id": "PERF-004",
+      "priority": "P2",
+      "status": "rejected",
+      "problem": "Duplicate settlement prefixes across growth routes.",
+      "decision": "Shadow state/ledger/RNG equality in 11 fixture rows, 15→7 settlements, but predecessor combat memo already removes duplicate battles and measured CPU benefit negligible. Do not adopt.",
+      "evidence": "reports/team-cycle-008-review.json"
     }
   ],
-  "lastReview": "reports/team-cycle-007-review.json"
+  "lastReview": "reports/team-cycle-008-review.json"
 }

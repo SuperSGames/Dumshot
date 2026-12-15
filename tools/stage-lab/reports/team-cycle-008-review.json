@@ -1,0 +1,186 @@
+{
+  "cycle": 8,
+  "baseline": "55b4f21ee8731d12298b747e82eaedb83f2eaf4b",
+  "engine": "5.34",
+  "oldProofRevision": "436ea1c0414d3ca8d72a24f2225fbafa02bdf64a446e0752145e7396cc254b1d",
+  "proofRevision": "e03f6d033683baac3e93108c8ed8874e9060c3bbe5b2160319de1c18775d1a94",
+  "checkpointSHA256": "f31edffb5633ed1ba06af0a5e3aa505ef093575a6386d72024403b099915ed26",
+  "phase": "GROWTH",
+  "counts": {
+    "certified": 0,
+    "total": 24,
+    "local": 24,
+    "legacyLocal": 0,
+    "growth": 1,
+    "strict": 0
+  },
+  "localProofCheck": true,
+  "certification": false,
+  "collision": {
+    "productionApplied": true,
+    "labNoFXOnly": true,
+    "shadowGeometryProbes": 18006,
+    "fullStateSnapshots": 647,
+    "terrains": 5,
+    "seeds": [
+      1,
+      78,
+      123456
+    ],
+    "destructibleRemovals": 24,
+    "shadowStepMs": [
+      27406,
+      25502
+    ],
+    "hardenedExactGeometryProbes": 18006,
+    "hardenedExactCombatSnapshots": 188,
+    "hardenedExactStepMs": [
+      2789,
+      2401
+    ],
+    "productionColdRecheck": {
+      "elapsedMs": 393908,
+      "workers": 5,
+      "local": 24,
+      "unchangedFingerprints": 24
+    },
+    "scope": "actual narrow-phase results unchanged; no full-cohort cold speed ratio established"
+  },
+  "growth": {
+    "originalProduction1_1": {
+      "passed": true,
+      "elapsedMs": 1322
+    },
+    "originalProduction1_3": {
+      "passed": false,
+      "flags": [
+        "GROWTH_PATH_REPLAY_FAILED"
+      ],
+      "predecessors": [
+        "1-2",
+        "1-5",
+        "1-8"
+      ],
+      "evidence": "reports/team-cycle-008-growth-1-3-failure.json"
+    },
+    "originalExactEvidenceWarmMs": 488,
+    "originalExactEvidenceDiskHits": 264,
+    "old1_5Shortest": {
+      "elapsedMs": 15608,
+      "flag": "UPGRADED_IDLE_CLEAR",
+      "legalBuild": "pistol Lv3 + Lv2",
+      "hp": 3.44
+    },
+    "newProduction1_1": {
+      "passed": true,
+      "elapsedMs": 1850
+    },
+    "newShortestCohort": {
+      "elapsedMs": 7196,
+      "results": [
+        {
+          "id": "1-2",
+          "passed": false,
+          "flag": "UPGRADED_IDLE_CLEAR"
+        },
+        {
+          "id": "1-3",
+          "passed": false,
+          "flag": "UPGRADED_IDLE_CLEAR"
+        },
+        {
+          "id": "1-5",
+          "passed": false,
+          "flag": "UPGRADED_IDLE_CLEAR"
+        }
+      ],
+      "scope": "early diagnostic only; no complete growth pass"
+    },
+    "new1_2CombatRepair": {
+      "windup": [
+        1,
+        1.6
+      ],
+      "originalPackHp": 20.26,
+      "legalShotgunPackHp": 66.565,
+      "stockGrowthHp": 82.14125,
+      "chosenAuthoredMinimumPreviewHp": 95.4275,
+      "currentFingerprint": "70e98867",
+      "newProductionLocalMs": 53586,
+      "alternateProductionLocalMs": 55895,
+      "fullGrowthPassed": false
+    },
+    "pressureLocalRecheck": {
+      "elapsedMs": 47543,
+      "workers": 2,
+      "ids": [
+        "1-2",
+        "1-5"
+      ],
+      "passed": 2
+    }
+  },
+  "candidatePressure": {
+    "1-2": {
+      "source": "tank tick1006 launches miss stationary player",
+      "reach": [
+        315,
+        450
+      ],
+      "idleAfter12": 12,
+      "previewMargin": 60.956,
+      "damageFactor": 0.67,
+      "fullLocal": "passed and adopted",
+      "shotgunStockAnswer": {
+        "answer": true,
+        "flags": [],
+        "hp": 164.28250000000003,
+        "kills": 106,
+        "source": "weapon-aware",
+        "idle": true,
+        "idleRows": 12,
+        "elapsedMs": 10871
+      },
+      "fingerprint": "70e98867"
+    },
+    "1-3": {
+      "source": "tank tick1006 no hits, even fan reach short",
+      "attempts": 4,
+      "lastCandidateMargin": -150,
+      "passed": false,
+      "lastIdleRepairMargin": -150
+    },
+    "1-5": {
+      "source": "tank tick1047 all 8 hits",
+      "damageFactor": [
+        0.45,
+        0.49
+      ],
+      "idleAfter12": 12,
+      "previewMargin": 55.635,
+      "fullLocal": "passed and adopted",
+      "fingerprint": "43539ea7"
+    }
+  },
+  "labChanges": [
+    "Stale cohort proof work discarded at current replay slice; no stale retry or merge",
+    "Proof-phase foreground resumable bounded runner with source and revision identity",
+    "Shortest-path growth triage with exact legal state, ledger, route and predecessor failure evidence",
+    "Measured upgraded idle source/flight-range/pressure repair and measured growth dodge-window recovery, candidate-only, normal proof gate retained"
+  ],
+  "prefixExperiment": {
+    "exactRows": 11,
+    "settlements": [
+      15,
+      7
+    ],
+    "adoption": false,
+    "reason": "in-worker combat memo already removes duplicate battle replays; settlement cost only milliseconds"
+  },
+  "limits": [
+    "Full growth, strict, region curve not certified",
+    "1-3 upgraded idle failure remains; 1-2 and 1-5 pressure candidates fully locally qualified, full growth pending; other extended predecessor failures remain.",
+    "Collision optimization only active labNoFX, actual live play path unchanged",
+    "No scheduled background work"
+  ]
+}
