@@ -1,0 +1,9 @@
+"use strict";
+const assert=require("node:assert/strict"),M=require("./growth-contact-repair.cjs"),L=require("./lab-core.cjs"),P=require("./candidate-policy.cjs"),{draft:d,scenario:g}=require("./reports/team-cycle-019-anticipation-witness.json");
+const r=M.anticipateDodge(g,1);assert(r);assert.equal(r.length,g.route.length);assert.deepEqual(r.map(p=>p.slice(1)),g.route.map(p=>p.slice(1)));assert.equal(r[16][0],1402);
+assert(!M.anticipateDodge({...g,flags:["ALL_KILLS_PLAYTEST_FAILED"]},1));assert(!M.anticipateDodge({...g,evidence:{sources:[]}},1));
+const t=performance.now(),s=L.candidateGrowth([]),out=s.repairWitness(d,L.compile(d).definition,g.state,r);assert(out.answer.passed);assert.equal(out.answer.kills,106);assert(out.answer.hp>=110);
+console.log(JSON.stringify({scope:"actual acquired weapon trial only; stage unchanged",hp:out.answer.hp,kills:out.answer.kills,ms:Math.round(performance.now()-t),routeChangedAt:16}));
+const stage={id:d.id,attempts:0,settings:{seed:d.seed},lastFlags:["GROWTH_PATH_REPLAY_FAILED",...g.flags],repairCandidate:{draft:d,growthScenario:g,evidence:g.evidence},history:[]},mock={compile:L.compile,candidateGrowth:()=>({repairWitness:()=>out}),basicGate:()=>({passed:true}),similarities:()=>[],previewMargin:()=>60};
+const choice=P.propose(mock,stage,1,[],()=>({passed:true}));assert(choice.draft);assert.equal(choice.revisionTrial.method,"anticipate-dodge");assert.deepEqual(choice.draft.waves,d.waves);assert.deepEqual(choice.draft.route,d.route);
+const live=L.candidateGrowth([]),automatic=live.answerFor({...d,growthAnswerHints:[]},L.compile(d).definition,g.state,{suggestedRoute:g.route});assert(automatic.answer.passed);assert.equal(automatic.source,"anticipate-dodge");assert.equal(live.stats().dodgeWins,1);assert.equal(live.stats().dodgeAttempts,1);console.log("actual growth solver recovered in one dodge attempt");

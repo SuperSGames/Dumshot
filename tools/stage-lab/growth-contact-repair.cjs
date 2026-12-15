@@ -92,6 +92,20 @@ function routeRepair(g,variant){
  p[1]=Math.max(18,Math.min(396,p[1]+dx));p[2]=Math.max(18,Math.min(662,p[2]+dy));
  return JSON.stringify(r)===JSON.stringify(g.route)?null:r;
 }
+// When an actual damaging volley lands shortly before a planned escape,
+// advance that *existing* movement instead of nudging the previous target.
+// Preserve all coordinates, route order, and stage design. A large measured
+// peak distinguishes this from ordinary low-level chip damage.
+function anticipateDodge(g,variant=0){
+ if(!Array.isArray(g?.route)||g.route.length<3||g.flags?.length!==1||g.flags[0]!=="PLAYTEST_HP_MARGIN")return null;
+ const source=(g.evidence?.sources??[]).filter(s=>Number.isInteger(s.tick)&&s.peak>=20).sort((a,b)=>b.peak-a.peak)[0];
+ if(!source)return null;
+ const i=g.route.findLastIndex(p=>p[0]<=source.tick);
+ if(i<1||i+1>=g.route.length||g.route[i+1][0]-source.tick>90)return null;
+ const r=structuredClone(g.route),t=Math.max(r[i][0]+1,source.tick-[12,24,36][variant%3]);
+ if(t>=r[i+1][0]||t>=source.tick)return null;
+ r[i+1][0]=t;return r;
+}
 // A safe hold can be broken by measured crossfire, not simply more HP or
 // turret damage. Keep every existing entry slot and encounter count.
 function staticCandidate(d,witness,round=0){
@@ -112,4 +126,4 @@ function staticCandidate(d,witness,round=0){
  }).sort((a,b)=>a.tick-b.tick);
  if(!changed)return null;q.revision=(q.revision??1)+1;return q;
 }
-module.exports={applicable,candidate,mixedActor,jointCandidate,routeRepair,staticCandidate};
+module.exports={applicable,candidate,mixedActor,jointCandidate,routeRepair,anticipateDodge,staticCandidate};

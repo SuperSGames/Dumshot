@@ -1,0 +1,7 @@
+"use strict";
+const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore(),R=require("./region-batch.cjs").factory(L),Cert=require("./region-certification.cjs"),{variant}=require("./weapon-balance-cohort.cjs"),base=require("./region-batches/region-1-seed-50.json");
+const before=JSON.stringify(base),b=variant(L,C,R,base,1.2);
+assert.equal(JSON.stringify(base),before);assert.equal(b.phase,"RECHECK");assert.equal(b.recheckPending.length,24);assert(Cert.planMatches(L,b));assert.equal(b.policy.weaponStats.pistol.damage,base.policy.weaponStats.pistol.damage);
+assert.equal(b.policy.weaponStats.shotgun.damage,Math.round(base.policy.weaponStats.shotgun.damage*1.2*1000)/1000);
+for(const s of b.stages){const old=base.stages.find(q=>q.id===s.id),d=old.draft??old.repairCandidate?.draft??old.seedCandidate;assert.deepEqual(s.draft.waves,d.waves);assert.deepEqual(s.draft.route,d.route);assert.deepEqual(s.draft.obstacles,d.obstacles);assert.deepEqual(s.draft.turrets,d.turrets);assert.deepEqual(s.draft.progression.policy,b.policy);assert(!s.local&&!s.growth&&!s.strict);assert(!Cert.localMatches(L,b,s));assert.equal(s.history.length,1);assert.equal(s.attempts,0);}
+assert.equal(R.summary(b).counts.local,0);assert(!R.certified(b));console.log("Common policy variant preserves all 24 designs; clears old proofs and repair learning, queues complete recheck.");

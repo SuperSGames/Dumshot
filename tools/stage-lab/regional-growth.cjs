@@ -127,7 +127,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   }return bought;
  }
  const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;
- let shortestRejects=0,hintAttempts=0,hintWins=0,peerAttempts=0,peerWins=0,shortestStateReuses=0;
+ let shortestRejects=0,hintAttempts=0,hintWins=0,peerAttempts=0,peerWins=0,dodgeAttempts=0,dodgeWins=0,shortestStateReuses=0;
  const verifiedRoutes=new Map();
  // The authored path is a baseline, not a mandatory input for every weapon build.
  function routeKey(d,def,state){return [d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");}
@@ -178,15 +178,25 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const hintKey=routeKey(d,def,state),key=hintKey;
   if(routeCache.has(key))return routeCache.get(key);
   let route=def.route,answer=runNormal({...d,route},def,state,{growth:true}),source="authored",nearMiss=null;
-  const attempted=new Set([JSON.stringify(route)]);
-  function tryRoute(row){
+  const attempted=new Set([JSON.stringify(route)]);let dodgeBudget=2;
+  function tryDodge(candidate,checked){
+   for(const variant of [1,0,2]){
+    if(dodgeBudget<=0)break;
+    const next=require("./growth-contact-repair.cjs").anticipateDodge({route:candidate,flags:checked.flags,evidence:checked.damageEvidence},variant);
+    if(!next||attempted.has(JSON.stringify(next)))continue;
+    dodgeBudget--;dodgeAttempts++;
+    if(tryRoute({name:"anticipate-dodge",route:next},false)){dodgeWins++;return true;}
+   }
+   return false;
+  }
+  function tryRoute(row,allowDodge=true){
    if(row.proof&&!row.proof.won||!validHintRoute(row.route,def.duration))return false;
    const routeId=JSON.stringify(row.route);if(attempted.has(routeId))return false;attempted.add(routeId);
    const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
    if(checked.passed){route=row.route;answer=checked;source=row.name;return true;}
    if(!nearMiss||Number(!!checked.witness)>Number(!!nearMiss.answer.witness)||!!checked.witness===!!nearMiss.answer.witness&&checked.kills>nearMiss.answer.kills)
     nearMiss={route:row.route,answer:checked,source:row.name};
-   return false;
+   return allowDodge&&tryDodge(row.route,checked);
   }
   // A prior exact design-time solution is only a route suggestion. Replay it
   // independently on this attained state; bad/stale hints cannot pass a gate.
@@ -212,6 +222,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    const r=require("./route-recovery-pilot.cjs").drive(C,d.id,def,state,"pack-aware");
    tryRoute({...r,name:"pack-aware"});
   }
+  if(!answer.passed)tryDodge(def.route,answer);
   if(!answer.passed){
    const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate);
    for(const [start,limit] of [[4,2],[0,4]]){
@@ -358,6 +369,6 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   else if(!balance.passed||!movementBalance(rows.filter(r=>!coverage.policySpec(r.policy))).passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
- return {buildStates,audit,answerFor,repairWitness,weaponSensitivity,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,peerAttempts,peerWins,shortestStateReuses})};
+ return {buildStates,audit,answerFor,repairWitness,weaponSensitivity,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,peerAttempts,peerWins,dodgeAttempts,dodgeWins,shortestStateReuses})};
 }
 module.exports={factory,growthTier,movementBalance,BALANCE_REVISION,coverage};

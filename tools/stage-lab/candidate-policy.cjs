@@ -1,7 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
 const contactRepair=require("./growth-contact-repair.cjs");
-const revision="candidate-policy-17";
+const revision="candidate-policy-18";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -210,7 +210,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
  if(base&&growthScenario?.state&&!witness&&L.candidateGrowth&&L.basicGate){
   const routeSession=L.candidateGrowth([]);
   const peerHints=(base.growthAnswerHints??[]).filter(h=>Array.isArray(h?.route)&&JSON.stringify(h.route)!==JSON.stringify(growthScenario.route));
-  const routeTrials=[...(variant<2&&peerHints[variant]?[{id:"peer-"+variant,route:peerHints[variant].route,method:"acquired-peer-route"}]:[]),...[variant,variant+3].map(i=>({id:i,route:contactRepair.routeRepair(growthScenario,i),method:"acquired-route-window"}))];
+  const routeTrials=[{id:"anticipate-"+variant,route:contactRepair.anticipateDodge(growthScenario,variant),method:"anticipate-dodge"},...(variant<2&&peerHints[variant]?[{id:"peer-"+variant,route:peerHints[variant].route,method:"acquired-peer-route"}]:[]),...[variant,variant+3].map(i=>({id:i,route:contactRepair.routeRepair(growthScenario,i),method:"acquired-route-window"}))];
   if(routeSession.repairWitness)for(const trial of routeTrials){
    const {id:i,route,method}=trial;if(!route)continue;
    const hash=createHash("sha256").update(JSON.stringify([prior,route])).digest("hex");
