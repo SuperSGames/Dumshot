@@ -1,0 +1,340 @@
+{
+  "scope": "exact acquired split weapon state; candidate routes only",
+  "proofRevision": "d2f246c2966896437d30c98cac2665f95da9e792fa37146136bdfe580a56ac13",
+  "displayId": "1-2",
+  "requiredBy": "1-4",
+  "build": {
+    "left": "shotgun",
+    "right": "rifle",
+    "leftLevel": 1,
+    "rightLevel": 1,
+    "skills": {}
+  },
+  "ledger": [
+    {
+      "id": "1-1",
+      "earned": 162,
+      "killCoins": 114,
+      "clearCoins": 48,
+      "slot": {
+        "version": 2,
+        "reels": [
+          "speed",
+          "power",
+          "armor"
+        ],
+        "kind": "single",
+        "id": null,
+        "match": 1,
+        "claimed": null
+      },
+      "offers": [
+        "speed",
+        "power",
+        "armor"
+      ],
+      "discount": {
+        "kind": "weapon",
+        "amount": 0.2
+      },
+      "purchases": [
+        {
+          "kind": "weapon",
+          "id": "shotgun",
+          "side": 0,
+          "level": 1,
+          "price": 56
+        },
+        {
+          "kind": "weapon",
+          "id": "rifle",
+          "side": 1,
+          "level": 1,
+          "price": 64
+        }
+      ],
+      "remaining": 42,
+      "build": {
+        "left": "shotgun",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      }
+    }
+  ],
+  "before": {
+    "routeSource": "authored",
+    "passed": false,
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ],
+    "hp": 0,
+    "kills": 71,
+    "remaining": [
+      {
+        "type": "walker",
+        "x": 277.48520662061065,
+        "y": 229.43713134439943,
+        "hp": 39.2,
+        "bornTick": 949,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 237.88871656372007,
+        "y": 431.9344740222914,
+        "hp": 39.2,
+        "bornTick": 996,
+        "screenPattern": false
+      },
+      {
+        "type": "tank",
+        "x": 207,
+        "y": 84,
+        "hp": 15,
+        "bornTick": 1006,
+        "screenPattern": true
+      },
+      {
+        "type": "walker",
+        "x": 80.32097682299477,
+        "y": 191.98104025746883,
+        "hp": 21.200000000000003,
+        "bornTick": 1046,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 230.5640590701082,
+        "y": 176.27253969304414,
+        "hp": 29.200000000000003,
+        "bornTick": 1069,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 120.23483384520407,
+        "y": 202.62563044340052,
+        "hp": 3.200000000000003,
+        "bornTick": 1100,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 42.21403016220899,
+        "y": 171.99814461614554,
+        "hp": 11.200000000000003,
+        "bornTick": 1106,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 47.97373940747797,
+        "y": 251.52385100741282,
+        "hp": 21.200000000000003,
+        "bornTick": 1150,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 137.6983375118056,
+        "y": 287.5540674631011,
+        "hp": 12.200000000000003,
+        "bornTick": 1179,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 125.84427892520259,
+        "y": 263.3771969328365,
+        "hp": 21.200000000000003,
+        "bornTick": 1228,
+        "screenPattern": false
+      },
+      {
+        "type": "walker",
+        "x": 180.0766076957584,
+        "y": 264.0729106889476,
+        "hp": 21.200000000000003,
+        "bornTick": 1259,
+        "screenPattern": false
+      },
+      {
+        "type": "runner",
+        "x": 75.86572789052745,
+        "y": 241.79217178155085,
+        "hp": 13.850000000000001,
+        "bornTick": 1261,
+        "screenPattern": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "tactical-5",
+      "route": [
+        [
+          0,
+          207,
+          460
+        ],
+        [
+          105,
+          366,
+          355
+        ],
+        [
+          315,
+          366,
+          270
+        ],
+        [
+          420,
+          366,
+          185
+        ],
+        [
+          525,
+          309,
+          270
+        ],
+        [
+          630,
+          249,
+          270
+        ],
+        [
+          735,
+          165,
+          270
+        ],
+        [
+          945,
+          165,
+          100
+        ],
+        [
+          1050,
+          309,
+          185
+        ],
+        [
+          1155,
+          309,
+          270
+        ],
+        [
+          1260,
+          165,
+          270
+        ],
+        [
+          1365,
+          105,
+          355
+        ],
+        [
+          1470,
+          105,
+          525
+        ],
+        [
+          1575,
+          207,
+          610
+        ],
+        [
+          1680,
+          249,
+          440
+        ],
+        [
+          1785,
+          309,
+          440
+        ],
+        [
+          1890,
+          366,
+          525
+        ],
+        [
+          2205,
+          249,
+          525
+        ],
+        [
+          2310,
+          207,
+          610
+        ],
+        [
+          2520,
+          105,
+          610
+        ],
+        [
+          2730,
+          48,
+          610
+        ],
+        [
+          2835,
+          105,
+          185
+        ],
+        [
+          2940,
+          309,
+          185
+        ]
+      ],
+      "passed": false,
+      "flags": [
+        "MONSTER_STUCK",
+        "ALL_KILLS_PLAYTEST_FAILED"
+      ],
+      "hp": 146.28250000000003,
+      "kills": 80
+    }
+  ],
+  "probed": [
+    {
+      "name": "authored",
+      "won": false,
+      "hp": 0
+    },
+    {
+      "name": "tactical-0",
+      "won": false,
+      "hp": 0
+    },
+    {
+      "name": "tactical-1",
+      "won": false,
+      "hp": 65.19175000000001
+    },
+    {
+      "name": "tactical-2",
+      "won": false,
+      "hp": 0
+    },
+    {
+      "name": "tactical-3",
+      "won": false,
+      "hp": 0
+    },
+    {
+      "name": "tactical-4",
+      "won": false,
+      "hp": 0
+    },
+    {
+      "name": "tactical-5",
+      "won": true,
+      "hp": 30.097250000000017
+    }
+  ]
+}
