@@ -3014,7 +3014,7 @@
   "budget": 100,
   "phase": "BUILD",
   "cohort": 60,
-  "steps": 335,
+  "steps": 339,
   "stages": [
     {
       "id": "1-1",
@@ -36748,36 +36748,36 @@
         "intent": "압박과 해소 반복",
         "graphDepth": 2
       },
-      "attempts": 2,
+      "attempts": 6,
       "phase": "BUILD",
       "settings": {
         "displayId": "1-11",
-        "seed": 79240,
+        "seed": 191888,
         "duration": 38,
         "difficulty": 5,
         "regionBoss": false,
         "pattern": "ambush",
         "terrain": "stone",
         "routeStyle": "intercept",
-        "attempt": 5,
+        "attempt": 9,
         "turretCount": 3,
         "tuning": {
           "density": 1.35,
-          "spacing": 26,
+          "spacing": 28,
           "clearance": 38,
           "entryClear": 12,
           "pressure": 0.8,
-          "windup": 1.4,
+          "windup": 1.25,
           "turretOffset": 0,
           "frontBias": 0,
           "arenaAt": 0.48,
           "cover": 4,
-          "fireTempo": 1.5,
-          "waveIntensity": 0.8,
+          "fireTempo": 1.1,
+          "waveIntensity": 0.8899999999999999,
           "turretHp": 1,
           "turretDamage": 0.8,
           "sustained": 0,
-          "turretCadence": 4.75,
+          "turretCadence": 5,
           "turretProjectileSpeed": 100,
           "sustainedDamage": 16,
           "fireLanes": 0
@@ -37651,11 +37651,47 @@
           ],
           "action": "RECOVER_DODGE_WINDOW",
           "attempt": 2
+        },
+        {
+          "phase": "PREFLIGHT",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 3
+        },
+        {
+          "phase": "PREFLIGHT",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 4
+        },
+        {
+          "phase": "PREFLIGHT",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ],
+          "action": "SWITCH_TACTICAL_LAYOUT",
+          "attempt": 5
+        },
+        {
+          "phase": "PREFLIGHT",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 6
         }
       ],
       "labRepairGate": {
         "epoch": 0,
-        "failures": 5,
+        "failures": 9,
         "hold": null
       },
       "lastDiagnosis": {
@@ -39597,86 +39633,6 @@
         {
           "revision": "candidate-policy-18",
           "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "3cc156dd5f19dfc6abf7bd907d62030a9f91c3c9554b8080b27814abbe794ae0",
-          "gate": "acquired-build",
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "89152d265768e0fcb682b341fb24910c3d79926d8076182cfba292d2bea53e59",
-          "gate": "basic",
-          "flags": [
-            "SPARSE_MULTI_KILLS",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "3f709d75197f7a9c3647f5d058ccb99eb360794848254e25dd7056f893608a5e",
-          "gate": "basic",
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "e77b1a60d419baf052bbc7c5f63316c2c48a3759e68a8cb9e9fd1fc13d28304d",
-          "gate": "basic",
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "c2fea9bf58bc2a56a202fedd41b48e77c0e9c677e9e71b62c0653c611d590b76",
-          "gate": "acquired-build",
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "0230423b68afc13b01864d4939198bd9c937f4bc09ecb2c50cda0dd0aab96a4c",
-          "gate": "basic",
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "067e1800688512a73580fe9e26c62d2c0614a73668026205fb0d4d5201e1d33c",
-          "gate": "basic",
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
-          "hash": "33996355cb49f5b4550c74120be9c21a27eedd0aab0d8978e3a62b0932b32a9f",
-          "gate": "acquired-build",
-          "flags": [
-            "ALL_KILLS_PLAYTEST_FAILED",
-            "PLAYTEST_HP_MARGIN"
-          ]
-        },
-        {
-          "revision": "candidate-policy-18",
-          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
           "hash": "71a6b409f52ae743a0b548a617b01ef131ba809ed69e7ef3e69d78bd8961376b",
           "gate": "basic",
           "flags": [
@@ -39693,8 +39649,286 @@
             "ALL_KILLS_PLAYTEST_FAILED",
             "PLAYTEST_HP_MARGIN"
           ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "044615b80e2f2966eba64a8cc0cbec7b97ca883231eb21aa244b8f63244effed",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "e698f1e94be34e2c5b24a59217c89d75a927c99df00da7c4e0e3fbec8c3164cc",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "c93021383b63beaa11e5682afb9f7689a84e423a4906a51e4235023fb12ea63d",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "5ebee676c95fe66b13bf7b967dfac83d2a6f76f75b6a8159a20944f3f02dc232",
+          "gate": "basic",
+          "flags": [
+            "SPARSE_MULTI_KILLS"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "b90d7b85f18ab45aaa626a5c9b95f53f19cf1362acb5f95e2db1ade687b10db0",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "660e9395508011a1f4abdf2b3211ec030c20ea6c3f5bb887602b442541b15388",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "76f22765a0c5bd1e4706bdefef08d4abec192fcd42bff3071c488af3546f9637",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "a6218534c5db0786d4b64b4eb07238194c59b2edad56bb3b2a4731e055978c9f",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "bb09482e1434313acfb3e0b25a28dab9a759a8bf3b8880a212bc51cc64092fa1",
+          "gate": "acquired-build",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "1705c87a5c7643544bbc5561d38e119480cd507ff7026731f6a33ce67b188bfd",
+          "gate": "basic",
+          "flags": [
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "329128e1a11d83bec12858bb70683203d39384a52e919f0d3406d60191e3bd38",
+          "gate": "acquired-build",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "d4143a1c48182cce6295e64b36c758581151f845e998111897f1ef4b46300dfa",
+          "gate": "basic",
+          "flags": [
+            "MONSTER_STUCK",
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "a0d970962aeaa084bc45c367c02476b00436f203cc1b35b6fe4fc72677baf4f9",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "308fa75a9bacda8e0e34467219f189e1d742c398707eb88e9f80b2887fae6d0e",
+          "gate": "basic",
+          "flags": [
+            "MONSTER_STUCK",
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "f9dc355b91eb820e4186e275a1d3c86ece54de102c376300658ccf150f244998",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "ef8f67dc6201460dfa88992ba589c5a1625d07199baeb5e91c5320e74ea5904b",
+          "gate": "acquired-build",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "9c1093a2c5f6feca0f1f6d62d62ebc1a87983539d3de62efb3373805b882e367",
+          "gate": "basic",
+          "flags": [
+            "MONSTER_STUCK",
+            "ALL_KILLS_PLAYTEST_FAILED"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "a9cd8fe3eddbc72c1e7c5b8737cdc5bfeb21497b5b780cc9211a76162c2b0979",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "4d5d8d11fa71a8943711e022aa2010d560543416f465d8e703c375674a2ece69",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "fcfed19a12edb9a97bdd9af96b1d5e3ee9acaed9d3ed645d52bcf3f5aeb785e2",
+          "gate": "acquired-build",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "b9397815072b23f8a3a53e2f828f0a68186f9850e85cc894b368bdfcd3f06e5a",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "8b2136a8acdaf1a1336176183740f16c5886bb46acb7b5248946482c1dd2acc6",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "bedea87c4d9b3cbb0a6cdf49aaae9b5dac03c1254b055bd3591315dcd30b6abd",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "3f709d75197f7a9c3647f5d058ccb99eb360794848254e25dd7056f893608a5e",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "bc7b643687a73fa4d75903cf8b0e5f27fd6b4fa37202d3d92228151f23904b7e",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "bb4b321529ee5e1ca2e375c17daa3ed4b0abc3b28a6b5bb17f63b758b324896f",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "dc34744af51daa083bbbde40ab6ad5c51c18295f22e7e05a7e49578e6885cd28",
+          "gate": "basic",
+          "flags": [
+            "PLAYTEST_HP_MARGIN"
+          ]
+        },
+        {
+          "revision": "candidate-policy-18",
+          "scenario": "b73272e8d8170a837d8597b98dc53bdf75fdb6ab117428e281c763e216921f90",
+          "hash": "5bd433d1ca1ff92c339010ec7e6063158aca47ed80c789ab9c02b18ea62c3c08",
+          "gate": "basic",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
         }
-      ]
+      ],
+      "strategySwitches": 1
     },
     {
       "id": "4-3",
