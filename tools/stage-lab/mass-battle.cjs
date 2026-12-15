@@ -68,20 +68,26 @@ function ordered(entries,prior){
   (prior.get(x.id)?.attempt??0)-(prior.get(y.id)?.attempt??0)||Number(x.role==="checkpoint")-Number(y.role==="checkpoint"));
  const out=[];while([...groups.values()].some(a=>a.length))for(const a of groups.values())if(a.length)out.push(a.shift());return out;
 }
-async function run(directory,{workers=7,jobs=36,rounds=2,maxMs=120000,repairOnly=false}={}){
+function targeted(entries,prior,family="all"){
+ if(!["all","geometry","active","idle","other"].includes(family))throw Error("invalid target family "+family);
+ return ordered(family==="all"?entries:entries.filter(e=>{
+  const row=prior.get(e.id);return row&&!row.passed&&Learning.family(row.flags)===family;
+ }),prior);
+}
+async function run(directory,{workers=7,jobs=36,rounds=2,maxMs=120000,repairOnly=false,targetFamily="all"}={}){
  const b=snapshot(directory),entries=b.manifest.manifest.entries,base=new Map(b.rows.map(r=>[r.id,r])),out=path.join(directory,"battle"),prior=new Map();
  fs.mkdirSync(out,{recursive:true});for(const e of entries){const f=path.join(out,e.displayId+".json");if(fs.existsSync(f)){const r=JSON.parse(fs.readFileSync(f,"utf8"));assert.equal(r.id,e.id,"battle checkpoint identity mismatch");prior.set(e.id,r);}}
  const lock=path.join(out,"RUN.lock");fs.closeSync(fs.openSync(lock,"wx"));const list=Array.from({length:workers},()=>new Worker(__filename));
  const t=performance.now();let done=0;
- function live(){const flags={};for(const r of prior.values())if(!r.passed)for(const f of r.flags)flags[f]=(flags[f]??0)+1;return {scope:"synthetic zero-skill pistol stress screen; actual progression and strict certification pending",planned:entries.length,checked:prior.size,passed:[...prior.values()].filter(r=>r.passed).length,failed:[...prior.values()].filter(r=>!r.passed).length,certified:0,done,flags,elapsedMs:Math.round(performance.now()-t),aiCalls:0};}
+ function live(){const flags={};for(const r of prior.values())if(!r.passed)for(const f of r.flags)flags[f]=(flags[f]??0)+1;return {scope:"synthetic zero-skill pistol stress screen; actual progression and strict certification pending",targetFamily,planned:entries.length,checked:prior.size,passed:[...prior.values()].filter(r=>r.passed).length,failed:[...prior.values()].filter(r=>!r.passed).length,certified:0,done,flags,elapsedMs:Math.round(performance.now()-t),aiCalls:0};}
  try{
   for(let round=0;round<rounds&&done<jobs&&performance.now()-t<maxMs;round++){
-   const queue=ordered(entries,prior).filter(e=>base.get(e.id)?.draft&&(!repairOnly||prior.has(e.id))).slice(0,jobs-done);let cursor=0;
+   const queue=targeted(entries,prior,targetFamily).filter(e=>base.get(e.id)?.draft&&(!repairOnly||prior.has(e.id))).slice(0,jobs-done);let cursor=0;
    await Promise.all(list.map(async w=>{while(cursor<queue.length&&performance.now()-t<maxMs){const entry=queue[cursor++],result=await new Promise((resolve,reject)=>{const onError=e=>{w.off("message",onMessage);reject(e);},onMessage=r=>{w.off("error",onError);resolve(r);};w.once("message",onMessage);w.once("error",onError);w.postMessage({entry,base:base.get(entry.id),prior:prior.get(entry.id),learning:Learning.learn([...prior.values()]),profiles:Learning.profileList([...prior.values()])});});assert.equal(result.id,entry.id,"battle worker response identity mismatch");prior.set(entry.id,result);atomic(path.join(out,entry.displayId+".json"),result);done++;if(done%12===0){atomic(path.join(out,"status.json"),live());atomic(path.join(out,"learning.json"),Learning.learn([...prior.values()]));}}}));
   }
   const result=live();atomic(path.join(out,"status.json"),result);atomic(path.join(out,"learning.json"),Learning.learn([...prior.values()]));return result;
  }finally{await Promise.all(list.map(w=>w.terminate()));fs.unlinkSync(lock);}
 }
-module.exports={sample,screen,ordered,run};
+module.exports={sample,screen,ordered,targeted,run};
 if(!isMainThread&&require.main===module){const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore();parentPort.on("message",x=>{try{parentPort.postMessage(screen(L,C,x.entry,x.base,x.prior,x.learning,x.profiles));}catch(e){parentPort.postMessage({id:x.entry.id,displayId:x.entry.displayId,region:x.entry.region,attempt:(x.prior?.attempt??0)+1,settings:x.prior?.settings??x.base.settings,draft:x.prior?.draft??x.base.draft,passed:false,flags:["WORKER_EXCEPTION"],error:e.message,trials:x.prior?.trials??[]});}});}
-if(isMainThread&&require.main===module){const [directory,jobs="36",workers="7",rounds="2",maxMs="120000",mode="all"]=process.argv.slice(2);run(directory,{jobs:+jobs,workers:+workers,rounds:+rounds,maxMs:+maxMs,repairOnly:mode==="repair"}).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.stack);process.exitCode=1;});}
+if(isMainThread&&require.main===module){const [directory,jobs="36",workers="7",rounds="2",maxMs="120000",mode="all",targetFamily="all"]=process.argv.slice(2);run(directory,{jobs:+jobs,workers:+workers,rounds:+rounds,maxMs:+maxMs,repairOnly:mode==="repair",targetFamily}).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.stack);process.exitCode=1;});}

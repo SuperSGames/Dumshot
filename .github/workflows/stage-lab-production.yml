@@ -59,6 +59,8 @@ jobs:
           node tools/stage-lab/test-growth-dodge-recovery-pilot.cjs
           node tools/stage-lab/test-region-batch.cjs
           node tools/stage-lab/test-mass-factory.cjs
+          node tools/stage-lab/test-mass-targeting.cjs
+          node tools/stage-lab/test-mass-cycle-027.cjs
           node tools/stage-lab/test-mass-build-sensitivity.cjs
           node tools/stage-lab/test-mass-import-local.cjs
           node tools/stage-lab/test-region-one-idle-window.cjs
