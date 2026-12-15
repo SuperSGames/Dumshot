@@ -12,12 +12,12 @@ function sample(C,d,region){
 }
 const digest=d=>crypto.createHash("sha256").update(JSON.stringify(d)).digest("hex");
 function cameraChoice(L,C,entry,prior){
- if(!prior?.flags?.includes("MONSTER_STUCK")||prior.witness?.entryComplete!==false||!L.cameraEntryProposals)return null;
+ if(!prior?.flags?.some(f=>["MONSTER_STUCK","MONSTER_OVERLAP"].includes(f))||prior.witness?.entryComplete!==false||!L.cameraEntryProposals)return null;
  if(prior.trials?.at(-1)?.recipe==="camera-entry"&&!prior.trials.at(-1).progress)return null;
  const state=sample(C,prior.draft,entry.region).state;
  const idle=Number.isInteger(prior.idle?.seed)&&prior.idle?.mode
   ?prior.idle:L.idleDeathTest(prior.draft,L.compile(prior.draft).definition,state);
- if(idle.reason!=="MONSTER_STUCK"||!Number.isInteger(idle.seed))return null;
+ if(!["MONSTER_STUCK","MONSTER_OVERLAP"].includes(idle.reason)||!Number.isInteger(idle.seed))return null;
  const scenario={seed:idle.seed,mode:idle.mode,state},diagnosis=L.cameraEntryProposals(prior.draft,scenario,2);
  const before=diagnosis.before.witness?.tick??0,tried=new Set([digest(prior.draft),...(prior.trials??[]).map(t=>t.signature).filter(Boolean)]);
  let best=null;
@@ -27,7 +27,7 @@ function cameraChoice(L,C,entry,prior){
   const afterTick=after.witness?.tick??Math.round((after.seconds??0)*60);
   // Keep only candidates that clear the observed jam or delay the first
   // failure in the exact same seed, input mode, and hypothetical build.
-  if(geometry&&(after.reason!=="MONSTER_STUCK"||afterTick<=before))continue;
+  if(geometry&&afterTick<=before)continue;
   const score=geometry?afterTick:100000+afterTick;
   if(!best||score>best.score)best={score,draft:proposal.draft,signature,diagnostic:{seed:idle.seed,mode:idle.mode,beforeTick:before,afterTick,beforeReason:diagnosis.before.reason,afterReason:after.reason,changedEntries:proposal.changes.length}};
  }
