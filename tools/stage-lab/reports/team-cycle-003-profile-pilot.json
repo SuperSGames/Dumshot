@@ -1,0 +1,343 @@
+{
+  "cycle": 3,
+  "baseline": "c1946c6f69078dccd4048e5cbbcfac0210694ad6",
+  "engine": "5.34",
+  "scope": "Exploratory 1 candidate/arm on 3 distinct stage roles. Repair arm uses one witnessed relocation or one tactical route probe, not entire default portfolio. Fresh arm uses one profiled layout and one route probe. All diversity comparisons use same other checkpoint drafts; no checkpoint writes.",
+  "pilot": [
+    {
+      "type": "start",
+      "checkpoint": "e27311987c11dd2698f734426715a8262f75774a013bb119db2e6c5435932ed0",
+      "lab": "679341ca937a8fc3a3eabebdde1775a8ec8f6f600b963c9f0d37e4d45df8c3f9",
+      "mapSeed": 50,
+      "ids": [
+        "1-3",
+        "1-11",
+        "1-14"
+      ],
+      "scope": "matched 1 proposal per arm per stage; exploratory bounded causal-repair/route-only vs profiled fresh; not entire production policy"
+    },
+    {
+      "id": "1-3",
+      "role": "branch",
+      "arm": "repair",
+      "baseFlags": [
+        "MONSTER_STUCK"
+      ],
+      "baseSeed": 15888,
+      "method": "witnessed-repair",
+      "seed": 15888,
+      "planIdentity": true,
+      "preflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.1476853526220615
+      },
+      "idle": {
+        "passed": false,
+        "phase": "primary",
+        "reason": "MONSTER_STUCK",
+        "seed": 1,
+        "mode": "real-no-input"
+      },
+      "elapsedMs": 1002
+    },
+    {
+      "id": "1-3",
+      "role": "branch",
+      "arm": "fresh",
+      "baseFlags": [
+        "MONSTER_STUCK"
+      ],
+      "baseSeed": 15888,
+      "profile": {
+        "tier": 1,
+        "difficulty": 4,
+        "duration": 38,
+        "probe": 0
+      },
+      "method": "profiled-redesign",
+      "seed": 128536,
+      "planIdentity": true,
+      "preflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.2814311964066966
+      },
+      "idle": {
+        "passed": false,
+        "phase": "primary",
+        "reason": "MONSTER_STUCK",
+        "seed": 1,
+        "mode": "real-no-input"
+      },
+      "elapsedMs": 798
+    },
+    {
+      "id": "1-11",
+      "role": "detour",
+      "arm": "repair",
+      "baseFlags": [
+        "INPUT_SENSITIVE"
+      ],
+      "baseSeed": 288698,
+      "method": "route-only",
+      "seed": 288698,
+      "planIdentity": true,
+      "preflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.12158508158508159
+      },
+      "idle": {
+        "passed": true
+      },
+      "probe": 0,
+      "routeChanged": false,
+      "digest": "ed1caea48976d38df6624d7cd36c5caf96189b97407323b748bc36a7ce7339cd",
+      "routePreflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.12158508158508159
+      },
+      "local": {
+        "passed": false,
+        "flags": [
+          "INPUT_SENSITIVE"
+        ],
+        "primaryIdle": true,
+        "minimumIdle": true
+      },
+      "elapsedMs": 5012
+    },
+    {
+      "id": "1-11",
+      "role": "detour",
+      "arm": "fresh",
+      "baseFlags": [
+        "INPUT_SENSITIVE"
+      ],
+      "baseSeed": 288698,
+      "profile": {
+        "tier": 2,
+        "difficulty": 5,
+        "duration": 30,
+        "probe": 2
+      },
+      "method": "profiled-redesign",
+      "seed": 191888,
+      "planIdentity": true,
+      "preflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.21751152073732719
+      },
+      "idle": {
+        "passed": true
+      },
+      "probe": 2,
+      "routeChanged": true,
+      "digest": "e047156dd63b3806ada9cda93e1b0ad390676078578fc79df04fc38bed651f5d",
+      "routePreflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.2255115207373272
+      },
+      "local": {
+        "passed": false,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "primaryIdle": true,
+        "minimumIdle": true
+      },
+      "elapsedMs": 4551
+    },
+    {
+      "id": "1-14",
+      "role": "development",
+      "arm": "repair",
+      "baseFlags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "baseSeed": 836100,
+      "method": "route-only",
+      "seed": 836100,
+      "planIdentity": true,
+      "preflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.20311377245508982
+      },
+      "idle": {
+        "passed": true
+      },
+      "probe": 0,
+      "routeChanged": false,
+      "digest": "6d2d2fda8c195b64b642cc367e216e59563d058a75ac3252af3cafc744443e3b",
+      "routePreflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.20311377245508982
+      },
+      "local": {
+        "passed": false,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "primaryIdle": true,
+        "minimumIdle": true
+      },
+      "elapsedMs": 5329
+    },
+    {
+      "id": "1-14",
+      "role": "development",
+      "arm": "fresh",
+      "baseFlags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "baseSeed": 836100,
+      "profile": {
+        "tier": 1,
+        "difficulty": 4,
+        "duration": 38,
+        "probe": 0
+      },
+      "method": "profiled-redesign",
+      "seed": 215645,
+      "planIdentity": true,
+      "preflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.2805442964678634
+      },
+      "idle": {
+        "passed": true
+      },
+      "probe": 0,
+      "routeChanged": true,
+      "digest": "5d9acde6297a5e1855e5f79017d334be48ae4af7d6f7343d0ff50c33ba10008c",
+      "routePreflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.1876190476190476
+      },
+      "local": {
+        "passed": false,
+        "flags": [
+          "MONSTER_STUCK",
+          "ALL_KILLS_PLAYTEST_FAILED"
+        ],
+        "primaryIdle": true,
+        "minimumIdle": true
+      },
+      "elapsedMs": 17871
+    },
+    {
+      "type": "end",
+      "elapsedMs": 34567,
+      "arms": {
+        "repair": {
+          "attempted": 3,
+          "preflightPass": 3,
+          "idlePass": 2,
+          "localTested": 2,
+          "localPass": 0,
+          "elapsedMs": 11343
+        },
+        "fresh": {
+          "attempted": 3,
+          "preflightPass": 3,
+          "idlePass": 2,
+          "localTested": 2,
+          "localPass": 0,
+          "elapsedMs": 23220
+        }
+      },
+      "regionTested": false
+    }
+  ],
+  "sameSeedCompatibleProfileFollowup": [
+    {
+      "type": "start",
+      "checkpoint": "e27311987c11dd2698f734426715a8262f75774a013bb119db2e6c5435932ed0",
+      "lab": "679341ca937a8fc3a3eabebdde1775a8ec8f6f600b963c9f0d37e4d45df8c3f9",
+      "mapSeed": 50,
+      "ids": [
+        "1-14"
+      ],
+      "arms": [
+        "fresh"
+      ],
+      "compatible": true,
+      "scope": "matched 1 proposal per arm per stage; exploratory bounded causal-repair/route-only vs profiled fresh; not entire production policy"
+    },
+    {
+      "id": "1-14",
+      "role": "development",
+      "arm": "fresh",
+      "baseFlags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "baseSeed": 836100,
+      "profile": {
+        "tier": 2,
+        "difficulty": 5,
+        "duration": 30,
+        "probe": 2
+      },
+      "method": "profiled-redesign",
+      "seed": 215645,
+      "planIdentity": true,
+      "preflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.2744886363636364
+      },
+      "idle": {
+        "passed": true
+      },
+      "probe": 2,
+      "routeChanged": true,
+      "digest": "a15481144c727a50999140067f83bf3dd446939accf8870002eee151f8d9ca8f",
+      "routePreflight": {
+        "passed": true,
+        "flags": [],
+        "similarity": 0.12078641801548207
+      },
+      "local": {
+        "passed": false,
+        "flags": [
+          "PREAUTHORED_ANSWER_FAILED"
+        ],
+        "primaryIdle": true,
+        "minimumIdle": true
+      },
+      "elapsedMs": 4914
+    },
+    {
+      "type": "end",
+      "elapsedMs": 4917,
+      "arms": {
+        "fresh": {
+          "attempted": 1,
+          "preflightPass": 1,
+          "idlePass": 1,
+          "localTested": 1,
+          "localPass": 0,
+          "elapsedMs": 4914
+        }
+      },
+      "regionTested": false
+    }
+  ],
+  "additionalIdentityCheck": "All paired drafts matched existing compiled-intent tier, duration, pattern, terrain, ID and progression. Map tier and actual generated combat tier differ on display 1-14 (1 vs 2). The first pass compared ID/duration/difficulty/progression; rerunnable script also requires base tier and plan pattern/terrain.",
+  "finding": "Fresh and repair arms both 3/3 structural, 2/3 early idle, 0/2 full local. Fresh arm took 23.220s aggregate vs repair 11.343s. No production yield gain established. Same-seed 1-14 compatible tier2/difficulty5/duration30 profile and preferred probe2 removed observed MONSTER_STUCK and ALL_KILLS_PLAYTEST_FAILED flags in this run, but still failed PREAUTHORED_ANSWER_FAILED. Took 4.914s vs prior 17.871s. Profile and preferred probe both changed, not isolated causal attribution.",
+  "limits": "Single runs, small sample and real tests, not comparable full production policy benchmark. Full local tested 5 total and 0 passed; two candidates rejected by early exact idle (not local tested). No growth/strict/region run. No throughput promotion.",
+  "decision": "Retain diagnostic script and report only; no production default change. Next: independently instrument camera hold and offscreen chase/re-entry as GEN-004; use matched actual combat-tier profiles for future broader fresh redesign pilots and prioritize route robustness."
+}

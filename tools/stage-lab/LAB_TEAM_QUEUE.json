@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "cycle": 2,
-  "baseline": "751b81f",
+  "cycle": 3,
+  "baseline": "c1946c6f69078dccd4048e5cbbcfac0210694ad6",
   "engine": "5.34",
   "items": [
     {
@@ -58,7 +58,9 @@
       "status": "planned",
       "problem": "Repeated local repair spends attempts on unproductive candidates. Fresh profiled design should be compared against repeated repair at matched candidate and wall-time budgets.",
       "acceptance": "Use diverse stage roles and same plan/tier/progression. Compare a bounded repair branch against independent fresh deterministic variants from compatible top-ranked design profiles. Run preflight, both-mode/economy idle gates, tactical route optimization, full local gate, and regional validation as applicable. Report actual local passes per hour; no promotion on idle/preflight alone.",
-      "notes": "Preserve all constraints; only adopt a measured improvement. If no local pass, return categorized witnesses instead of extending the same failed strategy."
+      "notes": "Preserve all constraints; only adopt a measured improvement. If no local pass, return categorized witnesses instead of extending the same failed strategy.",
+      "evidence": "reports/team-cycle-003-profile-pilot.json",
+      "decision": "Initial bounded pilot: 0 complete local passes in either arm; same-seed tier-compatible profile follow-up also failed. No default change. For next broader experiment, ensure actual combat tier rather than map tier is matched, compare preferred-route selection against matched alternatives, and prioritize GEN-004 cause diagnosis before more repeated layout attempts."
     },
     {
       "id": "GEN-004",
@@ -68,5 +70,5 @@
       "acceptance": "Measure first sustained camera hold, player-mask contact, entryComplete toggles, route/velocity and actual obstacle mask in exact failures; establish causal mechanism before modifying engine or layout. Preserve actual game engine parity, require independent passing controls, exact local tests and full regional verification."
     }
   ],
-  "lastReview": "reports/team-cycle-002-review.json"
+  "lastReview": "reports/team-cycle-003-profile-pilot.json"
 }
