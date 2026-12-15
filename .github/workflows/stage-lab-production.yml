@@ -58,6 +58,10 @@ jobs:
           node tools/stage-lab/test-growth-idle-recovery-pilot.cjs
           node tools/stage-lab/test-growth-dodge-recovery-pilot.cjs
           node tools/stage-lab/test-region-batch.cjs
+          node tools/stage-lab/test-mass-factory.cjs
+          node tools/stage-lab/test-mass-build-sensitivity.cjs
+          node tools/stage-lab/test-mass-import-local.cjs
+          node tools/stage-lab/test-region-one-idle-window.cjs
           node tools/stage-lab/diagnostics/proof-binding-regression.cjs
           node tools/stage-lab/diagnostics/proof-cache-regression.cjs
           node tools/stage-lab/diagnostics/proof-dependencies-regression.cjs

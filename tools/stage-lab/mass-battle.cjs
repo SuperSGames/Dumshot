@@ -8,7 +8,7 @@ function sample(C,d,region){
  const state=C.blank();state.seed=d.progression.mapSeed;state.labEconomy=C.validateEconomy(d.progression.policy);
  const lv=Math.min(state.labEconomy.weaponLevelCap,1+Math.floor((region-1)/2));
  for(const h of state.hands){h.equipped="pistol";h.owned.pistol=lv;}
- return {state,build:{weapon:"pistol",level:lv},scope:"explicit synthetic development loadout; not attained"};
+ return {state,build:{weapon:"pistol",level:lv,skills:{}},scope:"explicit synthetic zero-skill pistol development loadout; not attained"};
 }
 const digest=d=>crypto.createHash("sha256").update(JSON.stringify(d)).digest("hex");
 function cameraChoice(L,C,entry,prior){
@@ -73,7 +73,7 @@ async function run(directory,{workers=7,jobs=36,rounds=2,maxMs=120000,repairOnly
  fs.mkdirSync(out,{recursive:true});for(const e of entries){const f=path.join(out,e.displayId+".json");if(fs.existsSync(f)){const r=JSON.parse(fs.readFileSync(f,"utf8"));assert.equal(r.id,e.id,"battle checkpoint identity mismatch");prior.set(e.id,r);}}
  const lock=path.join(out,"RUN.lock");fs.closeSync(fs.openSync(lock,"wx"));const list=Array.from({length:workers},()=>new Worker(__filename));
  const t=performance.now();let done=0;
- function live(){const flags={};for(const r of prior.values())if(!r.passed)for(const f of r.flags)flags[f]=(flags[f]??0)+1;return {scope:"synthetic development combat; actual progression and strict certification pending",planned:entries.length,checked:prior.size,passed:[...prior.values()].filter(r=>r.passed).length,failed:[...prior.values()].filter(r=>!r.passed).length,certified:0,done,flags,elapsedMs:Math.round(performance.now()-t),aiCalls:0};}
+ function live(){const flags={};for(const r of prior.values())if(!r.passed)for(const f of r.flags)flags[f]=(flags[f]??0)+1;return {scope:"synthetic zero-skill pistol stress screen; actual progression and strict certification pending",planned:entries.length,checked:prior.size,passed:[...prior.values()].filter(r=>r.passed).length,failed:[...prior.values()].filter(r=>!r.passed).length,certified:0,done,flags,elapsedMs:Math.round(performance.now()-t),aiCalls:0};}
  try{
   for(let round=0;round<rounds&&done<jobs&&performance.now()-t<maxMs;round++){
    const queue=ordered(entries,prior).filter(e=>base.get(e.id)?.draft&&(!repairOnly||prior.has(e.id))).slice(0,jobs-done);let cursor=0;
