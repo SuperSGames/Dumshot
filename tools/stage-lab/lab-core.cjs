@@ -490,15 +490,27 @@ function stuckMonitor(){
   return null;
  };
 }
+function collisionMasks(g,x,y,r){
+ return g.obstacles.filter(o=>C.blocked({...g,obstacles:[o]},x,y,r)).map(({col,row,kind})=>({col,row,kind}));
+}
 function geometryWitness(g,e){
  const x=e.x,y=e.y,r=e.type==="boss"?24:12;
  const nearby=g.obstacles.map(o=>{const q=C.obstacleRect(g,o);return {col:o.col,row:o.row,kind:o.kind,distance:Math.hypot(Math.max(q.x-x,0,x-q.x-q.w),Math.max(q.y-y,0,y-q.y-q.h))};}).filter(o=>o.distance<=r+36).sort((a,b)=>a.distance-b.distance).slice(0,4);
  return {tick:g.tick,x,y,type:e.type??"player",bornTick:e.bornTick??null,nearby,player:{x:g.x,y:g.y},entryComplete:e.entryComplete??null,navRoute:e.navRoute??[],nearEnemies:g.enemies.filter(z=>z!==e&&z.hp>0&&Math.hypot(z.x-x,z.y-y)<45).map(z=>({type:z.type,bornTick:z.bornTick,x:z.x,y:z.y})).slice(0,8)};
 }
+// Only fixed ordinary spawn coordinates can be reconstructed before movement.
+// Tank/boss spawn() may choose a different position; do not reinterpret them.
+const ordinaryEntrance=e=>e&&!["boss","tank"].includes(e[1])&&!e[4]?.screenPattern;
+function tracedWitness(g,e,definition,births){
+ const w=geometryWitness(g,e),r=e.type==="boss"?24:12,match=/^enemy-(\d+)-/.exec(e.uid??"");
+ const index=match?Number(match[1])-1:null,birth=births.find(b=>b.index===index&&b.tick===e.bornTick);
+ return {...w,distance:g.distance,nominalDistance:C.stageDistance(definition,g.tick),actualBlockers:collisionMasks(g,e.x,e.y,r),nominalBlocked:C.blocked({...g,distance:C.stageDistance(definition,g.tick)},e.x,e.y,r),birth:birth??null};
+}
 // A failure scenario is replayable on its exact seed, build and input mode.
-function* idleFrames(d,definition,state,seed,mode,diagnose=false,route=null){
+function* idleFrames(d,definition,state,seed,mode,diagnose=false,route=null,traceCamera=false){
  const sample=copy(state);sample.seed=seed;const g=C.verificationStart(sample,d.id,definition),limit=(d.duration+45)*60,monitor=stuckMonitor();let stuck=null,overlap=false,witness=null;
  const sources={},projectiles=new Map(),actors=new Map();let cursor=0,waypoint=0,damage=0,edgeSamples=0,peakCrowd=0;
+ const camera=traceCamera?{distances:[g.distance],births:[],firstOverlap:null,terminalStuck:null,maxDrift:0}:null;
  g.labNoFX=true;
  if(diagnose)g.trace=[];
  const actor=(id,meta)=>{
@@ -522,14 +534,29 @@ function* idleFrames(d,definition,state,seed,mode,diagnose=false,route=null){
    for(const t of g.turrets){const q=actor(t.id,{kind:"turret",col:t.col,row:t.row});const y=680+(t.row+.5)*C.TILE+g.distance;if(t.hp>0&&g.tick>=t.startTick&&g.tick<=t.endTick&&y>=C.TILE/2&&y<=680-C.TILE/2){q.visible++;q.last={tick:g.tick,x:g.x,y:g.y,turretY:y};}}
    for(const e of g.enemies)if(e.behavior?.screenPattern||e.type==="clown")actors.set(e.uid,{kind:e.type,large:!!e.behavior?.screenPattern,bornTick:e.bornTick});
   }
+  // scrollPlayer runs before spawn(), and no scenery is destroyed until
+  // after spawn(). Snapshot geometry only on possible birth ticks, then use
+  // the actual post-step camera distance; live enemies may already have moved.
+  const priorIndex=g.spawnIndex,willSpawn=camera&&definition.spawns[priorIndex]?.[0]<=g.tick+1;
+  const spawnGeometry=willSpawn?{obstacles:g.obstacles.map(o=>({...o})),turrets:g.turrets.map(t=>({...t}))}:null;
   C.step(g,C.TICK);
+  if(camera){
+   const nominalDistance=C.stageDistance(definition,g.tick);camera.distances[g.tick]=g.distance;
+   camera.maxDrift=Math.max(camera.maxDrift,nominalDistance-g.distance);
+   if(spawnGeometry)for(let index=priorIndex;index<g.spawnIndex;index++){
+    const event=definition.spawns[index];if(!ordinaryEntrance(event))continue;
+    const [,type,x,y]=event,actual={...spawnGeometry,distance:g.distance};
+    const actualBlockers=collisionMasks(actual,x,y,12),nominalBlocked=C.blocked({...actual,distance:nominalDistance},x,y,12);
+    camera.births.push({index,scheduledTick:event[0],tick:g.tick,type,x,y,distance:g.distance,nominalDistance,actualBlocked:actualBlockers.length>0,nominalBlocked,actualBlockers});
+   }
+  }
   if(diagnose){damage+=Math.max(0,hp-g.hp);for(;cursor<g.trace.length;cursor++){const e=g.trace[cursor],q=actor(e.source,actors.get(e.source)??{kind:"unknown"});if(e.event==="warning")q.warnings++;if(e.event==="launch"){q.launched++;projectiles.set(e.id,e);}if(e.event==="hit"){q.hits++;q.damage+=projectiles.get(e.id)?.damage??0;}if(e.event==="wall"||e.event==="blocked")q.wall++;}}
-  if(!overlap){const blocked=C.blocked(g,g.x,g.y)?g:g.enemies.find(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12));if(blocked){overlap=true;witness=geometryWitness(g,blocked);}}
-  if(stuck=monitor(g)){const e=g.enemies.find(e=>e.uid===stuck.uid);if(e)witness={...geometryWitness(g,e),reason:stuck.reason};break;}
+  if(!overlap){const blocked=C.blocked(g,g.x,g.y)?g:g.enemies.find(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12));if(blocked){overlap=true;witness=geometryWitness(g,blocked);if(camera)camera.firstOverlap=tracedWitness(g,blocked,definition,camera.births);}}
+  if(stuck=monitor(g)){const e=g.enemies.find(e=>e.uid===stuck.uid);if(e){witness={...geometryWitness(g,e),reason:stuck.reason};if(camera)camera.terminalStuck={...tracedWitness(g,e,definition,camera.births),reason:stuck.reason};}break;}
   if(g.tick%60===0)yield;
  }
  const result=stuck?"stuck":g.result??"timeout",passed=!stuck&&!overlap&&result==="lost"&&g.hp<=0&&g.escaped===0;
- return {seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED",...(diagnose?{diagnosis:{player:{x:g.x,y:g.y},hp:g.hp,maxHp:g.maxHp,damage,edgeSamples,peakCrowd,remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,bornTick:e.bornTick})).slice(0,12),threats:{...g.threats},sources:Object.values(sources)}}:{})};
+ return {seed,mode,passed,result,hp:g.hp,kills:g.kills,escaped:g.escaped,seconds:g.tick/60,stuck,overlap,witness,reason:passed?null:result==="won"?"IDLE_CLEAR":stuck?"MONSTER_STUCK":overlap?"MONSTER_OVERLAP":g.escaped?"IDLE_ESCAPE_NOT_DEATH":"IDLE_SURVIVED",...(camera?{camera}:{}),...(diagnose?{diagnosis:{player:{x:g.x,y:g.y},hp:g.hp,maxHp:g.maxHp,damage,edgeSamples,peakCrowd,remaining:g.enemies.filter(e=>e.hp>0).map(e=>({type:e.type,x:e.x,y:e.y,bornTick:e.bornTick})).slice(0,12),threats:{...g.threats},sources:Object.values(sources)}}:{})};
 }
 const idleMemo=require("../combat-memo.cjs")(48);
 function idleEvidence(d,definition,state,seed,mode){
@@ -551,6 +578,78 @@ function previewIdle(d,scenario=null){
   if(!row.passed)return row;
  }
  return {passed:true};
+}
+// Opt-in full runtime trace, independent of normal memoized idle evidence.
+function previewCameraTrace(d,scenario){
+ const definition=compile(d).definition;
+ const state=scenario?.minimum?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;
+ const {seed,mode,route=null}=scenario??{};
+ fail(Number.isInteger(seed)&&(route||["real-no-input","fixed-origin"].includes(mode)),"camera trace requires an exact seed and input mode");
+ return require("../combat-slice.cjs").replay(["camera-entry-trace-v1",d,definition,state,seed,mode,route],()=>idleFrames(d,definition,state,seed,mode,false,route,true));
+}
+// Conservative candidate-only corridor envelope at recorded birth distance.
+// The camera may hold or advance at most the nominal scroll increment;
+// sampling the path is a placement prior, not proof of enemy navigation.
+function cameraEntranceClear(w,e,entryClear,objects,definition,birth){
+ const distance=t=>C.stageDistance(definition,t);
+ if(blockedEntrance(w,e,entryClear,objects,distance))return false;
+ const at=birth.distance,nominalBirth=birth.nominalDistance;
+ return !entranceSamples({...w,count:1,entries:[e]},entryClear).some(([t,x,y,r])=>{
+  const upper=at+Math.max(0,distance(birth.tick+Math.max(0,t-e[0]))-nominalBirth);
+  return objects.some(o=>{const top=680+o.row*C.TILE+at,bottom=680+(o.row+1)*C.TILE+upper;
+   return x+r>o.col*C.TILE&&x-r<(o.col+(OBSTACLES[o.kind]??1))*C.TILE&&y+r>top&&y-r<bottom;});
+ });
+}
+// A bounded experimental operator. Relocate only explicit ordinary entries
+// witnessed colliding at birth, overlapping before entry completed, or stuck
+// in incomplete entry. Later chase failures are not evidence of bad ingress.
+// All positions are candidates until a NEW exact scenario and local proof run.
+function cameraEntryProposals(d,scenario,rounds=4){
+ fail(integer(rounds,1,5),"camera entry proposal limit 1..5");
+ const before=previewCameraTrace(d,scenario),camera=before.camera,conflicts=[],proposals=[];
+ if(before.passed||!(before.overlap||before.stuck))return {before,conflicts,proposals};
+ const def=compile(d).definition,ids=new Map();
+ const mark=(birth,reason)=>{if(!birth)return;const old=ids.get(birth.index);if(old)old.reasons.push(reason);else ids.set(birth.index,{birth,reasons:[reason]});};
+ for(const b of camera.births)if(b.actualBlocked)mark(b,"spawn-mask");
+ if(camera.firstOverlap?.entryComplete===false)mark(camera.firstOverlap.birth,"entry-overlap");
+ if(camera.terminalStuck?.entryComplete===false)mark(camera.terminalStuck.birth,"incomplete-entry-stuck");
+ for(const v of ids.values()){
+  const b=v.birth,matched=[];
+  for(const [wi,w] of d.waves.entries())if(w.type===b.type&&!w.screenPattern&&Array.isArray(w.entries))
+   for(const [ei,e] of w.entries.entries())if(e[0]===b.scheduledTick&&e[1]===b.x&&e[2]===b.y)matched.push({wi,ei});
+  // The compiled event and authored entry must have a unique exact identity.
+  if(matched.length!==1||def.spawns.filter(e=>e[0]===b.scheduledTick&&e[1]===b.type&&e[2]===b.x&&e[3]===b.y).length!==1)continue;
+  conflicts.push({...v,...matched[0]});
+ }
+ if(!conflicts.length)return {before,conflicts,proposals};
+ conflicts.sort((a,b)=>a.birth.index-b.birth.index);
+ const changedIndices=new Set(conflicts.map(c=>c.birth.index)),beforeQuality=spawnQuality(def),seen=new Set();
+ for(let round=0;round<rounds;round++){
+  const q=copy(d),objects=[...q.obstacles,...q.turrets],clear=q.tuning?.entryClear??12;
+  // Reserve every unchanged entry, including those later than the witness.
+  const reserved=def.spawns.filter((e,i)=>ordinaryEntrance(e)&&!changedIndices.has(i)).map(([t,,x,y])=>[t,x,y]);
+  const changes=[];let invalid=false;
+  for(const {birth,wi,ei,reasons} of conflicts){
+   const w=q.waves[wi],e=w.entries[ei],[t,ox,oy]=e,side=entrySide(ox,oy),choices=[];
+   for(const name of edgeNames)for(const [x,y] of edgeSlots[name]){
+    if(x===ox&&y===oy||reserved.some(a=>Math.abs(t-a[0])<=60&&Math.hypot(x-a[1],y-a[2])<42))continue;
+    if(!cameraEntranceClear(w,[t,x,y],clear,objects,def,birth))continue;
+    choices.push({x,y,side:name,score:(name===side?0:1000)+Math.hypot(x-ox,y-oy)});
+   }
+   choices.sort((a,b)=>a.score-b.score);
+   if(!choices.length){invalid=true;break;}
+   const c=choices[round%choices.length];e[1]=c.x;e[2]=c.y;reserved.push(e);
+   changes.push({eventIndex:birth.index,type:w.type,tick:t,from:[ox,oy],to:[c.x,c.y],reasons});
+  }
+  if(invalid)continue;
+  q.revision=(q.revision??1)+1;
+  try{
+   const b=compile(q),after=spawnQuality(b.definition),key=C.fingerprint(b.definition);
+   if(b.unsupported.length||!after.passed||beforeQuality.sides.some(s=>!after.sides.includes(s))||after.singleSideWindows>beforeQuality.singleSideWindows||!densityQuality(q,b.definition).passed||seen.has(key))continue;
+   seen.add(key);proposals.push({kind:"camera-witness-entry",draft:q,changes});
+  }catch{}
+ }
+ return {before,conflicts,proposals};
 }
 function idleDeathTest(d,definition,state){
  const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
@@ -1081,6 +1180,6 @@ function previewMargin(d,geometry=false,observed=null){
  }
  return worst;
 }
-return {proofRevision,fingerprintDraft,repairBlockerEntrances,repairBlockerCorridor,refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {proofRevision,fingerprintDraft,previewCameraTrace,cameraEntryProposals,repairBlockerEntrances,repairBlockerCorridor,refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

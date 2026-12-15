@@ -1,10 +1,18 @@
-# Stage Lab six-role development loop
+# Stage Lab adaptive development loop
 
 Goal: increase real qualified stage yield per unit time without weakening any
 combat, variety, growth, strict or regional certification gate. Do not focus
 production on one stage ID. A local pass is not a certified stage.
 
-## Roles
+## Roles (select as needed)
+
+Roles are responsibilities, not a required headcount. The coordinator may
+work alone for a small, low-risk fix or expand the team when independent
+quality checks, parallel analysis or implementation ownership justify it.
+Choose the smallest effective team; adapt the workflow from measured
+qualified yield and test cost. For high-risk proof and generation changes,
+use genuinely independent verification where possible. Do not force six
+agents, duplicate work, or contend for CPU during measured benchmarks.
 
 | Role | Responsibility | Authority |
 |---|---|---|
@@ -28,7 +36,7 @@ approval to the programmer.
 2. Planner proposes one system-wide improvement from measured failures. Define
    specific unchanged invariants and a success criterion before modification.
 3. Programmer implements it and runs targeted regressions.
-4. Three testers independently test the same new revision; distinguish evidence
+4. Select the necessary independent checks of the same new revision; distinguish evidence
    from inference and report adverse or inconclusive results without masking them.
 5. Reviewer checks reproduction, safety gates, regressions and measurement scope.
    On rejection, return evidence to the planner; do not approve a mere faster failure.
@@ -104,7 +112,27 @@ node tools/stage-lab/diagnostics/worker-utilization-regression.cjs
 node tools/stage-lab/diagnostics/camera-drift-audit.cjs
 ```
 
-The first two synthetic proof regressions also run as part of the production
+The two initial synthetic proof regressions and the newer proof-dependency regression also run as part of the production
 workflow preflight when the reviewed branch is promoted. The utilization
 regression measures an independently timed synthetic workload, not combat
 yield. The camera drift diagnostic is an experiment, not a certification gate.
+
+## Second-cycle diagnostic reproducibility
+
+From the repository root (independent from production checkpoints):
+
+```sh
+node tools/stage-lab/diagnostics/proof-dependencies-regression.cjs
+node tools/stage-lab/test-camera-entrances.cjs
+node tools/stage-lab/diagnostics/camera-trace-integrity.cjs
+node tools/stage-lab/diagnostics/camera-entry-baseline.cjs "$BASELINE_REPO" \
+  > /tmp/dumshot-gen002-baseline.jsonl
+node tools/stage-lab/diagnostics/camera-entry-experiment.cjs "$CANDIDATE_REPO"
+```
+
+The last two scripts are comparison tools, not production gates. The baseline
+and candidate must use matching plan/settings and engine. See
+`reports/team-cycle-002-generation.md` and `reports/team-cycle-002-review.json`.
+The experimental entry-relocation strategy remains disabled: do not mistake
+partial ingress correction for a successful whole-run repair. Proof revision
+includes the experience and variety-audit source; stale proof must be replayed.

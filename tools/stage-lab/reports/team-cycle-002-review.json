@@ -1,0 +1,57 @@
+{
+  "cycle": 2,
+  "baseline": "751b81f",
+  "engine": "5.34",
+  "frozenSourceSHA256": {
+    "lab-core.cjs": "679341ca937a8fc3a3eabebdde1775a8ec8f6f600b963c9f0d37e4d45df8c3f9",
+    "replay-journal.cjs": "4365cfbe279b82395ce0c124c7f8ba26f1466c873cb1f2ef1c548b209de5b211",
+    "test-camera-entrances.cjs": "53038ddde69a465bfc9ac7ebd5e8e9b07b4dbe2c2214bfada68294a99d014731"
+  },
+  "generation": {
+    "mapSeed": 50,
+    "baselineFailures": 4,
+    "idleDeathControls": 2,
+    "baselineTraceParity": "6/6",
+    "uniqueRepairProposals": 8,
+    "preflightAndInvariantsPassed": 8,
+    "independentTraceParity": 8,
+    "originalHorizonBirthCollisionFree": 8,
+    "completeExactIdlePassed": 0,
+    "completeLocalTested": 0,
+    "growthTested": 0,
+    "strictTested": 0,
+    "regionTested": false,
+    "elapsedSeconds": 32.143,
+    "controlsUnchanged": 2,
+    "evidence": "team-cycle-002-generation.md",
+    "decision": "Reject default operator. Later births and distinct chase jams prevent exact idle passes. Retain opt-in diagnostic only; no production yield improvement established."
+  },
+  "integrity": {
+    "generationTraceIndependentOracle": "passed; actual engine spawn callback, distance samples, masks, first overlap and terminal stuck match in two fixed fixtures",
+    "proofDependencyMutation": {
+      "experience.cjs": "unbound before; hashes once and changes revision after",
+      "design-audit.cjs": "unbound before; hashes once and changes revision after",
+      "previouslyBoundControls": 8,
+      "nonsemanticControlsExcluded": 2
+    },
+    "legacyProofsNeedingRecheck": 9,
+    "representativePreviouslyPassingLocalColdMs": 12569,
+    "representativePreviouslyPassingLocalWarmMs": 70,
+    "decision": "Accept trace and missing dependency binding. Preserve all gates. Investigate semantic revision separation only after proving dependency closure and fail-closed behavior."
+  },
+  "performance": {
+    "scope": "3 fixed seed50 primary idle scenarios (2 failures, 1 idle-death control), 12 isolated fresh processes, lab-core frozen hash; timing copy predates final separate replay-journal change",
+    "wallMs": {"baselineIdle": 2108, "patchedIdle": 2100, "optInTrace": 2082, "traceAndProposals": 2253},
+    "cpuMs": {"baselineIdle": 3591, "patchedIdle": 3675, "optInTrace": 3671, "traceAndProposals": 4034},
+    "traceBytes": [31433, 34249, 48900],
+    "normalProofParity": "3/3",
+    "limitations": "Single observation per input and mode, not a rate improvement claim. No full local, strict, growth or regional benchmark."
+  },
+  "review": {
+    "accepted": ["opt-in actual-camera trace", "proof-dependency fix", "independent regression scripts"],
+    "rejected": ["default camera entry relocation", "any claim of increased qualified yield"],
+    "unchanged": ["index.html", "normal idle success criteria", "regional certification criteria", "production stage checkpoints"],
+    "next": ["GEN-003: matched-budget fresh profiled redesign vs repeated repair", "GEN-004: instrument separate camera pin and re-entry/chase route boundary failures", "INT-002: audit fallback and proof revision semantics"],
+    "newCertifiedStages": 0
+  }
+}

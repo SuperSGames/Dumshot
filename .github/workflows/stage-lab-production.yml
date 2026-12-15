@@ -49,6 +49,7 @@ jobs:
           node tools/stage-lab/test-region-batch.cjs
           node tools/stage-lab/diagnostics/proof-binding-regression.cjs
           node tools/stage-lab/diagnostics/proof-cache-regression.cjs
+          node tools/stage-lab/diagnostics/proof-dependencies-regression.cjs
           node tools/stage-lab/test-tactical-proof.cjs
           node tools/verify-stages.test.cjs
       - name: Identify exact replay evidence revision
