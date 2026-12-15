@@ -40,12 +40,12 @@ function factory(L){
   const plan=L.regionPlan(region,mapSeed),policy=L.policyPreview(options.policy??L.growthCatalog().policy).policy,previous=options.previous??[],older=options.older??[];if(region>1&&!previous.length)throw Error("previous region evidence required");if(region>2&&!older.length)throw Error("two-back region evidence required");
   const blueprint=designRegion(plan,region,mapSeed,policy),designed=new Map(blueprint.entries.map(e=>[e.id,e]));
   const stages=plan.map(p=>{const e=designed.get(p.id);return {...p,concept:{title:e.title,role:e.role,intent:e.intent,graphDepth:e.graphDepth},attempts:0,phase:"BUILD",settings:copy(e.settings),draft:null,local:null,growth:null,strict:null,lastFlags:[],history:[]};});
-  return {schema:3,productionRevision:PRODUCTION_REVISION,auditRevision:AUDIT_REVISION,blueprint,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null,previous,older,curve:null};
+  return {schema:3,productionRevision:PRODUCTION_REVISION,auditRevision:AUDIT_REVISION,proofPolicyRevision:L.proofRevision(),blueprint,region,mapSeed,policy,budget,phase:"BUILD",cohort:0,steps:0,stages,blocker:null,previous,older,curve:null};
  }
  function blockProof(b){b.phase="BLOCKED";b.blocker={reason:"REGION_PROOF_MISMATCH"};return true;}
  const proofPhase=p=>["GROWTH","STRICT","CURVE","COMPLETE"].includes(p);
  function proofContext(b){return certification.cohortDigest(L,b);}
- function localProof(b,d,result){return {...result,proofSchema:certification.PROOF_SCHEMA,proofEngineRevision:L.proofRevision(),draftDigest:certification.draftDigest(L,b,d)};}
+ function localProof(b,d,result){return {...result,proofSchema:certification.PROOF_SCHEMA,proofEngineRevision:certification.localRevision(L),draftDigest:certification.draftDigest(L,b,d)};}
  function upgradeAudit(b){
   if(b.auditRevision===AUDIT_REVISION){
    if(proofPhase(b.phase)&&(!certification.planMatches(L,b)||b.productionRevision!==PRODUCTION_REVISION))return blockProof(b);
@@ -54,11 +54,19 @@ function factory(L){
    // whole cohort. Do not repeatedly restart the drained RECHECK queue.
    if(b.phase!=="BLOCKED"){
     if(typeof L.proofRevision!=="function")return blockProof(b);
+    const revision=L.proofRevision(),policyChanged=b.proofPolicyRevision!==undefined&&b.proofPolicyRevision!==revision;
+    b.proofPolicyRevision=revision;
     const stale=b.stages.filter(s=>s.local?.passed&&!certification.localCurrent(L,s));
     if(stale.some(s=>!s.draft))return blockProof(b);
     const pending=b.phase==="RECHECK"?b.recheckPending??[]:[];
     const missing=stale.filter(s=>!pending.includes(s.id));
     if(missing.length){b.phase="RECHECK";b.blocker=null;b.recheckPending=[...pending,...missing.map(s=>s.id)];invalidate(b);return true;}
+    // A policy-only edit never promotes an old downstream proof. Keep current
+    // local screens verbatim and rerun growth/strict/curve under the new policy.
+    if(policyChanged){
+     if(proofPhase(b.phase)&&b.stages.some(s=>!certification.localMatches(L,b,s)))return blockProof(b);
+     invalidate(b);if(proofPhase(b.phase))b.phase="GROWTH";return true;
+    }
    }
    if(proofPhase(b.phase)){
     if(b.stages.some(s=>!certification.localMatches(L,b,s)))return blockProof(b);
@@ -68,7 +76,7 @@ function factory(L){
    if(b.phase==="COMPLETE"){if(!certification.proofsMatch(L,b))return blockProof(b);if(b.curve?.evidenceRevision!==1){b.phase="CURVE";b.curve=null;return true;}if(!certified(b))return blockProof(b);}
    const changed=gate.refresh(b);if(b.phase==="BLOCKED"&&b.blocker?.reason==="LAB_REPAIR_REQUIRED"&&adaptive.targets(b).length){b.phase="BUILD";b.blocker=null;return true;}return changed;
   }
-  b.auditRevision=AUDIT_REVISION;for(const s of b.stages){if(s.causalLearning?.length)s.previousEngineLearningCount=(s.previousEngineLearningCount??0)+s.causalLearning.length;delete s.causalLearning;delete s.causalTried;}b.phase="RECHECK";b.blocker=null;b.recheckPending=b.stages.filter(s=>s.local?.passed&&s.draft).map(s=>s.id);invalidate(b);
+  b.auditRevision=AUDIT_REVISION;b.proofPolicyRevision=L.proofRevision();for(const s of b.stages){if(s.causalLearning?.length)s.previousEngineLearningCount=(s.previousEngineLearningCount??0)+s.causalLearning.length;delete s.causalLearning;delete s.causalTried;}b.phase="RECHECK";b.blocker=null;b.recheckPending=b.stages.filter(s=>s.local?.passed&&s.draft).map(s=>s.id);invalidate(b);
   for(const s of b.stages)if(!s.local?.passed){s.totalAttempts=(s.totalAttempts??0)+s.attempts;s.attempts=0;delete s.activeRepairRound;}
   gate.refresh(b);return true;
  }

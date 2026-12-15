@@ -1,0 +1,23 @@
+"use strict";
+const assert=require("node:assert/strict"),M=require("./growth-contact-repair.cjs"),P=require("./candidate-policy.cjs");
+const flags=["ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN"],evidence={unattributed:{amount:120,count:32},sources:[{amount:15,category:"turret"}]};
+assert(M.applicable(flags,evidence));
+assert(!M.applicable([...flags,"MONSTER_STUCK"],evidence));
+assert(!M.applicable(flags,{...evidence,sources:[{amount:180}]}));
+assert(!M.applicable(flags,{unattributed:{amount:90,count:1}}));
+const wave=(t,type,count)=>({tick:t,type,count,spacing:20,motion:"chase",attack:"native",entries:Array.from({length:count},(_,i)=>[t+i*20,i%2?-16:100,i%2?200:-16])});
+const base={id:"1-4",duration:45,revision:1,route:[[0,207,460],[120,100,500]],waves:[wave(30,"runner",7),wave(250,"runner",8),{tick:480,type:"tank",count:1,screenPattern:true,hpMultiplier:5},wave(600,"runner",9),wave(900,"walker",10)],obstacles:[{col:0,row:-5}],turrets:[{damage:7}],progression:{seed:50}};
+const before=structuredClone(base),entries=d=>d.waves.flatMap(w=>w.entries??[]).map(e=>JSON.stringify(e)).sort(),count=d=>d.waves.reduce((n,w)=>n+w.count,0),ranged=d=>d.waves.filter(w=>w.type==="clown").reduce((n,w)=>n+w.count,0);
+const variants=Array.from({length:6},(_,round)=>M.candidate(base,round));
+for(const q of variants){assert(q);assert.notEqual(q,base);assert.deepEqual(entries(q),entries(base));assert.equal(count(q),count(base));assert.deepEqual(q.turrets,base.turrets);assert.deepEqual(q.obstacles,base.obstacles);assert.deepEqual(q.progression,base.progression);assert.deepEqual(q.waves.find(w=>w.screenPattern),base.waves.find(w=>w.screenPattern));assert(ranged(q)<=Math.floor((count(q)-1)*.25));assert(q.waves.some(w=>w.type==="runner"));assert(q.waves.length<=36);}
+assert.equal(ranged(variants[0]),0);assert.equal(variants[0].waves.filter(w=>w.type==="runner").length,1);assert(variants[0].waves.find(w=>w.type==="runner").tick===250);
+assert.equal(ranged(variants[1]),2);assert.deepEqual(base,before);
+const onlyWalkers={...base,waves:[wave(50,"walker",6)]};assert.equal(M.candidate(onlyWalkers,0),null);assert.equal(ranged(M.candidate(onlyWalkers,1)),1);
+const state={hands:[{equipped:"shotgun"}],seed:50},s={id:base.id,attempts:1,lastFlags:flags,history:[],repairCandidate:{draft:base,evidence,growthScenario:{state}},settings:{seed:50}};
+let calls=[];
+const L={compile:d=>({definition:d}),similarities:()=>[],basicGate:d=>{calls.push("basic");return {passed:d.route.length===3,primary:{passed:true},minimum:{passed:true},flags:["CROWD_SINGLE_FILE"]};},previewRoute:(d,variant)=>{calls.push("route-"+variant);return {...d,route:[...d.route,[240,300,500]]};},candidateGrowth:()=>({answerFor:(d,_def,actual)=>{calls.push("exact");assert.deepEqual(actual,state);assert.equal(d.route.length,3);return {answer:{passed:true}};}}),previewMargin:()=>50};
+const r=P.propose(L,s,0,[],()=>({passed:true}));assert(r.draft);assert.equal(r.strategy,"mixed-contact-0");assert.deepEqual(calls,["basic","route-5","basic","exact"]);
+calls=[];const blocked={...L,basicGate:()=>{calls.push("basic");return {passed:false,primary:{passed:false},minimum:{passed:true},flags:["IDLE_CLEAR"]};}};
+const rejected=P.propose(blocked,s,0,[],()=>({passed:true}));assert(!rejected.draft);assert(!calls.includes("exact"));assert(!calls.some(x=>x.startsWith("route-")));
+calls=[];const bad={...L,basicGate:()=>({passed:true}),candidateGrowth:()=>({answerFor:()=>{calls.push("exact");return {answer:{passed:false,flags:["MONSTER_OVERLAP"]}};}})};const fail=P.propose(bad,s,0,[],()=>({passed:true}));assert(!fail.draft);assert(fail.flags.includes("MONSTER_OVERLAP"));assert(calls.length>=1);
+console.log("Contact-heavy evidence gates, bounded mixed designs, exact growth replay, and baseline-first rejection passed");

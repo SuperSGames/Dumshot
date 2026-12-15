@@ -121,3 +121,14 @@ const missingFingerprint=structuredClone(b);delete missingFingerprint.stages[0].
  assert(source.lastFlags.includes("MONSTER_STUCK"));
 }
 console.log("Cross-stage growth failure retains exact acquired state and original source draft for repair");
+
+// An orchestration-only revision keeps exact local proofs, but must discard
+// downstream growth/strict/curve evidence rather than relabel it.
+let version="policy-a",localVersion="local-a",screens=0;
+const scopedL={...fake,proofRevision:()=>version,localProofRevision:()=>localVersion,screenCandidate:d=>{screens++;return fake.screenCandidate(d);}};
+const scoped=factory(scopedL),sb=scoped.init({attempts:5});
+for(let i=0;i<30&&sb.phase!=="COMPLETE";i++)scoped.step(sb);
+assert.equal(sb.phase,"COMPLETE");const oldLocal=structuredClone(sb.stages.map(s=>s.local)),oldScreens=screens;
+version="policy-b";assert(!scoped.certified(sb));assert(scoped.upgradeAudit(sb));assert.equal(sb.phase,"GROWTH");assert.deepEqual(sb.stages.map(s=>s.local),oldLocal);assert.equal(screens,oldScreens);assert(sb.stages.every(s=>!s.growth&&!s.strict));assert(!sb.curve);assert.equal(scoped.summary(sb).counts.local,2);
+localVersion="local-b";version="policy-c";assert(scoped.upgradeAudit(sb));assert.equal(sb.phase,"RECHECK");assert.equal(sb.recheckPending.length,2);assert.equal(scoped.summary(sb).counts.local,0);
+console.log("Scoped proof revision: policy-only changes skip all local screens, evaluator changes recheck every local proof");

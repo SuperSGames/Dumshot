@@ -1,0 +1,604 @@
+{
+  "scope": "candidate-only, exact acquired shotgun L2/L1, no candidate accepted",
+  "twoWalker": {
+    "growthDrive": [
+      [
+        "tactical-4",
+        30,
+        {
+          "won": true,
+          "result": "won",
+          "kills": 136,
+          "escaped": 0,
+          "hp": 65.05000000000003,
+          "maxHp": 200,
+          "minHp": 65.05000000000003,
+          "minHpPercent": 32.52500000000001,
+          "earned": 138,
+          "damage": 134.95,
+          "movement": 3466.922200606925,
+          "overlaps": 0,
+          "ticks": 3798,
+          "threats": {
+            "launched": 29,
+            "hit": 1,
+            "blocked": 4,
+            "expired": 15,
+            "offscreen": 7,
+            "minClearance": 0
+          }
+        }
+      ]
+    ],
+    "growthRouteLocalGate": {
+      "passed": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "crowd": {
+        "samples": 175,
+        "overlapSamples": 0,
+        "chainSamples": 17,
+        "peakOverlap": 0.09523809523809523,
+        "peakChain": 5,
+        "maxOverlapSeconds": 0,
+        "maxChainSeconds": 2.75,
+        "failures": [
+          {
+            "tick": 555,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 570,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 585,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 600,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 660,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 675,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 690,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 705,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 720,
+            "n": 13,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 735,
+            "n": 14,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 750,
+            "n": 14,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 765,
+            "n": 15,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          }
+        ]
+      },
+      "minimum": {
+        "samples": 175,
+        "overlapSamples": 0,
+        "chainSamples": 17,
+        "peakOverlap": 0.09523809523809523,
+        "peakChain": 5,
+        "maxOverlapSeconds": 0,
+        "maxChainSeconds": 2.75,
+        "failures": [
+          {
+            "tick": 555,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 570,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 585,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 600,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 660,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 675,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 690,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 705,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 720,
+            "n": 13,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 735,
+            "n": 14,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 750,
+            "n": 14,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 765,
+            "n": 15,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          }
+        ]
+      },
+      "ms": 6720
+    },
+    "localRoutes": [
+      [
+        "tactical-4",
+        8,
+        {
+          "won": false,
+          "result": "timeout",
+          "kills": 126,
+          "escaped": 0,
+          "hp": 191.27,
+          "maxHp": 200,
+          "minHp": 191.27,
+          "minHpPercent": 95.635,
+          "earned": 126,
+          "damage": 8.72999999999999,
+          "movement": 600.9361136658495,
+          "overlaps": 0,
+          "ticks": 4980,
+          "threats": {
+            "launched": 68,
+            "hit": 0,
+            "blocked": 46,
+            "expired": 19,
+            "offscreen": 0,
+            "minClearance": 16.511368602540927
+          }
+        }
+      ],
+      [
+        "tactical-5",
+        12,
+        {
+          "won": true,
+          "result": "won",
+          "kills": 136,
+          "escaped": 0,
+          "hp": 175.43,
+          "maxHp": 200,
+          "minHp": 175.43,
+          "minHpPercent": 87.715,
+          "earned": 138,
+          "damage": 24.569999999999993,
+          "movement": 1266.5394919594585,
+          "overlaps": 0,
+          "ticks": 2868,
+          "threats": {
+            "launched": 21,
+            "hit": 1,
+            "blocked": 10,
+            "expired": 7,
+            "offscreen": 3,
+            "minClearance": 0
+          }
+        }
+      ]
+    ],
+    "localTactical5Gate": {
+      "passed": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "crowd": {
+        "samples": 163,
+        "overlapSamples": 0,
+        "chainSamples": 13,
+        "peakOverlap": 0,
+        "peakChain": 6,
+        "maxOverlapSeconds": 0,
+        "maxChainSeconds": 2.25,
+        "failures": [
+          {
+            "tick": 555,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 570,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 585,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 600,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 615,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 630,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 645,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 660,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 675,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 1455,
+            "n": 20,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 1680,
+            "n": 17,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 6
+          },
+          {
+            "tick": 2460,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          }
+        ]
+      },
+      "minimum": {
+        "samples": 163,
+        "overlapSamples": 0,
+        "chainSamples": 13,
+        "peakOverlap": 0,
+        "peakChain": 6,
+        "maxOverlapSeconds": 0,
+        "maxChainSeconds": 2.25,
+        "failures": [
+          {
+            "tick": 555,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 570,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 585,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 600,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 615,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 630,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 645,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 660,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 675,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 1455,
+            "n": 20,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 1680,
+            "n": 17,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 6
+          },
+          {
+            "tick": 2460,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          }
+        ]
+      },
+      "ms": 5989
+    }
+  },
+  "mixedRanged": [
+    {
+      "round": 0,
+      "basic": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "maxChain": 0.25,
+      "ms": 2285
+    },
+    {
+      "round": 3,
+      "basic": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "maxChain": 0.5,
+      "ms": 5913
+    },
+    {
+      "round": 1,
+      "basic": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "maxChain": 0,
+      "ms": 5142
+    },
+    {
+      "round": 4,
+      "basic": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "INTRO_RHYTHM_FAILED"
+      ],
+      "maxChain": 1,
+      "ms": 4312
+    },
+    {
+      "round": 2,
+      "basic": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "maxChain": 0.5,
+      "ms": 5452
+    },
+    {
+      "round": 5,
+      "basic": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN",
+        "INTRO_RHYTHM_FAILED"
+      ],
+      "maxChain": 0,
+      "ms": 3514
+    }
+  ],
+  "mixedRunner": [
+    {
+      "round": 0,
+      "basic": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "maxChain": 5.25,
+      "ms": 13421
+    },
+    {
+      "round": 3,
+      "basic": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "maxChain": 5,
+      "ms": 6300
+    },
+    {
+      "round": 1,
+      "basic": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "maxChain": 5,
+      "ms": 6362
+    },
+    {
+      "round": 4,
+      "basic": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "maxChain": 5,
+      "ms": 6990
+    },
+    {
+      "round": 2,
+      "basic": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "maxChain": 5,
+      "ms": 6931
+    },
+    {
+      "round": 5,
+      "basic": false,
+      "flags": [
+        "CROWD_SINGLE_FILE"
+      ],
+      "maxChain": 5.25,
+      "ms": 7274
+    }
+  ]
+}

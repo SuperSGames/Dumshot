@@ -1,0 +1,531 @@
+{
+  "scope": "candidate only exact prior-acquired growth replay",
+  "revision": "921c1f8fc65d7a4d1919982a35ca947cf82642499853747915920cece7e06295",
+  "route": [
+    [
+      0,
+      207,
+      460
+    ],
+    [
+      105,
+      207,
+      525
+    ],
+    [
+      315,
+      249,
+      525
+    ],
+    [
+      525,
+      309,
+      610
+    ],
+    [
+      630,
+      165,
+      525
+    ],
+    [
+      840,
+      105,
+      525
+    ],
+    [
+      945,
+      105,
+      355
+    ],
+    [
+      1050,
+      165,
+      270
+    ],
+    [
+      1155,
+      105,
+      185
+    ],
+    [
+      1365,
+      48,
+      100
+    ],
+    [
+      1470,
+      249,
+      100
+    ],
+    [
+      1575,
+      105,
+      100
+    ],
+    [
+      1680,
+      105,
+      270
+    ],
+    [
+      1785,
+      48,
+      355
+    ],
+    [
+      1995,
+      207,
+      440
+    ],
+    [
+      2100,
+      309,
+      440
+    ],
+    [
+      2205,
+      366,
+      525
+    ],
+    [
+      2310,
+      207,
+      525
+    ],
+    [
+      2415,
+      165,
+      610
+    ],
+    [
+      2520,
+      309,
+      610
+    ],
+    [
+      2625,
+      207,
+      440
+    ],
+    [
+      2730,
+      165,
+      355
+    ],
+    [
+      2835,
+      165,
+      270
+    ],
+    [
+      2940,
+      105,
+      185
+    ],
+    [
+      3150,
+      249,
+      185
+    ],
+    [
+      3255,
+      309,
+      185
+    ],
+    [
+      3360,
+      366,
+      185
+    ],
+    [
+      3465,
+      165,
+      270
+    ],
+    [
+      3675,
+      249,
+      185
+    ],
+    [
+      3780,
+      309,
+      185
+    ]
+  ],
+  "drive": {
+    "won": true,
+    "result": "won",
+    "kills": 136,
+    "escaped": 0,
+    "hp": 65.05000000000003,
+    "maxHp": 200,
+    "minHp": 65.05000000000003,
+    "minHpPercent": 32.52500000000001,
+    "earned": 138,
+    "damage": 134.95,
+    "movement": 3466.922200606925,
+    "overlaps": 0,
+    "ticks": 3798,
+    "threats": {
+      "launched": 29,
+      "hit": 1,
+      "blocked": 4,
+      "expired": 15,
+      "offscreen": 7,
+      "minClearance": 0
+    }
+  },
+  "answer": {
+    "passed": true,
+    "flags": [],
+    "settlement": {
+      "mode": "stage",
+      "node": {
+        "id": "2-1",
+        "depth": 2,
+        "lane": 1,
+        "tier": 1,
+        "chapter": 1,
+        "region": "폐허 도시",
+        "pattern": "빠른 습격",
+        "checkpoint": false,
+        "types": [
+          "walker",
+          "runner",
+          "animal",
+          "tank"
+        ],
+        "duration": 38,
+        "coins": 53,
+        "reward": "coin",
+        "discount": 0
+      },
+      "earned": 138,
+      "kills": 136,
+      "time": 63.29999999999769,
+      "settled": false,
+      "result": "won",
+      "bossKilled": false,
+      "escaped": 0,
+      "spawnIndex": 136,
+      "enemiesRemaining": 0,
+      "tick": 3798
+    },
+    "payoff": {
+      "firstKillTick": 158,
+      "groups": 7,
+      "largest": 5
+    },
+    "experience": {
+      "ticks": 3798,
+      "bursts": 31,
+      "peakRollingKills": 8,
+      "relief": 3,
+      "dry": 0,
+      "emptyTicks": 27,
+      "nearBulletTicks": 112,
+      "warnings": 21,
+      "launches": 29,
+      "pressureTicks": 2790
+    },
+    "stuck": null,
+    "witness": null,
+    "damageEvidence": {
+      "sources": [
+        {
+          "category": "large",
+          "source": "enemy-61-1047-35",
+          "kind": "tank",
+          "large": true,
+          "bornTick": 1047,
+          "amount": 24.570000000000007,
+          "count": 1,
+          "peak": 24.570000000000007,
+          "tick": 3170
+        }
+      ],
+      "unattributed": {
+        "amount": 110.37999999999997,
+        "count": 53
+      }
+    },
+    "remaining": [],
+    "result": "won",
+    "kills": 136,
+    "hp": 65.05000000000003,
+    "minHp": 65.05000000000003,
+    "seconds": 63.3,
+    "earlyMeanEnemies": 32.680579964850615,
+    "lateMeanEnemies": 0,
+    "peakBullets": 4,
+    "peakEnemies": 61,
+    "launchesBefore": 17,
+    "launchesAfter": 12,
+    "longestQuietSeconds": 0.45,
+    "crowd": {
+      "samples": 235,
+      "overlapSamples": 0,
+      "chainSamples": 7,
+      "peakOverlap": 0.08695652173913043,
+      "peakChain": 5,
+      "maxOverlapSeconds": 0,
+      "maxChainSeconds": 1,
+      "chainRatio": 0.029787234042553193,
+      "advisories": [],
+      "failures": [
+        {
+          "tick": 555,
+          "n": 18,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 570,
+          "n": 18,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 585,
+          "n": 19,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 600,
+          "n": 19,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 750,
+          "n": 23,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 765,
+          "n": 25,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        },
+        {
+          "tick": 780,
+          "n": 24,
+          "overlap": 0,
+          "overlapRatio": 0,
+          "chain": 5
+        }
+      ]
+    },
+    "composition": {
+      "largeSamples": 184,
+      "mixedFraction": 0.9565217391304348,
+      "coverFraction": 0,
+      "rangedShare": 0.03694759719874426,
+      "dualFraction": 0.7936507936507936,
+      "pressureRange": 9.4,
+      "pressureRows": [
+        {
+          "tick": 120,
+          "pressure": 0.6,
+          "directions": 0.25,
+          "mixed": 0
+        },
+        {
+          "tick": 240,
+          "pressure": 3.5999999999999996,
+          "directions": 1.875,
+          "mixed": 0
+        },
+        {
+          "tick": 360,
+          "pressure": 2.55,
+          "directions": 1.5,
+          "mixed": 0
+        },
+        {
+          "tick": 480,
+          "pressure": 5.55,
+          "directions": 3.25,
+          "mixed": 0
+        },
+        {
+          "tick": 600,
+          "pressure": 7.449999999999999,
+          "directions": 2.75,
+          "mixed": 0.875
+        },
+        {
+          "tick": 720,
+          "pressure": 9.5,
+          "directions": 3.25,
+          "mixed": 0.625
+        },
+        {
+          "tick": 840,
+          "pressure": 10,
+          "directions": 3,
+          "mixed": 0.875
+        },
+        {
+          "tick": 960,
+          "pressure": 10,
+          "directions": 3.125,
+          "mixed": 0
+        },
+        {
+          "tick": 1080,
+          "pressure": 10,
+          "directions": 3.875,
+          "mixed": 1
+        },
+        {
+          "tick": 1200,
+          "pressure": 10,
+          "directions": 3.25,
+          "mixed": 1
+        },
+        {
+          "tick": 1320,
+          "pressure": 10,
+          "directions": 3.875,
+          "mixed": 1
+        },
+        {
+          "tick": 1440,
+          "pressure": 10,
+          "directions": 3,
+          "mixed": 1
+        },
+        {
+          "tick": 1560,
+          "pressure": 10,
+          "directions": 3.375,
+          "mixed": 1
+        },
+        {
+          "tick": 1680,
+          "pressure": 10,
+          "directions": 3.625,
+          "mixed": 1
+        },
+        {
+          "tick": 1800,
+          "pressure": 10,
+          "directions": 3.875,
+          "mixed": 1
+        },
+        {
+          "tick": 1920,
+          "pressure": 10,
+          "directions": 2.5,
+          "mixed": 1
+        },
+        {
+          "tick": 2040,
+          "pressure": 10,
+          "directions": 4,
+          "mixed": 1
+        },
+        {
+          "tick": 2160,
+          "pressure": 10,
+          "directions": 3.375,
+          "mixed": 1
+        },
+        {
+          "tick": 2280,
+          "pressure": 10,
+          "directions": 2.375,
+          "mixed": 1
+        },
+        {
+          "tick": 2400,
+          "pressure": 10,
+          "directions": 3.375,
+          "mixed": 1
+        },
+        {
+          "tick": 2520,
+          "pressure": 10,
+          "directions": 3.25,
+          "mixed": 1
+        },
+        {
+          "tick": 2640,
+          "pressure": 10,
+          "directions": 3.375,
+          "mixed": 1
+        },
+        {
+          "tick": 2760,
+          "pressure": 10,
+          "directions": 3.5,
+          "mixed": 1
+        },
+        {
+          "tick": 2880,
+          "pressure": 10,
+          "directions": 2.625,
+          "mixed": 1
+        },
+        {
+          "tick": 3000,
+          "pressure": 8.674999999999999,
+          "directions": 1.625,
+          "mixed": 1
+        },
+        {
+          "tick": 3120,
+          "pressure": 10,
+          "directions": 1.625,
+          "mixed": 1
+        },
+        {
+          "tick": 3240,
+          "pressure": 10,
+          "directions": 2,
+          "mixed": 1
+        },
+        {
+          "tick": 3360,
+          "pressure": 10,
+          "directions": 2,
+          "mixed": 1
+        },
+        {
+          "tick": 3480,
+          "pressure": 10,
+          "directions": 1.25,
+          "mixed": 1
+        },
+        {
+          "tick": 3600,
+          "pressure": 9.075,
+          "directions": 2.375,
+          "mixed": 1
+        },
+        {
+          "tick": 3720,
+          "pressure": 3.8500000000000005,
+          "directions": 1,
+          "mixed": 0.625
+        },
+        {
+          "tick": 3798,
+          "pressure": 1.64,
+          "directions": 0,
+          "mixed": 0
+        }
+      ]
+    }
+  }
+}

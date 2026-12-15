@@ -1,0 +1,2120 @@
+{
+  "scope": "candidate-only; full local screen not yet proven",
+  "revision": "afb9ee67ffe0bde3ec2fd8097486a97e3c8ad7456aeb7086e8bbafc11a619c21",
+  "draft": {
+    "schema": 2,
+    "gridCols": 5,
+    "id": "2-1",
+    "seed": 23807,
+    "attempt": 0,
+    "duration": 38,
+    "tier": 1,
+    "difficulty": 4,
+    "pattern": "crossfire",
+    "terrain": "asphalt",
+    "notes": "Hybrid v2: cover-first spatial allocation, independent dispersed entries, mixed large phases and actual pressure/crowd validation.",
+    "loadout": {
+      "left": "pistol",
+      "right": "pistol",
+      "leftLevel": 1,
+      "rightLevel": 1,
+      "skills": {}
+    },
+    "criteria": {
+      "minHp": 25,
+      "maxSimpleWinRate": 0.35,
+      "requireMovement": true,
+      "requireAlternative": false,
+      "targetEnabled": false,
+      "targetExecution": 50,
+      "targetWin": 50,
+      "targetTolerance": 25,
+      "requireProjectileContrast": false
+    },
+    "phases": [
+      {
+        "name": "intro",
+        "start": 0,
+        "end": 8,
+        "intensity": 2,
+        "intent": "observe"
+      },
+      {
+        "name": "teach",
+        "start": 8,
+        "end": 15,
+        "intensity": 4,
+        "intent": "choose-side"
+      },
+      {
+        "name": "pressure",
+        "start": 15,
+        "end": 23,
+        "intensity": 7,
+        "intent": "switch-lane"
+      },
+      {
+        "name": "relief",
+        "start": 23,
+        "end": 30,
+        "intensity": 3,
+        "intent": "recover"
+      },
+      {
+        "name": "finale",
+        "start": 30,
+        "end": 38,
+        "intensity": 9,
+        "intent": "combine"
+      }
+    ],
+    "waves": [
+      {
+        "tick": 12,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 11,
+        "spacing": 16,
+        "side": "front",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 70,
+        "anchorY": -16,
+        "stepX": 27,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            12,
+            185,
+            -16
+          ],
+          [
+            34,
+            285,
+            -16
+          ],
+          [
+            44,
+            -16,
+            525
+          ],
+          [
+            60,
+            135,
+            680
+          ],
+          [
+            77,
+            135,
+            -16
+          ],
+          [
+            97,
+            -16,
+            460
+          ],
+          [
+            111,
+            185,
+            680
+          ],
+          [
+            130,
+            235,
+            -16
+          ],
+          [
+            142,
+            -16,
+            525
+          ],
+          [
+            157,
+            35,
+            680
+          ],
+          [
+            180,
+            285,
+            -16
+          ]
+        ]
+      },
+      {
+        "tick": 219,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 11,
+        "spacing": 16,
+        "side": "right",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 430,
+        "anchorY": 304,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            219,
+            430,
+            395
+          ],
+          [
+            242,
+            85,
+            -16
+          ],
+          [
+            251,
+            185,
+            -16
+          ],
+          [
+            267,
+            -16,
+            590
+          ],
+          [
+            283,
+            430,
+            460
+          ],
+          [
+            300,
+            35,
+            -16
+          ],
+          [
+            320,
+            -16,
+            70
+          ],
+          [
+            335,
+            85,
+            680
+          ],
+          [
+            349,
+            185,
+            -16
+          ],
+          [
+            370,
+            -16,
+            590
+          ],
+          [
+            379,
+            430,
+            525
+          ]
+        ]
+      },
+      {
+        "tick": 426,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 11,
+        "spacing": 16,
+        "side": "front",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 70,
+        "anchorY": -16,
+        "stepX": 27,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            426,
+            85,
+            -16
+          ],
+          [
+            445,
+            135,
+            -16
+          ],
+          [
+            460,
+            -16,
+            70
+          ],
+          [
+            481,
+            185,
+            680
+          ],
+          [
+            494,
+            185,
+            -16
+          ],
+          [
+            511,
+            -16,
+            135
+          ],
+          [
+            523,
+            235,
+            680
+          ],
+          [
+            542,
+            35,
+            -16
+          ],
+          [
+            560,
+            -16,
+            70
+          ],
+          [
+            575,
+            285,
+            680
+          ],
+          [
+            587,
+            185,
+            -16
+          ]
+        ]
+      },
+      {
+        "tick": 633,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 14,
+        "spacing": 16,
+        "side": "rear",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 330,
+        "anchorY": 680,
+        "stepX": -20,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            633,
+            135,
+            680
+          ],
+          [
+            656,
+            185,
+            680
+          ],
+          [
+            671,
+            185,
+            -16
+          ],
+          [
+            686,
+            -16,
+            135
+          ],
+          [
+            703,
+            235,
+            680
+          ],
+          [
+            717,
+            135,
+            -16
+          ],
+          [
+            732,
+            -16,
+            200
+          ],
+          [
+            750,
+            285,
+            680
+          ],
+          [
+            768,
+            235,
+            -16
+          ],
+          [
+            785,
+            -16,
+            395
+          ],
+          [
+            800,
+            185,
+            680
+          ],
+          [
+            816,
+            285,
+            -16
+          ],
+          [
+            827,
+            -16,
+            460
+          ],
+          [
+            845,
+            285,
+            680
+          ]
+        ]
+      },
+      {
+        "tick": 840,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 13,
+        "spacing": 16,
+        "side": "left",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": -16,
+        "anchorY": 166,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            840,
+            -16,
+            265
+          ],
+          [
+            856,
+            -16,
+            395
+          ],
+          [
+            873,
+            135,
+            -16
+          ],
+          [
+            891,
+            185,
+            680
+          ],
+          [
+            906,
+            -16,
+            460
+          ],
+          [
+            920,
+            235,
+            -16
+          ],
+          [
+            939,
+            135,
+            680
+          ],
+          [
+            957,
+            -16,
+            525
+          ],
+          [
+            973,
+            185,
+            -16
+          ],
+          [
+            987,
+            185,
+            680
+          ],
+          [
+            1008,
+            -16,
+            590
+          ],
+          [
+            1024,
+            235,
+            -16
+          ],
+          [
+            1033,
+            135,
+            680
+          ]
+        ]
+      },
+      {
+        "tick": 1047,
+        "formation": "line",
+        "type": "tank",
+        "count": 1,
+        "spacing": 30,
+        "side": "front",
+        "motion": "zigzag",
+        "attack": "fan",
+        "offset": 0,
+        "anchorX": 207,
+        "anchorY": 84,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "front-pressure",
+        "screenPattern": true,
+        "hpMultiplier": 5,
+        "amplitude": 55,
+        "period": 5,
+        "speedFactor": 2,
+        "heading": 90,
+        "windup": 1,
+        "cooldown": 3.2,
+        "bulletCount": 2,
+        "bulletSpread": 42,
+        "bulletSpeed": 90,
+        "bulletRadius": 5,
+        "bulletLife": 3.5,
+        "damageFactor": 0.45,
+        "aimMode": "track",
+        "attackRange": 650
+      },
+      {
+        "tick": 1087,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 13,
+        "spacing": 16,
+        "side": "left",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": -16,
+        "anchorY": 260,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            1087,
+            -16,
+            590
+          ],
+          [
+            1103,
+            -16,
+            525
+          ],
+          [
+            1126,
+            235,
+            -16
+          ],
+          [
+            1139,
+            135,
+            680
+          ],
+          [
+            1152,
+            -16,
+            70
+          ],
+          [
+            1170,
+            335,
+            -16
+          ],
+          [
+            1189,
+            85,
+            680
+          ],
+          [
+            1202,
+            -16,
+            525
+          ],
+          [
+            1221,
+            235,
+            -16
+          ],
+          [
+            1239,
+            185,
+            680
+          ],
+          [
+            1253,
+            -16,
+            135
+          ],
+          [
+            1263,
+            335,
+            -16
+          ],
+          [
+            1287,
+            135,
+            680
+          ]
+        ]
+      },
+      {
+        "tick": 1254,
+        "formation": "stagger",
+        "type": "runner",
+        "count": 14,
+        "spacing": 16,
+        "side": "front",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 70,
+        "anchorY": -16,
+        "stepX": 20,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            1254,
+            135,
+            -16
+          ],
+          [
+            1275,
+            430,
+            70
+          ],
+          [
+            1286,
+            -16,
+            265
+          ],
+          [
+            1303,
+            185,
+            680
+          ],
+          [
+            1323,
+            185,
+            -16
+          ],
+          [
+            1340,
+            -16,
+            200
+          ],
+          [
+            1355,
+            235,
+            680
+          ],
+          [
+            1367,
+            335,
+            -16
+          ],
+          [
+            1382,
+            -16,
+            265
+          ],
+          [
+            1402,
+            185,
+            680
+          ],
+          [
+            1414,
+            85,
+            -16
+          ],
+          [
+            1433,
+            -16,
+            330
+          ],
+          [
+            1451,
+            285,
+            680
+          ],
+          [
+            1466,
+            35,
+            -16
+          ]
+        ]
+      },
+      {
+        "tick": 1461,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 11,
+        "spacing": 16,
+        "side": "right",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 430,
+        "anchorY": 430,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            1461,
+            430,
+            200
+          ],
+          [
+            1484,
+            430,
+            265
+          ],
+          [
+            1493,
+            135,
+            -16
+          ],
+          [
+            1513,
+            -16,
+            395
+          ],
+          [
+            1532,
+            430,
+            330
+          ],
+          [
+            1546,
+            235,
+            -16
+          ],
+          [
+            1561,
+            -16,
+            135
+          ],
+          [
+            1575,
+            430,
+            265
+          ],
+          [
+            1591,
+            135,
+            -16
+          ],
+          [
+            1612,
+            -16,
+            460
+          ],
+          [
+            1623,
+            430,
+            395
+          ]
+        ]
+      },
+      {
+        "tick": 1668,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 10,
+        "spacing": 16,
+        "side": "front",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 70,
+        "anchorY": -16,
+        "stepX": 30,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            1668,
+            135,
+            -16
+          ],
+          [
+            1688,
+            285,
+            -16
+          ],
+          [
+            1706,
+            -16,
+            590
+          ],
+          [
+            1723,
+            235,
+            680
+          ],
+          [
+            1740,
+            235,
+            -16
+          ],
+          [
+            1748,
+            135,
+            680
+          ],
+          [
+            1765,
+            285,
+            680
+          ],
+          [
+            1785,
+            35,
+            -16
+          ],
+          [
+            1802,
+            -16,
+            590
+          ],
+          [
+            1818,
+            135,
+            680
+          ]
+        ]
+      },
+      {
+        "tick": 1875,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 14,
+        "spacing": 16,
+        "side": "rear",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": 330,
+        "anchorY": 680,
+        "stepX": -20,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            1875,
+            185,
+            680
+          ],
+          [
+            1899,
+            235,
+            680
+          ],
+          [
+            1911,
+            85,
+            -16
+          ],
+          [
+            1929,
+            -16,
+            135
+          ],
+          [
+            1941,
+            380,
+            680
+          ],
+          [
+            1958,
+            235,
+            -16
+          ],
+          [
+            1975,
+            -16,
+            200
+          ],
+          [
+            1992,
+            185,
+            680
+          ],
+          [
+            2006,
+            135,
+            -16
+          ],
+          [
+            2024,
+            -16,
+            265
+          ],
+          [
+            2037,
+            380,
+            680
+          ],
+          [
+            2058,
+            185,
+            -16
+          ],
+          [
+            2069,
+            -16,
+            200
+          ],
+          [
+            2085,
+            285,
+            680
+          ]
+        ]
+      },
+      {
+        "tick": 2082,
+        "formation": "stagger",
+        "type": "walker",
+        "count": 13,
+        "spacing": 16,
+        "side": "left",
+        "motion": "chase",
+        "attack": "native",
+        "offset": 0,
+        "anchorX": -16,
+        "anchorY": 386,
+        "stepX": 0,
+        "stepY": 0,
+        "intent": "dispersed pursuit entrances",
+        "entries": [
+          [
+            2082,
+            -16,
+            525
+          ],
+          [
+            2099,
+            430,
+            70
+          ],
+          [
+            2118,
+            335,
+            -16
+          ],
+          [
+            2130,
+            185,
+            680
+          ],
+          [
+            2154,
+            -16,
+            590
+          ],
+          [
+            2168,
+            285,
+            -16
+          ],
+          [
+            2185,
+            285,
+            680
+          ],
+          [
+            2201,
+            -16,
+            265
+          ],
+          [
+            2211,
+            235,
+            -16
+          ],
+          [
+            2227,
+            185,
+            680
+          ],
+          [
+            2248,
+            -16,
+            395
+          ],
+          [
+            2258,
+            185,
+            -16
+          ],
+          [
+            2276,
+            235,
+            680
+          ]
+        ]
+      }
+    ],
+    "obstacles": [
+      {
+        "col": 4,
+        "row": -17,
+        "kind": "generator"
+      },
+      {
+        "col": 4,
+        "row": -18,
+        "kind": "generator"
+      },
+      {
+        "col": 0,
+        "row": -16,
+        "kind": "barrel"
+      },
+      {
+        "col": 0,
+        "row": -21,
+        "kind": "barrel"
+      },
+      {
+        "col": 0,
+        "row": -9,
+        "kind": "road_barrier"
+      },
+      {
+        "col": 3,
+        "row": -12,
+        "kind": "wrecked_car"
+      },
+      {
+        "col": 0,
+        "row": -24,
+        "kind": "sandbags"
+      },
+      {
+        "col": 4,
+        "row": -8,
+        "kind": "concrete_barrier"
+      },
+      {
+        "col": 4,
+        "row": -25,
+        "kind": "generator"
+      },
+      {
+        "col": 0,
+        "row": -7,
+        "kind": "concrete_barrier"
+      },
+      {
+        "col": 4,
+        "row": -23,
+        "kind": "generator"
+      },
+      {
+        "col": 4,
+        "row": -10,
+        "kind": "road_barrier"
+      },
+      {
+        "col": 4,
+        "row": -15,
+        "kind": "concrete_barrier"
+      },
+      {
+        "col": 4,
+        "row": -5,
+        "kind": "barrel"
+      },
+      {
+        "col": 0,
+        "row": -29,
+        "kind": "barrel"
+      },
+      {
+        "col": 3,
+        "row": -3,
+        "kind": "wrecked_car"
+      },
+      {
+        "col": 4,
+        "row": -27,
+        "kind": "road_barrier"
+      },
+      {
+        "col": 0,
+        "row": -1,
+        "kind": "road_barrier"
+      }
+    ],
+    "turrets": [
+      {
+        "col": 0,
+        "row": -10,
+        "kind": "gun_turret",
+        "fire": "aimed",
+        "angle": 90,
+        "rotation": 180,
+        "range": 650,
+        "windup": 1.2,
+        "cooldown": 2.6000000000000005,
+        "count": 1,
+        "speed": 100,
+        "spread": 0,
+        "damage": 28,
+        "hp": 360,
+        "destructible": true,
+        "aimMode": "track",
+        "startTick": 205,
+        "endTick": 4980,
+        "radius": 5,
+        "life": 5.5
+      },
+      {
+        "col": 4,
+        "row": -13,
+        "kind": "fortified_gun_turret",
+        "fire": "aimed",
+        "angle": 90,
+        "rotation": 180,
+        "range": 650,
+        "windup": 1.2,
+        "cooldown": 2.6000000000000005,
+        "count": 1,
+        "speed": 100,
+        "spread": 0,
+        "damage": 28,
+        "hp": 360,
+        "destructible": true,
+        "aimMode": "track",
+        "startTick": 661,
+        "endTick": 4980,
+        "radius": 5,
+        "life": 5.5
+      },
+      {
+        "col": 0,
+        "row": -17,
+        "kind": "dual_gun_turret",
+        "fire": "aimed",
+        "angle": 90,
+        "rotation": 180,
+        "range": 650,
+        "windup": 1.2,
+        "cooldown": 2.6000000000000005,
+        "count": 1,
+        "speed": 100,
+        "spread": 0,
+        "damage": 28,
+        "hp": 360,
+        "destructible": true,
+        "aimMode": "track",
+        "startTick": 1117,
+        "endTick": 4980,
+        "radius": 5,
+        "life": 5.5
+      }
+    ],
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        240,
+        207,
+        440
+      ],
+      [
+        360,
+        249,
+        525
+      ],
+      [
+        480,
+        165,
+        355
+      ],
+      [
+        960,
+        207,
+        355
+      ],
+      [
+        1200,
+        249,
+        355
+      ],
+      [
+        1440,
+        309,
+        440
+      ],
+      [
+        1560,
+        165,
+        440
+      ],
+      [
+        1680,
+        165,
+        525
+      ],
+      [
+        1920,
+        309,
+        610
+      ],
+      [
+        2640,
+        309,
+        525
+      ],
+      [
+        2760,
+        165,
+        270
+      ]
+    ],
+    "terrainSegments": [
+      {
+        "start": 0,
+        "end": 38,
+        "kind": "asphalt"
+      }
+    ],
+    "revision": 4,
+    "tuning": {
+      "density": 1.3,
+      "spacing": 16,
+      "clearance": 30,
+      "entryClear": 26,
+      "pressure": 1,
+      "windup": 1.4,
+      "turretOffset": -2,
+      "frontBias": 0,
+      "arenaAt": 0.5,
+      "cover": 4,
+      "fireTempo": 1,
+      "waveIntensity": 1.05,
+      "turretHp": 1,
+      "turretDamage": 1,
+      "sustained": 1,
+      "turretCadence": 2.6000000000000005,
+      "turretProjectileSpeed": 100,
+      "sustainedDamage": 28,
+      "fireLanes": 1
+    },
+    "background": {
+      "version": 1,
+      "mode": "segments",
+      "variant": 0
+    },
+    "combatProfile": "hybrid-v2",
+    "experience": {
+      "schema": 1,
+      "profiles": [
+        {
+          "id": "learning",
+          "keep": 0.65,
+          "delay": 24,
+          "jitter": 24
+        },
+        {
+          "id": "regular",
+          "keep": 0.85,
+          "delay": 12,
+          "jitter": 12
+        },
+        {
+          "id": "skilled",
+          "keep": 0.97,
+          "delay": 6,
+          "jitter": 6
+        }
+      ],
+      "samples": 24,
+      "skilledMinWin": 0.75,
+      "minimumSkillGap": 0.15,
+      "maxQuietSeconds": 5,
+      "maxEmptyTailSeconds": 3,
+      "maxSustainedPressureSeconds": 10,
+      "minimumWarningSeconds": 0.3,
+      "unlock": {
+        "gun_turret": 1,
+        "dual_gun_turret": 1,
+        "fortified_gun_turret": 1,
+        "rocket_turret": 4,
+        "electric_coil": 4,
+        "toxic_turret": 6,
+        "flame_turret": 6,
+        "saw_turret": 6,
+        "flail_turret": 6
+      },
+      "enforceRhythm": false,
+      "enforceSkill": false
+    },
+    "progression": {
+      "mapSeed": 50,
+      "shopSeed": 42,
+      "purchases": [],
+      "policy": {
+        "schema": 1,
+        "priceGrowth": 0.55,
+        "weaponLevelCap": 20,
+        "weaponStats": {
+          "pistol": {
+            "damage": 24,
+            "delay": 0.27,
+            "count": 1,
+            "spread": 0.12,
+            "damageGrowth": 0.28
+          },
+          "shotgun": {
+            "damage": 10,
+            "delay": 0.8,
+            "count": 4,
+            "spread": 0.22,
+            "damageGrowth": 0.28
+          },
+          "rifle": {
+            "damage": 9,
+            "delay": 0.19,
+            "count": 1,
+            "spread": 0.08,
+            "damageGrowth": 0.28
+          }
+        },
+        "skillStats": {
+          "power": 0.15,
+          "rapid": 0.17,
+          "speed": 0.08,
+          "health": 20,
+          "armor": 0.16,
+          "multi": 1,
+          "regen": 0.5,
+          "crit": 0.08
+        },
+        "weaponPrices": {
+          "pistol": 35,
+          "shotgun": 70,
+          "rifle": 80
+        },
+        "skillPrices": {
+          "power": 30,
+          "rapid": 35,
+          "speed": 25,
+          "health": 30,
+          "armor": 35,
+          "multi": 55,
+          "regen": 45,
+          "crit": 40
+        },
+        "stage": {
+          "base": 18,
+          "perDepth": 5,
+          "perTier": 25,
+          "bossMultiplier": 1.45,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          },
+          "failedKillPercent": 100
+        },
+        "endless": {
+          "checkpointMeters": 100,
+          "revisitPercent": 5,
+          "newPercent": 100,
+          "checkpointBonus": 100,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          }
+        }
+      }
+    },
+    "displayId": "1-4",
+    "mapRegion": 1,
+    "rewards": {
+      "clearCoins": 53,
+      "reward": "coin",
+      "discount": 0,
+      "killCoins": {
+        "walker": 1,
+        "runner": 1,
+        "tank": 3,
+        "clown": 1,
+        "animal": 1,
+        "boss": 20
+      }
+    },
+    "routeStyle": "custom",
+    "answerPlan": {
+      "version": 1,
+      "method": "route-first",
+      "actions": [
+        {
+          "tick": 105,
+          "x": 249,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 210,
+          "x": 207,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 420,
+          "x": 165,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 630,
+          "x": 249,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 840,
+          "x": 207,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 945,
+          "x": 207,
+          "y": 355,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 1050,
+          "x": 249,
+          "y": 355,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 1470,
+          "x": 309,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 1575,
+          "x": 165,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 1680,
+          "x": 105,
+          "y": 355,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 1785,
+          "x": 48,
+          "y": 440,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 1890,
+          "x": 48,
+          "y": 610,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 2310,
+          "x": 105,
+          "y": 610,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 2625,
+          "x": 105,
+          "y": 270,
+          "intent": "tactical reposition"
+        },
+        {
+          "tick": 2730,
+          "x": 48,
+          "y": 270,
+          "intent": "tactical reposition"
+        }
+      ]
+    },
+    "turretCount": 3,
+    "turretEnabled": true
+  },
+  "basic": {
+    "passed": true,
+    "flags": [],
+    "primaryIdle": true,
+    "minimumIdle": true,
+    "rhythm": {
+      "hp": 175.43,
+      "kills": 136,
+      "crowd": {
+        "samples": 163,
+        "overlapSamples": 0,
+        "chainSamples": 13,
+        "peakOverlap": 0,
+        "peakChain": 6,
+        "maxOverlapSeconds": 0,
+        "maxChainSeconds": 2.25,
+        "chainRatio": 0.07975460122699386,
+        "advisories": [
+          "TEMPORARY_PURSUIT_CHAIN"
+        ],
+        "failures": [
+          {
+            "tick": 555,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 570,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 585,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 600,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 615,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 630,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 645,
+            "n": 11,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 660,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 675,
+            "n": 12,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 1455,
+            "n": 20,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 1680,
+            "n": 17,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 6
+          },
+          {
+            "tick": 2460,
+            "n": 10,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          }
+        ]
+      }
+    }
+  },
+  "exact": {
+    "scope": "candidate only exact prior-acquired growth replay",
+    "revision": "921c1f8fc65d7a4d1919982a35ca947cf82642499853747915920cece7e06295",
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        105,
+        207,
+        525
+      ],
+      [
+        315,
+        249,
+        525
+      ],
+      [
+        525,
+        309,
+        610
+      ],
+      [
+        630,
+        165,
+        525
+      ],
+      [
+        840,
+        105,
+        525
+      ],
+      [
+        945,
+        105,
+        355
+      ],
+      [
+        1050,
+        165,
+        270
+      ],
+      [
+        1155,
+        105,
+        185
+      ],
+      [
+        1365,
+        48,
+        100
+      ],
+      [
+        1470,
+        249,
+        100
+      ],
+      [
+        1575,
+        105,
+        100
+      ],
+      [
+        1680,
+        105,
+        270
+      ],
+      [
+        1785,
+        48,
+        355
+      ],
+      [
+        1995,
+        207,
+        440
+      ],
+      [
+        2100,
+        309,
+        440
+      ],
+      [
+        2205,
+        366,
+        525
+      ],
+      [
+        2310,
+        207,
+        525
+      ],
+      [
+        2415,
+        165,
+        610
+      ],
+      [
+        2520,
+        309,
+        610
+      ],
+      [
+        2625,
+        207,
+        440
+      ],
+      [
+        2730,
+        165,
+        355
+      ],
+      [
+        2835,
+        165,
+        270
+      ],
+      [
+        2940,
+        105,
+        185
+      ],
+      [
+        3150,
+        249,
+        185
+      ],
+      [
+        3255,
+        309,
+        185
+      ],
+      [
+        3360,
+        366,
+        185
+      ],
+      [
+        3465,
+        165,
+        270
+      ],
+      [
+        3675,
+        249,
+        185
+      ],
+      [
+        3780,
+        309,
+        185
+      ]
+    ],
+    "drive": {
+      "won": true,
+      "result": "won",
+      "kills": 136,
+      "escaped": 0,
+      "hp": 65.05000000000003,
+      "maxHp": 200,
+      "minHp": 65.05000000000003,
+      "minHpPercent": 32.52500000000001,
+      "earned": 138,
+      "damage": 134.95,
+      "movement": 3466.922200606925,
+      "overlaps": 0,
+      "ticks": 3798,
+      "threats": {
+        "launched": 29,
+        "hit": 1,
+        "blocked": 4,
+        "expired": 15,
+        "offscreen": 7,
+        "minClearance": 0
+      }
+    },
+    "answer": {
+      "passed": true,
+      "flags": [],
+      "settlement": {
+        "mode": "stage",
+        "node": {
+          "id": "2-1",
+          "depth": 2,
+          "lane": 1,
+          "tier": 1,
+          "chapter": 1,
+          "region": "폐허 도시",
+          "pattern": "빠른 습격",
+          "checkpoint": false,
+          "types": [
+            "walker",
+            "runner",
+            "animal",
+            "tank"
+          ],
+          "duration": 38,
+          "coins": 53,
+          "reward": "coin",
+          "discount": 0
+        },
+        "earned": 138,
+        "kills": 136,
+        "time": 63.29999999999769,
+        "settled": false,
+        "result": "won",
+        "bossKilled": false,
+        "escaped": 0,
+        "spawnIndex": 136,
+        "enemiesRemaining": 0,
+        "tick": 3798
+      },
+      "payoff": {
+        "firstKillTick": 158,
+        "groups": 7,
+        "largest": 5
+      },
+      "experience": {
+        "ticks": 3798,
+        "bursts": 31,
+        "peakRollingKills": 8,
+        "relief": 3,
+        "dry": 0,
+        "emptyTicks": 27,
+        "nearBulletTicks": 112,
+        "warnings": 21,
+        "launches": 29,
+        "pressureTicks": 2790
+      },
+      "stuck": null,
+      "witness": null,
+      "damageEvidence": {
+        "sources": [
+          {
+            "category": "large",
+            "source": "enemy-61-1047-35",
+            "kind": "tank",
+            "large": true,
+            "bornTick": 1047,
+            "amount": 24.570000000000007,
+            "count": 1,
+            "peak": 24.570000000000007,
+            "tick": 3170
+          }
+        ],
+        "unattributed": {
+          "amount": 110.37999999999997,
+          "count": 53
+        }
+      },
+      "remaining": [],
+      "result": "won",
+      "kills": 136,
+      "hp": 65.05000000000003,
+      "minHp": 65.05000000000003,
+      "seconds": 63.3,
+      "earlyMeanEnemies": 32.680579964850615,
+      "lateMeanEnemies": 0,
+      "peakBullets": 4,
+      "peakEnemies": 61,
+      "launchesBefore": 17,
+      "launchesAfter": 12,
+      "longestQuietSeconds": 0.45,
+      "crowd": {
+        "samples": 235,
+        "overlapSamples": 0,
+        "chainSamples": 7,
+        "peakOverlap": 0.08695652173913043,
+        "peakChain": 5,
+        "maxOverlapSeconds": 0,
+        "maxChainSeconds": 1,
+        "chainRatio": 0.029787234042553193,
+        "advisories": [],
+        "failures": [
+          {
+            "tick": 555,
+            "n": 18,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 570,
+            "n": 18,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 585,
+            "n": 19,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 600,
+            "n": 19,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 750,
+            "n": 23,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 765,
+            "n": 25,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          },
+          {
+            "tick": 780,
+            "n": 24,
+            "overlap": 0,
+            "overlapRatio": 0,
+            "chain": 5
+          }
+        ]
+      },
+      "composition": {
+        "largeSamples": 184,
+        "mixedFraction": 0.9565217391304348,
+        "coverFraction": 0,
+        "rangedShare": 0.03694759719874426,
+        "dualFraction": 0.7936507936507936,
+        "pressureRange": 9.4,
+        "pressureRows": [
+          {
+            "tick": 120,
+            "pressure": 0.6,
+            "directions": 0.25,
+            "mixed": 0
+          },
+          {
+            "tick": 240,
+            "pressure": 3.5999999999999996,
+            "directions": 1.875,
+            "mixed": 0
+          },
+          {
+            "tick": 360,
+            "pressure": 2.55,
+            "directions": 1.5,
+            "mixed": 0
+          },
+          {
+            "tick": 480,
+            "pressure": 5.55,
+            "directions": 3.25,
+            "mixed": 0
+          },
+          {
+            "tick": 600,
+            "pressure": 7.449999999999999,
+            "directions": 2.75,
+            "mixed": 0.875
+          },
+          {
+            "tick": 720,
+            "pressure": 9.5,
+            "directions": 3.25,
+            "mixed": 0.625
+          },
+          {
+            "tick": 840,
+            "pressure": 10,
+            "directions": 3,
+            "mixed": 0.875
+          },
+          {
+            "tick": 960,
+            "pressure": 10,
+            "directions": 3.125,
+            "mixed": 0
+          },
+          {
+            "tick": 1080,
+            "pressure": 10,
+            "directions": 3.875,
+            "mixed": 1
+          },
+          {
+            "tick": 1200,
+            "pressure": 10,
+            "directions": 3.25,
+            "mixed": 1
+          },
+          {
+            "tick": 1320,
+            "pressure": 10,
+            "directions": 3.875,
+            "mixed": 1
+          },
+          {
+            "tick": 1440,
+            "pressure": 10,
+            "directions": 3,
+            "mixed": 1
+          },
+          {
+            "tick": 1560,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 1680,
+            "pressure": 10,
+            "directions": 3.625,
+            "mixed": 1
+          },
+          {
+            "tick": 1800,
+            "pressure": 10,
+            "directions": 3.875,
+            "mixed": 1
+          },
+          {
+            "tick": 1920,
+            "pressure": 10,
+            "directions": 2.5,
+            "mixed": 1
+          },
+          {
+            "tick": 2040,
+            "pressure": 10,
+            "directions": 4,
+            "mixed": 1
+          },
+          {
+            "tick": 2160,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2280,
+            "pressure": 10,
+            "directions": 2.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2400,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2520,
+            "pressure": 10,
+            "directions": 3.25,
+            "mixed": 1
+          },
+          {
+            "tick": 2640,
+            "pressure": 10,
+            "directions": 3.375,
+            "mixed": 1
+          },
+          {
+            "tick": 2760,
+            "pressure": 10,
+            "directions": 3.5,
+            "mixed": 1
+          },
+          {
+            "tick": 2880,
+            "pressure": 10,
+            "directions": 2.625,
+            "mixed": 1
+          },
+          {
+            "tick": 3000,
+            "pressure": 8.674999999999999,
+            "directions": 1.625,
+            "mixed": 1
+          },
+          {
+            "tick": 3120,
+            "pressure": 10,
+            "directions": 1.625,
+            "mixed": 1
+          },
+          {
+            "tick": 3240,
+            "pressure": 10,
+            "directions": 2,
+            "mixed": 1
+          },
+          {
+            "tick": 3360,
+            "pressure": 10,
+            "directions": 2,
+            "mixed": 1
+          },
+          {
+            "tick": 3480,
+            "pressure": 10,
+            "directions": 1.25,
+            "mixed": 1
+          },
+          {
+            "tick": 3600,
+            "pressure": 9.075,
+            "directions": 2.375,
+            "mixed": 1
+          },
+          {
+            "tick": 3720,
+            "pressure": 3.8500000000000005,
+            "directions": 1,
+            "mixed": 0.625
+          },
+          {
+            "tick": 3798,
+            "pressure": 1.64,
+            "directions": 0,
+            "mixed": 0
+          }
+        ]
+      }
+    }
+  }
+}

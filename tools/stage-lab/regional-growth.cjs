@@ -53,7 +53,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    for(let n=0;n<40;n++){const choices=[0,1].map(side=>({side,id:policy==="shotgun"?"shotgun":policy==="rifle"?"rifle":policy==="split"||policy==="mixed"?(side===0?"shotgun":"rifle"):s.hands[side].equipped})).filter(q=>(s.hands[q.side].owned[q.id]??0)<s.labEconomy.weaponLevelCap&&C.weaponPrice(s,q.side,q.id)<=s.coins).sort((a,b)=>C.weaponPrice(s,a.side,a.id)-C.weaponPrice(s,b.side,b.id)||a.side-b.side);if(!choices.length||!buy("weapon",choices[0].id,choices[0].side)||policy==="mixed")break;}
   }return bought;
  }
- const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0;
+ const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;
  // The authored path is a baseline, not a mandatory input for every weapon build.
  function answerFor(d,def,state){
   const key=[d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");
@@ -122,9 +122,24 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
        return e;
       };
       if(!selected.answer.passed)throw failure("ACTIVE_ANSWER_FAILED");
-      const proof=require("../combat-slice.cjs").replay(["growth-predecessor",id,def,s,route],
-       ()=>replayPredecessor(id,def,s,route));
-      if(!proof)throw failure("GEOMETRY_OR_REPLAY_FAILED");
+      // combatRhythm already ran the winning route with the exact acquired state,
+      // checking overlap every tick as well as stuck enemies, HP and kills.
+      // Its terminal snapshot replaces the redundant settlement-only replay.
+      // Fallback remains for callers supplying only the legacy rhythm evidence.
+      let proof;
+      const terminal=selected.answer.settlement;
+      if(terminal){
+       if(terminal.mode!=="stage"||terminal.node?.id!==id||terminal.result!=="won"||terminal.settled!==false||
+        !Number.isFinite(terminal.earned)||!Number.isFinite(terminal.time)||terminal.kills!==selected.answer.kills||
+        (def.bossEncounter?!terminal.bossKilled:terminal.kills!==def.spawns.length||terminal.spawnIndex!==def.spawns.length||terminal.enemiesRemaining!==0||terminal.escaped))
+        throw failure("GEOMETRY_OR_REPLAY_FAILED");
+       const {mode,node,earned,kills,time,settled}=terminal;
+       proof={mode,node,earned,kills,time,settled};settlementReuses++;
+      }else{
+       proof=require("../combat-slice.cjs").replay(["growth-predecessor",id,def,s,route],()=>replayPredecessor(id,def,s,route));
+       if(!proof)throw failure("GEOMETRY_OR_REPLAY_FAILED");
+       settlementReplays++;
+      }
       game=proof;
       memo.set(k,game);
      }
@@ -163,6 +178,6 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
- return {buildStates,audit,answerFor,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size})};
+ return {buildStates,audit,answerFor,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays})};
 }
 module.exports={factory,growthTier,movementBalance,BALANCE_REVISION};

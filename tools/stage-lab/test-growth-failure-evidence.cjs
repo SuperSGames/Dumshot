@@ -10,3 +10,10 @@ const failure={...e.failure,witness:{reason:"CHASE_STUCK",nearby:[{col:3,row:-22
 const stage={lastFlags:["MONSTER_STUCK"],repairCandidate:{draft:d,witness:failure.witness,growthScenario:failure}};
 assert.deepEqual(P.plan(stage).growthScenario,failure);assert.equal(P.plan(stage).context,"obstacle");
 console.log("Failed predecessor cannot settle; exact build, path, and geometry witness reach repair planning");
+
+// A claimed measured terminal with incomplete waves cannot bypass the geometry/replay gate.
+const malformed=factory(C,E,compile,()=>{},()=>({passed:true,flags:[],kills:1,hp:100,result:"won",settlement:{mode:"stage",node:{id:"1-1"},earned:0,time:1,settled:false,result:"won",kills:1,bossKilled:false,escaped:0,spawnIndex:0,enemiesRemaining:1}}),()=>[d]);
+const invalid=malformed.buildStates(target,{shortestOnly:true});
+assert.equal(invalid.states.length,0);assert(invalid.errors.every(x=>x.failure.reason==="GEOMETRY_OR_REPLAY_FAILED"));
+assert.equal(malformed.stats().settlementReuses,0);assert.equal(malformed.stats().settlementReplays,0);
+console.log("Malformed growth terminal snapshot cannot settle or fall through to another replay");

@@ -23,8 +23,8 @@ function instrument(enabled){
  // Each factory owns its own prefix cache. No disk reuse or mutable references
  // across revisions/cohorts; cap prefix storage to avoid unbounded memory.
  let src=patch(source,"const policies="+JSON.stringify(fullPolicies)+";","const policies="+JSON.stringify(selectedPolicies)+";");
- src=patch(src,"const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0;",
-  "const stateCache=new Map(),memo=new Map(),routeCache=new Map(),prefixes=new Map();let prepared=0,settlementCalls=0,prefixHits=0,settlementMs=0;");
+ src=patch(src,"const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;",
+  "const stateCache=new Map(),memo=new Map(),routeCache=new Map(),prefixes=new Map();let prepared=0,settlementReuses=0,settlementReplays=0,settlementCalls=0,prefixHits=0,settlementMs=0;");
  src=patch(src,"const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];",
   "let s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;};let ledger=[];");
  src=patch(src,"for(const id of route){const source=known.get(id);",

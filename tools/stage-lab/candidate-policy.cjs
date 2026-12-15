@@ -1,6 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-10";
+const contactRepair=require("./growth-contact-repair.cjs");
+const revision="candidate-policy-11";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -141,6 +142,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
  for(let pass=0;pass<3;pass++){
   const round=variant+3*pass;
   const targeted=base&&flags.length&&pass<2;
+  const contactTrial=targeted&&growthScenario?.state&&!witness&&contactRepair.applicable(flags,evidence);
   // A repeated no-input failure needs measured attack reach/geometry, not more blind tuning.
   const measuredTrial=targeted&&pass===0&&variant===0&&turn>=1&&idleScenario&&L.previewIdle&&L.measuredRepair;
   const routeTrial=targeted&&pass===0&&L.previewRoute&&!growthScenario&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
@@ -154,7 +156,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
    ![1,2].some(v=>!legacyWindow(v)&&legacyProbe(v)===4);
   const windowTrial=!adaptiveTrial&&legacyWindow(variant);
   const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
-  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:adaptiveTrial?"adaptive-route-4":windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
+  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:adaptiveTrial?"adaptive-route-4":windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:contactTrial?"mixed-contact-"+round:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
@@ -264,6 +266,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
      }
      if(!draft)draft=L.repairBlockerCorridor?.(base,witness,round);
     }
+    if(!draft&&contactTrial)draft=contactRepair.candidate(base,round);
     if(!draft)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
    }
    else if(strategy==="seed")draft=structuredClone(base);
@@ -274,7 +277,27 @@ function propose(L,stage,variant,others,preflight,rates={}){
    const check=preflight(draft);
    if(!check.passed){failures.push(...check.flags);continue;}
    if(growthScenario?.state){
-    const exact=L.candidateGrowth([]).answerFor(draft,L.compile(draft).definition,growthScenario.state);
+    let compiled=L.compile(draft);
+    // A contact-mix trial can improve one weapon route while making the
+    // baseline crowd/idle play unacceptably worse. Reject that inexpensive
+    // gate before spending a full exact-build tactical portfolio.
+    if(contactTrial&&L.basicGate){
+     let basic=L.basicGate(draft,compiled);
+     // A new speed mix may invalidate only the original movement answer.
+     // Try at most two bounded local routes before rejecting that design. An
+     // idle or placement failure cannot be rescued by changing input.
+     if(!basic.passed&&basic.primary?.passed&&basic.minimum?.passed&&L.previewRoute&&basic.flags?.every(f=>/ALL_KILLS|HP_MARGIN|CROWD_SINGLE_FILE|INTRO_RHYTHM|LIVE_LARGE/.test(f))){
+      for(const routeVariant of [(round+5)%6,(round+4)%6]){
+      const alternate=L.previewRoute(draft,routeVariant),altHash=alternate&&fingerprint(alternate);
+      if(alternate&&!tried.has(altHash)&&preflight(alternate).passed){
+       const altCompile=L.compile(alternate),alt=L.basicGate(alternate,altCompile);
+       if(alt.passed){draft=alternate;compiled=altCompile;basic=alt;hash=altHash;break;}
+      }
+      }
+     }
+     if(!basic.passed){failures.push(...basic.flags);continue;}
+    }
+    const exact=L.candidateGrowth([]).answerFor(draft,compiled.definition,growthScenario.state);
     if(!exact.answer.passed){failures.push(...(exact.answer.flags??["GROWTH_ANSWER_FAIL"]));continue;}
    }
    let similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));

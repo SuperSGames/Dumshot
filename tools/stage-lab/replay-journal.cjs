@@ -5,12 +5,19 @@ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypt
 const sha=s=>crypto.createHash("sha256").update(s).digest("hex");
 const {hash}=require("./proof-key.cjs");
 const root=path.resolve(__dirname,"../..");
-function revision(){
+// Local screen evidence does not execute candidate generation or regional
+// settlement. Keep these policy revisions separate; a changed evaluator,
+// engine, local acceptance rule or draft still invalidates local proof.
+const growthOnly=new Set(["regional-growth","route-recovery-pilot","growth-interior-corridor-pilot","growth-contact-repair","weapon-route-probe","candidate-policy","adaptive-review"]);
+function dependencies(scope="full"){
+ if(!["full","local"].includes(scope))throw Error("unknown replay revision scope");
+ return ["tools/combat-slice.cjs","tools/stage-lab/replay-journal.cjs","tools/stage-lab/proof-key.cjs",...[ 
+  "precision","experience","design-audit","crowd-policy","region-curve","regional-growth","route-recovery-pilot","growth-interior-corridor-pilot","growth-contact-repair","route-probability","weapon-route-probe","economy","pressure-reach","region-batch","region-certification","candidate-policy","adaptive-review","causal-learning","design-priors"
+ ].filter(n=>scope==="full"||!growthOnly.has(n)).map(n=>"tools/stage-lab/"+n+".cjs")];
+}
+function revision(scope="full",readFile=n=>fs.readFileSync(path.join(root,n))){
  const base=require("./measurement-revision.cjs");
- const extra=["tools/combat-slice.cjs","tools/stage-lab/replay-journal.cjs","tools/stage-lab/proof-key.cjs",...[
-  "precision","experience","design-audit","region-curve","regional-growth","route-recovery-pilot","growth-interior-corridor-pilot","route-probability","weapon-route-probe","economy","pressure-reach","region-batch","region-certification","candidate-policy","adaptive-review","causal-learning","design-priors"
- ].map(n=>"tools/stage-lab/"+n+".cjs")];
- return sha(JSON.stringify(["combat-replay-journal-v1",base.revision("deterministic-replay"),extra.map(n=>[n,sha(fs.readFileSync(path.join(root,n)))])]));
+ return sha(JSON.stringify(["combat-replay-journal-v2",scope,base.revision("deterministic-replay",readFile),dependencies(scope).map(n=>[n,sha(readFile(n))])]));
 }
 function open({directory,revision:rev}){
  if(!/^[a-f0-9]{64}$/.test(rev))throw Error("invalid replay revision");
@@ -46,4 +53,4 @@ function prune(directory,{maxBytes=256*1024*1024,maxFiles=16000}={}){
  rows.sort((a,b)=>a.mtime-b.mtime);let count=rows.length;
  for(const row of rows){if(bytes<=maxBytes&&count<=maxFiles)break;try{fs.unlinkSync(row.name);bytes-=row.bytes;count--;}catch{}}
 }
-module.exports={revision,open,prune};
+module.exports={revision,dependencies,open,prune};
