@@ -30,4 +30,16 @@ assert(L.screenCandidate(later.draft,current.stages.filter(s=>s.id!==later.id&&s
 const laterAnswer=L.combatRhythm(later.draft,L.compile(later.draft).definition,laterState,{growth:true});
 assert(laterAnswer.passed,"1-22 must clear the exact acquired shotgun 4/3 build");
 assert.equal(laterAnswer.kills,104);
+const earlier=current.stages.find(s=>s.displayId==="1-8"),earlierState=require("./reports/team-cycle-029-stage-1-8-acquired.json").state;
+assert(earlier.local?.passed,"earlier acquired-build repair must be kept in the checkpoint");
+assert(L.screenCandidate(earlier.draft,current.stages.filter(s=>s.id!==earlier.id&&s.draft).map(s=>s.draft)).passed);
+const earlierAnswer=L.combatRhythm(earlier.draft,L.compile(earlier.draft).definition,earlierState,{growth:true});
+assert(earlierAnswer.passed,"1-8 must clear the exact acquired shotgun 1/1 build");
+assert.equal(earlierAnswer.kills,76);
+const next=current.stages.find(s=>s.displayId==="1-23"),nextState=require("./reports/team-cycle-029-stage-1-23-acquired.json").state;
+assert(next.local?.passed,"third acquired-build repair must be kept in the checkpoint");
+assert(L.screenCandidate(next.draft,current.stages.filter(s=>s.id!==next.id&&s.draft).map(s=>s.draft)).passed);
+const nextAnswer=L.combatRhythm(next.draft,L.compile(next.draft).definition,nextState,{growth:true});
+assert(nextAnswer.passed,"1-23 must clear the exact acquired shotgun 5/5 build");
+assert.equal(nextAnswer.kills,121);
 console.log("region 1-11 easier encounter keeps density and attained-build combat gates");

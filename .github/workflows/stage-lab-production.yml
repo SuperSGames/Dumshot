@@ -46,6 +46,8 @@ jobs:
           node tools/stage-lab/test-replay-journal.cjs
           node tools/stage-lab/combat-slice.test.cjs
           node tools/stage-lab/candidate-policy.test.cjs
+          node tools/stage-lab/test-growth-mandatory-policy.cjs
+          node tools/stage-lab/test-region-one-static-advisory.cjs
           node tools/stage-lab/test-pin-safe-cover.cjs
           node tools/stage-lab/test-pilot-cohort-recheck.cjs
           node tools/stage-lab/test-replay-cache-transfer.cjs

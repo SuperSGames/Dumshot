@@ -256,8 +256,8 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   return {mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};
  }
  function buildStates(d,options={}){
-  const coreOnly=options.coreOnly??!!options.shortestOnly,policyPlans=coverage.plans(C,d,{coreOnly});
-  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly,coreOnly]);
+  const coreOnly=options.coreOnly??!!options.shortestOnly,policyPlans=coverage.plans(C,d,{coreOnly}).filter(p=>!options.mandatoryOnly||p.policy==="save");
+  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly,coreOnly,!!options.mandatoryOnly]);
   if(stateCache.has(cacheKey)){
    const cached=stateCache.get(cacheKey);
    if(options.onState&&!cached.errors.length)for(let i=0;i<cached.states.length;i++)if(options.onState(cached.states[i])===false)return {...cached,states:cached.states.slice(0,i+1),partial:true};
@@ -273,7 +273,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   // The shortest panel was already settled with identical economy inputs.
   // Retain all nine actual state/ledger rows; never reuse partial or failed
   // panels. Evaluate them against the full gate before extended acquisition.
-  const shortest=options.shortestOnly&&coreOnly?null:stateCache.get(JSON.stringify([d.id,d.progression??{},!!options.priorOnly,true,true]));
+  const shortest=options.mandatoryOnly||options.shortestOnly&&coreOnly?null:stateCache.get(JSON.stringify([d.id,d.progression??{},!!options.priorOnly,true,true,false]));
   let remaining=plans,reusedShortest=false;
   if(shortest&&!shortest.errors.length&&shortest.states.length===9&&JSON.stringify(shortest.paths.shortest)===JSON.stringify(paths.shortest)){
    reusedShortest=true;
@@ -365,15 +365,18 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    rows.push({...proof,...tier,buildKey:k,idle,answer,movementException,...(options.captureStates?{state:cp(state)}:{}),...(answer&&!answer.passed?{failure:{reason:"ACTIVE_ANSWER_FAILED",flags:(selected?.nearMiss?.answer??answer).flags??[],witness:(selected?.nearMiss?.answer??answer).witness??null,evidence:(selected?.nearMiss?.answer??answer).damageEvidence??null,route:selected?.nearMiss?.route??selected?.route,source:selected?.nearMiss?.source??selected?.source,build:proof.build,state:cp(state)}}:{}),route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
    return !(options.fast&&flags.length);
   }
-  const pack=buildStates(d,options.fast?{...options,onState:evaluate}:options);
+  // Only the reachable saving path is a mandatory AI clear. Other weapon
+  // purchases remain available through buildStates for diagnostic sampling;
+  // failure of one scripted build does not prove a human cannot clear it.
+  const pack=buildStates(d,options.fast?{...options,mandatoryOnly:true,onState:evaluate}:{...options,mandatoryOnly:true});
   flags.push(...pack.errors.map(x=>x.reason));
   const coreOnly=options.coreOnly??!!options.shortestOnly,expectedModes=options.shortestOnly||JSON.stringify(pack.paths.shortest)===JSON.stringify(pack.paths.extended)?["shortest"]:["shortest","extended"];
-  const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:{...movementBalance(rows),...(C.weapons?.length?{coverage:coverage.describe(C,d,rows,{coreOnly,expectedModes})}:{})},scope:options.shortestOnly?"actual shortest reachable clear path; early design gate only":"actual connected first-clear paths; sampled catalog interaction coverage, ordinary movement and separate jackpot/completionist growth; not exhaustive; unbounded farming excluded"});
+  const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:{...movementBalance(rows),mandatoryPolicy:"save",...(C.weapons?.length?{coverage:{scope:"other weapon builds are diagnostic, not mandatory AI clears",...coverage.describe(C,d,rows,{coreOnly,expectedModes})}}:{})},scope:options.shortestOnly?"reachable saving policy on the shortest first-clear path; early design gate only":"reachable saving policy on connected first-clear paths; other weapon builds are diagnostic and not mandatory AI clears"});
   if(options.fast&&(flags.length||pack.partial))return result(true);
   if(!options.fast)for(const state of pack.states)evaluate(state);
   const balance=movementBalance(rows);
   if(!balance.ordinaryBuilds)flags.push("GROWTH_COVERAGE_INCOMPLETE");
-  else if(!balance.passed||!movementBalance(rows.filter(r=>!coverage.policySpec(r.policy))).passed)flags.push("UPGRADED_IDLE_CLEAR");
+  else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
  return {buildStates,audit,answerFor,repairWitness,weaponSensitivity,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,authoredAttempts,tacticalDrives,tacticalEarlyWins,peerAttempts,peerWins,dodgeAttempts,dodgeWins,shortestStateReuses})};

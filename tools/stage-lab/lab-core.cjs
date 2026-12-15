@@ -143,8 +143,9 @@ function allowsRepeatedMovement(d){
 // Easy moving clears are not difficulty defects. Keep the measured rate for review.
 function simpleRouteLimit(d){return 1;}
 function precisionFlags(d,flags){
- // Redundant actions allow several viable paths; actual idle/static and fragile input checks remain.
- return flags.filter(flag=>flag!=="NO_ESSENTIAL_ACTION");
+ // Region 1 ordinary stages may offer a safe corner after the player moves.
+ // No-input death and fragile-input checks remain mandatory.
+ return flags.filter(flag=>flag!=="NO_ESSENTIAL_ACTION"&&!(d.mapRegion===1&&d.tier!==3&&flag==="STATIC_POSITION_CLEAR"));
 }
 function draftCandidate(input={}){
  readRequiredRules();
@@ -881,7 +882,7 @@ function assess(d,session=null){
  const composition=requiredComposition(d,built.definition);
  if(session&&composition.length)return {id:d.id,passed:false,qualityPassed:false,status:"COMPOSITION_FAILED",strictWarnings:composition};
  const staticCheck=session?precision.scanStatic(d.id,built.definition,proof.state,{stopOnClear:true}):null;
- if(staticCheck&&!staticCheck.passed){
+ if(staticCheck&&!staticCheck.passed&&!(d.mapRegion===1&&d.tier!==3)){
   return {id:d.id,passed:false,qualityPassed:false,status:"STATIC_POSITION_CLEAR",
    strictWarnings:["STATIC_POSITION_CLEAR"],staticWitness:staticCheck.witness};
  }
@@ -905,7 +906,7 @@ function assess(d,session=null){
  let growthDetail=null;if(v.passed&&d.route.length<=40){growthDetail=growthPrecision(d,session,growth);if(growthDetail.flags.length)warnings.push("GROWTH_PRECISION_FAIL");}
  let experienceResult=null;if(v.passed&&d.route.length<=40){experienceResult=experience.audit(d.id,built.definition,proof.state,d.experience,boss.state);warnings.push(...experienceResult.blocking);if(experienceResult.blocking.length)warnings.push("EXPERIENCE_GATE_FAIL");}
  const qualityPassed=v.passed&&!warnings.some(x=>["LARGE_ZOMBIE_REQUIRED","FIXED_BOSS_REQUIRED","MIXED_PRESSURE_REQUIRED","EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
- return {...v,qualityPassed,required,rhythm,terrain,density,probability,precision:precise,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,easeAdvisory:rate>d.criteria.maxSimpleWinRate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
+ return {...v,qualityPassed,required,rhythm,terrain,density,probability,precision:precise,staticAdvisory:d.mapRegion===1&&d.tier!==3&&!staticCheck?.passed?staticCheck?.witness:null,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,easeAdvisory:rate>d.criteria.maxSimpleWinRate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};
 }
 function signature(d){const {definition}=compile(d);const normal=definition.obstacles.map(([c,r,w,h])=>[c,r,w,h]).sort();const mirror=normal.map(([c,r,w,h])=>[5-c-w,r,w,h]).sort();const s=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round(x/35),Math.round(y/35)]).sort();const ms=definition.spawns.map(([t,k,x,y])=>[Math.round(t/30),k,Math.round((414-x)/35),Math.round(y/35)]).sort();return [JSON.stringify([normal,s]),JSON.stringify([mirror,ms])].sort()[0];}
 function replay(d,route,mode="primary"){
