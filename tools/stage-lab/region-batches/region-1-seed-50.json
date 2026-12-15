@@ -3013,8 +3013,8 @@
   },
   "budget": 100,
   "phase": "STRICT",
-  "cohort": 73,
-  "steps": 503,
+  "cohort": 74,
+  "steps": 554,
   "stages": [
     {
       "id": "1-1",
@@ -5496,13 +5496,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "fc49cc3abd73f5b0f8d6c90f8eb7ecfdc460d25dcfb1617e9e94b8a43366ad0a"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "a07fe1a8ee77ed64ade8367fa1c3a741a6f7ab46789e46fb96ad615d74fcc941"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -5993,6 +5993,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 8
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -9980,13 +9984,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "2b0e2f7296b737501533084131919751899f1dd5f2d9cbe89b75c886c1ccb993"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "c04c6bf7afccd8dcd78d0066187829a6828071cd2337aa0a5fc3e7572bf2d71f"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -10151,6 +10155,10 @@
         {
           "phase": "IMPORT",
           "action": "PENDING_REVALIDATION_OF_PILOT_DRAFT"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -12692,13 +12700,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "83e8c494a64f77ab184f1f830af2a8b6568f0f493916687c749f60d1877853ad"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "e1d081be226bde93bc48c2c5034be8e17b7b40e4d998daba2bca4697f49fab2d"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -13246,6 +13254,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 2
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         }
       ],
       "labRepairGate": {
@@ -19232,13 +19244,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "e9d772bf32b008d0475e2fdbd8676bdad639bd6850c47b8ed3278ea9cd45e395"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "ba249fc36cb1725cd6bcaf38b635f335a7438dc640ff8da74a0cd9f30b84f881"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -19709,6 +19721,10 @@
               }
             }
           }
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -21899,13 +21915,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "1e7257da1c60f4dde5bc05dc3dccf83343c75f29494ba2db364591fea5f90154"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "0de5720c318394aca900084000eb0c252370feaa6ba072b66d03934fc850b4d6"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -22395,6 +22411,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 1
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -26717,13 +26737,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "498925027c77b71cb67a3dc9fd9f8dea3545840e19cb9c361b368933ac645641"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "2932fcb236d6527ecfd6870454fcaeee0530901eb7e5544a62c6a92ffdceb7b7"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -27288,6 +27308,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 0
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -31994,13 +32018,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "08e5cee208c109b51495fa7e4ff9642473e96da90fe446c59163d54c9674258f"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "5def56584d2c330611be4812215592226ef2bf2a8f487eb4b6112032cde4a0f7"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -32866,6 +32890,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 5
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -37927,13 +37955,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "f27aa69e907d3769351ca3ce2b0aacf18a1d362e48e1a00160c3761afffcaea6"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "90c02a5fe59204d0e95fcc9155cdf05132352bd653e460638edc834be804b2ca"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -38499,6 +38527,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 0
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -43021,13 +43053,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "de07e074404577ed8361ce7bf752d139ede9b297c5ca02b50947c2781be80d49"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "bca6f992f5be875629e356c578a723512b7cf87d7705615038405bd4fe697e0d"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -43105,6 +43137,10 @@
           "phase": "IMPORT",
           "action": "PRESERVED_DRAFT_PENDING_CURRENT_AUDIT",
           "source": "ac2882fb"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -45361,13 +45397,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "da2e75fc0002063471dfdcb73b1e5db32e625f916b4f1cb7938531e24e100667"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "49715b21d9ccd5afde7777743d74c518db1c21e151fa1343e9aecd9286ee8ff0"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -46254,6 +46290,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 6
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -50729,13 +50769,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "efd0c4c835a4bb602ca7ca4d50cd374b0160defc83b4bf872b28edc607c8d138"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "1d413ad6c76f0764de873a886d1299a8609d0d6ded582714311bd97916e1ccb5"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -50813,6 +50853,10 @@
           "phase": "IMPORT",
           "action": "PRESERVED_DRAFT_PENDING_CURRENT_AUDIT",
           "source": "485e9453"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -53781,13 +53825,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "aab319b00521ed0fac4ca4c606a7653b0209c4f3f09de3ef02d928993ea3dcd8"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "0a0bcd11013ef30f0922cf1f1a7cdb420b0be558829d144d8720060f2eb855b0"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -53865,6 +53909,10 @@
           "phase": "IMPORT",
           "action": "PRESERVED_DRAFT_PENDING_CURRENT_AUDIT",
           "source": "24d7b6e1"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -56162,13 +56210,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "4ea841312629225dff8507590f14cc45394144e1109486258380a40ad1fd21da"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "f7962fd696e57ab54c201b36368d361c95ef1574e1d7ccf6739bbf6fb81ad6b8"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -56338,6 +56386,10 @@
         {
           "phase": "IMPORT",
           "action": "PENDING_REVALIDATION_OF_PILOT_DRAFT"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -59426,13 +59478,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "d1dc472daac07ee0cc3303f0dbf260dfa11e26132eb6edb1d2893f3a00c4e8e1"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "eab6a780e44123709635afda4a9f123153a26966d27034b0ca4ed8ba8651e8f6"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -60023,6 +60075,10 @@
           "phase": "IMPORT",
           "action": "REVALIDATED_SAVED_CANDIDATE",
           "attempt": 1
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -64819,13 +64875,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "1f54b4443a8a3b4eecc231a6b5b3e06f7d2a1cb350a75882dd23bba2c27b41b2"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "8390612ddcece6f8f2fc72aafb0ae111e4eb6c605db60613f7e1001a005c803b"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -64903,6 +64959,10 @@
           "phase": "IMPORT",
           "action": "PRESERVED_DRAFT_PENDING_CURRENT_AUDIT",
           "source": "d3233716"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -67670,13 +67730,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "dfdf131b006ca08bad3e577f19331d0764acb5b2faec89546e41606e8b7635ae"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "98805b5e7c8f8c42f95b444f6dafe2471093d8e79bd12a947f39f531eb0c2ca0"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -67818,6 +67878,10 @@
         {
           "phase": "IMPORT",
           "action": "PENDING_REVALIDATION_OF_PILOT_DRAFT"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -70758,13 +70822,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "b1d452cd1d0d1948f9b075628b973ebb816576b2decbd83532dda8beadf05ccf"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "d9612ad43f7b550b157043bc2e0ab87e901b458405d7fae574d8b7ceaee66427"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -70876,6 +70940,10 @@
         {
           "phase": "IMPORT",
           "action": "PENDING_REVALIDATION_OF_PILOT_DRAFT"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -73629,13 +73697,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "1f9d86c89115b5703a105000b615e43571b86be1aa8be482277fd4f9ac776c91"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "7568340285c7a03183af6b38f7341363a8c9975e709972905c576ff825930602"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -73713,6 +73781,10 @@
           "phase": "IMPORT",
           "action": "PRESERVED_DRAFT_PENDING_CURRENT_AUDIT",
           "source": "d46aede3"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -76418,13 +76490,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "8d1d1ee4c4b6bb92ff4aa0b18ac76e3c7b17e2ef0783096ff99e5f295aa57d93"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "a2e155eba206bafe71fc77e3a129d86556ff798bfa1d79737f0957491c887960"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -76502,6 +76574,10 @@
           "phase": "IMPORT",
           "action": "PRESERVED_DRAFT_PENDING_CURRENT_AUDIT",
           "source": "e200cb86"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -79333,13 +79409,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "7beb4024d746ea5f24d3eebab95689b7b80bf82eaef210eb18d8a7ff4da7d20c"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "c4428da648bc78e0f0c6423fd6295ec4afca75c6e60f2a79db81c0b44707fa51"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -79552,6 +79628,10 @@
         {
           "phase": "IMPORT",
           "action": "PENDING_REVALIDATION_OF_PILOT_DRAFT"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -82203,13 +82283,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "5bdd404300b4ac2f63a4f8d1805a3c153d91be01fb5d27750364a355e926c8f7"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "50fd812cede8fc96258dcc6d468c3b9dc0960a929e52b40c1c88c0de0e6300ec"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -82286,6 +82366,10 @@
         {
           "phase": "IMPORT",
           "action": "PENDING_REVALIDATION_OF_PILOT_DRAFT"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -84749,13 +84833,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "26ae2f92773ccc0c2dbca75773725886a091233d3dd1612abe9aa44ffae17b2c"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "7f4114c4253c4866e3c312613916f81a1866b7f4178523f3a0d14c7b1bea0621"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -84903,6 +84987,10 @@
         {
           "phase": "IMPORT",
           "action": "PENDING_REVALIDATION_OF_PILOT_DRAFT"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         },
         {
           "phase": "RECHECK",
@@ -87563,13 +87651,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "bce063eb40fbeca12905f062a1a89deeeae552895ba018278b96027239aa185b"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "46e732d02f350c6325e53faa60a4ecc799e817f1613434e206bf82aaa7c23d0d"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -87643,6 +87731,10 @@
       "strict": null,
       "lastFlags": [],
       "history": [
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
+        },
         {
           "phase": "RECHECK",
           "action": "CURRENT_ENGINE_REVALIDATED"
@@ -89949,13 +90041,13 @@
           "flags": []
         },
         "proofSchema": 2,
-        "proofEngineRevision": "2afe1f1af7d36b869ca1704998e68ae54708ca589501f1981893b25ee23b8b3d",
-        "draftDigest": "c46e44db7b5b73fa926d05193b1537d70afff437355b91a0b4f8e04e26b2ea07"
+        "proofEngineRevision": "3e6c3bcdfefa07b2e629381abd89fcf50358704d54318a223bd1ce09aef138fd",
+        "draftDigest": "e219d15ad5714932f91f4abd63de32571e272a16358554c4ae4097b701be3301"
       },
       "growth": {
         "passed": true,
-        "cohort": 73,
-        "cohortDigest": "5a6435419c6f8578ae43fc8b1af25db2f5a11fbe0bae68db75e7a988d67a6486",
+        "cohort": 74,
+        "cohortDigest": "bd2076f696b7af468844306e4298610609579b70668fa07cb5539808f28a6677",
         "uniqueBuilds": 1,
         "balance": {
           "revision": "ordinary-80-v1",
@@ -90126,6 +90218,10 @@
         {
           "phase": "RECHECK",
           "action": "CURRENT_ENGINE_REVALIDATED"
+        },
+        {
+          "phase": "RECHECK",
+          "action": "CURRENT_ENGINE_REVALIDATED"
         }
       ],
       "labRepairGate": {
@@ -90226,5 +90322,5 @@
   "previous": [],
   "older": [],
   "curve": null,
-  "proofPolicyRevision": "5b207b5e7ed131b0ad6668445d5e9fd268a440847c2ca7ebdc186d40f8071ca2"
+  "proofPolicyRevision": "043bedc835267a8b302284c351fd0b190e0b6404b1aa5e54c2de6644521f207a"
 }

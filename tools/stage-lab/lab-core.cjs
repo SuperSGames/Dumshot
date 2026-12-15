@@ -895,7 +895,7 @@ function assess(d,session=null){
  if(session&&(!v.passed||rate>simpleRouteLimit(d)))return {...v,qualityPassed:false,status:"ROUTE_SCREEN_FAILED",required,terrain,density,simpleWinRate:rate,strictWarnings:[...v.warnings,...(rate>simpleRouteLimit(d)?["SIMPLE_ROUTE_WIN_RATE"]:[])]};
  const warnings=[...v.warnings,...requiredComposition(d,built.definition)];if(d.criteria.requireMovement&&v.idleClear)warnings.push("IDLE_CLEAR");if(rate>simpleRouteLimit(d))warnings.push("SIMPLE_ROUTE_WIN_RATE");if(v.solution&&v.solution.minHpPercent<d.criteria.minHp)warnings.push("CUSTOM_HP_MARGIN");if(d.criteria.requireAlternative&&!v.alternatives.length)warnings.push("NO_ALTERNATIVE");
  if(!answerMatches)warnings.push("MISSING_OR_CHANGED_PREAUTHORED_PLAN");
- let probability=null;if(v.passed&&answerMatches){probability=curve(d);if(d.criteria.targetEnabled){const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(at.winPercent<d.criteria.targetWin-d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}}
+ let probability=null;if(v.passed&&answerMatches&&d.criteria.targetEnabled){probability=curve(d);const at=probability.points.find(p=>p.executionPercent===d.criteria.targetExecution);if(at.winPercent<d.criteria.targetWin-d.criteria.targetTolerance)warnings.push("PROBABILITY_TARGET_MISS");}
  if(v.solution?.threats?.zoneHits)warnings.push("ZONE_DAMAGE_ON_ANSWER");
  const idle=v.candidateSummary.find(c=>c.name==="idle");
  if(d.criteria.minClearance!==undefined){fail(finite(d.criteria.minClearance,0,100),"clearance criterion");if(!v.solution?.threats?.launched||v.solution.threats.hit||v.solution.threats.zoneHits||v.solution.threats.minClearance<d.criteria.minClearance)warnings.push("PROJECTILE_CLEARANCE_FAIL");}
