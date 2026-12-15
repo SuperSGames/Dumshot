@@ -116,10 +116,12 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     failures.push({stage,kind:"repair-candidate",error:"all three candidate jobs failed"});
     return null;
    }
-   if(!winner.preview)return winner.result;
+   // Learn from losing measured experiments as well as the selected candidate.
+   const measured=wave.flatMap(row=>row.result?.batch.stages[0].causalLearning??[]);
+   if(!winner.preview){require("./candidate-policy.cjs").learn(winner.result.batch.stages[0],measured);return winner.result;}
    previews.find(row=>row.stage===stage&&row.variant===winner.variant).selected=true;
    work.push({...unit,kind:"combat-verify",candidateOnly:false,variant:winner.variant,
-    choice:winner.preview,rows:winner.result.evidence??{},resumeReplay:false,retry:0});
+    choice:{...winner.preview,lessons:measured},rows:winner.result.evidence??{},resumeReplay:false,retry:0});
    notify();return null;
   }
   async function drain(i){

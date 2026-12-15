@@ -1,0 +1,55 @@
+{
+  "scope": "Fresh generation and real local screening on a fixed four-stage diagnostic cohort; eight stage attempts, same 5.34 gates, disk cache disabled",
+  "seed": 50,
+  "stages": [
+    "1-3",
+    "1-8",
+    "1-14",
+    "1-21"
+  ],
+  "budget": 8,
+  "workers": 3,
+  "baseline": null,
+  "streaming": {
+    "streamingEnabled": true,
+    "steps": 8,
+    "elapsedMs": 37944,
+    "local": 0,
+    "localPerHour": 0,
+    "rows": [
+      {
+        "stage": "1-3",
+        "attempts": 3,
+        "passed": false,
+        "flags": [
+          "MONSTER_STUCK"
+        ]
+      },
+      {
+        "stage": "1-8",
+        "attempts": 2,
+        "passed": false,
+        "flags": [
+          "MONSTER_STUCK"
+        ]
+      },
+      {
+        "stage": "1-14",
+        "attempts": 2,
+        "passed": false,
+        "flags": [
+          "INPUT_SENSITIVE"
+        ]
+      },
+      {
+        "stage": "1-21",
+        "attempts": 1,
+        "passed": false,
+        "flags": [
+          "MONSTER_STUCK",
+          "ALL_KILLS_PLAYTEST_FAILED"
+        ]
+      }
+    ]
+  }
+}

@@ -55,4 +55,5 @@ function score(row,family){
 }
 function gateFamily(flags){return (flags??[]).map(f=>/STUCK|OVERLAP|BLOCKED|SPAWN|ENTRY|CROWD/.test(f)?"geometry":/IDLE|SIMPLE_ROUTE/.test(f)?"idle":/HP|ANSWER|INPUT|ROUTE/.test(f)?"playability":f).filter((v,i,a)=>a.indexOf(v)===i);}
 function hasNewCritical(before,after){const prior=new Set(gateFamily(before));return gateFamily(after).some(f=>!prior.has(f)&&["geometry","idle","playability"].includes(f));}
-module.exports={REVISION,contextOf,collect,priority,choose,score,hasNewCritical};
+function repairRegressed(before,full,scenarioPassed){return !full.passed&&!scenarioPassed&&hasNewCritical(before,full.flags);}
+module.exports={repairRegressed,REVISION,contextOf,collect,priority,choose,score,hasNewCritical};

@@ -1,18 +1,18 @@
 "use strict";
 // Weapon-aware, visible-state tactical probes; never substitutes for strict authored-route proof.
-const {replay}=require("../combat-slice.cjs");
+const {replay}=require("../combat-slice.cjs"),{tracker}=require("./route-probability.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function factory(C,simulate){
- function probe(id,def,state,{limit=4,force=false,start=0,tacticalOnly=false}={}){
+ function probe(id,def,state,{limit=4,force=false,start=0,tacticalOnly=false,recheckDrive=false}={}){
   const clear=C.visibleSegment??((g,x,y,nx,ny,r)=>C.wallHit(g,x,y,nx,ny,r)===Infinity);
   const original=force&&tacticalOnly?null:simulate(C,id,def,def.route,state),rows=original?[{name:"authored",proof:original,route:def.route}]:[];
   if(!force&&original.won&&original.minHpPercent>=40&&def.route.length<=40)return {passed:true,best:rows[0],rows};
   const ids=state.hands.map(h=>h.equipped),short=ids.filter(x=>x==="shotgun").length,range=short===2?105:short===1?150:215;
   const adaptive=Math.max(60,Math.ceil((def.duration+25)*60/39/15)*15),periods=[30,45,60,30,adaptive,adaptive+15];
   for(let variant=start;variant<Math.min(start+limit,periods.length);variant++){
-   const route=replay(["tactical-drive",id,def,state,variant],function*(){
+   const {route,proof:driveProof}=replay(["tactical-drive-proof-v1",id,def,state,variant],function*(){
     const g=C.verificationStart(cp(state),id,def),route=[[0,207,460]],period=periods[variant],desired=range+[0,30,-20,0,25,-15][variant];
-    g.labNoFX=true;
+    g.labNoFX=true;const metrics=tracker(C,def,g);
     while(!g.result&&g.tick<(def.duration+45)*60){
      if(g.tick>0&&g.tick%period===0){
       const live=g.enemies.filter(e=>e.hp>0&&e.x>=0&&e.x<=414&&e.y>=0&&e.y<=680),targets=live.slice().sort((a,b)=>Math.hypot(a.x-g.x,a.y-g.y)-Math.hypot(b.x-g.x,b.y-g.y)).slice(0,8);
@@ -29,12 +29,15 @@ function factory(C,simulate){
       }
       if(best){const prev=route.at(-1);if(prev[1]!==best.x||prev[2]!==best.y){if(variant<4||route.length<40)route.push([g.tick,best.x,best.y]);else{best.x=prev[1];best.y=prev[2];}}g.targetX=best.x;g.targetY=best.y;}
      }
-     C.step(g,C.TICK);
+     // Apply the exact recorded command every tick, as the replay does.
+     const target=route.at(-1);g.targetX=target[1];g.targetY=target[2];metrics.step();
      if(g.tick%60===0)yield;
     }
-    return route;
+    return {route,proof:metrics.result()};
    });
-   const proof=simulate(C,id,def,route,state);rows.push({name:"tactical-"+variant,proof,route});
+   // Candidate ranking can use its actual measured drive; final local/growth/
+   // strict verification still independently replays the authored route.
+   const proof=recheckDrive?simulate(C,id,def,route,state):driveProof;rows.push({name:"tactical-"+variant,proof,route});
   }
   // A long successful route is valuable: reduce redundant inputs and replay the result.
   const long=rows.filter(x=>x.proof.won&&x.proof.minHpPercent>=40&&x.route.length>40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent).slice(0,2);

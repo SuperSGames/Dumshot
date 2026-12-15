@@ -47,6 +47,7 @@ jobs:
           node tools/stage-lab/combat-slice.test.cjs
           node tools/stage-lab/candidate-policy.test.cjs
           node tools/stage-lab/test-region-batch.cjs
+          node tools/stage-lab/test-tactical-proof.cjs
           node tools/verify-stages.test.cjs
       - name: Identify exact replay evidence revision
         id: replay-revision

@@ -59,3 +59,12 @@ assert.equal(runner.summary({...verified.batch,auditRevision:"obsolete"}).counts
 assert.throws(()=>runner.exportBundle({...verified.batch,auditRevision:"obsolete"}),/not certified/);
 assert(!runner.mergeCompleted({...old,cohort:old.cohort+1},curveResult).accepted);
 console.log("No certification without an actual current-cohort curve result");
+
+// A repeatedly failed entry must not starve other stages, even if it has a repair seed.
+const fair=runner.init({attempts:8});
+const entry=fair.stages.find(s=>s.id===fair.blueprint.entry),peer=fair.stages.find(s=>s!==entry);
+entry.attempts=3;entry.seedCandidate={id:entry.id};
+assert.deepEqual(runner.parallelTargets(fair,2),[peer.id,entry.id]);
+assert.deepEqual(runner.parallelTargets(fair,2,{basicOnly:true}),[peer.id,entry.id]);
+runner.step(fair);assert.equal(peer.attempts,1);assert.equal(entry.attempts,3);
+console.log("Failed entry does not preempt less-tested peers in either scheduler");

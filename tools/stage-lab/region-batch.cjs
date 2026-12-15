@@ -105,7 +105,7 @@ function factory(L){
   if(b.phase==="BUILD"){
    const pending=b.stages.filter(q=>!q.local?.passed);
    if(!pending.length){b.phase="GROWTH";return summary(b);}
-   const eligible=pending.filter(q=>!gate.blocked(q)&&q.attempts<b.budget&&(!options.targetId||q.id===options.targetId)),known=new Set(b.stages.filter(q=>q.local?.passed).map(q=>q.id)),reachable=new Set(),queue=[];const entry=b.blueprint?.entry;if(known.has(entry)){reachable.add(entry);queue.push(entry);}const links=new Map(b.stages.map(q=>[q.id,q.links??[]]));for(let i=0;i<queue.length;i++)for(const id of links.get(queue[i])??[])if(known.has(id)&&!reachable.has(id)){reachable.add(id);queue.push(id);}const connected=q=>q.id===entry||q.links?.some(id=>reachable.has(id));const prototype=q=>q.prototype&&q.prototype.next<q.prototype.limit,prioritize=b.steps%4===0;const bossTurn=b.steps%10===0;const s=eligible.sort((a,z)=>Number(!!z.seedCandidate)-Number(!!a.seedCandidate)||(bossTurn?Number(z.boss)-Number(a.boss):0)||(prioritize?Number(!!prototype(z))-Number(!!prototype(a))||Number(connected(z))-Number(connected(a)):0)||a.attempts-z.attempts||Number(a.boss)-Number(z.boss))[0];
+   const eligible=pending.filter(q=>!gate.blocked(q)&&q.attempts<b.budget&&(!options.targetId||q.id===options.targetId)),known=new Set(b.stages.filter(q=>q.local?.passed).map(q=>q.id)),reachable=new Set(),queue=[];const entry=b.blueprint?.entry;if(known.has(entry)){reachable.add(entry);queue.push(entry);}const links=new Map(b.stages.map(q=>[q.id,q.links??[]]));for(let i=0;i<queue.length;i++)for(const id of links.get(queue[i])??[])if(known.has(id)&&!reachable.has(id)){reachable.add(id);queue.push(id);}const connected=q=>q.id===entry||q.links?.some(id=>reachable.has(id));const prototype=q=>q.prototype&&q.prototype.next<q.prototype.limit,prioritize=b.steps%4===0;const bossTurn=b.steps%10===0;const s=eligible.sort((a,z)=>a.attempts-z.attempts||Number(!!z.seedCandidate)-Number(!!a.seedCandidate)||(bossTurn?Number(z.boss)-Number(a.boss):0)||(prioritize?Number(!!prototype(z))-Number(!!prototype(a))||Number(connected(z))-Number(connected(a)):0)||Number(a.boss)-Number(z.boss))[0];
    if(!s){const held=pending.filter(gate.blocked),other=pending.filter(q=>!gate.blocked(q));if(!other.length&&adaptive.targets(b).length){const s=held.find(q=>q.id===adaptive.targets(b)[0]);const r=adaptive.review(L,b,s,repairSettings);if(r.passed){gate.acceptAdaptive(s,r);s.draft=copy(r.draft);s.local={passed:true,fingerprint:r.report.fingerprint,simpleWinRate:r.report.simpleWinRate,basic:r.basic};s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}return summary(b);}b.phase="BLOCKED";b.blocker={displayId:pending[0].displayId,reason:other.length?"CANDIDATE_BUDGET_EXHAUSTED":"LAB_REPAIR_REQUIRED",remaining:pending.map(q=>({displayId:q.displayId,flags:q.lastFlags,labRepairGate:gate.summary(q)})),held:held.map(q=>q.displayId)};return summary(b);}
    const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft);
    const rates=policy.sharedRates(b.stages);
@@ -114,14 +114,18 @@ function factory(L){
    const propose=v=>policy.propose(L,s,v,others,preflight,rates);
    if(options.candidateOnly){
     const preview=propose(options.repairVariant);
+    policy.learn(s,preview.lessons);
     if(preview.draft)s.candidatePreview=preview;
     else {s.attempts++;failStage(b,s,preview.flags,null,"PREFLIGHT");}
     return summary(b);
    }
-   const choice=options.choice??(options.candidateDraft?{draft:options.candidateDraft}:policy.choose([0,1,2].map(propose)));
+   const proposals=options.choice||options.candidateDraft?[]:[0,1,2].map(propose);
+   const choice=options.choice??(options.candidateDraft?{draft:options.candidateDraft}:policy.choose(proposals));
+   policy.learn(s,proposals.flatMap(row=>row.lessons??[]));
+   policy.learn(s,choice?.lessons);
    s.attempts++;
    if(!choice){failStage(b,s,["NO_NEW_CANDIDATE"],null,"PREFLIGHT");return summary(b);}
-   const {draft:d,...meta}=choice;
+   const {draft:d,lessons:_lessons,...meta}=choice;
    const parent=policy.plan(s);
    delete s.seedCandidate;
    delete s.repairCandidate;
@@ -243,12 +247,12 @@ function factory(L){
   let ids=[];
   if(b.phase==="RECHECK")ids=b.recheckPending??[];
   if(b.phase==="BUILD"){
+   // Fair exposure is a throughput invariant: an unresolved stage must not
+   // monopolize the candidate queue. Entry preference is only a first-attempt tie-breaker.
+   const entry=!basicOnly?b.blueprint?.entry:null;
    const eligible=b.stages.filter(s=>!s.local?.passed&&!gate.blocked(s)&&s.attempts<b.budget)
-    .sort((a,z)=>Number(!!z.seedCandidate)-Number(!!a.seedCandidate)||a.attempts-z.attempts||Number(a.boss)-Number(z.boss));
-   if(!basicOnly){
-    const entry=eligible.find(s=>s.id===b.blueprint?.entry);
-    if(entry){eligible.splice(eligible.indexOf(entry),1);eligible.unshift(entry);}
-   }
+    .sort((a,z)=>a.attempts-z.attempts||Number(!!z.seedCandidate)-Number(!!a.seedCandidate)||
+      (a.attempts===0?Number(z.id===entry)-Number(a.id===entry):0)||Number(a.boss)-Number(z.boss));
    ids=eligible.map(s=>s.id);
   }
   if(b.phase==="CURVE")ids=[b.blueprint.entry];

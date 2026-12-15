@@ -574,6 +574,7 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
  if(family==="crowd-or-geometry"){
   const w=before.witness;
   if(w){
+   for(let i=0;i<2;i++)add("open-witness-edge-corridor",repairBlockerCorridor(d,w,turn+i));
    for(let i=0;i<2;i++)add("relocate-measured-blocker",repairCombatCandidate(d,[before.reason],turn+i,w));
    if(w.nearEnemies?.length&&!w.nearby?.length){
     let q=copy(d);
@@ -628,7 +629,7 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
   const result=replay(["measure-repair",q.draft,q.def,state,seed,mode,route],
    ()=>idleFrames(q.draft,q.def,state,seed,mode,true,route));
   const value=causal.score(result,family);
-  const row={kind:q.kind,key:q.key,score:value,gain:value-start,result:result.result,hp:result.hp,seconds:result.seconds};rows.push(row);
+  const row={kind:q.kind,key:q.key,score:value,gain:value-start,result:result.result,hp:result.hp,seconds:result.seconds,scenarioPassed:result.passed===true};rows.push(row);
   if(value>start+.01)improved.push({...q,score:value,row});
  }
  improved.sort((a,b)=>b.score-a.score);
@@ -644,7 +645,10 @@ function measuredRepair(d,report,others=[],memory=[],turn=0,sharedStats={},seen=
    const route=repairLocalRoute(q.draft,others,full);
    if(route.repaired){q.draft=route.draft;full=route.report;q.row.route=route.source;}
   }
-  q.row.fullPassed=full.passed;q.row.fullFlags=full.flags;q.row.regressed=!full.passed&&causal.hasNewCritical(flags,full.flags);
+  q.row.fullPassed=full.passed;q.row.fullFlags=full.flags;
+  // Clearing the exact observed failure can legitimately expose a later gate
+  // that never ran before. Keep that progress as a repair seed, never certify it.
+  q.row.regressed=causal.repairRegressed(flags,full,q.row.scenarioPassed);
   if(q.row.regressed)continue;
   if(!best||full.passed)best={...q,full};if(full.passed)break;
  }
@@ -834,6 +838,27 @@ function repairLocalRoute(d,others=[],initial=null){
  }
  return {draft:d,report,repaired:false};
 }
+// Open an observed edge corridor rather than repeatedly relocating one spawn.
+// Move only the measured blocker (rock, cover or turret base), preserve object
+// population and turret behavior; the actual replay must prove the repair.
+function repairBlockerCorridor(d,witness,round=0){
+ if(!witness?.nearby?.length)return null;
+ const q=copy(d),objects=[...(q.obstacles??[]),...(q.turrets??[])];
+ const source=witness.nearby.find(n=>objects.some(o=>o.col===n.col&&o.row===n.row));
+ const o=source&&objects.find(x=>x.col===source.col&&x.row===source.row);if(!o)return null;
+ const width=OBSTACLES[o.kind]??1,side=o.col===0?1:o.col+width===5?-1:0;
+ if(!side)return null;
+ const occupied=(col,row)=>objects.some(x=>x!==o&&x.row===row&&col<x.col+(OBSTACLES[x.kind]??1)&&col+width>x.col);
+ const candidates=[];for(const offset of [1,2])for(const rowOffset of [0,-1,1,-2,2]){
+  const col=o.col+side*offset,row=o.row+rowOffset;
+  if(col<1||col+width>4||row>-1||occupied(col,row))continue;
+  candidates.push([col,row]);
+ }
+ if(!candidates.length)return null;
+ [o.col,o.row]=candidates[Math.abs(round)%candidates.length];q.revision=(q.revision??1)+1;
+ try{const b=compile(q);if(b.unsupported.length||!spawnQuality(b.definition).passed||!densityQuality(q,b.definition).passed)return null;}catch{return null;}
+ return q;
+}
 // Target actual failure causes without throwing away otherwise usable geometry.
 function repairCombatCandidate(d,flags,round,witness=null,evidence=null){
  const q=copy(d),has=(...names)=>names.some(x=>flags.includes(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -1013,6 +1038,6 @@ function previewMargin(d,geometry=false,observed=null){
  }
  return worst;
 }
-return {refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {repairBlockerCorridor,refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);

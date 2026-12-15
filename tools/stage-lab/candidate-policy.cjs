@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-9";
+const revision="candidate-policy-10";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -56,7 +56,7 @@ function trialKey(stage,trial){
  return [stage.boss?"boss":"regular",trial.method,...trial.flags.slice().sort()].join("/");
 }
 function sharedRates(stages){
- const rates={outcomes:trialOutcomes(stages),profiles:require("./design-priors.cjs").learned(stages)};
+ const rates={outcomes:trialOutcomes(stages),profiles:require("./design-priors.cjs").learned(stages),causal:require("./causal-learning.cjs").collect(stages)};
  for(const stage of stages)for(const [key,row] of Object.entries(stage.repairStats??{})){
   if(!key.startsWith(revision+"/"))continue;
   const total=rates[key]??={attempts:0,wins:0};
@@ -64,6 +64,13 @@ function sharedRates(stages){
   total.wins+=row.wins;
  }
  return rates;
+}
+function learn(stage,lessons=[]){
+ if(!lessons.length)return;
+ const key=row=>createHash("sha256").update(JSON.stringify(row)).digest("hex");
+ const prior=stage.causalLearning??[],seen=new Set(prior.map(key));
+ for(const row of lessons)if(row?.revision&&row.scenario&&!seen.has(key(row))){prior.push(row);seen.add(key(row));}
+ if(prior.length)stage.causalLearning=prior.slice(-30);
 }
 function fingerprint(d){
  const {revision,...content}=d;
@@ -97,12 +104,12 @@ function propose(L,stage,variant,others,preflight,rates={}){
  const turn=(stage.totalAttempts??0)+stage.attempts;
  const tried=new Set(stage.triedCandidates);
  const prior=base&&fingerprint(base);
- const failures=[];
+ const failures=[],lessons=[];
  for(let pass=0;pass<3;pass++){
   const round=variant+3*pass;
   const targeted=base&&flags.length&&pass<2;
   // A repeated no-input failure needs measured attack reach/geometry, not more blind tuning.
-  const measuredTrial=targeted&&pass===0&&variant===0&&turn>=2&&idleScenario&&L.previewIdle&&L.measuredRepair;
+  const measuredTrial=targeted&&pass===0&&variant===0&&turn>=1&&idleScenario&&L.previewIdle&&L.measuredRepair;
   const routeTrial=targeted&&pass===0&&L.previewRoute&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
   const windowTrial=routeTrial&&L.refineWindow&&variant!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route.length>10;
   const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
@@ -116,8 +123,9 @@ function propose(L,stage,variant,others,preflight,rates={}){
     const failed=L.previewIdle(base,idleScenario);
     if(failed.passed)continue;
     const priorLearning=stage.lastChoice?.revisionTrial?.learning;
-    const memory=priorLearning?[priorLearning]:[];
-    const result=L.measuredRepair(base,{flags,basic:{[idleScenario.minimum?"minimum":"primary"]:failed}},others,memory,turn);
+    const memory=[...(stage.causalLearning??[]),...(priorLearning?[priorLearning]:[])];
+    const result=L.measuredRepair(base,{flags,basic:{[idleScenario.minimum?"minimum":"primary"]:failed}},others,memory,turn,rates.causal??{});
+    if(result?.learning)lessons.push(result.learning);
     if(!result?.improved||!result.draft)continue;
     draft=result.draft;
     verifiedEarly=!!result.report?.passed;
@@ -212,15 +220,15 @@ function propose(L,stage,variant,others,preflight,rates={}){
    // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
    const quality=!tutorial&&fit&&margin>=40?40+10*fit.score:margin;
    return {draft,hash,key,strategy,variant,probe,revisionTrial,design,rate,similarity,
-    margin,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")+(verifiedEarly?1000:0)};
+    margin,lessons,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")+(verifiedEarly?1000:0)};
   }catch(error){
    if(error.message==="yield combat slice")throw error;
    failures.push("INVALID_LAYOUT");
   }
  }
- return {flags:[...new Set(failures.length?failures:["NO_NEW_CANDIDATE"])]};
+ return {flags:[...new Set(failures.length?failures:["NO_NEW_CANDIDATE"])],lessons};
 }
 function choose(rows){
  return rows.filter(x=>x?.draft).sort((a,b)=>b.score-a.score||a.variant-b.variant)[0];
 }
-module.exports={trialOutcomes,experienceFit,propose,choose,record,plan,revision,sharedRates,designScore};
+module.exports={learn,trialOutcomes,experienceFit,propose,choose,record,plan,revision,sharedRates,designScore};

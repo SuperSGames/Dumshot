@@ -1,0 +1,35 @@
+{
+  "scope": "Three actual tactical preview drives: full metrics equal independent replay, preview avoids redundant replay only. Not final stage certification.",
+  "engine": "5.34",
+  "rows": [
+    {
+      "stage": "1-16",
+      "variant": "tactical-4",
+      "driveMs": 374,
+      "replayMs": 282,
+      "won": true,
+      "routeActions": 15,
+      "equal": true
+    },
+    {
+      "stage": "1-3",
+      "variant": "tactical-5",
+      "driveMs": 1399,
+      "replayMs": 1054,
+      "won": false,
+      "routeActions": 9,
+      "equal": true
+    },
+    {
+      "stage": "1-14",
+      "variant": "tactical-4",
+      "driveMs": 9103,
+      "replayMs": 9064,
+      "won": false,
+      "routeActions": 5,
+      "equal": true
+    }
+  ],
+  "driveMs": 10876,
+  "avoidedReplayMs": 10400
+}

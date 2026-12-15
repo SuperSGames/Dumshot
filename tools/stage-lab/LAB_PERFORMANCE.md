@@ -68,3 +68,42 @@ node tools/stage-lab/test-replay-journal.cjs
 node tools/stage-lab/benchmark-replay-journal.cjs /tmp/replay-report.json
 node tools/stage-lab/benchmark-streaming-lab.cjs /tmp/streaming-report.json
 ```
+
+### Cold generation measurement and second lab revision
+
+The first streaming implementation processed eight attempts for four difficult
+stages (1-3, 1-8, 1-14, 1-21) in 51,900 ms, compared with 192,825 ms for
+barrier scheduling, with three workers and no disk journal. Both runs had zero
+local passes; attempt allocation differed. This is a measured attempt throughput
+comparison, not a certified stage production rate. See `reports/lab-streaming-534.json`.
+
+Candidate policy 10 gives every less-tested stage a fair dispatch opportunity,
+tries measured causal repair after the first evidenced no-input failure, and
+retains causal experiments from rejected as well as selected proposals. Their
+measured gains and regressions inform the regional repair portfolio; none are
+substitutes for local or strict verification. Actual tactical drive results now
+include the same quantitative metrics as route replay, eliminating a redundant
+preview-only simulation. Three real routes gave identical independent replay
+reports (10,876 ms for drive versus 10,400 ms for redundant replays). The
+independent final local, growth and strict gates are unchanged. See
+`reports/lab-tactical-proof-534.json`.
+
+Second streaming run (policy 10, fair scheduling, shared causal learning and
+combined tactical preview proof) processed the same eight-attempt budget in
+37,944 ms. Zero of four difficult stages became local passes.
+`reports/lab-streaming-policy10-534.json` is the observed result, not a guarantee
+of future stage yield; attempt allocation is dynamic.
+
+Edge blocker experiments moved only the observed turret base or rock in two
+actual stuck scenarios. The original jam sometimes changed to overlap; **none
+passed**. This operator is only available to the measured repair portfolio,
+not a default layout substitution. All actual collision/idle/route checks
+still run. See `reports/lab-edge-repair-534.json` and the reproducible witness
+fixtures. A repaired exact scenario may reveal a previously untested later
+gate; this may be preserved as a repair seed, but it is never a pass until the
+full gate passes. Actual qualified generation throughput is still unresolved.
+
+Final code revision re-ran the fixed three-candidate process-restart test:
+14,757 ms cold versus 89 ms with the journal, all three full reports identical.
+`reports/lab-replay-final-534.json` records the exact revision. This does not
+substitute for new-candidate generation or full region certification.

@@ -1,0 +1,244 @@
+{
+  "scope": "Exact no-input failure scenarios with observed edge blockers; preserves spawns and object count, no stage certification",
+  "result": [
+    {
+      "stage": "1-3",
+      "source": {
+        "col": 0,
+        "row": -10,
+        "kind": "turret_base",
+        "distance": 16.01323282303605
+      },
+      "before": {
+        "reason": "MONSTER_STUCK",
+        "hp": 196
+      },
+      "rows": [
+        {
+          "round": 0,
+          "passed": false,
+          "reason": "MONSTER_OVERLAP",
+          "result": "timeout",
+          "hp": 187.4275,
+          "witness": {
+            "tick": 680,
+            "x": 380,
+            "y": -16,
+            "type": "walker",
+            "bornTick": 680,
+            "nearby": [
+              {
+                "col": 4,
+                "row": -14,
+                "kind": "barrel",
+                "distance": 0
+              }
+            ],
+            "player": {
+              "x": 201,
+              "y": 667.9999999999918
+            },
+            "entryComplete": false,
+            "navRoute": [],
+            "nearEnemies": []
+          }
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "reason": "MONSTER_OVERLAP",
+          "result": "timeout",
+          "hp": 187.4275,
+          "witness": {
+            "tick": 680,
+            "x": 380,
+            "y": -16,
+            "type": "walker",
+            "bornTick": 680,
+            "nearby": [
+              {
+                "col": 4,
+                "row": -14,
+                "kind": "barrel",
+                "distance": 0
+              }
+            ],
+            "player": {
+              "x": 201,
+              "y": 667.9999999999918
+            },
+            "entryComplete": false,
+            "navRoute": [],
+            "nearEnemies": []
+          }
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "reason": "MONSTER_STUCK",
+          "result": "stuck",
+          "hp": 193.4275,
+          "witness": {
+            "tick": 1260,
+            "x": 19.220258524591426,
+            "y": 397.0340778627478,
+            "type": "walker",
+            "bornTick": 711,
+            "nearby": [
+              {
+                "col": 0,
+                "row": -8,
+                "kind": "barrel",
+                "distance": 21.36592213725578
+              }
+            ],
+            "player": {
+              "x": 201,
+              "y": 667.9999999999918
+            },
+            "entryComplete": true,
+            "navRoute": [
+              [
+                -16,
+                402.40000000000356
+              ],
+              [
+                -16,
+                517.2000000000036
+              ],
+              [
+                149.6,
+                682.8000000000036
+              ],
+              [
+                201,
+                667.9999999999918
+              ]
+            ],
+            "nearEnemies": [
+              {
+                "type": "walker",
+                "bornTick": 752,
+                "x": 16.829574998894234,
+                "y": 414.2627765472462
+              }
+            ],
+            "reason": "CHASE_STUCK"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "stage": "1-8",
+      "source": {
+        "col": 4,
+        "row": -7,
+        "kind": "rock",
+        "distance": 17.682973116867743
+      },
+      "before": {
+        "reason": "MONSTER_STUCK",
+        "hp": 197.9375
+      },
+      "rows": [
+        {
+          "round": 1,
+          "passed": false,
+          "reason": "MONSTER_OVERLAP",
+          "result": "timeout",
+          "hp": 184.7375,
+          "witness": {
+            "tick": 1278,
+            "x": 335,
+            "y": -16,
+            "type": "runner",
+            "bornTick": 1278,
+            "nearby": [
+              {
+                "col": 4,
+                "row": -13,
+                "kind": "turret_base",
+                "distance": 0
+              }
+            ],
+            "player": {
+              "x": 219,
+              "y": 667.9999999999918
+            },
+            "entryComplete": false,
+            "navRoute": [],
+            "nearEnemies": []
+          }
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "reason": "MONSTER_STUCK",
+          "result": "stuck",
+          "hp": 193.8125,
+          "witness": {
+            "tick": 1560,
+            "x": 166.70112510711607,
+            "y": 624.3451332360968,
+            "type": "walker",
+            "bornTick": 720,
+            "nearby": [
+              {
+                "col": 2,
+                "row": -5,
+                "kind": "road_barrier",
+                "distance": 0
+              }
+            ],
+            "player": {
+              "x": 219,
+              "y": 667.9999999999918
+            },
+            "entryComplete": true,
+            "navRoute": [
+              [
+                149.6,
+                566.8000000000023
+              ],
+              [
+                149.6,
+                681.6000000000023
+              ],
+              [
+                232.39999999999998,
+                681.6000000000023
+              ],
+              [
+                216,
+                667.9999999999918
+              ]
+            ],
+            "nearEnemies": [
+              {
+                "type": "walker",
+                "bornTick": 1007,
+                "x": 168.39175746351737,
+                "y": 580.0647761705034
+              },
+              {
+                "type": "runner",
+                "bornTick": 1384,
+                "x": 140.85191833107558,
+                "y": 631.2105872212769
+              },
+              {
+                "type": "walker",
+                "bornTick": 1495,
+                "x": 155.8665716494376,
+                "y": 664.9925398353348
+              }
+            ],
+            "reason": "CHASE_STUCK"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ]
+}
