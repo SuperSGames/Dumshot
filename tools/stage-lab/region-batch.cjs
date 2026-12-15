@@ -217,6 +217,12 @@ function factory(L){
       }
       if(!early.passed&&!early.errors?.length&&!early.flags.includes("GROWTH_PATH_UNPROVEN")){
        const rows=early.rows??[];
+       // A locally valid replacement can fail a different acquired build.
+       // Preserve its exact target failure, just as the full growth gate does,
+       // instead of discarding both its design and the new causal evidence.
+       const failure=rows.find(x=>x.failure)?.failure;
+       if(failure){failGrowth(b,s,s.displayId,failure,"early target active answer failed","EARLY_GROWTH",d);return summary(b);}
+       s.seedCandidate=copy(d);
        failStage(b,s,early.flags,{builds:rows.map(x=>({policy:x.policy,build:x.build,coins:x.coins,
         idle:x.idle?.result,answer:x.answer?.result}))},"EARLY_GROWTH",d);
        return summary(b);

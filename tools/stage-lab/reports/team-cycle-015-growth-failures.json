@@ -1,0 +1,421 @@
+{
+  "scope": "observed actual growth failure and causal repair diagnostics; not certification",
+  "displayId": "1-4",
+  "original": {
+    "phase": "GROWTH",
+    "flags": [
+      "GROWTH_PATH_REPLAY_FAILED",
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ],
+    "action": "RECOVER_DODGE_WINDOW",
+    "attempt": 0,
+    "detail": {
+      "requiredBy": "1-4",
+      "error": "target active answer failed",
+      "witness": null,
+      "evidence": {
+        "sources": [],
+        "unattributed": {
+          "amount": 199.99999999999994,
+          "count": 88
+        }
+      },
+      "growthScenario": {
+        "reason": "ACTIVE_ANSWER_FAILED",
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "witness": null,
+        "evidence": {
+          "sources": [],
+          "unattributed": {
+            "amount": 199.99999999999994,
+            "count": 88
+          }
+        },
+        "route": [
+          [
+            0,
+            207,
+            460
+          ],
+          [
+            105,
+            249,
+            440
+          ],
+          [
+            210,
+            207,
+            440
+          ],
+          [
+            420,
+            165,
+            440
+          ],
+          [
+            630,
+            249,
+            440
+          ],
+          [
+            840,
+            207,
+            440
+          ],
+          [
+            945,
+            207,
+            355
+          ],
+          [
+            1050,
+            249,
+            355
+          ],
+          [
+            1470,
+            309,
+            440
+          ],
+          [
+            1575,
+            165,
+            440
+          ],
+          [
+            1680,
+            105,
+            355
+          ],
+          [
+            1785,
+            48,
+            440
+          ],
+          [
+            1890,
+            48,
+            610
+          ],
+          [
+            2310,
+            105,
+            610
+          ],
+          [
+            2625,
+            105,
+            270
+          ],
+          [
+            2730,
+            48,
+            270
+          ]
+        ],
+        "source": "authored",
+        "build": {
+          "left": "shotgun",
+          "right": "shotgun",
+          "leftLevel": 2,
+          "rightLevel": 1,
+          "skills": {}
+        },
+        "state": {
+          "pet": {
+            "equipped": "shepherd",
+            "owned": {
+              "shepherd": 1
+            },
+            "coat": {
+              "shepherd": 0
+            }
+          },
+          "cosmetics": {
+            "face": [
+              0
+            ],
+            "outfit": [
+              0
+            ]
+          },
+          "coins": 97,
+          "skills": {},
+          "hands": [
+            {
+              "owned": {
+                "pistol": 1,
+                "shotgun": 2
+              },
+              "equipped": "shotgun"
+            },
+            {
+              "owned": {
+                "pistol": 1,
+                "shotgun": 1
+              },
+              "equipped": "shotgun"
+            }
+          ],
+          "depth": 1,
+          "lane": 2,
+          "seed": 50,
+          "cleared": [
+            "1-1",
+            "1-2"
+          ],
+          "best": 0,
+          "endless": {
+            "bestTick": 0,
+            "checkpointTick": 0,
+            "carry": 0
+          },
+          "discount": null,
+          "shop": null,
+          "lastStage": "1-2",
+          "mapVersion": 3,
+          "labEconomy": {
+            "schema": 1,
+            "priceGrowth": 0.55,
+            "weaponLevelCap": 20,
+            "weaponStats": {
+              "pistol": {
+                "damage": 24,
+                "delay": 0.27,
+                "count": 1,
+                "spread": 0.12,
+                "damageGrowth": 0.28
+              },
+              "shotgun": {
+                "damage": 10,
+                "delay": 0.8,
+                "count": 4,
+                "spread": 0.22,
+                "damageGrowth": 0.28
+              },
+              "rifle": {
+                "damage": 9,
+                "delay": 0.19,
+                "count": 1,
+                "spread": 0.08,
+                "damageGrowth": 0.28
+              }
+            },
+            "skillStats": {
+              "power": 0.15,
+              "rapid": 0.17,
+              "speed": 0.08,
+              "health": 20,
+              "armor": 0.16,
+              "multi": 1,
+              "regen": 0.5,
+              "crit": 0.08
+            },
+            "weaponPrices": {
+              "pistol": 35,
+              "shotgun": 70,
+              "rifle": 80
+            },
+            "skillPrices": {
+              "power": 30,
+              "rapid": 35,
+              "speed": 25,
+              "health": 30,
+              "armor": 35,
+              "multi": 55,
+              "regen": 45,
+              "crit": 40
+            },
+            "stage": {
+              "base": 18,
+              "perDepth": 5,
+              "perTier": 25,
+              "bossMultiplier": 1.45,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              },
+              "failedKillPercent": 100
+            },
+            "endless": {
+              "checkpointMeters": 100,
+              "revisitPercent": 5,
+              "newPercent": 100,
+              "checkpointBonus": 100,
+              "killCoins": {
+                "walker": 1,
+                "runner": 1,
+                "tank": 3,
+                "clown": 1,
+                "animal": 1,
+                "boss": 20
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "earlyReplacement": {
+    "phase": "EARLY_GROWTH",
+    "flags": [
+      "GROWTH_ANSWER_FAIL"
+    ],
+    "action": "RECOVER_DODGE_WINDOW",
+    "attempt": 1,
+    "detail": {
+      "builds": [
+        {
+          "policy": "save",
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 318,
+          "idle": "lost",
+          "answer": "won"
+        },
+        {
+          "policy": "weapon",
+          "build": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 4,
+            "rightLevel": 3,
+            "skills": {}
+          },
+          "coins": 4,
+          "idle": "won",
+          "answer": "won"
+        },
+        {
+          "policy": "shotgun",
+          "build": {
+            "left": "shotgun",
+            "right": "shotgun",
+            "leftLevel": 2,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 97,
+          "idle": "lost",
+          "answer": "won"
+        },
+        {
+          "policy": "rifle",
+          "build": {
+            "left": "rifle",
+            "right": "rifle",
+            "leftLevel": 2,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "coins": 66,
+          "idle": "lost",
+          "answer": "lost"
+        }
+      ]
+    }
+  },
+  "choice": {
+    "hash": "bf0ccde6cf9246922ca9ae7a015d0f55b5639664cde6c19584dadee7212185cb",
+    "key": "candidate-policy-14/ALL_KILLS_PLAYTEST_FAILED|GROWTH_PATH_REPLAY_FAILED|PLAYTEST_HP_MARGIN/unknown/mixed-contact-0",
+    "strategy": "mixed-contact-0",
+    "variant": 0,
+    "design": {
+      "bins": [
+        31,
+        33,
+        37,
+        34
+      ],
+      "rhythm": 0.6621621621621622,
+      "coverage": 1,
+      "variety": 1,
+      "score": 0.8873873873873874,
+      "observed": {
+        "ticks": 2868,
+        "bursts": 58,
+        "peakRollingKills": 6,
+        "relief": 4,
+        "dry": 0,
+        "emptyTicks": 28,
+        "nearBulletTicks": 39,
+        "warnings": 18,
+        "launches": 21,
+        "pressureTicks": 783,
+        "rangedShare": 0.12032710280373832,
+        "mixedFraction": 0.8770491803278688,
+        "coverMissing": 0,
+        "pressureRange": 10,
+        "flags": [],
+        "dominant": "large"
+      },
+      "fit": {
+        "boss": false,
+        "factors": {
+          "pressureRelief": 1,
+          "continuity": 0.9902370990237099,
+          "mixedCombat": 0.8770491803278688,
+          "cover": 1,
+          "variation": 1,
+          "pressureDuty": 1,
+          "horde": 1,
+          "balance": 0.5010903426791277
+        },
+        "score": 0.9210470777538382
+      },
+      "adjacentDiversity": {
+        "neighbors": 4,
+        "nearest": "3-2",
+        "distance": 0.03626577352125832,
+        "score": 0.15110738967190968
+      }
+    },
+    "rate": 0.5,
+    "similarity": 0.1821740757931933,
+    "margin": 75.43,
+    "score": 52.64234517364044,
+    "passed": true
+  },
+  "staticTrials": [
+    {
+      "variant": 0,
+      "scope": "single known static-clear witness, not strict proof",
+      "won": true,
+      "result": "won",
+      "hp": 39.46113279687504,
+      "kills": 112,
+      "ms": 3342
+    },
+    {
+      "variant": 1,
+      "scope": "single known static-clear witness, not strict proof",
+      "won": true,
+      "result": "won",
+      "hp": 69.065,
+      "kills": 112,
+      "ms": 3119
+    },
+    {
+      "variant": 2,
+      "scope": "single known static-clear witness, not strict proof",
+      "won": true,
+      "result": "won",
+      "hp": 70.23750000000004,
+      "kills": 112,
+      "ms": 3293
+    }
+  ]
+}

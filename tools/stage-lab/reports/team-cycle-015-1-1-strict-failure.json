@@ -1,0 +1,40 @@
+{
+  "scope": "independent strict diagnostic on current snapshot; not region certification",
+  "displayId": "1-1",
+  "cohort": 33,
+  "cohortDigest": "d5cdedfcfc6c455d3ac4d8f5274469e9edc65970188d28bcc491847a555d0e53",
+  "proofRevision": "3e986a7aee67cd3b9c709415e4244122effce642db7d9c293afb254da3ec2d8e",
+  "incomplete": false,
+  "qualityPassed": false,
+  "flags": [
+    "STATIC_POSITION_CLEAR"
+  ],
+  "status": "STATIC_POSITION_CLEAR",
+  "elapsedMs": 21643,
+  "details": {
+    "staticWitness": {
+      "x": 69,
+      "y": 30,
+      "won": true,
+      "result": "won",
+      "hp": 79.95500000000003,
+      "minHpPercent": 39.97750000000001,
+      "firstDamage": {
+        "tick": 756,
+        "x": 69,
+        "y": 198.80000000000067,
+        "damage": 2,
+        "source": "contact"
+      },
+      "escape": null,
+      "overlap": 0,
+      "kills": 112,
+      "ticks": 2006,
+      "zoneHits": 0,
+      "zoneAttacks": 0,
+      "projectileHits": 2,
+      "projectiles": 21,
+      "clearance": 0
+    }
+  }
+}

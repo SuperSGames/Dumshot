@@ -132,3 +132,18 @@ assert.equal(sb.phase,"COMPLETE");const oldLocal=structuredClone(sb.stages.map(s
 version="policy-b";assert(!scoped.certified(sb));assert(scoped.upgradeAudit(sb));assert.equal(sb.phase,"GROWTH");assert.deepEqual(sb.stages.map(s=>s.local),oldLocal);assert.equal(screens,oldScreens);assert(sb.stages.every(s=>!s.growth&&!s.strict));assert(!sb.curve);assert.equal(scoped.summary(sb).counts.local,2);
 localVersion="local-b";version="policy-c";assert(scoped.upgradeAudit(sb));assert.equal(sb.phase,"RECHECK");assert.equal(sb.recheckPending.length,2);assert.equal(scoped.summary(sb).counts.local,0);
 console.log("Scoped proof revision: policy-only changes skip all local screens, evaluator changes recheck every local proof");
+
+// A new locally valid stage fails a second acquired build during EARLY_GROWTH.
+// Preserve the replacement, its real acquired state and failed route for the
+// next automatic correction, not just a generic flag and build names.
+{
+ const scenario={reason:"ACTIVE_ANSWER_FAILED",flags:["ALL_KILLS_PLAYTEST_FAILED","PLAYTEST_HP_MARGIN"],state:{seed:42,hands:[{equipped:"rifle"}]},route:[[0,207,460],[60,100,300]],build:{left:"rifle",right:"rifle"},evidence:{sources:[],unattributed:{amount:200,count:80}}};
+ const F={...fake,candidateGrowth:()=>({audit:()=>({passed:false,flags:["GROWTH_ANSWER_FAIL"],errors:[],rows:[{policy:"rifle",build:scenario.build,failure:scenario}]})})};
+ const R=factory(F),q=R.init({attempts:5}),s=q.stages.find(s=>s.id===q.blueprint.entry),d={id:s.id,seed:123};
+ R.step(q,{targetId:s.id,candidateDraft:d});
+ assert.deepEqual(s.repairCandidate.draft,d);assert.deepEqual(s.repairCandidate.growthScenario,scenario);
+ assert(s.lastFlags.includes("GROWTH_PATH_REPLAY_FAILED"));assert(s.lastFlags.includes("PLAYTEST_HP_MARGIN"));
+ assert.equal(s.local,null);assert.equal(s.history.at(-1).phase,"EARLY_GROWTH");
+ const P=require("./candidate-policy.cjs");assert.deepEqual(P.plan(s).growthScenario,scenario);
+ console.log("Early-growth target regression preserves exact acquired failure and source candidate");
+}
