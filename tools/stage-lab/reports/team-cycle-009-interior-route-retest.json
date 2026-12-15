@@ -1,0 +1,235 @@
+{
+  "scope": "candidate only; no certification",
+  "proofRevision": "d2f246c2966896437d30c98cac2665f95da9e792fa37146136bdfe580a56ac13",
+  "displayId": "1-2",
+  "requiredBy": "1-4",
+  "reason": "bounded interior repair did not produce a stock-confirmed candidate",
+  "source": {
+    "col": 3,
+    "row": -22,
+    "kind": "sandbags",
+    "distance": 1.1448064072290123
+  },
+  "trials": [
+    {
+      "dx": -1,
+      "dy": 0,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 105,
+      "witness": null
+    },
+    {
+      "dx": -1,
+      "dy": 1,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 104,
+      "witness": null
+    },
+    {
+      "dx": 1,
+      "dy": -1,
+      "passed": false,
+      "flags": [
+        "MONSTER_STUCK",
+        "ALL_KILLS_PLAYTEST_FAILED"
+      ],
+      "hp": 146.28250000000003,
+      "kills": 65,
+      "witness": {
+        "tick": 1815,
+        "x": 420.61993131481836,
+        "y": 293.40891647353914,
+        "type": "walker",
+        "bornTick": 1514,
+        "nearby": [
+          {
+            "col": 4,
+            "row": -23,
+            "kind": "sandbags",
+            "distance": 6.619931314818373
+          }
+        ],
+        "player": {
+          "x": 309,
+          "y": 440
+        },
+        "entryComplete": false,
+        "navRoute": [],
+        "nearEnemies": [
+          {
+            "type": "walker",
+            "bornTick": 1589,
+            "x": 387.6231223247592,
+            "y": 316.3147692525737
+          },
+          {
+            "type": "walker",
+            "bornTick": 1666,
+            "x": 407.97200454637215,
+            "y": 304.7213257235538
+          }
+        ],
+        "reason": "OFFSCREEN_STUCK"
+      }
+    },
+    {
+      "dx": -1,
+      "dy": -2,
+      "passed": false,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 58.84000000000002,
+      "kills": 106,
+      "witness": null,
+      "stock": {
+        "passed": false,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "hp": 0,
+        "kills": 63
+      }
+    },
+    {
+      "dx": 1,
+      "dy": -2,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 87,
+      "witness": null
+    },
+    {
+      "dx": 1,
+      "dy": 2,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 105,
+      "witness": null
+    },
+    {
+      "dx": -1,
+      "dy": -3,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 64.84000000000002,
+      "kills": 105,
+      "witness": null
+    },
+    {
+      "dx": 1,
+      "dy": 3,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 96,
+      "witness": null
+    },
+    {
+      "dx": -2,
+      "dy": -2,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 89,
+      "witness": null
+    },
+    {
+      "dx": -1,
+      "dy": -4,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 94,
+      "witness": null
+    },
+    {
+      "dx": 1,
+      "dy": -4,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 94,
+      "witness": null
+    },
+    {
+      "dx": -2,
+      "dy": 3,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 105,
+      "witness": null
+    },
+    {
+      "dx": -2,
+      "dy": -4,
+      "passed": false,
+      "flags": [
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 0,
+      "kills": 94,
+      "witness": null
+    },
+    {
+      "dx": -3,
+      "dy": 3,
+      "passed": false,
+      "flags": [
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "hp": 22.29550000000002,
+      "kills": 106,
+      "witness": null,
+      "stock": {
+        "passed": false,
+        "flags": [
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "hp": 0,
+        "kills": 62
+      }
+    }
+  ],
+  "draft": false
+}
