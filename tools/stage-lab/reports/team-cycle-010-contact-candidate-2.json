@@ -1,0 +1,39 @@
+{
+  "scope": "candidate-only contact composition repair; preserves enemy count, timing and turrets",
+  "proofRevision": "01891f1727a2d3010c487a6b40eaba0487d9150877b0b1d2aa70e9b5c2521b4c",
+  "rows": [
+    {
+      "j": 2,
+      "indices": [
+        11
+      ],
+      "passed": false,
+      "hp": 0,
+      "kills": 73,
+      "flags": [
+        "CROWD_SINGLE_FILE",
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "source": "authored",
+      "witness": null
+    },
+    {
+      "j": 5,
+      "indices": [
+        7,
+        11
+      ],
+      "passed": false,
+      "hp": 0,
+      "kills": 71,
+      "flags": [
+        "CROWD_SINGLE_FILE",
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
+      "source": "authored",
+      "witness": null
+    }
+  ]
+}

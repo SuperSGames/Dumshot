@@ -1,0 +1,245 @@
+{
+  "scope": "actual acquired growth state, targeted repair candidates only",
+  "proofRevision": "01891f1727a2d3010c487a6b40eaba0487d9150877b0b1d2aa70e9b5c2521b4c",
+  "displayId": "1-4",
+  "original": {
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ],
+    "witness": null,
+    "evidence": {
+      "sources": [],
+      "unattributed": {
+        "amount": 199.99999999999994,
+        "count": 88
+      }
+    },
+    "route": [
+      [
+        0,
+        207,
+        460
+      ],
+      [
+        105,
+        249,
+        440
+      ],
+      [
+        210,
+        207,
+        440
+      ],
+      [
+        420,
+        165,
+        440
+      ],
+      [
+        630,
+        249,
+        440
+      ],
+      [
+        840,
+        207,
+        440
+      ],
+      [
+        945,
+        207,
+        355
+      ],
+      [
+        1050,
+        249,
+        355
+      ],
+      [
+        1470,
+        309,
+        440
+      ],
+      [
+        1575,
+        165,
+        440
+      ],
+      [
+        1680,
+        105,
+        355
+      ],
+      [
+        1785,
+        48,
+        440
+      ],
+      [
+        1890,
+        48,
+        610
+      ],
+      [
+        2310,
+        105,
+        610
+      ],
+      [
+        2625,
+        105,
+        270
+      ],
+      [
+        2730,
+        48,
+        270
+      ]
+    ],
+    "state": {
+      "pet": {
+        "equipped": "shepherd",
+        "owned": {
+          "shepherd": 1
+        },
+        "coat": {
+          "shepherd": 0
+        }
+      },
+      "cosmetics": {
+        "face": [
+          0
+        ],
+        "outfit": [
+          0
+        ]
+      },
+      "coins": 97,
+      "skills": {},
+      "hands": [
+        {
+          "owned": {
+            "pistol": 1,
+            "shotgun": 2
+          },
+          "equipped": "shotgun"
+        },
+        {
+          "owned": {
+            "pistol": 1,
+            "shotgun": 1
+          },
+          "equipped": "shotgun"
+        }
+      ],
+      "depth": 1,
+      "lane": 2,
+      "seed": 50,
+      "cleared": [
+        "1-1",
+        "1-2"
+      ],
+      "best": 0,
+      "endless": {
+        "bestTick": 0,
+        "checkpointTick": 0,
+        "carry": 0
+      },
+      "discount": null,
+      "shop": null,
+      "lastStage": "1-2",
+      "mapVersion": 3,
+      "labEconomy": {
+        "schema": 1,
+        "priceGrowth": 0.55,
+        "weaponLevelCap": 20,
+        "weaponStats": {
+          "pistol": {
+            "damage": 24,
+            "delay": 0.27,
+            "count": 1,
+            "spread": 0.12,
+            "damageGrowth": 0.28
+          },
+          "shotgun": {
+            "damage": 10,
+            "delay": 0.8,
+            "count": 4,
+            "spread": 0.22,
+            "damageGrowth": 0.28
+          },
+          "rifle": {
+            "damage": 9,
+            "delay": 0.19,
+            "count": 1,
+            "spread": 0.08,
+            "damageGrowth": 0.28
+          }
+        },
+        "skillStats": {
+          "power": 0.15,
+          "rapid": 0.17,
+          "speed": 0.08,
+          "health": 20,
+          "armor": 0.16,
+          "multi": 1,
+          "regen": 0.5,
+          "crit": 0.08
+        },
+        "weaponPrices": {
+          "pistol": 35,
+          "shotgun": 70,
+          "rifle": 80
+        },
+        "skillPrices": {
+          "power": 30,
+          "rapid": 35,
+          "speed": 25,
+          "health": 30,
+          "armor": 35,
+          "multi": 55,
+          "regen": 45,
+          "crit": 40
+        },
+        "stage": {
+          "base": 18,
+          "perDepth": 5,
+          "perTier": 25,
+          "bossMultiplier": 1.45,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          },
+          "failedKillPercent": 100
+        },
+        "endless": {
+          "checkpointMeters": 100,
+          "revisitPercent": 5,
+          "newPercent": 100,
+          "checkpointBonus": 100,
+          "killCoins": {
+            "walker": 1,
+            "runner": 1,
+            "tank": 3,
+            "clown": 1,
+            "animal": 1,
+            "boss": 20
+          }
+        }
+      }
+    },
+    "build": {
+      "left": "shotgun",
+      "right": "shotgun",
+      "leftLevel": 2,
+      "rightLevel": 1,
+      "skills": {}
+    }
+  },
+  "rows": []
+}
