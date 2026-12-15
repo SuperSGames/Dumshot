@@ -136,3 +136,23 @@ and candidate must use matching plan/settings and engine. See
 The experimental entry-relocation strategy remains disabled: do not mistake
 partial ingress correction for a successful whole-run repair. Proof revision
 includes the experience and variety-audit source; stale proof must be replayed.
+
+## Measured pin-safe fresh generation (cycle 4)
+
+The optional cover-selection prior is considered for exactly one fresh
+candidate only when an exact no-input geometry failure also has measured
+camera drift (>=24px). It preserves the seed/profile and existing stage
+settings, generates entrances only after cover, and keeps all placement,
+diversity, exact idle, route and full verification gates. A rejected
+alternative falls back to the original repair. It is not a universal rule
+or an existing-stage repair operator. A local proof is not a region proof.
+
+Reproduce the real local pass using
+`node tools/stage-lab/diagnostics/pin-safe-policy-proof.cjs`.
+For the exploratory boundary and layout diagnostics, run
+`node tools/stage-lab/diagnostics/chase-boundary-audit.cjs > /tmp/dumshot-chase-boundary.jsonl`,
+`node tools/stage-lab/diagnostics/pin-corridor-pilot.cjs`, and
+`node tools/stage-lab/diagnostics/pin-safe-generation-pilot.cjs`.
+The diagnostic scripts never modify checkpoints. See
+`reports/team-cycle-004-review.json` for the compared seeds, failures,
+scope and limits. Do not promote rejected engine experiments.

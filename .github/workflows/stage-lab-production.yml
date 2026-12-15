@@ -46,6 +46,7 @@ jobs:
           node tools/stage-lab/test-replay-journal.cjs
           node tools/stage-lab/combat-slice.test.cjs
           node tools/stage-lab/candidate-policy.test.cjs
+          node tools/stage-lab/test-pin-safe-cover.cjs
           node tools/stage-lab/test-region-batch.cjs
           node tools/stage-lab/diagnostics/proof-binding-regression.cjs
           node tools/stage-lab/diagnostics/proof-cache-regression.cjs

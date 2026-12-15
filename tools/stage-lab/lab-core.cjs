@@ -263,7 +263,7 @@ function draftCandidate(input={}){
  while(d.obstacles.length<Math.min(42,targetObjects+12)){
   const need=samples.some(s=>s.count<(s.large?Math.max(3,s.need):s.need));if(!need&&d.obstacles.length>=targetObjects)break;
   let best=null,bestScore=-Infinity;
-  for(const q of candidates){if(occupied.has(q.col+","+q.row)||rowFill(q.row)>=2||street&&q.col===2)continue;
+  for(const q of candidates){if(occupied.has(q.col+","+q.row)||rowFill(q.row)>=2||(street||input.pinSafeCover===true)&&q.col===2)continue;
    const benefit=q.seen.reduce((v,s)=>v+Math.max(0,s.need-s.count)*(s.large?2:1),0);
    const oversupply=q.seen.filter(s=>s.count>=s.need+2).length;
    const adjacent=d.obstacles.filter(o=>o.col===q.col&&Math.abs(o.row-q.row)<=1).length;

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "cycle": 3,
-  "baseline": "c1946c6f69078dccd4048e5cbbcfac0210694ad6",
+  "cycle": 4,
+  "baseline": "0cdcc560f62089453f33667430e53ce6715e11f9",
   "engine": "5.34",
   "items": [
     {
@@ -65,10 +65,34 @@
     {
       "id": "GEN-004",
       "priority": "P1",
-      "status": "planned",
+      "status": "accepted",
       "problem": "Camera-pinned player and post-entry chase stuck appear distinct. Some terminal nav routes point outside the valid screen-entry boundary.",
-      "acceptance": "Measure first sustained camera hold, player-mask contact, entryComplete toggles, route/velocity and actual obstacle mask in exact failures; establish causal mechanism before modifying engine or layout. Preserve actual game engine parity, require independent passing controls, exact local tests and full regional verification."
+      "acceptance": "Measure first sustained camera hold, player-mask contact, entryComplete toggles, route/velocity and actual obstacle mask in exact failures; establish causal mechanism before modifying engine or layout. Preserve actual game engine parity, require independent passing controls, exact local tests and full regional verification.",
+      "evidence": "reports/team-cycle-004-review.json",
+      "decision": "Measured sustained camera holds and actual blocking masks, observed chase re-entry cycles. Retain diagnostics; reject engine changes and global geometry restriction. No main or game-engine changes."
+    },
+    {
+      "id": "GEN-005",
+      "priority": "P1",
+      "status": "accepted",
+      "problem": "Fresh cover placement can cause actual long camera pin and incorrect ingress geometry. Moving existing cover often invalidates dispersed entries.",
+      "acceptance": "One bounded same-recipe nonstreet alternate in fresh variant0 only after exact failure and sustained camera drift; preserve gates, verify exact and all preview before route. Actual policy local pass 1-3 seed15888, other roles tested, unchanged street controls. Full region not certified.",
+      "evidence": "reports/team-cycle-004-review.json"
+    },
+    {
+      "id": "GEN-006",
+      "priority": "P1",
+      "status": "planned",
+      "problem": "Existing failed-stage portfolio still lacks a measured pin-safe redesign arm; accounting now records pin and route trial independently for selected choices.",
+      "acceptance": "Compare one targeted fresh redesign against existing repair slot on diverse measured pin failures. Use frozen actual recipe or explicitly reject changed plan, preserve other variants and all gates, measure full local yield at matched budget. Do not enable if no measured gain."
+    },
+    {
+      "id": "GEN-007",
+      "priority": "P1",
+      "status": "planned",
+      "problem": "Corrected geometry may expose idle clear/survival, sparse multi-kills or fragile authored route.",
+      "acceptance": "Use measured damage reach, group timing and route robustness feedback to select bounded next strategy; maintain all idle, composition, HP, growth, variety and strict gates. Measure true local and region success, not just faster rejection."
     }
   ],
-  "lastReview": "reports/team-cycle-003-profile-pilot.json"
+  "lastReview": "reports/team-cycle-004-review.json"
 }

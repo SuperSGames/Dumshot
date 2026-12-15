@@ -43,12 +43,18 @@ function experienceFit(m,boss){
 function trialOutcomes(stages){
  const results={};
  for(const stage of stages){
-  const trial=stage.lastChoice?.revisionTrial;
-  if(!trial||!stage.lastChoice.key?.startsWith(revision+"/"))continue;
-  const key=trialKey(stage,trial);
-  const stats=results[key]??={attempts:0,wins:0};
-  stats.attempts++;
-  if(trial.accepted&&stage.lastChoice.passed&&stage.local?.passed)stats.wins++;
+  if(!stage.lastChoice?.key?.startsWith(revision+"/"))continue;
+  // A rejected pin candidate can fall back to another repair; a successful
+  // pin trial can also receive an alternate tactical route. Preserve the
+  // selected portfolio row's distinct trial outcomes without double counting.
+  const trials=[stage.lastChoice.pinTrial,stage.lastChoice.revisionTrial].filter(Boolean),seen=new Set();
+  for(const trial of trials){
+   const key=trialKey(stage,trial);
+   if(seen.has(key))continue;seen.add(key);
+   const stats=results[key]??={attempts:0,wins:0};
+   stats.attempts++;
+   if(trial.accepted&&stage.lastChoice.passed&&stage.local?.passed)stats.wins++;
+  }
  }
  return results;
 }
@@ -96,6 +102,17 @@ function record(stage,choice,passed){
  stage.triedCandidates=[...(stage.triedCandidates??[]),choice.hash].slice(-100);
  stage.lastChoice={...choice,passed};
 }
+// One alternative for an exact no-input geometry failure. Do not infer camera
+// pin from nominal obstacle positions or from a different stage/seed.
+function pinnedFreshScenario(L,d,proof){
+ if(!L.previewCameraTrace||!proof||proof.passed||!["MONSTER_STUCK","MONSTER_OVERLAP"].includes(proof.reason)||
+  ["asphalt","stone"].includes(d.terrain)||!d.obstacles?.some(o=>o.col===2)||
+  !Number.isInteger(proof.seed)||!["real-no-input","fixed-origin"].includes(proof.mode))return null;
+ const scenario={seed:proof.seed,mode:proof.mode,minimum:false};
+ const trace=L.previewCameraTrace(d,scenario);
+ if(trace.passed||trace.reason!==proof.reason||!Number.isFinite(trace.camera?.maxDrift)||trace.camera.maxDrift<24)return null;
+ return {scenario,maxDrift:trace.camera.maxDrift};
+}
 function propose(L,stage,variant,others,preflight,rates={}){
  const {flags,cause,context,witness,evidence,idleFailure,idleScenario,base}=plan(stage);
  const tutorial=L.allowsRepeatedMovement?.({
@@ -118,7 +135,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
   try{
-   let draft,probe,earlyTrial,earlyFailure,verifiedEarly=false;
+   let draft,probe,earlyTrial,earlyFailure,pinTrial,verifiedEarly=false;
    if(measuredTrial){
     const failed=L.previewIdle(base,idleScenario);
     if(failed.passed)continue;
@@ -133,17 +150,45 @@ function propose(L,stage,variant,others,preflight,rates={}){
    }else if(fresh){
     const priors=require("./design-priors.cjs"),profile=priors.select(stage,variant,rates.profiles);
     const {tuning,cadence,damageFactor,probe:preferred}=tutorial&&variant===0?{tuning:stage.settings.tuning}:profile;
-    const raw=L.draftCandidate({...stage.settings,tuning,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
-    const large=raw.waves?.find(w=>w.screenPattern);
-    if(large&&cadence&&damageFactor){large.cooldown=cadence;large.damageFactor=damageFactor;}
-    if(!tutorial||variant!==0)priors.transferTiming(raw,profile);
+    const seed=((stage.settings.seed??42)+104729*round+7919*turn)%2147483648;
+    const makeRaw=pinSafeCover=>{
+     const d=L.draftCandidate({...stage.settings,tuning,seed,...(pinSafeCover?{pinSafeCover:true}:{})});
+     const large=d.waves?.find(w=>w.screenPattern);
+     if(large&&cadence&&damageFactor){large.cooldown=cadence;large.damageFactor=damageFactor;}
+     if(!tutorial||variant!==0)priors.transferTiming(d,profile);
+     return d;
+    };
+    const raw=makeRaw(false);
     const placement=preflight(raw);
     if(!placement.passed){failures.push(...placement.flags);continue;}
     probe=preferred??[0,3,1][variant];
     draft=raw;
     // A route cannot repair a failed no-input battle. Test a measured remedy
     // before spending tactical-search time on an unusable layout.
-    const idleProof=L.previewIdle?.(draft);
+    let idleProof=L.previewIdle?.(draft);
+    // Preserve the seeded recipe; change cover selection before entrances
+    // are allocated. Only one alternate per fresh portfolio (variant 0).
+    if(!tutorial&&variant===0&&pass===0&&idleProof&&!idleProof.passed){
+     const trial={method:"pin-safe-redesign",flags:[idleProof.reason],before:-200,accepted:false};
+     const past=rates.outcomes?.[trialKey(stage,trial)];
+     if(!past||past.attempts<3||past.wins/past.attempts>=.25){
+      try{
+       const detected=pinnedFreshScenario(L,draft,idleProof);
+       if(detected){
+        const alternate=makeRaw(true),hash=fingerprint(alternate);
+        pinTrial={...trial,...detected};
+        const valid=hash!==fingerprint(raw)&&!tried.has(hash)&&preflight(alternate).passed&&
+         Math.max(0,...L.similarities(alternate,others).map(x=>x.score))<.85;
+        if(valid&&L.previewIdle(alternate,detected.scenario).passed){
+         const all=L.previewIdle(alternate);
+         if(all.passed){
+          draft=alternate;idleProof=all;pinTrial.accepted=true;earlyTrial=pinTrial;
+         }
+        }
+       }
+      }catch(error){if(error.message==="yield combat slice")throw error;}
+     }
+    }
     if(idleProof&&!idleProof.passed){
      const method=idleProof.stuck||idleProof.overlap?"relocate-blocker":"tracked-pressure";
      const flags=[idleProof.reason];
@@ -219,8 +264,11 @@ function propose(L,stage,variant,others,preflight,rates={}){
    if(fit)Object.assign(design,{observed,fit});
    // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
    const quality=!tutorial&&fit&&margin>=40?40+10*fit.score:margin;
-   return {draft,hash,key,strategy,variant,probe,revisionTrial,design,rate,similarity,
-    margin,lessons,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")+(verifiedEarly?1000:0)};
+   const selectedStrategy=pinTrial?.accepted?"pin-safe-redesign":strategy;
+   const selectedKey=pinTrial?.accepted?[revision,cause,context,selectedStrategy].join("/"):key;
+   const selectedShared=rates[selectedKey],selectedRate=selectedKey===key?rate:selectedShared?(selectedShared.wins+1)/(selectedShared.attempts+2):.5;
+   return {draft,hash,key:selectedKey,strategy:selectedStrategy,variant,probe,revisionTrial,...(pinTrial?{pinTrial}:{}),design,rate:selectedRate,similarity,
+    margin,lessons,score:quality+selectedRate+design.score+1-similarity+Number(!!targeted||strategy==="seed")+(verifiedEarly?1000:0)};
   }catch(error){
    if(error.message==="yield combat slice")throw error;
    failures.push("INVALID_LAYOUT");
