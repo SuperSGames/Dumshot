@@ -9,11 +9,14 @@ const root=path.resolve(__dirname,"../..");
 // settlement. Keep these policy revisions separate; a changed evaluator,
 // engine, local acceptance rule or draft still invalidates local proof.
 const growthOnly=new Set(["regional-growth","route-recovery-pilot","growth-interior-corridor-pilot","growth-contact-repair","weapon-route-probe","candidate-policy","adaptive-review"]);
+// These modules only choose inputs; no durable replay generator closes over
+// their state. Exact draft/route/build/seed inputs and evaluator code stay bound.
+const proposalOnly=new Set(["candidate-policy","adaptive-review","growth-contact-repair","growth-interior-corridor-pilot"]);
 function dependencies(scope="full"){
- if(!["full","local"].includes(scope))throw Error("unknown replay revision scope");
- return ["tools/combat-slice.cjs","tools/stage-lab/replay-journal.cjs","tools/stage-lab/proof-key.cjs",...[ 
+ if(!["full","local","raw"].includes(scope))throw Error("unknown replay revision scope");
+ return ["tools/combat-slice.cjs","tools/stage-lab/replay-journal.cjs","tools/stage-lab/proof-key.cjs",...[
   "precision","experience","design-audit","crowd-policy","region-curve","regional-growth","route-recovery-pilot","growth-interior-corridor-pilot","growth-contact-repair","route-probability","weapon-route-probe","economy","pressure-reach","region-batch","region-certification","candidate-policy","adaptive-review","causal-learning","design-priors"
- ].filter(n=>scope==="full"||!growthOnly.has(n)).map(n=>"tools/stage-lab/"+n+".cjs")];
+ ].filter(n=>scope==="full"||(scope==="local"?!growthOnly.has(n):!proposalOnly.has(n))).map(n=>"tools/stage-lab/"+n+".cjs")];
 }
 function revision(scope="full",readFile=n=>fs.readFileSync(path.join(root,n))){
  const base=require("./measurement-revision.cjs");

@@ -11,7 +11,7 @@ function probe({checkpoint,displayId,output,maxSlices=12,shortestOnly=false}){
  assert.notEqual(path.resolve(checkpoint),path.resolve(output),"diagnostic cannot overwrite checkpoint");
  const candidates=[...(b.older??[]),...(b.previous??[]),...b.stages.map(s=>s.draft)].filter(Boolean),session=L.candidateGrowth(candidates),def=L.compile(s.draft).definition;
  const options={fast:true,shortestOnly};
- const journal=J.open({directory:T.directory(checkpoint),revision:L.proofRevision()}),rows={},progress={},started=performance.now();
+ const journal=J.open({directory:T.directory(checkpoint),revision:J.revision("raw")}),rows={},progress={},started=performance.now();
  let evidence;
  for(let i=0;i<maxSlices;i++){
   S.begin(rows,12000,progress,journal);

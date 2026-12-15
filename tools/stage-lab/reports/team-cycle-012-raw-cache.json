@@ -1,0 +1,24 @@
+{
+  "scope": "real exact route replays, virtual proposal-only source revision; not new generation or certification",
+  "raw": "9656c4ccae0c9f869da05d9a2d70c60521bc15fa76def4323ef1611cd9c0ed52",
+  "fullChanged": true,
+  "localUnchanged": true,
+  "rows": [
+    {
+      "stage": "1-2",
+      "coldMs": 768,
+      "warmMs": 2,
+      "won": true,
+      "kills": 106,
+      "diskHits": 1
+    },
+    {
+      "stage": "1-4",
+      "coldMs": 911,
+      "warmMs": 1,
+      "won": true,
+      "kills": 136,
+      "diskHits": 1
+    }
+  ]
+}

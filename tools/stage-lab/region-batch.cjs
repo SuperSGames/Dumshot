@@ -100,7 +100,7 @@ function factory(L){
   }else if(base)s.seedCandidate=copy(base);
   failStage(b,s,flags,{requiredBy,error,witness:failure?.witness??null,evidence:failure?.evidence??null,growthScenario:failure??null},phase,base);
  }
- function adoptCandidate(b,d){const s=b.stages.find(q=>q.id===d.id);if(!s||gate.blocked(s)||s.local?.passed||Boolean(s.boss)!==(d.tier===3)||(d.progression?.mapSeed??42)!==b.mapSeed)return false;if(JSON.stringify(d.progression?.policy)!==JSON.stringify(b.policy))return false;const planned=b.blueprint?.entries.find(e=>e.id===d.id)?.settings;if(planned&&(d.pattern!==planned.pattern||d.terrain!==planned.terrain||d.duration!==planned.duration))return false;const r=L.screenCandidate(d,b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft));if(!r.passed)return false;s.draft=copy(d);s.local=localProof(b,s.draft,{passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic});s.phase="LOCAL_ONLY";s.lastFlags=[];s.history.push({phase:"IMPORT",action:"REVALIDATED_SAVED_CANDIDATE",attempt:s.attempts});invalidate(b);b.phase="BUILD";return true;}
+ function adoptCandidate(b,d){const s=b.stages.find(q=>q.id===d.id);if(!s||gate.blocked(s)||s.local?.passed||Boolean(s.boss)!==(d.tier===3)||(d.progression?.mapSeed??42)!==b.mapSeed)return false;if(JSON.stringify(d.progression?.policy)!==JSON.stringify(b.policy))return false;const planned=b.blueprint?.entries.find(e=>e.id===d.id)?.settings;if(planned&&(d.pattern!==planned.pattern||d.terrain!==planned.terrain||d.duration!==planned.duration))return false;const r=L.screenCandidate(d,b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft));if(!r.passed)return false;s.draft=copy(d);s.local=localProof(b,s.draft,{passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,portfolioDeferred:!!r.portfolioDeferred,basic:r.basic});s.phase="LOCAL_ONLY";s.lastFlags=[];s.history.push({phase:"IMPORT",action:"REVALIDATED_SAVED_CANDIDATE",attempt:s.attempts});invalidate(b);b.phase="BUILD";return true;}
  function certified(b){return certification.certified(L,b);}
  function summary(b){
   const pending=new Set(b.recheckPending??[]),qualified=certified(b),checkDigest=!qualified&&(proofPhase(b.phase)||b.blocker?.reason==="REGION_PROOF_MISMATCH");
@@ -138,13 +138,13 @@ function factory(L){
    if(s&&gate.blocked(s)){
     const r=adaptive.review(L,b,s,repairSettings);
     s.history.push({phase:"LAB_REVIEW",action:r.passed?"ADAPTIVE_POLICY_VERIFIED":"ADAPTIVE_POLICY_EXPERIMENT",detail:{kind:r.kind,revision:r.revision,flags:r.report?.flags,error:r.error}});if(s.history.length>30)s.history.shift();
-    if(r.passed){gate.acceptAdaptive(s,r);s.draft=copy(r.draft);s.local=localProof(b,s.draft,{passed:true,fingerprint:r.report.fingerprint,simpleWinRate:r.report.simpleWinRate,basic:r.basic});s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}
+    if(r.passed){gate.acceptAdaptive(s,r);s.draft=copy(r.draft);s.local=localProof(b,s.draft,{passed:true,fingerprint:r.report.fingerprint,simpleWinRate:r.report.simpleWinRate,portfolioDeferred:!!r.report.portfolioDeferred,basic:r.basic});s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}
     return summary(b);
    }
   }
   if(b.phase==="RECHECK"){
    const i=options.targetId?b.recheckPending.indexOf(options.targetId):0;if(i<0)throw Error("recheck target missing");const id=b.recheckPending.splice(i,1)[0];if(!id){delete b.recheckPending;b.phase="BUILD";return summary(b);}
-   const s=b.stages.find(x=>x.id===id);try{const r=L.screenCandidate(s.draft,b.stages.filter(x=>x!==s&&x.draft).map(x=>x.draft));if(r.passed){s.local=localProof(b,s.draft,{passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic});s.lastFlags=[];s.phase="LOCAL_ONLY";s.history.push({phase:"RECHECK",action:"CURRENT_ENGINE_REVALIDATED"});}
+   const s=b.stages.find(x=>x.id===id);try{const r=L.screenCandidate(s.draft,b.stages.filter(x=>x!==s&&x.draft).map(x=>x.draft));if(r.passed){s.local=localProof(b,s.draft,{passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,portfolioDeferred:!!r.portfolioDeferred,basic:r.basic});s.lastFlags=[];s.phase="LOCAL_ONLY";s.history.push({phase:"RECHECK",action:"CURRENT_ENGINE_REVALIDATED"});}
    else{const witness=r.basic?.primary?.witness??r.basic?.minimum?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null,evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;s.seedCandidate=copy(s.draft);failStage(b,s,r.flags,{witness,evidence},"RECHECK");b.phase="RECHECK";}}
    catch(e){if(e.message==="yield combat slice")throw e;s.seedCandidate=copy(s.draft);failStage(b,s,["INVALID_LAYOUT"],{error:e.message},"RECHECK");b.phase="RECHECK";}
    return summary(b);
@@ -153,7 +153,7 @@ function factory(L){
    const pending=b.stages.filter(q=>!q.local?.passed);
    if(!pending.length){b.phase="GROWTH";return summary(b);}
    const eligible=pending.filter(q=>!gate.blocked(q)&&q.attempts<b.budget&&(!options.targetId||q.id===options.targetId)),known=new Set(b.stages.filter(q=>q.local?.passed).map(q=>q.id)),reachable=new Set(),queue=[];const entry=b.blueprint?.entry;if(known.has(entry)){reachable.add(entry);queue.push(entry);}const links=new Map(b.stages.map(q=>[q.id,q.links??[]]));for(let i=0;i<queue.length;i++)for(const id of links.get(queue[i])??[])if(known.has(id)&&!reachable.has(id)){reachable.add(id);queue.push(id);}const connected=q=>q.id===entry||q.links?.some(id=>reachable.has(id));const prototype=q=>q.prototype&&q.prototype.next<q.prototype.limit,prioritize=b.steps%4===0;const bossTurn=b.steps%10===0;const s=eligible.sort((a,z)=>a.attempts-z.attempts||Number(!!z.seedCandidate)-Number(!!a.seedCandidate)||(bossTurn?Number(z.boss)-Number(a.boss):0)||(prioritize?Number(!!prototype(z))-Number(!!prototype(a))||Number(connected(z))-Number(connected(a)):0)||Number(a.boss)-Number(z.boss))[0];
-   if(!s){const held=pending.filter(gate.blocked),other=pending.filter(q=>!gate.blocked(q));if(!other.length&&adaptive.targets(b).length){const s=held.find(q=>q.id===adaptive.targets(b)[0]);const r=adaptive.review(L,b,s,repairSettings);if(r.passed){gate.acceptAdaptive(s,r);s.draft=copy(r.draft);s.local=localProof(b,s.draft,{passed:true,fingerprint:r.report.fingerprint,simpleWinRate:r.report.simpleWinRate,basic:r.basic});s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}return summary(b);}b.phase="BLOCKED";b.blocker={displayId:pending[0].displayId,reason:other.length?"CANDIDATE_BUDGET_EXHAUSTED":"LAB_REPAIR_REQUIRED",remaining:pending.map(q=>({displayId:q.displayId,flags:q.lastFlags,labRepairGate:gate.summary(q)})),held:held.map(q=>q.displayId)};return summary(b);}
+   if(!s){const held=pending.filter(gate.blocked),other=pending.filter(q=>!gate.blocked(q));if(!other.length&&adaptive.targets(b).length){const s=held.find(q=>q.id===adaptive.targets(b)[0]);const r=adaptive.review(L,b,s,repairSettings);if(r.passed){gate.acceptAdaptive(s,r);s.draft=copy(r.draft);s.local=localProof(b,s.draft,{passed:true,fingerprint:r.report.fingerprint,simpleWinRate:r.report.simpleWinRate,portfolioDeferred:!!r.report.portfolioDeferred,basic:r.basic});s.lastFlags=[];s.phase="LOCAL_ONLY";invalidate(b);}return summary(b);}b.phase="BLOCKED";b.blocker={displayId:pending[0].displayId,reason:other.length?"CANDIDATE_BUDGET_EXHAUSTED":"LAB_REPAIR_REQUIRED",remaining:pending.map(q=>({displayId:q.displayId,flags:q.lastFlags,labRepairGate:gate.summary(q)})),held:held.map(q=>q.displayId)};return summary(b);}
    const others=b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft);
    const rates=policy.sharedRates(b.stages);
    if(b.trialOutcomes)rates.outcomes=b.trialOutcomes;
@@ -223,7 +223,7 @@ function factory(L){
       }
      }
      s.draft=d;
-     s.local=localProof(b,s.draft,{passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic,
+     s.local=localProof(b,s.draft,{passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,portfolioDeferred:!!r.portfolioDeferred,basic:r.basic,
       earlyGrowth:early?{passed:early.passed,flags:early.flags,uniqueBuilds:early.uniqueBuilds,
        missing:early.paths?.missing??[],errors:early.errors??[],
        rows:(early.rows??[]).map(x=>({policy:x.policy,shopSeed:x.shopSeed,build:x.build,coins:x.coins}))}:null});

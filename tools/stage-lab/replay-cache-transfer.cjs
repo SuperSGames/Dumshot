@@ -2,7 +2,7 @@
 // Reuse only complete, checksum-checked exact replay rows for the current
 // deterministic revision. Never transfer local passes or partial battle state.
 const fs=require("node:fs"),path=require("node:path"),J=require("./replay-journal.cjs");
-function transfer(source,destination,revision=J.revision()){
+function transfer(source,destination,revision=J.revision("raw")){
  const src=path.resolve(source),dst=path.resolve(destination);
  const result={revision,copied:0,reused:0,invalid:0,conflicts:0};
  if(src===dst||!fs.existsSync(path.join(src,revision)))return result;

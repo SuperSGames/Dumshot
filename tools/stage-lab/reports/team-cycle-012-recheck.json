@@ -1,0 +1,185 @@
+{
+  "scope": "actual current cohort authored-local screens, exploratory portfolio deferred to strict; not full certification",
+  "proofRevision": "49edf864806a665d300030e0e0875c0106d14bf0f1a79d9e92df40811af28bda",
+  "localRevision": "af7f12bd82ddc48490e60b51d84ec163eb1dc73c07364481fce614db288a3124",
+  "workers": 7,
+  "elapsedMs": 63474,
+  "counts": {
+    "certified": 0,
+    "total": 24,
+    "local": 24,
+    "legacyLocal": 0,
+    "growth": 1,
+    "strict": 0
+  },
+  "stages": [
+    {
+      "displayId": "1-1",
+      "portfolioDeferred": true,
+      "fingerprint": "f367c787",
+      "local": true,
+      "growth": true
+    },
+    {
+      "displayId": "1-2",
+      "portfolioDeferred": true,
+      "fingerprint": "70e98867",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-3",
+      "portfolioDeferred": true,
+      "fingerprint": "cec1da8f",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-5",
+      "portfolioDeferred": true,
+      "fingerprint": "43539ea7",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-8",
+      "portfolioDeferred": true,
+      "fingerprint": "79b15682",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-7",
+      "portfolioDeferred": true,
+      "fingerprint": "53d8ed38",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-4",
+      "portfolioDeferred": true,
+      "fingerprint": "41fc09b8",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-22",
+      "portfolioDeferred": true,
+      "fingerprint": "88e3cdbe",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-16",
+      "portfolioDeferred": true,
+      "fingerprint": "ac2882fb",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-11",
+      "portfolioDeferred": true,
+      "fingerprint": "be454b15",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-10",
+      "portfolioDeferred": true,
+      "fingerprint": "485e9453",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-6",
+      "portfolioDeferred": true,
+      "fingerprint": "24d7b6e1",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-14",
+      "portfolioDeferred": true,
+      "fingerprint": "958c8d57",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-23",
+      "portfolioDeferred": true,
+      "fingerprint": "401b2748",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-15",
+      "portfolioDeferred": true,
+      "fingerprint": "d3233716",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-21",
+      "portfolioDeferred": true,
+      "fingerprint": "5cc17cdc",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-19",
+      "portfolioDeferred": true,
+      "fingerprint": "a6c76a77",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-17",
+      "portfolioDeferred": true,
+      "fingerprint": "d46aede3",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-20",
+      "portfolioDeferred": true,
+      "fingerprint": "e200cb86",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-9",
+      "portfolioDeferred": true,
+      "fingerprint": "f2037c66",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-12",
+      "portfolioDeferred": true,
+      "fingerprint": "e5b1e0e4",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-13",
+      "portfolioDeferred": true,
+      "fingerprint": "73692c5c",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-18",
+      "portfolioDeferred": true,
+      "fingerprint": "0c776e48",
+      "local": true,
+      "growth": false
+    },
+    {
+      "displayId": "1-24",
+      "portfolioDeferred": true,
+      "fingerprint": "23177ae0",
+      "local": true,
+      "growth": false
+    }
+  ]
+}

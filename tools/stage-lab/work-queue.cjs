@@ -17,14 +17,19 @@ function create(){
    queue.push({...job,key});
    return true;
   },
-  take(limit=1){
+  take(limit=1,prefer=null){
    const jobs=[];
    while(jobs.length<limit&&(fresh.length||ready.length)){
-    if(ready.length&&(!fresh.length||consecutive<2)){
-     jobs.push(ready.shift());
+    // A preference changes dispatch order, never eligibility. If every
+    // queued unit is for an active stage, keep the worker busy as before.
+    let ri=prefer?ready.findIndex(prefer):ready.length?0:-1,
+      fi=prefer?fresh.findIndex(prefer):fresh.length?0:-1;
+    if(ri<0&&fi<0){ri=ready.length?0:-1;fi=fresh.length?0:-1;}
+    if(ri>=0&&(fi<0||consecutive<2)){
+     jobs.push(ready.splice(ri,1)[0]);
      consecutive++;
     }else{
-     jobs.push(fresh.shift());
+     jobs.push(fresh.splice(fi,1)[0]);
      consecutive=0;
     }
    }

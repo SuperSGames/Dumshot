@@ -8,7 +8,7 @@ const samples=[
  ...require("./reports/fresh-50-v7-drafts.json").filter(x=>["1-3","1-14"].includes(x.stage))
 ];
 function measure(directory,mode){
- const journal=J.open({directory,revision:J.revision()}),reports=[];
+ const journal=J.open({directory,revision:J.revision("raw")}),reports=[];
  for(const {stage,draft}of samples){
   const start=performance.now();slice.begin({},600000,{},journal);
   let proof,telemetry;try{proof=L.screenCandidate(draft);telemetry=slice.status();}finally{assert(!slice.end(),"benchmark unexpectedly yielded");}
@@ -25,7 +25,7 @@ else{
   const a=v8.deserialize(fs.readFileSync(path.join(directory,"cold.bin"))),b=v8.deserialize(fs.readFileSync(path.join(directory,"warm.bin")));
   for(let i=0;i<a.length;i++)assert.deepEqual(a[i].proof,b[i].proof);
   const coldMs=a.reduce((n,r)=>n+r.row.ms,0),warmMs=b.reduce((n,r)=>n+r.row.ms,0);
-  const result={scope:"Actual v5.34 engine local screens, fresh process vs restarted process with exact replay evidence. Not fresh stage generation or final certification.",engine:require("../stage-core.cjs").loadCore().version,revision:J.revision(),coldMs,warmMs,speedup:coldMs/Math.max(1,warmMs),equalReports:a.length,rows:a.map((x,i)=>({stage:x.row.stage,cold:x.row,warm:b[i].row}))};
+  const result={scope:"Actual v5.34 engine local screens, fresh process vs restarted process with exact replay evidence. Not fresh stage generation or final certification.",engine:require("../stage-core.cjs").loadCore().version,revision:J.revision("raw"),coldMs,warmMs,speedup:coldMs/Math.max(1,warmMs),equalReports:a.length,rows:a.map((x,i)=>({stage:x.row.stage,cold:x.row,warm:b[i].row}))};
   if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
  }finally{fs.rmSync(directory,{recursive:true,force:true});}
 }

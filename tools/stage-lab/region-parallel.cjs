@@ -18,7 +18,7 @@ function slot(journal){
  w.on("exit",code=>{failure=Error("regional worker exited "+code);if(pending){pending.reject(failure);pending=null;}});
  return {run(m){if(failure)return Promise.reject(failure);return new Promise((resolve,reject)=>{pending={resolve,reject};w.postMessage(m);});},close:()=>w.terminate(),terminate:()=>w.terminate()};
 }
-function create(workers=5,{directory=path.join(__dirname,"region-batches"),basicOnly=false,streamingEnabled=true,localStreaming=false,durableReplay=true,runner=defaultRunner,slotFactory=slot}={}){
+function create(workers=5,{directory=path.join(__dirname,"region-batches"),basicOnly=false,streamingEnabled=true,localStreaming=false,durableReplay=true,diversePreviewDispatch=true,runner=defaultRunner,slotFactory=slot}={}){
  const R=runner;
  if(!Number.isInteger(workers)||workers<1||workers>24)throw Error("workers 1..24");
 
@@ -27,7 +27,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
  const policy=[require("./candidate-policy.cjs").revision,require("./causal-learning.cjs").REVISION,require("./adaptive-review.cjs").POLICY].join(" / ");
  let finished=0,newLocalPasses=0;
  const journalModule=require("./replay-journal.cjs");
- const journal=durableReplay&&slotFactory===slot?{directory:path.resolve(directory,".cache","replay-proof"),revision:journalModule.revision()}:null;
+ const journal=durableReplay&&slotFactory===slot?{directory:path.resolve(directory,".cache","replay-proof"),revision:journalModule.revision("raw")}:null;
  if(journal)journalModule.prune(journal.directory);
  let pool=Array.from({length:workers},()=>slotFactory(journal));let stopping=false;const stop=()=>{stopping=true;};process.on("SIGTERM",stop);process.on("SIGINT",stop);
  async function step(region,mapSeed,remaining=workers,repairIds=null){
@@ -142,7 +142,12 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     // Idle workers stay available while another worker finishes a long replay.
     // Refill immediately on a completed stage instead of leaving all but the straggler idle.
     if(!resume&&!work.size){if(!jobs.size)break;await wait();continue;}
-    const unit=resume??work.take()[0];resume=null;
+    // Prefer a preview from a different stage when another variant is
+    // already running. This prevents two slow three-variant waves from
+    // monopolizing six workers. The queue falls back when no other stage
+    // is available, so small cohorts retain full worker utilization.
+    const activePreviewIds=diversePreviewDispatch&&phase==="BUILD"?new Set([...jobs.values()].filter(j=>j.task==="repair-candidate").map(j=>j.id)):null;
+    const unit=resume??work.take(1,activePreviewIds?job=>job.kind!=="repair-candidate"||!activePreviewIds.has(job.id):null)[0];resume=null;
     if(staleProofWork(unit)){discardStale(unit);continue;}
     const snapshot=snapshots.get(unit.id);
     const {id,kind,variant}=unit;
@@ -156,7 +161,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
     const input=unit.candidateOnly?{...snapshot,...lessons.get(id)}:snapshot;
     const stage=snapshot.stages.find(x=>x.id===id).displayId;
     const started=Date.now();
-    jobs.set(i,{worker:i,stage,task:kind,variant,started});
+    jobs.set(i,{worker:i,id,stage,task:kind,variant,started});
     let timer,result;
     try{
      result=await Promise.race([pool[i].run({...unit,batch:input,rows:unit.rows??{}}),

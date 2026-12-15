@@ -935,7 +935,13 @@ function screenCandidateUncached(d,others=[]){
  if(!terrain.passed||!density.passed)return {passed:false,flags:[...terrain.flags,...density.flags],terrain,density};
  const primary=proven(d),basic=basicGate(d,b,primary);if(!basic.passed)return {passed:false,flags:basic.flags,basic};
  const similar=similarities(d,others).filter(q=>q.score>=.85);if(similar.length)return {passed:false,flags:["DUPLICATE"],similar};
- const v=verifyStage(C,d.id,b.definition,primary.state,{fastReject:true,maxSimpleWinRate:simpleRouteLimit(d)});if(v.partial)return {passed:false,flags:v.warnings,basic,terrain,density,baseline:{passed:false,candidates:v.candidateCount,fingerprint:v.fingerprint,warnings:v.warnings,failedInput:v.failedInput,failedSimple:v.failedSimple,partial:true}};const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-")),rate=simple.filter(x=>x.won).length/simple.length;
+ const v=verifyStage(C,d.id,b.definition,primary.state,{fastReject:true,maxSimpleWinRate:simpleRouteLimit(d),deferExploratory:!d.criteria.requireAlternative,requireAlternative:!!d.criteria.requireAlternative});
+ if(v.partial)return {passed:false,flags:v.warnings,basic,terrain,density,baseline:{passed:false,candidates:v.candidateCount,fingerprint:v.fingerprint,warnings:v.warnings,failedInput:v.failedInput,failedSimple:v.failedSimple,partial:true}};
+ // The omitted portfolio is not a measured rate. Keep local pass and full
+ // certification distinct; the strict assessment still invokes full verifyStage.
+ if(v.portfolioDeferred===true&&v.localPassed===true)return {passed:true,flags:[],basic,terrain,density,simpleWinRate:null,easeAdvisory:null,portfolioDeferred:true,
+  baseline:{passed:true,scope:v.scope,portfolioDeferred:true,successful:null,candidates:v.candidateCount,fingerprint:v.fingerprint,seedAudit:v.seedAudit,robustness:v.robustness,warnings:v.warnings}};
+ const simple=v.candidateSummary.filter(x=>x.name==="idle"||x.name.startsWith("hold-")||x.name.startsWith("sweep-")),rate=simple.filter(x=>x.won).length/simple.length;
  const flags=[...(!v.passed?v.warnings.length?v.warnings:["PREAUTHORED_ANSWER_FAILED"]:[]),...(rate>simpleRouteLimit(d)?["SIMPLE_ROUTE_WIN_RATE"]:[])];
  const movementSweeps=allowsRepeatedMovement(d)?simple.filter(x=>x.name.startsWith("sweep-"))
   .map(({name,won,hp,minHpPercent,ticks})=>({name,won,hp,minHpPercent,ticks})):undefined;

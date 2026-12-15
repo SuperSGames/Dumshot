@@ -1,7 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
 const contactRepair=require("./growth-contact-repair.cjs");
-const revision="candidate-policy-11";
+const revision="candidate-policy-12";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -19,27 +19,64 @@ function designScore(stage,d){
  const variety=sides.size/4;
  return {bins,rhythm,coverage,variety,score:(rhythm+coverage+variety)/3};
 }
-// Ranking heuristics, never certification or a human enjoyment rating.
-function experienceFit(m,boss){
- if(!m.ticks)return null;
- const cap=x=>Math.max(0,Math.min(1,x));
+// Ranking heuristics only. These are starter bands, not measured human
+// preference rates. Keep the regional 70:30 inspiration while allowing a
+// crossfire encounter and a short horde detour to feel genuinely different.
+const cap=x=>Math.max(0,Math.min(1,x));
+const rangedBands={mixed:[.16,.44],crossfire:[.27,.55],gauntlet:[.08,.30],corridor:[.12,.40],pincer:[.10,.35],rear:[.10,.35],ambush:[.12,.40]};
+const pressureBands={intro:[.025,.18],detour:[.025,.20],branch:[.04,.30],learning:[.04,.30],development:[.06,.40],challenge:[.09,.48],elite:[.09,.48],checkpoint:[.06,.48]};
+function bandFit(value,[lo,hi],falloff,highFalloff=falloff){
+ return cap(1-Math.max(lo-value,0)/falloff-Math.max(value-hi,0)/highFalloff);
+}
+function experienceFit(m,boss,context={}){
+ if(!Number.isFinite(m.ticks)||m.ticks<=0)return null;
  const seconds=m.ticks/60;
  const factors={
   pressureRelief:cap(m.relief*12/seconds),
   continuity:cap(1-m.emptyTicks/m.ticks-m.dry*3/seconds),
-  mixedCombat:m.mixedFraction,
-  cover:1-m.coverMissing,
+  mixedCombat:cap(m.mixedFraction),
+  cover:cap(1-m.coverMissing),
   variation:cap(m.pressureRange/5)
  };
+ // Existing recorder measures actual nearby threats/pressure episodes.
+ // Prefer an arc with room to breathe over continuously stacking threats.
+ if(Number.isFinite(m.pressureTicks)&&m.pressureTicks>=0&&m.pressureTicks<=m.ticks&&Object.hasOwn(pressureBands,context.role))
+  factors.pressureDuty=bandFit(m.pressureTicks/m.ticks,pressureBands[context.role],.40);
  if(boss){
-  factors.barrage=cap(m.nearBulletTicks*10/m.ticks);
+  factors.barrage=bandFit(m.nearBulletTicks/m.ticks,[.10,.32],.10,.40);
   factors.telegraph=m.launches?cap(m.warnings/m.launches):0;
  }else{
   factors.horde=cap(m.bursts*3/seconds);
-  factors.balance=cap(1-Math.abs(m.rangedShare-.3)/.3);
+  factors.balance=bandFit(m.rangedShare,Object.hasOwn(rangedBands,context.pattern)?rangedBands[context.pattern]:[.15,.45],.30);
  }
  const values=Object.values(factors);
+ if(values.some(v=>!Number.isFinite(v)))return null;
  return {boss,factors,score:values.reduce((a,b)=>a+b,0)/values.length};
+}
+// Compare measured shape of direct map neighbors, not only spawn/layout
+// coordinates. Read the existing basic-gate replay; no preview or extra
+// combat is run, and unknown/legacy metrics give no diversity bonus.
+function experienceShape(m){
+ if(!m||!Number.isFinite(m.ticks)||m.ticks<=0)return null;
+ const values=[m.pressureTicks/m.ticks,m.rangedShare,m.bursts*60/m.ticks,m.relief*360/m.ticks,m.nearBulletTicks/m.ticks,m.pressureRange/10];
+ return values.every(v=>Number.isFinite(v)&&v>=0)?values.map(cap):null;
+}
+function peerExperiences(stages){
+ return stages.flatMap(s=>{
+  const r=s.local?.basic?.rhythm;
+  if(!s.local?.passed||!r?.passed)return [];
+  const shape=experienceShape({...r.experience,...r.composition});
+  return shape?[{id:s.id,boss:!!s.boss,shape}]:[];
+ });
+}
+function adjacentDiversity(stage,m,peers=[]){
+ const shape=experienceShape(m);if(!shape||!stage.links?.length)return null;
+ const links=new Set(stage.links),eligible=peers.filter(p=>p.id!==stage.id&&p.boss===!!stage.boss&&links.has(p.id));
+ if(!eligible.length)return null;
+ const distance=p=>p.shape.reduce((n,x,i)=>n+Math.abs(x-shape[i]),0)/shape.length;
+ const closest=eligible.map(p=>({id:p.id,distance:distance(p)})).sort((a,b)=>a.distance-b.distance||String(a.id).localeCompare(String(b.id)))[0];
+ // Bounded tie-break: never demand novelty for a sensible learning sequence.
+ return {neighbors:eligible.length,nearest:closest.id,distance:closest.distance,score:cap(closest.distance/.24)};
 }
 function trialOutcomes(stages){
  const results={};
@@ -63,7 +100,7 @@ function trialKey(stage,trial){
  return [stage.boss?"boss":"regular",trial.method,...trial.flags.slice().sort()].join("/");
 }
 function sharedRates(stages){
- const rates={outcomes:trialOutcomes(stages),profiles:require("./design-priors.cjs").learned(stages),causal:require("./causal-learning.cjs").collect(stages)};
+ const rates={outcomes:trialOutcomes(stages),experiencePeers:peerExperiences(stages),profiles:require("./design-priors.cjs").learned(stages),causal:require("./causal-learning.cjs").collect(stages)};
  for(const stage of stages)for(const [key,row] of Object.entries(stage.repairStats??{})){
   if(!key.startsWith(revision+"/"))continue;
   const total=rates[key]??={attempts:0,wins:0};
@@ -343,15 +380,18 @@ function propose(L,stage,variant,others,preflight,rates={}){
     }
    }
    const design=designScore(stage,draft);
-   const fit=experienceFit(observed,stage.boss===true||draft.tier===3);
-   if(fit)Object.assign(design,{observed,fit});
+   const fit=experienceFit(observed,stage.boss===true||draft.tier===3,{role:stage.concept?.role,pattern:draft.pattern??stage.settings?.pattern});
+   if(fit){
+    Object.assign(design,{observed,fit});
+    if(!tutorial&&margin>=40){const diversity=adjacentDiversity(stage,observed,rates.experiencePeers);if(diversity)design.adjacentDiversity=diversity;}
+   }
    // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
    const quality=!tutorial&&fit&&margin>=40?40+10*fit.score:margin;
    const selectedStrategy=pinTrial?.accepted?pinTrial.method:strategy;
    const selectedKey=pinTrial?.accepted?[revision,cause,context,selectedStrategy].join("/"):key;
    const selectedShared=rates[selectedKey],selectedRate=selectedKey===key?rate:selectedShared?(selectedShared.wins+1)/(selectedShared.attempts+2):.5;
    return {draft,hash,key:selectedKey,strategy:selectedStrategy,variant,probe,revisionTrial,...(pinTrial?{pinTrial}:{}),design,rate:selectedRate,similarity,
-    margin,lessons,score:quality+selectedRate+design.score+1-similarity+Number(!!targeted||strategy==="seed")+(verifiedEarly?1000:0)};
+    margin,lessons,score:quality+(design.adjacentDiversity?.score??0)*1.5+selectedRate+design.score+1-similarity+Number(!!targeted||strategy==="seed")+(verifiedEarly?1000:0)};
   }catch(error){
    if(error.message==="yield combat slice")throw error;
    failures.push("INVALID_LAYOUT");
@@ -362,4 +402,4 @@ function propose(L,stage,variant,others,preflight,rates={}){
 function choose(rows){
  return rows.filter(x=>x?.draft).sort((a,b)=>b.score-a.score||a.variant-b.variant)[0];
 }
-module.exports={learn,trialOutcomes,experienceFit,propose,choose,record,plan,revision,sharedRates,designScore};
+module.exports={learn,trialOutcomes,experienceFit,experienceShape,peerExperiences,adjacentDiversity,propose,choose,record,plan,revision,sharedRates,designScore};

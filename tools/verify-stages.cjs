@@ -8,9 +8,10 @@ const alternativeMemo=require("./combat-memo.cjs")(24);
 function verifyStage(C,id,d,state=null,options={}){
  let memo=verifyMemo.get(C);if(!memo){memo=new Map();verifyMemo.set(C,memo);}
  const key=JSON.stringify([id,d,state]),fast=!!options.fastReject;
- const rejectKey="reject:"+JSON.stringify(options.maxSimpleWinRate??null)+":"+key;
+ const defer=fast&&options.deferExploratory===true&&options.maxSimpleWinRate===1&&options.requireAlternative!==true;
+ const rejectKey="reject:"+JSON.stringify([options.maxSimpleWinRate??null,defer])+":"+key;
  // A successful loose screen is not evidence for a tighter simple-route cap.
- const screenKey="screen:"+JSON.stringify(options.maxSimpleWinRate??null)+":"+key;
+ const screenKey="screen:"+JSON.stringify([options.maxSimpleWinRate??null,defer])+":"+key;
  const hit=fast?(memo.get(screenKey)??memo.get(rejectKey)):memo.get(key);
  if(hit)return JSON.parse(JSON.stringify(hit));
  const result=verifyUncached(C,id,d,state,options);
@@ -92,6 +93,17 @@ function verifyUncached(C,id,d,state=null,options={}){
       if(!q.won||q.minHpPercent<25)return {...reject("INPUT_SENSITIVE"),failedInput:{seed,dir,minHpPercent:q.minHpPercent,result:q.result}};
     }
     preflight={replays:replays.map(({name,...q})=>q),variants,deterministic};
+  }
+  // Only the advisory alternative portfolio can move to strict. A local-only
+  // success carries a distinct result field and cannot satisfy a full proof.
+  if(fast&&options.deferExploratory===true&&options.maxSimpleWinRate===1&&options.requireAlternative!==true){
+    const {replays,variants}=preflight,seeds=[1,78,123456];
+    const seedAudit=replays.map((v,i)=>({seed:seeds[i],won:v.won,hp:v.minHpPercent,kills:v.kills,ticks:v.ticks,enemyOverlap:v.enemyOverlap,playerOverlap:v.playerOverlap}));
+    const solution={name:"authored",...replays.reduce((a,b)=>a.minHpPercent<=b.minHpPercent?a:b)};
+    return {id,fingerprint:C.fingerprint(d),scope:"LOCAL_AUTHORED",portfolioDeferred:true,localPassed:true,passed:null,qualityPassed:null,
+      candidateCount:candidates.length,successfulCandidates:null,idleClear:false,warnings:[],seedAudit,solution,
+      robustness:variants.map(({route,...v})=>v),alternatives:null,
+      candidateSummary:candidates.map(({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks})=>({name,won,result,kills,escaped,minHp,damage,movement,playerOverlap,enemyOverlap,peak,ticks}))};
   }
   const simpleRoutes=[];
   for(const x of [80,138,276,334])for(const y of [350,500,600])simpleRoutes.push(["hold-"+x+"-"+y,[[0,x,y]]]);
