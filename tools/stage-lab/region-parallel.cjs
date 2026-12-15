@@ -18,7 +18,7 @@ function slot(journal){
  w.on("exit",code=>{failure=Error("regional worker exited "+code);if(pending){pending.reject(failure);pending=null;}});
  return {run(m){if(failure)return Promise.reject(failure);return new Promise((resolve,reject)=>{pending={resolve,reject};w.postMessage(m);});},close:()=>w.terminate(),terminate:()=>w.terminate()};
 }
-function create(workers=5,{directory=path.join(__dirname,"region-batches"),basicOnly=false,streamingEnabled=true,durableReplay=true,runner=defaultRunner,slotFactory=slot}={}){
+function create(workers=5,{directory=path.join(__dirname,"region-batches"),basicOnly=false,streamingEnabled=true,localStreaming=false,durableReplay=true,runner=defaultRunner,slotFactory=slot}={}){
  const R=runner;
  if(!Number.isInteger(workers)||workers<1||workers>24)throw Error("workers 1..24");
 
@@ -46,7 +46,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
   }
   const phase=b.phase,reserved=new Set(),work=makeQueue();
   let completed=0,scheduled=0;
-  const streaming=streamingEnabled&&phase==="BUILD"&&!repairIds&&!basicOnly&&process.env.LAB_RECHECK_ONLY!=="1";
+  const streaming=streamingEnabled&&phase==="BUILD"&&!repairIds&&(!basicOnly||localStreaming)&&process.env.LAB_RECHECK_ONLY!=="1";
   const window=streaming?Math.min(remaining,workers*2):remaining;
   const snapshots=new Map(),waiters=new Set();
   const notify=()=>{for(const wake of waiters)wake();waiters.clear();};

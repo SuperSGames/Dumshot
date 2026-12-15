@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "cycle": 6,
-  "baseline": "5e97b8efccd546c6dc43be1c6d762cdd4be95810",
+  "cycle": 7,
+  "baseline": "8f1296cfc6b4b640416529c8506b93997e450012",
   "engine": "5.34",
   "items": [
     {
@@ -113,8 +113,8 @@
       "status": "planned",
       "problem": "Successful local proof still has expensive alternative-route replays; 1-11 full local took 82.656s.",
       "acceptance": "Profile bounded actual multi-stage cohort; cache or parallelize identical-input replay only with independent full evidence and no omitted required replays. Compare qualified local passes per wall time, no synthetic pass count, preserve growth and region certification.",
-      "evidence": "reports/team-cycle-006-review.json",
-      "notes": "Actual 13 rechecks in 197.717s with four workers; three additional in 58.904s (three workers). CPU sample identifies collision mask as bottleneck; exact shared no-collision route memo promising in synthetic regression, real strict replay gain not yet tested. Retain proof revision and do not promote unverified optimization. 1-4 long screen paused incomplete; completed journal rows copied safely to local current proof-revision cache (1377 new, 12 identical, zero invalid/conflicts). Next run resume exact inputs; optimize collision sweeps and straggler concurrency without weakening gates."
+      "evidence": "reports/team-cycle-007-review.json",
+      "notes": "1-4 exact warm recheck 1.012s, 60 disk hits; full cold straggler expensive. Same two real routes exact row-index A/B 821→612ms, 23075→18634ms, but no production engine edit. More differential tests before source-proof migration."
     },
     {
       "id": "INT-004",
@@ -131,7 +131,31 @@
       "status": "planned",
       "problem": "Proof revision hashes generation-only modules and forces expensive current-local recheck after every generation policy source change.",
       "acceptance": "Conservative dependency audit; separate local proof/replay/full growth revisions only with complete dependency binding, migration requiring real recheck, independent changed-gate regressions. Never retroactively rebind stale proofs. Until proven, use added generation-only lane and unchanged adopted proof pipeline."
+    },
+    {
+      "id": "INT-005",
+      "priority": "P1",
+      "status": "accepted",
+      "problem": "Unrelated local workers wait for slow proof; repeated exact replays across scratch pilots.",
+      "decision": "Opt-in local streaming + safe checked cache import/export. Synthetic scheduling regression only. Actual 1-4 warm resume and multi-stage rechecks passed unchanged proof revision.",
+      "evidence": "reports/team-cycle-007-review.json"
+    },
+    {
+      "id": "GEN-009",
+      "priority": "P1",
+      "status": "accepted",
+      "problem": "Measured input fragile stages and chained geometry/idle failures need cause-specific candidates.",
+      "decision": "Source-only projectile adjustment / coupled path shift reproduced qualified 1-19, 1-23, 1-9. Pin+fan+pack recovery reproduces actual qualified 1-8. Default portfolio unchanged, foreground candidate lane only.",
+      "evidence": "reports/team-cycle-007-review.json"
+    },
+    {
+      "id": "INT-006",
+      "priority": "P1",
+      "status": "accepted",
+      "problem": "Local pass must be bound to current production checkpoint, not diagnostic screen.",
+      "decision": "23/24 production-local proofs merged and independently checked. 1-21 still pending; no growth/strict certification.",
+      "evidence": "reports/team-cycle-007-review.json"
     }
   ],
-  "lastReview": "reports/team-cycle-006-review.json"
+  "lastReview": "reports/team-cycle-007-review.json"
 }

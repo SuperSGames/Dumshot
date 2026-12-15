@@ -41,11 +41,13 @@ async function run({checkpoint,directory,files,workers=3}){
  assert(!fs.existsSync(out),"scratch checkpoint already exists; resume normally instead of overwriting");
  fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(out,JSON.stringify(b,null,2)+"\n");
  console.log(JSON.stringify({start:true,counts:R.summary(b).counts,pending:b.recheckPending.map(id=>b.stages.find(s=>s.id===id).displayId)}));
+ const cache=require("./replay-cache-transfer.cjs"),src=cache.directory(checkpoint),dst=cache.directory(out);
+ console.log(JSON.stringify({cacheImport:cache.transfer(src,dst)}));
  const pool=require("./region-parallel.cjs").create(workers,{directory}),t=performance.now();
  try{const r=await pool.step(b.region,b.mapSeed,b.recheckPending.length);
   console.log(JSON.stringify({end:true,elapsedMs:Math.round(performance.now()-t),steps:r.steps,counts:r.summary.counts,stages:r.summary.stages.map(s=>[s.displayId,s.status,s.lastFlags]),output:out}));
   return r;
- }finally{await pool.close();}
+ }finally{await pool.close();console.log(JSON.stringify({cacheExport:cache.transfer(dst,src)}));}
 }
 module.exports={stagePilots,run};
 if(require.main===module){

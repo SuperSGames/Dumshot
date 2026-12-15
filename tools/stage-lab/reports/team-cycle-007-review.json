@@ -1,0 +1,207 @@
+{
+  "cycle": 7,
+  "baseline": "8f1296cfc6b4b640416529c8506b93997e450012",
+  "engine": "5.34",
+  "proofRevision": "436ea1c0414d3ca8d72a24f2225fbafa02bdf64a446e0752145e7396cc254b1d",
+  "boundCurrentLocal": 23,
+  "total": 24,
+  "legacyLocal": 0,
+  "growth": 0,
+  "strict": 0,
+  "certified": 0,
+  "phase": "BUILD",
+  "checkpointSHA256": "7d050c200066583f7495af7982c0c92d154656462845d91e3832e2290996c743",
+  "currentIds": [
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-5",
+    "1-8",
+    "1-7",
+    "1-4",
+    "1-22",
+    "1-16",
+    "1-11",
+    "1-10",
+    "1-6",
+    "1-14",
+    "1-23",
+    "1-15",
+    "1-19",
+    "1-17",
+    "1-20",
+    "1-9",
+    "1-12",
+    "1-13",
+    "1-18",
+    "1-24"
+  ],
+  "remainingIds": [
+    "1-21"
+  ],
+  "newPasses": [
+    [
+      "1-4",
+      "41fc09b8"
+    ],
+    [
+      "1-19",
+      "a6c76a77"
+    ],
+    [
+      "1-8",
+      "79b15682"
+    ],
+    [
+      "1-23",
+      "401b2748"
+    ],
+    [
+      "1-9",
+      "f2037c66"
+    ]
+  ],
+  "proofCheck": "All 23 current localMatches and compiled fingerprints checked; production RECHECK and coordinator diversity merge only. No gate relaxed.",
+  "productionRuns": [
+    {
+      "ids": [
+        "1-4"
+      ],
+      "elapsedMs": 1012,
+      "replaysDiskHits": 60,
+      "scope": "warm exact resume, not cold full proof"
+    },
+    {
+      "ids": [
+        "1-19",
+        "1-8",
+        "1-23"
+      ],
+      "elapsedMs": 129421,
+      "workers": 3
+    },
+    {
+      "ids": [
+        "1-9"
+      ],
+      "elapsedMs": 44894,
+      "workers": 1
+    }
+  ],
+  "stage14": {
+    "kills": 136,
+    "jitterWorstHP": 97.635,
+    "overlaps": 0,
+    "simpleSuccesses": 4,
+    "simpleTrials": 31,
+    "worstAlternative": {
+      "ticks": 4980,
+      "peakEnemies": 98,
+      "kills": 38,
+      "wallMsUnderLoad": 24733
+    },
+    "profileSelfCPUPercent": {
+      "maskSweep": 42.04,
+      "maskPoint": 10.01,
+      "segmentRect": 5.11,
+      "maskRowEnd": 2.86
+    },
+    "experimentalRowIndex": [
+      {
+        "route": "authored",
+        "oldMs": 821,
+        "newMs": 612,
+        "exactEqual": true
+      },
+      {
+        "route": "alternative",
+        "oldMs": 23075,
+        "newMs": 18634,
+        "exactEqual": true
+      }
+    ],
+    "productionOptimizationApplied": false
+  },
+  "inputRecovery": [
+    {
+      "id": "1-19",
+      "source": "large tank tick1272",
+      "bulletSpeed": [
+        96.6,
+        79.212
+      ],
+      "jitterHP": [
+        17.35,
+        34.165
+      ],
+      "previewMs": 4779,
+      "checks": 9
+    },
+    {
+      "id": "1-23",
+      "delta": [
+        -12,
+        -6,
+        6
+      ],
+      "jitterHP": [
+        15.565,
+        62.37625
+      ],
+      "previewMs": 10331,
+      "checks": 9
+    },
+    {
+      "id": "1-9",
+      "delta": [
+        -12,
+        -6,
+        6
+      ],
+      "jitterHP": 26.7025,
+      "previewMs": 18569,
+      "checks": 9
+    }
+  ],
+  "pinPressure": {
+    "id": "1-8",
+    "cameraDrift": 259.2,
+    "chain": [
+      "MONSTER_STUCK",
+      "MONSTER_OVERLAP",
+      "IDLE_CLEAR",
+      "fan-reach-and-cadence",
+      "pack-aware-path"
+    ],
+    "cooldown": [
+      3.2,
+      1.92
+    ],
+    "bulletCount": [
+      2,
+      3
+    ],
+    "bulletLife": [
+      3.5,
+      5
+    ],
+    "amplitude": [
+      55,
+      8
+    ],
+    "previewHP": 96.49375,
+    "groups": 8,
+    "exactCompiledCandidate": true
+  },
+  "labChanges": [
+    "Exact checked replay cache transfer, no imported proof bits",
+    "Opt-in foreground local streaming, no batch wait for unrelated retry",
+    "Bounded input recovery and chained measured pin-pressure candidate lanes, normal production gate required"
+  ],
+  "limits": [
+    "1-21 geometry fixed in pilot but full local not yet passed",
+    "Full region growth and strict not run",
+    "Row-index experiment not adopted; broader differential tests and proof migration required",
+    "Streaming regression synthetic, not actual cohort speed claim"
+  ]
+}

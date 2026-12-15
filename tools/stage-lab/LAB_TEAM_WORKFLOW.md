@@ -156,3 +156,23 @@ For the exploratory boundary and layout diagnostics, run
 The diagnostic scripts never modify checkpoints. See
 `reports/team-cycle-004-review.json` for the compared seeds, failures,
 scope and limits. Do not promote rejected engine experiments.
+
+## Foreground local repair and exact replay reuse (cycle 7)
+
+Use a new scratch directory for each bounded run. These commands produce
+candidates and normal local proofs, not a certified region. No scheduled
+execution is introduced.
+
+```sh
+node tools/stage-lab/local-stream-produce.cjs CHECKPOINT SCRATCH 4 12
+node tools/stage-lab/input-recovery-pilot.cjs CHECKPOINT SCRATCH 3
+node tools/stage-lab/pin-pressure-recovery-pilot.cjs CHECKPOINT SCRATCH 3
+```
+
+The first streams independent local jobs; the other two require measured
+input or camera/idle failures and submit passing previews to the unchanged
+production recheck. Cache transfer uses only exact complete checksummed
+replays with the current revision; never import pilot proof flags. Compare
+current draft fingerprints, independently verify cohort diversity and keep
+growth/strict gates separate. A cold run is not equivalent to warm replay
+reuse. See cycle 7 review for evidence and unresolved collision optimization.
