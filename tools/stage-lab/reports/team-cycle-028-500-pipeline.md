@@ -1,0 +1,7 @@
+# Cycle 028 — make the 500-stage target an actual certification pipeline
+
+The 500-stage request expands to 18 whole regions and 506 stage IDs. The mass archive contains 506 drafts and synthetic stress results; it does not contain 506 certified stages. The prior production workflow ran and checked only region 1, so it could stop after 24 stages. The workflow now derives its final region from the 500-stage plan, runs regional production in order, saves all region checkpoints, and continues until every region has both a current certificate and an exactly matching exported bundle. `regional-progress.cjs` reports the separate draft target, local, growth, strict, and certified counts. Its current result is **506 targeted, 23 local, 0 growth, 0 strict, 0 certified; next region 1**. Stage 1-11's acquired shotgun 2/2 failure still blocks that region.
+
+The mass camera-entry repair now also handles measured incomplete-entry `MONSTER_OVERLAP` failures. In a 36-case pilot from the cycle 027 checkpoint, 1 new synthetic pass (11-20, 129/129 kills) and 13 transitions beyond geometry were independently replayed and saved. The cycle 028 archive contains all 506 records: **83 synthetic passes**, 144 stuck, 22 overlap, 252 active, and 6 idle failures. Those categories describe the current first failing gate; they are not regional certificates.
+
+The workflow change is on the draft PR branch. Its 18-region automation will run on `main` after that change lands. The current technical blocker remains region 1 growth certification.

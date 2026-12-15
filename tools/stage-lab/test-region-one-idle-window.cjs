@@ -1,0 +1,12 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),zlib=require("node:zlib");
+const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore();
+const batch=JSON.parse(zlib.gunzipSync(fs.readFileSync(__dirname+"/reports/team-cycle-026-region-1-two-build-idle24.json.gz")));
+const stage=batch.stages.find(s=>s.displayId==="1-3"),d=stage.draft,def=L.compile(d).definition;
+const low=C.blank();low.seed=d.progression.mapSeed;low.labEconomy=C.validateEconomy(d.progression.policy);
+const high=structuredClone(low);high.hands[0].owned.pistol=3;high.hands[1].owned.pistol=2;
+assert(L.idleDeathTest(d,def,low).passed,"base pistol build must die when idle");
+assert(L.idleDeathTest(d,def,high).passed,"attainable upgraded pistol build must die when idle");
+const others=batch.stages.filter(s=>s.id!==stage.id&&s.draft).map(s=>s.draft);
+assert(L.screenCandidate(d,others).passed,"two-build idle repair must still pass independent local screens");
+console.log("region 1-3 local combat and two-build idle window passed");

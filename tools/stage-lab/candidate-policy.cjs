@@ -1,7 +1,25 @@
 "use strict";
 const {createHash}=require("node:crypto");
 const contactRepair=require("./growth-contact-repair.cjs");
-const revision="candidate-policy-18";
+const revision="candidate-policy-19";
+// First response to an acquired-build death: remove ordinary enemies down to
+// the explicitly allowed two-per-second floor. Keep special one-off actors.
+function reduceEnemies(base,variant=0){
+ if(!base||base.tier===3)return null;
+ const d=structuredClone(base),minimum=Math.ceil(d.duration*2),total=d.waves.reduce((n,w)=>n+w.count,0);
+ const target=Math.max(minimum,Math.ceil(total*[.77,.84,.9][variant]));
+ if(target>=total)return null;
+ const mutable=d.waves.filter(w=>w.count>1),fixed=total-mutable.reduce((n,w)=>n+w.count,0);
+ const fraction=(target-fixed)/mutable.reduce((n,w)=>n+w.count,0);
+ for(const w of mutable)w.count=Math.max(1,Math.min(w.count,Math.round(w.count*fraction)));
+ let count=d.waves.reduce((n,w)=>n+w.count,0);
+ for(const w of mutable){while(count<target&&w.count<(base.waves[d.waves.indexOf(w)]?.count??w.count)){w.count++;count++;}}
+ for(const w of mutable.slice().reverse()){while(count>target&&w.count>1){w.count--;count--;}}
+ if(count!==target)return null;
+ for(const w of mutable)if(Array.isArray(w.entries))w.entries=w.entries.slice(0,w.count);
+ d.criteria.minEnemyRate=2;
+ return d;
+}
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -207,7 +225,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
  // Near-miss clear: a route hint is a different correction even when the
  // geometry hash is unchanged. Keep ordinary stage content and baseline
  // route intact; candidate adoption still runs the full local screen.
- if(base&&growthScenario?.state&&!witness&&L.candidateGrowth&&L.basicGate){
+ if(base&&growthScenario?.state&&!witness&&!flags.includes("PLAYTEST_HP_MARGIN")&&L.candidateGrowth&&L.basicGate){
   const routeSession=L.candidateGrowth([]);
   const peerHints=(base.growthAnswerHints??[]).filter(h=>Array.isArray(h?.route)&&JSON.stringify(h.route)!==JSON.stringify(growthScenario.route));
   const routeTrials=[{id:"anticipate-"+variant,route:contactRepair.anticipateDodge(growthScenario,variant),method:"anticipate-dodge"},...(variant<2&&peerHints[variant]?[{id:"peer-"+variant,route:peerHints[variant].route,method:"acquired-peer-route"}]:[]),...[variant,variant+3].map(i=>({id:i,route:contactRepair.routeRepair(growthScenario,i),method:"acquired-route-window"}))];
@@ -348,6 +366,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
       }catch(error){if(error.message==="yield combat slice")throw error;}
      }
     }
+    if(!draft&&pass===0&&growthScenario?.state&&flags.includes("PLAYTEST_HP_MARGIN"))draft=reduceEnemies(base,variant);
     if(!draft&&growthScenario?.state&&witness?.nearby?.length){
      // Preserve layout and pressure, move only the observed blocker; every
      // candidate repeats the exact acquired build before normal local screen.
@@ -469,4 +488,4 @@ function propose(L,stage,variant,others,preflight,rates={}){
 function choose(rows){
  return rows.filter(x=>x?.draft).sort((a,b)=>b.score-a.score||a.variant-b.variant)[0];
 }
-module.exports={learn,trialOutcomes,experienceFit,experienceShape,peerExperiences,adjacentDiversity,propose,choose,record,plan,revision,sharedRates,designScore};
+module.exports={learn,trialOutcomes,experienceFit,experienceShape,peerExperiences,adjacentDiversity,propose,choose,record,plan,revision,sharedRates,designScore,reduceEnemies};

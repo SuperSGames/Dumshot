@@ -1,4 +1,4 @@
-name: Stage Lab regional production
+name: Stage Lab 500-stage regional production
 on:
   workflow_dispatch:
     inputs:
@@ -19,10 +19,10 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: dumshot-stage-lab-region-1
+  group: dumshot-stage-lab-500-stages
   cancel-in-progress: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-stop]') }}
 jobs:
-  region-1:
+  regional-production:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -46,6 +46,8 @@ jobs:
           node tools/stage-lab/test-replay-journal.cjs
           node tools/stage-lab/combat-slice.test.cjs
           node tools/stage-lab/candidate-policy.test.cjs
+          node tools/stage-lab/test-growth-mandatory-policy.cjs
+          node tools/stage-lab/test-region-one-static-advisory.cjs
           node tools/stage-lab/test-pin-safe-cover.cjs
           node tools/stage-lab/test-pilot-cohort-recheck.cjs
           node tools/stage-lab/test-replay-cache-transfer.cjs
@@ -58,6 +60,15 @@ jobs:
           node tools/stage-lab/test-growth-idle-recovery-pilot.cjs
           node tools/stage-lab/test-growth-dodge-recovery-pilot.cjs
           node tools/stage-lab/test-region-batch.cjs
+          node tools/stage-lab/test-mass-factory.cjs
+          node tools/stage-lab/test-mass-targeting.cjs
+          node tools/stage-lab/test-mass-camera-repair.cjs
+          node tools/stage-lab/test-mass-cycle-027.cjs
+          node tools/stage-lab/test-mass-build-sensitivity.cjs
+          node tools/stage-lab/test-mass-import-local.cjs
+          node tools/stage-lab/test-region-one-idle-window.cjs
+          node tools/stage-lab/test-region-one-easier-encounter.cjs
+          node tools/stage-lab/test-regional-progress.cjs
           node tools/stage-lab/diagnostics/proof-binding-regression.cjs
           node tools/stage-lab/diagnostics/proof-cache-regression.cjs
           node tools/stage-lab/diagnostics/proof-dependencies-regression.cjs
@@ -77,19 +88,17 @@ jobs:
         run: |
           set -o pipefail
           { node tools/stage-lab/crowd-navigation-regression.cjs && node -e "require('./tools/stage-lab/research-timeline.cjs').engine(); console.log('Integrated research engine ready')"; } 2>&1 | tee /tmp/stage-lab-preflight.log
-      - name: Check whether all 24 stages are certified
+      - name: Check whether the 500-stage target is certified
         id: completion
         shell: bash
         run: |
           node - <<'NODE'
           const fs=require('fs');
-          const b=JSON.parse(fs.readFileSync('tools/stage-lab/region-batches/region-1-seed-50.json','utf8'));
-          const R=require('./tools/stage-lab/region-batch.cjs').factory(require('./tools/stage-lab/lab-core.cjs'));
-          const qualified='tools/stage-lab/region-batches/region-1-seed-50-qualified.json';
-          const done=b.stages.length===24&&R.certified(b)&&fs.existsSync(qualified)&&JSON.stringify(R.exportBundle(b))===JSON.stringify(JSON.parse(fs.readFileSync(qualified,'utf8')));
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,'done='+Boolean(done)+'\n');
+          const progress=require('./tools/stage-lab/regional-progress.cjs').scan('tools/stage-lab/region-batches');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'done='+progress.done+'\n');
+          console.log(JSON.stringify({targetStages:progress.targetStages,certifiedStages:progress.certifiedStages,firstIncomplete:progress.firstIncomplete}));
           NODE
-      - name: Run latest causal regional production (all 24 stages)
+      - name: Run causal regional production across the 500-stage target
         if: steps.completion.outputs.done != 'true'
         id: produce
         env:
@@ -118,7 +127,8 @@ jobs:
           publisher=$!
           set +e
           case "$LAB_WORKERS" in 2|5) ;; *) LAB_WORKERS=5 ;; esac
-          timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --seed 50 --from 1 --to 1 --attempts 100 --maxSteps 2000 --maxBudget 1000 --workers "$LAB_WORKERS" 2>&1 | tee /tmp/stage-lab-production.log
+          target_region=$(node -p "require('./tools/stage-lab/regional-progress.cjs').plan().regions.at(-1).region")
+          timeout --signal=TERM --kill-after=10s 35m node tools/stage-lab/produce.cjs --seed 50 --from 1 --to "$target_region" --attempts 100 --maxSteps 2000 --maxBudget 1000 --workers "$LAB_WORKERS" 2>&1 | tee /tmp/stage-lab-production.log
           result=${PIPESTATUS[0]}
           kill "$publisher" 2>/dev/null || true
           wait "$publisher" 2>/dev/null || true
@@ -133,11 +143,9 @@ jobs:
         run: |
           node - <<'NODE'
           const fs=require('fs');
-          const p='tools/stage-lab/region-batches/region-1-seed-50.json';
-          const b=JSON.parse(fs.readFileSync(p,'utf8'));
-          const summary={region:b.region,phase:b.phase,steps:b.steps,total:b.stages.length,local:b.stages.filter(s=>s.local?.passed).length,growth:b.stages.filter(s=>s.growth?.passed).length,strict:b.stages.filter(s=>s.strict?.passed).length,blocker:b.blocker,stages:b.stages.map(s=>({id:s.displayId,attempts:s.attempts,flags:s.lastFlags,labRepairGate:s.labRepairGate?{failures:s.labRepairGate.failures,hold:s.labRepairGate.hold?.token}:null}))};
-          console.log(JSON.stringify(summary,null,2));
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Region 1 production checkpoint\n\n```json\n'+JSON.stringify(summary,null,2)+'\n```\n');
+          const progress=require('./tools/stage-lab/regional-progress.cjs').scan('tools/stage-lab/region-batches');
+          console.log(JSON.stringify(progress,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## 500-stage regional production\n\n```json\n'+JSON.stringify(progress,null,2)+'\n```\n');
           NODE
       - name: Preserve actual checkpoint
         id: checkpoint
@@ -146,12 +154,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/stage-lab/region-batches/region-1-seed-50.json
-          if test -f tools/stage-lab/region-batches/region-1-seed-50-qualified.json; then
-            git add tools/stage-lab/region-batches/region-1-seed-50-qualified.json
-          fi
+          find tools/stage-lab/region-batches -maxdepth 1 -type f \( -name 'region-*-seed-50.json' -o -name 'region-*-seed-50-qualified.json' \) -print0 | xargs -0 -r git add
           if ! git diff --cached --quiet; then
-            git commit -m "Checkpoint region 1 production run ${GITHUB_RUN_ID}"
+            git commit -m "Checkpoint regional production run ${GITHUB_RUN_ID}"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
@@ -167,13 +172,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.completion.outputs.done != 'true'
         with:
-          name: region-1-production-${{ github.run_id }}
+          name: regional-production-${{ github.run_id }}
           path: |
             /tmp/stage-lab-production.log
             /tmp/stage-lab-preflight.log
             /tmp/stage-lab-health.json
-            tools/stage-lab/region-batches/region-1-seed-50.json
-            tools/stage-lab/region-batches/region-1-seed-50-qualified.json
+            tools/stage-lab/region-batches/region-*-seed-50.json
+            tools/stage-lab/region-batches/region-*-seed-50-qualified.json
           retention-days: 7
       - uses: actions/cache/save@v4
         if: always() && steps.completion.outputs.done != 'true' && steps.replay-revision.outputs.revision != '' && steps.health.outputs.kind != 'REPLAY_INTEGRITY_FAILURE'
@@ -193,8 +198,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          phase=$(node -p "require('./tools/stage-lab/region-batches/region-1-seed-50.json').phase")
-          if test "$phase" != COMPLETE; then
+          done=$(node -p "require('./tools/stage-lab/regional-progress.cjs').scan('tools/stage-lab/region-batches').done")
+          if test "$done" != true; then
             gh workflow run stage-lab-production.yml --ref main
           else
             echo "Regional production reached COMPLETE."

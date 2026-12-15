@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),P=require("./candidate-policy.cjs");
+const batch=require("./region-batches/region-1-seed-50.json"),drafts=batch.stages.map(s=>s.draft).filter(Boolean);
+const session=L.candidateGrowth(drafts),entry=batch.stages.find(s=>s.displayId==="1-1").draft;
+const mandatory=session.buildStates(entry,{shortestOnly:true,mandatoryOnly:true});
+assert.deepEqual(mandatory.states.map(s=>s.policy),["save"]);
+assert.deepEqual(mandatory.errors,[]);
+const audit=session.audit(entry,L.compile(entry).definition,{fast:true});
+assert(audit.passed);
+assert.deepEqual(audit.rows.map(r=>r.policy),["save"]);
+assert.equal(audit.balance.mandatoryPolicy,"save");
+const later=batch.stages.find(s=>s.displayId==="1-23").draft,easier=P.reduceEnemies(later);
+assert(easier);
+assert(easier.waves.reduce((n,w)=>n+w.count,0)<later.waves.reduce((n,w)=>n+w.count,0));
+assert(L.densityQuality(easier,L.compile(easier).definition).passed);
+assert.equal(easier.criteria.minEnemyRate,2);
+console.log("growth requires reachable saving path and first reduces enemies after acquired-build death");
