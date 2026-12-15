@@ -394,7 +394,7 @@ function refineDraft(d,budget=36){
  // Never imply approval: this is a repair suggestion, full economy/quality verification remains required.
  return {before:before.row,best:{draft:x,change:best.candidate.row.change,screen:best.candidate.row,flags:best.flags,precision:best.audit,minimumPrecision:best.low},examined,history,routePreserved:JSON.stringify(x.route)===route&&JSON.stringify(x.answerPlan)===plan,status:"REPAIR_PREVIEW_ONLY"};
 }
-function growthPrecision(d,session=null){
+function growthPrecision(d,session=null,idleGrowth=null){
  const b=compile(d);fail(!b.unsupported.length,"unsupported combat");fail(d.route.length>=2&&d.route.length<=40,"precision route length");
  const growth=session??regionalGrowth(),pack=growth.buildStates(d),cache=new Map(),rows=pack.errors.map(e=>({...e,complete:false}));const incomplete=pack.paths.missing.length>0;
  for(const {state,...proof} of pack.states){try{
@@ -402,7 +402,12 @@ function growthPrecision(d,session=null){
   if(!cache.has(k)){const selected=growth.answerFor(d,b.definition,state);const route=selected.route;const q=precision.analyze(d.id,{...b.definition,route},state,{full:false});cache.set(k,{routeSource:selected.source,route,won:q.base.won,hp:q.base.minHpPercent,projectileHits:q.base.projectileHits,clearance:q.base.clearance,staticWins:q.staticTests.filter(x=>x.won).map(x=>[x.x,x.y]),essentialActions:q.essentialActions,combined:q.combined.map(x=>({trials:x.trials,wins:x.wins,minHpPercent:x.minHpPercent})),flags:precisionFlags(d,q.flags),replays:q.uniqueReplays});}
   rows.push({...proof,complete:!incomplete,missing:pack.paths.missing.length,...cache.get(k)});
  }catch(e){if(e.message==="yield combat slice")throw e;rows.push({mode:proof.mode,policy:proof.policy,error:e.message,complete:false});}}
- return {rows,uniqueBuilds:cache.size,replays:[...cache.values()].reduce((n,x)=>n+x.replays,0),flags:[...new Set([...(!rows.length||incomplete?["GROWTH_COVERAGE_INCOMPLETE"]:[]),...rows.flatMap(x=>x.error||!x.complete?["GROWTH_COVERAGE_INCOMPLETE",...(x.flags??[])]:x.flags??[])])],scope:"reachable regional candidates, real coin purchases, fixed-tick precision checks"};
+ const policy=require("./regional-growth.cjs"),movementFlags=new Set(["STATIC_POSITION_CLEAR","NO_ESSENTIAL_ACTION"]);
+ const idleExceptions=new Set((idleGrowth?.rows??[]).filter(x=>x.movementException).map(x=>economy.key(x.build)));
+ const panel=rows.filter(x=>x.complete&&!x.error).map(x=>({...x,...policy.growthTier(x),buildKey:economy.key(x.build),movementException:idleExceptions.has(economy.key(x.build))||x.flags.some(f=>movementFlags.has(f))}));
+ const balance=policy.movementBalance(panel);
+ const flags=[...new Set([...(!rows.length||incomplete||!balance.ordinaryBuilds?["GROWTH_COVERAGE_INCOMPLETE"]:[]),...rows.flatMap(x=>x.error||!x.complete?["GROWTH_COVERAGE_INCOMPLETE",...(x.flags??[])]:x.flags.filter(f=>!movementFlags.has(f))),...(!balance.passed&&balance.ordinaryBuilds?["UPGRADED_IDLE_CLEAR"]:[])])];
+ return {rows,balance,uniqueBuilds:cache.size,replays:[...cache.values()].reduce((n,x)=>n+x.replays,0),flags,scope:"reachable regional candidates, real coin purchases, fixed-tick precision checks; separate ordinary movement panel and high-growth exceptions"};
 }
 function spatialAudit(d,radius=48){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");const st=proven(d).state;return {atlas:spatial.atlas(d.id,b.definition,st),alternatives:spatial.audit(d.id,b.definition,st,{radius})};}
 function corridorAudit(d,budget=96){const proof=proven(d),min=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");return design.corridor(d,compile,proof.state,min.state,budget);}
@@ -651,10 +656,13 @@ function cameraEntryProposals(d,scenario,rounds=4){
  }
  return {before,conflicts,proposals};
 }
-function idleDeathTest(d,definition,state){
- const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];
- for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=idleEvidence(d,definition,state,seed,mode);rows.push(row);if(!row.passed)return {...row,rows};}
- return {...rows[0],passed:true,rows,reason:null};
+function idleDeathTest(d,definition,state,options={}){
+ const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];let clear=null;
+ for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=idleEvidence(d,definition,state,seed,mode);rows.push(row);if(!row.passed){
+  if(options.allowCleanClear&&row.reason==="IDLE_CLEAR"&&!row.stuck&&!row.overlap&&!row.escaped){clear??=row;continue;}
+  return {...row,rows};
+ }}
+ return clear?{...clear,rows}:{...rows[0],passed:true,rows,reason:null};
 }
 // Compare competing causal repairs against the exact failed scenario before
 // spending the full multi-seed, route and diversity verification budget.
@@ -878,7 +886,7 @@ function assess(d,session=null){
  const boss=economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save");const minimum=verifyStage(C,d.id,built.definition,boss.state);if(!minimum.passed)warnings.push("MINIMUM_BOSS_ROUTE_FAIL");
  const growth=required.growth;if(!growth.passed)warnings.push(...growth.flags);if(growth.paths.missing.length)warnings.push("GROWTH_COVERAGE_INCOMPLETE");
  let precise=null;if(v.passed){if(d.route.length>40)warnings.push("PRECISION_ROUTE_TOO_LONG");else{precise=precision.analyze(d.id,built.definition,proof.state,{full:false,staticTests:staticCheck?.rows});precise.flags=precisionFlags(d,precise.flags);warnings.push(...precise.flags);}}
- let growthDetail=null;if(v.passed&&d.route.length<=40){growthDetail=growthPrecision(d,session);if(growthDetail.flags.length)warnings.push("GROWTH_PRECISION_FAIL");}
+ let growthDetail=null;if(v.passed&&d.route.length<=40){growthDetail=growthPrecision(d,session,growth);if(growthDetail.flags.length)warnings.push("GROWTH_PRECISION_FAIL");}
  let experienceResult=null;if(v.passed&&d.route.length<=40){experienceResult=experience.audit(d.id,built.definition,proof.state,d.experience,boss.state);warnings.push(...experienceResult.blocking);if(experienceResult.blocking.length)warnings.push("EXPERIENCE_GATE_FAIL");}
  const qualityPassed=v.passed&&!warnings.some(x=>["LARGE_ZOMBIE_REQUIRED","FIXED_BOSS_REQUIRED","MIXED_PRESSURE_REQUIRED","EXPERIENCE_GATE_FAIL","ZONE_DAMAGE_ON_ANSWER","GROWTH_PRECISION_FAIL","PRECISION_ROUTE_TOO_LONG","PRECISION_ANSWER_FAILED","NO_ESSENTIAL_ACTION","STATIC_POSITION_CLEAR","LOCAL_INPUT_FRAGILE","COMBINED_INPUT_FRAGILE","MINIMUM_BOSS_ROUTE_FAIL","UPGRADED_IDLE_CLEAR","GROWTH_COVERAGE_INCOMPLETE","GROWTH_ANSWER_FAIL","PROJECTILE_CLEARANCE_FAIL","NO_PROJECTILE_CONTRAST","IDLE_CLEAR","SIMPLE_ROUTE_WIN_RATE","CUSTOM_HP_MARGIN","NO_ALTERNATIVE","MISSING_OR_CHANGED_PREAUTHORED_PLAN","PROBABILITY_TARGET_MISS"].includes(x));
  return {...v,qualityPassed,required,rhythm,terrain,density,probability,precision:precise,growthPrecision:growthDetail,experience:experienceResult,economy:{primary:{build:proof.build,coins:proof.coins,ledger:proof.ledger},minimum,growth},strictWarnings:[...new Set(warnings)],simpleWinRate:rate,status:qualityPassed?"CANDIDATE_QUALIFIED":v.passed?"CLEAR_ONLY":"FAILED"};

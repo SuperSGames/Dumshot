@@ -1,0 +1,31 @@
+"use strict";
+const assert=require("node:assert/strict"),{growthTier,movementBalance}=require("./regional-growth.cjs");
+const row=(id,exception=false,extra={})=>({mode:"shortest",policy:"weapon",build:{id},ledger:[],movementException:exception,...extra});
+const base=[row(0,false,{policy:"save"}),row(1,true),row(2),row(3),row(4)];
+const jackpot=row(5,true,{ledger:[{slot:{kind:"jackpot",before:0,after:3,match:3}}]});
+assert.equal(growthTier(jackpot).tier,"jackpot");
+assert.equal(growthTier(row(5,false,{ledger:[{slot:{kind:"pair",claimed:{after:1}}}]})).tier,"ordinary");
+assert.equal(growthTier(row(5,true,{mode:"extended"})).tier,"completionist");
+assert.equal(movementBalance([...base,jackpot,row(6,true,{mode:"extended"})]).passed,true);
+assert.equal(movementBalance([...base,row(1,true,{policy:"mixed"})]).ordinaryBuilds,5);
+assert.equal(movementBalance([...base,row(2,true)]).passed,false);
+assert.equal(movementBalance([...base,row(0,true)]).passed,false);
+assert.equal(movementBalance([jackpot]).passed,false);
+assert.equal(movementBalance(base.slice(0,4)).passed,false);
+assert.equal(movementBalance([...base,jackpot]).stressExceptions.length,1);
+console.log("growth balance: ordinary 80%, distinct builds, savings and jackpot/completionist exceptions verified");
+// Actual audit entry point: clean idle exception must still run active combat;
+// identical saving/build rows cannot inflate the normal sample denominator.
+const {factory}=require("./regional-growth.cjs");
+const C={node:()=>({chapter:1}),atlasGrow:()=>({regions:[{start:{n:{id:"1-1"}}}],byId:new Map()}),
+ blank:()=>({}),validateEconomy:()=>({}),pathOpen:()=>true,fingerprint:JSON.stringify};
+const economy={key:JSON.stringify,build:()=>({left:"pistol",right:"pistol",leftLevel:1,rightLevel:1,skills:{}})};
+let active=0,checked=[];
+const d={id:"1-1",progression:{mapSeed:50}},def={duration:30,route:[[0,207,460]]};
+const session=factory(C,economy,()=>{},(d,def,s,opt)=>{checked.push(opt);return {passed:false,reason:"IDLE_CLEAR",result:"won",escaped:0,overlap:false,stuck:null};},()=>{active++;return {passed:true,hp:100,kills:1};},()=>[]);
+const a=session.audit(d,def,{fast:true});
+assert.equal(active,1);assert.equal(a.balance.ordinaryBuilds,1);assert.equal(a.balance.minimumException,true);assert.equal(a.passed,false);assert.deepEqual(a.flags,["UPGRADED_IDLE_CLEAR"]);assert.equal(checked[0].allowCleanClear,true);
+const geometry=factory(C,economy,()=>{},()=>({passed:false,reason:"IDLE_CLEAR",result:"won",escaped:0,overlap:true}),()=>{throw Error("geometry must stop fast audit");},()=>[]);
+const g=geometry.audit({...d,extra:"geometry"},def,{fast:true});
+assert.equal(g.passed,false);assert.deepEqual(g.flags,["GROWTH_MONSTER_STUCK"]);
+console.log("actual audit entry point preserves active proof and rejects overlap");

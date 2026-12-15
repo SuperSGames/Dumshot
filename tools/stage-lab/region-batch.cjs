@@ -225,9 +225,9 @@ function factory(L){
     if(!q.passed){const dep=q.errors?.find(e=>e.predecessor),source=dep&&b.stages.find(x=>x.id===dep.predecessor);
      if(source){failStage(b,source,["GROWTH_PATH_REPLAY_FAILED"],{requiredBy:s.displayId,error:dep.error},"GROWTH");}
      else if(q.flags.includes("GROWTH_PATH_UNPROVEN")||q.errors?.length){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_DEPENDENCY_UNPROVEN",flags:q.flags,errors:q.errors};}
-     else failStage(b,s,q.flags,{failed:q.rows?.filter(x=>!x.passed).map(x=>({mode:x.mode,policy:x.policy,build:x.build,idle:x.idle?.result,answer:x.answer?.result}))},"GROWTH");
+     else failStage(b,s,q.flags,{balance:q.balance??null,failed:q.rows?.filter(x=>!x.passed||x.movementException).map(x=>({mode:x.mode,policy:x.policy,build:x.build,idle:x.idle?.result,answer:x.answer?.result}))},"GROWTH");
     }else if(q.paths.missing.length){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"MISSING_REGION_PREDECESSORS",missing:q.paths.missing};}
-    else{s.growth={passed:true,cohort:b.cohort,cohortDigest:proofContext(b),uniqueBuilds:q.uniqueBuilds,rows:q.rows.map(x=>({mode:x.mode,policy:x.policy,shopSeed:x.shopSeed,coins:x.coins,build:x.build,idle:x.idle.result,hp:x.answer.hp,kills:x.answer.kills}))};s.phase="GROWTH_PASSED";}
+    else{s.growth={passed:true,cohort:b.cohort,cohortDigest:proofContext(b),uniqueBuilds:q.uniqueBuilds,balance:q.balance??null,rows:q.rows.map(x=>({mode:x.mode,policy:x.policy,shopSeed:x.shopSeed,coins:x.coins,build:x.build,tier:x.tier,jackpots:x.jackpots,movementException:x.movementException,idle:x.idle.result,hp:x.answer.hp,kills:x.answer.kills}))};s.phase="GROWTH_PASSED";}
    }catch(e){if(e.message==="yield combat slice")throw e;b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_ERROR",error:e.message};}
    return summary(b);
   }

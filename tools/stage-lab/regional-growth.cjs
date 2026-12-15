@@ -5,6 +5,26 @@ const cp=x=>JSON.parse(JSON.stringify(x));
 const policies=["save","weapon","shotgun","rifle","split","skill","mixed"];
 const exactCombatMemo=new Map();
 function exactMemo(key,calculate){if(exactCombatMemo.has(key))return cp(exactCombatMemo.get(key));const v=calculate();exactCombatMemo.set(key,cp(v));if(exactCombatMemo.size>128)exactCombatMemo.delete(exactCombatMemo.keys().next().value);return v;}
+// The sampled build panel is not a population probability. Rare power spikes
+// must not drive the ordinary difficulty target; still inspect their combat.
+const BALANCE_REVISION="ordinary-80-v1",MAX_ORDINARY_MOVEMENT_EXCEPTIONS=.20;
+function growthTier(row){
+ const jackpots=(row.ledger??[]).filter(x=>x.slot?.kind==="jackpot"&&x.slot.after>x.slot.before);
+ return {tier:row.mode==="extended"?"completionist":jackpots.length?"jackpot":"ordinary",jackpots:jackpots.length};
+}
+function movementBalance(rows){
+ const distinct=new Map(),stress=[];
+ for(const row of rows){
+  const {tier}=growthTier(row);
+  if(tier!=="ordinary"){if(row.movementException)stress.push({mode:row.mode,policy:row.policy,shopSeed:row.shopSeed,tier,build:row.build});continue;}
+  const k=row.buildKey??JSON.stringify(row.build),old=distinct.get(k);
+  distinct.set(k,{exception:!!row.movementException||!!old?.exception,minimum:row.policy==="save"||!!old?.minimum});
+ }
+ const ordinary=[...distinct.values()],exceptions=ordinary.filter(x=>x.exception).length,allowed=Math.floor(ordinary.length*MAX_ORDINARY_MOVEMENT_EXCEPTIONS);
+ return {revision:BALANCE_REVISION,ordinaryBuilds:ordinary.length,ordinaryExceptions:exceptions,allowedOrdinaryExceptions:allowed,
+  minimumException:ordinary.some(x=>x.minimum&&x.exception),stressExceptions:stress,
+  passed:ordinary.length>0&&exceptions<=allowed&&!ordinary.some(x=>x.minimum&&x.exception)};
+}
 function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function pathsFor(d,known,priorOnly=false){
   const seed=d.progression?.mapSeed??42,target=C.node(seed,...d.id.split("-").map(Number)),atlas=C.atlasGrow(seed,0,0,target.chapter),records=atlas.byId,start=atlas.regions[0].start.n.id;
@@ -97,15 +117,27 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const result={paths,states,errors,invalid};stateCache.set(cacheKey,result);return result;
  }
  function audit(d,definition,options={}){
-  const pack=buildStates(d,options),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:0,partial:true};
+  const pack=buildStates(d,options),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);
+  const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:movementBalance(rows),scope:options.shortestOnly?"actual shortest reachable clear path; early design gate only":"actual connected first-clear paths; ordinary movement panel and separately observed jackpot/completionist growth; unbounded farming excluded"});
+  if(options.fast&&flags.length)return result(true);
   for(const {state,...proof} of pack.states){const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy);
-   if(!cache.has(k)){const exact=JSON.stringify([d,definition,state]);const idle=exactMemo("idle:"+exact,()=>runIdle(d,definition,state)),selected=options.fast&&!idle.passed?null:exactMemo("answer:"+exact,()=>answerFor(d,definition,state));cache.set(k,{idle,answer:selected?.answer??null,selected});}
-   const {idle,answer,selected}=cache.get(k);if(!idle.passed)flags.push(idle.reason==="IDLE_CLEAR"?"UPGRADED_IDLE_CLEAR":idle.reason==="MONSTER_STUCK"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
-   rows.push({...proof,idle,answer,route: selected?.route??null,routeSource:selected?.source??null,passed:idle.passed&&!!answer?.passed});if(options.fast&&flags.length)return {passed:false,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,rows,uniqueBuilds:cache.size,partial:true};
+   if(!cache.has(k)){const exact=JSON.stringify([d,definition,state]);const idle=exactMemo("idle:"+exact,()=>runIdle(d,definition,state,{allowCleanClear:true}));
+    // Even a clean idle win needs a real active clear; a geometry or escape
+    // defect is never an acceptable movement exception.
+    const movementException=!idle.passed&&idle.reason==="IDLE_CLEAR"&&!idle.stuck&&!idle.overlap&&!idle.escaped;
+    const selected=options.fast&&!idle.passed&&!movementException?null:exactMemo("answer:"+exact,()=>answerFor(d,definition,state));
+    cache.set(k,{idle,answer:selected?.answer??null,selected,movementException});}
+   const {idle,answer,selected,movementException}=cache.get(k);
+   if(!idle.passed&&!movementException)flags.push(idle.stuck||idle.overlap||idle.reason==="MONSTER_STUCK"||idle.reason==="MONSTER_OVERLAP"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");
+   if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
+   rows.push({...proof,...growthTier(proof),buildKey:k,idle,answer,movementException,route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
+   if(options.fast&&flags.length)return result(true);
   }
-  if(!rows.length)flags.push("GROWTH_PATH_UNPROVEN");
-  return {passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,uniqueBuilds:cache.size,rows,scope:options.shortestOnly?"actual shortest reachable clear path, 7 purchase strategies and sampled skill slots; early design gate only":"actual connected first-clear paths: shortest and all currently available connected candidate stages, 7 purchase strategies, 2 skill shop seeds; unbounded farming excluded"};
+  const balance=movementBalance(rows);
+  if(!balance.ordinaryBuilds)flags.push("GROWTH_COVERAGE_INCOMPLETE");
+  else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");
+  return result();
  }
  return {buildStates,audit,answerFor,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size})};
 }
-module.exports={factory};
+module.exports={factory,growthTier,movementBalance,BALANCE_REVISION};

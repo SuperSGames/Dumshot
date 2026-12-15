@@ -24,7 +24,7 @@ function probe({checkpoint,displayId,output,maxSlices=12,shortestOnly=false}){
   if(error)throw error;
   const pack=session.buildStates(s.draft,options);
   evidence={displayId,proofRevision:L.proofRevision(),cohort:b.cohort,cohortDigest:C.cohortDigest(L,b),fingerprint:L.fingerprintDraft(s.draft),
-   passed:result.passed,flags:result.flags,paths:result.paths,errors:result.errors,rows:result.rows.map(row=>({...row,state:pack.states.find(x=>x.mode===row.mode&&x.policy===row.policy&&x.shopSeed===row.shopSeed)?.state??null})),
+   passed:result.passed,flags:result.flags,balance:result.balance??null,paths:result.paths,errors:result.errors,rows:result.rows.map(row=>({...row,state:pack.states.find(x=>x.mode===row.mode&&x.policy===row.policy&&x.shopSeed===row.shopSeed)?.state??null})),
    scope:shortestOnly?"diagnostic shortest-path early gate; not full growth or certification":"diagnostic exact target audit; not a certification",elapsedMs:Math.round(performance.now()-started)};
   break;
  }
