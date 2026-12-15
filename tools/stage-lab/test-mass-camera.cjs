@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),zlib=require("node:zlib");
+const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore(),B=require("./mass-battle.cjs"),P=require("./mass-production.cjs");
+const archive=JSON.parse(zlib.gunzipSync(fs.readFileSync(__dirname+"/reports/team-cycle-023-batch-001.json.gz")));
+const row=archive.battle.find(r=>r.displayId==="10-2"),entry=archive.manifest.manifest.entries.find(e=>e.id===row.id);
+assert(row.flags.includes("MONSTER_STUCK"));
+const state=B.sample(C,row.draft,entry.region).state,definition=L.compile(row.draft).definition;
+const idle=L.idleDeathTest(row.draft,definition,state);
+assert.equal(idle.reason,"MONSTER_STUCK");
+const scenario={seed:idle.seed,mode:idle.mode,state};
+const diagnosis=L.cameraEntryProposals(row.draft,scenario,2);
+assert.equal(diagnosis.before.reason,idle.reason);
+assert.equal(diagnosis.before.passed,idle.passed);
+assert(diagnosis.proposals.length>0,"the exact failed synthetic run should produce an entry repair candidate");
+for(const proposal of diagnosis.proposals)assert(P.preflight(L,proposal.draft).passed);
+console.log("uncertified synthetic camera replay and structural entry proposals passed");

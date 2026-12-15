@@ -68,8 +68,10 @@ function propose(L,P,entry,prior,stats={},profiles=[]){
 }
 function outcome(prior,result,choice){
  if(!choice)return prior?.trials??[];
- const progress=!result.passed&&(family(prior.flags)==="geometry"&&family(result.flags)==="active"||prior.idle?.passed===false&&result.idle?.passed===true);
- const t={attempt:result.attempt,recipe:choice.recipe,context:choice.context,signature:choice.signature,passed:result.passed,progress,flags:result.flags};
+ const progress=!result.passed&&(family(prior.flags)==="geometry"&&family(result.flags)==="active"||prior.idle?.passed===false&&result.idle?.passed===true||
+  choice.diagnostic?.afterTick>choice.diagnostic?.beforeTick);
+ const t={attempt:result.attempt,recipe:choice.recipe,context:choice.context,signature:choice.signature,passed:result.passed,progress,flags:result.flags,
+  ...(choice.diagnostic?{diagnostic:choice.diagnostic}:{})};
  return [...(prior.trials??[]),t].slice(-24);
 }
 module.exports={family,context,learn,rank,profileList,propose,outcome};

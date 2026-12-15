@@ -1,7 +1,7 @@
 "use strict";
 // Independent design screening for regions not yet legally reachable.
 // Hypothetical loadouts are NEVER growth/acquisition/local certification.
-const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{Worker,isMainThread,parentPort}=require("node:worker_threads"),P=require("./mass-production.cjs"),{repairSettings}=require("./region-batch.cjs"),{snapshot}=require("./mass-factory.cjs");
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),assert=require("node:assert/strict"),{Worker,isMainThread,parentPort}=require("node:worker_threads"),P=require("./mass-production.cjs"),{repairSettings}=require("./region-batch.cjs"),{snapshot}=require("./mass-factory.cjs");
 const Learning=require("./mass-learning.cjs");
 const atomic=(f,o)=>{const t=f+".tmp-"+process.pid;fs.writeFileSync(t,JSON.stringify(o)+"\n");fs.renameSync(t,f);};
 function sample(C,d,region){
@@ -10,15 +10,44 @@ function sample(C,d,region){
  for(const h of state.hands){h.equipped="pistol";h.owned.pistol=lv;}
  return {state,build:{weapon:"pistol",level:lv},scope:"explicit synthetic development loadout; not attained"};
 }
+const digest=d=>crypto.createHash("sha256").update(JSON.stringify(d)).digest("hex");
+function cameraChoice(L,C,entry,prior){
+ if(!prior?.flags?.includes("MONSTER_STUCK")||prior.witness?.entryComplete!==false||!L.cameraEntryProposals)return null;
+ if(prior.trials?.at(-1)?.recipe==="camera-entry"&&!prior.trials.at(-1).progress)return null;
+ const state=sample(C,prior.draft,entry.region).state;
+ const idle=Number.isInteger(prior.idle?.seed)&&prior.idle?.mode
+  ?prior.idle:L.idleDeathTest(prior.draft,L.compile(prior.draft).definition,state);
+ if(idle.reason!=="MONSTER_STUCK"||!Number.isInteger(idle.seed))return null;
+ const scenario={seed:idle.seed,mode:idle.mode,state},diagnosis=L.cameraEntryProposals(prior.draft,scenario,2);
+ const before=diagnosis.before.witness?.tick??0,tried=new Set([digest(prior.draft),...(prior.trials??[]).map(t=>t.signature).filter(Boolean)]);
+ let best=null;
+ for(const proposal of diagnosis.proposals){
+  const signature=digest(proposal.draft);if(tried.has(signature)||!P.preflight(L,proposal.draft).passed)continue;
+  const after=L.previewCameraTrace(proposal.draft,scenario),geometry=["MONSTER_STUCK","MONSTER_OVERLAP"].includes(after.reason);
+  const afterTick=after.witness?.tick??Math.round((after.seconds??0)*60);
+  // Keep only candidates that clear the observed jam or delay the first
+  // failure in the exact same seed, input mode, and hypothetical build.
+  if(geometry&&(after.reason!=="MONSTER_STUCK"||afterTick<=before))continue;
+  const score=geometry?afterTick:100000+afterTick;
+  if(!best||score>best.score)best={score,draft:proposal.draft,signature,diagnostic:{seed:idle.seed,mode:idle.mode,beforeTick:before,afterTick,beforeReason:diagnosis.before.reason,afterReason:after.reason,changedEntries:proposal.changes.length}};
+ }
+ return best&&{draft:best.draft,settings:prior.settings,recipe:"camera-entry",context:Learning.context(entry,prior),signature:best.signature,diagnostic:best.diagnostic};
+}
 function screen(L,C,entry,base,prior,learning={},profiles=[]){
  const flags=prior?.flags??[],attempt=(prior?.attempt??0)+1;
  let draft=prior?.draft??base.draft,settings=prior?.settings??base.settings,action="REPLAY",choice=null;
  if(prior&&flags.length){
-  choice=Learning.propose(L,P,entry,prior,learning,profiles);
-  if(choice){draft=choice.draft;settings=choice.settings;action="LEARNED_"+choice.recipe.toUpperCase();}
+  choice=cameraChoice(L,C,entry,prior)??Learning.propose(L,P,entry,prior,learning,profiles);
+  if(choice){draft=choice.draft;settings=choice.settings;action=choice.recipe==="camera-entry"?"MEASURED_CAMERA_ENTRY":"LEARNED_"+choice.recipe.toUpperCase();}
   else{const r=repairSettings(settings,flags,attempt);settings=r.settings;draft=L.draftCandidate(settings);action=r.action;}
  }
- function finish(result){return {...result,trials:Learning.outcome(prior,result,choice)};}
+ function finish(result){
+  const trials=Learning.outcome(prior,result,choice);
+  if(prior&&choice&&!result.passed&&!trials.at(-1)?.progress)
+   return {...prior,attempt:result.attempt,action:"RETAIN_AFTER_"+result.action,trials,
+    lastRejected:{action:result.action,flags:result.flags}};
+  return {...result,trials};
+ }
  const shape=P.preflight(L,draft);
  if(!shape.passed)return finish({id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,passed:false,flags:shape.flags,scope:"structural failure"});
  const def=L.compile(draft).definition,{state,build,scope}=sample(C,draft,entry.region),idle=L.idleDeathTest(draft,def,state);
@@ -29,11 +58,13 @@ function screen(L,C,entry,base,prior,learning={},profiles=[]){
   const g=L.candidateGrowth([]).answerFor(draft,def,state);answer=g.answer;route=g.route;source=g.source;
  }
  const passed=idle.passed&&!!answer?.passed;
- return finish({id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,build,scope,passed,flags:passed?[]:idle.passed?(answer?.flags??["GROWTH_ANSWER_FAIL"]):[idle.reason??"IDLE_GATE_FAILED"],idle:{passed:idle.passed,reason:idle.reason},witness:idle.witness??answer?.witness??null,damageEvidence:answer?.damageEvidence??null,active:answer?{passed:answer.passed,hp:answer.hp,kills:answer.kills,source}:null,diagnosticRoute:passed?route:null});
+ return finish({id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,build,scope,passed,flags:passed?[]:idle.passed?(answer?.flags??["GROWTH_ANSWER_FAIL"]):[idle.reason??"IDLE_GATE_FAILED"],idle:{passed:idle.passed,reason:idle.reason,seed:idle.seed,mode:idle.mode},witness:idle.witness??answer?.witness??null,damageEvidence:answer?.damageEvidence??null,active:answer?{passed:answer.passed,hp:answer.hp,kills:answer.kills,source}:null,diagnosticRoute:passed?route:null});
 }
 function ordered(entries,prior){
  const groups=new Map();for(const e of entries){if(prior.get(e.id)?.passed)continue;const a=groups.get(e.region)??[];a.push(e);groups.set(e.region,a);}
- for(const a of groups.values())a.sort((x,y)=>(prior.get(x.id)?.attempt??0)-(prior.get(y.id)?.attempt??0)||Number(x.role==="checkpoint")-Number(y.role==="checkpoint"));
+ const progressStreak=e=>{let n=0;for(const t of [...(prior.get(e.id)?.trials??[])].reverse()){if(!t.progress)break;n++;}return n>0&&n<=3?1:0;};
+ for(const a of groups.values())a.sort((x,y)=>progressStreak(y)-progressStreak(x)||
+  (prior.get(x.id)?.attempt??0)-(prior.get(y.id)?.attempt??0)||Number(x.role==="checkpoint")-Number(y.role==="checkpoint"));
  const out=[];while([...groups.values()].some(a=>a.length))for(const a of groups.values())if(a.length)out.push(a.shift());return out;
 }
 async function run(directory,{workers=7,jobs=36,rounds=2,maxMs=120000,repairOnly=false}={}){

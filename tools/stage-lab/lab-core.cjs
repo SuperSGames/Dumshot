@@ -593,7 +593,10 @@ function previewIdle(d,scenario=null){
 // Opt-in full runtime trace, independent of normal memoized idle evidence.
 function previewCameraTrace(d,scenario){
  const definition=compile(d).definition;
- const state=scenario?.minimum?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;
+ // Development screens can trace their exact hypothetical state even when
+ // no certified predecessor exists. Omitted state keeps the legal-growth path.
+ fail(!(scenario?.state&&scenario?.minimum),"camera trace state and minimum are exclusive");
+ const state=scenario?.state?copy(scenario.state):scenario?.minimum?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save").state:proven(d).state;
  const {seed,mode,route=null}=scenario??{};
  fail(Number.isInteger(seed)&&(route||["real-no-input","fixed-origin"].includes(mode)),"camera trace requires an exact seed and input mode");
  return require("../combat-slice.cjs").replay(["camera-entry-trace-v1",d,definition,state,seed,mode,route],()=>idleFrames(d,definition,state,seed,mode,false,route,true));
