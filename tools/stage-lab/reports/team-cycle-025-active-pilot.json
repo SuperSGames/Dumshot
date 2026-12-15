@@ -1,0 +1,556 @@
+[
+  {
+    "id": "2-1",
+    "before": 52,
+    "after": 58,
+    "beforeSpawns": 179,
+    "afterSpawns": 179,
+    "progress": true,
+    "passed": false,
+    "action": "LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "2-15",
+    "before": 77,
+    "after": 61,
+    "beforeSpawns": 204,
+    "afterSpawns": 200,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "2-27",
+    "before": 73,
+    "after": 67,
+    "beforeSpawns": 212,
+    "afterSpawns": 211,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "2-28",
+    "before": 20,
+    "after": 26,
+    "beforeSpawns": 134,
+    "afterSpawns": 134,
+    "progress": true,
+    "passed": false,
+    "action": "LEARNED_PROFILE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-1",
+    "before": 67,
+    "after": null,
+    "beforeSpawns": 213,
+    "afterSpawns": null,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-16",
+    "before": 110,
+    "after": null,
+    "beforeSpawns": 111,
+    "afterSpawns": null,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-17",
+    "before": 90,
+    "after": 62,
+    "beforeSpawns": 179,
+    "afterSpawns": 175,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-19",
+    "before": 60,
+    "after": 56,
+    "beforeSpawns": 177,
+    "afterSpawns": 164,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-2",
+    "before": 114,
+    "after": 63,
+    "beforeSpawns": 178,
+    "afterSpawns": 177,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-20",
+    "before": 62,
+    "after": 65,
+    "beforeSpawns": 177,
+    "afterSpawns": 175,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-27",
+    "before": 93,
+    "after": 53,
+    "beforeSpawns": 179,
+    "afterSpawns": 179,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-28",
+    "before": 24,
+    "after": 15,
+    "beforeSpawns": 147,
+    "afterSpawns": 133,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_PROFILE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "3-4",
+    "before": 62,
+    "after": 147,
+    "beforeSpawns": 151,
+    "afterSpawns": 147,
+    "progress": false,
+    "passed": true,
+    "action": "LEARNED_RELIEF",
+    "flags": []
+  },
+  {
+    "id": "3-5",
+    "before": 59,
+    "after": 54,
+    "beforeSpawns": 149,
+    "afterSpawns": 147,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "4-1",
+    "before": 55,
+    "after": 61,
+    "beforeSpawns": 164,
+    "afterSpawns": 163,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "4-16",
+    "before": 57,
+    "after": 52,
+    "beforeSpawns": 150,
+    "afterSpawns": 138,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "4-21",
+    "before": 55,
+    "after": 59,
+    "beforeSpawns": 175,
+    "afterSpawns": 174,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "4-26",
+    "before": 64,
+    "after": 55,
+    "beforeSpawns": 212,
+    "afterSpawns": 209,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "4-29",
+    "before": 11,
+    "after": 13,
+    "beforeSpawns": 158,
+    "afterSpawns": 146,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "4-8",
+    "before": 88,
+    "after": 75,
+    "beforeSpawns": 147,
+    "afterSpawns": 147,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_TARGETED",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-1",
+    "before": 62,
+    "after": 59,
+    "beforeSpawns": 191,
+    "afterSpawns": 190,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-11",
+    "before": 58,
+    "after": 56,
+    "beforeSpawns": 151,
+    "afterSpawns": 151,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_PROFILE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-13",
+    "before": 46,
+    "after": 64,
+    "beforeSpawns": 212,
+    "afterSpawns": 197,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-14",
+    "before": 69,
+    "after": 60,
+    "beforeSpawns": 177,
+    "afterSpawns": 175,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-2",
+    "before": 54,
+    "after": null,
+    "beforeSpawns": 151,
+    "afterSpawns": null,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-23",
+    "before": 59,
+    "after": 64,
+    "beforeSpawns": 178,
+    "afterSpawns": 177,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-27",
+    "before": 53,
+    "after": 58,
+    "beforeSpawns": 163,
+    "afterSpawns": 160,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-28",
+    "before": 75,
+    "after": 48,
+    "beforeSpawns": 137,
+    "afterSpawns": 137,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_PROFILE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-29",
+    "before": 11,
+    "after": 11,
+    "beforeSpawns": 158,
+    "afterSpawns": 146,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-5",
+    "before": 59,
+    "after": 57,
+    "beforeSpawns": 175,
+    "afterSpawns": 174,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "5-7",
+    "before": 57,
+    "after": null,
+    "beforeSpawns": 150,
+    "afterSpawns": null,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-1",
+    "before": 58,
+    "after": 55,
+    "beforeSpawns": 212,
+    "afterSpawns": 209,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-10",
+    "before": 57,
+    "after": 54,
+    "beforeSpawns": 177,
+    "afterSpawns": 174,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-11",
+    "before": 57,
+    "after": 56,
+    "beforeSpawns": 179,
+    "afterSpawns": 177,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-13",
+    "before": 58,
+    "after": null,
+    "beforeSpawns": 150,
+    "afterSpawns": null,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-15",
+    "before": 53,
+    "after": 56,
+    "beforeSpawns": 175,
+    "afterSpawns": 174,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-18",
+    "before": 55,
+    "after": 60,
+    "beforeSpawns": 124,
+    "afterSpawns": 122,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-2",
+    "before": 57,
+    "after": 149,
+    "beforeSpawns": 150,
+    "afterSpawns": 149,
+    "progress": false,
+    "passed": true,
+    "action": "LEARNED_REGENERATE",
+    "flags": []
+  },
+  {
+    "id": "6-20",
+    "before": 57,
+    "after": 58,
+    "beforeSpawns": 149,
+    "afterSpawns": 146,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_RELIEF",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  },
+  {
+    "id": "6-24",
+    "before": 51,
+    "after": 78,
+    "beforeSpawns": 191,
+    "afterSpawns": 190,
+    "progress": false,
+    "passed": false,
+    "action": "RETAIN_AFTER_LEARNED_REGENERATE",
+    "flags": [
+      "ALL_KILLS_PLAYTEST_FAILED",
+      "PLAYTEST_HP_MARGIN"
+    ]
+  }
+]

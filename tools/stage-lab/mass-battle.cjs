@@ -34,6 +34,7 @@ function cameraChoice(L,C,entry,prior){
  return best&&{draft:best.draft,settings:prior.settings,recipe:"camera-entry",context:Learning.context(entry,prior),signature:best.signature,diagnostic:best.diagnostic};
 }
 function screen(L,C,entry,base,prior,learning={},profiles=[]){
+ if(prior?.active&&!Number.isInteger(prior.active.spawns))prior={...prior,active:{...prior.active,spawns:L.compile(prior.draft).definition.spawns.length}};
  const flags=prior?.flags??[],attempt=(prior?.attempt??0)+1;
  let draft=prior?.draft??base.draft,settings=prior?.settings??base.settings,action="REPLAY",choice=null;
  if(prior&&flags.length){
@@ -58,7 +59,7 @@ function screen(L,C,entry,base,prior,learning={},profiles=[]){
   const g=L.candidateGrowth([]).answerFor(draft,def,state);answer=g.answer;route=g.route;source=g.source;
  }
  const passed=idle.passed&&!!answer?.passed;
- return finish({id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,build,scope,passed,flags:passed?[]:idle.passed?(answer?.flags??["GROWTH_ANSWER_FAIL"]):[idle.reason??"IDLE_GATE_FAILED"],idle:{passed:idle.passed,reason:idle.reason,seed:idle.seed,mode:idle.mode},witness:idle.witness??answer?.witness??null,damageEvidence:answer?.damageEvidence??null,active:answer?{passed:answer.passed,hp:answer.hp,kills:answer.kills,source}:null,diagnosticRoute:passed?route:null});
+ return finish({id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,build,scope,passed,flags:passed?[]:idle.passed?(answer?.flags??["GROWTH_ANSWER_FAIL"]):[idle.reason??"IDLE_GATE_FAILED"],idle:{passed:idle.passed,reason:idle.reason,seed:idle.seed,mode:idle.mode},witness:idle.witness??answer?.witness??null,damageEvidence:answer?.damageEvidence??null,active:answer?{passed:answer.passed,hp:answer.hp,kills:answer.kills,spawns:def.spawns.length,source}:null,diagnosticRoute:passed?route:null});
 }
 function ordered(entries,prior){
  const groups=new Map();for(const e of entries){if(prior.get(e.id)?.passed)continue;const a=groups.get(e.region)??[];a.push(e);groups.set(e.region,a);}

@@ -68,10 +68,15 @@ function propose(L,P,entry,prior,stats={},profiles=[]){
 }
 function outcome(prior,result,choice){
  if(!choice)return prior?.trials??[];
+ const activeProgress=!!(prior.idle?.passed&&result.idle?.passed&&prior.active&&result.active&&
+  Number.isInteger(prior.active.spawns)&&prior.active.spawns===result.active.spawns&&
+  Number.isInteger(prior.active.kills)&&result.active.kills>prior.active.kills&&
+  family(result.flags)==="active");
  const progress=!result.passed&&(family(prior.flags)==="geometry"&&family(result.flags)==="active"||prior.idle?.passed===false&&result.idle?.passed===true||
-  choice.diagnostic?.afterTick>choice.diagnostic?.beforeTick);
+  choice.diagnostic?.afterTick>choice.diagnostic?.beforeTick||activeProgress);
  const t={attempt:result.attempt,recipe:choice.recipe,context:choice.context,signature:choice.signature,passed:result.passed,progress,flags:result.flags,
-  ...(choice.diagnostic?{diagnostic:choice.diagnostic}:{})};
+  ...(choice.diagnostic?{diagnostic:choice.diagnostic}:{}),
+  ...(result.active?{active:{kills:result.active.kills,hp:result.active.hp,spawns:result.active.spawns}}:{})};
  return [...(prior.trials??[]),t].slice(-24);
 }
 module.exports={family,context,learn,rank,profileList,propose,outcome};
