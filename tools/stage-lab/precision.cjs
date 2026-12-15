@@ -34,12 +34,18 @@ function precisionFactory(C,simulate){
  function perturb(route,index,delay,dx,dy){const r=copy(route);const p=r[index];if(!p||index===0)return null;const t=p[0]+delay;if(t<=r[index-1][0]||(index+1<r.length&&t>=r[index+1][0]))return null;p[0]=t;p[1]=clamp(p[1]+dx,12,402);p[2]=clamp(p[2]+dy,12,668);return r;}
  function scanStatic(id,d,state,{stopOnClear=false,simulateRoute=route=>run(id,d,state,route)}={}){
   const rows=[];
-  for(const x of [24,69,138,207,276,345,390])for(const y of [30,115,205,295,385,475,565,655]){
+  const canonical=[24,69,138,207,276,345,390].flatMap(x=>[30,115,205,295,385,475,565,655].map(y=>[x,y]));
+  // Edges just inside the entrance and their mirrors are high-risk hold
+  // locations. Early rejection changes only ordering, never the 56-point
+  // coverage needed for a pass. Return successful rows in canonical order.
+  const risk=[[69,30],[345,30],[69,115],[345,115],[207,30],[69,655],[345,655],[207,655]];
+  const order=stopOnClear?[...risk,...canonical.filter(p=>!risk.some(q=>p[0]===q[0]&&p[1]===q[1]))]:canonical;
+  for(const [x,y] of order){
    const proof={x,y,...simulateRoute([[0,207,460],[1,x,y]])};
    rows.push(proof);
    if(stopOnClear&&proof.won)return {passed:false,rows,witness:proof};
   }
-  return {passed:!rows.some(q=>q.won),rows};
+  return {passed:!rows.some(q=>q.won),rows:stopOnClear?rows.sort((a,b)=>a.x-b.x||a.y-b.y):rows};
  }
  function analyze(id,d,state,options={}){
   const route=d.route;if(!Array.isArray(route)||route.length<2||route.length>40)throw Error("precision analysis needs 1..39 authored decisions");
@@ -62,6 +68,6 @@ function precisionFactory(C,simulate){
   const flags=[];if(!base.won)flags.push("PRECISION_ANSWER_FAILED");if(!actions.some(x=>x.essential))flags.push("NO_ESSENTIAL_ACTION");if(staticTests.some(x=>x.won))flags.push("STATIC_POSITION_CLEAR");if(actions.some(x=>x.timing.some(y=>Math.abs(y.ticks)<=6&&(y.invalid||!y.won))||x.position.some(y=>Math.abs(y.dx)+Math.abs(y.dy)<=6&&!y.won)))flags.push("LOCAL_INPUT_FRAGILE");if(combined[0].wins<combined[0].trials)flags.push("COMBINED_INPUT_FRAGILE");
   return {model:"actual 60Hz combat; finite sampled perturbations; not continuous safety proof or human success rate",base,actions,combined,staticTests,flags,uniqueReplays:cache.size+1,essentialActions:actions.filter(x=>x.essential).length};
  }
- return {analyze,scanStatic,inspect:(id,d,state,route=d.route)=>run(id,d,state,route,true)};
+ return {analyze,scanStatic,inspectStatic:(id,d,state,x,y)=>run(id,d,state,[[0,207,460],[1,x,y]]),inspect:(id,d,state,route=d.route)=>run(id,d,state,route,true)};
 }
 module.exports=precisionFactory(loadCore(),simulate);

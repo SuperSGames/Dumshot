@@ -119,14 +119,20 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   return {mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};
  }
  function buildStates(d,options={}){
-  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly]);if(stateCache.has(cacheKey))return stateCache.get(cacheKey);prepared++;
+  const cacheKey=JSON.stringify([d.id,d.progression??{},!!options.priorOnly,!!options.shortestOnly]);
+  if(stateCache.has(cacheKey)){
+   const cached=stateCache.get(cacheKey);
+   if(options.onState&&!cached.errors.length)for(let i=0;i<cached.states.length;i++)if(options.onState(cached.states[i])===false)return {...cached,states:cached.states.slice(0,i+1),partial:true};
+   return cached;
+  }prepared++;
   const seed=d.progression?.mapSeed??42,known=new Map(),invalid=[];
   for(const raw of readDrafts()){if(!raw||raw.gridCols!==5||raw.id===d.id||(raw.progression?.mapSeed??42)!==seed)continue;try{const b=compile(raw);if(b.unsupported.length||raw.combatProfile!=="hybrid-v2")continue;known.set(raw.id,{draft:raw,definition:b.definition});}catch(e){invalid.push({id:raw.id,error:e.message});}}
   const paths=pathsFor(d,known,!!options.priorOnly),states=[],errors=[];
   if(!paths.reachable)return {paths,states,errors:[{reason:"GROWTH_PATH_UNPROVEN",missing:paths.missing}],invalid};
   const plans=(options.shortestOnly?[["shortest",paths.shortest]]:[["shortest",paths.shortest],["extended",paths.extended]]).filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));
 
-  for(const [mode,route] of plans)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
+  let partial=false;
+  panel: for(const [mode,route] of plans)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
    const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];
    try{
     for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
@@ -169,9 +175,13 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
     }
     if(!C.pathOpen(s,C.node(seed,...d.id.split("-").map(Number))))throw Error("target not unlocked");
     states.push({mode,policy,shopSeed,route:route.slice(),build:economy.build(s),coins:s.coins,ledger,state:s});
-   }catch(e){if(e.message==="yield combat slice")throw e;errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",predecessor:/predecessor replay failed ([0-9]+-[0-4])/.exec(e.message)?.[1]??null,error:e.message,ledger,...(e.growthFailure?{failure:e.growthFailure}:{})});}
+   }catch(e){if(e.message==="yield combat slice")throw e;errors.push({mode,policy,shopSeed,reason:"GROWTH_PATH_REPLAY_FAILED",predecessor:/predecessor replay failed ([0-9]+-[0-4])/.exec(e.message)?.[1]??null,error:e.message,ledger,...(e.growthFailure?{failure:e.growthFailure}:{})});if(options.fast){partial=true;break panel;}continue;}
+   // Every attained state must pass. Replaying it immediately prevents an
+   // unequivocal failure from paying for unrelated later acquisition paths.
+   // Never store a truncated panel as a reusable complete state collection.
+   if(options.onState&&options.onState(states.at(-1))===false){partial=true;break panel;}
   }
-  const result={paths,states,errors,invalid};stateCache.set(cacheKey,result);return result;
+  const result={paths,states,errors,invalid,...(partial?{partial:true}:{})};if(!partial)stateCache.set(cacheKey,result);return result;
  }
  function audit(d,definition,options={}){
   // Fast production may reject a target before building unrelated extended
@@ -184,10 +194,8 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    const early=audit(d,definition,{...options,shortestOnly:true});
    if(!early.passed){shortestRejects++;return {...early,partial:true,scope:"shortest path rejected before extended panel; not full growth certification"};}
   }
-  const pack=buildStates(d,options),cache=new Map(),rows=[],flags=pack.errors.map(x=>x.reason);
-  const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:movementBalance(rows),scope:options.shortestOnly?"actual shortest reachable clear path; early design gate only":"actual connected first-clear paths; ordinary movement panel and separately observed jackpot/completionist growth; unbounded farming excluded"});
-  if(options.fast&&flags.length)return result(true);
-  for(const {state,...proof} of pack.states){const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy);
+  const cache=new Map(),rows=[],flags=[];
+  function evaluate({state,...proof}){const k=economy.key(proof.build)+"|"+C.fingerprint(state.labEconomy);
    if(!cache.has(k)){const exact=JSON.stringify([d,definition,state]);const idle=exactMemo("idle:"+exact,()=>runIdle(d,definition,state,{allowCleanClear:true}));
     // Even a clean idle win needs a real active clear; a geometry or escape
     // defect is never an acceptable movement exception.
@@ -199,9 +207,14 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    const movementException=cleanNonDeath&&(tier.tier!=="ordinary"||!hasTimeout);
    if(!idle.passed&&!movementException)flags.push(idle.stuck||idle.overlap||idle.reason==="MONSTER_STUCK"||idle.reason==="MONSTER_OVERLAP"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");
    if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
-   rows.push({...proof,...tier,buildKey:k,idle,answer,movementException,...(answer&&!answer.passed?{failure:{reason:"ACTIVE_ANSWER_FAILED",flags:(selected?.nearMiss?.answer??answer).flags??[],witness:(selected?.nearMiss?.answer??answer).witness??null,evidence:(selected?.nearMiss?.answer??answer).damageEvidence??null,route:selected?.nearMiss?.route??selected?.route,source:selected?.nearMiss?.source??selected?.source,build:proof.build,state:cp(state)}}:{}),route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
-   if(options.fast&&flags.length)return result(true);
+   rows.push({...proof,...tier,buildKey:k,idle,answer,movementException,...(options.captureStates?{state:cp(state)}:{}),...(answer&&!answer.passed?{failure:{reason:"ACTIVE_ANSWER_FAILED",flags:(selected?.nearMiss?.answer??answer).flags??[],witness:(selected?.nearMiss?.answer??answer).witness??null,evidence:(selected?.nearMiss?.answer??answer).damageEvidence??null,route:selected?.nearMiss?.route??selected?.route,source:selected?.nearMiss?.source??selected?.source,build:proof.build,state:cp(state)}}:{}),route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
+   return !(options.fast&&flags.length);
   }
+  const pack=buildStates(d,options.fast?{...options,onState:evaluate}:options);
+  flags.push(...pack.errors.map(x=>x.reason));
+  const result=(partial=false)=>({passed:flags.length===0,flags:[...new Set(flags)],paths:pack.paths,errors:pack.errors,invalid:pack.invalid,rows,uniqueBuilds:cache.size,partial,balance:movementBalance(rows),scope:options.shortestOnly?"actual shortest reachable clear path; early design gate only":"actual connected first-clear paths; ordinary movement panel and separately observed jackpot/completionist growth; unbounded farming excluded"});
+  if(options.fast&&(flags.length||pack.partial))return result(true);
+  if(!options.fast)for(const state of pack.states)evaluate(state);
   const balance=movementBalance(rows);
   if(!balance.ordinaryBuilds)flags.push("GROWTH_COVERAGE_INCOMPLETE");
   else if(!balance.passed)flags.push("UPGRADED_IDLE_CLEAR");

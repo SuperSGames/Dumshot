@@ -1,7 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
 const contactRepair=require("./growth-contact-repair.cjs");
-const revision="candidate-policy-14";
+const revision="candidate-policy-16";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -117,7 +117,7 @@ function learn(stage,lessons=[]){
  if(prior.length)stage.causalLearning=prior.slice(-30);
 }
 function fingerprint(d){
- const {revision,growthAnswerHints,...content}=d;
+ const {revision,growthAnswerHints,staticRepairWitnesses,...content}=d;
  return createHash("sha256").update(JSON.stringify(content)).digest("hex");
 }
 function plan(stage){
@@ -125,14 +125,17 @@ function plan(stage){
  // A failed portfolio is not a new combat observation. Keep the exact
  // acquired-build source diagnosis rather than replacing it with a generic
  // NO_NEW_CANDIDATE or an unrelated rejected proposal flag.
- const flags=saved?.growthScenario?.state&&stage.history?.at(-1)?.phase==="PREFLIGHT"&&saved.growthScenario.flags?.length?
+ const flags=saved?.staticWitness?.won&&stage.history?.at(-1)?.phase==="PREFLIGHT"?["STATIC_POSITION_CLEAR"]:saved?.growthScenario?.state&&stage.history?.at(-1)?.phase==="PREFLIGHT"&&saved.growthScenario.flags?.length?
   [...new Set(["GROWTH_PATH_REPLAY_FAILED",...saved.growthScenario.flags])]:stage.lastFlags??[];
  const detail=stage.history?.findLast(h=>h.flags?.some(f=>flags.includes(f)))?.detail??{};
  const witness=saved?.witness??detail.witness;
  const evidence=saved?.evidence??detail.evidence;
  const cause=flags.slice().sort().join("|")||"initial";
  const context=witness?.nearby?.length?"obstacle":witness?.nearEnemies?.length?"crowd":evidence?.sources?.[0]?.category??"unknown";
- return {flags,cause,context,witness,evidence,growthScenario:saved?.growthScenario??detail.growthScenario??null,idleFailure:!!detail.idleScenario||!!detail.idle&&detail.idle!=="lost",idleScenario:detail.idleScenario,base:saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft};
+ const base=saved?.draft??stage.seedCandidate??stage.draft??stage.prototype?.draft;
+ const staticWitness=saved?.staticWitness??detail.staticWitness??null;
+ const staticWitnesses=[...new Map([staticWitness,...(base?.staticRepairWitnesses??[]),...(stage.history??[]).map(h=>h.detail?.staticWitness)].filter(w=>w?.won&&Number.isFinite(w.x)&&Number.isFinite(w.y)).map(w=>[w.x+","+w.y,{x:w.x,y:w.y,won:true}])).values()];
+ return {flags,cause,context,witness,evidence,staticWitness,staticWitnesses,growthScenario:saved?.growthScenario??detail.growthScenario??null,idleFailure:!!detail.idleScenario||!!detail.idle&&detail.idle!=="lost",idleScenario:detail.idleScenario,base};
 }
 function record(stage,choice,passed){
  const stats=stage.repairStats??={};
@@ -172,7 +175,7 @@ function targetedPinRecipe(L,base,plan){
  return equal(composition(d),composition(base))?d:null;
 }
 function propose(L,stage,variant,others,preflight,rates={}){
- const {flags,cause,context,witness,evidence,growthScenario,idleFailure,idleScenario,base}=plan(stage);
+ const {flags,cause,context,witness,evidence,staticWitness,staticWitnesses,growthScenario,idleFailure,idleScenario,base}=plan(stage);
  const tutorial=L.allowsRepeatedMovement?.({
   id:stage.id,tier:stage.tier,progression:stage.settings?.progression
  })??false;
@@ -180,13 +183,27 @@ function propose(L,stage,variant,others,preflight,rates={}){
  const tried=new Set(stage.triedCandidates);
  const prior=base&&fingerprint(base);
  const failures=[],lessons=[];
- const scenario=growthScenario?.state?createHash("sha256").update(JSON.stringify([L.proofRevision?.()??revision,growthScenario.state])).digest("hex"):null;
+ const scenario=growthScenario?.state||staticWitnesses.length?createHash("sha256").update(JSON.stringify([L.proofRevision?.()??revision,[growthScenario?.state,staticWitnesses,prior]])).digest("hex"):null;
  const rejected=new Set((stage.causalLearning??[]).filter(e=>e.revision===revision&&e.scenario===scenario).map(e=>e.hash));
  const skip=h=>tried.has(h)||rejected.has(h);
  function reject(h,flags,gate){
   if(!scenario||rejected.has(h))return;
   rejected.add(h);lessons.push({revision,scenario,hash:h,gate,flags:[...new Set(flags??[])]});
  }
+ const staticChecks=new Map();
+ function checkStatic(d){
+  if(!staticWitnesses.length)return {passed:true,rows:[]};
+  const h=fingerprint(d);
+  if(staticChecks.has(h))return staticChecks.get(h);
+  const rows=[];
+  if(!L.previewStatic)return {passed:false,rows};
+  for(const w of staticWitnesses){
+   const proof=L.previewStatic(d,w);rows.push({...w,proof});
+   if(proof.won||proof.result!=="lost"||proof.overlap||proof.escape){const r={passed:false,rows};staticChecks.set(h,r);return r;}
+  }
+  const r={passed:true,rows};staticChecks.set(h,r);return r;
+ }
+ function preserveStatic(d){return staticWitnesses.length?{...d,staticRepairWitnesses:staticWitnesses}:d;}
  // Near-miss clear: a route hint is a different correction even when the
  // geometry hash is unchanged. Keep ordinary stage content and baseline
  // route intact; candidate adoption still runs the full local screen.
@@ -199,7 +216,8 @@ function propose(L,stage,variant,others,preflight,rates={}){
    try{
     const compiled=L.compile(base),r=routeSession.repairWitness(base,compiled.definition,growthScenario.state,route);
     if(!r?.answer.passed){reject(hash,r?.answer.flags??["GROWTH_ANSWER_FAIL"],"witness-route");continue;}
-    const draft={...base,growthAnswerHints:[r.hint,...(base.growthAnswerHints??[]).filter(h=>h.key!==r.hint.key)].slice(0,8)};
+    const draft=preserveStatic({...base,growthAnswerHints:[r.hint,...(base.growthAnswerHints??[]).filter(h=>h.key!==r.hint.key)].slice(0,8)});
+    if(!checkStatic(draft).passed){reject(hash,["STATIC_POSITION_CLEAR"],"static-witness");continue;}
     const check=preflight(draft),basic=check.passed&&L.basicGate(draft,compiled);
     if(!check.passed||!basic.passed){reject(hash,check.passed?basic.flags:check.flags,"basic");continue;}
     const similarity=Math.max(0,...L.similarities(draft,others).map(x=>x.score));if(similarity>=.85)continue;
@@ -216,7 +234,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
   const mixedTrial=contactTrial&&variant!==2&&contactRepair.mixedActor(base,flags,evidence);
   // A repeated no-input failure needs measured attack reach/geometry, not more blind tuning.
   const measuredTrial=targeted&&pass===0&&variant===0&&turn>=1&&idleScenario&&L.previewIdle&&L.measuredRepair;
-  const routeTrial=targeted&&pass===0&&L.previewRoute&&!growthScenario&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
+  const routeTrial=targeted&&pass===0&&L.previewRoute&&!growthScenario&&!staticWitness&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
   const legacyProbe=v=>[0,4,5,1,2,3][(v+turn*3)%6];
   const legacyWindow=v=>routeTrial&&L.refineWindow&&v!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route?.length>10;
   // Measured tactical-4 improved three real fragile paths and passed full
@@ -227,7 +245,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
    ![1,2].some(v=>!legacyWindow(v)&&legacyProbe(v)===4);
   const windowTrial=!adaptiveTrial&&legacyWindow(variant);
   const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
-  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:adaptiveTrial?"adaptive-route-4":windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:mixedTrial?"joint-contact-large-"+round:contactTrial?"mixed-contact-"+round:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
+  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:adaptiveTrial?"adaptive-route-4":windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:staticWitness&&targeted?"static-crossfire-"+round:mixedTrial?"joint-contact-large-"+round:contactTrial?"mixed-contact-"+round:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
@@ -337,6 +355,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
      }
      if(!draft)draft=L.repairBlockerCorridor?.(base,witness,round);
     }
+    if(!draft&&staticWitness?.won)draft=contactRepair.staticCandidate(base,staticWitness,round);
     if(!draft&&mixedTrial)draft=contactRepair.jointCandidate(base,flags,evidence,round);
     if(!draft&&contactTrial)draft=contactRepair.candidate(base,round);
     if(!draft)draft=L.repairCombatCandidate?.(base,flags,round,witness,evidence);
@@ -348,6 +367,13 @@ function propose(L,stage,variant,others,preflight,rates={}){
    if(skip(hash)||(flags.length&&hash===prior))continue;
    const check=preflight(draft);
    if(!check.passed){reject(hash,check.flags,"preflight");failures.push(...check.flags);continue;}
+   if(staticWitnesses.length){
+    const validated=checkStatic(draft);
+    if(!validated.passed){reject(hash,["STATIC_POSITION_CLEAR"],"static-witness");failures.push("STATIC_POSITION_CLEAR");continue;}
+    // Only the exact exploit was closed. The normal candidate screen and
+    // complete strict grid remain authoritative; never certify here.
+    earlyTrial={method:"static-crossfire",flags:["STATIC_POSITION_CLEAR"],accepted:true,exactHP:validated.rows[0].proof.hp,checked:validated.rows.length};
+   }
    if(growthScenario?.state){
     let compiled=L.compile(draft);
     // A contact-mix trial can improve one weapon route while making the
@@ -416,6 +442,8 @@ function propose(L,stage,variant,others,preflight,rates={}){
      }
     }
    }
+   if(!checkStatic(draft).passed){reject(hash,["STATIC_POSITION_CLEAR"],"static-witness");failures.push("STATIC_POSITION_CLEAR");continue;}
+   draft=preserveStatic(draft);
    const design=designScore(stage,draft);
    const fit=experienceFit(observed,stage.boss===true||draft.tier===3,{role:stage.concept?.role,pattern:draft.pattern??stage.settings?.pattern});
    if(fit){

@@ -18,3 +18,10 @@ assert(p.passed);assert.equal(p.partial,false);assert.deepEqual(pass.predecessor
 const baseline=setup(false),b=baseline.session.audit({...draft(target),tag:"full-baseline"},definition);
 assert.deepEqual(p,b);assert.equal(pass.session.stats().shortestRejects,0);
 console.log("Shortest-first fast reject: predecessor checks 2 -> 1; successful full 18-row panel exactly unchanged");
+// Failed first acquired build must not settle the eight unrelated policies.
+let settles=0;
+const F={...C,finish:(s,g)=>{settles++;return C.finish(s,g);}};
+const earlySession=factory(F,E,compile,()=>({passed:false,reason:"MONSTER_OVERLAP",result:"won",overlap:true}),d=>({passed:true,flags:[],kills:1,hp:100,result:"won",settlement:{mode:"stage",node:{id:d.id},earned:1,time:1,settled:false,result:"won",kills:1,bossKilled:false,escaped:0,spawnIndex:1,enemiesRemaining:0}}),()=>[draft(first),draft(extension)]);
+const early=earlySession.audit({...draft(target),tag:"stream-first"},definition,{fast:true,captureStates:true});assert(!early.passed);assert.equal(settles,1);assert.equal(early.rows.length,1);assert(early.rows[0].state);
+const fullPack=earlySession.buildStates(draft(target),{shortestOnly:true});assert.equal(fullPack.states.length,9);assert.equal(settles,10);
+console.log("First target failure settles 1/9 paths; truncated state collection never reused as complete");

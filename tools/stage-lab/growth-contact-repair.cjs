@@ -92,4 +92,24 @@ function routeRepair(g,variant){
  p[1]=Math.max(18,Math.min(396,p[1]+dx));p[2]=Math.max(18,Math.min(662,p[2]+dy));
  return JSON.stringify(r)===JSON.stringify(g.route)?null:r;
 }
-module.exports={applicable,candidate,mixedActor,jointCandidate,routeRepair};
+// A safe hold can be broken by measured crossfire, not simply more HP or
+// turret damage. Keep every existing entry slot and encounter count.
+function staticCandidate(d,witness,round=0){
+ if(!witness?.won||!Number.isFinite(witness.x)||!Number.isFinite(witness.y))return null;
+ const q=structuredClone(d),ordinary=q.waves.filter(w=>!w.screenPattern&&!["tank","boss"].includes(w.type));
+ const total=ordinary.reduce((n,w)=>n+w.count,0),ranged=ordinary.filter(w=>w.type==="clown").reduce((n,w)=>n+w.count,0);
+ const [count,distance]=[[2,350],[4,350],[6,350],[3,350],[5,350],[4,420]][round%6];
+ let budget=Math.min(count,Math.floor(total*.25)-ranged,36-q.waves.length);
+ const eligible=ordinary.filter(w=>["walker","runner","animal"].includes(w.type)&&w.motion==="chase"&&w.attack==="native"&&w.entries?.length>=4);
+ if(budget<1||!eligible.length)return null;
+ const ranks=eligible.map((w,i)=>({w,i,dist:Math.min(...w.entries.map(e=>Math.abs(Math.hypot(e[1]-witness.x,e[2]-witness.y)-distance)))})).sort((a,b)=>a.dist-b.dist||a.i-b.i);
+ const chosen=new Set(ranks.slice(0,budget).map(x=>x.w));let changed=false;
+ q.waves=q.waves.flatMap(w=>{
+  if(!chosen.has(w)||budget<=0)return [w];
+  const target=distance,entry=w.entries.slice().sort((a,b)=>Math.abs(Math.hypot(a[1]-witness.x,a[2]-witness.y)-target)-Math.abs(Math.hypot(b[1]-witness.x,b[2]-witness.y)-target)||a[0]-b[0])[0];
+  const remain=w.entries.filter(e=>e!==entry);budget--;changed=true;
+  return [{...w,tick:remain[0][0],count:remain.length,entries:remain},{...w,type:"clown",tick:entry[0],count:1,entries:[entry],intent:"measured static-position crossfire"}];
+ }).sort((a,b)=>a.tick-b.tick);
+ if(!changed)return null;q.revision=(q.revision??1)+1;return q;
+}
+module.exports={applicable,candidate,mixedActor,jointCandidate,routeRepair,staticCandidate};

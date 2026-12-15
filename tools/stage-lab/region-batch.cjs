@@ -100,6 +100,15 @@ function factory(L){
   }else if(base)s.seedCandidate=copy(base);
   failStage(b,s,flags,{requiredBy,error,witness:failure?.witness??null,evidence:failure?.evidence??null,growthScenario:failure??null},phase,base);
  }
+ // An independently discovered strict static witness can be acted on
+ // before the full region reaches STRICT. Replay the exact input on the
+ // current draft; never accept a historical diagnostic as a current proof.
+ function recordStaticFailure(b,id,witness){
+  const s=b.stages.find(q=>q.id===id);if(!s?.draft||!L.previewStatic||!Number.isFinite(witness?.x)||!Number.isFinite(witness?.y))return false;
+  const proof=L.previewStatic(s.draft,witness);if(!proof.won)return false;
+  const staticWitness={...proof,x:witness.x,y:witness.y};s.repairCandidate={draft:copy(s.draft),round:s.attempts,staticWitness};
+  failStage(b,s,["STATIC_POSITION_CLEAR"],{staticWitness,source:"independent current static replay"},"STRICT_DIAGNOSTIC",s.draft);return true;
+ }
  function adoptCandidate(b,d){const s=b.stages.find(q=>q.id===d.id);if(!s||gate.blocked(s)||s.local?.passed||Boolean(s.boss)!==(d.tier===3)||(d.progression?.mapSeed??42)!==b.mapSeed)return false;if(JSON.stringify(d.progression?.policy)!==JSON.stringify(b.policy))return false;const planned=b.blueprint?.entries.find(e=>e.id===d.id)?.settings;if(planned&&(d.pattern!==planned.pattern||d.terrain!==planned.terrain||d.duration!==planned.duration))return false;const r=L.screenCandidate(d,b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft));if(!r.passed)return false;s.draft=copy(d);s.local=localProof(b,s.draft,{passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,portfolioDeferred:!!r.portfolioDeferred,basic:r.basic});s.phase="LOCAL_ONLY";s.lastFlags=[];s.history.push({phase:"IMPORT",action:"REVALIDATED_SAVED_CANDIDATE",attempt:s.attempts});invalidate(b);b.phase="BUILD";return true;}
  function certified(b){return certification.certified(L,b);}
  function summary(b){
@@ -196,7 +205,7 @@ function factory(L){
      const witness=idle?.witness??r.basic?.rhythm?.witness??r.basic?.minimumRhythm?.witness??null;
      const evidence=r.basic?.rhythm?.damageEvidence??r.basic?.minimumRhythm?.damageEvidence??null;
      const idleScenario=idle?{seed:idle.seed,mode:idle.mode,minimum:idle!==r.basic.primary}:null;
-     s.repairCandidate={draft:copy(d),round,witness,evidence,...(parent.growthScenario?{growthScenario:parent.growthScenario}:{})};
+     s.repairCandidate={draft:copy(d),round,witness,evidence,...(parent.growthScenario?{growthScenario:parent.growthScenario}:{}),...(parent.staticWitness?{staticWitness:parent.staticWitness}:{})};
      failStage(b,s,r.flags,{simpleWinRate:r.simpleWinRate??null,layout:r.density?.flags??[],
       idle:idle?.result??null,idleScenario,witness,evidence,rhythm:r.basic?.rhythm?.flags??[]},"BUILD",d);
     }
@@ -256,7 +265,7 @@ function factory(L){
   if(b.phase==="STRICT"){
    const s=b.stages.find(q=>!q.strict?.passed&&(!options.targetId||q.id===options.targetId));if(!s){b.phase="CURVE";return summary(b);}
    try{const q=L.assess(s.draft,session(b)),similar=L.similarities(s.draft,b.stages.filter(x=>x!==s).map(x=>x.draft)).filter(x=>x.score>=.85);
-    if(!q.qualityPassed||similar.length){const flags=[...(q.strictWarnings??q.unsupported??[]),...(similar.length?["DUPLICATE"]:[])];if(flags.includes("GROWTH_COVERAGE_INCOMPLETE")){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_COVERAGE_INCOMPLETE",flags};}else failStage(b,s,flags,{status:q.status,simpleWinRate:q.simpleWinRate??null},"STRICT");}
+    if(!q.qualityPassed||similar.length){const flags=[...(q.strictWarnings??q.unsupported??[]),...(similar.length?["DUPLICATE"]:[])];if(flags.includes("GROWTH_COVERAGE_INCOMPLETE")){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"GROWTH_COVERAGE_INCOMPLETE",flags};}else {const staticWitness=q.staticWitness??null;if(staticWitness?.won){s.repairCandidate={draft:copy(s.draft),round:s.attempts,staticWitness:copy(staticWitness)};}else s.seedCandidate=copy(s.draft);failStage(b,s,flags,{status:q.status,simpleWinRate:q.simpleWinRate??null,staticWitness},"STRICT",s.draft);}}
     else if(q.qualityPassed!==true||typeof q.fingerprint!=="string"||!q.fingerprint||q.fingerprint!==s.local?.fingerprint){b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"STRICT_PROOF_MISMATCH"};}
     else{s.strict={passed:true,cohort:b.cohort,cohortDigest:proofContext(b),fingerprint:q.fingerprint,flags:[]};s.phase="QUALIFIED";}
    }catch(e){if(e.message==="yield combat slice")throw e;b.phase="BLOCKED";b.blocker={displayId:s.displayId,reason:"STRICT_ERROR",error:e.message};}
@@ -374,6 +383,6 @@ function factory(L){
   }else throw Error("unsupported parallel phase "+phase);
   b.steps=baseSteps+results.length;return b;
  }
- return {init,step,summary,certified,extend,recycle,exportBundle,adoptCandidate,upgradeAudit,parallelTargets,mergeParallel,mergeCompleted,targetStamp,proofContext};
+ return {init,step,summary,certified,extend,recycle,exportBundle,adoptCandidate,recordStaticFailure,upgradeAudit,parallelTargets,mergeParallel,mergeCompleted,targetStamp,proofContext};
 }
 module.exports={factory,repairSettings};

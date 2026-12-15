@@ -147,3 +147,14 @@ console.log("Scoped proof revision: policy-only changes skip all local screens, 
  const P=require("./candidate-policy.cjs");assert.deepEqual(P.plan(s).growthScenario,scenario);
  console.log("Early-growth target regression preserves exact acquired failure and source candidate");
 }
+
+// Independent strict diagnostic must be replayed on the current draft before
+// invalidating local evidence. Retain the exact successful stationary input.
+{
+ const W={x:69,y:30,won:true},F={...fake,previewStatic:()=>({won:true,result:"won",kills:12})},R=factory(F),q=R.init({attempts:5}),s=q.stages[0];
+ R.step(q,{targetId:s.id,deferGrowth:true});assert(s.local?.passed);
+ const base=structuredClone(s.draft);
+ assert(!factory({...F,previewStatic:()=>({won:false})}).recordStaticFailure(q,s.id,W));assert(s.local?.passed);
+ assert(R.recordStaticFailure(q,s.id,W));assert.equal(s.local,null);assert.deepEqual(s.repairCandidate.draft,base);assert.equal(s.repairCandidate.staticWitness.x,69);assert.equal(s.repairCandidate.staticWitness.kills,12);
+ console.log("Independent strict failure replays current draft and preserves static witness for automated repair");
+}

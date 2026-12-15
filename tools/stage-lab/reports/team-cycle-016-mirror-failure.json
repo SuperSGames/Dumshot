@@ -1,0 +1,79 @@
+{
+  "scope": "actual 1-1 candidate static grid only, not full precision",
+  "elapsedMs": 4809,
+  "passed": false,
+  "rows": [
+    {
+      "x": 69,
+      "y": 30,
+      "won": false,
+      "result": "lost",
+      "hp": 0,
+      "minHpPercent": 0,
+      "firstDamage": {
+        "tick": 756,
+        "x": 69,
+        "y": 198.80000000000067,
+        "damage": 2,
+        "source": "contact"
+      },
+      "escape": null,
+      "overlap": 0,
+      "kills": 54,
+      "ticks": 1232,
+      "zoneHits": 0,
+      "zoneAttacks": 0,
+      "projectileHits": 5,
+      "projectiles": 10,
+      "clearance": 0
+    },
+    {
+      "x": 345,
+      "y": 30,
+      "won": true,
+      "result": "won",
+      "hp": 41.11882468750005,
+      "minHpPercent": 20.559412343750026,
+      "firstDamage": {
+        "tick": 150,
+        "x": 343.22621532814645,
+        "y": 34.89839013133872,
+        "damage": 2,
+        "source": "contact"
+      },
+      "escape": null,
+      "overlap": 0,
+      "kills": 112,
+      "ticks": 2195,
+      "zoneHits": 0,
+      "zoneAttacks": 0,
+      "projectileHits": 4,
+      "projectiles": 29,
+      "clearance": 0
+    }
+  ],
+  "witness": {
+    "x": 345,
+    "y": 30,
+    "won": true,
+    "result": "won",
+    "hp": 41.11882468750005,
+    "minHpPercent": 20.559412343750026,
+    "firstDamage": {
+      "tick": 150,
+      "x": 343.22621532814645,
+      "y": 34.89839013133872,
+      "damage": 2,
+      "source": "contact"
+    },
+    "escape": null,
+    "overlap": 0,
+    "kills": 112,
+    "ticks": 2195,
+    "zoneHits": 0,
+    "zoneAttacks": 0,
+    "projectileHits": 4,
+    "projectiles": 29,
+    "clearance": 0
+  }
+}

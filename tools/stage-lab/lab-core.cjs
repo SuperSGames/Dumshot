@@ -574,6 +574,10 @@ function idleEvidence(d,definition,state,seed,mode){
  return sample([seed,mode,d.duration],()=>require("../combat-slice.cjs").replay(
   ["idle",d.id,combat,rules,state,seed,mode],()=>idleFrames(d,definition,state,seed,mode)));
 }
+function previewStatic(d,witness){
+ if(!Number.isFinite(witness?.x)||!Number.isFinite(witness?.y))throw Error("invalid static witness");
+ return precision.inspectStatic(d.id,compile(d).definition,proven(d).state,witness.x,witness.y);
+}
 function previewIdle(d,scenario=null){
  const definition=compile(d).definition;
  const state=scenario?.minimum
@@ -1201,6 +1205,6 @@ function previewMargin(d,geometry=false,observed=null){
  }
  return worst;
 }
-return {proofRevision,localProofRevision,fingerprintDraft,previewCameraTrace,cameraEntryProposals,repairBlockerEntrances,repairBlockerCorridor,refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {proofRevision,localProofRevision,fingerprintDraft,previewCameraTrace,cameraEntryProposals,repairBlockerEntrances,repairBlockerCorridor,refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,previewStatic,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
