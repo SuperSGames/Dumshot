@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,"../..");
 function revision(){
  const base=require("./measurement-revision.cjs");
  const extra=["tools/combat-slice.cjs","tools/stage-lab/replay-journal.cjs","tools/stage-lab/proof-key.cjs",...[
-  "precision","region-curve","regional-growth","route-probability","weapon-route-probe","economy","pressure-reach","region-batch","candidate-policy","adaptive-review","causal-learning","design-priors"
+  "precision","region-curve","regional-growth","route-probability","weapon-route-probe","economy","pressure-reach","region-batch","region-certification","candidate-policy","adaptive-review","causal-learning","design-priors"
  ].map(n=>"tools/stage-lab/"+n+".cjs")];
  return sha(JSON.stringify(["combat-replay-journal-v1",base.revision("deterministic-replay"),extra.map(n=>[n,sha(fs.readFileSync(path.join(root,n)))])]));
 }

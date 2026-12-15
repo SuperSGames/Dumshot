@@ -1,0 +1,927 @@
+{
+  "scope": "Isolated exact replay diagnostics; no production checkpoint or gate changes. No local/region certification.",
+  "seed": 50,
+  "baselineCommit": "3491304",
+  "engine": "5.34",
+  "baseline": {
+    "snapshot": "/tmp/dumshot-generation-3491304-QDqW",
+    "labCoreSHA256": "2b78110f3f474eec8f850b2331e23a6b1da771b2afb85209f86ae60d4cb638e1",
+    "command": "cd /tmp/dumshot-generation-3491304-QDqW && timeout -s KILL 48s node generation-audit.cjs",
+    "summary": {
+      "n": 18,
+      "preflightPass": 17,
+      "idlePass": 11,
+      "elapsedMs": 12946
+    },
+    "rows": [
+      {
+        "stage": "1-3",
+        "role": "branch",
+        "pattern": "rear",
+        "terrain": "grass",
+        "variant": 0,
+        "seed": 15888,
+        "preflight": true,
+        "idle": false,
+        "reason": "MONSTER_STUCK",
+        "result": "stuck",
+        "hp": 200,
+        "witness": {
+          "reason": "CHASE_STUCK",
+          "type": "walker",
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -12,
+              "kind": "turret_base",
+              "distance": 16.36307885049814
+            }
+          ],
+          "nearEnemies": 0
+        }
+      },
+      {
+        "stage": "1-3",
+        "role": "branch",
+        "pattern": "rear",
+        "terrain": "grass",
+        "variant": 1,
+        "seed": 120617,
+        "preflight": true,
+        "idle": false,
+        "reason": "MONSTER_STUCK",
+        "result": "stuck",
+        "hp": 193.4275,
+        "witness": {
+          "reason": "CHASE_STUCK",
+          "type": "walker",
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 0,
+              "row": -10,
+              "kind": "turret_base",
+              "distance": 0
+            }
+          ],
+          "nearEnemies": 3
+        }
+      },
+      {
+        "stage": "1-3",
+        "role": "branch",
+        "pattern": "rear",
+        "terrain": "grass",
+        "variant": 2,
+        "seed": 225346,
+        "preflight": true,
+        "idle": false,
+        "reason": "MONSTER_STUCK",
+        "result": "stuck",
+        "hp": 200,
+        "witness": {
+          "reason": "CHASE_STUCK",
+          "type": "walker",
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -9,
+              "kind": "sandbags",
+              "distance": 0
+            }
+          ],
+          "nearEnemies": 0
+        }
+      },
+      {
+        "stage": "1-8",
+        "role": "branch",
+        "pattern": "pincer",
+        "terrain": "grass",
+        "variant": 0,
+        "seed": 55483,
+        "preflight": true,
+        "idle": false,
+        "reason": "MONSTER_STUCK",
+        "result": "stuck",
+        "hp": 194.22500000000002,
+        "witness": {
+          "reason": "CHASE_STUCK",
+          "type": "walker",
+          "entryComplete": true,
+          "nearby": [
+            {
+              "col": 0,
+              "row": -21,
+              "kind": "sandbags",
+              "distance": 23.70682083118487
+            }
+          ],
+          "nearEnemies": 1
+        }
+      },
+      {
+        "stage": "1-8",
+        "role": "branch",
+        "pattern": "pincer",
+        "terrain": "grass",
+        "variant": 1,
+        "seed": 160212,
+        "preflight": true,
+        "idle": false,
+        "reason": "MONSTER_STUCK",
+        "result": "stuck",
+        "hp": 200,
+        "witness": {
+          "reason": "CHASE_STUCK",
+          "type": "runner",
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -9,
+              "kind": "crate",
+              "distance": 4.555348895309038
+            }
+          ],
+          "nearEnemies": 3
+        }
+      },
+      {
+        "stage": "1-8",
+        "role": "branch",
+        "pattern": "pincer",
+        "terrain": "grass",
+        "variant": 2,
+        "seed": 264941,
+        "preflight": true,
+        "idle": false,
+        "reason": "MONSTER_STUCK",
+        "result": "stuck",
+        "hp": 200,
+        "witness": {
+          "reason": "CHASE_STUCK",
+          "type": "runner",
+          "entryComplete": true,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -9,
+              "kind": "rock",
+              "distance": 23.16263987235456
+            }
+          ],
+          "nearEnemies": 3
+        }
+      },
+      {
+        "stage": "1-14",
+        "role": "development",
+        "pattern": "mixed",
+        "terrain": "asphalt",
+        "variant": 0,
+        "seed": 102997,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-14",
+        "role": "development",
+        "pattern": "mixed",
+        "terrain": "asphalt",
+        "variant": 1,
+        "seed": 207726,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-14",
+        "role": "development",
+        "pattern": "mixed",
+        "terrain": "asphalt",
+        "variant": 2,
+        "seed": 312455,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-21",
+        "role": "detour",
+        "pattern": "crossfire",
+        "terrain": "stone",
+        "variant": 0,
+        "seed": 158430,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-21",
+        "role": "detour",
+        "pattern": "crossfire",
+        "terrain": "stone",
+        "variant": 1,
+        "seed": 263159,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-21",
+        "role": "detour",
+        "pattern": "crossfire",
+        "terrain": "stone",
+        "variant": 2,
+        "seed": 367888,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-16",
+        "role": "development",
+        "pattern": "rear",
+        "terrain": "stone",
+        "variant": 0,
+        "seed": 118835,
+        "preflight": true,
+        "idle": true,
+        "local": {
+          "passed": false,
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ]
+        }
+      },
+      {
+        "stage": "1-16",
+        "role": "development",
+        "pattern": "rear",
+        "terrain": "stone",
+        "variant": 1,
+        "seed": 223564,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-16",
+        "role": "development",
+        "pattern": "rear",
+        "terrain": "stone",
+        "variant": 2,
+        "seed": 328293,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-24",
+        "role": "checkpoint",
+        "pattern": "boss",
+        "terrain": "stone",
+        "variant": 0,
+        "seed": 182187,
+        "preflight": true,
+        "idle": true
+      },
+      {
+        "stage": "1-24",
+        "role": "checkpoint",
+        "pattern": "boss",
+        "terrain": "stone",
+        "variant": 1,
+        "seed": 286916,
+        "preflight": false,
+        "flags": [
+          "DENSITY_TOO_FEW_ENEMIES"
+        ]
+      },
+      {
+        "stage": "1-24",
+        "role": "checkpoint",
+        "pattern": "boss",
+        "terrain": "stone",
+        "variant": 2,
+        "seed": 391645,
+        "preflight": true,
+        "idle": true
+      }
+    ]
+  },
+  "geometryTrial": {
+    "snapshot": "/tmp/dumshot-generation-geopatch-7QLU",
+    "labCoreSHA256": "8e0ad145b21604350a1d3af0e73a18cabec26c15d51be1cb37ed4d08eeaeff9b",
+    "command": "cd /tmp/dumshot-generation-geopatch-7QLU && timeout -s KILL 48s node geometry-audit.cjs /tmp/dumshot-generation-3491304-QDqW",
+    "summary": {
+      "summary": true,
+      "samples": 6,
+      "results": {
+        "old": {
+          "trials": 12,
+          "candidates": 3,
+          "clearedGeometry": 0,
+          "exactIdle": 0,
+          "allInputs": 0,
+          "local": 0
+        },
+        "new": {
+          "trials": 12,
+          "candidates": 11,
+          "clearedGeometry": 1,
+          "exactIdle": 0,
+          "allInputs": 0,
+          "local": 0
+        }
+      },
+      "elapsedMs": 31351
+    },
+    "rows": [
+      {
+        "stage": "1-3",
+        "role": "branch",
+        "terrain": "grass",
+        "pattern": "rear",
+        "variant": 0,
+        "seed": 15888,
+        "scenario": {
+          "seed": 1,
+          "mode": "real-no-input"
+        },
+        "before": {
+          "reason": "MONSTER_STUCK",
+          "hp": 200,
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -12,
+              "kind": "turret_base",
+              "distance": 16.36307885049814
+            }
+          ]
+        },
+        "old": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": false
+            },
+            {
+              "round": 1,
+              "candidate": false
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        },
+        "new": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": true,
+              "moved": 3,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 200,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 0,
+                    "row": -17,
+                    "kind": "rock",
+                    "distance": 0
+                  },
+                  {
+                    "col": 0,
+                    "row": -18,
+                    "kind": "crate",
+                    "distance": 10.111982712557577
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            },
+            {
+              "round": 1,
+              "candidate": true,
+              "moved": 7,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 200,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 3,
+                    "row": -10,
+                    "kind": "road_barrier",
+                    "distance": 2.7996727177434906
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        }
+      },
+      {
+        "stage": "1-3",
+        "role": "branch",
+        "terrain": "grass",
+        "pattern": "rear",
+        "variant": 1,
+        "seed": 120617,
+        "scenario": {
+          "seed": 1,
+          "mode": "real-no-input"
+        },
+        "before": {
+          "reason": "MONSTER_STUCK",
+          "hp": 193.4275,
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 0,
+              "row": -10,
+              "kind": "turret_base",
+              "distance": 0
+            }
+          ]
+        },
+        "old": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": true,
+              "moved": 0,
+              "reason": "MONSTER_OVERLAP",
+              "result": "timeout",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 189.4275,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 4,
+                    "row": -14,
+                    "kind": "barrel",
+                    "distance": 0
+                  }
+                ]
+              }
+            },
+            {
+              "round": 1,
+              "candidate": true,
+              "moved": 0,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 189.4275,
+              "witness": {
+                "entryComplete": true,
+                "nearby": [
+                  {
+                    "col": 2,
+                    "row": -6,
+                    "kind": "rock",
+                    "distance": 0
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        },
+        "new": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": true,
+              "moved": 2,
+              "reason": "MONSTER_OVERLAP",
+              "result": "timeout",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 191.4275,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 4,
+                    "row": -14,
+                    "kind": "barrel",
+                    "distance": 0
+                  }
+                ]
+              }
+            },
+            {
+              "round": 1,
+              "candidate": true,
+              "moved": 3,
+              "reason": "MONSTER_OVERLAP",
+              "result": "timeout",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 191.4275,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 0,
+                    "row": -14,
+                    "kind": "barrel",
+                    "distance": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        }
+      },
+      {
+        "stage": "1-3",
+        "role": "branch",
+        "terrain": "grass",
+        "pattern": "rear",
+        "variant": 2,
+        "seed": 225346,
+        "scenario": {
+          "seed": 1,
+          "mode": "real-no-input"
+        },
+        "before": {
+          "reason": "MONSTER_STUCK",
+          "hp": 200,
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -9,
+              "kind": "sandbags",
+              "distance": 0
+            }
+          ]
+        },
+        "old": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": false
+            },
+            {
+              "round": 1,
+              "candidate": true,
+              "moved": 0,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 200,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 4,
+                    "row": -12,
+                    "kind": "turret_base",
+                    "distance": 1.5563597990135918
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        },
+        "new": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": true,
+              "moved": 4,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 200,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 4,
+                    "row": -12,
+                    "kind": "turret_base",
+                    "distance": 26.1802024594744
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            },
+            {
+              "round": 1,
+              "candidate": true,
+              "moved": 5,
+              "reason": "IDLE_SURVIVED",
+              "result": "timeout",
+              "passed": false,
+              "geometryClear": true,
+              "hp": 198,
+              "witness": null
+            }
+          ],
+          "finalGeometryClear": true,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        }
+      },
+      {
+        "stage": "1-8",
+        "role": "branch",
+        "terrain": "grass",
+        "pattern": "pincer",
+        "variant": 0,
+        "seed": 55483,
+        "scenario": {
+          "seed": 1,
+          "mode": "real-no-input"
+        },
+        "before": {
+          "reason": "MONSTER_STUCK",
+          "hp": 194.22500000000002,
+          "entryComplete": true,
+          "nearby": [
+            {
+              "col": 0,
+              "row": -21,
+              "kind": "sandbags",
+              "distance": 23.70682083118487
+            }
+          ]
+        },
+        "old": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": false
+            },
+            {
+              "round": 1,
+              "candidate": false
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        },
+        "new": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": true,
+              "moved": 3,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 194.22500000000002,
+              "witness": {
+                "entryComplete": true,
+                "nearby": [
+                  {
+                    "col": 4,
+                    "row": -17,
+                    "kind": "road_barrier",
+                    "distance": 5.083209969053428
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            },
+            {
+              "round": 1,
+              "candidate": true,
+              "moved": 3,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 200,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 4,
+                    "row": -18,
+                    "kind": "barrel",
+                    "distance": 0
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        }
+      },
+      {
+        "stage": "1-8",
+        "role": "branch",
+        "terrain": "grass",
+        "pattern": "pincer",
+        "variant": 1,
+        "seed": 160212,
+        "scenario": {
+          "seed": 1,
+          "mode": "real-no-input"
+        },
+        "before": {
+          "reason": "MONSTER_STUCK",
+          "hp": 200,
+          "entryComplete": false,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -9,
+              "kind": "crate",
+              "distance": 4.555348895309038
+            }
+          ]
+        },
+        "old": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": false
+            },
+            {
+              "round": 1,
+              "candidate": false
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        },
+        "new": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": true,
+              "moved": 2,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 197.1125,
+              "witness": {
+                "entryComplete": true,
+                "nearby": [
+                  {
+                    "col": 2,
+                    "row": -5,
+                    "kind": "road_barrier",
+                    "distance": 5.255432483871758
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            },
+            {
+              "round": 1,
+              "candidate": false
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        }
+      },
+      {
+        "stage": "1-8",
+        "role": "branch",
+        "terrain": "grass",
+        "pattern": "pincer",
+        "variant": 2,
+        "seed": 264941,
+        "scenario": {
+          "seed": 1,
+          "mode": "real-no-input"
+        },
+        "before": {
+          "reason": "MONSTER_STUCK",
+          "hp": 200,
+          "entryComplete": true,
+          "nearby": [
+            {
+              "col": 4,
+              "row": -9,
+              "kind": "rock",
+              "distance": 23.16263987235456
+            }
+          ]
+        },
+        "old": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": false
+            },
+            {
+              "round": 1,
+              "candidate": false
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        },
+        "new": {
+          "trials": [
+            {
+              "round": 0,
+              "candidate": true,
+              "moved": 2,
+              "reason": "MONSTER_OVERLAP",
+              "result": "timeout",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 184.7375,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 4,
+                    "row": -13,
+                    "kind": "turret_base",
+                    "distance": 0
+                  }
+                ]
+              }
+            },
+            {
+              "round": 1,
+              "candidate": true,
+              "moved": 3,
+              "reason": "MONSTER_STUCK",
+              "result": "stuck",
+              "passed": false,
+              "geometryClear": false,
+              "hp": 188.8625,
+              "witness": {
+                "entryComplete": false,
+                "nearby": [
+                  {
+                    "col": 2,
+                    "row": -5,
+                    "kind": "road_barrier",
+                    "distance": 4.842507535491876
+                  }
+                ],
+                "reason": "CHASE_STUCK"
+              }
+            }
+          ],
+          "finalGeometryClear": false,
+          "exactIdlePassed": false,
+          "allInputs": null,
+          "local": null
+        }
+      }
+    ],
+    "invariants": "all legal repairs preserve obstacle and turret count/type/non-position parameters, spawn tick/type/count, route, source sides and single-side windows, compiled validity, density quality and required composition.",
+    "conclusion": "Rejected as quality optimization: 11/12 vs 3/12 legal trial candidates, geometry-only pass 1/6 vs 0/6, exact idle and LOCAL pass 0/6 on both. LOCAL screening was ineligible because no exact idle passed."
+  }
+}

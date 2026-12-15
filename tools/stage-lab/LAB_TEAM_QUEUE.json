@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle": 1,
+  "baseline": "3491304",
+  "engine": "5.34",
+  "items": [
+    {
+      "id": "INT-001",
+      "priority": "P0",
+      "status": "accepted",
+      "problem": "Certification accepted changed drafts, incomplete or duplicate cohort and missing strict fingerprint; growth cache reused changed predecessor context.",
+      "acceptance": "Actual plan, exact draft and context identity, independent counterexample tests rejected while authentic pass control remains valid. Legacy proof is rechecked rather than retroactively bound.",
+      "evidence": "reports/team-cycle-001-review.json"
+    },
+    {
+      "id": "GEN-001",
+      "priority": "P1",
+      "status": "rejected",
+      "problem": "Nominal obstacle relocation plus affected spawn reassignment improved legal candidates from 3/12 to 11/12 but no exact idle or local passes.",
+      "evidence": "reports/team-cycle-001-generation.json",
+      "next": "Do not enable as a default repair operator. Investigate actual runtime camera distance."
+    },
+    {
+      "id": "GEN-002",
+      "priority": "P1",
+      "status": "planned",
+      "problem": "Runtime scroll can pause when the player is pinned; nominal stage distance mispredicts obstacle position and ingress clearance.",
+      "acceptance": "Record actual camera distance and spawn/entry/witness collision; exact replay with changed layout, geometry and idle and local measured separately; preserve population, timing, collision and all proof gates. Test known passing control candidates too.",
+      "evidence": "reports/team-cycle-001-camera-drift.json"
+    },
+    {
+      "id": "PERF-001",
+      "priority": "P2",
+      "status": "accepted",
+      "problem": "Live worker utilization reports completed jobs only, omitting elapsed active work.",
+      "acceptance": "Synthetic heartbeat for one active and one completed worker accurately reports busy time without double-counting; do not claim higher production pass rate from telemetry alone.",
+      "evidence": "reports/team-cycle-001-review.json"
+    },
+    {
+      "id": "INT-002",
+      "priority": "P0-audit",
+      "status": "planned",
+      "problem": "Separate regionalGrowth fallback reads external growth catalog and persisted candidates; audit dependency identity of that fallback and proof revision invalidation cost. No production cache defect established in this path.",
+      "acceptance": "Pin exact fallback inputs or forbid stale reuse; maintain independent regression and avoid unnecessary rechecks for proven non-semantic changes."
+    }
+  ],
+  "lastReview": "reports/team-cycle-001-review.json"
+}

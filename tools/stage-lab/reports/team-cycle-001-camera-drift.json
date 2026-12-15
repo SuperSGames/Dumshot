@@ -1,0 +1,9 @@
+{
+  "scope": "Independent reviewer actual runtime camera distance diagnostic, not certification; fixed witness fixtures at baseline 3491304, engine 5.34, map seed 50, up to 1200 ticks.",
+  "rows": [
+    {"stage": "1-3", "firstOverlapTick": 680, "bornTick": 680, "enemy": "walker", "spawn": [380, -16], "nominalDistance": 544, "actualDistance": 400.80000000000354, "drift": 143.19999999999646, "actualBlocked": true, "nominalBlocked": false, "maxDrift": 559.1999999999964},
+    {"stage": "1-8", "firstOverlapTick": null, "maxDrift": 643.1999999999977}
+  ],
+  "diagnostic": "diagnostics/camera-drift-audit.cjs",
+  "limitation": "The original inline diagnostic was executed; the equivalent reusable script was syntax-checked. Nominal trajectory clearance is insufficient to guarantee actual runtime collision clearance. Full exact scenario replay remains required."
+}

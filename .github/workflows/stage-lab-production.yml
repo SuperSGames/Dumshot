@@ -14,7 +14,7 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/*.cjs', 'tools/stage-lab/lab-repair-approvals.json', 'tools/stage-core.cjs', 'tools/verify-stages.cjs', 'tools/combat-slice.cjs', 'index.html']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/*.cjs', 'tools/stage-lab/diagnostics/*.cjs', 'tools/stage-lab/lab-repair-approvals.json', 'tools/stage-core.cjs', 'tools/verify-stages.cjs', 'tools/combat-slice.cjs', 'index.html']
 permissions:
   contents: write
   actions: write
@@ -47,6 +47,8 @@ jobs:
           node tools/stage-lab/combat-slice.test.cjs
           node tools/stage-lab/candidate-policy.test.cjs
           node tools/stage-lab/test-region-batch.cjs
+          node tools/stage-lab/diagnostics/proof-binding-regression.cjs
+          node tools/stage-lab/diagnostics/proof-cache-regression.cjs
           node tools/stage-lab/test-tactical-proof.cjs
           node tools/verify-stages.test.cjs
       - name: Identify exact replay evidence revision

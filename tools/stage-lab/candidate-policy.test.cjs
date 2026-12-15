@@ -3,9 +3,10 @@ const assert=require("node:assert/strict");
 const policy=require("./candidate-policy.cjs");
 const flags=["MONSTER_STUCK"], witness={nearby:[{}]};
 const stage={id:"x",attempts:0,settings:{seed:1},lastFlags:flags,history:[{flags,detail:{witness}}],seedCandidate:{v:99}};
-const batch={schema:3,phase:"BUILD",steps:0,cohort:0,budget:10,stages:[stage],auditRevision:"collision-cache-10"};
+const batch={schema:3,productionRevision:522,phase:"BUILD",steps:0,cohort:0,budget:10,stages:[stage],auditRevision:"collision-cache-10"};
 let screens=0;
 const L={
+ proofRevision:()=>"mock-candidate-proof",
  repairCombatCandidate:(base,f,v,w)=>{assert.deepEqual(w,witness);return {v};},
  draftCandidate:({seed})=>({v:seed}),
  compile:d=>({definition:d}),spawnQuality:()=>({passed:true}),densityQuality:()=>({passed:true}),

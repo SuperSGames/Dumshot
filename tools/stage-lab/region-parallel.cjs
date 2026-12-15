@@ -10,7 +10,7 @@ try{const R=require(workerData.module).factory(require(workerData.core));let pro
 const batch=m.basePhase==="BUILD"||m.basePhase==="RECHECK"
  ?{auditRevision:b.auditRevision,productionRevision:b.productionRevision,stages:b.stages.filter(s=>s.id===m.id)}
  :b;
-parentPort.postMessage({evidence:m.candidateOnly?m.rows:undefined,telemetry,id:m.id,batch,baseCohort:m.baseCohort,basePhase:m.basePhase,baseSteps:m.baseSteps,baseStage:m.baseStage});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}`;
+parentPort.postMessage({evidence:m.candidateOnly?m.rows:undefined,telemetry,id:m.id,batch,baseCohort:m.baseCohort,basePhase:m.basePhase,baseSteps:m.baseSteps,baseStage:m.baseStage,baseProofContext:m.baseProofContext});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}});}catch(e){parentPort.postMessage({error:String(e.stack||e)});}`;
 function slot(journal){
  const w=new Worker(workerSource,{eval:true,workerData:{slice:require.resolve("../combat-slice.cjs"),module:require.resolve("./region-batch.cjs"),core:require.resolve("./lab-core.cjs"),journal,journalPath:require.resolve("./replay-journal.cjs")}});let failure=null,pending=null;
  w.on("message",m=>{if(!pending){if(m.error)failure=Error(m.error);return;}const p=pending;pending=null;m.error?p.reject(Error(m.error)):p.resolve(m);});
@@ -62,10 +62,13 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
   };
   const previews=[];
   const live=()=>{
-   const now=Date.now(),pending=new Set(b.recheckPending??[]);
+   const now=Date.now(),pending=new Set(b.recheckPending??[]),summary=R.summary(b),current=new Map((summary.stages??[]).map(s=>[s.id,s]));
+   // Include the elapsed part of in-flight jobs in a heartbeat, without
+   // mutating the completed-job accumulator (finally accounts for each job).
+   const elapsedBusy=busyByWorker.map((v,i)=>v+(jobs.has(i)?Math.max(0,now-jobs.get(i).started):0));
    const status={region,mapSeed,engine,policy,previews,queued:work.size,commit:process.env.LAB_COMMIT??process.env.GITHUB_SHA,
-    startedAt,streaming,scheduled,replayRevision:journal?.revision,workerBusyMs:busyByWorker.slice(),workerUtilization:busyByWorker.reduce((n,v)=>n+v,0)/Math.max(1,workers*(now-startedStep)),checkpointAt:fs.statSync(f).mtimeMs,finished,errors,jobs:[...jobs.values()],
-    rate:finished*60000/Math.max(1,now-startedAt),newLocalPasses,localPassesPerHour:newLocalPasses*3600000/Math.max(1,now-startedAt),certifiedStages:R.certified(b)?b.stages.length:0,runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:R.summary(b).counts,recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:!!s.local?.passed,growth:!!s.growth?.passed,strict:!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
+    startedAt,streaming,scheduled,replayRevision:journal?.revision,workerBusyMs:elapsedBusy,workerUtilization:Math.max(0,Math.min(1,elapsedBusy.reduce((n,v)=>n+v,0)/Math.max(1,workers*(now-startedStep)))),checkpointAt:fs.statSync(f).mtimeMs,finished,errors,jobs:[...jobs.values()],
+    rate:finished*60000/Math.max(1,now-startedAt),newLocalPasses,localPassesPerHour:newLocalPasses*3600000/Math.max(1,now-startedAt),certifiedStages:summary.counts.certified??(R.certified(b)?b.stages.length:0),runId:process.env.GITHUB_RUN_ID??null,updatedAt:new Date().toISOString(),phase:b.phase,cohort:b.cohort,steps:b.steps,workers,active:[...reserved].map(id=>b.stages.find(s=>s.id===id)?.displayId),auditRevision:b.auditRevision,blocker:b.blocker,counts:{...summary.counts},recheckPending:(b.recheckPending??[]).map(id=>b.stages.find(s=>s.id===id)?.displayId??id),stages:b.stages.map(s=>({id:s.displayId,timing:timings.get(s.id),pending:pending.has(s.id),choice:s.lastChoice,repairStats:s.repairStats,attempts:s.attempts,totalAttempts:s.totalAttempts??0,local:current.get(s.id)?.localCurrent??(!!s.local?.passed&&!pending.has(s.id)),status:current.get(s.id)?.status,growth:current.get(s.id)?.growthCurrent??!!s.growth?.passed,strict:current.get(s.id)?.strictCurrent??!!s.strict?.passed,flags:s.lastFlags,escalation:s.labAdaptive?.escalation,labRepairGate:gate.summary(s),labAdaptive:s.labAdaptive?{revision:s.labAdaptive.revision,last:s.labAdaptive.last,stats:s.labAdaptive.stats}:null,repair:s.history?.at(-1)?.action,learning:s.causalLearning?.at(-1)?{family:s.causalLearning.at(-1).family,context:s.causalLearning.at(-1).context,selected:s.causalLearning.at(-1).selected,rows:s.causalLearning.at(-1).rows,fullPassed:s.causalLearning.at(-1).fullPassed}:null}))};status.counts.local=status.stages.filter(s=>s.local&&!s.pending).length;
    const out=process.env.LAB_LIVE_PATH||path.join(path.dirname(f),"region-live-status.json");
    fs.writeFileSync(out+".tmp",JSON.stringify(status)+"\n");fs.renameSync(out+".tmp",out);
   };
@@ -84,7 +87,7 @@ function create(workers=5,{directory=path.join(__dirname,"region-batches"),basic
    // A stage gets an immutable snapshot for all variants and continuations.
    // New generations see completed peer evidence instead of waiting on a region-wide barrier.
    snapshots.set(id,structuredClone(b));
-   const base={id,generation:++scheduled,basicOnly,basePhase:phase,baseStage:R.targetStamp(s,phase),baseCohort:b.cohort,baseSteps:b.steps};
+   const base={id,generation:++scheduled,basicOnly,basePhase:phase,baseStage:R.targetStamp(s,phase),baseCohort:b.cohort,baseSteps:b.steps,...(["GROWTH","STRICT","CURVE"].includes(phase)?{baseProofContext:R.proofContext(b)}:{})};
    if(phase==="BUILD"&&!gate.blocked(s)){
     waves.set(id,[]);
     for(const variant of [0,1,2])work.push({...base,kind:"repair-candidate",variant,candidateOnly:true});

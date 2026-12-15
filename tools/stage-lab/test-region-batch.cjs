@@ -5,7 +5,7 @@ assert.ok(repairSettings(seed,["MONSTER_STUCK"],1).settings.tuning.entryClear>12
 assert.ok(repairSettings(seed,["UPGRADED_IDLE_CLEAR"],1).settings.tuning.pressure>1);
 assert.ok(repairSettings(seed,["GROWTH_ANSWER_FAIL"],1).settings.tuning.windup>1);
 const plan=["1-1","1-2"].map(id=>({id,displayId:id,tier:1,boss:false,duration:30,difficulty:1}));
-let fail=true;const fake={regionPlan:()=>plan,growthCatalog:()=>({policy:{}}),policyPreview:policy=>({policy}),spawnQuality:()=>({passed:true}),densityQuality:()=>({passed:true}),draftCandidate:s=>({id:s.displayId,seed:s.seed}),screenCandidate:d=>({passed:true,baseline:{fingerprint:d.id},simpleWinRate:.2,basic:{passed:true}}),regionalGrowth:()=>({audit:d=>{if(d.id==="1-2"&&fail){fail=false;return {passed:false,flags:["GROWTH_ANSWER_FAIL"],rows:[],errors:[]};}return {passed:true,paths:{missing:[]},uniqueBuilds:1,rows:[]};}}),compile:d=>({definition:d}),assess:d=>({qualityPassed:true,fingerprint:d.id,strictWarnings:[]}),similarities:()=>[],regionCurveAudit:()=>({passed:true,flags:[],measured:[{score:20}]})};
+let fail=true;const fake={proofRevision:()=>"fake-proof-v1",regionPlan:()=>plan,growthCatalog:()=>({policy:{}}),policyPreview:policy=>({policy}),spawnQuality:()=>({passed:true}),densityQuality:()=>({passed:true}),draftCandidate:s=>({id:s.displayId,seed:s.seed}),fingerprintDraft:d=>JSON.stringify(d),screenCandidate:d=>({passed:true,baseline:{fingerprint:JSON.stringify(d)},simpleWinRate:.2,basic:{passed:true}}),regionalGrowth:()=>({audit:d=>{if(d.id==="1-2"&&fail){fail=false;return {passed:false,flags:["GROWTH_ANSWER_FAIL"],rows:[],errors:[]};}return {passed:true,paths:{missing:[]},uniqueBuilds:1,rows:[]};}}),compile:d=>({definition:d}),assess:d=>({qualityPassed:true,fingerprint:JSON.stringify(d),strictWarnings:[]}),similarities:()=>[],regionCurveAudit:()=>({passed:true,flags:[],measured:[{score:20}]})};
 const runner=factory(fake);let b=runner.init({attempts:5}),invalidated=false;for(let i=0;i<30&&b.phase!=="COMPLETE";i++){runner.step(b);if(b.stages[1].lastFlags.includes("GROWTH_ANSWER_FAIL")){assert.equal(b.stages[0].growth,null);invalidated=true;}b=JSON.parse(JSON.stringify(b));}
 assert.equal(b.phase,"COMPLETE");assert.ok(invalidated);assert.equal(runner.exportBundle(b).stages.length,2);
 const blocked=runner.init({attempts:1});for(const s of blocked.stages)s.attempts=1;runner.step(blocked);assert.equal(blocked.phase,"BLOCKED");assert.throws(()=>runner.exportBundle(blocked));runner.extend(blocked,2);assert.equal(blocked.phase,"BUILD");
@@ -51,7 +51,7 @@ assert.deepEqual(runner.parallelTargets(old,4),[old.blueprint.entry]);
 const target=old.stages.find(s=>s.id===old.blueprint.entry), curveBatch=structuredClone(old);
 runner.step(curveBatch,{targetId:target.id});
 const curveResult={id:target.id,basePhase:"CURVE",baseCohort:old.cohort,
- baseStage:runner.targetStamp(target,"CURVE"),batch:curveBatch};
+ baseStage:runner.targetStamp(target,"CURVE"),baseProofContext:runner.proofContext(old),batch:curveBatch};
 const verified=runner.mergeCompleted(old,curveResult);
 assert(verified.accepted);
 assert.equal(runner.summary(verified.batch).counts.certified,2);
@@ -68,3 +68,39 @@ assert.deepEqual(runner.parallelTargets(fair,2),[peer.id,entry.id]);
 assert.deepEqual(runner.parallelTargets(fair,2,{basicOnly:true}),[peer.id,entry.id]);
 runner.step(fair);assert.equal(peer.attempts,1);assert.equal(entry.attempts,3);
 console.log("Failed entry does not preempt less-tested peers in either scheduler");
+
+// A valid complete control is tied to the entire plan and persisted inputs.
+const C=require('./region-certification.cjs');
+function rejects(change){const q=structuredClone(b);change(q);assert.equal(runner.certified(q),false);assert.throws(()=>runner.exportBundle(q),/not certified/);return q;}
+assert(runner.certified(JSON.parse(JSON.stringify(b))));
+for(const change of [q=>q.stages[0].draft.seed++,q=>q.stages.pop(),q=>q.stages[1]=structuredClone(q.stages[0]),q=>q.stages[0].id='foreign',q=>q.blueprint.entries.pop(),q=>delete q.stages[0].strict.fingerprint,q=>delete q.stages[0].local.draftDigest,q=>q.policy={changed:true},q=>q.previous.push({changed:true}),q=>q.older.push({changed:true}),q=>q.stages.reverse(),q=>q.curve.cohortDigest='stale'])rejects(change);
+// A field outside a compiled definition (e.g. progression/loadout/criteria)
+// must still invalidate the full draft digest, independently of compilation.
+for(const key of ['loadout','criteria','progression','answerPlan']){
+ const q=structuredClone(b),s=q.stages[0],original=s.local.fingerprint;
+ s.draft[key]={changed:true};
+ const reduced=factory({...fake,fingerprintDraft:d=>d.id===s.id?original:fake.fingerprintDraft(d)});
+ assert(!reduced.certified(q));
+}
+const tampered=rejects(q=>q.stages[0].draft.seed++);runner.upgradeAudit(tampered);assert.equal(tampered.phase,'BLOCKED');assert.equal(tampered.blocker.reason,'REGION_PROOF_MISMATCH');
+const truncated=rejects(q=>q.stages.pop());runner.upgradeAudit(truncated);assert.equal(truncated.phase,'BLOCKED');
+
+// Legacy proof migration preserves the actual draft, not a retrospectively
+// attached digest. Only a successful new screen can populate that digest.
+const legacy=structuredClone(b),oldDraft=structuredClone(legacy.stages[0].draft);
+delete legacy.stages[0].local.draftDigest;
+assert(runner.upgradeAudit(legacy));assert.equal(legacy.phase,'RECHECK');assert.deepEqual(legacy.recheckPending,[legacy.stages[0].id]);assert.deepEqual(legacy.stages[0].draft,oldDraft);assert(!legacy.stages[0].local.draftDigest);assert(!legacy.stages[0].growth);assert(!legacy.curve);assert.equal(runner.summary(legacy).counts.local,1);assert.equal(runner.summary(legacy).counts.legacyLocal,1);assert.equal(runner.summary(legacy).stages[0].status,"RECHECK_PENDING");
+runner.upgradeAudit(legacy);assert.deepEqual(legacy.recheckPending,[legacy.stages[0].id]);
+runner.step(legacy);assert.equal(legacy.stages[0].local.draftDigest,C.draftDigest(fake,legacy,oldDraft));assert(!runner.certified(legacy));
+
+// A worker may return an otherwise valid CURVE result from an obsolete
+// predecessor snapshot with the same numeric cohort. Reject it, not replace
+// the coordinator's inputs with the old batch.
+const staleContext=structuredClone(old);staleContext.previous.push({new:true});
+assert(!runner.mergeCompleted(staleContext,curveResult).accepted);
+const staleDisplay=structuredClone(b);staleDisplay.previous.push({changed:true});runner.upgradeAudit(staleDisplay);assert.equal(staleDisplay.phase,'BLOCKED');const staleSummary=runner.summary(staleDisplay);assert.equal(staleSummary.counts.local,2);assert.equal(staleSummary.counts.growth,0);assert.equal(staleSummary.counts.strict,0);assert(staleSummary.stages.every(s=>s.status==='LOCAL_ONLY'&&!s.growthCurrent&&!s.strictCurrent));
+const wrongStrict=structuredClone(b);wrongStrict.phase='STRICT';wrongStrict.stages[0].strict=null;wrongStrict.curve=null;
+const noFingerprint=factory({...fake,assess:()=>({qualityPassed:true})});noFingerprint.step(wrongStrict);assert.equal(wrongStrict.phase,'BLOCKED');assert.equal(wrongStrict.blocker.reason,'STRICT_PROOF_MISMATCH');
+let calls=0;const lightweight=factory({...fake,fingerprintDraft:d=>{calls++;return fake.fingerprintDraft(d);}});lightweight.summary(lightweight.init());assert.equal(calls,0,'BUILD summary must not compile drafts');
+console.log('Full draft/cohort identity, plan, migration and stale-worker proof checks passed');
+const missingFingerprint=structuredClone(b);delete missingFingerprint.stages[0].strict.fingerprint;runner.upgradeAudit(missingFingerprint);const missingFingerprintSummary=runner.summary(missingFingerprint);assert.equal(missingFingerprint.phase,'BLOCKED');assert.equal(missingFingerprintSummary.counts.strict,1);assert.equal(missingFingerprintSummary.stages[0].status,'GROWTH_PASSED');

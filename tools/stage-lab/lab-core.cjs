@@ -77,6 +77,23 @@ function legacyDraft(input={}){
  }
  
 const entrySide=(x,y)=>x<0?"left":x>414?"right":y<0?"front":y>=680?"rear":"inside";
+const edgeNames=["front","left","rear","right"];
+const edgeSlots={front:[35,85,135,185,235,285,335,380].map(x=>[x,-16]),rear:[35,85,135,185,235,285,335,380].map(x=>[x,680]),left:[70,135,200,265,330,395,460,525,590].map(y=>[-16,y]),right:[70,135,200,265,330,395,460,525,590].map(y=>[430,y])};
+// Conservative straight-entry prior: a full-tile envelope, not collision proof.
+function entranceSamples(w,entryClear){
+ if(w.type==="boss"||w.screenPattern)return [[w.tick,w.anchorX,w.anchorY,24]];
+ const result=[],r=Math.max(14,entryClear),speed=C.enemies[w.type]?.speed??57;
+ for(let i=0;i<w.count;i++){const [t,x,y]=w.entries?.[i]??[w.tick+i*w.spacing,w.anchorX+i*(w.stepX||0),w.anchorY+i*(w.stepY||0)];
+  const tx=x<0?70:x>414?344:x,ty=y<0?80:y>=680?596:y;
+  const len=Math.hypot(tx-x,ty-y),steps=Math.max(1,Math.ceil(len/speed*60/4));
+  for(let j=0;j<=steps;j++){const f=j/steps;result.push([t+Math.round(f*len/speed*60),x+(tx-x)*f,y+(ty-y)*f,r+4]);}
+ }return result;
+}
+function crossesEntrance(samples,col,row,distance){return samples.some(([t,x,y,r])=>{const top=680+row*82.8+distance(t);return x+r>col*82.8&&x-r<(col+1)*82.8&&y+r>top&&y-r<top+82.8;});}
+function blockedEntrance(w,e,entryClear,objects,distance){
+ const samples=entranceSamples({...w,count:1,entries:[e]},entryClear);
+ return objects.some(o=>Array.from({length:OBSTACLES[o.kind]??1},(_,i)=>i).some(i=>crossesEntrance(samples,o.col+i,o.row,distance)));
+}
 function spawnQuality(def){
  const e=def.spawns.filter(z=>!["tank","boss"].includes(z[1])),sides=new Set(),flags=[],repeated=[];
  for(let i=0;i<e.length;i++){const a=e[i],side=entrySide(a[2],a[3]);sides.add(side);if(side==="inside")flags.push("INTERIOR_ZOMBIE_SPAWN");for(let j=i-1;j>=0&&a[0]-e[j][0]<=60;j--){const b=e[j];if(Math.hypot(a[2]-b[2],a[3]-b[3])<42){repeated.push([b[0],a[0],side]);break;}}}
@@ -218,18 +235,6 @@ function draftCandidate(input={}){
   d.criteria.requireProjectileContrast=!intro;
  }
  
- // Reserve the full entrance trajectory, not just the spawn point outside the screen.
- const entranceSamples=w=>{
-  if(w.type==="boss"||w.screenPattern)return [[w.tick,w.anchorX,w.anchorY,24]];
-  const result=[],r=Math.max(14,d.tuning.entryClear),speed= w.type==="runner"?82:w.type==="animal"?90:w.type==="clown"?37:57;
-  for(let i=0;i<w.count;i++){const [t,x,y]=w.entries?.[i]??[w.tick+i*w.spacing,w.anchorX+i*(w.stepX||0),w.anchorY+i*(w.stepY||0)];
-   const tx=x<0?70:x>414?344:x,ty=y<0?80:y>=680?596:y;
-   const len=Math.hypot(tx-x,ty-y),steps=Math.max(1,Math.ceil(len/speed*60/4));
-   for(let j=0;j<=steps;j++){const f=j/steps;result.push([t+Math.round(f*len/speed*60),x+(tx-x)*f,y+(ty-y)*f,r+4]);}
-  }return result;
- };
- const crosses=(samples,col,row)=>samples.some(([t,x,y,r])=>{const top=680+row*82.8+distance(t);return x+r>col*82.8&&x-r<(col+1)*82.8&&y+r>top&&y-r<top+82.8;});
- 
  // Choose safe object cells along the whole scrolling route.
  // Preserve staggered, physically open projectile lanes. Cover is still allocated around them.
  const fireLanes=[];
@@ -270,8 +275,7 @@ function draftCandidate(input={}){
   if(place(best.col,best.row))for(const s of best.seen)s.count++;else candidates.splice(candidates.indexOf(best),1);
  }
  // A packet is a timing group, not a column of identical spawn points.
-  const previous=[],edgeNames=["front","left","rear","right"];
-  const edgeSlots={front:[35,85,135,185,235,285,335,380].map(x=>[x,-16]),rear:[35,85,135,185,235,285,335,380].map(x=>[x,680]),left:[70,135,200,265,330,395,460,525,590].map(y=>[-16,y]),right:[70,135,200,265,330,395,460,525,590].map(y=>[430,y])};
+  const previous=[],objects=[...d.turrets,...d.obstacles];
   for(const w of d.waves){if(w.type==="boss"||w.screenPattern)continue;
    const preferred=edgeNames.includes(w.side)?w.side:"front",others=edgeNames.filter(s=>s!==preferred),n=w.count,entries=[];let last=w.tick-1;
    for(let i=0;i<n;i++){
@@ -279,7 +283,7 @@ function draftCandidate(input={}){
     const sidePlan=i===0||i%3===1?preferred:others[(i+phaseOffset+d.attempt)%others.length],choices=[];
     for(const side of edgeNames)for(const [x,y] of edgeSlots[side]){
      if(previous.some(a=>Math.abs(t-a[0])<=60&&Math.hypot(x-a[1],y-a[2])<50))continue;
-     const e=[t,x,y];const samples=entranceSamples({...w,count:1,entries:[e]});if([...d.turrets,...d.obstacles].some(o=>Array.from({length:OBSTACLES[o.kind]??1},(_,i)=>i).some(i=>crosses(samples,o.col+i,o.row))))continue;
+     const e=[t,x,y];if(blockedEntrance(w,e,d.tuning.entryClear,objects,distance))continue;
      const recent=previous.filter(a=>Math.abs(t-a[0])<=150&&entrySide(a[1],a[2])===side).length;
      choices.push({e,score:(side===sidePlan?0:2)+recent*.55+layout()});
     }
@@ -343,6 +347,8 @@ function compile(d){
  const definition={gridCols:5,tier:d.tier,duration:d.duration,spawns,obstacles,turrets,...(d.combatProfile==="hybrid-v2"?(d.tier===3?{bossEncounter:true}:{survival:true}):{}),economy:copy(reward),route:copy(d.route),design:{pattern:d.pattern,terrain:d.terrain,revision:d.revision,...(d.packBurst===true&&d.combatProfile==="hybrid-v2"&&d.tier!==3?{packBurst:true}:{}),...(hybrid?{combatProfile:d.combatProfile,...(d.combatProfile==="hybrid-v2"?{balance:"horde-v1"}:{})}:{}),...(d.background?{background}:{}),...(d.finaleTank===true?{finaleTank:true,finaleHp:d.finaleHp??3}:{}),...(d.environment?{environment:copy(d.environment)}:{})}};
  return {id:d.id,definition,unsupported:[...new Set(unsupported)]};
 }
+const proofRevision=require("./region-certification.cjs").engineRevision;
+function fingerprintDraft(d){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");return C.fingerprint(b.definition);}
 function audit(d,route=d.route){const result=replay(d,route),byId=new Map();for(const e of result.trace){if(e.event==="launch")byId.set(e.id,{...e,outcome:"active",endTick:null,minClearance:null});else if(byId.has(e.id)){const b=byId.get(e.id);b.outcome=e.event;b.endTick=e.tick;b.minClearance=e.minClearance;}}return {result:result.result,threats:result.threats,projectiles:[...byId.values()],warnings:result.trace.filter(e=>e.event==="warning"),firstHit:result.trace.find(e=>e.event==="hit")||null};}
 function proven(d){const q=economy.resolve(d.id,d.progression??{});fail(economy.key(q.build)===economy.key(d.loadout),"requested loadout does not match coin proof");return q;}
 function solverAudit(d,mode="minimum",level="deep"){const b=compile(d);fail(!b.unsupported.length,"unsupported combat");fail(["minimum","primary"].includes(mode),"invalid solver build");const q=mode==="minimum"?economy.resolve(d.id,{...(d.progression??{}),endlessRuns:[]},"boss","save"):proven(d);const result=solver.portfolio(d.id,b.definition,q.state,{level});return {...result,mode,build:q.build,coins:q.coins,definitionFingerprint:C.fingerprint(b.definition),version:C.version};}
@@ -662,7 +668,7 @@ function regionalGrowth(extraDrafts=[]){
   const base=JSON.parse(fs.readFileSync(path.join(__dirname,"growth-catalog.json"),"utf8"));fail(base.schema===1&&Array.isArray(base.drafts),"growth catalog");
   const names=base.drafts.filter(x=>typeof x==="string"&&/^examples\/[a-z0-9-]+\.json$/.test(x)),dir=path.join(__dirname,"drafts");
   if(fs.existsSync(dir))names.push(...fs.readdirSync(dir).filter(x=>/^[1-9][0-9]*-[0-4]-r[1-9][0-9]*\.json$/.test(x)).sort((a,b)=>Number(a.match(/-r(\d+)/)[1])-Number(b.match(/-r(\d+)/)[1])).map(x=>"drafts/"+x));
-  const batches=path.join(__dirname,"region-batches"),certified=[];if(fs.existsSync(batches))for(const name of fs.readdirSync(batches).filter(x=>/^region-[1-9][0-9]*-seed-[0-9]+\.json$/.test(x))){const q=JSON.parse(fs.readFileSync(path.join(batches,name),"utf8"));if(q.phase==="COMPLETE"&&q.stages?.length&&q.stages.every(s=>s.strict?.passed&&s.strict.cohort===q.cohort&&s.growth?.passed&&s.growth.cohort===q.cohort&&s.strict.fingerprint===s.local?.fingerprint))certified.push(...q.stages.map(s=>s.draft));}return [...names.map(x=>JSON.parse(fs.readFileSync(path.join(__dirname,x),"utf8"))),...certified,...extraDrafts];
+  const batches=path.join(__dirname,"region-batches"),certified=[],check=require("./region-certification.cjs").certified;if(fs.existsSync(batches))for(const name of fs.readdirSync(batches).filter(x=>/^region-[1-9][0-9]*-seed-[0-9]+\.json$/.test(x))){const q=JSON.parse(fs.readFileSync(path.join(batches,name),"utf8"));if(check({regionPlan,fingerprintDraft,proofRevision},q))certified.push(...q.stages.map(s=>s.draft));}return [...names.map(x=>JSON.parse(fs.readFileSync(path.join(__dirname,x),"utf8"))),...certified,...extraDrafts];
  };
  const snapshot=readDrafts();return require("./regional-growth.cjs").factory(C,economy,compile,idleDeathTest,combatRhythm,()=>snapshot);
 }
@@ -841,7 +847,7 @@ function repairLocalRoute(d,others=[],initial=null){
 // Open an observed edge corridor rather than repeatedly relocating one spawn.
 // Move only the measured blocker (rock, cover or turret base), preserve object
 // population and turret behavior; the actual replay must prove the repair.
-function repairBlockerCorridor(d,witness,round=0){
+function moveBlockerCorridor(d,witness,round=0){
  if(!witness?.nearby?.length)return null;
  const q=copy(d),objects=[...(q.obstacles??[]),...(q.turrets??[])];
  const source=witness.nearby.find(n=>objects.some(o=>o.col===n.col&&o.row===n.row));
@@ -856,7 +862,44 @@ function repairBlockerCorridor(d,witness,round=0){
  }
  if(!candidates.length)return null;
  [o.col,o.row]=candidates[Math.abs(round)%candidates.length];q.revision=(q.revision??1)+1;
+ return q;
+}
+function repairBlockerCorridor(d,witness,round=0){
+ const q=moveBlockerCorridor(d,witness,round);if(!q)return null;
  try{const b=compile(q);if(b.unsupported.length||!spawnQuality(b.definition).passed||!densityQuality(q,b.definition).passed)return null;}catch{return null;}
+ return q;
+}
+// A moved blocker can make a different entry unsafe. Reserve all unaffected
+// entries, then relocate only the predicted conflicts, never their timing or
+// enemy types. This operator is a measured candidate, not an extra pass rule.
+function repairBlockerEntrances(d,witness,round=0){
+ const q=moveBlockerCorridor(d,witness,round);if(!q)return null;
+ const scrollDef={duration:q.duration,spawns:q.waves.filter(w=>w.type==="boss").map(w=>[w.tick,"boss"])},distance=t=>C.stageDistance(scrollDef,t);
+ const objects=[...q.turrets,...q.obstacles],safe=[],conflicts=[],entryClear=q.tuning?.entryClear??12;
+ for(const w of q.waves){
+  if(w.screenPattern||["boss","tank"].includes(w.type))continue;
+  // Never regenerate or reinterpret non-dispersed legacy formations.
+  if(!Array.isArray(w.entries))return null;
+  for(const e of w.entries)(blockedEntrance(w,e,entryClear,objects,distance)?conflicts:safe).push({w,e});
+ }
+ if(!conflicts.length)return null;
+ // Reserve safe future entries as well as already processed entries, so a
+ // conflict cannot be repaired by shifting an unaffected entry out of place.
+ for(const {w,e} of conflicts.sort((a,b)=>a.e[0]-b.e[0])){
+  const [t,ox,oy]=e,side=entrySide(ox,oy),choices=[];
+  for(const name of edgeNames)for(const [x,y] of edgeSlots[name]){
+   if(safe.some(({e:a})=>Math.abs(t-a[0])<=60&&Math.hypot(x-a[1],y-a[2])<42))continue;
+   if(blockedEntrance(w,[t,x,y],entryClear,objects,distance))continue;
+   choices.push({x,y,score:(name===side?0:1000)+Math.hypot(x-ox,y-oy)});
+  }
+  choices.sort((a,b)=>a.score-b.score);
+  if(!choices.length)return null;
+  [e[1],e[2]]=[choices[0].x,choices[0].y];safe.push({w,e});
+ }
+ try{
+  const before=spawnQuality(compile(d).definition),b=compile(q),after=spawnQuality(b.definition);
+  if(b.unsupported.length||!after.passed||before.sides.some(s=>!after.sides.includes(s))||after.singleSideWindows>before.singleSideWindows||!densityQuality(q,b.definition).passed)return null;
+ }catch{return null;}
  return q;
 }
 // Target actual failure causes without throwing away otherwise usable geometry.
@@ -1038,6 +1081,6 @@ function previewMargin(d,geometry=false,observed=null){
  }
  return worst;
 }
-return {repairBlockerCorridor,refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
+return {proofRevision,fingerprintDraft,repairBlockerEntrances,repairBlockerCorridor,refineWindow,previewRoute,previewMargin,allowsRepeatedMovement,simpleRouteLimit,previewIdle,requiredComposition,measuredRepair,researchAudit,researchCatalog,researchTimelinePlan,researchDiversity,researchStageDiversity,repairCombatCandidate,repairLocalRoute,weaponRouteProbe,candidateGrowth,spawnQuality,crowdFrame,regionCurveAudit,regionPlan,screenCandidate,regionalGrowth,basicGate,regionalGrowthAudit,draftCandidate,regionalStage,readRequiredRules,stuckMonitor,idleDeathTest,mandatoryGate,combatRhythm,terrainQuality,densityQuality,TYPES,FORMATIONS,MOTIONS,TURRETS,FIRE,THEMES,PATTERNS,OBSTACLES,LIMITS,newDraft,compile,assess,signature,replay,search,curve,audit,economyQuote,growthCompare,growthCatalog,policyPreview,endlessTest,precisionAudit,refineDraft,spatialAudit,growthPrecision,reactionAudit,corridorAudit,similarities,rewardAudit,experienceAudit,playtestPrepare,playtestReview,pacingRepair,investmentAudit,solverAudit};
 }
 module.exports=labFactory(loadCore(),verifyStage);
