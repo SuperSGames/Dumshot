@@ -14,7 +14,7 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/*.cjs', 'tools/stage-lab/lab-repair-approvals.json', 'tools/stage-core.cjs', 'tools/verify-stages.cjs', 'index.html']
+    paths: ['.github/workflows/stage-lab-production.yml', 'tools/stage-lab/*.cjs', 'tools/stage-lab/lab-repair-approvals.json', 'tools/stage-core.cjs', 'tools/verify-stages.cjs', 'tools/combat-slice.cjs', 'index.html']
 permissions:
   contents: write
   actions: write
@@ -40,6 +40,22 @@ jobs:
         run: node tools/stage-lab/adaptive-review.cjs
       - name: Verify production health policy
         run: node tools/stage-lab/production-health.cjs --test
+      - name: Verify streaming scheduler, durable replay and unchanged gates
+        run: |
+          node tools/stage-lab/test-streaming-lab.cjs
+          node tools/stage-lab/test-replay-journal.cjs
+          node tools/stage-lab/combat-slice.test.cjs
+          node tools/stage-lab/candidate-policy.test.cjs
+          node tools/stage-lab/test-region-batch.cjs
+          node tools/verify-stages.test.cjs
+      - name: Identify exact replay evidence revision
+        id: replay-revision
+        run: echo "revision=$(node -e 'console.log(require("./tools/stage-lab/replay-journal.cjs").revision())')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: tools/stage-lab/region-batches/.cache/replay-proof/${{ steps.replay-revision.outputs.revision }}
+          key: dumshot-replay-${{ runner.os }}-${{ steps.replay-revision.outputs.revision }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: dumshot-replay-${{ runner.os }}-${{ steps.replay-revision.outputs.revision }}-
       - name: Verify shared engine and integrated research engine
         id: preflight
         shell: bash
@@ -53,7 +69,9 @@ jobs:
           node - <<'NODE'
           const fs=require('fs');
           const b=JSON.parse(fs.readFileSync('tools/stage-lab/region-batches/region-1-seed-50.json','utf8'));
-          const done=b.productionRevision===522&&b.auditRevision==='crowd-navigation-4'&&b.phase==='COMPLETE'&&b.stages.length===24&&b.curve?.passed&&b.curve.cohort===b.cohort&&b.stages.every(s=>s.strict?.passed&&s.growth?.passed&&s.strict.cohort===b.cohort&&s.growth.cohort===b.cohort&&s.strict.fingerprint===s.local?.fingerprint)&&fs.existsSync('tools/stage-lab/region-batches/region-1-seed-50-qualified.json');
+          const R=require('./tools/stage-lab/region-batch.cjs').factory(require('./tools/stage-lab/lab-core.cjs'));
+          const qualified='tools/stage-lab/region-batches/region-1-seed-50-qualified.json';
+          const done=b.stages.length===24&&R.certified(b)&&fs.existsSync(qualified)&&JSON.stringify(R.exportBundle(b))===JSON.stringify(JSON.parse(fs.readFileSync(qualified,'utf8')));
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'done='+Boolean(done)+'\n');
           NODE
       - name: Run latest causal regional production (all 24 stages)
@@ -142,6 +160,11 @@ jobs:
             tools/stage-lab/region-batches/region-1-seed-50.json
             tools/stage-lab/region-batches/region-1-seed-50-qualified.json
           retention-days: 7
+      - uses: actions/cache/save@v4
+        if: always() && steps.completion.outputs.done != 'true' && steps.replay-revision.outputs.revision != '' && steps.health.outputs.kind != 'REPLAY_INTEGRITY_FAILURE'
+        with:
+          path: tools/stage-lab/region-batches/.cache/replay-proof/${{ steps.replay-revision.outputs.revision }}
+          key: dumshot-replay-${{ runner.os }}-${{ steps.replay-revision.outputs.revision }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Check execution status
         if: always() && steps.completion.outputs.done != 'true'
         run: |

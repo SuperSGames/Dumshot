@@ -2,6 +2,7 @@
 const fs=require("node:fs");
 function classify({exit,log="",preflight="OK",checkpoint="success"}){
  if(checkpoint==="failure")return {kind:"CHECKPOINT_WRITE_FAILED",retry:false,action:"Inspect git conflict and preserve actual progress"};
+ if(/conflicting deterministic replay evidence|incomplete replay returned without yielding/i.test(log))return {kind:"REPLAY_INTEGRITY_FAILURE",retry:false,action:"Quarantine replay cache and compare independent battle outputs before resuming"};
  if(preflight!=="OK"||/core anchor changed|anchors changed|SyntaxError|Cannot find module|ReferenceError|TypeError/i.test(log))return {kind:"CODE_OR_ENGINE_FAILURE",retry:false,action:"Repair exact failing code and add a regression test"};
  if(/heap out of memory|ERR_WORKER_OUT_OF_MEMORY|allocation failed|regional worker exited/i.test(log)||exit===137)return {kind:"RESOURCE_OR_WORKER_FAILURE",retry:true,workers:2,action:"Resume checkpoint with fewer workers"};
  if(exit===2)return {kind:"PRODUCTION_BLOCKED",retry:false,action:"Analyze persisted blocker and repair policy"};
@@ -19,7 +20,9 @@ if(require.main===module){
   assert.equal(classify({exit:0,checkpoint:"failure"}).kind,"CHECKPOINT_WRITE_FAILED");
   assert.equal(classify({exit:0,preflight:"FAILED"}).retry,false);
   assert.equal(classify({exit:1}).retry,true);
-  console.log("Production health: 8 tests passed");
+  assert.equal(classify({exit:1,log:"conflicting deterministic replay evidence"}).kind,"REPLAY_INTEGRITY_FAILURE");
+  assert.equal(classify({exit:1,log:"conflicting deterministic replay evidence"}).retry,false);
+  console.log("Production health: 10 tests passed");
  }else{
   const read=p=>fs.existsSync(p)?fs.readFileSync(p,"utf8"):"";
   const log=read("/tmp/stage-lab-preflight.log")+"\n"+read("/tmp/stage-lab-production.log");

@@ -49,6 +49,11 @@ const moving=verifyStage(movingCore,id,def,state,{fastReject:true,maxSimpleWinRa
 assert(moving.passed);
 assert(moving.candidateSummary.some(x=>x.name.startsWith("sweep-")&&x.won));
 assert(!moving.candidateSummary.some(x=>x.name.startsWith("hold-")&&x.won));
+// Also test the dangerous inverse order: a cached successful loose screen
+// must not satisfy a new stricter cap. A fresh engine identity clears memo.
+const inverseCore={...movingCore};
+assert(verifyStage(inverseCore,id,def,state,{fastReject:true,maxSimpleWinRate:1}).passed);
+assert.deepEqual(verifyStage(inverseCore,id,def,state,{fastReject:true,maxSimpleWinRate:.35}).warnings,["SIMPLE_ROUTE_WIN_RATE"]);
 const L=require("./stage-lab/lab-core.cjs");
 for(const seed of [42,50,12345]){
  const [entry,...others]=L.regionPlan(1,seed);

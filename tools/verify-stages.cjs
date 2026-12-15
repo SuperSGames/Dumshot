@@ -9,8 +9,9 @@ function verifyStage(C,id,d,state=null,options={}){
  let memo=verifyMemo.get(C);if(!memo){memo=new Map();verifyMemo.set(C,memo);}
  const key=JSON.stringify([id,d,state]),fast=!!options.fastReject;
  const rejectKey="reject:"+JSON.stringify(options.maxSimpleWinRate??null)+":"+key;
- const screenKey="screen:"+key;
- const hit=memo.get(key)??(fast?(memo.get(screenKey)??memo.get(rejectKey)):null);
+ // A successful loose screen is not evidence for a tighter simple-route cap.
+ const screenKey="screen:"+JSON.stringify(options.maxSimpleWinRate??null)+":"+key;
+ const hit=fast?(memo.get(screenKey)??memo.get(rejectKey)):memo.get(key);
  if(hit)return JSON.parse(JSON.stringify(hit));
  const result=verifyUncached(C,id,d,state,options);
  memo.set(result.partial?rejectKey:fast?screenKey:key,JSON.parse(JSON.stringify(result)));

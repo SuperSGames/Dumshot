@@ -62,7 +62,7 @@ function factory(L){
  s.settings=next.settings;s.history.push({phase,flags:s.lastFlags,action:next.action,attempt:s.attempts,...(detail?{detail}: {})});if(s.history.length>30)s.history.shift();const changed=!!s.draft;s.draft=null;s.local=null;s.phase="BUILD";if(changed)invalidate(b);b.phase="BUILD";}
  function adoptCandidate(b,d){const s=b.stages.find(q=>q.id===d.id);if(!s||gate.blocked(s)||s.local?.passed||Boolean(s.boss)!==(d.tier===3)||(d.progression?.mapSeed??42)!==b.mapSeed)return false;if(JSON.stringify(d.progression?.policy)!==JSON.stringify(b.policy))return false;const planned=b.blueprint?.entries.find(e=>e.id===d.id)?.settings;if(planned&&(d.pattern!==planned.pattern||d.terrain!==planned.terrain||d.duration!==planned.duration))return false;const r=L.screenCandidate(d,b.stages.filter(q=>q!==s&&q.draft).map(q=>q.draft));if(!r.passed)return false;s.draft=copy(d);s.local={passed:true,fingerprint:r.baseline.fingerprint,simpleWinRate:r.simpleWinRate,basic:r.basic};s.phase="LOCAL_ONLY";s.lastFlags=[];s.history.push({phase:"IMPORT",action:"REVALIDATED_SAVED_CANDIDATE",attempt:s.attempts});invalidate(b);b.phase="BUILD";return true;}
  function certified(b){
-  return b.phase==="COMPLETE"&&b.curve?.passed===true&&b.curve.evidenceRevision===1&&b.curve.cohort===b.cohort&&
+  return b.productionRevision===522&&b.auditRevision===AUDIT_REVISION&&b.phase==="COMPLETE"&&b.curve?.passed===true&&b.curve.evidenceRevision===1&&b.curve.cohort===b.cohort&&
    b.stages.length>0&&b.stages.every(s=>s.local?.passed&&s.strict?.passed&&s.strict.fingerprint===s.local.fingerprint&&
     s.strict.cohort===b.cohort&&s.growth?.passed&&s.growth.cohort===b.cohort);
  }

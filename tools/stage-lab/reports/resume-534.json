@@ -1,0 +1,358 @@
+{
+  "engine": "5.34",
+  "mapSeed": 50,
+  "sourceCommit": "73774082f51e11c36ca80752a09c993f6dee44c0",
+  "scope": "Current-engine local revalidation and entry growth diagnostic. No region certification.",
+  "entry": {
+    "stage": "1-1",
+    "attemptsBeforeCausalRepair": 8,
+    "baseline": {
+      "result": "won",
+      "hp": 200,
+      "seconds": 37.666666666666664
+    },
+    "repair": {
+      "selected": "reachable-fan",
+      "rows": [
+        {
+          "kind": "reachable-fan",
+          "key": "f367c787",
+          "score": 10000,
+          "gain": 10000,
+          "result": "lost",
+          "hp": 0,
+          "seconds": 36.63333333333333,
+          "fullPassed": true,
+          "fullFlags": [],
+          "regressed": false
+        },
+        {
+          "kind": "cover-missed-aim-line",
+          "key": "49a2f04b",
+          "score": 18.000000000000004,
+          "gain": 18.000000000000004,
+          "result": "won",
+          "hp": 164,
+          "seconds": 37.666666666666664
+        },
+        {
+          "kind": "relocate-zero-hit-turret",
+          "key": "e7fe439c",
+          "score": 0,
+          "gain": 0,
+          "result": "won",
+          "hp": 200,
+          "seconds": 37.666666666666664
+        },
+        {
+          "kind": "vary-large-enemy-attack",
+          "key": "f938a92a",
+          "score": 0,
+          "gain": 0,
+          "result": "won",
+          "hp": 200,
+          "seconds": 37.666666666666664
+        }
+      ],
+      "passed": true,
+      "fingerprint": "f367c787",
+      "idleRows": 12,
+      "idleResults": [
+        {
+          "seed": 50,
+          "mode": "real-no-input",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 50,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 42,
+          "mode": "real-no-input",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 42,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 12345,
+          "mode": "real-no-input",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 12345,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 289971689,
+          "mode": "real-no-input",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 289971689,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 314159265,
+          "mode": "real-no-input",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 314159265,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 987654321,
+          "mode": "real-no-input",
+          "result": "lost",
+          "hp": 0
+        },
+        {
+          "seed": 987654321,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "hp": 0
+        }
+      ],
+      "movementSweeps": [
+        {
+          "name": "sweep-380-120-false",
+          "won": false,
+          "ticks": 1684
+        },
+        {
+          "name": "sweep-380-120-true",
+          "won": false,
+          "ticks": 1734
+        },
+        {
+          "name": "sweep-380-240-false",
+          "won": true,
+          "ticks": 2279
+        },
+        {
+          "name": "sweep-380-240-true",
+          "won": true,
+          "ticks": 2160
+        },
+        {
+          "name": "sweep-380-360-false",
+          "won": true,
+          "ticks": 2177
+        },
+        {
+          "name": "sweep-380-360-true",
+          "won": true,
+          "ticks": 2144
+        },
+        {
+          "name": "sweep-480-120-false",
+          "won": false,
+          "ticks": 2055
+        },
+        {
+          "name": "sweep-480-120-true",
+          "won": true,
+          "ticks": 2282
+        },
+        {
+          "name": "sweep-480-240-false",
+          "won": true,
+          "ticks": 2282
+        },
+        {
+          "name": "sweep-480-240-true",
+          "won": true,
+          "ticks": 2274
+        },
+        {
+          "name": "sweep-480-360-false",
+          "won": true,
+          "ticks": 2570
+        },
+        {
+          "name": "sweep-480-360-true",
+          "won": true,
+          "ticks": 2273
+        },
+        {
+          "name": "sweep-590-120-false",
+          "won": false,
+          "ticks": 4500
+        },
+        {
+          "name": "sweep-590-120-true",
+          "won": false,
+          "ticks": 1852
+        },
+        {
+          "name": "sweep-590-240-false",
+          "won": false,
+          "ticks": 4500
+        },
+        {
+          "name": "sweep-590-240-true",
+          "won": false,
+          "ticks": 4500
+        },
+        {
+          "name": "sweep-590-360-false",
+          "won": false,
+          "ticks": 4500
+        },
+        {
+          "name": "sweep-590-360-true",
+          "won": false,
+          "ticks": 4500
+        }
+      ],
+      "growth": {
+        "passed": true,
+        "uniqueBuilds": 1,
+        "rows": [
+          {
+            "mode": "shortest",
+            "policy": "save",
+            "shopSeed": 42,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "weapon",
+            "shopSeed": 42,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "shotgun",
+            "shopSeed": 42,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "rifle",
+            "shopSeed": 42,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "split",
+            "shopSeed": 42,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "skill",
+            "shopSeed": 42,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "skill",
+            "shopSeed": 97,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "mixed",
+            "shopSeed": 42,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          },
+          {
+            "mode": "shortest",
+            "policy": "mixed",
+            "shopSeed": 97,
+            "passed": true,
+            "idle": "lost",
+            "answer": "won",
+            "hp": 194.85500000000002
+          }
+        ]
+      }
+    }
+  },
+  "revalidatedStages": [
+    {
+      "stage": "1-1",
+      "fingerprint": "f367c787"
+    },
+    {
+      "stage": "1-7",
+      "fingerprint": "53d8ed38"
+    },
+    {
+      "stage": "1-22",
+      "fingerprint": "88e3cdbe"
+    },
+    {
+      "stage": "1-16",
+      "fingerprint": "ac2882fb"
+    },
+    {
+      "stage": "1-10",
+      "fingerprint": "485e9453"
+    },
+    {
+      "stage": "1-6",
+      "fingerprint": "24d7b6e1"
+    },
+    {
+      "stage": "1-15",
+      "fingerprint": "d3233716"
+    },
+    {
+      "stage": "1-17",
+      "fingerprint": "d46aede3"
+    },
+    {
+      "stage": "1-20",
+      "fingerprint": "e200cb86"
+    }
+  ],
+  "counts": {
+    "total": 24,
+    "local": 9,
+    "certified": 0
+  }
+}

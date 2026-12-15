@@ -54,3 +54,24 @@ const idleCandidates={
 };
 const repairs=[0,1,2].map(i=>policy.propose(idleCandidates,idleStage,i,[],()=>({passed:true})));
 assert.equal(policy.choose(repairs).variant,2);
+
+// A repeated, observed idle-clear must give a real causal repair an early trial.
+// The worker still sends the selected draft through the regular full verifier.
+const repeated={...idleStage,attempts:3,lastFlags:["IDLE_CLEAR"],history:[
+ {flags:["IDLE_CLEAR"],detail:{idle:"won",idleScenario:failedInput}}
+]};
+let diagnoses=0;
+const measured={...idleCandidates,
+ previewIdle:(draft,scenario)=>{assert.deepEqual(scenario,failedInput);return draft.v===3?{passed:true}:{passed:false,seed:scenario.seed,mode:scenario.mode,reason:"IDLE_CLEAR"};},
+ measuredRepair:(base,report,others,memory,turn)=>{
+  diagnoses++;assert.equal(turn,3);assert.equal(report.basic.minimum.reason,"IDLE_CLEAR");
+  return {improved:true,draft:{v:3},report:{passed:true},learning:{selected:"reachable-fan",tried:["center-lane"]}};
+ },
+ previewMargin:()=>50
+};
+const proposed=[0,1,2].map(i=>policy.propose(measured,repeated,i,[],()=>({passed:true})));
+assert.equal(diagnoses,1);
+assert.equal(policy.choose(proposed).strategy,"measured-idle");
+assert.equal(policy.choose(proposed).revisionTrial.learning.selected,"reachable-fan");
+assert.equal(policy.choose(proposed).revisionTrial.fullPassed,true);
+console.log("Repeated no-input failure routes to measured causal repair before blind tuning");

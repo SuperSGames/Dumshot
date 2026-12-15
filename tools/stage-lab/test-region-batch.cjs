@@ -55,5 +55,7 @@ const curveResult={id:target.id,basePhase:"CURVE",baseCohort:old.cohort,
 const verified=runner.mergeCompleted(old,curveResult);
 assert(verified.accepted);
 assert.equal(runner.summary(verified.batch).counts.certified,2);
+assert.equal(runner.summary({...verified.batch,auditRevision:"obsolete"}).counts.certified,0);
+assert.throws(()=>runner.exportBundle({...verified.batch,auditRevision:"obsolete"}),/not certified/);
 assert(!runner.mergeCompleted({...old,cohort:old.cohort+1},curveResult).accepted);
 console.log("No certification without an actual current-cohort curve result");

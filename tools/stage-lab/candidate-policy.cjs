@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const revision="candidate-policy-8";
+const revision="candidate-policy-9";
 // Cheap design priors only. Never substitute for a battle proof.
 function designScore(stage,d){
  const bins=[0,0,0,0],sides=new Set();
@@ -101,16 +101,28 @@ function propose(L,stage,variant,others,preflight,rates={}){
  for(let pass=0;pass<3;pass++){
   const round=variant+3*pass;
   const targeted=base&&flags.length&&pass<2;
+  // A repeated no-input failure needs measured attack reach/geometry, not more blind tuning.
+  const measuredTrial=targeted&&pass===0&&variant===0&&turn>=2&&idleScenario&&L.previewIdle&&L.measuredRepair;
   const routeTrial=targeted&&pass===0&&L.previewRoute&&!idleFailure&&!/IDLE|SIMPLE_ROUTE/.test(cause);
   const windowTrial=routeTrial&&L.refineWindow&&variant!==2&&/INPUT_SENSITIVE|PLAYTEST_HP_MARGIN|MONSTER_STUCK/.test(cause)&&base.route.length>10;
   const fresh=!base&&!flags.length&&L.previewRoute&&stage.difficulty!=null;
-  const strategy=fresh?"learned-"+variant:windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
+  const strategy=measuredTrial?"measured-idle":fresh?"learned-"+variant:windowTrial?"window-"+variant:routeTrial?"tactical-"+variant:pass===2?"redesign-"+variant:targeted?"source-"+variant:base&&!flags.length&&!round?"seed":"layout-"+variant;
   const key=[revision,cause,context,strategy].join("/");
   const stats=stage.repairStats?.[key],shared=rates[key];
   if(stats?.retired)continue;
   try{
-   let draft,probe,earlyTrial,earlyFailure;
-   if(fresh){
+   let draft,probe,earlyTrial,earlyFailure,verifiedEarly=false;
+   if(measuredTrial){
+    const failed=L.previewIdle(base,idleScenario);
+    if(failed.passed)continue;
+    const priorLearning=stage.lastChoice?.revisionTrial?.learning;
+    const memory=priorLearning?[priorLearning]:[];
+    const result=L.measuredRepair(base,{flags,basic:{[idleScenario.minimum?"minimum":"primary"]:failed}},others,memory,turn);
+    if(!result?.improved||!result.draft)continue;
+    draft=result.draft;
+    verifiedEarly=!!result.report?.passed;
+    earlyTrial={method:"measured-idle",flags,before:-200,accepted:true,learning:result.learning,fullPassed:verifiedEarly};
+   }else if(fresh){
     const priors=require("./design-priors.cjs"),profile=priors.select(stage,variant,rates.profiles);
     const {tuning,cadence,damageFactor,probe:preferred}=tutorial&&variant===0?{tuning:stage.settings.tuning}:profile;
     const raw=L.draftCandidate({...stage.settings,tuning,seed:((stage.settings.seed??42)+104729*round+7919*turn)%2147483648});
@@ -200,7 +212,7 @@ function propose(L,stage,variant,others,preflight,rates={}){
    // Stop rewarding excess HP once a route is robust. Never promote a failed probe.
    const quality=!tutorial&&fit&&margin>=40?40+10*fit.score:margin;
    return {draft,hash,key,strategy,variant,probe,revisionTrial,design,rate,similarity,
-    margin,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")};
+    margin,score:quality+rate+design.score+1-similarity+Number(!!targeted||strategy==="seed")+(verifiedEarly?1000:0)};
   }catch(error){
    if(error.message==="yield combat slice")throw error;
    failures.push("INVALID_LAYOUT");

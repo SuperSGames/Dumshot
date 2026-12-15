@@ -8,7 +8,7 @@ function create(){
  return {
   push(job){
    if(!job?.id||!job.kind)throw Error("work unit requires id/kind");
-   const key=[job.id,job.kind,job.variant??0,job.retry??0,job.slice??0].join(":");
+   const key=[job.id,job.generation??0,job.kind,job.variant??0,job.retry??0,job.slice??0].join(":");
    if(seen.has(key))return false;
    seen.add(key);
    // Finish active comparisons before opening the entire region. Reserve
@@ -45,5 +45,7 @@ if(require.main===module){
  assert(!jobs.push({id:"1",kind:"repair-candidate",slice:1}));
  assert.deepEqual(jobs.take(2).map(j=>j.kind),["combat-verify","repair-candidate"]);
  assert.equal(jobs.size,71);
+ assert(jobs.push({id:"1",generation:1,kind:"repair-candidate"}));
+ assert(!jobs.push({id:"1",generation:1,kind:"repair-candidate"}));
  console.log("Bounded priority, continuation and starvation checks passed");
 }

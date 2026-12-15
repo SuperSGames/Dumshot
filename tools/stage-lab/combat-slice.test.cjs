@@ -51,6 +51,8 @@ try{
  assert.equal(ticks,1);
  slice.begin(battleRows,100,continuations);
  assert.deepEqual(slice.replay(["battle"],battle),{ticks:2});
+ assert.equal(slice.status().kind,"battle");
+ assert.equal(slice.status().completed,1);
  assert(!slice.end());
  assert.equal(continuations.iterator,undefined);
 }finally{globalThis.performance=perf;}

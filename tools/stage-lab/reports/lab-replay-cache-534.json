@@ -1,0 +1,124 @@
+{
+  "scope": "Actual v5.34 engine local screens, fresh process vs restarted process with exact replay evidence. Not fresh stage generation or final certification.",
+  "engine": "5.34",
+  "revision": "852b59aeec686c3d3f6162a2cff75ce49f645cfe81d8356427ce915fd34c82ea",
+  "coldMs": 16542,
+  "warmMs": 114,
+  "speedup": 145.10526315789474,
+  "equalReports": 3,
+  "rows": [
+    {
+      "stage": "1-16",
+      "cold": {
+        "stage": "1-16",
+        "ms": 14016,
+        "passed": true,
+        "flags": [],
+        "telemetry": {
+          "kind": "route",
+          "completed": 60,
+          "cacheHits": 0,
+          "diskHits": 0,
+          "diskErrors": 0,
+          "conflict": false,
+          "replayPending": false,
+          "replayYields": 0
+        }
+      },
+      "warm": {
+        "stage": "1-16",
+        "ms": 96,
+        "passed": true,
+        "flags": [],
+        "telemetry": {
+          "kind": "route",
+          "completed": 0,
+          "cacheHits": 0,
+          "diskHits": 60,
+          "diskErrors": 0,
+          "conflict": false,
+          "replayPending": false,
+          "replayYields": 0
+        }
+      }
+    },
+    {
+      "stage": "1-3",
+      "cold": {
+        "stage": "1-3",
+        "ms": 566,
+        "passed": false,
+        "flags": [
+          "MONSTER_STUCK"
+        ],
+        "telemetry": {
+          "kind": "idle",
+          "completed": 1,
+          "cacheHits": 0,
+          "diskHits": 0,
+          "diskErrors": 0,
+          "conflict": false,
+          "replayPending": false,
+          "replayYields": 0
+        }
+      },
+      "warm": {
+        "stage": "1-3",
+        "ms": 7,
+        "passed": false,
+        "flags": [
+          "MONSTER_STUCK"
+        ],
+        "telemetry": {
+          "kind": "idle",
+          "completed": 0,
+          "cacheHits": 0,
+          "diskHits": 1,
+          "diskErrors": 0,
+          "conflict": false,
+          "replayPending": false,
+          "replayYields": 0
+        }
+      }
+    },
+    {
+      "stage": "1-14",
+      "cold": {
+        "stage": "1-14",
+        "ms": 1960,
+        "passed": false,
+        "flags": [
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "telemetry": {
+          "kind": "rhythm",
+          "completed": 13,
+          "cacheHits": 0,
+          "diskHits": 0,
+          "diskErrors": 0,
+          "conflict": false,
+          "replayPending": false,
+          "replayYields": 0
+        }
+      },
+      "warm": {
+        "stage": "1-14",
+        "ms": 11,
+        "passed": false,
+        "flags": [
+          "PLAYTEST_HP_MARGIN"
+        ],
+        "telemetry": {
+          "kind": "rhythm",
+          "completed": 0,
+          "cacheHits": 0,
+          "diskHits": 13,
+          "diskErrors": 0,
+          "conflict": false,
+          "replayPending": false,
+          "replayYields": 0
+        }
+      }
+    }
+  ]
+}
