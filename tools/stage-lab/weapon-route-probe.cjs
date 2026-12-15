@@ -3,10 +3,14 @@
 const {replay}=require("../combat-slice.cjs"),{tracker}=require("./route-probability.cjs");
 const cp=x=>JSON.parse(JSON.stringify(x)),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function factory(C,simulate){
- function probe(id,def,state,{limit=4,force=false,start=0,tacticalOnly=false,recheckDrive=false}={}){
+ function probe(id,def,state,{limit=4,force=false,start=0,tacticalOnly=false,recheckDrive=false,onCandidate=null}={}){
   const clear=C.visibleSegment??((g,x,y,nx,ny,r)=>C.wallHit(g,x,y,nx,ny,r)===Infinity);
   const original=force&&tacticalOnly?null:simulate(C,id,def,def.route,state),rows=original?[{name:"authored",proof:original,route:def.route}]:[];
   if(!force&&original.won&&original.minHpPercent>=40&&def.route.length<=40)return {passed:true,best:rows[0],rows};
+  // Growth can independently accept a completed candidate before paying for
+  // another drive. On rejection the full legacy search/compaction still runs.
+  const accepted=row=>row.proof.won&&row.route.length<=40&&onCandidate?.(row)===true;
+  const early=row=>({passed:row.proof.minHpPercent>=40,best:row,rows,accepted:true});
   const ids=state.hands.map(h=>h.equipped),short=ids.filter(x=>x==="shotgun").length,range=short===2?105:short===1?150:215;
   const adaptive=Math.max(60,Math.ceil((def.duration+25)*60/39/15)*15),periods=[30,45,60,30,adaptive,adaptive+15];
   for(let variant=start;variant<Math.min(start+limit,periods.length);variant++){
@@ -37,7 +41,8 @@ function factory(C,simulate){
    });
    // Candidate ranking can use its actual measured drive; final local/growth/
    // strict verification still independently replays the authored route.
-   const proof=recheckDrive?simulate(C,id,def,route,state):driveProof;rows.push({name:"tactical-"+variant,proof,route});
+   const proof=recheckDrive?simulate(C,id,def,route,state):driveProof,row={name:"tactical-"+variant,proof,route};rows.push(row);
+   if(accepted(row))return early(row);
   }
   // A long successful route is valuable: reduce redundant inputs and replay the result.
   const long=rows.filter(x=>x.proof.won&&x.proof.minHpPercent>=40&&x.route.length>40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent).slice(0,2);
@@ -54,7 +59,8 @@ function factory(C,simulate){
     route.splice(best,1);
    }
    const proof=simulate(C,id,def,route,state);
-   rows.push({name:row.name+"-compact-"+bias,proof,route});
+   const compact={name:row.name+"-compact-"+bias,proof,route};rows.push(compact);
+   if(accepted(compact))return early(compact);
    if(proof.won&&proof.minHpPercent>=40)break;
   }
   const ordered=rows.slice().sort((a,b)=>Number(b.proof.won&&b.route.length<=40)-Number(a.proof.won&&a.route.length<=40)||Number(b.proof.won)-Number(a.proof.won)||b.proof.minHpPercent-a.proof.minHpPercent||b.proof.kills-a.proof.kills);

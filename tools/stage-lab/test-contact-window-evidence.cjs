@@ -1,0 +1,3 @@
+"use strict";
+const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore(),P=require("./contact-window-evidence.cjs"),b=require("./region-batches/region-1-seed-50.json"),s=b.stages.find(s=>s.displayId==="1-4").repairCandidate;
+const r=P.trace(C,L.compile(s.draft).definition,s.draft.id,s.growthScenario);assert.equal(r.kills,109);assert.equal(r.hp,0);assert(r.diagnosticOnly);assert(Math.abs(r.segments.reduce((a,b)=>a+b.hpLoss,0)-200)<.001);assert(r.highestWindows[0].hpLoss>60);console.log(JSON.stringify({kills:r.kills,hp:r.hp,windows:r.highestWindows}));

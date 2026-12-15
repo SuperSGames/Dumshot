@@ -6,7 +6,7 @@ const def=L.compile(d).definition,key=[d.id,C.fingerprint(def),E.key(E.build(sta
 assert(Array.isArray(route));
 d.growthAnswerHints=[{key,route}];
 const session=L.candidateGrowth([]),start=performance.now(),r=session.answerFor(d,def,state),stats=session.stats();
-assert(r.answer.passed);assert.equal(r.source,"design-hint");assert.equal(stats.hintAttempts,1);assert.equal(stats.hintWins,1);
+assert(r.answer.passed);assert.equal(r.source,"design-hint");assert.equal(stats.hintAttempts,1);assert.equal(stats.hintWins,1);assert.equal(stats.authoredAttempts,0);
 console.log(JSON.stringify({scope:"independent actual acquired-build hint replay only",id:d.id,elapsedMs:Math.round(performance.now()-start),source:r.source,kills:r.answer.kills,hp:r.answer.hp,flags:r.answer.flags,stats}));
 // A physically valid but losing hint is not evidence; fall through to another
 // search. An invalid hint never even gets its independent battle.
@@ -14,5 +14,5 @@ const {factory}=require("./regional-growth.cjs"),fakeC={fingerprint:JSON.stringi
 for(const [r,n] of [[[[0,207,460],[60,100,200]],2],[[[0,207,460],[60,999,200]],1]]){
  let calls=0;const s=factory(fakeC,fakeE,null,null,()=>{calls++;return {passed:false,kills:0};},()=>[]);
  assert.throws(()=>s.answerFor({id:"test",growthAnswerHints:[{key:fakeKey,route:r}]},fakeDef,fakeState),/fallback called/);
- assert.equal(calls,n);assert.equal(s.stats().hintAttempts,n-1);assert.equal(s.stats().hintWins,0);
+ assert.equal(calls,n);assert.equal(s.stats().hintAttempts,n-1);assert.equal(s.stats().hintWins,0);assert.equal(s.stats().authoredAttempts,1);
 }

@@ -127,7 +127,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   }return bought;
  }
  const stateCache=new Map(),memo=new Map(),routeCache=new Map();let prepared=0,settlementReuses=0,settlementReplays=0;
- let shortestRejects=0,hintAttempts=0,hintWins=0,peerAttempts=0,peerWins=0,dodgeAttempts=0,dodgeWins=0,shortestStateReuses=0;
+ let shortestRejects=0,hintAttempts=0,hintWins=0,authoredAttempts=0,tacticalDrives=0,tacticalEarlyWins=0,peerAttempts=0,peerWins=0,dodgeAttempts=0,dodgeWins=0,shortestStateReuses=0;
  const verifiedRoutes=new Map();
  // The authored path is a baseline, not a mandatory input for every weapon build.
  function routeKey(d,def,state){return [d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");}
@@ -177,8 +177,8 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
  function answerFor(d,def,state,options={}){
   const hintKey=routeKey(d,def,state),key=hintKey;
   if(routeCache.has(key))return routeCache.get(key);
-  let route=def.route,answer=runNormal({...d,route},def,state,{growth:true}),source="authored",nearMiss=null;
-  const attempted=new Set([JSON.stringify(route)]);let dodgeBudget=2;
+  let route=def.route,answer=null,source="authored",nearMiss=null;
+  const authoredId=JSON.stringify(route),attempted=new Set();let dodgeBudget=2;
   function tryDodge(candidate,checked){
    for(const variant of [1,0,2]){
     if(dodgeBudget<=0)break;
@@ -198,12 +198,17 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
     nearMiss={route:row.route,answer:checked,source:row.name};
    return allowDodge&&tryDodge(row.route,checked);
   }
-  // A prior exact design-time solution is only a route suggestion. Replay it
-  // independently on this attained state; bad/stale hints cannot pass a gate.
-  if(!answer.passed){
-   const hint=(Array.isArray(d.growthAnswerHints)?d.growthAnswerHints:[]).find(h=>h?.key===hintKey&&validHintRoute(h.route,def.duration));
-   if(hint){hintAttempts++;if(tryRoute({name:"design-hint",route:hint.route}))hintWins++;}
+  // An exact suggestion may be checked before the baseline. It is still only
+  // a suggestion: an independent battle must pass every normal gate. A failed
+  // hint leaves the original authored and tactical routes available.
+  const hint=(Array.isArray(d.growthAnswerHints)?d.growthAnswerHints:[]).find(h=>h?.key===hintKey&&validHintRoute(h.route,def.duration)&&JSON.stringify(h.route)!==authoredId);
+  if(hint){hintAttempts++;if(tryRoute({name:"design-hint",route:hint.route},false))hintWins++;}
+  if(!answer?.passed){
+   authoredAttempts++;attempted.add(authoredId);
+   answer=runNormal({...d,route:def.route},def,state,{growth:true});
+   route=def.route;source="authored";
   }
+  if(!answer.passed&&hint&&nearMiss&&tryDodge(nearMiss.route,nearMiss.answer))hintWins++;
   // A failing route from the old geometry may work after a causal repair.
   // It is an input suggestion, not a previous pass: real independent replay.
   if(!answer.passed&&validHintRoute(options.suggestedRoute,def.duration))tryRoute({name:"repair-witness",route:options.suggestedRoute});
@@ -226,7 +231,9 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   if(!answer.passed){
    const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate);
    for(const [start,limit] of [[4,2],[0,4]]){
-    const p=probe.probe(d.id,def,state,{start,limit,force:true,tacticalOnly:true});
+    const p=probe.probe(d.id,def,state,{start,limit,force:true,tacticalOnly:true,onCandidate:row=>tryRoute(row)});
+    tacticalDrives+=p.rows.filter(r=>!r.name.includes("-compact-")).length;
+    if(p.accepted){tacticalEarlyWins++;break;}
     for(const row of p.rows.filter(x=>x.proof.won).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent))if(tryRoute(row))break;
     if(answer.passed)break;
    }
@@ -369,6 +376,6 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   else if(!balance.passed||!movementBalance(rows.filter(r=>!coverage.policySpec(r.policy))).passed)flags.push("UPGRADED_IDLE_CLEAR");
   return result();
  }
- return {buildStates,audit,answerFor,repairWitness,weaponSensitivity,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,peerAttempts,peerWins,dodgeAttempts,dodgeWins,shortestStateReuses})};
+ return {buildStates,audit,answerFor,repairWitness,weaponSensitivity,stats:()=>({prepared,predecessorReplays:memo.size,cachedTargets:stateCache.size,settlementReuses,settlementReplays,shortestRejects,hintAttempts,hintWins,authoredAttempts,tacticalDrives,tacticalEarlyWins,peerAttempts,peerWins,dodgeAttempts,dodgeWins,shortestStateReuses})};
 }
 module.exports={factory,growthTier,movementBalance,BALANCE_REVISION,coverage};
