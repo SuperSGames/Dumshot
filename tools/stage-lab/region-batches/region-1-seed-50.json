@@ -3012,9 +3012,9 @@
     }
   },
   "budget": 100,
-  "phase": "GROWTH",
-  "cohort": 64,
-  "steps": 369,
+  "phase": "BUILD",
+  "cohort": 65,
+  "steps": 370,
   "stages": [
     {
       "id": "1-1",
@@ -5499,694 +5499,7 @@
         "proofEngineRevision": "8f93c1c0e4f7675484f2a7d27209e5db34b4545c4db45b5918e8bae936fe8b63",
         "draftDigest": "68bdcc449c625eb0131a244972ce1ff0af4c8ab22e7075e09fa971df748cb071"
       },
-      "growth": {
-        "passed": true,
-        "cohort": 64,
-        "cohortDigest": "ad667a5c857af7a0f22485c85b8cf81bc8eb21a0097d25a32c8b0a5033f74ad0",
-        "uniqueBuilds": 1,
-        "balance": {
-          "revision": "ordinary-80-v1",
-          "ordinaryBuilds": 1,
-          "ordinaryExceptions": 0,
-          "allowedOrdinaryExceptions": 0,
-          "minimumException": false,
-          "stressExceptions": [],
-          "passed": true,
-          "coverage": {
-            "revision": "catalog-pairwise-v2",
-            "coreOnly": false,
-            "plannedPolicies": 22,
-            "expectedRows": 22,
-            "observedRows": 22,
-            "complete": true,
-            "extraObserved": 13,
-            "extraAttained": 0,
-            "notAttained": [
-              {
-                "mode": "shortest",
-                "policy": "pair:pistol:shotgun"
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:pistol:rifle"
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:shotgun:pistol"
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:rifle:pistol"
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:rifle:shotgun"
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:armor"
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:multi"
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:regen"
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:crit"
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:health"
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:armor"
-              },
-              {
-                "mode": "shortest",
-                "policy": "hybrid:pistol:speed"
-              },
-              {
-                "mode": "shortest",
-                "policy": "hybrid:pistol:health"
-              }
-            ],
-            "extra": [
-              {
-                "mode": "shortest",
-                "policy": "pair:pistol:shotgun",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:pistol:rifle",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:shotgun:pistol",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:rifle:pistol",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:rifle:shotgun",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:armor",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:multi",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:regen",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:crit",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:health",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:armor",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "hybrid:pistol:speed",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "hybrid:pistol:health",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              }
-            ],
-            "weaponRisk": {
-              "scope": "theoretical projectile output without hit rate, crit, targeting, collision or overkill; diagnostic only",
-              "baselineNominalDps": 177.78,
-              "risks": []
-            }
-          }
-        },
-        "rows": [
-          {
-            "mode": "shortest",
-            "policy": "save",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "weapon",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "shotgun",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "rifle",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "split",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill",
-            "shopSeed": 97,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "mixed",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "mixed",
-            "shopSeed": 97,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:pistol:shotgun",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:pistol:rifle",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:shotgun:pistol",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:rifle:pistol",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:rifle:shotgun",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:armor",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:multi",
-            "shopSeed": 97,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:regen",
-            "shopSeed": 211,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:crit",
-            "shopSeed": 563,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "synergy:power:health",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "synergy:power:armor",
-            "shopSeed": 97,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "hybrid:pistol:speed",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          },
-          {
-            "mode": "shortest",
-            "policy": "hybrid:pistol:health",
-            "shopSeed": 97,
-            "coins": 0,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 155.9,
-            "kills": 112
-          }
-        ]
-      },
+      "growth": null,
       "strict": null,
       "lastFlags": [],
       "history": [
@@ -10612,1645 +9925,7 @@
         "proofEngineRevision": "8f93c1c0e4f7675484f2a7d27209e5db34b4545c4db45b5918e8bae936fe8b63",
         "draftDigest": "cea436042a2064e62880b5e7d02086b056f8dd625f39c3f85aae363e0884a007"
       },
-      "growth": {
-        "passed": true,
-        "cohort": 64,
-        "cohortDigest": "ad667a5c857af7a0f22485c85b8cf81bc8eb21a0097d25a32c8b0a5033f74ad0",
-        "uniqueBuilds": 38,
-        "balance": {
-          "revision": "ordinary-80-v1",
-          "ordinaryBuilds": 17,
-          "ordinaryExceptions": 0,
-          "allowedOrdinaryExceptions": 3,
-          "minimumException": false,
-          "stressExceptions": [
-            {
-              "mode": "extended",
-              "policy": "weapon",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 15,
-                "rightLevel": 14,
-                "skills": {}
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "rifle",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "rifle",
-                "right": "rifle",
-                "leftLevel": 10,
-                "rightLevel": 9,
-                "skills": {}
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "skill",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 1,
-                "rightLevel": 1,
-                "skills": {
-                  "power": 5,
-                  "health": 4,
-                  "multi": 5,
-                  "armor": 2,
-                  "rapid": 5,
-                  "speed": 4
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "skill",
-              "shopSeed": 97,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 1,
-                "rightLevel": 1,
-                "skills": {
-                  "power": 5,
-                  "rapid": 5,
-                  "multi": 5,
-                  "speed": 5,
-                  "armor": 3,
-                  "health": 1
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "mixed",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "shotgun",
-                "right": "rifle",
-                "leftLevel": 9,
-                "rightLevel": 7,
-                "skills": {
-                  "power": 5,
-                  "health": 4,
-                  "multi": 5,
-                  "armor": 2,
-                  "rapid": 5,
-                  "speed": 4
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "mixed",
-              "shopSeed": 97,
-              "tier": "completionist",
-              "build": {
-                "left": "shotgun",
-                "right": "rifle",
-                "leftLevel": 8,
-                "rightLevel": 7,
-                "skills": {
-                  "power": 5,
-                  "rapid": 5,
-                  "multi": 5,
-                  "speed": 5,
-                  "armor": 3,
-                  "health": 1
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "pair:pistol:shotgun",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "shotgun",
-                "leftLevel": 17,
-                "rightLevel": 8,
-                "skills": {}
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "pair:pistol:rifle",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "rifle",
-                "leftLevel": 17,
-                "rightLevel": 7,
-                "skills": {}
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "pair:shotgun:pistol",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "shotgun",
-                "right": "pistol",
-                "leftLevel": 8,
-                "rightLevel": 17,
-                "skills": {}
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "pair:rifle:pistol",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "rifle",
-                "right": "pistol",
-                "leftLevel": 7,
-                "rightLevel": 17,
-                "skills": {}
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "skill:power",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 1,
-                "rightLevel": 1,
-                "skills": {
-                  "power": 5,
-                  "multi": 3
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "skill:rapid",
-              "shopSeed": 97,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 1,
-                "rightLevel": 1,
-                "skills": {
-                  "rapid": 5,
-                  "power": 3
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "synergy:power:multi",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 1,
-                "rightLevel": 1,
-                "skills": {
-                  "power": 5,
-                  "multi": 5
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "synergy:power:regen",
-              "shopSeed": 97,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 1,
-                "rightLevel": 1,
-                "skills": {
-                  "power": 5,
-                  "regen": 5
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "hybrid:pistol:armor",
-              "shopSeed": 42,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 13,
-                "rightLevel": 12,
-                "skills": {
-                  "armor": 5,
-                  "multi": 3
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            },
-            {
-              "mode": "extended",
-              "policy": "hybrid:pistol:multi",
-              "shopSeed": 97,
-              "tier": "completionist",
-              "build": {
-                "left": "pistol",
-                "right": "pistol",
-                "leftLevel": 13,
-                "rightLevel": 12,
-                "skills": {
-                  "multi": 5,
-                  "power": 3
-                }
-              },
-              "reason": "IDLE_CLEAR"
-            }
-          ],
-          "passed": true,
-          "coverage": {
-            "revision": "catalog-pairwise-v2",
-            "coreOnly": false,
-            "plannedPolicies": 22,
-            "expectedRows": 44,
-            "observedRows": 44,
-            "complete": true,
-            "extraObserved": 26,
-            "extraAttained": 21,
-            "notAttained": [
-              {
-                "mode": "shortest",
-                "policy": "pair:pistol:rifle"
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:rifle:pistol"
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:multi"
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:regen"
-              },
-              {
-                "mode": "shortest",
-                "policy": "hybrid:pistol:multi"
-              }
-            ],
-            "extra": [
-              {
-                "mode": "shortest",
-                "policy": "pair:pistol:shotgun",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "shotgun",
-                  "leftLevel": 3,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:pistol:rifle",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 3,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:shotgun:pistol",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "shotgun",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 3,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:rifle:pistol",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 3,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "pair:rifle:shotgun",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "rifle",
-                  "right": "shotgun",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:power",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "power": 1
-                  }
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:rapid",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "rapid": 1
-                  }
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:speed",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "speed": 1
-                  }
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "skill:health",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "health": 1
-                  }
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:multi",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "power": 1
-                  }
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "synergy:power:regen",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "power": 1
-                  }
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "hybrid:pistol:armor",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 2,
-                  "rightLevel": 1,
-                  "skills": {
-                    "armor": 1
-                  }
-                }
-              },
-              {
-                "mode": "shortest",
-                "policy": "hybrid:pistol:multi",
-                "attained": false,
-                "passed": null,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 2,
-                  "rightLevel": 1,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "pair:pistol:shotgun",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "shotgun",
-                  "leftLevel": 17,
-                  "rightLevel": 8,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "pair:pistol:rifle",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "rifle",
-                  "leftLevel": 17,
-                  "rightLevel": 7,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "pair:shotgun:pistol",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "shotgun",
-                  "right": "pistol",
-                  "leftLevel": 8,
-                  "rightLevel": 17,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "pair:rifle:pistol",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "rifle",
-                  "right": "pistol",
-                  "leftLevel": 7,
-                  "rightLevel": 17,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "pair:rifle:shotgun",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "rifle",
-                  "right": "shotgun",
-                  "leftLevel": 9,
-                  "rightLevel": 10,
-                  "skills": {}
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "skill:power",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "power": 5,
-                    "multi": 3
-                  }
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "skill:rapid",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "rapid": 5,
-                    "power": 3
-                  }
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "skill:speed",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "speed": 5,
-                    "crit": 3
-                  }
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "skill:health",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "health": 5,
-                    "armor": 3
-                  }
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "synergy:power:multi",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "power": 5,
-                    "multi": 5
-                  }
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "synergy:power:regen",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 1,
-                  "rightLevel": 1,
-                  "skills": {
-                    "power": 5,
-                    "regen": 5
-                  }
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "hybrid:pistol:armor",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 13,
-                  "rightLevel": 12,
-                  "skills": {
-                    "armor": 5,
-                    "multi": 3
-                  }
-                }
-              },
-              {
-                "mode": "extended",
-                "policy": "hybrid:pistol:multi",
-                "attained": true,
-                "passed": true,
-                "actualBuildPassed": true,
-                "build": {
-                  "left": "pistol",
-                  "right": "pistol",
-                  "leftLevel": 13,
-                  "rightLevel": 12,
-                  "skills": {
-                    "multi": 5,
-                    "power": 3
-                  }
-                }
-              }
-            ],
-            "weaponRisk": {
-              "scope": "theoretical projectile output without hit rate, crit, targeting, collision or overkill; diagnostic only",
-              "baselineNominalDps": 177.78,
-              "risks": []
-            }
-          }
-        },
-        "rows": [
-          {
-            "mode": "shortest",
-            "policy": "save",
-            "shopSeed": 42,
-            "coins": 162,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 121.91200000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "weapon",
-            "shopSeed": 42,
-            "coins": 15,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 3,
-              "rightLevel": 2,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "shotgun",
-            "shopSeed": 42,
-            "coins": 50,
-            "build": {
-              "left": "shotgun",
-              "right": "shotgun",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 164.28250000000003,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "rifle",
-            "shopSeed": 42,
-            "coins": 34,
-            "build": {
-              "left": "rifle",
-              "right": "rifle",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 95.91200000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "split",
-            "shopSeed": 42,
-            "coins": 42,
-            "build": {
-              "left": "shotgun",
-              "right": "rifle",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 83.33950000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill",
-            "shopSeed": 42,
-            "coins": 132,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill",
-            "shopSeed": 97,
-            "coins": 132,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "mixed",
-            "shopSeed": 42,
-            "coins": 76,
-            "build": {
-              "left": "shotgun",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 105.62200000000003,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "mixed",
-            "shopSeed": 97,
-            "coins": 76,
-            "build": {
-              "left": "shotgun",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 105.62200000000003,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:pistol:shotgun",
-            "shopSeed": 42,
-            "coins": 3,
-            "build": {
-              "left": "pistol",
-              "right": "shotgun",
-              "leftLevel": 3,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 180.28250000000003,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:pistol:rifle",
-            "shopSeed": 42,
-            "coins": 59,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 3,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:shotgun:pistol",
-            "shopSeed": 42,
-            "coins": 3,
-            "build": {
-              "left": "shotgun",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 3,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 108.1945,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:rifle:pistol",
-            "shopSeed": 42,
-            "coins": 59,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 3,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 196,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "pair:rifle:shotgun",
-            "shopSeed": 42,
-            "coins": 42,
-            "build": {
-              "left": "rifle",
-              "right": "shotgun",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 68.76700000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:power",
-            "shopSeed": 42,
-            "coins": 132,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:rapid",
-            "shopSeed": 97,
-            "coins": 127,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "rapid": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:speed",
-            "shopSeed": 211,
-            "coins": 149,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "speed": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 121.91200000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "skill:health",
-            "shopSeed": 563,
-            "coins": 132,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "health": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 161.91200000000003,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "synergy:power:multi",
-            "shopSeed": 42,
-            "coins": 132,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "synergy:power:regen",
-            "shopSeed": 97,
-            "coins": 132,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "hybrid:pistol:armor",
-            "shopSeed": 42,
-            "coins": 83,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 2,
-              "rightLevel": 1,
-              "skills": {
-                "armor": 1
-              }
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 193.8405172413793,
-            "kills": 106
-          },
-          {
-            "mode": "shortest",
-            "policy": "hybrid:pistol:multi",
-            "shopSeed": 97,
-            "coins": 118,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 2,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "ordinary",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 192.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "save",
-            "shopSeed": 42,
-            "coins": 4795,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 121.91200000000002,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "weapon",
-            "shopSeed": 42,
-            "coins": 221,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 15,
-              "rightLevel": 14,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "shotgun",
-            "shopSeed": 42,
-            "coins": 180,
-            "build": {
-              "left": "shotgun",
-              "right": "shotgun",
-              "leftLevel": 10,
-              "rightLevel": 10,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 186.85500000000002,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "rifle",
-            "shopSeed": 42,
-            "coins": 23,
-            "build": {
-              "left": "rifle",
-              "right": "rifle",
-              "leftLevel": 10,
-              "rightLevel": 9,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "split",
-            "shopSeed": 42,
-            "coins": 0,
-            "build": {
-              "left": "shotgun",
-              "right": "rifle",
-              "leftLevel": 11,
-              "rightLevel": 9,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "skill",
-            "shopSeed": 42,
-            "coins": 3466,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 5,
-                "health": 4,
-                "multi": 5,
-                "armor": 2,
-                "rapid": 5,
-                "speed": 4
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 360,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "skill",
-            "shopSeed": 97,
-            "coins": 3390,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 5,
-                "rapid": 5,
-                "multi": 5,
-                "speed": 5,
-                "armor": 3,
-                "health": 1
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 240,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "mixed",
-            "shopSeed": 42,
-            "coins": 74,
-            "build": {
-              "left": "shotgun",
-              "right": "rifle",
-              "leftLevel": 9,
-              "rightLevel": 7,
-              "skills": {
-                "power": 5,
-                "health": 4,
-                "multi": 5,
-                "armor": 2,
-                "rapid": 5,
-                "speed": 4
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 360,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "mixed",
-            "shopSeed": 97,
-            "coins": 301,
-            "build": {
-              "left": "shotgun",
-              "right": "rifle",
-              "leftLevel": 8,
-              "rightLevel": 7,
-              "skills": {
-                "power": 5,
-                "rapid": 5,
-                "multi": 5,
-                "speed": 5,
-                "armor": 3,
-                "health": 1
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 240,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "pair:pistol:shotgun",
-            "shopSeed": 42,
-            "coins": 194,
-            "build": {
-              "left": "pistol",
-              "right": "shotgun",
-              "leftLevel": 17,
-              "rightLevel": 8,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "pair:pistol:rifle",
-            "shopSeed": 42,
-            "coins": 268,
-            "build": {
-              "left": "pistol",
-              "right": "rifle",
-              "leftLevel": 17,
-              "rightLevel": 7,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "pair:shotgun:pistol",
-            "shopSeed": 42,
-            "coins": 199,
-            "build": {
-              "left": "shotgun",
-              "right": "pistol",
-              "leftLevel": 8,
-              "rightLevel": 17,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "pair:rifle:pistol",
-            "shopSeed": 42,
-            "coins": 272,
-            "build": {
-              "left": "rifle",
-              "right": "pistol",
-              "leftLevel": 7,
-              "rightLevel": 17,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "pair:rifle:shotgun",
-            "shopSeed": 42,
-            "coins": 363,
-            "build": {
-              "left": "rifle",
-              "right": "shotgun",
-              "leftLevel": 9,
-              "rightLevel": 10,
-              "skills": {}
-            },
-            "tier": "completionist",
-            "jackpots": 0,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "skill:power",
-            "shopSeed": 42,
-            "coins": 4440,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 5,
-                "multi": 3
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "skill:rapid",
-            "shopSeed": 97,
-            "coins": 4493,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "rapid": 5,
-                "power": 3
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "skill:speed",
-            "shopSeed": 211,
-            "coins": 4539,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "speed": 5,
-                "crit": 3
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "skill:health",
-            "shopSeed": 563,
-            "coins": 4479,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "health": 5,
-                "armor": 3
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": false,
-            "idle": "lost",
-            "hp": 347.2378378378378,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "synergy:power:multi",
-            "shopSeed": 42,
-            "coins": 4299,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 5,
-                "multi": 5
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "synergy:power:regen",
-            "shopSeed": 97,
-            "coins": 4202,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 1,
-              "rightLevel": 1,
-              "skills": {
-                "power": 5,
-                "regen": 5
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "hybrid:pistol:armor",
-            "shopSeed": 42,
-            "coins": 946,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 13,
-              "rightLevel": 12,
-              "skills": {
-                "armor": 5,
-                "multi": 3
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          },
-          {
-            "mode": "extended",
-            "policy": "hybrid:pistol:multi",
-            "shopSeed": 97,
-            "coins": 736,
-            "build": {
-              "left": "pistol",
-              "right": "pistol",
-              "leftLevel": 13,
-              "rightLevel": 12,
-              "skills": {
-                "multi": 5,
-                "power": 3
-              }
-            },
-            "tier": "completionist",
-            "jackpots": 1,
-            "movementException": true,
-            "idle": "won",
-            "hp": 200,
-            "kills": 106
-          }
-        ]
-      },
+      "growth": null,
       "strict": null,
       "lastFlags": [],
       "history": [
@@ -20255,7 +17930,7 @@
         "graphDepth": 1
       },
       "attempts": 1,
-      "phase": "LOCAL_ONLY",
+      "phase": "BUILD",
       "settings": {
         "displayId": "1-8",
         "seed": 55483,
@@ -20264,28 +17939,28 @@
         "regionBoss": false,
         "pattern": "pincer",
         "terrain": "grass",
-        "routeStyle": "intercept",
-        "attempt": 1,
+        "routeStyle": "depth-shift",
+        "attempt": 2,
         "turretCount": 3,
         "tuning": {
           "density": 1.35,
-          "spacing": 16,
-          "clearance": 24,
+          "spacing": 18,
+          "clearance": 29,
           "entryClear": 19,
-          "pressure": 1,
-          "windup": 1,
+          "pressure": 0.91,
+          "windup": 1.08,
           "turretOffset": 0,
           "frontBias": 0,
-          "arenaAt": 0.56,
+          "arenaAt": 0.535,
           "cover": 4,
-          "fireTempo": 1.2,
-          "waveIntensity": 1.1,
+          "fireTempo": 1.3,
+          "waveIntensity": 0.97,
           "turretHp": 1,
-          "turretDamage": 1,
+          "turretDamage": 0.92,
           "sustained": 0,
-          "turretCadence": 3.5,
+          "turretCadence": 3.75,
           "turretProjectileSpeed": 100,
-          "sustainedDamage": 24,
+          "sustainedDamage": 22,
           "fireLanes": 0
         },
         "progression": {
@@ -20376,2356 +18051,15 @@
           }
         }
       },
-      "draft": {
-        "schema": 2,
-        "gridCols": 5,
-        "id": "3-3",
-        "seed": 264941,
-        "attempt": 0,
-        "duration": 38,
-        "tier": 1,
-        "difficulty": 4,
-        "pattern": "pincer",
-        "terrain": "grass",
-        "notes": "Hybrid v2: cover-first spatial allocation, independent dispersed entries, mixed large phases and actual pressure/crowd validation.",
-        "loadout": {
-          "left": "pistol",
-          "right": "pistol",
-          "leftLevel": 1,
-          "rightLevel": 1,
-          "skills": {}
-        },
-        "criteria": {
-          "minHp": 25,
-          "maxSimpleWinRate": 0.35,
-          "requireMovement": true,
-          "requireAlternative": false,
-          "targetEnabled": false,
-          "targetExecution": 50,
-          "targetWin": 50,
-          "targetTolerance": 25,
-          "requireProjectileContrast": false
-        },
-        "phases": [
-          {
-            "name": "intro",
-            "start": 0,
-            "end": 8,
-            "intensity": 2,
-            "intent": "observe"
-          },
-          {
-            "name": "teach",
-            "start": 8,
-            "end": 15,
-            "intensity": 4,
-            "intent": "choose-side"
-          },
-          {
-            "name": "pressure",
-            "start": 15,
-            "end": 23,
-            "intensity": 7,
-            "intent": "switch-lane"
-          },
-          {
-            "name": "relief",
-            "start": 23,
-            "end": 30,
-            "intensity": 3,
-            "intent": "recover"
-          },
-          {
-            "name": "finale",
-            "start": 30,
-            "end": 38,
-            "intensity": 9,
-            "intent": "combine"
-          }
-        ],
-        "waves": [
-          {
-            "tick": 12,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 11,
-            "spacing": 16,
-            "side": "left",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": -16,
-            "anchorY": 176,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                12,
-                -16,
-                265
-              ],
-              [
-                34,
-                -16,
-                395
-              ],
-              [
-                47,
-                35,
-                680
-              ],
-              [
-                64,
-                430,
-                590
-              ],
-              [
-                83,
-                -16,
-                590
-              ],
-              [
-                99,
-                380,
-                680
-              ],
-              [
-                110,
-                430,
-                460
-              ],
-              [
-                127,
-                -16,
-                460
-              ],
-              [
-                148,
-                135,
-                680
-              ],
-              [
-                159,
-                335,
-                -16
-              ],
-              [
-                178,
-                -16,
-                590
-              ]
-            ]
-          },
-          {
-            "tick": 219,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 11,
-            "spacing": 16,
-            "side": "front",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": 70,
-            "anchorY": -16,
-            "stepX": 27,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                219,
-                285,
-                -16
-              ],
-              [
-                243,
-                335,
-                -16
-              ],
-              [
-                252,
-                35,
-                680
-              ],
-              [
-                273,
-                430,
-                70
-              ],
-              [
-                291,
-                285,
-                -16
-              ],
-              [
-                302,
-                135,
-                680
-              ],
-              [
-                317,
-                430,
-                590
-              ],
-              [
-                333,
-                35,
-                -16
-              ],
-              [
-                349,
-                35,
-                680
-              ],
-              [
-                366,
-                430,
-                135
-              ],
-              [
-                384,
-                235,
-                -16
-              ]
-            ]
-          },
-          {
-            "tick": 426,
-            "formation": "stagger",
-            "type": "runner",
-            "count": 11,
-            "spacing": 16,
-            "side": "right",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": 430,
-            "anchorY": 385,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                426,
-                -16,
-                525
-              ],
-              [
-                445,
-                430,
-                460
-              ],
-              [
-                461,
-                -16,
-                590
-              ],
-              [
-                478,
-                135,
-                680
-              ],
-              [
-                497,
-                430,
-                200
-              ],
-              [
-                511,
-                -16,
-                265
-              ],
-              [
-                530,
-                380,
-                680
-              ],
-              [
-                538,
-                430,
-                330
-              ],
-              [
-                557,
-                285,
-                -16
-              ],
-              [
-                574,
-                135,
-                680
-              ],
-              [
-                594,
-                430,
-                265
-              ]
-            ]
-          },
-          {
-            "tick": 633,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 14,
-            "spacing": 16,
-            "side": "rear",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": 330,
-            "anchorY": 680,
-            "stepX": -20,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                633,
-                185,
-                680
-              ],
-              [
-                649,
-                135,
-                680
-              ],
-              [
-                671,
-                -16,
-                135
-              ],
-              [
-                682,
-                430,
-                395
-              ],
-              [
-                698,
-                185,
-                680
-              ],
-              [
-                718,
-                -16,
-                200
-              ],
-              [
-                730,
-                430,
-                460
-              ],
-              [
-                745,
-                380,
-                -16
-              ],
-              [
-                769,
-                -16,
-                265
-              ],
-              [
-                777,
-                430,
-                525
-              ],
-              [
-                798,
-                235,
-                680
-              ],
-              [
-                814,
-                -16,
-                525
-              ],
-              [
-                828,
-                430,
-                460
-              ],
-              [
-                845,
-                285,
-                680
-              ]
-            ]
-          },
-          {
-            "tick": 840,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 13,
-            "spacing": 16,
-            "side": "left",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": -16,
-            "anchorY": 305,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                840,
-                -16,
-                265
-              ],
-              [
-                864,
-                -16,
-                330
-              ],
-              [
-                874,
-                235,
-                680
-              ],
-              [
-                889,
-                430,
-                590
-              ],
-              [
-                907,
-                135,
-                -16
-              ],
-              [
-                927,
-                285,
-                680
-              ],
-              [
-                939,
-                235,
-                -16
-              ],
-              [
-                953,
-                -16,
-                330
-              ],
-              [
-                974,
-                380,
-                680
-              ],
-              [
-                991,
-                430,
-                590
-              ],
-              [
-                1005,
-                -16,
-                460
-              ],
-              [
-                1021,
-                35,
-                680
-              ],
-              [
-                1034,
-                185,
-                -16
-              ]
-            ]
-          },
-          {
-            "tick": 1047,
-            "formation": "line",
-            "type": "tank",
-            "count": 1,
-            "spacing": 30,
-            "side": "front",
-            "motion": "zigzag",
-            "attack": "fan",
-            "offset": 0,
-            "anchorX": 207,
-            "anchorY": 84,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "front-pressure",
-            "screenPattern": true,
-            "hpMultiplier": 5,
-            "amplitude": 8,
-            "period": 5,
-            "speedFactor": 2,
-            "heading": 90,
-            "windup": 1,
-            "cooldown": 1.92,
-            "bulletCount": 3,
-            "bulletSpread": 42,
-            "bulletSpeed": 90,
-            "bulletRadius": 5,
-            "bulletLife": 5,
-            "damageFactor": 0.45,
-            "aimMode": "track",
-            "attackRange": 650
-          },
-          {
-            "tick": 1087,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 13,
-            "spacing": 16,
-            "side": "left",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": -16,
-            "anchorY": 260,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                1087,
-                -16,
-                525
-              ],
-              [
-                1111,
-                -16,
-                460
-              ],
-              [
-                1127,
-                35,
-                680
-              ],
-              [
-                1140,
-                430,
-                70
-              ],
-              [
-                1157,
-                -16,
-                590
-              ],
-              [
-                1174,
-                235,
-                680
-              ],
-              [
-                1191,
-                430,
-                135
-              ],
-              [
-                1204,
-                -16,
-                525
-              ],
-              [
-                1222,
-                35,
-                680
-              ],
-              [
-                1237,
-                430,
-                70
-              ],
-              [
-                1250,
-                -16,
-                135
-              ],
-              [
-                1266,
-                235,
-                680
-              ],
-              [
-                1285,
-                430,
-                200
-              ]
-            ]
-          },
-          {
-            "tick": 1254,
-            "formation": "stagger",
-            "type": "runner",
-            "count": 14,
-            "spacing": 16,
-            "side": "left",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": -16,
-            "anchorY": 290,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                1254,
-                285,
-                -16
-              ],
-              [
-                1275,
-                -16,
-                590
-              ],
-              [
-                1293,
-                135,
-                680
-              ],
-              [
-                1307,
-                430,
-                70
-              ],
-              [
-                1318,
-                -16,
-                200
-              ],
-              [
-                1340,
-                35,
-                680
-              ],
-              [
-                1357,
-                430,
-                200
-              ],
-              [
-                1366,
-                285,
-                -16
-              ],
-              [
-                1387,
-                185,
-                680
-              ],
-              [
-                1399,
-                430,
-                135
-              ],
-              [
-                1415,
-                -16,
-                265
-              ],
-              [
-                1432,
-                135,
-                680
-              ],
-              [
-                1446,
-                430,
-                395
-              ],
-              [
-                1466,
-                -16,
-                330
-              ]
-            ]
-          },
-          {
-            "tick": 1461,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 11,
-            "spacing": 16,
-            "side": "front",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": 70,
-            "anchorY": -16,
-            "stepX": 27,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                1461,
-                235,
-                -16
-              ],
-              [
-                1477,
-                185,
-                -16
-              ],
-              [
-                1501,
-                185,
-                680
-              ],
-              [
-                1511,
-                430,
-                330
-              ],
-              [
-                1530,
-                235,
-                -16
-              ],
-              [
-                1541,
-                135,
-                680
-              ],
-              [
-                1560,
-                430,
-                265
-              ],
-              [
-                1580,
-                135,
-                -16
-              ],
-              [
-                1595,
-                185,
-                680
-              ],
-              [
-                1608,
-                430,
-                330
-              ],
-              [
-                1627,
-                285,
-                -16
-              ]
-            ]
-          },
-          {
-            "tick": 1668,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 10,
-            "spacing": 16,
-            "side": "right",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": 430,
-            "anchorY": 270,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                1668,
-                430,
-                460
-              ],
-              [
-                1688,
-                430,
-                525
-              ],
-              [
-                1702,
-                235,
-                680
-              ],
-              [
-                1716,
-                135,
-                680
-              ],
-              [
-                1734,
-                430,
-                460
-              ],
-              [
-                1752,
-                380,
-                -16
-              ],
-              [
-                1766,
-                185,
-                680
-              ],
-              [
-                1784,
-                430,
-                590
-              ],
-              [
-                1801,
-                -16,
-                590
-              ],
-              [
-                1820,
-                285,
-                680
-              ]
-            ]
-          },
-          {
-            "tick": 1875,
-            "formation": "stagger",
-            "type": "walker",
-            "count": 14,
-            "spacing": 16,
-            "side": "rear",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": 330,
-            "anchorY": 680,
-            "stepX": -20,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                1875,
-                135,
-                680
-              ],
-              [
-                1895,
-                380,
-                680
-              ],
-              [
-                1910,
-                -16,
-                70
-              ],
-              [
-                1926,
-                430,
-                525
-              ],
-              [
-                1941,
-                285,
-                680
-              ],
-              [
-                1955,
-                -16,
-                135
-              ],
-              [
-                1971,
-                430,
-                460
-              ],
-              [
-                1990,
-                185,
-                680
-              ],
-              [
-                2005,
-                -16,
-                70
-              ],
-              [
-                2023,
-                430,
-                525
-              ],
-              [
-                2043,
-                135,
-                680
-              ],
-              [
-                2057,
-                -16,
-                135
-              ],
-              [
-                2070,
-                235,
-                -16
-              ],
-              [
-                2089,
-                335,
-                680
-              ]
-            ]
-          },
-          {
-            "tick": 2082,
-            "formation": "stagger",
-            "type": "runner",
-            "count": 13,
-            "spacing": 16,
-            "side": "left",
-            "motion": "chase",
-            "attack": "native",
-            "offset": 0,
-            "anchorX": -16,
-            "anchorY": 369,
-            "stepX": 0,
-            "stepY": 0,
-            "intent": "dispersed pursuit entrances",
-            "entries": [
-              [
-                2082,
-                -16,
-                200
-              ],
-              [
-                2103,
-                -16,
-                70
-              ],
-              [
-                2119,
-                285,
-                680
-              ],
-              [
-                2131,
-                430,
-                590
-              ],
-              [
-                2148,
-                -16,
-                135
-              ],
-              [
-                2162,
-                380,
-                680
-              ],
-              [
-                2185,
-                430,
-                395
-              ],
-              [
-                2200,
-                -16,
-                70
-              ],
-              [
-                2211,
-                135,
-                680
-              ],
-              [
-                2226,
-                85,
-                -16
-              ],
-              [
-                2245,
-                -16,
-                135
-              ],
-              [
-                2260,
-                185,
-                680
-              ],
-              [
-                2280,
-                430,
-                460
-              ]
-            ]
-          }
-        ],
-        "obstacles": [
-          {
-            "col": 0,
-            "row": -18,
-            "kind": "barrel"
-          },
-          {
-            "col": 4,
-            "row": -17,
-            "kind": "barrel"
-          },
-          {
-            "col": 3,
-            "row": -16,
-            "kind": "road_barrier"
-          },
-          {
-            "col": 0,
-            "row": -21,
-            "kind": "crate"
-          },
-          {
-            "col": 4,
-            "row": -9,
-            "kind": "rock"
-          },
-          {
-            "col": 1,
-            "row": -12,
-            "kind": "rock"
-          },
-          {
-            "col": 0,
-            "row": -23,
-            "kind": "crate"
-          },
-          {
-            "col": 0,
-            "row": -8,
-            "kind": "road_barrier"
-          },
-          {
-            "col": 0,
-            "row": -25,
-            "kind": "sandbags"
-          },
-          {
-            "col": 3,
-            "row": -7,
-            "kind": "road_barrier"
-          },
-          {
-            "col": 4,
-            "row": -24,
-            "kind": "road_barrier"
-          },
-          {
-            "col": 1,
-            "row": -10,
-            "kind": "sandbags"
-          },
-          {
-            "col": 4,
-            "row": -15,
-            "kind": "crate"
-          },
-          {
-            "col": 3,
-            "row": -2,
-            "kind": "road_barrier"
-          },
-          {
-            "col": 4,
-            "row": -29,
-            "kind": "sandbags"
-          },
-          {
-            "col": 1,
-            "row": -1,
-            "kind": "crate"
-          },
-          {
-            "col": 3,
-            "row": -4,
-            "kind": "crate"
-          },
-          {
-            "col": 4,
-            "row": -27,
-            "kind": "road_barrier"
-          }
-        ],
-        "turrets": [
-          {
-            "col": 0,
-            "row": -9,
-            "kind": "dual_gun_turret",
-            "fire": "aimed",
-            "angle": 90,
-            "rotation": 180,
-            "range": 650,
-            "windup": 1.2,
-            "cooldown": 3.75,
-            "count": 1,
-            "speed": 120,
-            "spread": 0,
-            "damage": 31,
-            "hp": 360,
-            "destructible": true,
-            "aimMode": "track",
-            "startTick": 205,
-            "endTick": 4980,
-            "radius": 5,
-            "life": 5.5
-          },
-          {
-            "col": 4,
-            "row": -13,
-            "kind": "dual_gun_turret",
-            "fire": "aimed",
-            "angle": 90,
-            "rotation": 180,
-            "range": 650,
-            "windup": 1.2,
-            "cooldown": 3.75,
-            "count": 1,
-            "speed": 120,
-            "spread": 0,
-            "damage": 31,
-            "hp": 360,
-            "destructible": true,
-            "aimMode": "track",
-            "startTick": 661,
-            "endTick": 4980,
-            "radius": 5,
-            "life": 5.5
-          },
-          {
-            "col": 0,
-            "row": -16,
-            "kind": "gun_turret",
-            "fire": "aimed",
-            "angle": 90,
-            "rotation": 180,
-            "range": 650,
-            "windup": 1.2,
-            "cooldown": 3.75,
-            "count": 1,
-            "speed": 120,
-            "spread": 0,
-            "damage": 31,
-            "hp": 360,
-            "destructible": true,
-            "aimMode": "track",
-            "startTick": 1117,
-            "endTick": 4980,
-            "radius": 5,
-            "life": 5.5
-          }
-        ],
-        "route": [
-          [
-            0,
-            207,
-            460
-          ],
-          [
-            105,
-            48,
-            355
-          ],
-          [
-            315,
-            48,
-            440
-          ],
-          [
-            420,
-            105,
-            525
-          ],
-          [
-            525,
-            165,
-            440
-          ],
-          [
-            630,
-            207,
-            440
-          ],
-          [
-            735,
-            309,
-            270
-          ],
-          [
-            840,
-            249,
-            185
-          ],
-          [
-            945,
-            207,
-            185
-          ],
-          [
-            1050,
-            309,
-            100
-          ],
-          [
-            1365,
-            366,
-            100
-          ],
-          [
-            1680,
-            165,
-            185
-          ],
-          [
-            1785,
-            105,
-            100
-          ],
-          [
-            2100,
-            207,
-            100
-          ],
-          [
-            2415,
-            249,
-            100
-          ]
-        ],
-        "terrainSegments": [
-          {
-            "start": 0,
-            "end": 38,
-            "kind": "grass"
-          }
-        ],
-        "revision": 2,
-        "packBurst": true,
-        "tuning": {
-          "density": 1.22,
-          "spacing": 16,
-          "clearance": 24,
-          "entryClear": 26,
-          "pressure": 0.92,
-          "windup": 1.1600000000000001,
-          "turretOffset": 1,
-          "frontBias": 0,
-          "arenaAt": 0.5,
-          "cover": 4,
-          "fireTempo": 1,
-          "waveIntensity": 1.29,
-          "turretHp": 1,
-          "turretDamage": 1,
-          "sustained": 1,
-          "turretCadence": 3.75,
-          "turretProjectileSpeed": 120,
-          "sustainedDamage": 31,
-          "fireLanes": 1
-        },
-        "background": {
-          "version": 1,
-          "mode": "segments",
-          "variant": 0
-        },
-        "combatProfile": "hybrid-v2",
-        "experience": {
-          "schema": 1,
-          "profiles": [
-            {
-              "id": "learning",
-              "keep": 0.65,
-              "delay": 24,
-              "jitter": 24
-            },
-            {
-              "id": "regular",
-              "keep": 0.85,
-              "delay": 12,
-              "jitter": 12
-            },
-            {
-              "id": "skilled",
-              "keep": 0.97,
-              "delay": 6,
-              "jitter": 6
-            }
-          ],
-          "samples": 24,
-          "skilledMinWin": 0.75,
-          "minimumSkillGap": 0.15,
-          "maxQuietSeconds": 5,
-          "maxEmptyTailSeconds": 3,
-          "maxSustainedPressureSeconds": 10,
-          "minimumWarningSeconds": 0.3,
-          "unlock": {
-            "gun_turret": 1,
-            "dual_gun_turret": 1,
-            "fortified_gun_turret": 1,
-            "rocket_turret": 4,
-            "electric_coil": 4,
-            "toxic_turret": 6,
-            "flame_turret": 6,
-            "saw_turret": 6,
-            "flail_turret": 6
-          },
-          "enforceRhythm": false,
-          "enforceSkill": false
-        },
-        "progression": {
-          "mapSeed": 50,
-          "shopSeed": 42,
-          "purchases": [],
-          "policy": {
-            "schema": 1,
-            "priceGrowth": 0.55,
-            "weaponLevelCap": 20,
-            "weaponStats": {
-              "pistol": {
-                "damage": 24,
-                "delay": 0.27,
-                "count": 1,
-                "spread": 0.12,
-                "damageGrowth": 0.28
-              },
-              "shotgun": {
-                "damage": 10,
-                "delay": 0.8,
-                "count": 4,
-                "spread": 0.22,
-                "damageGrowth": 0.28
-              },
-              "rifle": {
-                "damage": 9,
-                "delay": 0.19,
-                "count": 1,
-                "spread": 0.08,
-                "damageGrowth": 0.28
-              }
-            },
-            "skillStats": {
-              "power": 0.15,
-              "rapid": 0.17,
-              "speed": 0.08,
-              "health": 20,
-              "armor": 0.16,
-              "multi": 1,
-              "regen": 0.5,
-              "crit": 0.08
-            },
-            "weaponPrices": {
-              "pistol": 35,
-              "shotgun": 70,
-              "rifle": 80
-            },
-            "skillPrices": {
-              "power": 30,
-              "rapid": 35,
-              "speed": 25,
-              "health": 30,
-              "armor": 35,
-              "multi": 55,
-              "regen": 45,
-              "crit": 40
-            },
-            "stage": {
-              "base": 18,
-              "perDepth": 5,
-              "perTier": 25,
-              "bossMultiplier": 1.45,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              },
-              "failedKillPercent": 100
-            },
-            "endless": {
-              "checkpointMeters": 100,
-              "revisitPercent": 5,
-              "newPercent": 100,
-              "checkpointBonus": 100,
-              "killCoins": {
-                "walker": 1,
-                "runner": 1,
-                "tank": 3,
-                "clown": 1,
-                "animal": 1,
-                "boss": 20
-              }
-            }
-          }
-        },
-        "displayId": "1-8",
-        "mapRegion": 1,
-        "rewards": {
-          "clearCoins": 58,
-          "reward": "weapon",
-          "discount": 0.2,
-          "killCoins": {
-            "walker": 1,
-            "runner": 1,
-            "tank": 3,
-            "clown": 1,
-            "animal": 1,
-            "boss": 20
-          }
-        },
-        "routeStyle": "custom",
-        "answerPlan": {
-          "version": 1,
-          "method": "route-first",
-          "actions": [
-            {
-              "tick": 105,
-              "x": 48,
-              "y": 355,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 315,
-              "x": 48,
-              "y": 440,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 420,
-              "x": 105,
-              "y": 525,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 525,
-              "x": 165,
-              "y": 440,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 630,
-              "x": 207,
-              "y": 440,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 735,
-              "x": 309,
-              "y": 270,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 840,
-              "x": 249,
-              "y": 185,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 945,
-              "x": 207,
-              "y": 185,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 1050,
-              "x": 309,
-              "y": 100,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 1365,
-              "x": 366,
-              "y": 100,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 1680,
-              "x": 165,
-              "y": 185,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 1785,
-              "x": 105,
-              "y": 100,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 2100,
-              "x": 207,
-              "y": 100,
-              "intent": "visible-state tactical reposition"
-            },
-            {
-              "tick": 2415,
-              "x": 249,
-              "y": 100,
-              "intent": "visible-state tactical reposition"
-            }
-          ]
-        },
-        "turretCount": 3,
-        "turretEnabled": true
-      },
-      "local": {
-        "passed": true,
-        "fingerprint": "79b15682",
-        "simpleWinRate": null,
-        "portfolioDeferred": true,
-        "basic": {
-          "passed": true,
-          "primary": {
-            "seed": 50,
-            "mode": "real-no-input",
-            "passed": true,
-            "result": "lost",
-            "hp": 0,
-            "kills": 134,
-            "escaped": 0,
-            "seconds": 42.516666666666666,
-            "stuck": null,
-            "overlap": false,
-            "witness": null,
-            "reason": null,
-            "rows": [
-              {
-                "seed": 50,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 50,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 42,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 42,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 12345,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 12345,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 289971689,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 289971689,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 314159265,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 314159265,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 987654321,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 987654321,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              }
-            ]
-          },
-          "minimum": {
-            "seed": 50,
-            "mode": "real-no-input",
-            "passed": true,
-            "result": "lost",
-            "hp": 0,
-            "kills": 134,
-            "escaped": 0,
-            "seconds": 42.516666666666666,
-            "stuck": null,
-            "overlap": false,
-            "witness": null,
-            "reason": null,
-            "rows": [
-              {
-                "seed": 50,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 50,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 42,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 42,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 12345,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 12345,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 289971689,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 289971689,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 134,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 314159265,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 314159265,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 987654321,
-                "mode": "real-no-input",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              },
-              {
-                "seed": 987654321,
-                "mode": "fixed-origin",
-                "passed": true,
-                "result": "lost",
-                "hp": 0,
-                "kills": 133,
-                "escaped": 0,
-                "seconds": 42.516666666666666,
-                "stuck": null,
-                "overlap": false,
-                "witness": null,
-                "reason": null
-              }
-            ]
-          },
-          "rhythm": {
-            "passed": true,
-            "flags": [],
-            "payoff": {
-              "firstKillTick": 86,
-              "groups": 8,
-              "largest": 5
-            },
-            "experience": {
-              "ticks": 2649,
-              "bursts": 58,
-              "peakRollingKills": 8,
-              "relief": 3,
-              "dry": 0,
-              "emptyTicks": 28,
-              "nearBulletTicks": 5,
-              "warnings": 8,
-              "launches": 8,
-              "pressureTicks": 279
-            },
-            "stuck": null,
-            "witness": null,
-            "damageEvidence": {
-              "sources": [],
-              "unattributed": {
-                "amount": 4.949999999999989,
-                "count": 2
-              }
-            },
-            "remaining": [],
-            "result": "won",
-            "kills": 136,
-            "hp": 195.05,
-            "minHp": 195.05,
-            "seconds": 44.15,
-            "earlyMeanEnemies": 15.318560772268539,
-            "lateMeanEnemies": 20,
-            "peakBullets": 4,
-            "peakEnemies": 25,
-            "launchesBefore": 8,
-            "launchesAfter": 0,
-            "longestQuietSeconds": 0.45,
-            "crowd": {
-              "samples": 163,
-              "overlapSamples": 0,
-              "chainSamples": 5,
-              "peakOverlap": 0,
-              "peakChain": 6,
-              "maxOverlapSeconds": 0,
-              "maxChainSeconds": 1.25,
-              "chainRatio": 0.03067484662576687,
-              "advisories": [],
-              "failures": [
-                {
-                  "tick": 1260,
-                  "n": 16,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 6
-                },
-                {
-                  "tick": 1275,
-                  "n": 18,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 6
-                },
-                {
-                  "tick": 1290,
-                  "n": 19,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 5
-                },
-                {
-                  "tick": 1305,
-                  "n": 20,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 5
-                },
-                {
-                  "tick": 1320,
-                  "n": 21,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 5
-                }
-              ]
-            },
-            "composition": {
-              "largeSamples": 6,
-              "mixedFraction": 1,
-              "coverFraction": 0,
-              "rangedShare": 0.046263345195729534,
-              "dualFraction": 0.36,
-              "pressureRange": 9.8,
-              "pressureRows": [
-                {
-                  "tick": 120,
-                  "pressure": 0,
-                  "directions": 0,
-                  "mixed": 0
-                },
-                {
-                  "tick": 240,
-                  "pressure": 0.44999999999999996,
-                  "directions": 0.375,
-                  "mixed": 0
-                },
-                {
-                  "tick": 360,
-                  "pressure": 0,
-                  "directions": 0,
-                  "mixed": 0
-                },
-                {
-                  "tick": 480,
-                  "pressure": 0.6,
-                  "directions": 0.5,
-                  "mixed": 0
-                },
-                {
-                  "tick": 600,
-                  "pressure": 1.7999999999999998,
-                  "directions": 0.875,
-                  "mixed": 0
-                },
-                {
-                  "tick": 720,
-                  "pressure": 6.9,
-                  "directions": 3.5,
-                  "mixed": 0
-                },
-                {
-                  "tick": 840,
-                  "pressure": 5.15,
-                  "directions": 2,
-                  "mixed": 0.875
-                },
-                {
-                  "tick": 960,
-                  "pressure": 0.75,
-                  "directions": 0.375,
-                  "mixed": 0.625
-                },
-                {
-                  "tick": 1080,
-                  "pressure": 3.0749999999999993,
-                  "directions": 2,
-                  "mixed": 0.375
-                },
-                {
-                  "tick": 1200,
-                  "pressure": 2.6250000000000004,
-                  "directions": 0.625,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1320,
-                  "pressure": 1.65,
-                  "directions": 1.375,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1440,
-                  "pressure": 3.6499999999999995,
-                  "directions": 2.125,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1560,
-                  "pressure": 5.749999999999999,
-                  "directions": 1.875,
-                  "mixed": 0.625
-                },
-                {
-                  "tick": 1680,
-                  "pressure": 9.05,
-                  "directions": 3,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1800,
-                  "pressure": 9.8,
-                  "directions": 2.875,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1920,
-                  "pressure": 1.1999999999999997,
-                  "directions": 0.375,
-                  "mixed": 0.375
-                },
-                {
-                  "tick": 2040,
-                  "pressure": 2.4,
-                  "directions": 1.625,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2160,
-                  "pressure": 4.35,
-                  "directions": 2.25,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2280,
-                  "pressure": 5.4,
-                  "directions": 2.25,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2400,
-                  "pressure": 5.549999999999999,
-                  "directions": 2,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2520,
-                  "pressure": 5.4,
-                  "directions": 2,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2640,
-                  "pressure": 2.3999999999999995,
-                  "directions": 1.375,
-                  "mixed": 0
-                }
-              ]
-            }
-          },
-          "minimumRhythm": {
-            "passed": true,
-            "flags": [],
-            "payoff": {
-              "firstKillTick": 86,
-              "groups": 8,
-              "largest": 5
-            },
-            "experience": {
-              "ticks": 2649,
-              "bursts": 58,
-              "peakRollingKills": 8,
-              "relief": 3,
-              "dry": 0,
-              "emptyTicks": 28,
-              "nearBulletTicks": 5,
-              "warnings": 8,
-              "launches": 8,
-              "pressureTicks": 279
-            },
-            "stuck": null,
-            "witness": null,
-            "damageEvidence": {
-              "sources": [],
-              "unattributed": {
-                "amount": 4.949999999999989,
-                "count": 2
-              }
-            },
-            "remaining": [],
-            "result": "won",
-            "kills": 136,
-            "hp": 195.05,
-            "minHp": 195.05,
-            "seconds": 44.15,
-            "earlyMeanEnemies": 15.318560772268539,
-            "lateMeanEnemies": 20,
-            "peakBullets": 4,
-            "peakEnemies": 25,
-            "launchesBefore": 8,
-            "launchesAfter": 0,
-            "longestQuietSeconds": 0.45,
-            "crowd": {
-              "samples": 163,
-              "overlapSamples": 0,
-              "chainSamples": 5,
-              "peakOverlap": 0,
-              "peakChain": 6,
-              "maxOverlapSeconds": 0,
-              "maxChainSeconds": 1.25,
-              "chainRatio": 0.03067484662576687,
-              "advisories": [],
-              "failures": [
-                {
-                  "tick": 1260,
-                  "n": 16,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 6
-                },
-                {
-                  "tick": 1275,
-                  "n": 18,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 6
-                },
-                {
-                  "tick": 1290,
-                  "n": 19,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 5
-                },
-                {
-                  "tick": 1305,
-                  "n": 20,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 5
-                },
-                {
-                  "tick": 1320,
-                  "n": 21,
-                  "overlap": 0,
-                  "overlapRatio": 0,
-                  "chain": 5
-                }
-              ]
-            },
-            "composition": {
-              "largeSamples": 6,
-              "mixedFraction": 1,
-              "coverFraction": 0,
-              "rangedShare": 0.046263345195729534,
-              "dualFraction": 0.36,
-              "pressureRange": 9.8,
-              "pressureRows": [
-                {
-                  "tick": 120,
-                  "pressure": 0,
-                  "directions": 0,
-                  "mixed": 0
-                },
-                {
-                  "tick": 240,
-                  "pressure": 0.44999999999999996,
-                  "directions": 0.375,
-                  "mixed": 0
-                },
-                {
-                  "tick": 360,
-                  "pressure": 0,
-                  "directions": 0,
-                  "mixed": 0
-                },
-                {
-                  "tick": 480,
-                  "pressure": 0.6,
-                  "directions": 0.5,
-                  "mixed": 0
-                },
-                {
-                  "tick": 600,
-                  "pressure": 1.7999999999999998,
-                  "directions": 0.875,
-                  "mixed": 0
-                },
-                {
-                  "tick": 720,
-                  "pressure": 6.9,
-                  "directions": 3.5,
-                  "mixed": 0
-                },
-                {
-                  "tick": 840,
-                  "pressure": 5.15,
-                  "directions": 2,
-                  "mixed": 0.875
-                },
-                {
-                  "tick": 960,
-                  "pressure": 0.75,
-                  "directions": 0.375,
-                  "mixed": 0.625
-                },
-                {
-                  "tick": 1080,
-                  "pressure": 3.0749999999999993,
-                  "directions": 2,
-                  "mixed": 0.375
-                },
-                {
-                  "tick": 1200,
-                  "pressure": 2.6250000000000004,
-                  "directions": 0.625,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1320,
-                  "pressure": 1.65,
-                  "directions": 1.375,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1440,
-                  "pressure": 3.6499999999999995,
-                  "directions": 2.125,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1560,
-                  "pressure": 5.749999999999999,
-                  "directions": 1.875,
-                  "mixed": 0.625
-                },
-                {
-                  "tick": 1680,
-                  "pressure": 9.05,
-                  "directions": 3,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1800,
-                  "pressure": 9.8,
-                  "directions": 2.875,
-                  "mixed": 1
-                },
-                {
-                  "tick": 1920,
-                  "pressure": 1.1999999999999997,
-                  "directions": 0.375,
-                  "mixed": 0.375
-                },
-                {
-                  "tick": 2040,
-                  "pressure": 2.4,
-                  "directions": 1.625,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2160,
-                  "pressure": 4.35,
-                  "directions": 2.25,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2280,
-                  "pressure": 5.4,
-                  "directions": 2.25,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2400,
-                  "pressure": 5.549999999999999,
-                  "directions": 2,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2520,
-                  "pressure": 5.4,
-                  "directions": 2,
-                  "mixed": 0
-                },
-                {
-                  "tick": 2640,
-                  "pressure": 2.3999999999999995,
-                  "directions": 1.375,
-                  "mixed": 0
-                }
-              ]
-            }
-          },
-          "placement": {
-            "passed": true,
-            "flags": [],
-            "repeated": 0,
-            "examples": [],
-            "sides": [
-              "left",
-              "rear",
-              "right",
-              "front"
-            ],
-            "singleSideWindows": 0,
-            "windows": 19
-          },
-          "flags": []
-        },
-        "proofSchema": 2,
-        "proofEngineRevision": "8f93c1c0e4f7675484f2a7d27209e5db34b4545c4db45b5918e8bae936fe8b63",
-        "draftDigest": "b334f03a05ed9297ece1404c23399ec54ca42ef0b23c4567204758f03c78d984"
-      },
+      "draft": null,
+      "local": null,
       "growth": null,
       "strict": null,
-      "lastFlags": [],
+      "lastFlags": [
+        "GROWTH_PATH_REPLAY_FAILED",
+        "ALL_KILLS_PLAYTEST_FAILED",
+        "PLAYTEST_HP_MARGIN"
+      ],
       "history": [
         {
           "phase": "BUILD",
@@ -22857,11 +18191,292 @@
         {
           "phase": "RECHECK",
           "action": "CURRENT_ENGINE_REVALIDATED"
+        },
+        {
+          "phase": "GROWTH",
+          "flags": [
+            "GROWTH_PATH_REPLAY_FAILED",
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ],
+          "action": "RECOVER_DODGE_WINDOW",
+          "attempt": 1,
+          "detail": {
+            "requiredBy": "1-8",
+            "error": "target active answer failed",
+            "witness": null,
+            "evidence": {
+              "sources": [
+                {
+                  "category": "large",
+                  "source": "enemy-61-1047-26",
+                  "kind": "tank",
+                  "large": true,
+                  "bornTick": 1047,
+                  "amount": 132,
+                  "count": 5,
+                  "peak": 28.049999999999997,
+                  "tick": 1699
+                }
+              ],
+              "unattributed": {
+                "amount": 68,
+                "count": 28
+              }
+            },
+            "growthScenario": {
+              "reason": "ACTIVE_ANSWER_FAILED",
+              "flags": [
+                "ALL_KILLS_PLAYTEST_FAILED",
+                "PLAYTEST_HP_MARGIN"
+              ],
+              "witness": null,
+              "evidence": {
+                "sources": [
+                  {
+                    "category": "large",
+                    "source": "enemy-61-1047-26",
+                    "kind": "tank",
+                    "large": true,
+                    "bornTick": 1047,
+                    "amount": 132,
+                    "count": 5,
+                    "peak": 28.049999999999997,
+                    "tick": 1699
+                  }
+                ],
+                "unattributed": {
+                  "amount": 68,
+                  "count": 28
+                }
+              },
+              "route": [
+                [
+                  0,
+                  207,
+                  460
+                ],
+                [
+                  105,
+                  48,
+                  355
+                ],
+                [
+                  315,
+                  48,
+                  440
+                ],
+                [
+                  420,
+                  105,
+                  525
+                ],
+                [
+                  525,
+                  165,
+                  440
+                ],
+                [
+                  630,
+                  207,
+                  440
+                ],
+                [
+                  735,
+                  309,
+                  270
+                ],
+                [
+                  840,
+                  249,
+                  185
+                ],
+                [
+                  945,
+                  207,
+                  185
+                ],
+                [
+                  1050,
+                  309,
+                  100
+                ],
+                [
+                  1365,
+                  366,
+                  100
+                ],
+                [
+                  1680,
+                  165,
+                  185
+                ],
+                [
+                  1785,
+                  105,
+                  100
+                ],
+                [
+                  2100,
+                  207,
+                  100
+                ],
+                [
+                  2415,
+                  249,
+                  100
+                ]
+              ],
+              "source": "authored",
+              "build": {
+                "left": "shotgun",
+                "right": "shotgun",
+                "leftLevel": 1,
+                "rightLevel": 1,
+                "skills": {}
+              },
+              "state": {
+                "pet": {
+                  "equipped": "shepherd",
+                  "owned": {
+                    "shepherd": 1
+                  },
+                  "coat": {
+                    "shepherd": 0
+                  }
+                },
+                "cosmetics": {
+                  "face": [
+                    0
+                  ],
+                  "outfit": [
+                    0
+                  ]
+                },
+                "coins": 50,
+                "skills": {},
+                "hands": [
+                  {
+                    "owned": {
+                      "pistol": 1,
+                      "shotgun": 1
+                    },
+                    "equipped": "shotgun"
+                  },
+                  {
+                    "owned": {
+                      "pistol": 1,
+                      "shotgun": 1
+                    },
+                    "equipped": "shotgun"
+                  }
+                ],
+                "depth": 1,
+                "lane": 1,
+                "seed": 50,
+                "cleared": [
+                  "1-1"
+                ],
+                "best": 0,
+                "endless": {
+                  "bestTick": 0,
+                  "checkpointTick": 0,
+                  "carry": 0
+                },
+                "discount": null,
+                "shop": null,
+                "lastStage": "1-1",
+                "mapVersion": 3,
+                "labEconomy": {
+                  "schema": 1,
+                  "priceGrowth": 0.55,
+                  "weaponLevelCap": 20,
+                  "weaponStats": {
+                    "pistol": {
+                      "damage": 24,
+                      "delay": 0.27,
+                      "count": 1,
+                      "spread": 0.12,
+                      "damageGrowth": 0.28
+                    },
+                    "shotgun": {
+                      "damage": 10,
+                      "delay": 0.8,
+                      "count": 4,
+                      "spread": 0.22,
+                      "damageGrowth": 0.28
+                    },
+                    "rifle": {
+                      "damage": 9,
+                      "delay": 0.19,
+                      "count": 1,
+                      "spread": 0.08,
+                      "damageGrowth": 0.28
+                    }
+                  },
+                  "skillStats": {
+                    "power": 0.15,
+                    "rapid": 0.17,
+                    "speed": 0.08,
+                    "health": 20,
+                    "armor": 0.16,
+                    "multi": 1,
+                    "regen": 0.5,
+                    "crit": 0.08
+                  },
+                  "weaponPrices": {
+                    "pistol": 35,
+                    "shotgun": 70,
+                    "rifle": 80
+                  },
+                  "skillPrices": {
+                    "power": 30,
+                    "rapid": 35,
+                    "speed": 25,
+                    "health": 30,
+                    "armor": 35,
+                    "multi": 55,
+                    "regen": 45,
+                    "crit": 40
+                  },
+                  "stage": {
+                    "base": 18,
+                    "perDepth": 5,
+                    "perTier": 25,
+                    "bossMultiplier": 1.45,
+                    "killCoins": {
+                      "walker": 1,
+                      "runner": 1,
+                      "tank": 3,
+                      "clown": 1,
+                      "animal": 1,
+                      "boss": 20
+                    },
+                    "failedKillPercent": 100
+                  },
+                  "endless": {
+                    "checkpointMeters": 100,
+                    "revisitPercent": 5,
+                    "newPercent": 100,
+                    "checkpointBonus": 100,
+                    "killCoins": {
+                      "walker": 1,
+                      "runner": 1,
+                      "tank": 3,
+                      "clown": 1,
+                      "animal": 1,
+                      "boss": 20
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ],
       "labRepairGate": {
         "epoch": 0,
-        "failures": 1,
+        "failures": 2,
         "hold": null
       },
       "repairStats": {
@@ -22908,73 +18523,1773 @@
         "passed": false
       },
       "lastDiagnosis": {
-        "family": "navigation",
+        "family": "playability",
         "flags": [
-          "MONSTER_STUCK"
+          "GROWTH_PATH_REPLAY_FAILED",
+          "ALL_KILLS_PLAYTEST_FAILED",
+          "PLAYTEST_HP_MARGIN"
         ],
         "cause": "unattributed",
         "strategies": [
-          "repair-crowd",
-          "repair-entry"
+          "repair-window",
+          "repair-telegraph"
         ],
-        "witness": {
-          "tick": 720,
-          "x": 390.9975979745003,
-          "y": 228.43736012764785,
-          "type": "runner",
-          "bornTick": 445,
-          "nearby": [
+        "witness": null
+      },
+      "repairCandidate": {
+        "draft": {
+          "schema": 2,
+          "gridCols": 5,
+          "id": "3-3",
+          "seed": 264941,
+          "attempt": 0,
+          "duration": 38,
+          "tier": 1,
+          "difficulty": 4,
+          "pattern": "pincer",
+          "terrain": "grass",
+          "notes": "Hybrid v2: cover-first spatial allocation, independent dispersed entries, mixed large phases and actual pressure/crowd validation.",
+          "loadout": {
+            "left": "pistol",
+            "right": "pistol",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "criteria": {
+            "minHp": 25,
+            "maxSimpleWinRate": 0.35,
+            "requireMovement": true,
+            "requireAlternative": false,
+            "targetEnabled": false,
+            "targetExecution": 50,
+            "targetWin": 50,
+            "targetTolerance": 25,
+            "requireProjectileContrast": false
+          },
+          "phases": [
+            {
+              "name": "intro",
+              "start": 0,
+              "end": 8,
+              "intensity": 2,
+              "intent": "observe"
+            },
+            {
+              "name": "teach",
+              "start": 8,
+              "end": 15,
+              "intensity": 4,
+              "intent": "choose-side"
+            },
+            {
+              "name": "pressure",
+              "start": 15,
+              "end": 23,
+              "intensity": 7,
+              "intent": "switch-lane"
+            },
+            {
+              "name": "relief",
+              "start": 23,
+              "end": 30,
+              "intensity": 3,
+              "intent": "recover"
+            },
+            {
+              "name": "finale",
+              "start": 30,
+              "end": 38,
+              "intensity": 9,
+              "intent": "combine"
+            }
+          ],
+          "waves": [
+            {
+              "tick": 12,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 11,
+              "spacing": 16,
+              "side": "left",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": -16,
+              "anchorY": 176,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  12,
+                  -16,
+                  265
+                ],
+                [
+                  34,
+                  -16,
+                  395
+                ],
+                [
+                  47,
+                  35,
+                  680
+                ],
+                [
+                  64,
+                  430,
+                  590
+                ],
+                [
+                  83,
+                  -16,
+                  590
+                ],
+                [
+                  99,
+                  380,
+                  680
+                ],
+                [
+                  110,
+                  430,
+                  460
+                ],
+                [
+                  127,
+                  -16,
+                  460
+                ],
+                [
+                  148,
+                  135,
+                  680
+                ],
+                [
+                  159,
+                  335,
+                  -16
+                ],
+                [
+                  178,
+                  -16,
+                  590
+                ]
+              ]
+            },
+            {
+              "tick": 219,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 11,
+              "spacing": 16,
+              "side": "front",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": 70,
+              "anchorY": -16,
+              "stepX": 27,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  219,
+                  285,
+                  -16
+                ],
+                [
+                  243,
+                  335,
+                  -16
+                ],
+                [
+                  252,
+                  35,
+                  680
+                ],
+                [
+                  273,
+                  430,
+                  70
+                ],
+                [
+                  291,
+                  285,
+                  -16
+                ],
+                [
+                  302,
+                  135,
+                  680
+                ],
+                [
+                  317,
+                  430,
+                  590
+                ],
+                [
+                  333,
+                  35,
+                  -16
+                ],
+                [
+                  349,
+                  35,
+                  680
+                ],
+                [
+                  366,
+                  430,
+                  135
+                ],
+                [
+                  384,
+                  235,
+                  -16
+                ]
+              ]
+            },
+            {
+              "tick": 426,
+              "formation": "stagger",
+              "type": "runner",
+              "count": 11,
+              "spacing": 16,
+              "side": "right",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": 430,
+              "anchorY": 385,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  426,
+                  -16,
+                  525
+                ],
+                [
+                  445,
+                  430,
+                  460
+                ],
+                [
+                  461,
+                  -16,
+                  590
+                ],
+                [
+                  478,
+                  135,
+                  680
+                ],
+                [
+                  497,
+                  430,
+                  200
+                ],
+                [
+                  511,
+                  -16,
+                  265
+                ],
+                [
+                  530,
+                  380,
+                  680
+                ],
+                [
+                  538,
+                  430,
+                  330
+                ],
+                [
+                  557,
+                  285,
+                  -16
+                ],
+                [
+                  574,
+                  135,
+                  680
+                ],
+                [
+                  594,
+                  430,
+                  265
+                ]
+              ]
+            },
+            {
+              "tick": 633,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 14,
+              "spacing": 16,
+              "side": "rear",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": 330,
+              "anchorY": 680,
+              "stepX": -20,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  633,
+                  185,
+                  680
+                ],
+                [
+                  649,
+                  135,
+                  680
+                ],
+                [
+                  671,
+                  -16,
+                  135
+                ],
+                [
+                  682,
+                  430,
+                  395
+                ],
+                [
+                  698,
+                  185,
+                  680
+                ],
+                [
+                  718,
+                  -16,
+                  200
+                ],
+                [
+                  730,
+                  430,
+                  460
+                ],
+                [
+                  745,
+                  380,
+                  -16
+                ],
+                [
+                  769,
+                  -16,
+                  265
+                ],
+                [
+                  777,
+                  430,
+                  525
+                ],
+                [
+                  798,
+                  235,
+                  680
+                ],
+                [
+                  814,
+                  -16,
+                  525
+                ],
+                [
+                  828,
+                  430,
+                  460
+                ],
+                [
+                  845,
+                  285,
+                  680
+                ]
+              ]
+            },
+            {
+              "tick": 840,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 13,
+              "spacing": 16,
+              "side": "left",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": -16,
+              "anchorY": 305,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  840,
+                  -16,
+                  265
+                ],
+                [
+                  864,
+                  -16,
+                  330
+                ],
+                [
+                  874,
+                  235,
+                  680
+                ],
+                [
+                  889,
+                  430,
+                  590
+                ],
+                [
+                  907,
+                  135,
+                  -16
+                ],
+                [
+                  927,
+                  285,
+                  680
+                ],
+                [
+                  939,
+                  235,
+                  -16
+                ],
+                [
+                  953,
+                  -16,
+                  330
+                ],
+                [
+                  974,
+                  380,
+                  680
+                ],
+                [
+                  991,
+                  430,
+                  590
+                ],
+                [
+                  1005,
+                  -16,
+                  460
+                ],
+                [
+                  1021,
+                  35,
+                  680
+                ],
+                [
+                  1034,
+                  185,
+                  -16
+                ]
+              ]
+            },
+            {
+              "tick": 1047,
+              "formation": "line",
+              "type": "tank",
+              "count": 1,
+              "spacing": 30,
+              "side": "front",
+              "motion": "zigzag",
+              "attack": "fan",
+              "offset": 0,
+              "anchorX": 207,
+              "anchorY": 84,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "front-pressure",
+              "screenPattern": true,
+              "hpMultiplier": 5,
+              "amplitude": 8,
+              "period": 5,
+              "speedFactor": 2,
+              "heading": 90,
+              "windup": 1,
+              "cooldown": 1.92,
+              "bulletCount": 3,
+              "bulletSpread": 42,
+              "bulletSpeed": 90,
+              "bulletRadius": 5,
+              "bulletLife": 5,
+              "damageFactor": 0.45,
+              "aimMode": "track",
+              "attackRange": 650
+            },
+            {
+              "tick": 1087,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 13,
+              "spacing": 16,
+              "side": "left",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": -16,
+              "anchorY": 260,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  1087,
+                  -16,
+                  525
+                ],
+                [
+                  1111,
+                  -16,
+                  460
+                ],
+                [
+                  1127,
+                  35,
+                  680
+                ],
+                [
+                  1140,
+                  430,
+                  70
+                ],
+                [
+                  1157,
+                  -16,
+                  590
+                ],
+                [
+                  1174,
+                  235,
+                  680
+                ],
+                [
+                  1191,
+                  430,
+                  135
+                ],
+                [
+                  1204,
+                  -16,
+                  525
+                ],
+                [
+                  1222,
+                  35,
+                  680
+                ],
+                [
+                  1237,
+                  430,
+                  70
+                ],
+                [
+                  1250,
+                  -16,
+                  135
+                ],
+                [
+                  1266,
+                  235,
+                  680
+                ],
+                [
+                  1285,
+                  430,
+                  200
+                ]
+              ]
+            },
+            {
+              "tick": 1254,
+              "formation": "stagger",
+              "type": "runner",
+              "count": 14,
+              "spacing": 16,
+              "side": "left",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": -16,
+              "anchorY": 290,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  1254,
+                  285,
+                  -16
+                ],
+                [
+                  1275,
+                  -16,
+                  590
+                ],
+                [
+                  1293,
+                  135,
+                  680
+                ],
+                [
+                  1307,
+                  430,
+                  70
+                ],
+                [
+                  1318,
+                  -16,
+                  200
+                ],
+                [
+                  1340,
+                  35,
+                  680
+                ],
+                [
+                  1357,
+                  430,
+                  200
+                ],
+                [
+                  1366,
+                  285,
+                  -16
+                ],
+                [
+                  1387,
+                  185,
+                  680
+                ],
+                [
+                  1399,
+                  430,
+                  135
+                ],
+                [
+                  1415,
+                  -16,
+                  265
+                ],
+                [
+                  1432,
+                  135,
+                  680
+                ],
+                [
+                  1446,
+                  430,
+                  395
+                ],
+                [
+                  1466,
+                  -16,
+                  330
+                ]
+              ]
+            },
+            {
+              "tick": 1461,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 11,
+              "spacing": 16,
+              "side": "front",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": 70,
+              "anchorY": -16,
+              "stepX": 27,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  1461,
+                  235,
+                  -16
+                ],
+                [
+                  1477,
+                  185,
+                  -16
+                ],
+                [
+                  1501,
+                  185,
+                  680
+                ],
+                [
+                  1511,
+                  430,
+                  330
+                ],
+                [
+                  1530,
+                  235,
+                  -16
+                ],
+                [
+                  1541,
+                  135,
+                  680
+                ],
+                [
+                  1560,
+                  430,
+                  265
+                ],
+                [
+                  1580,
+                  135,
+                  -16
+                ],
+                [
+                  1595,
+                  185,
+                  680
+                ],
+                [
+                  1608,
+                  430,
+                  330
+                ],
+                [
+                  1627,
+                  285,
+                  -16
+                ]
+              ]
+            },
+            {
+              "tick": 1668,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 10,
+              "spacing": 16,
+              "side": "right",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": 430,
+              "anchorY": 270,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  1668,
+                  430,
+                  460
+                ],
+                [
+                  1688,
+                  430,
+                  525
+                ],
+                [
+                  1702,
+                  235,
+                  680
+                ],
+                [
+                  1716,
+                  135,
+                  680
+                ],
+                [
+                  1734,
+                  430,
+                  460
+                ],
+                [
+                  1752,
+                  380,
+                  -16
+                ],
+                [
+                  1766,
+                  185,
+                  680
+                ],
+                [
+                  1784,
+                  430,
+                  590
+                ],
+                [
+                  1801,
+                  -16,
+                  590
+                ],
+                [
+                  1820,
+                  285,
+                  680
+                ]
+              ]
+            },
+            {
+              "tick": 1875,
+              "formation": "stagger",
+              "type": "walker",
+              "count": 14,
+              "spacing": 16,
+              "side": "rear",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": 330,
+              "anchorY": 680,
+              "stepX": -20,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  1875,
+                  135,
+                  680
+                ],
+                [
+                  1895,
+                  380,
+                  680
+                ],
+                [
+                  1910,
+                  -16,
+                  70
+                ],
+                [
+                  1926,
+                  430,
+                  525
+                ],
+                [
+                  1941,
+                  285,
+                  680
+                ],
+                [
+                  1955,
+                  -16,
+                  135
+                ],
+                [
+                  1971,
+                  430,
+                  460
+                ],
+                [
+                  1990,
+                  185,
+                  680
+                ],
+                [
+                  2005,
+                  -16,
+                  70
+                ],
+                [
+                  2023,
+                  430,
+                  525
+                ],
+                [
+                  2043,
+                  135,
+                  680
+                ],
+                [
+                  2057,
+                  -16,
+                  135
+                ],
+                [
+                  2070,
+                  235,
+                  -16
+                ],
+                [
+                  2089,
+                  335,
+                  680
+                ]
+              ]
+            },
+            {
+              "tick": 2082,
+              "formation": "stagger",
+              "type": "runner",
+              "count": 13,
+              "spacing": 16,
+              "side": "left",
+              "motion": "chase",
+              "attack": "native",
+              "offset": 0,
+              "anchorX": -16,
+              "anchorY": 369,
+              "stepX": 0,
+              "stepY": 0,
+              "intent": "dispersed pursuit entrances",
+              "entries": [
+                [
+                  2082,
+                  -16,
+                  200
+                ],
+                [
+                  2103,
+                  -16,
+                  70
+                ],
+                [
+                  2119,
+                  285,
+                  680
+                ],
+                [
+                  2131,
+                  430,
+                  590
+                ],
+                [
+                  2148,
+                  -16,
+                  135
+                ],
+                [
+                  2162,
+                  380,
+                  680
+                ],
+                [
+                  2185,
+                  430,
+                  395
+                ],
+                [
+                  2200,
+                  -16,
+                  70
+                ],
+                [
+                  2211,
+                  135,
+                  680
+                ],
+                [
+                  2226,
+                  85,
+                  -16
+                ],
+                [
+                  2245,
+                  -16,
+                  135
+                ],
+                [
+                  2260,
+                  185,
+                  680
+                ],
+                [
+                  2280,
+                  430,
+                  460
+                ]
+              ]
+            }
+          ],
+          "obstacles": [
+            {
+              "col": 0,
+              "row": -18,
+              "kind": "barrel"
+            },
+            {
+              "col": 4,
+              "row": -17,
+              "kind": "barrel"
+            },
+            {
+              "col": 3,
+              "row": -16,
+              "kind": "road_barrier"
+            },
+            {
+              "col": 0,
+              "row": -21,
+              "kind": "crate"
+            },
             {
               "col": 4,
               "row": -9,
-              "kind": "rock",
-              "distance": 23.16263987235456
+              "kind": "rock"
+            },
+            {
+              "col": 1,
+              "row": -12,
+              "kind": "rock"
+            },
+            {
+              "col": 0,
+              "row": -23,
+              "kind": "crate"
+            },
+            {
+              "col": 0,
+              "row": -8,
+              "kind": "road_barrier"
+            },
+            {
+              "col": 0,
+              "row": -25,
+              "kind": "sandbags"
+            },
+            {
+              "col": 3,
+              "row": -7,
+              "kind": "road_barrier"
+            },
+            {
+              "col": 4,
+              "row": -24,
+              "kind": "road_barrier"
+            },
+            {
+              "col": 1,
+              "row": -10,
+              "kind": "sandbags"
+            },
+            {
+              "col": 4,
+              "row": -15,
+              "kind": "crate"
+            },
+            {
+              "col": 3,
+              "row": -2,
+              "kind": "road_barrier"
+            },
+            {
+              "col": 4,
+              "row": -29,
+              "kind": "sandbags"
+            },
+            {
+              "col": 1,
+              "row": -1,
+              "kind": "crate"
+            },
+            {
+              "col": 3,
+              "row": -4,
+              "kind": "crate"
+            },
+            {
+              "col": 4,
+              "row": -27,
+              "kind": "road_barrier"
             }
           ],
-          "player": {
-            "x": 219,
-            "y": 667.9999999999918
-          },
-          "entryComplete": true,
-          "navRoute": [
+          "turrets": [
+            {
+              "col": 0,
+              "row": -9,
+              "kind": "dual_gun_turret",
+              "fire": "aimed",
+              "angle": 90,
+              "rotation": 180,
+              "range": 650,
+              "windup": 1.2,
+              "cooldown": 3.75,
+              "count": 1,
+              "speed": 120,
+              "spread": 0,
+              "damage": 31,
+              "hp": 360,
+              "destructible": true,
+              "aimMode": "track",
+              "startTick": 205,
+              "endTick": 4980,
+              "radius": 5,
+              "life": 5.5
+            },
+            {
+              "col": 4,
+              "row": -13,
+              "kind": "dual_gun_turret",
+              "fire": "aimed",
+              "angle": 90,
+              "rotation": 180,
+              "range": 650,
+              "windup": 1.2,
+              "cooldown": 3.75,
+              "count": 1,
+              "speed": 120,
+              "spread": 0,
+              "damage": 31,
+              "hp": 360,
+              "destructible": true,
+              "aimMode": "track",
+              "startTick": 661,
+              "endTick": 4980,
+              "radius": 5,
+              "life": 5.5
+            },
+            {
+              "col": 0,
+              "row": -16,
+              "kind": "gun_turret",
+              "fire": "aimed",
+              "angle": 90,
+              "rotation": 180,
+              "range": 650,
+              "windup": 1.2,
+              "cooldown": 3.75,
+              "count": 1,
+              "speed": 120,
+              "spread": 0,
+              "damage": 31,
+              "hp": 360,
+              "destructible": true,
+              "aimMode": "track",
+              "startTick": 1117,
+              "endTick": 4980,
+              "radius": 5,
+              "life": 5.5
+            }
+          ],
+          "route": [
             [
-              430,
-              235.6000000000024
+              0,
+              207,
+              460
             ],
             [
-              430,
-              350.4000000000024
+              105,
+              48,
+              355
             ],
             [
-              264.4,
-              681.6000000000023
+              315,
+              48,
+              440
             ],
             [
-              216,
-              667.9999999999918
+              420,
+              105,
+              525
+            ],
+            [
+              525,
+              165,
+              440
+            ],
+            [
+              630,
+              207,
+              440
+            ],
+            [
+              735,
+              309,
+              270
+            ],
+            [
+              840,
+              249,
+              185
+            ],
+            [
+              945,
+              207,
+              185
+            ],
+            [
+              1050,
+              309,
+              100
+            ],
+            [
+              1365,
+              366,
+              100
+            ],
+            [
+              1680,
+              165,
+              185
+            ],
+            [
+              1785,
+              105,
+              100
+            ],
+            [
+              2100,
+              207,
+              100
+            ],
+            [
+              2415,
+              249,
+              100
             ]
           ],
-          "nearEnemies": [
+          "terrainSegments": [
             {
-              "type": "runner",
-              "bornTick": 426,
-              "x": 400.30072577812746,
-              "y": 215.00323329064392
-            },
-            {
-              "type": "runner",
-              "bornTick": 492,
-              "x": 402.82393698392985,
-              "y": 237.12433987310638
-            },
-            {
-              "type": "runner",
-              "bornTick": 590,
-              "x": 396.0906223395116,
-              "y": 260.5620656438944
+              "start": 0,
+              "end": 38,
+              "kind": "grass"
             }
           ],
-          "reason": "CHASE_STUCK"
+          "revision": 2,
+          "packBurst": true,
+          "tuning": {
+            "density": 1.22,
+            "spacing": 16,
+            "clearance": 24,
+            "entryClear": 26,
+            "pressure": 0.92,
+            "windup": 1.1600000000000001,
+            "turretOffset": 1,
+            "frontBias": 0,
+            "arenaAt": 0.5,
+            "cover": 4,
+            "fireTempo": 1,
+            "waveIntensity": 1.29,
+            "turretHp": 1,
+            "turretDamage": 1,
+            "sustained": 1,
+            "turretCadence": 3.75,
+            "turretProjectileSpeed": 120,
+            "sustainedDamage": 31,
+            "fireLanes": 1
+          },
+          "background": {
+            "version": 1,
+            "mode": "segments",
+            "variant": 0
+          },
+          "combatProfile": "hybrid-v2",
+          "experience": {
+            "schema": 1,
+            "profiles": [
+              {
+                "id": "learning",
+                "keep": 0.65,
+                "delay": 24,
+                "jitter": 24
+              },
+              {
+                "id": "regular",
+                "keep": 0.85,
+                "delay": 12,
+                "jitter": 12
+              },
+              {
+                "id": "skilled",
+                "keep": 0.97,
+                "delay": 6,
+                "jitter": 6
+              }
+            ],
+            "samples": 24,
+            "skilledMinWin": 0.75,
+            "minimumSkillGap": 0.15,
+            "maxQuietSeconds": 5,
+            "maxEmptyTailSeconds": 3,
+            "maxSustainedPressureSeconds": 10,
+            "minimumWarningSeconds": 0.3,
+            "unlock": {
+              "gun_turret": 1,
+              "dual_gun_turret": 1,
+              "fortified_gun_turret": 1,
+              "rocket_turret": 4,
+              "electric_coil": 4,
+              "toxic_turret": 6,
+              "flame_turret": 6,
+              "saw_turret": 6,
+              "flail_turret": 6
+            },
+            "enforceRhythm": false,
+            "enforceSkill": false
+          },
+          "progression": {
+            "mapSeed": 50,
+            "shopSeed": 42,
+            "purchases": [],
+            "policy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          },
+          "displayId": "1-8",
+          "mapRegion": 1,
+          "rewards": {
+            "clearCoins": 58,
+            "reward": "weapon",
+            "discount": 0.2,
+            "killCoins": {
+              "walker": 1,
+              "runner": 1,
+              "tank": 3,
+              "clown": 1,
+              "animal": 1,
+              "boss": 20
+            }
+          },
+          "routeStyle": "custom",
+          "answerPlan": {
+            "version": 1,
+            "method": "route-first",
+            "actions": [
+              {
+                "tick": 105,
+                "x": 48,
+                "y": 355,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 315,
+                "x": 48,
+                "y": 440,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 420,
+                "x": 105,
+                "y": 525,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 525,
+                "x": 165,
+                "y": 440,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 630,
+                "x": 207,
+                "y": 440,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 735,
+                "x": 309,
+                "y": 270,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 840,
+                "x": 249,
+                "y": 185,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 945,
+                "x": 207,
+                "y": 185,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 1050,
+                "x": 309,
+                "y": 100,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 1365,
+                "x": 366,
+                "y": 100,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 1680,
+                "x": 165,
+                "y": 185,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 1785,
+                "x": 105,
+                "y": 100,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 2100,
+                "x": 207,
+                "y": 100,
+                "intent": "visible-state tactical reposition"
+              },
+              {
+                "tick": 2415,
+                "x": 249,
+                "y": 100,
+                "intent": "visible-state tactical reposition"
+              }
+            ]
+          },
+          "turretCount": 3,
+          "turretEnabled": true
+        },
+        "round": 1,
+        "witness": null,
+        "evidence": {
+          "sources": [
+            {
+              "category": "large",
+              "source": "enemy-61-1047-26",
+              "kind": "tank",
+              "large": true,
+              "bornTick": 1047,
+              "amount": 132,
+              "count": 5,
+              "peak": 28.049999999999997,
+              "tick": 1699
+            }
+          ],
+          "unattributed": {
+            "amount": 68,
+            "count": 28
+          }
+        },
+        "growthScenario": {
+          "reason": "ACTIVE_ANSWER_FAILED",
+          "flags": [
+            "ALL_KILLS_PLAYTEST_FAILED",
+            "PLAYTEST_HP_MARGIN"
+          ],
+          "witness": null,
+          "evidence": {
+            "sources": [
+              {
+                "category": "large",
+                "source": "enemy-61-1047-26",
+                "kind": "tank",
+                "large": true,
+                "bornTick": 1047,
+                "amount": 132,
+                "count": 5,
+                "peak": 28.049999999999997,
+                "tick": 1699
+              }
+            ],
+            "unattributed": {
+              "amount": 68,
+              "count": 28
+            }
+          },
+          "route": [
+            [
+              0,
+              207,
+              460
+            ],
+            [
+              105,
+              48,
+              355
+            ],
+            [
+              315,
+              48,
+              440
+            ],
+            [
+              420,
+              105,
+              525
+            ],
+            [
+              525,
+              165,
+              440
+            ],
+            [
+              630,
+              207,
+              440
+            ],
+            [
+              735,
+              309,
+              270
+            ],
+            [
+              840,
+              249,
+              185
+            ],
+            [
+              945,
+              207,
+              185
+            ],
+            [
+              1050,
+              309,
+              100
+            ],
+            [
+              1365,
+              366,
+              100
+            ],
+            [
+              1680,
+              165,
+              185
+            ],
+            [
+              1785,
+              105,
+              100
+            ],
+            [
+              2100,
+              207,
+              100
+            ],
+            [
+              2415,
+              249,
+              100
+            ]
+          ],
+          "source": "authored",
+          "build": {
+            "left": "shotgun",
+            "right": "shotgun",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          },
+          "state": {
+            "pet": {
+              "equipped": "shepherd",
+              "owned": {
+                "shepherd": 1
+              },
+              "coat": {
+                "shepherd": 0
+              }
+            },
+            "cosmetics": {
+              "face": [
+                0
+              ],
+              "outfit": [
+                0
+              ]
+            },
+            "coins": 50,
+            "skills": {},
+            "hands": [
+              {
+                "owned": {
+                  "pistol": 1,
+                  "shotgun": 1
+                },
+                "equipped": "shotgun"
+              },
+              {
+                "owned": {
+                  "pistol": 1,
+                  "shotgun": 1
+                },
+                "equipped": "shotgun"
+              }
+            ],
+            "depth": 1,
+            "lane": 1,
+            "seed": 50,
+            "cleared": [
+              "1-1"
+            ],
+            "best": 0,
+            "endless": {
+              "bestTick": 0,
+              "checkpointTick": 0,
+              "carry": 0
+            },
+            "discount": null,
+            "shop": null,
+            "lastStage": "1-1",
+            "mapVersion": 3,
+            "labEconomy": {
+              "schema": 1,
+              "priceGrowth": 0.55,
+              "weaponLevelCap": 20,
+              "weaponStats": {
+                "pistol": {
+                  "damage": 24,
+                  "delay": 0.27,
+                  "count": 1,
+                  "spread": 0.12,
+                  "damageGrowth": 0.28
+                },
+                "shotgun": {
+                  "damage": 10,
+                  "delay": 0.8,
+                  "count": 4,
+                  "spread": 0.22,
+                  "damageGrowth": 0.28
+                },
+                "rifle": {
+                  "damage": 9,
+                  "delay": 0.19,
+                  "count": 1,
+                  "spread": 0.08,
+                  "damageGrowth": 0.28
+                }
+              },
+              "skillStats": {
+                "power": 0.15,
+                "rapid": 0.17,
+                "speed": 0.08,
+                "health": 20,
+                "armor": 0.16,
+                "multi": 1,
+                "regen": 0.5,
+                "crit": 0.08
+              },
+              "weaponPrices": {
+                "pistol": 35,
+                "shotgun": 70,
+                "rifle": 80
+              },
+              "skillPrices": {
+                "power": 30,
+                "rapid": 35,
+                "speed": 25,
+                "health": 30,
+                "armor": 35,
+                "multi": 55,
+                "regen": 45,
+                "crit": 40
+              },
+              "stage": {
+                "base": 18,
+                "perDepth": 5,
+                "perTier": 25,
+                "bossMultiplier": 1.45,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                },
+                "failedKillPercent": 100
+              },
+              "endless": {
+                "checkpointMeters": 100,
+                "revisitPercent": 5,
+                "newPercent": 100,
+                "checkpointBonus": 100,
+                "killCoins": {
+                  "walker": 1,
+                  "runner": 1,
+                  "tank": 3,
+                  "clown": 1,
+                  "animal": 1,
+                  "boss": 20
+                }
+              }
+            }
+          }
         }
       }
     },
