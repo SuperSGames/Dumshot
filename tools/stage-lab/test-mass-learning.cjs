@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict"),M=require("./mass-learning.cjs");
+const entry={id:"1-1",role:"intro",settings:{pattern:"mixed"}},prior={id:entry.id,attempt:1,flags:["MONSTER_STUCK"],settings:{pattern:"mixed",tuning:{}},draft:{x:1},witness:{tick:1}};
+const c=M.context(entry,prior),rows=[{id:"a",trials:[{attempt:1,recipe:"corridor",context:c,passed:true},{attempt:2,recipe:"corridor",context:c,passed:true}]},{id:"b",trials:[{attempt:1,recipe:"targeted",context:c,passed:false},{attempt:2,recipe:"targeted",context:c,passed:false}]}];
+const stats=M.learn(rows);assert.equal(stats[c+"|corridor"].passes,2);assert.equal(stats[c+"|targeted"].passes,0);assert.equal(M.rank(entry,prior,stats)[0].recipe,"corridor");
+const L={repairCombatCandidate:()=>({x:1}),repairBlockerCorridor:()=>({x:2}),repairBlockerEntrances:()=>null,draftCandidate:()=>({x:3})},P={preflight:(_,d)=>({passed:d.x!==3})};
+const q=M.propose(L,P,entry,prior,stats);assert.equal(q.recipe,"corridor");assert.equal(q.draft.x,2);assert.deepEqual(prior.draft,{x:1});
+const hist=M.outcome(prior,{attempt:2,passed:false,flags:["PLAYTEST_HP_MARGIN"],idle:{passed:true}},q);assert.equal(hist[0].passed,false);assert(hist[0].progress);assert.equal(M.learn([{id:"x",trials:hist}])[c+"|corridor"].passes,0);
+const retry={...prior,trials:[{recipe:"corridor",signature:q.signature,attempt:2,context:c,passed:false}]};assert(!M.propose(L,P,entry,retry,stats));
+console.log("measured success ranking, rejected duplicate recipe, progress not pass, immutable source verified");

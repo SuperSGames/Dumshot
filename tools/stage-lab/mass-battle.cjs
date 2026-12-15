@@ -2,6 +2,7 @@
 // Independent design screening for regions not yet legally reachable.
 // Hypothetical loadouts are NEVER growth/acquisition/local certification.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{Worker,isMainThread,parentPort}=require("node:worker_threads"),P=require("./mass-production.cjs"),{repairSettings}=require("./region-batch.cjs"),{snapshot}=require("./mass-factory.cjs");
+const Learning=require("./mass-learning.cjs");
 const atomic=(f,o)=>{const t=f+".tmp-"+process.pid;fs.writeFileSync(t,JSON.stringify(o)+"\n");fs.renameSync(t,f);};
 function sample(C,d,region){
  const state=C.blank();state.seed=d.progression.mapSeed;state.labEconomy=C.validateEconomy(d.progression.policy);
@@ -9,19 +10,17 @@ function sample(C,d,region){
  for(const h of state.hands){h.equipped="pistol";h.owned.pistol=lv;}
  return {state,build:{weapon:"pistol",level:lv},scope:"explicit synthetic development loadout; not attained"};
 }
-function screen(L,C,entry,base,prior){
+function screen(L,C,entry,base,prior,learning={},profiles=[]){
  const flags=prior?.flags??[],attempt=(prior?.attempt??0)+1;
- let draft=prior?.draft??base.draft,settings=prior?.settings??base.settings,action="REPLAY";
+ let draft=prior?.draft??base.draft,settings=prior?.settings??base.settings,action="REPLAY",choice=null;
  if(prior&&flags.length){
-  // First use the measured cause on the exact failed content. Only fall
-  // back to whole-layout regeneration if the targeted operator is absent
-  // or creates a structural defect.
-  const targeted=attempt%3!==0&&L.repairCombatCandidate(draft,flags,attempt,prior.witness??null,prior.damageEvidence??null);
-  if(targeted&&P.preflight(L,targeted).passed){draft=targeted;action="MEASURED_TARGET_REPAIR";}
+  choice=Learning.propose(L,P,entry,prior,learning,profiles);
+  if(choice){draft=choice.draft;settings=choice.settings;action="LEARNED_"+choice.recipe.toUpperCase();}
   else{const r=repairSettings(settings,flags,attempt);settings=r.settings;draft=L.draftCandidate(settings);action=r.action;}
  }
+ function finish(result){return {...result,trials:Learning.outcome(prior,result,choice)};}
  const shape=P.preflight(L,draft);
- if(!shape.passed)return {id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,passed:false,flags:shape.flags,scope:"structural failure"};
+ if(!shape.passed)return finish({id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,passed:false,flags:shape.flags,scope:"structural failure"});
  const def=L.compile(draft).definition,{state,build,scope}=sample(C,draft,entry.region),idle=L.idleDeathTest(draft,def,state);
  let answer=null,route=null,source=null;
  if(idle.passed){
@@ -30,7 +29,7 @@ function screen(L,C,entry,base,prior){
   const g=L.candidateGrowth([]).answerFor(draft,def,state);answer=g.answer;route=g.route;source=g.source;
  }
  const passed=idle.passed&&!!answer?.passed;
- return {id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,build,scope,passed,flags:passed?[]:idle.passed?(answer?.flags??["GROWTH_ANSWER_FAIL"]):[idle.reason??"IDLE_GATE_FAILED"],idle:{passed:idle.passed,reason:idle.reason},witness:idle.witness??answer?.witness??null,damageEvidence:answer?.damageEvidence??null,active:answer?{passed:answer.passed,hp:answer.hp,kills:answer.kills,source}:null,diagnosticRoute:passed?route:null};
+ return finish({id:entry.id,displayId:entry.displayId,region:entry.region,attempt,action,settings,draft,build,scope,passed,flags:passed?[]:idle.passed?(answer?.flags??["GROWTH_ANSWER_FAIL"]):[idle.reason??"IDLE_GATE_FAILED"],idle:{passed:idle.passed,reason:idle.reason},witness:idle.witness??answer?.witness??null,damageEvidence:answer?.damageEvidence??null,active:answer?{passed:answer.passed,hp:answer.hp,kills:answer.kills,source}:null,diagnosticRoute:passed?route:null});
 }
 function ordered(entries,prior){
  const groups=new Map();for(const e of entries){if(prior.get(e.id)?.passed)continue;const a=groups.get(e.region)??[];a.push(e);groups.set(e.region,a);}
@@ -41,15 +40,16 @@ async function run(directory,{workers=7,jobs=36,rounds=2,maxMs=120000,repairOnly
  const b=snapshot(directory),entries=b.manifest.manifest.entries,base=new Map(b.rows.map(r=>[r.id,r])),out=path.join(directory,"battle"),prior=new Map();
  fs.mkdirSync(out,{recursive:true});for(const e of entries){const f=path.join(out,e.displayId+".json");if(fs.existsSync(f)){const r=JSON.parse(fs.readFileSync(f,"utf8"));assert.equal(r.id,e.id,"battle checkpoint identity mismatch");prior.set(e.id,r);}}
  const lock=path.join(out,"RUN.lock");fs.closeSync(fs.openSync(lock,"wx"));const list=Array.from({length:workers},()=>new Worker(__filename));
- const t=performance.now();let done=0;try{
+ const t=performance.now();let done=0;
+ function live(){const flags={};for(const r of prior.values())if(!r.passed)for(const f of r.flags)flags[f]=(flags[f]??0)+1;return {scope:"synthetic development combat; actual progression and strict certification pending",planned:entries.length,checked:prior.size,passed:[...prior.values()].filter(r=>r.passed).length,failed:[...prior.values()].filter(r=>!r.passed).length,certified:0,done,flags,elapsedMs:Math.round(performance.now()-t),aiCalls:0};}
+ try{
   for(let round=0;round<rounds&&done<jobs&&performance.now()-t<maxMs;round++){
    const queue=ordered(entries,prior).filter(e=>base.get(e.id)?.draft&&(!repairOnly||prior.has(e.id))).slice(0,jobs-done);let cursor=0;
-   await Promise.all(list.map(async w=>{while(cursor<queue.length&&performance.now()-t<maxMs){const entry=queue[cursor++],result=await new Promise((resolve,reject)=>{const onError=e=>{w.off("message",onMessage);reject(e);},onMessage=r=>{w.off("error",onError);resolve(r);};w.once("message",onMessage);w.once("error",onError);w.postMessage({entry,base:base.get(entry.id),prior:prior.get(entry.id)});});assert.equal(result.id,entry.id,"battle worker response identity mismatch");prior.set(entry.id,result);atomic(path.join(out,entry.displayId+".json"),result);done++;}}));
+   await Promise.all(list.map(async w=>{while(cursor<queue.length&&performance.now()-t<maxMs){const entry=queue[cursor++],result=await new Promise((resolve,reject)=>{const onError=e=>{w.off("message",onMessage);reject(e);},onMessage=r=>{w.off("error",onError);resolve(r);};w.once("message",onMessage);w.once("error",onError);w.postMessage({entry,base:base.get(entry.id),prior:prior.get(entry.id),learning:Learning.learn([...prior.values()]),profiles:Learning.profileList([...prior.values()])});});assert.equal(result.id,entry.id,"battle worker response identity mismatch");prior.set(entry.id,result);atomic(path.join(out,entry.displayId+".json"),result);done++;if(done%12===0){atomic(path.join(out,"status.json"),live());atomic(path.join(out,"learning.json"),Learning.learn([...prior.values()]));}}}));
   }
-  const flags={};for(const r of prior.values())if(!r.passed)for(const f of r.flags)flags[f]=(flags[f]??0)+1;
-  const result={scope:"synthetic development combat; actual progression and strict certification pending",planned:entries.length,checked:prior.size,passed:[...prior.values()].filter(r=>r.passed).length,failed:[...prior.values()].filter(r=>!r.passed).length,certified:0,done,flags,elapsedMs:Math.round(performance.now()-t),aiCalls:0};atomic(path.join(out,"status.json"),result);return result;
+  const result=live();atomic(path.join(out,"status.json"),result);atomic(path.join(out,"learning.json"),Learning.learn([...prior.values()]));return result;
  }finally{await Promise.all(list.map(w=>w.terminate()));fs.unlinkSync(lock);}
 }
 module.exports={sample,screen,ordered,run};
-if(!isMainThread){const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore();parentPort.on("message",x=>{try{parentPort.postMessage(screen(L,C,x.entry,x.base,x.prior));}catch(e){parentPort.postMessage({id:x.entry.id,displayId:x.entry.displayId,region:x.entry.region,attempt:(x.prior?.attempt??0)+1,settings:x.prior?.settings??x.base.settings,draft:x.prior?.draft??x.base.draft,passed:false,flags:["WORKER_EXCEPTION"],error:e.message});}});}
+if(!isMainThread&&require.main===module){const L=require("./lab-core.cjs"),C=require("../stage-core.cjs").loadCore();parentPort.on("message",x=>{try{parentPort.postMessage(screen(L,C,x.entry,x.base,x.prior,x.learning,x.profiles));}catch(e){parentPort.postMessage({id:x.entry.id,displayId:x.entry.displayId,region:x.entry.region,attempt:(x.prior?.attempt??0)+1,settings:x.prior?.settings??x.base.settings,draft:x.prior?.draft??x.base.draft,passed:false,flags:["WORKER_EXCEPTION"],error:e.message,trials:x.prior?.trials??[]});}});}
 if(isMainThread&&require.main===module){const [directory,jobs="36",workers="7",rounds="2",maxMs="120000",mode="all"]=process.argv.slice(2);run(directory,{jobs:+jobs,workers:+workers,rounds:+rounds,maxMs:+maxMs,repairOnly:mode==="repair"}).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.stack);process.exitCode=1;});}
