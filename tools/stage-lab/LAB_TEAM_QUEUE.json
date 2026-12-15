@@ -114,7 +114,7 @@
       "problem": "Successful local proof still has expensive alternative-route replays; 1-11 full local took 82.656s.",
       "acceptance": "Profile bounded actual multi-stage cohort; cache or parallelize identical-input replay only with independent full evidence and no omitted required replays. Compare qualified local passes per wall time, no synthetic pass count, preserve growth and region certification.",
       "evidence": "reports/team-cycle-006-review.json",
-      "notes": "Actual 13 rechecks in 197.717s with four workers; three additional in 58.904s (three workers). CPU sample identifies collision mask as bottleneck; exact shared no-collision route memo promising in synthetic regression, real strict replay gain not yet tested. Retain proof revision and do not promote unverified optimization."
+      "notes": "Actual 13 rechecks in 197.717s with four workers; three additional in 58.904s (three workers). CPU sample identifies collision mask as bottleneck; exact shared no-collision route memo promising in synthetic regression, real strict replay gain not yet tested. Retain proof revision and do not promote unverified optimization. 1-4 long screen paused incomplete; completed journal rows copied safely to local current proof-revision cache (1377 new, 12 identical, zero invalid/conflicts). Next run resume exact inputs; optimize collision sweeps and straggler concurrency without weakening gates."
     },
     {
       "id": "INT-004",
