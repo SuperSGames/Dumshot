@@ -1,4 +1,5 @@
 "use strict";
+const growthTier=require("./regional-growth.cjs").growthTier;
 const band=r=>{if(!Number.isInteger(r)||r<1||r>100)throw Error("region range");return {min:100+70*(r-1),max:200+70*(r-1)};};
 function target(region,displayId,count){const i=Number(displayId.split("-")[1]),b=band(region);if(!Number.isInteger(i)||i<1||i>count)throw Error("stage number");return Math.round(b.min+(b.max-b.min)*(i-1)/Math.max(1,count-1));}
 function compareRanges(current,previous,older){const flags=[];
@@ -18,13 +19,13 @@ function factory(C,economy,compile){
  function measure(d,states){const def=compile(d).definition,rows=[];for(const p of states)for(const keep of [50,75,100])rows.push({label:p.label,keep,...run(d,def,p.state,keep)});return {id:d.id,displayId:d.displayId,score:rows.reduce((n,q)=>n+(q.won?100*(1-q.hp):100),0)/rows.length,rows};}
  const range=rows=>({min:Math.min(...rows.map(x=>x.score)),max:Math.max(...rows.map(x=>x.score))});
  function audit(current,previous,older,pack){if(!current.length||!previous.length||!pack?.states?.length||pack.errors?.length)return {passed:false,flags:["REGION_CURVE_EVIDENCE_MISSING"]};
-  const unique=new Map();for(const p of pack.states){const k=economy.key(p.build);if(!unique.has(k))unique.set(k,{label:p.mode+"/"+p.policy+"/"+p.shopSeed,state:p.state});}
-  const panel=[...unique.values()],states=panel.length<=8?panel:Array.from({length:8},(_,i)=>panel[Math.round(i*(panel.length-1)/7)]);
+  const unique=new Map();for(const p of pack.states.filter(p=>growthTier(p).tier==="ordinary")){const k=economy.key(p.build);if(!unique.has(k))unique.set(k,{label:p.mode+"/"+p.policy+"/"+p.shopSeed,state:p.state});}
+  const panel=[...unique.values()];if(!panel.length)return {passed:false,flags:["REGION_CURVE_EVIDENCE_MISSING"],reason:"NO_ORDINARY_GROWTH_PANEL"};const states=panel.length<=8?panel:Array.from({length:8},(_,i)=>panel[Math.round(i*(panel.length-1)/7)]);
   const measured=[current,previous,...(older.length?[older]:[])].map(ds=>ds.map(d=>measure(d,states))),ranges=measured.map(range),flags=compareRanges(ranges[0],ranges[1],ranges[2]);
   const entry=current.find(d=>d.displayId?.endsWith("-1")),ids=previous.map(d=>d.id);
-  const full=pack.states.filter(p=>ids.every(id=>p.route.includes(id))),entryRows=entry?full.map(p=>({label:p.policy+"/"+p.shopSeed,...run(entry,compile(entry).definition,p.state,100)})):[];
+  const full=pack.states.filter(p=>ids.every(id=>p.route.includes(id))),entryMeasured=entry?full.map(p=>({label:p.policy+"/"+p.shopSeed,jackpots:growthTier(p).jackpots,...run(entry,compile(entry).definition,p.state,100)})):[],entryRows=entryMeasured.filter(p=>!p.jackpots),stressEntryRows=entryMeasured.filter(p=>p.jackpots);
   if(!entryRows.length)flags.push("PREVIOUS_FULL_GROWTH_UNPROVEN");else if(entryRows.filter(x=>x.won&&x.hp>=.6).length/entryRows.length<.75)flags.push("NEXT_ENTRY_TOO_HARD_AFTER_GROWTH");
-  return {passed:!flags.length,flags,ranges,entryRows,measured,scope:"same real acquired builds; 50/75/100% authored input retention; loss or HP depletion score, not human win rate"};}
+  return {passed:!flags.length,flags,ranges,entryRows,stressEntryRows,measured,scope:"same ordinary acquired builds; jackpot entry observations separate; 50/75/100% authored input retention; loss or HP depletion score, not human win rate"};}
  function initial(current,session){
   const measured=[];
   for(const d of current){
@@ -34,7 +35,9 @@ function factory(C,economy,compile){
      missing:pack.paths.missing,errors:pack.errors};
    }
    const def=compile(d).definition,unique=new Map(),rows=[];
-   for(const p of pack.states){
+   const ordinary=pack.states.filter(p=>growthTier(p).tier==="ordinary");
+   if(!ordinary.length)return {passed:false,flags:["REGION_CURVE_EVIDENCE_MISSING"],reason:"NO_ORDINARY_GROWTH_PANEL",failedId:d.id};
+   for(const p of ordinary){
     const key=economy.key(p.build);
     if(!unique.has(key))unique.set(key,p);
    }
@@ -48,11 +51,11 @@ function factory(C,economy,compile){
      if(keep===100&&!proof.won)return {passed:false,failedId:d.id,flags:["REGION_FULL_INPUT_FAILED"],rows};
     }
    }
-   measured.push({id:d.id,displayId:d.displayId,rows,
+   measured.push({id:d.id,displayId:d.displayId,rows,stressStatesExcluded:pack.states.length-ordinary.length,
     score:rows.reduce((sum,q)=>sum+(q.won?100*(1-q.hp):100),0)/rows.length});
   }
   return {passed:measured.length>0,flags:measured.length?[]:["REGION_CURVE_EVIDENCE_MISSING"],
-   measured,ranges:measured.length?[range(measured)]:[],scope:"Measured first-region baseline from acquired builds and 50/75/100% input retention"};
+   measured,ranges:measured.length?[range(measured)]:[],scope:"Measured first-region baseline from ordinary acquired builds and 50/75/100% input retention"};
  }
  return {audit,initial,measure,run};
 }

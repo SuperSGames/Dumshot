@@ -1,0 +1,84 @@
+{
+  "displayId": "1-4",
+  "scope": "exact shortest diagnostic, not full proof",
+  "proofRevision": "3f661c2cfddd86f636213ea551d6be1a16465543fd3d996ba362eeb94cb75ead",
+  "passed": false,
+  "flags": [
+    "GROWTH_PATH_REPLAY_FAILED"
+  ],
+  "balance": {
+    "revision": "ordinary-80-v1",
+    "ordinaryBuilds": 0,
+    "ordinaryExceptions": 0,
+    "allowedOrdinaryExceptions": 0,
+    "minimumException": false,
+    "stressExceptions": [],
+    "passed": false
+  },
+  "partial": true,
+  "rows": [],
+  "errors": [
+    {
+      "mode": "shortest",
+      "policy": "split",
+      "shopSeed": 42,
+      "reason": "GROWTH_PATH_REPLAY_FAILED",
+      "predecessor": "1-2",
+      "error": "predecessor replay failed 1-2",
+      "ledger": [
+        {
+          "id": "1-1",
+          "earned": 162,
+          "killCoins": 114,
+          "clearCoins": 48,
+          "slot": {
+            "version": 2,
+            "reels": [
+              "speed",
+              "power",
+              "armor"
+            ],
+            "kind": "single",
+            "id": null,
+            "match": 1,
+            "claimed": null
+          },
+          "offers": [
+            "speed",
+            "power",
+            "armor"
+          ],
+          "discount": {
+            "kind": "weapon",
+            "amount": 0.2
+          },
+          "purchases": [
+            {
+              "kind": "weapon",
+              "id": "shotgun",
+              "side": 0,
+              "level": 1,
+              "price": 56
+            },
+            {
+              "kind": "weapon",
+              "id": "rifle",
+              "side": 1,
+              "level": 1,
+              "price": 64
+            }
+          ],
+          "remaining": 42,
+          "build": {
+            "left": "shotgun",
+            "right": "rifle",
+            "leftLevel": 1,
+            "rightLevel": 1,
+            "skills": {}
+          }
+        }
+      ]
+    }
+  ],
+  "elapsedMs": 39607
+}

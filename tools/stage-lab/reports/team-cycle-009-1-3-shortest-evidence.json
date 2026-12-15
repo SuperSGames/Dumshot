@@ -1,0 +1,182 @@
+{
+  "displayId": "1-3",
+  "scope": "exact shortest diagnostic, not full proof",
+  "proofRevision": "3f661c2cfddd86f636213ea551d6be1a16465543fd3d996ba362eeb94cb75ead",
+  "passed": true,
+  "flags": [],
+  "balance": {
+    "revision": "ordinary-80-v1",
+    "ordinaryBuilds": 7,
+    "ordinaryExceptions": 1,
+    "allowedOrdinaryExceptions": 1,
+    "minimumException": false,
+    "stressExceptions": [],
+    "passed": true
+  },
+  "partial": false,
+  "rows": [
+    {
+      "mode": "shortest",
+      "policy": "save",
+      "seed": 42,
+      "tier": "ordinary",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": "lost",
+      "hp": 200,
+      "answer": true,
+      "exception": false
+    },
+    {
+      "mode": "shortest",
+      "policy": "weapon",
+      "seed": 42,
+      "tier": "ordinary",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 3,
+        "rightLevel": 2,
+        "skills": {}
+      },
+      "idle": "won",
+      "hp": 200,
+      "answer": true,
+      "exception": true
+    },
+    {
+      "mode": "shortest",
+      "policy": "shotgun",
+      "seed": 42,
+      "tier": "ordinary",
+      "build": {
+        "left": "shotgun",
+        "right": "shotgun",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": "lost",
+      "hp": 138.84000000000006,
+      "answer": true,
+      "exception": false
+    },
+    {
+      "mode": "shortest",
+      "policy": "rifle",
+      "seed": 42,
+      "tier": "ordinary",
+      "build": {
+        "left": "rifle",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": "lost",
+      "hp": 154.55750000000003,
+      "answer": true,
+      "exception": false
+    },
+    {
+      "mode": "shortest",
+      "policy": "split",
+      "seed": 42,
+      "tier": "ordinary",
+      "build": {
+        "left": "shotgun",
+        "right": "rifle",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {}
+      },
+      "idle": "lost",
+      "hp": 137.1225000000001,
+      "answer": true,
+      "exception": false
+    },
+    {
+      "mode": "shortest",
+      "policy": "skill",
+      "seed": 42,
+      "tier": "ordinary",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": "lost",
+      "hp": 200,
+      "answer": true,
+      "exception": false
+    },
+    {
+      "mode": "shortest",
+      "policy": "skill",
+      "seed": 97,
+      "tier": "ordinary",
+      "build": {
+        "left": "pistol",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": "lost",
+      "hp": 200,
+      "answer": true,
+      "exception": false
+    },
+    {
+      "mode": "shortest",
+      "policy": "mixed",
+      "seed": 42,
+      "tier": "ordinary",
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": "lost",
+      "hp": 200,
+      "answer": true,
+      "exception": false
+    },
+    {
+      "mode": "shortest",
+      "policy": "mixed",
+      "seed": 97,
+      "tier": "ordinary",
+      "build": {
+        "left": "shotgun",
+        "right": "pistol",
+        "leftLevel": 1,
+        "rightLevel": 1,
+        "skills": {
+          "power": 1
+        }
+      },
+      "idle": "lost",
+      "hp": 200,
+      "answer": true,
+      "exception": false
+    }
+  ],
+  "errors": [],
+  "elapsedMs": 147921
+}

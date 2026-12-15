@@ -25,3 +25,11 @@ const failed=curve.initial([draft],{...session,answerFor:()=>({route:[[0,207,460
 assert.equal(failed.passed,false);
 assert.equal(failed.failedId,"1-1");
 console.log("Measured initial curve, missing path rejection and boss-clear handling passed");
+// Rare jackpot and completionist builds must not bias ordinary difficulty.
+const high={build:{skills:{power:3}},mode:"shortest",policy:"skill",shopSeed:21,ledger:[{slot:{kind:"jackpot",before:0,after:3}}],state:{}};
+const extended={build:{skills:{}},mode:"extended",policy:"weapon",shopSeed:42,state:{}};
+const separated=curve.initial([draft],{...session,buildStates:()=>({...session.buildStates(),states:[...session.buildStates().states,high,extended]})});
+assert(separated.passed);assert.equal(separated.measured[0].stressStatesExcluded,2);
+const onlyJackpot=curve.initial([draft],{...session,buildStates:()=>({...session.buildStates(),states:[high]})});
+assert.equal(onlyJackpot.passed,false);assert.equal(onlyJackpot.reason,"NO_ORDINARY_GROWTH_PANEL");
+console.log("Difficulty curve retains ordinary builds; high-growth-only evidence cannot certify it");
