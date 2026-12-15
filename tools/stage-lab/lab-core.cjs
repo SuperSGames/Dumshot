@@ -659,7 +659,7 @@ function cameraEntryProposals(d,scenario,rounds=4){
 function idleDeathTest(d,definition,state,options={}){
  const seeds=[...new Set([state.seed,42,12345,289971689,314159265,987654321].filter(Number.isInteger))],rows=[];let clear=null;
  for(const seed of seeds)for(const mode of ["real-no-input","fixed-origin"]){const row=idleEvidence(d,definition,state,seed,mode);rows.push(row);if(!row.passed){
-  if(options.allowCleanClear&&row.reason==="IDLE_CLEAR"&&!row.stuck&&!row.overlap&&!row.escaped){clear??=row;continue;}
+  if(options.allowCleanClear&&["IDLE_CLEAR","IDLE_SURVIVED"].includes(row.reason)&&!row.stuck&&!row.overlap&&!row.escaped){if(!clear||row.reason==="IDLE_CLEAR")clear=row;continue;}
   return {...row,rows};
  }}
  return clear?{...clear,rows}:{...rows[0],passed:true,rows,reason:null};

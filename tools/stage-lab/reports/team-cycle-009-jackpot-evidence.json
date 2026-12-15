@@ -1,0 +1,266 @@
+{
+  "scope": "actual predecessor + real jackpot settlement diagnostic, not full growth proof",
+  "proofRevision": "3f661c2cfddd86f636213ea551d6be1a16465543fd3d996ba362eeb94cb75ead",
+  "target": "1-3",
+  "predecessor": "1-1",
+  "results": [
+    {
+      "seed": 21,
+      "slot": {
+        "version": 2,
+        "reels": [
+          "rapid",
+          "rapid",
+          "rapid"
+        ],
+        "kind": "jackpot",
+        "id": "rapid",
+        "before": 0,
+        "after": 3,
+        "match": 3
+      },
+      "tier": {
+        "tier": "jackpot",
+        "jackpots": 1
+      },
+      "idle": {
+        "result": "won",
+        "reason": "IDLE_CLEAR",
+        "rows": 12,
+        "cleanNonDeath": true,
+        "details": [
+          {
+            "seed": 50,
+            "mode": "real-no-input",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 50,
+            "mode": "fixed-origin",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 42,
+            "mode": "real-no-input",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 42,
+            "mode": "fixed-origin",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 12345,
+            "mode": "real-no-input",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 12345,
+            "mode": "fixed-origin",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 289971689,
+            "mode": "real-no-input",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 289971689,
+            "mode": "fixed-origin",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 314159265,
+            "mode": "real-no-input",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 314159265,
+            "mode": "fixed-origin",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 987654321,
+            "mode": "real-no-input",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 987654321,
+            "mode": "fixed-origin",
+            "result": "won",
+            "reason": "IDLE_CLEAR",
+            "overlap": false,
+            "escaped": 0
+          }
+        ]
+      },
+      "answer": {
+        "passed": true,
+        "hp": 200,
+        "kills": 106
+      }
+    },
+    {
+      "seed": 100,
+      "slot": {
+        "version": 2,
+        "reels": [
+          "speed",
+          "speed",
+          "speed"
+        ],
+        "kind": "jackpot",
+        "id": "speed",
+        "before": 0,
+        "after": 3,
+        "match": 3
+      },
+      "tier": {
+        "tier": "jackpot",
+        "jackpots": 1
+      },
+      "idle": {
+        "result": "timeout",
+        "reason": "IDLE_SURVIVED",
+        "rows": 12,
+        "cleanNonDeath": true,
+        "details": [
+          {
+            "seed": 50,
+            "mode": "real-no-input",
+            "result": "timeout",
+            "reason": "IDLE_SURVIVED",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 50,
+            "mode": "fixed-origin",
+            "result": "timeout",
+            "reason": "IDLE_SURVIVED",
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 42,
+            "mode": "real-no-input",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 42,
+            "mode": "fixed-origin",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 12345,
+            "mode": "real-no-input",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 12345,
+            "mode": "fixed-origin",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 289971689,
+            "mode": "real-no-input",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 289971689,
+            "mode": "fixed-origin",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 314159265,
+            "mode": "real-no-input",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 314159265,
+            "mode": "fixed-origin",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 987654321,
+            "mode": "real-no-input",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          },
+          {
+            "seed": 987654321,
+            "mode": "fixed-origin",
+            "result": "lost",
+            "reason": null,
+            "overlap": false,
+            "escaped": 0
+          }
+        ]
+      },
+      "answer": {
+        "passed": true,
+        "hp": 200,
+        "kills": 106
+      }
+    }
+  ]
+}

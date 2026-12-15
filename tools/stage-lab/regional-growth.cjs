@@ -16,7 +16,7 @@ function movementBalance(rows){
  const distinct=new Map(),stress=[];
  for(const row of rows){
   const {tier}=growthTier(row);
-  if(tier!=="ordinary"){if(row.movementException)stress.push({mode:row.mode,policy:row.policy,shopSeed:row.shopSeed,tier,build:row.build});continue;}
+  if(tier!=="ordinary"){if(row.movementException)stress.push({mode:row.mode,policy:row.policy,shopSeed:row.shopSeed,tier,build:row.build,reason:row.idle?.reason??null});continue;}
   const k=row.buildKey??JSON.stringify(row.build),old=distinct.get(k);
   distinct.set(k,{exception:!!row.movementException||!!old?.exception,minimum:row.policy==="save"||!!old?.minimum});
  }
@@ -124,13 +124,15 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
    if(!cache.has(k)){const exact=JSON.stringify([d,definition,state]);const idle=exactMemo("idle:"+exact,()=>runIdle(d,definition,state,{allowCleanClear:true}));
     // Even a clean idle win needs a real active clear; a geometry or escape
     // defect is never an acceptable movement exception.
-    const movementException=!idle.passed&&idle.reason==="IDLE_CLEAR"&&!idle.stuck&&!idle.overlap&&!idle.escaped;
-    const selected=options.fast&&!idle.passed&&!movementException?null:exactMemo("answer:"+exact,()=>answerFor(d,definition,state));
-    cache.set(k,{idle,answer:selected?.answer??null,selected,movementException});}
-   const {idle,answer,selected,movementException}=cache.get(k);
+    const cleanNonDeath=!idle.passed&&["IDLE_CLEAR","IDLE_SURVIVED"].includes(idle.reason)&&!idle.stuck&&!idle.overlap&&!idle.escaped;
+    const selected=options.fast&&!idle.passed&&!cleanNonDeath?null:exactMemo("answer:"+exact,()=>answerFor(d,definition,state));
+    cache.set(k,{idle,answer:selected?.answer??null,selected,cleanNonDeath});}
+   const {idle,answer,selected,cleanNonDeath}=cache.get(k);
+   const tier=growthTier(proof),hasTimeout=idle.reason==="IDLE_SURVIVED"||idle.rows?.some(r=>r.reason==="IDLE_SURVIVED");
+   const movementException=cleanNonDeath&&(tier.tier!=="ordinary"||!hasTimeout);
    if(!idle.passed&&!movementException)flags.push(idle.stuck||idle.overlap||idle.reason==="MONSTER_STUCK"||idle.reason==="MONSTER_OVERLAP"?"GROWTH_MONSTER_STUCK":"GROWTH_IDLE_NOT_DEAD");
    if(answer&&!answer.passed)flags.push("GROWTH_ANSWER_FAIL");
-   rows.push({...proof,...growthTier(proof),buildKey:k,idle,answer,movementException,route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
+   rows.push({...proof,...tier,buildKey:k,idle,answer,movementException,route:selected?.route??null,routeSource:selected?.source??null,passed:(idle.passed||movementException)&&!!answer?.passed});
    if(options.fast&&flags.length)return result(true);
   }
   const balance=movementBalance(rows);

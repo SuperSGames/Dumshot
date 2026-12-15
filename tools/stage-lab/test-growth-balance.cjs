@@ -29,3 +29,7 @@ const geometry=factory(C,economy,()=>{},()=>({passed:false,reason:"IDLE_CLEAR",r
 const g=geometry.audit({...d,extra:"geometry"},def,{fast:true});
 assert.equal(g.passed,false);assert.deepEqual(g.flags,["GROWTH_MONSTER_STUCK"]);
 console.log("actual audit entry point preserves active proof and rejects overlap");
+const timeout=factory(C,economy,()=>{},()=>({passed:false,reason:"IDLE_SURVIVED",result:"timeout",escaped:0,overlap:false}),()=>({passed:true,hp:100,kills:1}),()=>[]);
+const t=timeout.audit({...d,extra:"timeout"},def,{fast:true});
+assert.equal(t.passed,false);assert.deepEqual(t.flags,["GROWTH_IDLE_NOT_DEAD"]);assert.equal(t.rows[0].movementException,false);
+console.log("ordinary timeout cannot be confused with an exceptional high-growth survival");
