@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "2e53ef73e9d604e512da59a6e67c3e903ff54a7e",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:35:00.112Z",
+  "updatedAt": "2026-12-16T06:35:10.113Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,14 +13,14 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 16,
+      "attempt": 17,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
-        "action": "terminal-aimed-pressure",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
           "NO_CLEAR",
           "IDLE_TIMEOUT"
@@ -38,7 +38,7 @@
             {
               "gate": "CLEAR",
               "before": 2.5360934959349595,
-              "after": 2.567073170731707
+              "after": 2.5752032520325203
             },
             {
               "gate": "IDLE",
@@ -65,11 +65,11 @@
             {
               "gate": "CLEAR",
               "before": 2.5360934959349595,
-              "after": 2.567073170731707
+              "after": 2.5752032520325203
             }
           ],
           "tradeoff": true,
-          "action": "terminal-aimed-pressure"
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       }
@@ -78,7 +78,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 19,
+      "attempt": 22,
       "budget": 36,
       "winCount": 0,
       "flags": [],
