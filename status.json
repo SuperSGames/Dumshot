@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "3bf3baf48c8f518abeb2df7eb9a16bafb56c1e90",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T11:33:04.244Z",
+  "updatedAt": "2026-12-16T11:33:14.245Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,14 +13,14 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 2,
+      "attempt": 4,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실제 통로 정체 sandbags / 해당 장애물 위치 개선",
-        "action": "fix-obstacle-stall",
+        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실측 contact-runner 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산",
+        "action": "fix-contact-wave",
         "qualityReasons": [],
         "cause": null,
         "source": null,
@@ -32,20 +32,57 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 1,
+      "attempt": 3,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "rebuild-terminal-pattern"
+        },
         "error": null
       }
     },
