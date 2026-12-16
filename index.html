@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.60";
+  const version="5.61";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -21961,53 +21961,41 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    ctx.restore();
   }
  }
- const billowPlate=battleImage("billowPlate","assets/effects/dumshot_barrel_billow_v1.webp");
- const lifeClamp=x=>Math.max(0,Math.min(1,x));
- function blowoutFrame(ctx,i,w,dx=0,dy=0){
-  ctx.drawImage(billowPlate,i*384,0,384,384,dx-w/2,dy-w/2,w,w);
+ function hardPop(ctx,f,age,scale,heavy){
+  if(age<0||age>=(heavy?.204:.169))return;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  ctx.rotate((f.id%7-3)*.21);
+  // Drop a full-size painted angular flash on the first frame. No swelling ball
+  // or dissolve to smoke. The second cut breaks down rapidly, with a dark ink edge.
+  if(age<.062){
+   const first=age<.027;
+   ctx.save();
+   ctx.globalAlpha=first?1:1-clamp((age-.027)/.035)*.69;
+   ctx.filter=first?"brightness(1.26) saturate(.69)":"brightness(1.13)";
+   paintImpact(ctx,2,first?1:0,(first?113:87)*scale);
+   ctx.restore();
+  }
+  if(age<.02){
+   ctx.save();ctx.rotate(.8);ctx.globalAlpha=.94;ctx.filter="grayscale(.38) brightness(1.36)";
+   paintImpact(ctx,0,1,91*scale);ctx.restore();
+  }
+  // Hand-painted jagged chips are already out at impact, not born from a cloud.
+  for(let j=0;j<(heavy?9:7);j++){
+   const hot=j<(heavy?5:4),u=clamp(age/(heavy?.192:.151));
+   if(u>=1)continue;
+   const theta=j*2.39996+(f.id%5)*.44,leap=1-(1-u)**3;
+   const dist=(22+(hot?63:48)*leap)*scale*(.87+(j%3)*.13);
+   ctx.save();ctx.globalAlpha=(1-u)**.65*(hot?1:.93);
+   ctx.translate(Math.cos(theta)*dist,Math.sin(theta)*dist+u*u*11*scale);
+   ctx.rotate(theta+Math.PI/2+(hot?.07:1.4)*u);
+   ctx.filter=hot?"brightness(1.24)":"brightness(.84) saturate(.61)";
+   flightShard(ctx,hot,(hot?19:23)*scale*(1-.52*u));ctx.restore();
+  }
  }
  function barrelBlowout(ctx,f,p,family,beat){
-  if(!imageReady(billowPlate)||billowPlate.naturalWidth!==1152||billowPlate.naturalHeight!==384)return false;
+  if(!imageReady(paintedImpact)||paintedImpact.naturalWidth!==768||paintedImpact.naturalHeight!==768)return false;
   if(family!=="barrel"&&family!=="turret")return false;
-  const u=f.age,offset=beat*.027,end=f.life,stretch=family==="barrel"?1:.72;
-  const spread=1-(1-lifeClamp((u-.019-offset)/.106))**3;
-  const spark=lifeClamp((.057+offset-u)/.033);
-  const max=stretch*243;
-  const peak=u-.032-offset;
-  const facing=(f.id%2?1:-1);
-  // Rear ash is already travelling as the center lights, then drifts upward/outward.
-  if(u>.045){
-   const t=lifeClamp((u-.045)/Math.max(.001,end-.045)),fade=Math.min(.77,t*2.8)*Math.min(1,(1-t)*2.8);
-   ctx.save();ctx.globalAlpha=fade;
-   if(facing<0)ctx.scale(-1,1);
-   blowoutFrame(ctx,2,max*(.63+.61*(1-(1-t)**2)),3+t*12,-3-t*22);
-   ctx.restore();
-  }
-  // One full, fast-expanding opaque amber body for about 100ms, compressed ignition in front.
-  if(peak>-.030&&peak<.174){
-   const fade=Math.min(1,(peak+.030)*40)*Math.min(1,(.174-peak)*15);
-   ctx.save();ctx.globalAlpha=Math.max(0,fade);
-   if(facing<0)ctx.scale(-1,1);
-   blowoutFrame(ctx,1,max*(.46+.54*spread),4*spread,-8*spread);ctx.restore();
-  }
-  if(spark>0){
-   const v=lifeClamp(u/.038);
-   ctx.save();ctx.globalAlpha=spark;ctx.filter="brightness(1.08)";
-   if(facing<0)ctx.scale(-1,1);
-   blowoutFrame(ctx,0,max*(.38+.25*v),0,-2*v);
-   ctx.restore();
-  }
-  // Real hand-painted prop chips (not geometry): gold overtakes dense chunks, brake separately.
-  for(let i=0;i<6;i++){
-   const t=lifeClamp((u-.017-i*.006)/(.21+i*.006));
-   if(t<=0||t>=1)continue;
-   const a=f.id*.51+i*1.047+Math.sin(i*4.13)*.32,hot=i<3,
-     dist=max*(.16+(hot?.39:.29)*(1-(1-t)**(hot?3.4:2.3)))*(.89+i%3*.11);
-   ctx.save();ctx.globalAlpha=Math.min(1,(1-t)**.57);
-   ctx.translate(Math.cos(a)*dist,Math.sin(a)*dist+(t*t)*19);
-   ctx.rotate(a+t*(hot?.7:2.4));
-   flightShard(ctx,hot,(hot?16:21)*(1-.28*t)*stretch);ctx.restore();
-  }
+  hardPop(ctx,f,f.age-Math.min(beat,2)*.032,family==="barrel"?1.66:1.24,true);
   return true;
  }
  function ordinaryPop(f){return f.kind==="death"&&f.life===.34&&f.size===130;}
@@ -22021,40 +22009,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   return bitten;
  }
  function mobPop(ctx,g,f){
-  if(f.age>=.232||killedByBite(g,f))return;
-  const age=f.age;
-  const ease=x=>Math.max(0,Math.min(1,x));
-  // Two quick beats: tightly filled cutout, then broad outward breakup. None of
-  // these visual kicks change game coordinates or existing FX event lifetimes.
-  ctx.rotate((f.id%7-3)*.13);
-  const hasBody=typeof billowPlate!=="undefined"&&imageReady(billowPlate)&&billowPlate.naturalWidth===1152&&billowPlate.naturalHeight===384;
-  if(age<.045){
-   const t=ease(age/.045);ctx.save();
-   ctx.globalAlpha=Math.max(0,1-t*.65);
-   ctx.filter="brightness(1.57) saturate(.33)";
-   if(hasBody)blowoutFrame(ctx,0,67+36*t);else paintImpact(ctx,2,0,63+41*t);
-   ctx.restore();
-  }
-  if(age>=.015&&age<.133){
-   const t=ease((age-.015)/.085),amp=ease((.133-age)/.051);
-   ctx.save();ctx.globalAlpha=Math.min(.94,amp);
-   ctx.filter="brightness(1.24) saturate(.97)";
-   // Fill the space between sparks: a painted, opaque fire body, never another outline-star.
-   if(hasBody)blowoutFrame(ctx,1,102+38*(1-(1-t)**2),3*t,-5*t);
-   else paintImpact(ctx,2,1,95+40*t);
-   ctx.restore();
-  }
-  if(age>.033&&age<.206){
-   for(let j=0;j<6;j++){
-    const t=ease((age-.021-j*.005)/(.156+j*.003));if(!t||t===1)continue;
-    const a=(f.id*.618+j*1.047)+.21*Math.sin(j*3.6),hot=j<3;
-    const d=19+(hot?61:48)*(1-(1-t)**3);
-    ctx.save();ctx.globalAlpha=(1-t)**.61*(hot?.98:.85);
-    ctx.translate(Math.cos(a)*d,Math.sin(a)*d+t*t*13);ctx.rotate(a+t*(hot?.51:2.1));
-    ctx.filter=hot?"brightness(1.26) saturate(.96)":"saturate(.28) brightness(.80)";
-    flightShard(ctx,hot,(hot?15:24)*(1-.44*t));ctx.restore();
-   }
-  }
+  if(killedByBite(g,f))return;
+  hardPop(ctx,f,f.age,1,false);
  }
  function drawFX(ctx,g,layer,pose){
   const blastMemo=[];
@@ -22295,16 +22251,17 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const kx=Number(keys.has("ArrowRight")||keys.has("d"))-Number(keys.has("ArrowLeft")||keys.has("a")),ky=Number(keys.has("ArrowDown")||keys.has("s"))-Number(keys.has("ArrowUp")||keys.has("w")),kn=Math.hypot(kx,ky);if(!kn&&keyboardMoving){keyboardMoving=false;if(!drag&&!releasePending){g.targetX=g.x;g.targetY=g.y;}}
    accumulator+=dt;while(accumulator+1e-9>=C.TICK&&!g.result){const saved=g.endless?.checkpointTick;if(kn&&!drag){const m=g.stats.speed*C.TICK/kn;g.targetX=g.x+kx*m;g.targetY=g.y+ky*m;keyboardMoving=true;}(fiveBattle?fiveBattle.bridge.step(g,C.TICK):C.step(g,C.TICK));if(releasePending){releasePending=false;g.targetX=g.x;g.targetY=g.y;}if(g.endless&&(saved!==g.endless.checkpointTick||g.tick%60===0)){C.bankEndless(s,g);persist();}accumulator-=C.TICK;}
    // Observe new battle events once, never feed sound decisions back into combat.
-   let soundHit=0,soundBreak=0,soundBoss=false,soundBite=false;
+   let soundHit=0,soundBreak=0,soundBoss=false,soundBite=false,soundPop=false;
    for(const f of g.fx)if(f.id>heardFx&&f.age<.10){
     const type=paintedFXFamily(f);if(f.kind==="petBite")soundBite=true;
     if(type==="boss")soundBoss=true;
     else if(type==="barrel"||type==="turret"||type==="skill")soundBreak++;
+    else if(ordinaryPop(f)){if(!killedByBite(g,f))soundPop=true;}
     else if(f.kind==="zombieHit"||type==="kill")soundHit++;
    }
    heardFx=g.fxId;if(soundBite)battleImpactSound("bite",1);
-   if(soundBoss||soundBreak||(soundHit&&t-lastImpactAt>=76)){
-    battleImpactSound(soundBoss?"boss":soundBreak?"blast":"hit",soundBreak);lastImpactAt=t;
+   if(soundBoss||soundBreak||((soundPop||soundHit)&&t-lastImpactAt>=(soundPop?48:76))){
+    battleImpactSound(soundBoss?"boss":soundBreak?"blast":soundPop?"pop":"hit",soundBreak);lastImpactAt=t;
    }
    const blend=Math.max(0,Math.min(1,accumulator/C.TICK));pose.renderX=g.x;pose.renderY=g.y;ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";paintGround(ctx,g);drawFX(ctx,g,"ground");
    for(const o of g.obstacles){if(o.kind==="turret_base")continue;const q=C.obstacleRect(g,o);if(q.y<680&&q.y+q.h>0)drawContactShadow(ctx,q.x+q.w/2,q.y+q.h*.81,q.w*.39,q.h*.095,.85);}
@@ -22390,6 +22347,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   try{
    const ac=slotAudio,t=ac.currentTime;
    const beats=kind==="bite"?[[0,830,410,.044,.044],[.028,460,160,.034,.048]]:kind==="boss"?[[0,165,60,.15,.12],[.095,102,39,.19,.10]]:
+    kind==="pop"?[[0,260,91,.059,.075],[0,1040,420,.018,.036]]:
     kind==="blast"?Array.from({length:Math.min(3,count)},(_,i)=>[i*.041,143+i*20,54+i*7,.105,.081]):
     [[0,388,126,.045,.053],[0,760,420,.019,.016]];
    for(const [offset,a,b,span,vol] of beats){
