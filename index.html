@@ -563,7 +563,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill{box-sizing:border-box;background:none;border-top:1px solid #8c9bab66;padding:5px 1px 0;margin-top:5px;font-size:15px;line-height:18px;color:#fff5df}
 #app[data-room] .petCompare .petSkill b{color:#ffe19a}
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
-</style></head><body><div id="app"></div>
+</style><style id="slotGrowthPreviewStyles">
+/* First-clear slot option explanations. Existing raster illustration and reel timing untouched. */
+.battleResult.withSlot .slotReel .slotPriceInfo.slotGrowthPrice{height:36px;flex-wrap:wrap;align-content:center;column-gap:4px;row-gap:0;font-size:16px;line-height:18px}
+.skillSlot .slotPriceInfo .slotGrowthLabel{width:100%;font-size:13px;line-height:15px;color:#d5eee3}
+.battleResult.withSlot #slotReward .slotGrowthCompare{color:#bcf0d9;font-size:17px;font-weight:850;line-height:1.2;white-space:normal}
+.battleResult.withSlot #slotReward .slotGrowthHint{font-size:15px;line-height:1.2;white-space:normal}
+</style>
+</head><body><div id="app"></div>
 <script src="/assets/lab/region-catalog-506-v1/region-2-4-8c5aca3862.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-5-7.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-8-10.js"></script>
@@ -571,7 +578,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.37";
+  const version="5.38";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20575,6 +20582,22 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(b.motion==="escort"&&b.member!==0){const leader=g.enemies.find(z=>z.hp>0&&z.behavior?.group===b.group&&z.behavior.member===0);if(leader){const dx=leader.x+e.formationX-e.x,dy=leader.y+e.formationY-e.y,dist=Math.hypot(dx,dy);if(dist<2)return true;const m=Math.min(dist,speed*dt);moveBody(g,e,e.x+dx/dist*m,e.y+dy/dist*m,r);return true;}}
     const mag=Math.hypot(vx,vy)||1,m=Math.min(speed,mag)*dt;moveBody(g,e,e.x+vx/mag*m,e.y+vy/mag*m,r);return true;
   }
+  // World-space bearings, not a long screen-space prediction: the scrolling camera shifts later flight.
+  function firstTankTelegraph(g,e){
+    const b=e.behavior;
+    if(g.mode!=="stage"||g.node?.displayId!=="1-1"||g.result||g.definition?.design?.finaleTank||e.type!=="tank"||e.hp<=0||
+       b?.group!=="wave-7"||b.motion!=="stationary"||b.attack!=="fan"||b.count!==3||!Number.isFinite(e.locked)||g.tick>=e.fireTick)return null;
+    const lanes=[];
+    for(let i=0;i<b.count;i++){
+      // Keep the launch-angle, spawn offset, and radius in step with the guarded enemyAttack below.
+      const a=e.locked+(i/(b.count-1)-.5)*radians(b.spread),dx=Math.cos(a),dy=Math.sin(a),m=12+b.radius+.2,x=e.x+dx*m,y=e.y+dy*m;
+      if(wallHit(g,e.x,e.y,x,y,b.radius)!==Infinity)continue;
+      const reach=Math.min(112,b.bulletSpeed*b.life),u=x+dx*reach,v=y+dy*reach;
+      const t=Math.min(1,wallHit(g,x,y,u,v,b.radius));
+      if(t*reach>=3)lanes.push({x,y,toX:x+dx*reach*t,toY:y+dy*reach*t});
+    }
+    return lanes;
+  }
   function enemyAttack(g,e){const b=e.behavior;if(!b||b.attack==="native")return false;const x=g.x-e.x,y=g.y-e.y,visible=e.x>=12&&e.x<=402&&e.y>=12&&e.y<=668;
     if(!visible){e.locked=null;return true;}if(e.locked===null){if(e.attack<=0&&Math.hypot(x,y)<=b.range){e.locked=b.aimMode==="fixed"?radians(b.aimAngle):Math.atan2(y,x);e.fireTick=g.tick+Math.round(b.windup*60);if(g.trace)g.trace.push({event:"warning",tick:g.tick,source:e.uid,x:e.x,y:e.y,angle:e.locked*180/Math.PI,fireTick:e.fireTick});}return true;}
     if(g.tick<e.fireTick)return true;const finale=e.type==="tank"&&g.definition?.design?.finaleTank,phase=finale?(e.volleyIndex||0)%3:-1,pattern=phase===2?"radial":b.attack,count=phase===0?b.count:phase===1?Math.max(3,b.count-2):phase===2?b.count+1:b.attack==="cross"?4:b.attack==="aimed"?1:b.count,spread=phase===1?28:b.spread;
@@ -20824,7 +20847,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 
  const background=Object.freeze({version:7,cols:5,tileSize:82.8,rows:14,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
-  return {playtestHasCatalog:hasCatalog506,version,background,skills,weapons,enemies,cap,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {playtestHasCatalog:hasCatalog506,version,background,skills,weapons,enemies,cap,firstTankTelegraph,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const playtestStorage={getItem(key){return window.localStorage.getItem("dumshot-region1-test-v2:"+key)},setItem(key,value){window.localStorage.setItem("dumshot-region1-test-v2:"+key,value)}};
  const playtestBriefs={"1-1":"드래그로 피하고, 좁게 모인 적을 정리하세요.","1-2":"편한 우회로. 스킬 할인으로 장비를 갖추세요.","1-3":"바로 도전하는 길. 추격이 더 거칠고 코인 보상이 커요.","1-5":"적이 몰리는 쪽을 보고 반대쪽으로 자리를 바꾸세요.","1-6":"정예 우회로. 장비를 강화하고 도전해도 좋아요.","1-8":"첫 지역의 무기 할인 갈림길.","1-10":"포탑의 예고를 읽고 옆으로 빠진 뒤 다시 공격하세요.","1-12":"좁은 통로. 벽 끝보다 안쪽을 넓게 돌아보세요.","1-15":"엄폐 뒤에 오래 머무르지 말고 열린 쪽으로 이동하세요.","1-18":"무기 할인 보상. 정면에서 몰려드는 적을 빠르게 정리하세요.","1-21":"측면 교전. 한 방향으로 계속 밀리지 않게 돌아 나오세요.","1-23":"보스 전의 정예 우회로. 지금 장비로 갈지 선택하세요.","1-24":"지역 보스. 이동하면서 탄막 사이 빈 곳을 찾으세요."};
@@ -21573,6 +21596,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    else if(g.definition.bossEncounter){const boss=g.enemies.find(e=>e.type==="boss");f=g.bossKilled?1:boss?1-boss.hp/boss.maxHp:0;$("progressText").textContent="보스 처치 목표";$("progressRight").textContent=g.bossKilled?"처치 완료":boss?"HP "+Math.ceil(boss.hp/boss.maxHp*100)+"%":"등장 대기";}else{const total=g.definition.spawns.length;f=total?g.kills/total:0;const large=g.definition.design?.finaleTank&&g.enemies.find(e=>e.type==="tank"&&e.hp>0);$("progressText").textContent=large?"대형 몬스터 처치":"진행도";$("progressRight").textContent=large?"HP "+Math.ceil(100*large.hp/large.maxHp)+"%":"";}
    $("combatFill").style.clipPath="inset(0 "+(100-100*Math.max(0,Math.min(1,f)))+"% 0 0)";
   }
+  function drawFirstTankTelegraph(ctx,g,e){
+    const lanes=C.firstTankTelegraph(g,e);if(!lanes?.length)return false;
+    ctx.save();ctx.lineCap="round";ctx.setLineDash([10,8]);ctx.beginPath();
+    for(const q of lanes){ctx.moveTo(q.x,q.y);ctx.lineTo(q.toX,q.toY);}
+    ctx.lineWidth=7;ctx.strokeStyle="#311809";ctx.stroke();
+    ctx.lineWidth=3;ctx.strokeStyle="#ffcb85";ctx.stroke();ctx.restore();return true;
+  }
   let keyboardMoving=false;
   function frame(t){if(screen!=="battle"||paused||!root.isConnected)return;
    const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;
@@ -21593,7 +21623,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      ctx.beginPath();ctx.arc(g.x,g.y,26,-Math.PI/2,2*Math.PI*fill-Math.PI/2);
      ctx.strokeStyle=fill>=1?"#ffcf43":"#65ffe6";ctx.stroke();ctx.restore();
     }
-    if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined)token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
+    if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined&&!drawFirstTankTelegraph(ctx,g,e))token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
    for(const b of g.shots)drawProjectile(ctx,b);
    for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.flash>0)ctx.filter="brightness(1.8)";else if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-C.TILE/2,-C.TILE/2,C.TILE,C.TILE);ctx.restore();}if(turret.warning)token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);}
    drawFX(ctx,g,"front",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud();
@@ -21611,6 +21641,31 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function slotSound(kind){if(!prefs.sfx||!slotAudio||slotAudio.state!=="running")return;try{const ac=slotAudio,t=ac.currentTime;const notes=kind==="jackpot"?[[0,523,.13,.075],[.12,659,.13,.075],[.24,784,.15,.075],[.38,1047,.32,.10]]:kind==="pair"?[[0,520,.09,.05],[.10,780,.16,.06]]:kind==="stop"?[[0,150,.10,.11],[0,430,.055,.035]]:kind==="anticipate"?[[0,330,.14,.04],[.16,440,.19,.05]]:[[0,210,.023,.025]];
   for(const [offset,hz,duration,volume] of notes){const osc=ac.createOscillator(),gain=ac.createGain(),at=t+offset;osc.type=kind==="tick"?"triangle":kind==="stop"?"triangle":"sine";osc.frequency.setValueAtTime(hz,at);if(kind==="stop")osc.frequency.exponentialRampToValueAtTime(hz*.60,at+duration);gain.gain.setValueAtTime(.001,at);gain.gain.linearRampToValueAtTime(volume,at+.006);gain.gain.exponentialRampToValueAtTime(.001,at+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(at);osc.stop(at+duration+.01);}}catch{}}
  function slotVibrate(pattern){if(prefs.vibration)try{navigator.vibrate?.(pattern);}catch{}}
+ // Presentation only: calculate the stats using the same real battle initialiser.
+ function slotGrowthPreview(s,id){
+  const current=JSON.parse(JSON.stringify(s));current.shop=null;current.discount=null;
+  const lv=current.skills[id]||0;if(lv>=C.cap)return null;
+  const now=C.start(current,"endless");if(!now)return null;
+  current.skills[id]=lv+1;
+  const next=C.start(current,"endless");if(!next)return null;
+  const dec=new Intl.NumberFormat("ko-KR",{maximumFractionDigits:2}),n=v=>dec.format(v);
+  const step=(a,b,suffix="")=>n(a)+suffix+" → "+n(b)+suffix;
+  const hands=(read,suffix="")=>{
+   const lines=now.hands.map((h,i)=>step(read(h),read(next.hands[i]),suffix));
+   return lines[0]===lines[1]?lines[0]:"왼손 "+lines[0]+" · 오른손 "+lines[1];
+  };
+  const data={
+   power:["한 발 피해",hands(h=>h.damage)],
+   rapid:["초당 발사",hands(h=>1/h.delay,"회")],
+   speed:["초당 이동 거리",step(now.stats.speed,next.stats.speed)],
+   health:["기본 최대 체력",step(now.maxHp,next.maxHp)],
+   armor:["받는 피해 비율",step(100*now.stats.armor,100*next.stats.armor,"%")],
+   multi:["한 번에 나가는 탄환",hands(h=>h.count,"발")],
+   regen:["초당 체력 회복",step(now.stats.regen,next.stats.regen)],
+   crit:["치명타 확률",step(100*now.stats.crit,100*next.stats.crit,"%")]
+  };
+  return data[id]||null;
+ }
  function animateSkillSlot(root,q){
    const slot=q.slot,cells=[...root.querySelectorAll("[data-reel]")],reward=root.querySelector("#slotReward"),buttons=[root.querySelector("#resultShop"),root.querySelector("#resultContinue")],ids=C.skills.map(k=>k.id);
    const symbol=id=>slotIcon(id)+'<span class="slotSymbolName">'+(id==="coin"?"코인":C.skills.find(k=>k.id===id)?.name??"")+'</span>';
@@ -21630,10 +21685,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const reveal=(live=false)=>{root.classList.remove("slotAnticipation");cells.forEach((cell,i)=>{if(!cell.classList.contains("stopped")){draw(cell,slot.reels[i]);cell.classList.add("stopped");}});const name=C.skills.find(k=>k.id===slot.id)?.name??"";
      if(slot.version===2&&["single","pair"].includes(slot.kind)){
        let selected=-1;
-       reward.innerHTML=slot.claimed?'<strong>강화 완료 · 1/1</strong><span>'+C.skills.find(k=>k.id===slot.claimed.id).name+' Lv.'+slot.claimed.after+'</span>':'<strong>3칸 중 1개만 강화 가능</strong><span>스킬을 선택하세요 · 보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>';
+       const insights=slot.claimed?new Map():new Map([...new Set(slot.reels)].map(id=>[id,slotGrowthPreview(s,id)]));
+       reward.innerHTML=slot.claimed?'<strong>강화 완료 · 1/1</strong><span>'+C.skills.find(k=>k.id===slot.claimed.id).name+' Lv.'+slot.claimed.after+'</span>':'<strong>'+insights.size+'종 중 1개만 강화 가능</strong><span class="slotGrowthHint">스킬을 눌러 수치 비교 · 보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>';
        const confirm=document.createElement("button");confirm.type="button";confirm.id="slotConfirm";confirm.className="rasterButton";confirm.dataset.art="stage";confirm.disabled=true;confirm.textContent=slot.claimed?"강화 완료":"스킬 선택 후 강화";reward.after(confirm);
-       const refresh=()=>{cells.forEach((cell,i)=>{cell.classList.toggle("slotSelected",selected===i);if(cell.getAttribute("role")==="button")cell.setAttribute("aria-pressed",String(selected===i));});if(selected<0)return;const id=slot.reels[selected],price=C.skillPrice(s,id),lv=s.skills[id]||0,k=C.skills.find(k=>k.id===id);confirm.disabled=!!slot.claimed||s.coins<price||lv>=C.cap;confirm.textContent=price+"코인 강화";reward.innerHTML='<strong>1개 선택 · '+k.name+' Lv.'+lv+' → '+(lv+1)+'</strong><span>'+(s.coins<price?'코인 부족 · ':'')+'보유 '+s.coins.toLocaleString("ko-KR")+'코인'+(slot.kind==="pair"&&id===slot.id?' · 50% 할인':'')+'</span>';};
-       cells.forEach((cell,i)=>{const id=slot.reels[i],price=C.skillPrice(s,id),info=document.createElement("div"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap;info.className="slotPriceInfo";info.innerHTML=slot.claimed?(slot.claimed.id===id?"강화 완료":"선택 종료"):mainIcon("coin",20)+'<span>'+price+' 코인</span>';cell.append(info);cell.classList.toggle("slotSelectable",!locked);cell.classList.toggle("slotClaimed",!!slot.claimed);if(!locked){cell.setAttribute("role","button");cell.setAttribute("aria-pressed","false");cell.tabIndex=0;const choose=()=>{selected=i;refresh();};cell.onclick=choose;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}};}});
+       const refresh=()=>{cells.forEach((cell,i)=>{cell.classList.toggle("slotSelected",selected===i);if(cell.getAttribute("role")==="button")cell.setAttribute("aria-pressed",String(selected===i));});if(selected<0)return;const id=slot.reels[selected],price=C.skillPrice(s,id),lv=s.skills[id]||0,k=C.skills.find(k=>k.id===id);confirm.disabled=!!slot.claimed||s.coins<price||lv>=C.cap;confirm.textContent=price+"코인 강화";const insight=insights.get(id);reward.innerHTML='<strong>'+k.name+' Lv.'+lv+' → '+(lv+1)+'</strong>'+(insight?'<span class="slotGrowthCompare">'+insight[0]+' '+insight[1]+'</span>':'')+'<span class="slotGrowthHint">'+(s.coins<price?'코인 부족 · ':'')+'보유 '+s.coins.toLocaleString("ko-KR")+'코인'+(slot.kind==="pair"&&id===slot.id?' · 50% 할인':'')+'</span>';};
+       cells.forEach((cell,i)=>{const id=slot.reels[i],price=C.skillPrice(s,id),info=document.createElement("div"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap;info.className="slotPriceInfo";info.innerHTML=slot.claimed?(slot.claimed.id===id?"강화 완료":"선택 종료"):mainIcon("coin",20)+'<span>'+price+' 코인</span>';const insight=insights.get(id);if(insight){const label=document.createElement("span");label.className="slotGrowthLabel";label.textContent=insight[0];info.classList.add("slotGrowthPrice");info.append(label);}cell.append(info);cell.classList.toggle("slotSelectable",!locked);cell.classList.toggle("slotClaimed",!!slot.claimed);if(!locked){cell.setAttribute("role","button");cell.setAttribute("aria-pressed","false");cell.tabIndex=0;const choose=()=>{selected=i;refresh();};cell.onclick=choose;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}};}});
 
        confirm.onclick=()=>{if(selected>=0&&!confirm.disabled&&C.buySkill(s,slot.reels[selected])){persist();battleResult();}};
        mainArt().then(art=>{if(root.isConnected)applyMainArt(root,art);}).catch(()=>{});
