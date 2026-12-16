@@ -5,14 +5,14 @@
   "runAttempt": 1,
   "commit": "bf020c7b87107cf62cf1093fe6c3b6be43b59ba8",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T22:47:04.818Z",
+  "updatedAt": "2026-12-16T22:47:16.203Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -22,7 +22,7 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -32,7 +32,7 @@
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -42,7 +42,7 @@
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "pending",
+      "state": "running",
       "attempt": 0,
       "budget": 36,
       "winCount": 0,
@@ -52,12 +52,23 @@
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "pending",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 16,
-      "winCount": 0,
+      "winCount": 2,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     }
   ]
 }
