@@ -1,250 +1,63 @@
 {
   "schema": 1,
-  "runId": "49293624625",
-  "runNumber": 96,
+  "runId": "49731690539",
+  "runNumber": 97,
   "runAttempt": 1,
-  "commit": "178baf29d624c4c8d67d4d615e014c3de444b8e8",
-  "phase": "diversity",
-  "updatedAt": "2026-12-14T13:24:31.762Z",
+  "commit": "79020ea11596065ea574106781a83b12cee6821e",
+  "phase": "analysis",
+  "updatedAt": "2026-12-16T06:04:58.820Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
-      "attempt": 8,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 1,
-      "flags": [
-        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
-        "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.85525,
-          "after": 1.86815,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 2.5360934959349595,
-              "after": 2.5752032520325203
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.85525,
-              "after": 1.86815
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0.15000000000000002
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 2.5360934959349595,
-              "after": 2.5752032520325203
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.85525,
-              "after": 1.86815
-            }
-          ],
-          "tradeoff": true,
-          "action": "rebuild-terminal-pattern"
-        },
-        "error": null
-      },
-      "best": "won",
-      "reused": false
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 5,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 2,
-      "flags": [
-        "IDLE_DEATH_NOT_PROVEN"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
-        "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 2,
-              "after": 2
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.08489999999999998,
-              "after": 0.08489999999999998
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "large-motion"
-        },
-        "error": null
-      },
-      "best": "won",
-      "reused": false
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 4,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "최고 잔여 체력 과다 / 압박 조정",
-        "action": "scale:chase",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": {
-          "cause": "TOO_EASY",
-          "before": 0.030000000000000027,
-          "after": 0,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": true,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.030000000000000027,
-              "after": 0
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "scale:chase"
-        },
-        "error": null
-      },
-      "best": "won",
-      "reused": true
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 3,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": true
+      "browser": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 16,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "독립 배치 탐색 예약",
-        "action": "alternate",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": true
+      "browser": false
     }
   ]
 }
