@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:10:05.359Z",
+  "updatedAt": "2026-12-16T06:10:15.362Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -33,11 +33,22 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 0,
+      "attempt": 1,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [
+          "TOO_EASY"
+        ],
+        "cause": "TOO_EASY",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      }
     },
     {
       "key": "barrage",
