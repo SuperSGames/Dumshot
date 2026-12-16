@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "c5b468389513e30b5534bc3ea90d8d7080ab7668",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:29:28.994Z",
+  "updatedAt": "2026-12-16T06:29:38.997Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,29 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 7,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
-        "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
-        "repairOutcome": null,
-        "error": null
-      }
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
-      "attempt": 6,
+      "attempt": 8,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -44,8 +22,66 @@
         "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
         "action": "terminal-aimed-pressure",
         "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-runner",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": true,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 2.024390243902439,
+              "after": 1
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.15000000000000002,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "terminal-aimed-pressure"
+        },
+        "error": null
+      }
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "state": "running",
+      "attempt": 7,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
+        "qualityReasons": [
+          "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
@@ -70,7 +106,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0.08489999999999998,
-              "after": 0.09959999999999991
+              "after": 0
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -85,7 +121,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "terminal-aimed-pressure"
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       }
@@ -114,12 +150,23 @@
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "boss",
