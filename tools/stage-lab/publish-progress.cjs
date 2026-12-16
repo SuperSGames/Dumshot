@@ -1,10 +1,10 @@
 "use strict";
 // Only public verification summaries are published. The workflow token never reaches the browser.
-const fs=require("node:fs"),path=require("node:path"),{spawn}=require("node:child_process"),readline=require("node:readline");
+const fs=require("node:fs"),path=require("node:path"),{spawn}=require("node:child_process"),readline=require("node:readline"),{createHash}=require("node:crypto");
 const phase=process.argv[2],out=process.argv[3],file=path.join(process.env.RUNNER_TEMP||require("node:os").tmpdir(),"dumshot-lab-live-"+process.env.GITHUB_RUN_ID+".json");
 const id=String(process.env.GITHUB_RUN_ID||""),number=Number(process.env.GITHUB_RUN_NUMBER),attempt=Number(process.env.GITHUB_RUN_ATTEMPT||1),token=process.env.GITHUB_TOKEN;
 const rows=[["horde","포위망 돌파"],["formation","편대 습격"],["blast","폭발통 연쇄 골목"],["barrage","교차 탄막 도로"],["boss","호위대 지휘관"]];
-const branch="lab-live-status",url="https://api.github.com/repos/SuperSGames/Dumshot/contents/status.json";
+const branch="lab-live-status",api="https://api.github.com/repos/SuperSGames/Dumshot",url=api+"/contents/status.json";
 if(!id||!Number.isInteger(number)||!token||process.env.GITHUB_REPOSITORY!=="SuperSGames/Dumshot"||process.env.GITHUB_REF!=="refs/heads/main")throw Error("main workflow credentials required");
 let state=phase==="analysis"||!fs.existsSync(file)?{schema:1,runId:id,runNumber:number,runAttempt:attempt,commit:process.env.GITHUB_SHA,phase:"analysis",updatedAt:null,sampleQualityReady:null,browserComplete:false,stages:rows.map(([key,name])=>({key,name,state:"pending",attempt:0,budget:key==="boss"?16:36,winCount:0,flags:[],browser:false}))}:JSON.parse(fs.readFileSync(file,"utf8"));
 const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};
@@ -20,13 +20,34 @@ function publish(force=false){if(!force&&(!dirty||Date.now()-last<10000))return 
  }throw Error("status write conflict");});return pending;
 }
 const learningDir=process.env.LAB_LEARNING_DIR;
+async function readLearningBlob(blob,key){
+ let encoded=blob;
+ // GitHub omits inline content once a file exceeds 1 MiB. Read the immutable
+ // Git blob, not the mutable branch or a download URL, so the PUT uses the same SHA.
+ if(blob.encoding==="none"){
+  if(!/^[a-f0-9]{40}$/.test(blob.sha)||!Number.isSafeInteger(blob.size)||blob.size<1)throw Error("learning "+key+" invalid blob metadata");
+  const response=await fetch(api+"/git/blobs/"+blob.sha,{headers});
+  if(!response.ok)throw Error("learning "+key+" blob read "+response.status);
+  encoded=await response.json();
+  if(encoded.sha!==blob.sha||encoded.size!==blob.size)throw Error("learning "+key+" blob metadata mismatch");
+ }
+ if(encoded.encoding!=="base64"||typeof encoded.content!=="string"||!encoded.content)throw Error("learning "+key+" blob has no base64 content");
+ const bytes=Buffer.from(encoded.content,"base64");
+ if(encoded!==blob){
+  if(bytes.length!==blob.size)throw Error("learning "+key+" blob size mismatch");
+  const actual=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  if(actual!==blob.sha)throw Error("learning "+key+" blob integrity mismatch");
+ }
+ try{return JSON.parse(bytes.toString("utf8"));}
+ catch(e){throw Error("learning "+key+" invalid JSON",{cause:e});}
+}
 async function syncLearning(direction,key){
  if(!learningDir)return;
- for(const [k] of rows){if(key&&k!==key)continue;const f=path.join(learningDir,k+".json"),endpoint="https://api.github.com/repos/SuperSGames/Dumshot/contents/learning/"+k+".json";
+ for(const [k] of rows){if(key&&k!==key)continue;const f=path.join(learningDir,k+".json"),endpoint=api+"/contents/learning/"+k+".json";
   if(direction==="push"&&!fs.existsSync(f))continue;
   for(let retry=0;retry<6;retry++){
   const response=await fetch(endpoint+"?ref="+branch,{headers});if(!response.ok&&response.status!==404)throw Error("learning read "+response.status);
-  const blob=response.ok?await response.json():null,remote=blob?JSON.parse(Buffer.from(blob.content,"base64").toString("utf8").replace(/(?:\\n)+$/,"")):null;
+  const blob=response.ok?await response.json():null,remote=blob?await readLearningBlob(blob,k):null;
   if(direction==="pull"){if(remote?.schema===1&&remote.key===k){fs.mkdirSync(learningDir,{recursive:true});fs.writeFileSync(f,JSON.stringify(remote));}break;}
   const db=JSON.parse(fs.readFileSync(f,"utf8"));if(Number(remote?.publishedRunNumber??0)>number||Number(remote?.publishedRunNumber??0)===number&&Number(remote?.publishedRunAttempt??0)>attempt)break;
   db.publishedRunNumber=number;db.publishedRunAttempt=attempt;
