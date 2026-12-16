@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "79020ea11596065ea574106781a83b12cee6821e",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:08:20.116Z",
+  "updatedAt": "2026-12-16T06:08:30.118Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,44 +13,23 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 32,
+      "attempt": 33,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
+        "reason": "복수 위협 동시 완화",
+        "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large",
         "qualityReasons": [
-          "NO_CLEAR",
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
-        "repairOutcome": null,
-        "error": null
-      }
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
-      "attempt": 21,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:formation",
-        "qualityReasons": [
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
+        "source": "large-projectile",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
+          "before": 1.9871500000000002,
           "after": 2,
           "newFailures": [],
           "sourceDamage": null,
@@ -58,8 +37,75 @@
           "gateChanges": [
             {
               "gate": "CLEAR",
+              "before": 2.016260162601626,
+              "after": 1
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.15000000000000002,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
               "before": 0,
               "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 2
+            }
+          ],
+          "tradeoff": true,
+          "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large"
+        },
+        "error": null
+      }
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "state": "running",
+      "attempt": 23,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "large-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [
+            "FRAGILE_CLEAR"
+          ],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0.024400000000000005
             },
             {
               "gate": "IDLE",
@@ -82,9 +128,15 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "scale:formation"
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0.024400000000000005
+            }
+          ],
+          "tradeoff": true,
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       }
@@ -93,58 +145,22 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 14,
+      "attempt": 15,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: SIGNATURE / 폭발 유효 처치 부족 / 폭발 반경·피해 강화",
-        "action": "scale:blast",
+        "reason": "4회 정체 / 독립 배치 우선",
+        "action": "alternate",
         "qualityReasons": [
+          "IDLE_TIMEOUT",
           "TOO_EASY",
           "WEAK_SIGNATURE"
         ],
-        "cause": "SIGNATURE",
+        "cause": "IDLE_LARGE_REMAINS",
         "source": "contact-walker",
-        "repairOutcome": {
-          "cause": "SIGNATURE",
-          "before": 1,
-          "after": 1,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.03425,
-              "after": 0.03425
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 1,
-              "after": 1
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "scale:blast"
-        },
+        "repairOutcome": null,
         "error": null
       }
     },
