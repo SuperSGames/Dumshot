@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "c5b468389513e30b5534bc3ea90d8d7080ab7668",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:31:39.030Z",
+  "updatedAt": "2026-12-16T06:31:49.031Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 18,
+      "attempt": 19,
       "budget": 36,
       "winCount": 0,
       "flags": [],
@@ -29,21 +29,21 @@
         "source": "contact-runner",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.86815,
-          "after": 1.85525,
+          "before": 1.85525,
+          "after": 1.86815,
           "newFailures": [],
           "sourceDamage": null,
-          "improved": true,
+          "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
               "before": 2.5360934959349595,
-              "after": 2.5360934959349595
+              "after": 2.5833333333333335
             },
             {
               "gate": "IDLE",
-              "before": 1.86815,
-              "after": 1.85525
+              "before": 1.85525,
+              "after": 1.86815
             },
             {
               "gate": "TOO_EASY",
@@ -61,8 +61,19 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 2.5360934959349595,
+              "after": 2.5833333333333335
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.85525,
+              "after": 1.86815
+            }
+          ],
+          "tradeoff": true,
           "action": "expose-terminal-large"
         },
         "error": null
@@ -72,21 +83,57 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 25,
+      "attempt": 27,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
+        "reason": "랩 정책 자동 개정 · switch · 강도 0.9",
+        "action": "meta:scale:large",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "large-projectile",
-        "repairOutcome": null,
+        "source": "turret-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "meta:scale:large"
+        },
         "error": null
       }
     },
