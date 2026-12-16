@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.59";
+  const version="5.60";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -22022,7 +22022,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  }
  function mobPop(ctx,g,f){
   if(f.age>=.232||killedByBite(g,f))return;
-  const age=f.age,p=age/.34;
+  const age=f.age;
   const ease=x=>Math.max(0,Math.min(1,x));
   // Two quick beats: tightly filled cutout, then broad outward breakup. None of
   // these visual kicks change game coordinates or existing FX event lifetimes.
@@ -22031,33 +22031,27 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(age<.045){
    const t=ease(age/.045);ctx.save();
    ctx.globalAlpha=Math.max(0,1-t*.65);
-   ctx.filter="hue-rotate(27deg) brightness(1.35) saturate(.89)";
+   ctx.filter="brightness(1.57) saturate(.33)";
    if(hasBody)blowoutFrame(ctx,0,67+36*t);else paintImpact(ctx,2,0,63+41*t);
    ctx.restore();
   }
-  if(age>=.015&&age<.158){
-   const t=ease((age-.015)/.103),amp=ease((.158-age)/.069);
+  if(age>=.015&&age<.133){
+   const t=ease((age-.015)/.085),amp=ease((.133-age)/.051);
    ctx.save();ctx.globalAlpha=Math.min(.94,amp);
-   ctx.filter="hue-rotate(37deg) brightness(1.16) saturate(.96)";
+   ctx.filter="brightness(1.24) saturate(.97)";
    // Fill the space between sparks: a painted, opaque fire body, never another outline-star.
    if(hasBody)blowoutFrame(ctx,1,102+38*(1-(1-t)**2),3*t,-5*t);
    else paintImpact(ctx,2,1,95+40*t);
    ctx.restore();
   }
-  if(hasBody&&age>.089&&age<.219){
-   const t=ease((age-.089)/.13);
-   ctx.save();ctx.globalAlpha=Math.sin(t*Math.PI)*.36;
-   ctx.filter="hue-rotate(239deg) saturate(.58)";
-   blowoutFrame(ctx,2,111+29*t,2+6*t,-3-11*t);ctx.restore();
-  }
-  if(age>.038&&age<.232){
+  if(age>.033&&age<.206){
    for(let j=0;j<6;j++){
-    const t=ease((age-.025-j*.005)/(.165+j*.003));if(!t||t===1)continue;
+    const t=ease((age-.021-j*.005)/(.156+j*.003));if(!t||t===1)continue;
     const a=(f.id*.618+j*1.047)+.21*Math.sin(j*3.6),hot=j<3;
     const d=19+(hot?61:48)*(1-(1-t)**3);
     ctx.save();ctx.globalAlpha=(1-t)**.61*(hot?.98:.85);
     ctx.translate(Math.cos(a)*d,Math.sin(a)*d+t*t*13);ctx.rotate(a+t*(hot?.51:2.1));
-    ctx.filter=hot?"hue-rotate(37deg) brightness(1.19)":"hue-rotate(242deg) saturate(.71)";
+    ctx.filter=hot?"brightness(1.26) saturate(.96)":"saturate(.28) brightness(.80)";
     flightShard(ctx,hot,(hot?15:24)*(1-.44*t));ctx.restore();
    }
   }
