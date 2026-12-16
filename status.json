@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "d224eddb92f6efdab9cf4118223e617dada90671",
   "phase": "diversity",
-  "updatedAt": "2026-12-16T11:31:00.950Z",
+  "updatedAt": "2026-12-16T11:31:10.952Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -87,7 +87,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 0,
+      "attempt": 2,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -95,15 +95,52 @@
       ],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
+        "reason": "무조작 생존 / 추적·압박 강화",
+        "action": "scale:chase",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT"
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "large-projectile",
-        "repairOutcome": null,
+        "source": "turret-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.08489999999999998,
+              "after": 0.005849999999999911
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "scale:chase"
+        },
         "error": null
       },
       "best": "won",
