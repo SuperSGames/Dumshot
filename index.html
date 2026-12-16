@@ -115,7 +115,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .battleView .combatTitle{font-size:25px;line-height:1.05}
 .battleView .combatCoins,.battleView .combatHealth{display:flex;align-items:center;gap:3px;font-size:23px;white-space:nowrap}
 .battleView .combatHealth{font-size:19px;grid-column:1;grid-row:2}.battleView .combatKills{font-size:17px;grid-column:2;grid-row:2;white-space:nowrap;text-align:right}.battleView .combatCoins{grid-column:2;grid-row:1;font-size:20px}.battleView .combatHudProgress{grid-column:1/4;grid-row:3;display:flex;flex-direction:column;gap:1px}.battleView .combatHudProgress .combatProgressLabel{font-size:15px;line-height:16px}.battleView .combatHudProgress .combatProgress{height:10px}
-.battleView .combatHealth meter{width:100px;height:16px;accent-color:#a7ca75}
+.battleView .combatHealth meter{display:block;width:100px;height:16px;accent-color:#a7ca75}
+.battleView .combatHealthRail{position:relative;flex:0 0 100px;display:block}
+.battleView .combatHealthLag{position:absolute;left:0;top:5px;height:6px;border-radius:1px;pointer-events:none;background:linear-gradient(90deg,#fff0b6,#ff865f);visibility:hidden}
+.battleView .combatHealth[data-impact="1"] #healthText{color:#ffc3aa}
+.battleView .combatHealth[data-impact="2"] #healthText{color:#ff907f;text-shadow:1px 2px 2px #480c13}
+.battleView #battleHealth[data-low="true"]{accent-color:#ef695e}
 .battleView .pauseButton{grid-column:3;grid-row:1/3;justify-self:end;width:48px;height:48px;padding:0;border:0;background:transparent}
 .battleView #field{position:absolute;top:108px;left:0;width:414px;height:680px;background:#665b48;touch-action:none;image-rendering:auto}
 .battleView .combatBottom{position:absolute;left:6px;right:6px;top:791px;height:98px;padding:8px 12px;background-image:var(--hud-art,none);background-size:100% 100%;background-repeat:no-repeat;display:flex;flex-direction:column;justify-content:center;gap:3px}
@@ -579,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.54";
+  const version="5.55";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -21729,6 +21734,31 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  // A 192px finale sprite would put its top at y=-60. Anchor the head to the
  // existing damage/aim point and move the matching foot shadow with its sprite.
  // Includes extra headroom for the curved boss; no change to simulation or aim.
+ // Presentation only: associate fresh real impact events to still living, flashed enemies.
+ // Ordinary FX events carry world position but no enemy ID. A close position+age check
+ // prevents impacts in nearby crowds from kicking an unrelated sprite.
+ const impactPoseCache=new WeakMap(),restImpactPose={x:0,y:0,roll:0,punch:0};
+ function impactPose(g,e){
+  if(e.flash<.025||e.hp<=0)return restImpactPose;
+  let cached=impactPoseCache.get(g);
+  if(!cached||cached.tick!==g.tick||cached.fx!==g.fx){
+   cached={tick:g.tick,fx:g.fx,map:new Map()};
+   for(const f of g.fx){
+    if(f.kind!=="zombieHit"||f.age<0||f.age>.087||!Number.isFinite(f.angle))continue;
+    let target=null,best=24;
+    for(const z of g.enemies){
+     if(z.hp<=0||z.flash<.025||Math.abs(z.flash+f.age-.115)>.024)continue;
+     const m=Math.hypot(z.x-f.x,z.y-f.y-18);if(m<best){target=z;best=m;}
+    }
+    if(target&&(!cached.map.has(target)||cached.map.get(target).age>f.age))cached.map.set(target,f);
+   }
+   impactPoseCache.set(g,cached);
+  }
+  const hit=cached.map.get(e);if(!hit)return restImpactPose;
+  const ease=Math.max(0,1-hit.age/.085)**2;
+  const impulse=(e.behavior?.screenPattern?4.8:hit.critical?6.6:5.9)*ease;
+  return {x:Math.cos(hit.angle)*impulse,y:Math.sin(hit.angle)*impulse,roll:Math.cos(hit.angle)*.085*ease,punch:ease};
+ }
  function monsterArtY(e,g,size){
   const offset=e.type==="boss"&&g.definition?.design?.finalBossPhase===1?
    (e.behavior?.motion==="curve"?82:66):0;
@@ -21737,7 +21767,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function drawMonsterShadow(ctx,e,g){
   const v=monsterVisual(e,g),f=monsterContact(v);if(!f)return;
   const {size,sway,mirror}=v,dx=(f.x-.5)*size*mirror,dy=(f.y-1)*size,c=Math.cos(sway),s=Math.sin(sway);
-  const x=e.x+dx*c-dy*s,y=monsterArtY(e,g,size)+dx*s+dy*c-size*.025;
+  const hit=impactPose(g,e),x=e.x+dx*c-dy*s+hit.x*.43,y=monsterArtY(e,g,size)+dx*s+dy*c-size*.025+hit.y*.43;
   drawContactShadow(ctx,x,y,size*Math.max(.30,Math.min(.46,f.width/2+.10)),size*.12,.95);
  }
  // First Galaga finale only: draw one approved rig preset from its existing raster cells.
@@ -21752,8 +21782,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(!imageReady(body)||!imageReady(arms)||!imageReady(head))return false;
   function cell(im,i,x,y,cols){ctx.drawImage(im,i%cols*256,Math.floor(i/cols)*256,256,256,x,y,256,256);}
   const breath=Math.sin((g.tick-e.bornTick)*C.TICK*2.6)*.018;
-  ctx.save();ctx.translate(e.x,e.y+69);ctx.scale(.56,.56*(1+breath));
-  if(e.flash>.012)ctx.filter="brightness("+(1+Math.min(.22,e.flash*2))+") saturate(1.10)";
+  const hit=impactPose(g,e);ctx.save();ctx.translate(e.x+hit.x,e.y+69+hit.y);ctx.rotate(hit.roll);ctx.scale(.56,.56*(1+breath));
+  if(hit.punch)ctx.filter="brightness("+(1+hit.punch*.27)+") saturate("+(1+hit.punch*.20)+")";else if(e.flash>.012)ctx.filter="brightness("+(1+Math.min(.10,e.flash))+")";
   cell(body,0,-128,-250,3);
   const aim=(x,y,i,ax,ay,flip)=>{
    ctx.save();ctx.translate(x,y);
@@ -21770,8 +21800,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   const {sheet,cell,im,size,sway}=monsterVisual(e,g);
   if(!imageReady(im))return false;
   const cw=im.naturalWidth/3,ch=im.naturalHeight/2;
-  ctx.save();ctx.translate(e.x,monsterArtY(e,g,size));ctx.rotate(sway);if(g.x<e.x)ctx.scale(-1,1);
-  if(e.flash>.012)ctx.filter="brightness("+(1+Math.min(.21,e.flash*1.9))+") saturate(1.13)";else if(e.locked!=null&&e.behavior?.screenPattern)ctx.filter="brightness("+(1.12+.12*Math.sin(g.time*32))+")";
+  const hit=impactPose(g,e);ctx.save();ctx.translate(e.x+hit.x,monsterArtY(e,g,size)+hit.y);ctx.rotate(sway+hit.roll);if(g.x<e.x)ctx.scale(-1,1);
+  if(hit.punch)ctx.filter="brightness("+(1+hit.punch*.32)+") saturate("+(1+hit.punch*.25)+")";else if(e.flash>.012)ctx.filter="brightness("+(1+Math.min(.10,e.flash))+")";else if(e.locked!=null&&e.behavior?.screenPattern)ctx.filter="brightness("+(1.12+.12*Math.sin(g.time*32))+")";
   ctx.drawImage(im,(cell%3)*cw,Math.floor(cell/3)*ch,cw,ch,-size/2,-size,size,size);
   ctx.restore();return true;
  }
@@ -21787,7 +21817,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const swing=Math.sin(pose.phase)*pose.mix*13*Math.PI/180,sy=1+.025*(1-pose.mix)*Math.sin(game.time*2*Math.PI/br.periodSeconds),bob=0,follow=y=>r.hip+(y-r.hip)*sy;
    ctx.save();ctx.translate(pose.renderX??game.x,(pose.renderY??game.y)-bob);ctx.scale(scale,scale);ctx.translate(-144,-178);
    drawHeroGroundShadow(ctx,art,bob/scale);
-   if(game.playerFlash>0)ctx.filter="brightness(1.75) saturate(1.3)";
+   if(game.playerFlash>0)ctx.filter=game.playerFlash>.081?"brightness(1.52) saturate(.7)":"sepia(.55) saturate(1.48) hue-rotate(322deg)";
    const part=i=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
    for(const side of [1,0])drawHeroFoot(ctx,art,side,swing,part);
    ctx.save();if(art.wardrobe)ctx.translate(0,-7);
@@ -21858,9 +21888,30 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   for(const prior of memo)if(Math.abs(prior.f.age-f.age)<.001&&Math.hypot(prior.f.x-f.x,prior.f.y-f.y)<=152)beat=Math.max(beat,Math.min(2,prior.beat+1));
   memo.push({f,beat});return beat;
  }
+ // Each blast gets a two-frame center pressure pulse plus independently travelling,
+ // hand-painted shaft/shale fragments. Every flight path lives only in the renderer.
  function paintedBlastFrame(p,beat){
   const delay=beat*.13;
-  return p<.15+delay?0:p<.43+delay*.66?1:2;
+  return p<.105+delay?0:p<.40+delay*.70?1:2;
+ }
+ function flightShard(ctx,gold,w){
+  if(gold)ctx.drawImage(paintedImpact,132,524,30,56,-w*.28,-w*.5,w*.56,w);
+  else ctx.drawImage(paintedImpact,547,536,82,81,-w*.5,-w*.5,w,w);
+ }
+ function blastThrow(ctx,f,p,w){
+  const span=Math.max(0,Math.min(1,(p-.075)/.80));
+  if(!span||span>=1)return;
+  const decay=(1-span)**.65;
+  for(let i=0;i<5;i++){
+   const t=(f.id*.618+i*1.256)+.29*Math.sin(i*4.9),v=.72+(i%3)*.18;
+   const travel=w*(.21+.42*(1-(1-span)**2))*v;
+   const gold=i<3,size=(gold?13:21)*(1-span*.52);
+   ctx.save();ctx.globalAlpha=decay*(gold?.88:.78);
+   ctx.translate(Math.cos(t)*travel,Math.sin(t)*travel+span**2*5);
+   ctx.rotate(t+span*(gold?.54:1.8));
+   flightShard(ctx,gold,size);
+   ctx.restore();
+  }
  }
  function drawFX(ctx,g,layer,pose){
   const blastMemo=[];
@@ -21888,18 +21939,24 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      ctx.globalAlpha=Math.min(1,visible)*(.85-(smoke?.04:0));
      paintImpact(ctx,1,frame,w);
     }else{
-     // Paint a transparent-center blast below living actors. Only genuine prop explosions
-     // choose this ring. Strip duplicate satellites, but keep each actual chained barrel center.
-     const beat=family==="barrel"?blastBeat(f,blastMemo):0;
-     const frame=paintedBlastFrame(p,beat);
-     // A filled flash, a larger amber wave, then several dark separated chunks.
-     const peak=family==="barrel"?168:family==="turret"?112:136;
-     const w=Math.min(peak*1.12,Math.max(62,Math.min(size,peak))*(frame===0?.64+p:frame===1?.94+p*.28:.99+p*.31));
-     if(family==="turret")ctx.filter="saturate(.76) brightness(.97)";
+     // Start at the actual center, kick to a filled hot pulse, then cool into separate fragments.
+     // Gameplay chain and hit timing is fixed; each member's visual apex is staggered.
+     const beat=family==="barrel"?blastBeat(f,blastMemo):0,frame=paintedBlastFrame(p,beat);
+     const peak=family==="barrel"?160:family==="turret"?111:130,delay=beat*.13;
+     const surge=Math.max(0,Math.min(1,(p-.105-delay)/.19));
+     const w=Math.max(62,Math.min(size,peak))*(frame===0?.66+p*.92:frame===1?.91+.22*surge:1.11+p*.22);
+     if(family==="turret")ctx.filter="saturate(.81) brightness(1.01)";
      if(family==="skill")ctx.filter="hue-rotate(124deg) saturate(.68)";
      ctx.rotate((f.id%7-3)*.11);
-     ctx.globalAlpha=frame<2?Math.max(.88,visible):Math.max(0,(1-p)*1.81);
+     ctx.globalAlpha=frame<2?1:Math.max(0,(1-p)*1.43);
      paintImpact(ctx,2,frame,w);
+     if(frame===1&&surge<.40){
+      ctx.globalAlpha=.65*(1-surge/.40);ctx.filter="brightness(1.22)";
+      paintImpact(ctx,2,0,Math.max(31,w*.38));
+     }
+     if(family==="barrel"||family==="turret"){
+      ctx.filter="none";blastThrow(ctx,f,p,peak);
+     }
     }
    }else if(number){
     const n=f.size??26,scale=1+.48*Math.max(0,1-p*6);
@@ -21922,12 +21979,20 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     scatterFX(ctx,f,p,size*.48,3);
    }else if(f.kind==="zombieHit"){
     if(sheet){
-     const phase=p<.20?0:p<.53?1:2;
-     const w=(size+12)*(phase===0?1.04:phase===1?.89:.87);
+     const phase=p<.16?0:p<.36?1:2;
+     const w=Math.min(f.critical?63:53,size+5)*(phase===0?.98:phase===1?1.03:.91);
      ctx.rotate((f.angle||0)+Math.PI);
-     ctx.globalAlpha=phase===0?1:Math.max(0,1.03-p);
-     if(phase===0)ctx.filter="brightness(1.32) saturate(.85)";
+     ctx.globalAlpha=phase<2?1:Math.max(0,1-p*1.10);
+     if(phase===0)ctx.filter="brightness(1.36) saturate(.82)";
      paintImpact(ctx,0,phase,w);
+     if(p>.11&&p<.57){
+      const q=(p-.11)/.46;
+      ctx.filter="none";ctx.globalAlpha=.86*(1-q);
+      for(const side of [-1,1]){
+       ctx.save();ctx.translate(-5-q*13,side*(4+q*6));ctx.rotate(side*.54-1.18);
+       flightShard(ctx,true,Math.max(5,12-q*6));ctx.restore();
+      }
+     }
      ctx.restore();continue;
     }
     // Nonlethal hits: white snap, yellow directional impact, then short outward sparks.
@@ -21966,7 +22031,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    }else if(f.kind==="hurt"){
     ctx.rotate(f.angle||0);ctx.filter="brightness(1.3) saturate(1.55)";
     const w=size*(.9+p*.24);fxFrame(ctx,combatFX.hurt,Math.min(3,Math.floor(p*4)),-w/2,-w/2,w,"hurt");
-    if(p<.36){ctx.filter="hue-rotate(-25deg) saturate(1.45)";const flash=w*.65;fxFrame(ctx,combatFX.hit,1,-flash/2,-flash/2,flash,"hit");}
+    if(p<.28){ctx.globalAlpha=Math.max(.48,1-p*2);ctx.filter="brightness(1.31) saturate(.84)";const flash=w*.66;fxFrame(ctx,combatFX.hit,0,-flash/2,-flash/2,flash,"hit");}
    }
    ctx.restore();
   }
@@ -22001,9 +22066,10 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   fiveBattle=mode==="five"?globalThis.DumshotFive.create(n):null;fiveKey=mode==="five"?n:null;const battle=fiveBattle?fiveBattle.bridge.start():C.start(s,mode,n);if(!battle){go(mode==="stage"?"map":"home");return;}
   cancelAnimationFrame(raf);g=battle;screen="battle";keys.clear();drag=false;if(g.definition?.design?.galagaFinale===true&&g.node?.displayId==="1-1")loadIntroGalagaArt();
   const title=fiveBattle?globalThis.DumshotFive.stages.find(x=>x.key===fiveKey).name:mode==="stage"?"스테이지 "+battle.node.displayId:"무한 모드";
-  app.innerHTML='<main class="battleView" aria-label="전투"><section class="combatHud"><div class="combatTitle">'+title+'</div><button class="pauseButton" id="pause" aria-label="일시정지">'+mainIcon("pause",48)+'</button><div class="combatCoins">'+mainIcon("coin",31)+'<span id="battleCoins">0</span></div><div class="combatHealth">'+mainIcon("hp",28)+'<meter id="battleHealth" min="0" max="'+g.maxHp+'" value="'+g.hp+'"></meter><span id="healthText"></span></div><div class="combatKills" id="combatKills"></div><div class="combatHudProgress"><div class="combatProgressLabel"><span id="progressText"></span><span id="progressRight"></span></div><div class="combatProgress"><div class="combatFill" id="combatFill"></div><span id="bestMarker">'+mainIcon("best_record",23)+'</span></div></div></section><canvas id="field" width="828" height="1360" aria-label="전투 필드"></canvas><section class="combatBottom"><div class="combatStats"><span id="combatStats"></span><span>'+C.version+'</span></div></section><div class="pauseShade" id="pauseShade" hidden><section class="pausePanel" role="dialog" aria-modal="true" aria-label="일시정지"><h2>일시정지</h2><button id="resume" class="rasterButton" data-art="upgrade">계속하기</button><button id="quit" class="rasterButton" data-art="off">전투 종료</button></section></div></main>';
+  app.innerHTML='<main class="battleView" aria-label="전투"><section class="combatHud"><div class="combatTitle">'+title+'</div><button class="pauseButton" id="pause" aria-label="일시정지">'+mainIcon("pause",48)+'</button><div class="combatCoins">'+mainIcon("coin",31)+'<span id="battleCoins">0</span></div><div class="combatHealth">'+mainIcon("hp",28)+'<span class="combatHealthRail"><meter id="battleHealth" min="0" max="'+g.maxHp+'" value="'+g.hp+'"></meter><i id="battleHealthLag" class="combatHealthLag" aria-hidden="true"></i></span><span id="healthText"></span></div><div class="combatKills" id="combatKills"></div><div class="combatHudProgress"><div class="combatProgressLabel"><span id="progressText"></span><span id="progressRight"></span></div><div class="combatProgress"><div class="combatFill" id="combatFill"></div><span id="bestMarker">'+mainIcon("best_record",23)+'</span></div></div></section><canvas id="field" width="828" height="1360" aria-label="전투 필드"></canvas><section class="combatBottom"><div class="combatStats"><span id="combatStats"></span><span>'+C.version+'</span></div></section><div class="pauseShade" id="pauseShade" hidden><section class="pausePanel" role="dialog" aria-modal="true" aria-label="일시정지"><h2>일시정지</h2><button id="resume" class="rasterButton" data-art="upgrade">계속하기</button><button id="quit" class="rasterButton" data-art="off">전투 종료</button></section></div></main>';
   const root=app.querySelector(".battleView"),cv=$("field"),ctx=cv.getContext("2d"),pose={x:g.x,y:g.y,renderX:g.x,renderY:g.y,mix:0,phase:0,speed:0};
   let art=null,paused=false,accumulator=0,deathHold=0,releasePending=false;
+  const healthRail=root.querySelector(".combatHealth"),hpMeter=$("battleHealth"),hpEcho=$("battleHealthLag"),hpText=$("healthText"),hurtMemo={hp:g.hp,trail:g.hp,stamp:-Infinity,lastBuzz:-Infinity};
   mainArt().then(a=>{if(screen!=="battle"||!root.isConnected)return;art=a;applyMainArt(root,a);root.style.setProperty("--hud-art",a.hud);root.style.setProperty("--bar-art",a.bar);}).catch(()=>{});
   function move(e){const samples=e.getCoalescedEvents?.()||[],p=samples.at(-1)||e,r=cv.getBoundingClientRect();g.targetX=Math.max(12,Math.min(402,(p.clientX-r.left)*414/r.width));g.targetY=Math.max(12,Math.min(668,(p.clientY-r.top)*680/r.height));}
   cv.onpointerdown=e=>{if(paused||drag||g.result)return;e.preventDefault();drag=true;releasePending=false;cv.setPointerCapture(e.pointerId);move(e);};
@@ -22013,7 +22079,19 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function resume(){if(!paused)return;paused=false;keys.clear();$("pauseShade").hidden=true;$("pause").focus();last=performance.now();accumulator=0;raf=requestAnimationFrame(frame);}
   bind("pause",pause);bind("resume",resume);bind("quit",()=>{if(paused)end(false);});
   root.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();paused?resume():pause();}};
-  function updateHud(){const hp=Math.max(0,g.hp);$("battleHealth").value=hp;$("healthText").textContent=Math.ceil(hp)+"/"+g.maxHp;$("battleCoins").textContent=g.earned.toLocaleString("ko-KR");$("combatKills").textContent="처치 "+g.kills;$("combatStats").textContent=g.hands.map(w=>w.name+" "+w.level).join(" / ");let f=0;
+  function updateHud(now=performance.now()){
+   const hp=Math.max(0,g.hp),cue=takeDamageCue(hurtMemo,hp,g.maxHp,now);
+   if(hpMeter.value!==hp)hpMeter.value=hp;
+   const value=Math.ceil(hp)+"/"+g.maxHp;if(hpText.textContent!==value)hpText.textContent=value;
+   const low=String(hp<g.maxHp*.31);if(hpMeter.dataset.low!==low)hpMeter.dataset.low=low;
+   const impact=cue.visible?(cue.heavy?"2":"1"):"0";
+   if(healthRail.dataset.impact!==impact)healthRail.dataset.impact=impact;
+   if(cue.visible){
+    hpEcho.style.visibility="visible";hpEcho.style.left=cue.to+"%";hpEcho.style.width=Math.max(0,cue.from-cue.to)+"%";
+    hpEcho.style.opacity=String(cue.opacity);
+   }else if(hpEcho.style.visibility==="visible")hpEcho.style.visibility="hidden";
+   if(cue.buzz){playerHurtSound(cue.heavy);slotVibrate(cue.buzz);}
+   $("battleCoins").textContent=g.earned.toLocaleString("ko-KR");$("combatKills").textContent="처치 "+g.kills;$("combatStats").textContent=g.hands.map(w=>w.name+" "+w.level).join(" / ");let f=0;
    if(g.endless){const p=C.endlessProgress(g),span=p.next-p.checkpoint;f=(p.current-p.checkpoint)/span;$("progressText").textContent=Math.floor(p.current)+"m · 저장 "+p.checkpoint+"m";$("progressRight").textContent="최고 "+Math.floor(p.best)+"m";const marker=$("bestMarker");marker.style.display="block";marker.style.left=(Math.max(0,Math.min(1,(p.priorBest-p.checkpoint)/span))*100)+"%";}
    else if((g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"||g.definition.design?.finalBossPhase===1)){const boss=g.enemies.find(e=>e.type==="boss");const phase=boss||g.bossKilled?"boss":g.galagaReadyAt?"ready":"horde";if(root.dataset.galagaPhase!==phase)root.dataset.galagaPhase=phase;if(phase==="horde"){const total=g.definition.spawns.length-1;const cleared=g.kills+g.escaped;f=total?cleared/total:0;$("progressText").textContent="좀비 무리 정리";$("progressRight").textContent=Math.min(cleared,total)+"/"+total;}else if(phase==="ready"){f=1;$("progressText").textContent="최종 보스 출현";$("progressRight").textContent="잠시 후 등장";}else{f=g.bossKilled?0:boss.hp/boss.maxHp;$("progressText").textContent=g.bossKilled?"최종 보스 격파":g.definition.design?.arcadeBoss?(g.tick-boss.bornTick<g.definition.design.arcadeBoss.entry?g.definition.design.arcadeBoss.name+" 등장!":boss.arcadeVolley?.key==="split"?"갈라지는 탄 · 가운데가 빈다":boss.arcadeVolley?.key==="lock"?(g.definition.design.arcadeBoss.heavyFraction?"강한 직격탄 · 옆으로 피하기":"조준 사격 · 옆으로 피하기"):g.definition.design.arcadeBoss.name+" · 반격 기회"):g.tick-boss.bornTick<80?"최종 보스 출현!":"최종 보스 · 탄막 사이 피하기";$("progressRight").textContent=g.bossKilled?"승리":"HP "+Math.ceil(f*100)+"%";}}
    else if(g.definition.design?.roadElite){
@@ -22134,7 +22212,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);
     }}
    if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g);
-   drawFX(ctx,g,"front",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud();
+   drawFX(ctx,g,"front",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud(t);
    if(g.result){if(deathHold<(g.result==="won"?.95:.32)){deathHold+=dt;for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);raf=requestAnimationFrame(frame);return;}end(g.result==="won");return;}raf=requestAnimationFrame(frame);
   }
   last=performance.now();updateHud();raf=requestAnimationFrame(frame);
@@ -22162,6 +22240,36 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     gain.gain.setValueAtTime(.001,at);gain.gain.linearRampToValueAtTime(vol,at+.004);
     gain.gain.exponentialRampToValueAtTime(.001,at+span);
     osc.connect(gain);gain.connect(ac.destination);osc.start(at);osc.stop(at+span+.005);
+   }
+  }catch{}
+ }
+ // Player feedback follows committed HP, never an enemy hit or a muzzle flash.
+ function takeDamageCue(memo,hp,max,now){
+  const before=memo.hp,loss=Math.max(0,before-hp);
+  let buzz=0;
+  if(hp>before){memo.trail=hp;memo.stamp=-Infinity;}
+  if(loss>.5){
+   memo.trail=Math.max(before,now-memo.stamp<360?memo.trail:before);
+   memo.stamp=now;memo.heavy=loss>=max*.23;
+   if(now-memo.lastBuzz>=125){memo.lastBuzz=now;buzz=memo.heavy?42:25;}
+  }
+  memo.hp=hp;
+  const age=now-memo.stamp,visible=age<390&&memo.trail>hp;
+  if(!visible)memo.trail=hp;
+  const opacity=visible?Math.min(1,(390-age)/255):0;
+  const from=hp+(memo.trail-hp)*Math.min(1,Math.max(0,(390-age)/265));
+  return {loss,buzz,heavy:!!memo.heavy,visible,from:Math.min(100,100*from/max),to:Math.min(100,100*hp/max),opacity};
+ }
+ function playerHurtSound(heavy){
+  if(!prefs.sfx||!slotAudio||slotAudio.state!=="running")return;
+  try{
+   const ac=slotAudio,t=ac.currentTime;
+   const notes=heavy?[[0,610,294,.118,.086],[0,156,82,.085,.071],[.085,440,250,.078,.034]]:[[0,685,375,.095,.067],[.06,510,295,.066,.032]];
+   for(const [delay,high,low,len,level] of notes){
+    const at=t+delay,o=ac.createOscillator(),v=ac.createGain();o.type="triangle";
+    o.frequency.setValueAtTime(high,at);o.frequency.exponentialRampToValueAtTime(low,at+len);
+    v.gain.setValueAtTime(.001,at);v.gain.linearRampToValueAtTime(level,at+.007);v.gain.exponentialRampToValueAtTime(.001,at+len);
+    o.connect(v);v.connect(ac.destination);o.start(at);o.stop(at+len+.005);
    }
   }catch{}
  }
