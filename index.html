@@ -579,7 +579,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.43";
+  const version="5.44";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20001,6 +20001,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   const hasCatalog506=Array.isArray(catalog506)&&catalog506.length===482&&new Set(catalog506.map(row=>row[0])).size===482&&catalog506.every(([id,fp,d])=>/^\d+-[0-4]$/.test(id)&&+id.split("-")[0]>10&&+id.split("-")[0]<=180&&fingerprint(d)===fp);
   if(hasCatalog506)for(const [id,fp,d] of catalog506){stageData[id]=d;labPreviewFingerprints[id]=fp;}
   delete globalThis.DumshotCatalog506;
+  for(const [id,before,after] of [["1-2","fad75035","1182512c"],["1-3","813fe5ff","d28415fa"],["2-1","30a39928","1ef6f2c3"],["2-3","67edca8f","447b09aa"],["10-2","23177ae0","f0cc241b"],["3-3","42ea7d6f","4936f30a"],["4-1","8fc2fc35","7472b52c"]]){
+   if(fingerprint(stageData[id])!==before)continue;
+   const d={...stageData[id],design:{...stageData[id].design,normalPropExit:1}};
+   if(fingerprint(d)===after){stageData[id]=d;labPreviewFingerprints[id]=after;}
+  }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
@@ -20274,7 +20279,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function barrelTargets(g,o){const q=barrelCenter(g,o),r=barrelConfig(g).radius;return g.enemies.filter(e=>e.hp>0&&!e.behavior?.screenPattern&&enemyEntered(g,e)&&Math.hypot(e.x-q.x,e.y-q.y)<=r);}
   function barrelHit(g,x,y,nx,ny,r=0){let best=null;for(const o of g.obstacles){if(o.kind!=="barrel")continue;const t=maskSweep(g,o,x,y,nx,ny,r);if(t!==Infinity&&(!best||t<best.t))best={o,t};}return best;}
   function introDebris(g,kind,o){
-    if(!introRead(g)||g.labNoFX)return;
+    if((!introRead(g)&&g.definition?.design?.normalPropExit!==1)||g.labNoFX)return;
     const queue=g.introDebris??=[];queue.push({kind,o,at:g.tick});
     if(queue.length>8)queue.shift();
   }
