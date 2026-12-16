@@ -5,15 +5,15 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "diversity",
-  "updatedAt": "2026-12-16T06:21:05.544Z",
+  "updatedAt": "2026-12-16T06:21:15.549Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
-      "attempt": 18,
+      "state": "running",
+      "attempt": 7,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -21,58 +21,36 @@
       ],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실제 통로 정체 rock / 해당 장애물 위치 개선",
-        "action": "fix-obstacle-stall",
-        "qualityReasons": [],
-        "cause": null,
-        "source": null,
-        "repairOutcome": null,
-        "error": "invalid dispersed spawn entries"
-      },
-      "best": "won",
-      "reused": false
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
-      "attempt": 35,
-      "budget": 36,
-      "winCount": 2,
-      "flags": [
-        "IDLE_DEATH_NOT_PROVEN"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:large",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치",
+        "action": "expose-terminal-large",
         "qualityReasons": [
+          "NO_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
+        "source": "contact-runner",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
+          "before": 1.85525,
+          "after": 1.86815,
           "newFailures": [],
           "sourceDamage": null,
           "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 0,
-              "after": 0
+              "before": 2.5360934959349595,
+              "after": 2.5833333333333335
             },
             {
               "gate": "IDLE",
-              "before": 2,
-              "after": 2
+              "before": 1.85525,
+              "after": 1.86815
             },
             {
               "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0
+              "before": 0.15000000000000002,
+              "after": 0.15000000000000002
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -85,10 +63,46 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "scale:large"
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 2.5360934959349595,
+              "after": 2.5833333333333335
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.85525,
+              "after": 1.86815
+            }
+          ],
+          "tradeoff": true,
+          "action": "expose-terminal-large"
         },
+        "error": null
+      },
+      "best": "won",
+      "reused": false
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "state": "running",
+      "attempt": 0,
+      "budget": 36,
+      "winCount": 2,
+      "flags": [
+        "IDLE_DEATH_NOT_PROVEN"
+      ],
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "turret-projectile",
+        "repairOutcome": null,
         "error": null
       },
       "best": "won",
