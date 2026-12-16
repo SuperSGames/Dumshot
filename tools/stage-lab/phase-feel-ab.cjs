@@ -6,7 +6,7 @@ const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const hash=x=>sha(JSON.stringify(x));
 const round=x=>Number(Number(x).toFixed(2));
 const sec=t=>round(t/60);
-const stage='1-1', supported=new Set(['5.39','5.41','5.42']), maxAuthoredTicks=3600;
+const stage='1-1', supported=new Set(['5.39','5.41','5.42','5.43']), maxAuthoredTicks=3600;
 const normalEnds=['hit','blocked','expired','offscreen'];
 function instrument(html,{requireFinale=true}={}){
  const one=(key,value)=>{a.equal(html.split(key).length,2,'Unknown native phase/feel probe anchor: '+key.slice(0,90));html=html.replace(key,()=>value);};
@@ -308,4 +308,4 @@ if(require.main===module)try{
  console.log(JSON.stringify(value,null,2));
  }
 }catch(e){console.error(e.message);process.exitCode=1;}
-module.exports={compare,packSuite,compactPair,instrument,reconcile,laneGeometry,measureReplay:run};
+module.exports={compare,packSuite,compactPair,instrument,reconcile,laneGeometry,measureReplay:run,core,catalogNames,acquire};
