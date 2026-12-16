@@ -17,7 +17,7 @@ function openCore(html,catalog){
  const prev=Object.getOwnPropertyDescriptor(globalThis,'DumshotCatalog506');
  try{
   Object.defineProperty(globalThis,'DumshotCatalog506',{configurable:true,writable:true,value:catalog.flatMap(x=>x.rows)});
-  const C=loadCore(html);A.equal(C.version,'5.43');A(C.playtestHasCatalog);
+  const C=loadCore(html);A(/^5\.(43|44|45|46|47)$/.test(C.version),'Unsupported test-engine version: '+C.version);A(C.playtestHasCatalog);
   A.equal(typeof C.lureLanes,'function');A.equal(typeof C.verificationStart,'function');
   return C;
  }finally{delete globalThis.DumshotCatalog506;if(prev)Object.defineProperty(globalThis,'DumshotCatalog506',prev);}
@@ -127,13 +127,27 @@ function main(args=process.argv.slice(2)){
    const probe=run(d,{stop:660});
    for(const w of probe.early.slice(0,3)){
     const c=propose(d,w);if(!c)continue;A(delta(d,c));
-    const a={w,candidateFp:C.fingerprint(c),trials:[]};let idle;
+    const a={w,candidateFp:C.fingerprint(c),trials:[]};let idle,oldIdle;
     for(const opt of opts){
      const early=run(c,{bot:react(opt),stop:850});
      if(!early.e.some(e=>e.event==='pulse'&&e.kills>=2)){a.trials.push({opt,why:['no-short-pulse'],e:early.e});continue;}
      const points=[...early.points,...d.route.filter(r=>r[0]>early.tick)];
      const enhanced=run(c,{points}),base=run(d,{points});idle??=run(c,{idle:true});
-     const why=gate(base,enhanced,idle);a.trials.push({opt,why,base,enhanced,idle});
+     oldIdle??=run(d,{idle:true});
+     const outcome=t=>[t.result,t.tick,t.hp,t.coins,t.kills,t.escaped,t.boss];
+     const why=gate(base,enhanced,idle);
+     if(JSON.stringify(outcome(idle))!==JSON.stringify(outcome(oldIdle)))why.push('idle-drift');
+     const tell=enhanced.e.find(x=>x.event==='tell'),fire=enhanced.e.find(x=>x.event==='fire');
+     let held;
+     if(!why.length&&tell&&fire){
+      const hold=points.filter(row=>row[0]<tell.tick);
+      if(hold.length){
+       held=run(c,{points:hold,stop:fire.tick+120});
+       if(held.e.some(x=>x.event==='pulse'))why.push('held-pulse');
+       if(!held.e.some(x=>x.event==='fire'))why.push('held-no-warning-shot');
+      }else why.push('held-no-matched-prefix');
+     }
+     a.trials.push({opt,why,base,enhanced,idle,oldIdle,held});
      if(!why.length&&new Set(a.trials.filter(t=>!t.why.length).map(t=>JSON.stringify(t.enhanced.points))).size>=2){r.candidate=c;break;}
     }
     r.attempts.push(a);if(r.candidate)break;
