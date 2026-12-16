@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "5fa7d0d0de3ba6d923f153f5f9c2b925a15da2ed",
   "phase": "browser",
-  "updatedAt": "2026-12-16T12:03:24.796Z",
+  "updatedAt": "2026-12-16T12:03:34.799Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -42,7 +42,7 @@
       "budget": 36,
       "winCount": 3,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "새 설계 대조군 먼저 실측",
         "action": "control",
@@ -54,9 +54,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 127.59,
+      "hp": 127.58700000000002,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "blast",
