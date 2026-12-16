@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "diversity",
-  "updatedAt": "2026-12-16T06:19:15.512Z",
+  "updatedAt": "2026-12-16T06:19:25.516Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -76,7 +76,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 17,
+      "attempt": 18,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -85,7 +85,7 @@
       "browser": false,
       "last": {
         "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:chase",
+        "action": "scale:turret",
         "qualityReasons": [
           "IDLE_TIMEOUT",
           "TOO_EASY"
@@ -113,7 +113,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0.09959999999999991,
-              "after": 0.005849999999999911
+              "after": 0.09959999999999991
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -128,7 +128,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "scale:chase"
+          "action": "scale:turret"
         },
         "error": null
       },
