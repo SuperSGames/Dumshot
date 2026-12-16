@@ -1,0 +1,12 @@
+'use strict';
+const a=require('node:assert/strict'),{ signature,classify,near,sameFlags }=require('./opening-variety.cjs');
+const blank={tick:600,kills:0,lanes:[0,0,0,0],peak:0,empty:590,shots:0,blasts:0,blastKills:0,hits:0,heavy:0};
+const melee={...blank,kills:23,peak:14,empty:30,lanes:[1,0,13,1]};
+const range={...melee,shots:30,lanes:[8,7,7,8],hits:6};
+a.deepEqual(classify(blank),['quiet']);
+a.deepEqual(classify(melee),['crowd','one-side']);
+a.deepEqual(classify({...range,blasts:2,blastKills:5}),['crowd','fire','actual-chain']);
+a.equal(near(signature(melee),signature({...melee,kills:26})),true);
+a.equal(near(signature(melee),signature(range)),false);
+a.equal(sameFlags(['crowd'],['fire']),false);
+console.log('PASS behavior labels and intentionally conservative similarity');
