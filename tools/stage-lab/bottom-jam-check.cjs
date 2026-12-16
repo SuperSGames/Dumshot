@@ -40,15 +40,15 @@ function get(root,expected){
  insist(C.playtestHasCatalog&&C.TICK===1/60,'unsupported-player-core');
  return {C,htmlSha256,catalogSha256};
 }
-function describe(root,node,override,expected){
+function describeFrom({C,htmlSha256,catalogSha256},node,override,expected){
  insist(nodeOk(node),'invalid-node-id');
- const {C,htmlSha256,catalogSha256}=get(root,expected);
  const def=override??C.stageData[node];
  insist(def&&Array.isArray(def.spawns)&&Array.isArray(def.obstacles),'unknown-definition');
  const identity={htmlSha256,catalogSha256,version:C.version,node,fingerprint:C.fingerprint(def),definitionSha256:digest(def)};
  if(expected)insist(Object.keys(identity).every(k=>identity[k]===expected[k]),'stale-definition-or-engine');
  return {C,def,identity};
 }
+function describe(root,node,override,expected){return describeFrom(get(root,expected),node,override,expected);}
 const frame=g=>({tick:g.tick,x:g.x,y:g.y,distance:g.distance,slideSide:g.slideSide??0});
 function startOk(s){
  return s&&Number.isInteger(s.tick)&&s.tick>=0&&finite(s.x,12,402)&&finite(s.y,650,668)
@@ -128,4 +128,4 @@ function main(argv){
  process.exitCode=result.outcome==='escape'?0:result.outcome==='fail'?1:2;
 }
 if(require.main===module)try{main(process.argv.slice(2));}catch(error){console.log(JSON.stringify({outcome:'indeterminate',reason:error.message}));process.exitCode=2;}
-module.exports={describe,check,WINDOW};
+module.exports={describe,describeFrom,loadSource:get,check,WINDOW};
