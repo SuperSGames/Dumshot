@@ -579,7 +579,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.53";
+  const version="5.54";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20038,6 +20038,10 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const d=lateElite(stageData["1-2"],{"entry":29,"name":"도로의 문지기","y":150,"windup":[47,38],"recover":1.13,"atk":0.15,"trackAbove":true,"wardens":[["walker",-16,237],["walker",430,237]]});
    if(fingerprint(d)==="12c0ac3f"){stageData["1-2"]=d;labPreviewFingerprints["1-2"]="12c0ac3f";}
   }
+  if(labPreviewMode&&labPreviewFingerprints["1-1"]==="a0859821"&&fingerprint(stageData["1-1"])==="a0859821"){
+   const old=stageData["1-1"],d={...old,route:[...old.route.filter(r=>r[0]<2128),[2128,65.83935570968045,87.57595810701004],[2262,29,185.0755860059662]],design:{...old.design,arcadeBoss:{"style":"split-lock","entry":14,"name":"도로 습격대장","windup":[40,52],"recover":0.34,"atk":0.16,"trackAbove":true,"firstLock":true,"heavyFraction":0.425,"propImpactFloor":0.097,"heavySpeed":294,"heavyRadius":9}}};
+   if(fingerprint(d)==="b0be8826"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="b0be8826";}
+  }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
@@ -20338,7 +20342,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     const end=Math.min(1,wx,hx),rx=px-old.x,ry=py-old.y,ex=rx+(nx-g.x-rx)*end,ey=ry+(ny-g.y-ry)*end;
     const clear=Math.min(...hitZones.map(([ox,oy,r])=>segmentClearance(rx-ox,ry-oy,ex-ox,ey-oy,r+radius)));if(clear<(b.minClearance??Infinity)){b.minClearance=clear;b.closestTick=g.tick;}g.threats.minClearance=Math.min(g.threats.minClearance,clear);
     if(wx!==Infinity&&wx<=hx){if(barrel&&barrel.t<=wx+1e-9)explodeBarrel(g,barrel.o);endHostile(g,b,"blocked",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx);return;}
-    if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);g.hp-=b.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
+    if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);const balanceScale=g.definition?.design?.balance==="horde-v1"?3:1,playerDamage=b.heavyWarning?b.damage:Math.max(b.damage*balanceScale,String(b.source).startsWith("turret-")?(g.definition?.design?.arcadeBoss?.propImpactFloor??0)*g.maxHp:0);g.hp-=playerDamage*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
     b.x=nx;b.y=ny;b.life-=dt;delete b.prevX;delete b.prevY;if(b.life<=0)endHostile(g,b,"expired");else if(b.x<-48||b.x>462||b.y<-48||b.y>728)endHostile(g,b,"offscreen");
   }
   // Navigation only needs visibility. Projectile sweeps still find the first impact.
@@ -20741,12 +20745,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   const arcadeBoss=(g,e)=>e.roadElite?g.definition.design.roadElite:e.type==="boss"&&g.definition?.design?.arcadeBoss?.style==="split-lock"?g.definition.design.arcadeBoss:null;
   function arcadeBossRays(g,e){
    if(!arcadeBoss(g,e)||!e.arcadeVolley)return null;
-   const v=e.arcadeVolley,b=e.behavior,r=b.radius,reach=Math.min(475,v.speed*v.life);
-   return v.angles.flatMap(deg=>{
+   const v=e.arcadeVolley,b=e.behavior,profile=arcadeBoss(g,e);
+   return v.angles.flatMap((deg,lane)=>{
+    const heavy=v.key==="lock"&&lane===1&&profile.heavyFraction>0,r=heavy?profile.heavyRadius:b.radius,speed=heavy?profile.heavySpeed:v.speed,reach=Math.min(heavy?680:475,speed*v.life);
     const a=radians(deg),dx=Math.cos(a),dy=Math.sin(a),m=24+r+.2,x=e.x+dx*m,y=e.y+dy*m;
     if(wallHit(g,e.x,e.y,x,y,r)!==Infinity)return [];
     const limit=Math.min(1,wallHit(g,x,y,x+dx*reach,y+dy*reach,r));
-    return [{x,y,toX:x+dx*reach*limit,toY:y+dy*reach*limit,a,r,dx,dy}];
+    return [{x,y,toX:x+dx*reach*limit,toY:y+dy*reach*limit,a,r,dx,dy,heavy,speed}];
    });
   }
   function arcadeBossAttack(g,e){
@@ -20754,7 +20759,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(g.tick-e.bornTick<p.entry)return true;
    if(!e.arcadeVolley){
     if(e.attack>0)return true;
-    const split=!((e.volleyIndex||0)%2);
+    const split=!(((e.volleyIndex||0)+(p.firstLock?1:0))%2);
     const rawAim=Math.atan2(g.y-e.y,g.x-e.x)*180/Math.PI,aim=p.trackAbove?rawAim:clamp(rawAim,38,142);
     e.arcadeVolley={key:split?"split":"lock",angles:split?[48,67,113,132]:[aim-12,aim,aim+12],speed:split?150:187,life:split?3.1:2.65};
     e.fireTick=g.tick+(p.windup?.[split?0:1]??(split?47:40));
@@ -20764,7 +20769,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(g.tick<e.fireTick)return true;
    const v=e.arcadeVolley;
    for(const q of arcadeBossRays(g,e)){
-    launchHostile(g,{x:q.x,y:q.y,vx:q.dx*v.speed,vy:q.dy*v.speed,radius:q.r,life:v.life,damage:e.damage*(p.atk??g.definition?.design?.bossSupports?.shotDamage??.24),source:e.uid,arcadeOrb:v.key});
+    launchHostile(g,{x:q.x,y:q.y,vx:q.dx*q.speed,vy:q.dy*q.speed,radius:q.r,life:v.life,damage:q.heavy?g.maxHp*p.heavyFraction:e.damage*(p.atk??g.definition?.design?.bossSupports?.shotDamage??.24),source:e.uid,arcadeOrb:v.key,heavyWarning:q.heavy});
    }
    e.volleyIndex=(e.volleyIndex||0)+1;e.arcadeVolley=null;
    e.attack=p.recover??g.definition?.design?.bossSupports?.recovery??1.18;
@@ -21828,7 +21833,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    croppedFX(ctx,combatFX.hit,1,[151,43,40,40],-w/2,-w*.37,w,w*.74);ctx.restore();
   }ctx.globalAlpha=old;
  }
- const paintedImpact=battleImage("paintedImpact","assets/effects/dumshot_impact_painted_v1.webp");
+ const paintedImpact=battleImage("paintedImpact","assets/effects/dumshot_impact_painted_blast_amber_v3.webp");
  function paintImpact(ctx,row,frame,size){
   if(!imageReady(paintedImpact)||paintedImpact.naturalWidth!==768||paintedImpact.naturalHeight!==768)return false;
   const i=Math.min(2,Math.max(0,frame));
@@ -21855,7 +21860,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  }
  function paintedBlastFrame(p,beat){
   const delay=beat*.13;
-  return p<.19+delay?0:p<.52+delay*.72?1:2;
+  return p<.15+delay?0:p<.43+delay*.66?1:2;
  }
  function drawFX(ctx,g,layer,pose){
   const blastMemo=[];
@@ -21887,18 +21892,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      // choose this ring. Strip duplicate satellites, but keep each actual chained barrel center.
      const beat=family==="barrel"?blastBeat(f,blastMemo):0;
      const frame=paintedBlastFrame(p,beat);
-     const w=Math.min(size,family==="barrel"?239:family==="turret"?136:190)*(.58+p*.78);
-     if(family==="barrel"&&p<.14){ctx.filter="brightness(1.27)";ctx.globalAlpha=1-p*4;paintImpact(ctx,0,0,57+p*230);ctx.filter="none";}
-     if(family==="barrel"&&p>.17&&p<.65){
-      // Existing hand-painted red fragments fan out beyond the amber ring, behind actors and enemy fire.
-      const q=(p-.17)/.48;
-      ctx.save();ctx.rotate((f.id%7-3)*.24+q*.18);
-      ctx.globalAlpha=Math.min(.64,q*4)*(1-q*.77);
-      paintImpact(ctx,1,2,w*(1.01+q*.42));ctx.restore();
-     }
-     if(family==="turret")ctx.filter="saturate(.61) brightness(.88)";
-     if(family==="skill")ctx.filter="hue-rotate(124deg) saturate(.72) brightness(.94)";
-     ctx.globalAlpha=Math.min(1,visible)*(family==="barrel"?.97:.83);
+     // A filled flash, a larger amber wave, then several dark separated chunks.
+     const peak=family==="barrel"?168:family==="turret"?112:136;
+     const w=Math.min(peak*1.12,Math.max(62,Math.min(size,peak))*(frame===0?.64+p:frame===1?.94+p*.28:.99+p*.31));
+     if(family==="turret")ctx.filter="saturate(.76) brightness(.97)";
+     if(family==="skill")ctx.filter="hue-rotate(124deg) saturate(.68)";
+     ctx.rotate((f.id%7-3)*.11);
+     ctx.globalAlpha=frame<2?Math.max(.88,visible):Math.max(0,(1-p)*1.81);
      paintImpact(ctx,2,frame,w);
     }
    }else if(number){
@@ -21987,9 +21987,9 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(b.ended||b.life<=0)return;
   // Always a round shard with an inked rim for hostile fire. Keep our shots long and gold.
   if(hostile&&imageReady(enemyOrb)){
-   const size=Math.max(22,Math.min(34,(b.radius??2)*3.8)),rim=size*1.23;
+   const size=b.heavyWarning?39:Math.max(22,Math.min(34,(b.radius??2)*3.8)),rim=size*1.23;
    ctx.drawImage(hostilePaint("ink"),b.x-rim/2,b.y-rim/2,rim,rim);
-   ctx.drawImage(hostilePaint(b.arcadeOrb==="lock"?"frost":"pink"),b.x-size/2,b.y-size/2,size,size);return;
+   ctx.drawImage(hostilePaint(b.heavyWarning?"pink":b.arcadeOrb==="lock"?"frost":"pink"),b.x-size/2,b.y-size/2,size,size);return;
   }
   const w=hostile?25:b.weapon==="shotgun"?37:b.weapon==="rifle"?48:44,ht=hostile?14:b.weapon==="shotgun"?16:17;
   ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.filter=hostile?"hue-rotate(-61deg) saturate(1.48) brightness(1.34)":"saturate(1.33) brightness(1.10)";
@@ -22015,7 +22015,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   root.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();paused?resume():pause();}};
   function updateHud(){const hp=Math.max(0,g.hp);$("battleHealth").value=hp;$("healthText").textContent=Math.ceil(hp)+"/"+g.maxHp;$("battleCoins").textContent=g.earned.toLocaleString("ko-KR");$("combatKills").textContent="처치 "+g.kills;$("combatStats").textContent=g.hands.map(w=>w.name+" "+w.level).join(" / ");let f=0;
    if(g.endless){const p=C.endlessProgress(g),span=p.next-p.checkpoint;f=(p.current-p.checkpoint)/span;$("progressText").textContent=Math.floor(p.current)+"m · 저장 "+p.checkpoint+"m";$("progressRight").textContent="최고 "+Math.floor(p.best)+"m";const marker=$("bestMarker");marker.style.display="block";marker.style.left=(Math.max(0,Math.min(1,(p.priorBest-p.checkpoint)/span))*100)+"%";}
-   else if((g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"||g.definition.design?.finalBossPhase===1)){const boss=g.enemies.find(e=>e.type==="boss");const phase=boss||g.bossKilled?"boss":g.galagaReadyAt?"ready":"horde";if(root.dataset.galagaPhase!==phase)root.dataset.galagaPhase=phase;if(phase==="horde"){const total=g.definition.spawns.length-1;const cleared=g.kills+g.escaped;f=total?cleared/total:0;$("progressText").textContent="좀비 무리 정리";$("progressRight").textContent=Math.min(cleared,total)+"/"+total;}else if(phase==="ready"){f=1;$("progressText").textContent="최종 보스 출현";$("progressRight").textContent="잠시 후 등장";}else{f=g.bossKilled?0:boss.hp/boss.maxHp;$("progressText").textContent=g.bossKilled?"최종 보스 격파":g.definition.design?.arcadeBoss?(g.tick-boss.bornTick<g.definition.design.arcadeBoss.entry?g.definition.design.arcadeBoss.name+" 등장!":boss.arcadeVolley?.key==="split"?"갈라지는 탄 · 가운데가 빈다":boss.arcadeVolley?.key==="lock"?"조준 사격 · 옆으로 피하기":g.definition.design.arcadeBoss.name+" · 반격 기회"):g.tick-boss.bornTick<80?"최종 보스 출현!":"최종 보스 · 탄막 사이 피하기";$("progressRight").textContent=g.bossKilled?"승리":"HP "+Math.ceil(f*100)+"%";}}
+   else if((g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"||g.definition.design?.finalBossPhase===1)){const boss=g.enemies.find(e=>e.type==="boss");const phase=boss||g.bossKilled?"boss":g.galagaReadyAt?"ready":"horde";if(root.dataset.galagaPhase!==phase)root.dataset.galagaPhase=phase;if(phase==="horde"){const total=g.definition.spawns.length-1;const cleared=g.kills+g.escaped;f=total?cleared/total:0;$("progressText").textContent="좀비 무리 정리";$("progressRight").textContent=Math.min(cleared,total)+"/"+total;}else if(phase==="ready"){f=1;$("progressText").textContent="최종 보스 출현";$("progressRight").textContent="잠시 후 등장";}else{f=g.bossKilled?0:boss.hp/boss.maxHp;$("progressText").textContent=g.bossKilled?"최종 보스 격파":g.definition.design?.arcadeBoss?(g.tick-boss.bornTick<g.definition.design.arcadeBoss.entry?g.definition.design.arcadeBoss.name+" 등장!":boss.arcadeVolley?.key==="split"?"갈라지는 탄 · 가운데가 빈다":boss.arcadeVolley?.key==="lock"?(g.definition.design.arcadeBoss.heavyFraction?"강한 직격탄 · 옆으로 피하기":"조준 사격 · 옆으로 피하기"):g.definition.design.arcadeBoss.name+" · 반격 기회"):g.tick-boss.bornTick<80?"최종 보스 출현!":"최종 보스 · 탄막 사이 피하기";$("progressRight").textContent=g.bossKilled?"승리":"HP "+Math.ceil(f*100)+"%";}}
    else if(g.definition.design?.roadElite){
     const lead=g.enemies.find(e=>e.roadElite&&e.hp>0),p=g.definition.design.roadElite;
     if(g.roadEliteKilled){f=0;$("progressText").textContent=p.name+" 격파";$("progressRight").textContent="승리";}
@@ -22030,25 +22030,28 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(C.finaleSupportWarning(g).length&&!g.enemies.some(e=>e.arcadeVolley?.key||e.type==="boss"&&e.locked!==null))$("progressText").textContent="지원병 · 양옆 주의";
    $("combatFill").style.clipPath="inset(0 "+(100-100*Math.max(0,Math.min(1,f)))+"% 0 0)";
   }
+  function shortThreatMarks(ctx,lanes,remaining){
+   if(!lanes?.length)return false;
+   ctx.save();ctx.lineCap="round";
+   const beat=Math.max(0,Math.min(1,1-remaining/56));
+   for(const q of lanes){
+    const x=q.toX-q.x,y=q.toY-q.y,dist=Math.hypot(x,y);
+    if(dist<3)continue;
+    const length=Math.min(dist,q.heavy?82:58),a=Math.min(length*.32,17),z=length/dist;
+    ctx.setLineDash(q.heavy?[11,7]:[7,8]);
+    ctx.globalAlpha=q.heavy?.66+beat*.22:.4+beat*.24;
+    ctx.beginPath();ctx.moveTo(q.x+x*a/dist,q.y+y*a/dist);ctx.lineTo(q.x+x*z,q.y+y*z);
+    ctx.strokeStyle=q.heavy?"#632334":"#392522";ctx.lineWidth=q.heavy?6:5;ctx.stroke();
+    ctx.strokeStyle=q.heavy?"#ffc4de":"#ffcf87";ctx.lineWidth=q.heavy?3:2;ctx.stroke();
+   }
+   ctx.restore();return true;
+  }
   function drawArcadeBossTelegraph(ctx,g){
    const boss=g.enemies.find(e=>(e.type==="boss"||e.roadElite)&&e.hp>0);
-   if(!boss?.arcadeVolley)return;
-   const lanes=C.arcadeBossRays(g,boss);if(!lanes?.length)return;
-   ctx.save();ctx.lineCap="round";
-   ctx.globalAlpha=.7+.3*Math.cos(Math.min(1,(boss.fireTick-g.tick)/48)*Math.PI/2);
-   ctx.setLineDash(boss.arcadeVolley.key==="split"?[11,10]:[5,9]);
-   ctx.beginPath();
-   for(const q of lanes){ctx.moveTo(q.x,q.y);ctx.lineTo(q.toX,q.toY);}
-   ctx.lineWidth=8;ctx.strokeStyle="#291916";ctx.stroke();
-   ctx.lineWidth=3;ctx.strokeStyle=boss.arcadeVolley.key==="split"?"#ffe195":"#8cfbff";ctx.stroke();
-   ctx.restore();
+   if(boss?.arcadeVolley)shortThreatMarks(ctx,C.arcadeBossRays(g,boss),boss.fireTick-g.tick);
   }
   function drawFirstTankTelegraph(ctx,g,e){
-    const lanes=C.firstTankTelegraph(g,e);if(!lanes?.length)return false;
-    ctx.save();ctx.lineCap="round";ctx.setLineDash([10,8]);ctx.beginPath();
-    for(const q of lanes){ctx.moveTo(q.x,q.y);ctx.lineTo(q.toX,q.toY);}
-    ctx.lineWidth=7;ctx.strokeStyle="#311809";ctx.stroke();
-    ctx.lineWidth=3;ctx.strokeStyle="#ffcb85";ctx.stroke();ctx.restore();return true;
+   return shortThreatMarks(ctx,C.firstTankTelegraph(g,e),e.fireTick-g.tick);
   }
   let keyboardMoving=false,heardFx=0,lastImpactAt=-Infinity;
   function frame(t){if(screen!=="battle"||paused||!root.isConnected)return;
@@ -22067,7 +22070,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(soundBoss||soundBreak||(soundHit&&t-lastImpactAt>=76)){
     battleImpactSound(soundBoss?"boss":soundBreak?"blast":"hit",soundBreak);lastImpactAt=t;
    }
-   const blend=Math.max(0,Math.min(1,accumulator/C.TICK));pose.renderX=g.x;pose.renderY=g.y;ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";paintGround(ctx,g);drawFX(ctx,g,"ground");if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g);
+   const blend=Math.max(0,Math.min(1,accumulator/C.TICK));pose.renderX=g.x;pose.renderY=g.y;ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";paintGround(ctx,g);drawFX(ctx,g,"ground");
    for(const o of g.obstacles){if(o.kind==="turret_base")continue;const q=C.obstacleRect(g,o);if(q.y<680&&q.y+q.h>0)drawContactShadow(ctx,q.x+q.w/2,q.y+q.h*.81,q.w*.39,q.h*.095,.85);}
    for(const t of g.turrets){const q=C.turretCenter(g,t);if(q.y>-C.TILE&&q.y<680+C.TILE)drawContactShadow(ctx,q.x,q.y+C.TILE*.31,C.TILE*.35,C.TILE*.105,.9);}
    for(const e of g.enemies){const size=monsterVisual(e,g).size;if(e.y>-size&&e.y<680+size)drawMonsterShadow(ctx,e,g);}
@@ -22126,13 +22129,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.parked)ctx.filter="brightness(.82) saturate(.45)";else if(turret.flash>0)ctx.filter="brightness(1.8)";else if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-C.TILE/2,-C.TILE/2,C.TILE,C.TILE);ctx.restore();}if(turret.warning){
      const rays=C.lureLanes(g,turret);
      if(rays?.length){
-      ctx.save();ctx.setLineDash([9,9]);ctx.lineCap="round";ctx.beginPath();
-      for(const line of rays){ctx.moveTo(line.x,line.y);ctx.lineTo(line.toX,line.toY);}
-      ctx.lineWidth=6;ctx.strokeStyle="#492318";ctx.stroke();
-      ctx.lineWidth=2.5;ctx.strokeStyle="#ffb66d";ctx.stroke();ctx.restore();
+      shortThreatMarks(ctx,rays,turret.fireTick-g.tick);
      }
      token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);
     }}
+   if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g);
    drawFX(ctx,g,"front",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud();
    if(g.result){if(deathHold<(g.result==="won"?.95:.32)){deathHold+=dt;for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);raf=requestAnimationFrame(frame);return;}end(g.result==="won");return;}raf=requestAnimationFrame(frame);
   }
