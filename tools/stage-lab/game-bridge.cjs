@@ -51,20 +51,31 @@ function buildPreview(pack,{baseHref="/"}={}){
  const patch=(a,b)=>{const i=html.indexOf(a);fail(i>=0&&html.indexOf(a,i+a.length)===-1,"game bridge anchor changed: "+a.slice(0,100));html=html.slice(0,i)+b+html.slice(i+a.length);};
  fail(baseHref==="/"||baseHref==="./","invalid base href");
  patch("<head>","<head><base href=\""+baseHref+"\">");
- // All preview state is ephemeral; no live progression or preference writes.
- const readStart='saveKey=labPreview?"dumshot-lab-preview-522":"dumshot-v010",read=()=>{let x;try{x=C.migrate(JSON.parse(localStorage.getItem(saveKey)))}catch{x=C.blank()}if(labPreview)x.seed=42;return x},persist=()=>{try{localStorage.setItem(saveKey,JSON.stringify(s))}catch{}};';
- patch(readStart,"saveKey='dumshot-stage-pack-ephemeral',read=()=>JSON.parse("+json(JSON.stringify(res.prep.state))+"),persist=()=>{};");
- patch('function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify(prefs));}catch{}}','function savePrefs(){}');
+ // The Lab preview never reads or writes live or playtest progression, preferences, or appearance.
+ const legacyRead='saveKey=labPreview?"dumshot-lab-preview-522":"dumshot-v010",read=()=>{let x;try{x=C.migrate(JSON.parse(localStorage.getItem(saveKey)))}catch{x=C.blank()}if(labPreview)x.seed=42;return x},persist=()=>{try{localStorage.setItem(saveKey,JSON.stringify(s))}catch{}};';
+ const playtestRead='saveKey="dumshot-region-one-fun-preview-1-seed50",read=()=>{let x;try{x=C.migrate(JSON.parse(playtestStorage.getItem(saveKey)))}catch{x=C.blank()}if(labPreview)x.seed=50;return x},persist=()=>{try{playtestStorage.setItem(saveKey,JSON.stringify(s))}catch{}};';
+ const modern=html.includes(playtestRead),storage=modern?"playtestStorage":"labPackStorage";
+ fail(modern!==html.includes(legacyRead),"game bridge storage anchor changed or ambiguous");
+ patch(modern?playtestRead:legacyRead,"saveKey='dumshot-stage-pack-ephemeral',read=()=>JSON.parse("+json(JSON.stringify(res.prep.state))+"),persist=()=>{};");
+ const ephemeral="const "+storage+"={getItem(){return null;},setItem(){}};";
+ if(modern){
+  patch('const playtestStorage={getItem(key){return window.localStorage.getItem("dumshot-region1-test-v2:"+key)},setItem(key,value){window.localStorage.setItem("dumshot-region1-test-v2:"+key,value)}};',ephemeral);
+ }else{
+  patch("})();(function mount(C){","})();(function mount(C){"+ephemeral);
+  html=html.replace(/(?<![.\w])localStorage\.(getItem|setItem)\(/g,storage+".$1(");
+ }
+ fail(!/\b(?:localStorage|sessionStorage|indexedDB)\b/.test(html),"game bridge storage anchor changed: unisolated browser storage");
+ patch('function savePrefs(){try{'+storage+'.setItem(prefsKey,JSON.stringify(prefs));}catch{}}','function savePrefs(){}');
  patch('const battle=C.start(s,mode,n);','const battle=labBridge.start();');
  patch('C.step(g,C.TICK);if(releasePending)','labBridge.step(g,C.TICK);if(releasePending)');
  patch('bind("stage",()=>go("map"));','bind("stage",()=>{labBridge.unlock(prefs);begin("stage",null);});');
  patch('>스테이지</button><button id="endless"','>설계 전투 시작</button><button id="endless"');
  patch('bind("endless",()=>{cancelAnimationFrame(raf);begin("endless");});','$("endless").hidden=true;');
  patch('bind("resetTest",()=>{','$("resetTest").hidden=true;bind("resetTest",()=>{');
- patch('C.version+(labPreview?\' · LAB 13판\':\'\')','C.version+" · LAB 설계 검수 (미인증)"');
+ patch("C.version+(labPreview?' · "+(modern?"랩 스테이지 체험판":"LAB 13판")+"':'')",'C.version+" · LAB 설계 검수 (미인증)"');
  patch('const title=mode==="stage"?"스테이지 "+battle.node.displayId:"무한 모드";','const title="설계 검수 "+battle.node.displayId;');
  patch('function end(won){cancelAnimationFrame(raf);if(!C.finish(s,g,won))return;persist();go("result");}',`function end(won){cancelAnimationFrame(raf);labBridge.finish(g);const q=labBridge.report(g);screen="packResult";app.innerHTML='<main class="battleResult" data-won="'+won+'" aria-label="설계 검수 결과"><div class="resultStage">LAB · 미인증</div><h1>'+(won?"전투 성공!":q.result==="timeout"?"시간 한계":"전투 종료")+'</h1><section class="resultPanel"><div class="resultStat"><span>몬스터 처치</span><b>'+q.kills+'/'+q.scheduled+'</b></div><div class="resultStat"><span>전투 시간</span><b>'+(q.ticks/60).toFixed(1)+'초</b></div><div class="resultStat"><span>잔여 체력</span><b>'+Math.ceil(q.hp)+'</b></div></section><div class="resultActions"><button class="rasterButton" data-art="upgrade" id="packRetry">다시 도전</button><button class="rasterButton" data-art="neutral" id="packReport">검수 JSON</button><button class="rasterButton" data-art="neutral" id="packHome">메인</button></div><small class="resultVersion">저장·보상·진행도 미반영</small></main>';const root=app.querySelector(".battleResult");bind("packRetry",()=>begin("stage",null));bind("packHome",()=>go("home"));bind("packReport",()=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(q,null,2)],{type:"application/json"}));a.href=u;a.download="dumshot-game-preview-result.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});mainArt().then(a=>{if(root.isConnected)applyMainArt(root,a);}).catch(()=>{});}`);
- patch('go(s.shop?(s.shop.resultPending?"result":"shop"):"home");','s.shop=null;go("home");');
+ patch('go(s.shop?(s.shop.resultPending?"result":"shop"):"'+(modern?'map':'home')+'");','s.shop=null;go("home");');
  // Presentation-only buffer; original emit/advance and combat pose are preserved.
  patch('g.fx.push({kind,x,y,age:0,life,id:++g.fxId,...opts});','g.fx.push({kind,x,y,age:0,life,id:++g.fxId,...opts});labBridge.recordFX(g,g.fx.at(-1));');
  patch('g.fx=g.fx.filter(f=>f.age<f.life);\n    g.playerFlash','g.fx=g.fx.filter(f=>f.age<f.life);labBridge.advanceVisual(g,dt,scroll);\n    g.playerFlash');
