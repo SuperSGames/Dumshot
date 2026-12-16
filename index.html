@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.57";
+  const version="5.58";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20068,6 +20068,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const d=stageData["1-1"],candidate={...d,design:{...d.design,bossSupports:{...d.design.bossSupports,reserve:{"wait":36,"units":[["walker",-16,265],["walker",430,265]]}}}};
    if(fingerprint(candidate)==="e4d27778"){stageData["1-1"]=candidate;labPreviewFingerprints["1-1"]="e4d27778";}
   }
+  // 1-1 melee encounter: staged arrivals from different tracks; no new enemies or global tuning.
+  if(labPreviewMode&&labPreviewFingerprints["1-1"]==="e4d27778"&&fingerprint(stageData["1-1"])==="e4d27778"){
+   const o=stageData["1-1"],spawns=o.spawns.slice(),obstacles=o.obstacles.slice();
+   for(const [i,v] of [[42,[716,"walker",-16,165]],[43,[729,"walker",250,-16]],[44,[740,"walker",-16,252]],[45,[747,"runner",430,125,{"motion":"chase","attack":"native","group":"kite-747","member":0,"packStep":1.36}]],[46,[758,"walker",221,-16]],[47,[761,"runner",307,-16,{"motion":"chase","attack":"native","group":"kite-761","member":0,"packStep":1.36}]],[48,[777,"runner",430,177,{"motion":"chase","attack":"native","group":"kite-777","member":0,"packStep":1.36}]],[49,[784,"walker",-16,295]],[50,[789,"walker",-16,249]],[51,[803,"runner",430,229,{"motion":"chase","attack":"native","group":"kite-803","member":0,"packStep":1.36}]],[52,[807,"walker",294,-16]],[53,[815,"walker",360,-16]],[54,[828,"runner",430,282,{"motion":"chase","attack":"native","group":"kite-828","member":0,"packStep":1.36}]],[55,[830,"walker",-16,200]],[56,[851,"walker",-16,404]],[57,[859,"walker",430,319]],[58,[873,"walker",207,-16]],[59,[888,"walker",-16,343]],[60,[920,"walker",300,-16]],[61,[1046,"walker",-16,410]],[62,[1163,"clown",-16,242,{"motion":"straight","attack":"aimed","group":"intro-side-shot-1163","member":0,"heading":0,"speedFactor":1.56,"amplitude":0,"period":5,"activeSeconds":1.55,"windup":0.8,"cooldown":2.85,"count":1,"spread":0,"bulletSpeed":148,"radius":5,"life":3.3,"damageFactor":0.7,"aimMode":"track","aimAngle":90,"range":270}]],[63,[1192,"walker",235,680]],[64,[1222,"walker",135,680]],[65,[1251,"walker",285,-16]],[66,[1263,"walker",235,680]],[67,[1309,"walker",135,680]],[68,[1325,"walker",430,200]]])spawns[i]=v;
+   for(const [i,v] of [[14,[1,-16,1,1,"barrel"]]])obstacles[i]=v;
+   const d={...o,spawns,obstacles};if(fingerprint(d)==="8be55f49"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="8be55f49";}
+  }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
@@ -20474,7 +20481,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     return options[0]??null;
   }
   function moveEnemy(g,e,x,y,dt){
-    const m=e.speed*dt,r=e.type==="boss"?24:12;
+    const pace=g.node?.displayId==="1-1"&&e.type==="runner"&&e.entryComplete&&Number.isFinite(e.behavior?.packStep)?e.behavior.packStep:1,m=e.speed*pace*dt,r=e.type==="boss"?24:12;
     if(e.entryComplete===undefined){e.entryComplete=e.x>=0&&e.x<=414&&e.y>=0&&e.y<680;if(!e.entryComplete)e.entryGoal=entryGoal(e.x,e.y);}
     // Return displaced chasers to the playable area, even next to the player.
     if(e.entryComplete&&(e.x<12||e.x>402||e.y<12||e.y>668)){e.entryComplete=false;e.entryGoal=[clamp(e.x,32,382),clamp(e.y,48,632)];e.navRoute=[];e.navCheck=0;}
@@ -20819,7 +20826,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     shotgun:{flash:.11,size:90,recoil:7,trail:8},
     rifle:{flash:.075,size:57,recoil:2.5,trail:13}
   };
-  const fxLimits={muzzle:24,hit:72,zombieHit:72,wallHit:32,death:32,hurt:12,crit:24,damage:72,playerDamage:18,hostile:40,coin:36};
+  const fxLimits={muzzle:24,hit:72,zombieHit:72,wallHit:32,death:32,hurt:12,petBite:10,crit:24,damage:72,playerDamage:18,hostile:40,coin:36};
   function emitFX(g,kind,x,y,opts={}){
     if(g.labNoFX)return;
     const life=opts.life??({muzzle:.12,hit:.20,death:.42,hurt:.28,crit:.48,damage:.42,playerDamage:.46,hostile:.10}[kind]||.2);
@@ -20871,7 +20878,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     else{const dx=e.x-p.x,dy=e.y-p.y,dist=Math.hypot(dx,dy);if(Math.abs(dx)>1)p.face=dx>0?1:-1;
      if(dist<=q.biteRange&&wallHit(g,p.x,p.y,e.x,e.y)===Infinity){
       p.rollSeed=(Math.imul(p.rollSeed||1,1664525)+1013904223)>>>0;const crit=p.rollSeed/4294967296<(q.crit||0),finish=e.hp/(e.maxHp||e.hp)<=(q.finishThreshold||.25),damage=Math.min(e.hp,q.damage*(finish?2:1)*(crit?2:1));e.hp-=damage;e.flash=.18;if(e.hp>0){const away=Math.atan2(e.y-g.y,e.x-g.x);moveBody(g,e,e.x+Math.cos(away)*8,e.y+Math.sin(away)*8);e.petStunUntil=g.tick+9;}
-      p.damage+=damage;p.hits++;if(e.hp<=0)p.kills++;p.mode="bite";p.bite=.24;p.cooldown=q.cooldown;emitFX(g,"zombieHit",e.x,e.y-13,{size:90,angle:Math.atan2(dy,dx),life:.19});emitFX(g,"damage",e.x,e.y-28,{text:"물기 "+Math.round(damage),size:28,drift:0});return;
+      p.damage+=damage;p.hits++;if(e.hp<=0)p.kills++;p.mode="bite";p.bite=.24;p.cooldown=q.cooldown;emitFX(g,"petBite",e.x,e.y-13,{size:e.hp<=0?83:65,angle:Math.atan2(dy,dx),life:.24,biteTick:g.tick,damage,finishing:e.hp<=0});return;
      }
      petMove(g,p,e.x,e.y,q.attackSpeed,dt);return;
     }
@@ -21170,12 +21177,19 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function drawHomeDog(ctx,t){paintLoadingDog(ctx,t,0,homeDogStretch(t),true);}
  const battleDogCanvas=document.createElement("canvas");battleDogCanvas.width=413;battleDogCanvas.height=336;
  const battleDogCtx=battleDogCanvas.getContext("2d");
+ const dogSnapArt=new Image();dogSnapArt.src="assets/effects/pet-jaw-snap-v1.webp?v=1";
  function drawBattleDog(ctx,g,blend){
   const p=g.pet;if(!p||!loadingDogImage.complete||!loadingDogImage.naturalWidth)return;
-  const x=p.prevX+(p.x-p.prevX)*blend,y=p.prevY+(p.y-p.prevY)*blend,run=p.run,t=run>.18?p.stride:g.time,bite=p.mode==="bite"?Math.sin(Math.PI*Math.min(1,p.bite/.24)):0;
+  const x=p.prevX+(p.x-p.prevX)*blend,y=p.prevY+(p.y-p.prevY)*blend,run=p.run,t=run>.18?p.stride:g.time;
+  let snap=null;
+  if(p.mode==="bite")for(let i=g.fx.length-1;i>=0;i--){const f=g.fx[i];if(f.kind==="petBite"&&g.tick-f.biteTick<=15){snap=f;break;}}
+  const cue=snap?Math.max(0,1-snap.age/.155):0,reach=cue*cue*(snap?.finishing?15:12),aim=snap?.angle??0;
+  const bite=snap?Math.max(.21,cue):p.mode==="bite"?Math.sin(Math.PI*Math.min(1,p.bite/.24)):0;
   paintLoadingDog(battleDogCtx,t,run,0,false,bite,p.coat??0);
   drawContactShadow(ctx,x,y-1,27,8,.95);
-  ctx.save();ctx.translate(x,y);ctx.scale(p.face,1);if(p.mode==="rest")ctx.globalAlpha=.55;ctx.drawImage(battleDogCanvas,-42,-61,84,68.34);ctx.restore();
+  ctx.save();ctx.translate(x+Math.cos(aim)*reach,y+Math.sin(aim)*reach-4*cue);
+  ctx.scale(p.face*(1+.115*cue),1-.09*cue);if(p.mode==="rest")ctx.globalAlpha=.55;
+  ctx.drawImage(battleDogCanvas,-42,-61,84,68.34);ctx.restore();
  }
  function loadingScreen(retry,back,error,p,id){app.inert=false;if(error){app.innerHTML='<section class="assetLoading" role="status"><h2>이미지 로딩 실패</h2><button id="loadRetry">다시 시도</button>'+(back?'<button id="loadBack" class="back" aria-label="돌아가기">' +mainIcon("back",50)+ '</button>':'')+'</section>';bind("loadRetry",retry);if(back)bind("loadBack",back);return;}
   app.innerHTML='<section class="assetLoading withDog" aria-label="로딩 중"><img class="loadingLogo" src="assets/ui/dumbshot_logo.webp" alt="" onerror="this.hidden=true"><div class="loadingTrack" aria-hidden="true"><canvas class="loadingOwner" width="256" height="256"></canvas><canvas class="loadingDog" width="413" height="336"></canvas></div><div class="loadingGauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="loadingGaugeFill"></div></div><div class="loadingCaption" role="status">로딩 중…</div></section>';
@@ -21947,6 +21961,55 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    ctx.restore();
   }
  }
+ const billowPlate=battleImage("billowPlate","assets/effects/dumshot_barrel_billow_v1.webp");
+ const lifeClamp=x=>Math.max(0,Math.min(1,x));
+ function blowoutFrame(ctx,i,w,dx=0,dy=0){
+  ctx.drawImage(billowPlate,i*384,0,384,384,dx-w/2,dy-w/2,w,w);
+ }
+ function barrelBlowout(ctx,f,p,family,beat){
+  if(!imageReady(billowPlate)||billowPlate.naturalWidth!==1152||billowPlate.naturalHeight!==384)return false;
+  if(family!=="barrel"&&family!=="turret")return false;
+  const u=f.age,offset=beat*.027,end=f.life,stretch=family==="barrel"?1:.72;
+  const spread=1-(1-lifeClamp((u-.019-offset)/.106))**3;
+  const spark=lifeClamp((.057+offset-u)/.033);
+  const max=stretch*243;
+  const peak=u-.032-offset;
+  const facing=(f.id%2?1:-1);
+  // Rear ash is already travelling as the center lights, then drifts upward/outward.
+  if(u>.045){
+   const t=lifeClamp((u-.045)/Math.max(.001,end-.045)),fade=Math.min(.77,t*2.8)*Math.min(1,(1-t)*2.8);
+   ctx.save();ctx.globalAlpha=fade;
+   if(facing<0)ctx.scale(-1,1);
+   blowoutFrame(ctx,2,max*(.63+.61*(1-(1-t)**2)),3+t*12,-3-t*22);
+   ctx.restore();
+  }
+  // One full, fast-expanding opaque amber body for about 100ms, compressed ignition in front.
+  if(peak>-.030&&peak<.174){
+   const fade=Math.min(1,(peak+.030)*40)*Math.min(1,(.174-peak)*15);
+   ctx.save();ctx.globalAlpha=Math.max(0,fade);
+   if(facing<0)ctx.scale(-1,1);
+   blowoutFrame(ctx,1,max*(.46+.54*spread),4*spread,-8*spread);ctx.restore();
+  }
+  if(spark>0){
+   const v=lifeClamp(u/.038);
+   ctx.save();ctx.globalAlpha=spark;ctx.filter="brightness(1.08)";
+   if(facing<0)ctx.scale(-1,1);
+   blowoutFrame(ctx,0,max*(.38+.25*v),0,-2*v);
+   ctx.restore();
+  }
+  // Real hand-painted prop chips (not geometry): gold overtakes dense chunks, brake separately.
+  for(let i=0;i<6;i++){
+   const t=lifeClamp((u-.017-i*.006)/(.21+i*.006));
+   if(t<=0||t>=1)continue;
+   const a=f.id*.51+i*1.047+Math.sin(i*4.13)*.32,hot=i<3,
+     dist=max*(.16+(hot?.39:.29)*(1-(1-t)**(hot?3.4:2.3)))*(.89+i%3*.11);
+   ctx.save();ctx.globalAlpha=Math.min(1,(1-t)**.57);
+   ctx.translate(Math.cos(a)*dist,Math.sin(a)*dist+(t*t)*19);
+   ctx.rotate(a+t*(hot?.7:2.4));
+   flightShard(ctx,hot,(hot?16:21)*(1-.28*t)*stretch);ctx.restore();
+  }
+  return true;
+ }
  function drawFX(ctx,g,layer,pose){
   const blastMemo=[];
   for(const f of g.fx){
@@ -21975,7 +22038,9 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     }else{
      // Start at the actual center, kick to a filled hot pulse, then cool into separate fragments.
      // Gameplay chain and hit timing is fixed; each member's visual apex is staggered.
-     const beat=family==="barrel"?blastBeat(f,blastMemo):0,frame=paintedBlastFrame(p,beat);
+     const beat=family==="barrel"?blastBeat(f,blastMemo):0;
+     if(barrelBlowout(ctx,f,p,family,beat)){ctx.restore();continue;}
+     const frame=paintedBlastFrame(p,beat);
      const peak=family==="barrel"?160:family==="turret"?111:130,delay=beat*.13;
      const surge=Math.max(0,Math.min(1,(p-.105-delay)/.19));
      const w=Math.max(62,Math.min(size,peak))*(frame===0?.66+p*.92:frame===1?.91+.22*surge:1.11+p*.22);
@@ -22011,6 +22076,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(p<.64){const w=size*.86*peak;fxFrame(ctx,combatFX.hit,p<.40?1:0,-w*.48,-w*.5,w,"hit");}
     bulletFX(ctx,p<.45?0:p<.75?1:2,-size*.34,0,size*1.04*peak,size*.46*peak);
     scatterFX(ctx,f,p,size*.48,3);
+   }else if(f.kind==="petBite"){
+    const age=Math.max(0,f.age),frame=age<.034?0:age<.109?1:2;
+    const w=(f.size||65)*(frame===0?.90:frame===1?1.1:.96+p*.26);
+    const atlasReady=dogSnapArt.complete&&dogSnapArt.naturalWidth===dogSnapArt.naturalHeight*3&&dogSnapArt.naturalWidth>0;
+    ctx.save();ctx.rotate(f.angle||0);ctx.globalAlpha=frame<2?1:Math.max(0,1.25-p*1.28);
+    if(atlasReady){
+     const cell=dogSnapArt.naturalHeight;ctx.drawImage(dogSnapArt,frame*cell,0,cell,cell,-w*.5,-w*.5,w,w);
+    }else if(sheet){
+     ctx.filter="grayscale(.6) brightness(1.25)";paintImpact(ctx,0,frame,w*.77);
+    }
+    ctx.restore();
+    if(f.finishing&&p<.66){ctx.globalAlpha=Math.min(1,(.66-p)*4);ctx.fillStyle="#d5ffee";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=gameTextFont(20);outlineText(ctx,"물기!",0,-41-p*7,20);}
    }else if(f.kind==="zombieHit"){
     if(sheet){
      const phase=p<.16?0:p<.36?1:2;
@@ -22171,14 +22248,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const kx=Number(keys.has("ArrowRight")||keys.has("d"))-Number(keys.has("ArrowLeft")||keys.has("a")),ky=Number(keys.has("ArrowDown")||keys.has("s"))-Number(keys.has("ArrowUp")||keys.has("w")),kn=Math.hypot(kx,ky);if(!kn&&keyboardMoving){keyboardMoving=false;if(!drag&&!releasePending){g.targetX=g.x;g.targetY=g.y;}}
    accumulator+=dt;while(accumulator+1e-9>=C.TICK&&!g.result){const saved=g.endless?.checkpointTick;if(kn&&!drag){const m=g.stats.speed*C.TICK/kn;g.targetX=g.x+kx*m;g.targetY=g.y+ky*m;keyboardMoving=true;}(fiveBattle?fiveBattle.bridge.step(g,C.TICK):C.step(g,C.TICK));if(releasePending){releasePending=false;g.targetX=g.x;g.targetY=g.y;}if(g.endless&&(saved!==g.endless.checkpointTick||g.tick%60===0)){C.bankEndless(s,g);persist();}accumulator-=C.TICK;}
    // Observe new battle events once, never feed sound decisions back into combat.
-   let soundHit=0,soundBreak=0,soundBoss=false;
+   let soundHit=0,soundBreak=0,soundBoss=false,soundBite=false;
    for(const f of g.fx)if(f.id>heardFx&&f.age<.10){
-    const type=paintedFXFamily(f);
+    const type=paintedFXFamily(f);if(f.kind==="petBite")soundBite=true;
     if(type==="boss")soundBoss=true;
     else if(type==="barrel"||type==="turret"||type==="skill")soundBreak++;
     else if(f.kind==="zombieHit"||type==="kill")soundHit++;
    }
-   heardFx=g.fxId;
+   heardFx=g.fxId;if(soundBite)battleImpactSound("bite",1);
    if(soundBoss||soundBreak||(soundHit&&t-lastImpactAt>=76)){
     battleImpactSound(soundBoss?"boss":soundBreak?"blast":"hit",soundBreak);lastImpactAt=t;
    }
@@ -22265,7 +22342,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(!prefs.sfx||!slotAudio||slotAudio.state!=="running")return;
   try{
    const ac=slotAudio,t=ac.currentTime;
-   const beats=kind==="boss"?[[0,165,60,.15,.12],[.095,102,39,.19,.10]]:
+   const beats=kind==="bite"?[[0,830,410,.044,.044],[.028,460,160,.034,.048]]:kind==="boss"?[[0,165,60,.15,.12],[.095,102,39,.19,.10]]:
     kind==="blast"?Array.from({length:Math.min(3,count)},(_,i)=>[i*.041,143+i*20,54+i*7,.105,.081]):
     [[0,388,126,.045,.053],[0,760,420,.019,.016]];
    for(const [offset,a,b,span,vol] of beats){
