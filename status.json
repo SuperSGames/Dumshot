@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "79020ea11596065ea574106781a83b12cee6821e",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:08:10.115Z",
+  "updatedAt": "2026-12-16T06:08:20.116Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,33 +13,36 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 30,
+      "attempt": 32,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실측 contact-runner 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산",
-        "action": "fix-contact-wave",
-        "qualityReasons": [],
-        "cause": null,
-        "source": null,
+        "reason": "기존 실측 대조군",
+        "action": "control",
+        "qualityReasons": [
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-runner",
         "repairOutcome": null,
-        "error": "invalid dispersed spawn entries"
+        "error": null
       }
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 20,
+      "attempt": 21,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "무조작 생존 / 편대가 플레이어 위치까지 접근",
-        "action": "aim-formation",
+        "reason": "무조작 생존 / 추적·압박 강화",
+        "action": "scale:formation",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
@@ -81,7 +84,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "aim-formation"
+          "action": "scale:formation"
         },
         "error": null
       }
