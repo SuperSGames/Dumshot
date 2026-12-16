@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:16:25.471Z",
+  "updatedAt": "2026-12-16T06:16:35.472Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -114,34 +114,31 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 21,
+      "attempt": 24,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: SIGNATURE / 폭발 유효 처치 부족 / 폭발 반경·피해 강화",
-        "action": "scale:blast",
+        "reason": "최고 잔여 체력 과다 / 압박 조정",
+        "action": "scale:chase",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
           "TOO_EASY"
         ],
-        "cause": "MEASURED_large-projectile",
+        "cause": "TOO_EASY",
         "source": "large-projectile",
         "repairOutcome": {
-          "cause": "SIGNATURE",
-          "before": 1,
-          "after": 0,
-          "newFailures": [
-            "FRAGILE_CLEAR"
-          ],
+          "cause": "TOO_EASY",
+          "before": 0.13,
+          "after": 0.08000000000000007,
+          "newFailures": [],
           "sourceDamage": null,
-          "improved": false,
+          "improved": true,
           "gateChanges": [
             {
               "gate": "CLEAR",
               "before": 0,
-              "after": 0.22039999999999998
+              "after": 0
             },
             {
               "gate": "IDLE",
@@ -151,11 +148,11 @@
             {
               "gate": "TOO_EASY",
               "before": 0.13,
-              "after": 0.13
+              "after": 0.08000000000000007
             },
             {
               "gate": "WEAK_SIGNATURE",
-              "before": 1,
+              "before": 0,
               "after": 0
             },
             {
@@ -164,15 +161,9 @@
               "after": 0
             }
           ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0.22039999999999998
-            }
-          ],
-          "tradeoff": true,
-          "action": "scale:blast"
+          "regressions": [],
+          "tradeoff": false,
+          "action": "scale:chase"
         },
         "error": null
       }
