@@ -44,6 +44,7 @@ function experienceFactory(C,simulate){
  }
  function curriculum(id,d,p){const region=Math.ceil(Number(id.split("-")[0])/10),issues=[];for(const t of d.turrets??[]){const earliest=p.unlock[t.kind];if(earliest&&region<earliest)issues.push({kind:t.kind,region,earliest});}return {region,issues,flags:issues.length?["MECHANIC_TOO_EARLY"]:[],scope:"region-based provisional unlocks; stages inside a region can be played in any order"};}
  function audit(id,d,state,input,minimumState){const p=policy(input),r=rhythm(id,d,state,p),s=skill(id,d,state,p),c=curriculum(id,d,p);const minimum=minimumState?skill(id,d,minimumState,p):null;const blocking=[...c.flags,...r.flags.filter(x=>["SPARSE_SCREEN","LONG_QUIET_INTERVAL","EMPTY_CLEAR_TAIL"].includes(x)),...(p.enforceRhythm?r.flags:[]),...(p.enforceSkill?[...s.flags,...(minimum?.flags??[])]:[])];return {policy:p,rhythm:r,skill:s,minimumSkill:minimum,curriculum:c,blocking:[...new Set(blocking)],advisories:[...new Set([...r.flags,...s.flags,...(minimum?.flags??[])])],scope:"mechanical indicators for designer review; actual human enjoyment and learning require playtests"};}
- return {policy,audit,curriculum};
+ function rhythmPreview(id,d,state,input){const p=policy(input);return {mode:"rhythm-preview",rhythm:rhythm(id,d,state,p),curriculum:curriculum(id,d,p),skillMeasured:false,skillRequiredForFullAudit:p.enforceSkill,replays:{rhythm:1,skill:0},scope:"정답 입력의 전투 리듬만 확인한 미리보기입니다. 실력 표본·최저 성장 장비·승인 조건은 검증하지 않았습니다."};}
+ return {policy,audit,curriculum,rhythmPreview};
 }
 module.exports=experienceFactory(loadCore(),simulate);

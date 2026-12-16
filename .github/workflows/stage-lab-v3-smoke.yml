@@ -43,6 +43,8 @@ on:
       - 'tools/stage-lab/apply-obstacle-masks.cjs'
       - 'tools/stage-lab/app.js'
       - 'tools/stage-lab/index.html'
+      - 'tools/stage-lab/experience.cjs'
+      - 'tools/stage-lab/test-rhythm-preview.cjs'
       - 'tools/stage-lab/lab-core.cjs'
       - 'tools/stage-lab/server.cjs'
       - '.github/workflows/stage-lab-v3-smoke.yml'
@@ -64,6 +66,7 @@ jobs:
       - run: node tools/stage-lab/test-research-v3.cjs
       - run: node tools/stage-lab/test-research-integration.cjs
       - run: node tools/stage-lab/test-game-bridge.cjs
+      - run: node tools/stage-lab/test-rhythm-preview.cjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8

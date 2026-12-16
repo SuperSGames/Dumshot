@@ -100,6 +100,7 @@ function dispatch(endpoint,p){
  if(endpoint==="audit")return L.audit(p.draft,p.route);
  if(endpoint==="precision")return L.precisionAudit(p.draft,p.full!==false);
  if(endpoint==="reaction")return L.reactionAudit(p.draft);
+ if(endpoint==="rhythmpreview"){const prep=L.playtestPrepare(p.draft);return require("./experience.cjs").rhythmPreview(prep.id,prep.definition,prep.state,p.draft.experience);}
  if(endpoint==="experience")return L.experienceAudit(p.draft);
  if(endpoint==="investment")return L.investmentAudit(p.draft,p.options??{});
  if(endpoint==="pacingrepair")return L.pacingRepair(p.draft);

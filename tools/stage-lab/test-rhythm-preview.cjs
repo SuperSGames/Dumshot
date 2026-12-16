@@ -1,0 +1,37 @@
+"use strict";
+const assert=require("node:assert/strict"),probability=require("./route-probability.cjs");
+const simulate=probability.simulate,skillReplays=[];
+probability.simulate=(C,id,d,route,state)=>{
+ skillReplays.push({id,route,state});
+ return {won:false, minHpPercent:0, escaped:0, threats:{}};
+};
+const {dispatch}=require("./server.cjs");
+probability.simulate=simulate;
+const draft=dispatch("editorseed",{}),original=JSON.stringify(draft);
+const quick=dispatch("rhythmpreview",{draft});
+assert.equal(quick.mode,"rhythm-preview");
+assert.equal(quick.skillMeasured,false);
+assert.deepEqual(quick.replays,{rhythm:1,skill:0});
+assert.equal(skillReplays.length,0,"quick preview must not start any skill replay");
+assert.ok(quick.rhythm.rows.length>0);
+assert.equal(Object.hasOwn(quick,"blocking"),false);
+assert.equal(Object.hasOwn(quick,"qualityPassed"),false);
+assert.equal(Object.hasOwn(quick,"skill"),false);
+assert.equal(JSON.stringify(draft),original);
+const required={...draft,experience:{...draft.experience,enforceSkill:true}};
+const requiredPreview=dispatch("rhythmpreview",{draft:required});
+assert.equal(requiredPreview.skillRequiredForFullAudit,true);
+assert.equal(requiredPreview.skillMeasured,false);
+assert.equal(skillReplays.length,0);
+const full=dispatch("experience",{draft:required});
+const groups=full.skill.rows.map(r=>r.trials),minimum=full.minimumSkill.rows.map(r=>r.trials);
+assert.deepEqual(groups,[24,24,24]);
+assert.deepEqual(minimum,groups);
+assert.equal(skillReplays.length,full.skill.uniqueReplays+full.minimumSkill.uniqueReplays);
+assert.ok(skillReplays.length>100);
+assert.equal(full.policy.enforceSkill,true);
+assert.ok(full.blocking.includes("SKILLED_SAMPLE_TOO_HARD"));
+assert.deepEqual(full.rhythm,quick.rhythm);
+assert.deepEqual(full.curriculum,quick.curriculum);
+console.log("Rhythm preview passed: same engine rhythm and curriculum, zero skill replays; existing full audit still evaluates and enforces both builds.");
+
