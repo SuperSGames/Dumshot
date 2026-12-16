@@ -5,27 +5,38 @@
   "runAttempt": 1,
   "commit": "ac5017712535b0537826a40c5106ec28c2391752",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T22:39:38.831Z",
+  "updatedAt": "2026-12-16T22:39:49.093Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "새 설계 대조군 먼저 실측",
+        "action": "control",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "contact-animal",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
+      "state": "done",
       "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
       "browser": false,
       "last": {
@@ -36,17 +47,30 @@
         "source": "large-projectile",
         "repairOutcome": null,
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 4,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "barrage",
