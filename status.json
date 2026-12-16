@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "3bf3baf48c8f518abeb2df7eb9a16bafb56c1e90",
   "phase": "diversity",
-  "updatedAt": "2026-12-16T11:37:54.311Z",
+  "updatedAt": "2026-12-16T11:38:04.316Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -82,7 +82,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 28,
+      "attempt": 30,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -90,8 +90,8 @@
       ],
       "browser": false,
       "last": {
-        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
+        "reason": "랩 정책 자동 개정 · switch · 강도 0.8",
+        "action": "meta:scale:chase",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
@@ -133,7 +133,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "rebuild-terminal-pattern"
+          "action": "meta:scale:chase"
         },
         "error": null
       },
