@@ -4,8 +4,8 @@
   "runNumber": 105,
   "runAttempt": 1,
   "commit": "3bf3baf48c8f518abeb2df7eb9a16bafb56c1e90",
-  "phase": "browser",
-  "updatedAt": "2026-12-16T11:39:46.258Z",
+  "phase": "error",
+  "updatedAt": "2026-12-16T11:39:58.216Z",
   "sampleQualityReady": false,
   "browserComplete": false,
   "stages": [
@@ -206,7 +206,7 @@
       "budget": 16,
       "winCount": 2,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
@@ -220,7 +220,9 @@
       "reused": true,
       "hp": 155,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     }
-  ]
+  ],
+  "error": "test-representative-browser.cjs exit 1"
 }
