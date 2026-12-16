@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "3bf3baf48c8f518abeb2df7eb9a16bafb56c1e90",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T11:33:24.247Z",
+  "updatedAt": "2026-12-16T11:33:34.248Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,36 +13,38 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 6,
+      "attempt": 7,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_large-projectile / 실제 통로 정체 crate / 해당 장애물 위치 개선",
-        "action": "fix-obstacle-stall",
-        "qualityReasons": [],
-        "cause": null,
-        "source": null,
+        "reason": "기존 실측 대조군",
+        "action": "control",
+        "qualityReasons": [
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-runner",
         "repairOutcome": null,
-        "error": "invalid dispersed spawn entries"
+        "error": null
       }
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 4,
+      "attempt": 7,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
+          "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
@@ -50,9 +52,7 @@
           "cause": "IDLE_LARGE_REMAINS",
           "before": 2,
           "after": 2,
-          "newFailures": [
-            "TOO_EASY"
-          ],
+          "newFailures": [],
           "sourceDamage": null,
           "improved": false,
           "gateChanges": [
@@ -68,8 +68,8 @@
             },
             {
               "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0.08489999999999998
+              "before": 0.08489999999999998,
+              "after": 0
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -84,7 +84,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "large-motion"
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       }
@@ -113,12 +113,23 @@
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "boss",
