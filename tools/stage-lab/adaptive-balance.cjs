@@ -229,13 +229,15 @@ function adaptiveFactory(){
   }
   const result=merge(base,left,right);return result===conflict||eq(result,left)||eq(result,right)?null:clone(result);
  }
- function refine({seed,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{},memory=null}){
+ function refine({seed,seedFirst=false,evaluate,featureActive,neighborCheck=()=>0,alternate,budget=18,minWins=2,onAttempt=()=>{},memory=null}){
   if(!Number.isInteger(budget)||budget<1||budget>100)throw Error("adaptive budget 1..100");
   const queue=[],seen=new Set(),records=[],accepted=[],errors=[],failedRepairs=new Map(),repairTrials=new Map(),combinedParents=new Map();
   function identity(x){return JSON.stringify({draft:x.draft,timeline:x.timeline});}
   function enqueue(q){const id=identity(q.design);if(!seen.has(id)){seen.add(id);queue.push(q);}}
+  const enqueueControl=()=>enqueue({design:seed,parent:null,reason:seedFirst?"새 설계 대조군 먼저 실측":"기존 실측 대조군",action:"control",changes:[]});
+  if(seedFirst)enqueueControl();
   for(const d of memory?.seeds()??[])enqueue({design:d,parent:null,reason:"저장된 최선 경험에서 재개",action:"resume",changes:[]});
-  enqueue({design:seed,parent:null,reason:"기존 실측 대조군",action:"control",changes:[]});
+  if(!seedFirst)enqueueControl();
   const objective=e=>e.score-(e.diversityWarnings??0)*80000-(Math.max(0,minWins-e.winCount))*10000-(e.idle.result==="timeout"?10000*e.idle.hp/Math.max(1,e.idle.maxHp??e.best.maxHp):0);
   let iteration=0,alternates=0,fresh=0,reused=0,stalled=0,bestMetric=-Infinity;const triedFamilies=new Map();
   const family=a=>a.replace(/^meta:/,"").startsWith("scale:")?"scale":a.replace(/^meta:/,"");
@@ -262,6 +264,8 @@ function adaptiveFactory(){
     records.push(record);onAttempt(record);memory?.learn({node,record,evaluation:e,parent:records.find(r=>r.id===node.parent)});accepted.push({...node,evaluation:e,id,record});
     accepted.sort((a,b)=>objective(b.evaluation)-objective(a.evaluation)||a.id-b.id);
     if(!reasons.length)return {winner:accepted.find(x=>x.id===id),history:records,errors,attempted:fresh,reused,visited:iteration,stop:"QUALITY_GATES_MET"};
+    // A failed preferred control must still leave the learned frontier its first trial.
+    if(seedFirst&&node.action==="control"&&queue[0]?.action==="resume")continue;
     // Promote actual gate progress, not tiny score improvements on an unchanged failure.
     if(!e.reusedEvaluation){const v=metric(e,reasons);if(v>bestMetric+15){bestMetric=v;stalled=0;}else stalled++;const fam=family(node.action);triedFamilies.set(fam,(triedFamilies.get(fam)??0)+1);}
     if(stalled>=4){

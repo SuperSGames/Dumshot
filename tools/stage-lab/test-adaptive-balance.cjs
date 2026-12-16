@@ -63,3 +63,20 @@ const regressed=A.transition({...partialClear,idle:{result:"lost",hp:0}}, {...pa
 const origin={draft:{waves:[{damage:10,period:2}]},timeline:{profiles:{formation:{bulletCount:3,bulletSpeed:115}}}},left=JSON.parse(JSON.stringify(origin)),right=JSON.parse(JSON.stringify(origin));left.timeline.profiles.formation.bulletCount=2;right.timeline.profiles.formation.bulletSpeed=90;
 const merged=A.combineDisjoint(origin,left,right);assert.equal(merged.timeline.profiles.formation.bulletCount,2);assert.equal(merged.timeline.profiles.formation.bulletSpeed,90);assert.equal(origin.timeline.profiles.formation.bulletCount,3);right.timeline.profiles.formation.bulletCount=1;assert.equal(A.combineDisjoint(origin,left,right),null);
 console.log("Gate-equivalent progress, regression guards, and disjoint verified repair merging passed.");
+
+// A newly authored recipe may get one normal trial before older failed frontier
+// designs; other recipes still resume the learned frontier first.
+const learnedFirst=JSON.parse(snapshot);learnedFirst.draft.turrets[0].damage=9;
+const newControl=JSON.parse(snapshot);newControl.draft.turrets[0].damage=12;
+const orderOpts={seed:newControl,evaluate:ev,featureActive:()=>true,budget:2,memory:{seeds:()=>[learnedFirst],learn(){},preference:()=>0}};
+assert.equal(A.refine(orderOpts).history[0].action,"resume");
+const authoredFirst=A.refine({...orderOpts,seedFirst:true});
+assert.equal(authoredFirst.history[0].action,"control");
+assert.equal(authoredFirst.stop,"QUALITY_GATES_MET");
+assert.equal(authoredFirst.attempted,1);
+const fallback=A.refine({...orderOpts,seed:seed,seedFirst:true});
+assert.equal(fallback.history[0].action,"control");
+assert.equal(fallback.history[0].qualityReasons.includes("NO_CLEAR"),true);
+assert.equal(fallback.history[1].action,"resume");
+assert.equal(fallback.stop,"QUALITY_GATES_MET");
+console.log("New representative control gets one measured trial; failing designs still resume prior learning.");

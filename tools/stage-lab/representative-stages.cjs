@@ -92,13 +92,43 @@ function evaluate(recipe,design,memo=new Map(),memory=null,node=null){
 }
 let cache=null;
 const controls={horde:4,formation:9,blast:6,barrage:2,boss:0};
+function controlDesign(recipe){
+ const seed=design(recipe,recipe.key==="formation"?6:controls[recipe.key]),{draft:d,timeline:{profiles:p}}=seed;
+ if(recipe.key!=="horde"&&recipe.key!=="formation")return seed;
+ const tank=d.waves.find(w=>w.screenPattern);
+ // These are ordinary authored starting candidates, not passes: all seven
+ // existing route/idle tests and the shared diversity checks still run.
+ if(recipe.key==="horde"){
+  // Let a second retreat route reach the tank without fighting two fast
+  // waves at once. Keep the count, pincer sides and late fast threat.
+  for(const tick of [622,1069])d.waves.find(w=>w.tick===tick).type="walker";
+  for(const tick of [1069,1435]){
+   const wave=d.waves.find(w=>w.tick===tick);
+   wave.entries=wave.entries.map(([t,x,y],i)=>[t+i*10,x,y]);
+  }
+  const offsets=new Map([[-25,2],[-7,1],[-14,4]]);
+  for(const o of d.obstacles)if(offsets.has(o.row))o.col=offsets.get(o.row);
+  p.movement.speedFactor=1.38;
+  Object.assign(tank,{tick:1350,motion:"zigzag",attack:"aimed",amplitude:83,period:3,windup:1.2,cooldown:2.2,bulletSpeed:111,bulletLife:5,damageFactor:.77});
+ }else{
+  // Keep side cover, not a permanently shielded center. Let the V formation
+  // telegraph, dive in order, and return before the separate tank pattern.
+  const openings=new Set([-5,-7,-16,-20]);
+  d.obstacles=d.obstacles.filter(o=>o.col!==2||!openings.has(o.row));
+  for(const q of d.turrets)q.damage*=.84;
+  p.movement={type:"all",speedFactor:.84,acceleration:320,deceleration:450,stopDistance:14,separationGap:27,separationStrength:95};
+  Object.assign(p.formation,{diveTarget:"player",attackOrder:"center-out",maxDiveY:560,warningTicks:52,attackIntervalTicks:37,diveAmplitude:40,legTimeoutTicks:366});
+  Object.assign(tank,{tick:1130,motion:"zigzag",amplitude:43,period:3,windup:1.18,cooldown:2.25,bulletCount:3,bulletSpread:56,bulletSpeed:112,bulletLife:5,damageFactor:.79});
+ }
+ return seed;
+}
 function learningRevision(readFile){return require("./measurement-revision.cjs").revision([policies,evaluate.toString(),summarize.toString(),feature.toString(),active.toString(),idleDead.toString()],readFile);}
 function buildStage(recipe,onProgress=()=>{},stages=[]){
  const history=[],base=controls[recipe.key],budget=recipe.key==="boss"?16:36,memo=new Map(),memory=require("./learning-memory.cjs").open(recipe.key,learningRevision());
  onProgress({type:"stage-start",key:recipe.key,name:recipe.name,budget});
   const compareProfile=SD.validate({}).profile;
   const neighborCheck=(q,ev)=>{if(!stages.length)return 0;const def=TL.prepare(L.compile(q.draft).definition,q.timeline).definition,v={normal:SD.vector(def),mirror:SD.vector(def,true)};let warnings=0;for(const other of stages){const o=TL.prepare(L.compile(other.draft).definition,other.timeline).definition,ov={normal:SD.vector(o),mirror:SD.vector(o,true)};if(SD.structure(v,ov,compareProfile).score>=compareProfile.nearThreshold||SD.play(ev.playbacks,other.playbacks)?.score>=compareProfile.playThreshold)warnings++;}return warnings;};
-  const search=Adaptive.refine({seed:design(recipe,base,0),evaluate:(q,node)=>evaluate(recipe,q,memo,memory,node),memory,featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>{console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}));onProgress({type:"attempt",key:recipe.key,attempt:r.freshAttempts??r.id+1,budget,record:r});}});
+  const search=Adaptive.refine({seed:controlDesign(recipe),seedFirst:recipe.key==="horde"||recipe.key==="formation",evaluate:(q,node)=>evaluate(recipe,q,memo,memory,node),memory,featureActive:f=>active(recipe.key,f),neighborCheck,minWins:recipe.key==="boss"?1:2,budget,alternate:i=>design(recipe,(base+i*3)%12,0),onAttempt:r=>{console.log("LAB_REFINEMENT "+JSON.stringify({stage:recipe.key,...r}));onProgress({type:"attempt",key:recipe.key,attempt:r.freshAttempts??r.id+1,budget,record:r});}});
   history.push(...search.history);
   const a={...search.winner.design,...search.winner.evaluation,attempt:search.winner.design.draft.attempt,variant:search.winner.id};
   const pack=B.makePack(a.draft,a.timeline,"minimum"),flags=[];
