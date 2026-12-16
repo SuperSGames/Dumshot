@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "79020ea11596065ea574106781a83b12cee6821e",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:07:50.109Z",
+  "updatedAt": "2026-12-16T06:08:00.111Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,42 +13,66 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 26,
+      "attempt": 28,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
         "qualityReasons": [
-          "NO_CLEAR",
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-runner",
+        "repairOutcome": null,
+        "error": null
+      }
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "state": "running",
+      "attempt": 19,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치",
+        "action": "expose-terminal-large",
+        "qualityReasons": [
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "large-projectile",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.9871500000000002,
+          "before": 2,
           "after": 2,
-          "newFailures": [],
+          "newFailures": [
+            "TOO_EASY"
+          ],
           "sourceDamage": null,
           "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 2.016260162601626,
-              "after": 2.024390243902439
+              "before": 0,
+              "after": 0
             },
             {
               "gate": "IDLE",
-              "before": 1.9871500000000002,
+              "before": 2,
               "after": 2
             },
             {
               "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0.15000000000000002
+              "before": 0,
+              "after": 0.12530000000000008
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -61,43 +85,10 @@
               "after": 0
             }
           ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 2.016260162601626,
-              "after": 2.024390243902439
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.9871500000000002,
-              "after": 2
-            }
-          ],
-          "tradeoff": true,
-          "action": "rebuild-terminal-pattern"
+          "regressions": [],
+          "tradeoff": false,
+          "action": "expose-terminal-large"
         },
-        "error": null
-      }
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
-      "attempt": 17,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
-        "repairOutcome": null,
         "error": null
       }
     },
@@ -105,21 +96,58 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 13,
+      "attempt": 14,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "독립 배치 탐색 예약",
-        "action": "alternate",
+        "reason": "직전 실패 원인 직접 수정: SIGNATURE / 폭발 유효 처치 부족 / 폭발 반경·피해 강화",
+        "action": "scale:blast",
         "qualityReasons": [
           "TOO_EASY",
           "WEAK_SIGNATURE"
         ],
         "cause": "SIGNATURE",
         "source": "contact-walker",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "SIGNATURE",
+          "before": 1,
+          "after": 1,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.03425,
+              "after": 0.03425
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 1,
+              "after": 1
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "scale:blast"
+        },
         "error": null
       }
     },
