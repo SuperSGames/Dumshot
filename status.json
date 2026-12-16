@@ -4,8 +4,8 @@
   "runNumber": 98,
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
-  "phase": "diversity",
-  "updatedAt": "2026-12-16T06:24:45.615Z",
+  "phase": "error",
+  "updatedAt": "2026-12-16T06:24:56.633Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -86,8 +86,8 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 35,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -95,8 +95,8 @@
       ],
       "browser": false,
       "last": {
-        "reason": "랩 정책 자동 개정 · exploit · 강도 0.9",
-        "action": "meta:scale:turret",
+        "reason": "무조작 생존 / 추적·압박 강화",
+        "action": "scale:large",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
@@ -138,7 +138,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "meta:scale:turret"
+          "action": "scale:large"
         },
         "error": null
       },
@@ -245,5 +245,6 @@
       "best": "won",
       "reused": true
     }
-  ]
+  ],
+  "error": "test-representative-stages.cjs exit 1"
 }
