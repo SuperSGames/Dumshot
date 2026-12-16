@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "751d4f5a22fa8f7e52e14f3c3f560a3b75fe852b",
   "phase": "browser",
-  "updatedAt": "2026-12-16T22:10:18.072Z",
+  "updatedAt": "2026-12-16T22:10:28.073Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -17,7 +17,7 @@
       "budget": 36,
       "winCount": 3,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "새 설계 대조군 먼저 실측",
         "action": "control",
@@ -29,9 +29,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 93.97,
+      "hp": 93.97000000000006,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "formation",
@@ -41,7 +42,7 @@
       "budget": 36,
       "winCount": 3,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "새 설계 대조군 먼저 실측",
         "action": "control",
@@ -53,9 +54,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 127.59,
+      "hp": 127.58700000000002,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "blast",
