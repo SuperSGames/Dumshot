@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "3bf3baf48c8f518abeb2df7eb9a16bafb56c1e90",
   "phase": "browser",
-  "updatedAt": "2026-12-16T11:39:36.256Z",
+  "updatedAt": "2026-12-16T11:39:46.258Z",
   "sampleQualityReady": false,
   "browserComplete": false,
   "stages": [
@@ -181,7 +181,7 @@
       "budget": 36,
       "winCount": 3,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
@@ -193,9 +193,10 @@
       },
       "best": "won",
       "reused": true,
-      "hp": 125.55,
+      "hp": 125.55334399999998,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "boss",
