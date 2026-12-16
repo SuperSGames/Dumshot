@@ -579,7 +579,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.40";
+  const version="5.41";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20944,14 +20944,32 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function mainCrop(image,rect,tint){const c=document.createElement("canvas");c.width=rect[2];c.height=rect[3];const x=c.getContext("2d");x.drawImage(image,...rect,0,0,c.width,c.height);if(tint){const p=x.getImageData(0,0,c.width,c.height),d=p.data;for(let i=0;i<d.length;i+=4){const raw=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255,l=raw<.12?raw:.12+.88*Math.pow((raw-.12)/.88,.70);d[i]=10+(tint[0]-10)*l;d[i+1]=8+(tint[1]-8)*l;d[i+2]=8+(tint[2]-8)*l;}x.putImageData(p,0,0);}return "url("+c.toDataURL("image/png")+")";}
  function mainSandHud(image){const rect=MAIN_COMMON.hud,c=document.createElement("canvas");c.width=rect[2];c.height=rect[3];const x=c.getContext("2d");x.drawImage(image,...rect,0,0,c.width,c.height);const p=x.getImageData(0,0,c.width,c.height),d=p.data,stops=[[0,22,17,13],[18,34,25,19],[35,116,87,59],[55,191,157,110],[100,207,176,129],[160,228,201,159],[255,255,239,205]];for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=.299*d[i]+.587*d[i+1]+.114*d[i+2];let k=1;while(k<stops.length-1&&l>stops[k][0])k++;const a=stops[k-1],b=stops[k],t=Math.max(0,Math.min(1,(l-a[0])/(b[0]-a[0])));for(let j=0;j<3;j++)d[i+j]=Math.round(a[j+1]+(b[j+1]-a[j+1])*t);}x.putImageData(p,0,0);return "url("+c.toDataURL("image/png")+")";}
 
- // Use the six standalone costume sprites; keep the approved v4 arm art and v9 head/legs.
+ // Keep original 0–5 choices stable. Additional art lives in independent strips.
+ const cosmeticAdditions={
+  faceSheet:"assets/characters/dumshot_faces_extra_v541.png",outfitSheet:"assets/characters/dumshot_outfits_extra_v541.png",
+  face:[
+   {id:6,name:"검은 단발",anchor:161,dx:0},
+   {id:7,name:"파란 언더컷",anchor:161,dx:0,handTone:[.838,.700,.597]},
+   {id:8,name:"붉은 베레모",anchor:161,dx:0}
+  ],
+  outfit:[
+   {id:6,name:"정비복",armType:4,palette:[[39,60,70],[69,99,111],[95,135,146]]},
+   {id:7,name:"청록 배달복",armType:1,palette:[[27,63,53],[48,113,98],[73,147,129]]},
+   {id:8,name:"구조대 조끼",armType:4,palette:[[45,36,31],[80,68,63],[110,96,86]]}
+  ]
+ };
+ const cosmeticNames={face:["빨간 머리","금발","카우걸","두건","모히칸","간호사"],outfit:["빨간 재킷","노란 스카프","갈색 프린지","보라 두건","검은 재킷","의무복"],dog:C.petBreeds[0].coats};
+ for(const kind of ["face","outfit"])for(const q of cosmeticAdditions[kind]){
+  if(q.id!==cosmeticNames[kind].length)throw Error("cosmetic IDs must append");
+  cosmeticNames[kind].push(q.name);
+ }
+ const addonFaces=new Map(cosmeticAdditions.face.map(q=>[q.id,q]));
  let wardrobePromise=null,wardrobeSelection=0,faceSelection=0,dogSelection=0,characterTab="face";
  const readChoice=(key,max)=>{try{return Math.max(0,Math.min(max,Number(playtestStorage.getItem(key))||0))|0;}catch{return 0;}};
- faceSelection=readChoice("dumshot-region-one-fun-preview-1.dumshot.face",5);dogSelection=readChoice("dumshot.dog",2);if(!s.pet){C.petState(s).coat.shepherd=dogSelection;}dogSelection=C.petState(s).coat.shepherd;
- try{wardrobeSelection=Math.max(0,Math.min(5,Number(playtestStorage.getItem("dumshot-region-one-fun-preview-1.dumshot.outfit"))||0))|0;}catch{}
- const cosmeticNames={face:["빨간 머리","금발","카우걸","두건","모히칸","간호사"],outfit:["빨간 재킷","노란 스카프","갈색 프린지","보라 두건","검은 재킷","의무복"],dog:C.petBreeds[0].coats};
+ faceSelection=readChoice("dumshot-region-one-fun-preview-1.dumshot.face",cosmeticNames.face.length-1);dogSelection=readChoice("dumshot.dog",2);if(!s.pet){C.petState(s).coat.shepherd=dogSelection;}dogSelection=C.petState(s).coat.shepherd;
+ wardrobeSelection=readChoice("dumshot-region-one-fun-preview-1.dumshot.outfit",cosmeticNames.outfit.length-1);
  const cosmeticPrices={face:200,outfit:300};
- function ownedCosmetics(kind){if(kind==="dog")return [0,1,2];if(!s.cosmetics||typeof s.cosmetics!=="object")s.cosmetics={};const a=s.cosmetics[kind];return s.cosmetics[kind]=[...new Set([0,...(Array.isArray(a)?a.filter(i=>Number.isInteger(i)&&i>=1&&i<6):[])])].sort((a,b)=>a-b);}
+ function ownedCosmetics(kind){if(kind==="dog")return [0,1,2];if(!s.cosmetics||typeof s.cosmetics!=="object")s.cosmetics={};const a=s.cosmetics[kind];return s.cosmetics[kind]=[...new Set([0,...(Array.isArray(a)?a.filter(i=>Number.isInteger(i)&&i>=1&&i<cosmeticNames[kind].length):[])])].sort((a,b)=>a-b);}
  function syncCosmetics(){dogSelection=C.petState(s).coat.shepherd;if(!ownedCosmetics("face").includes(faceSelection))faceSelection=0;if(!ownedCosmetics("outfit").includes(wardrobeSelection))wardrobeSelection=0;try{playtestStorage.setItem("dumshot-region-one-fun-preview-1.dumshot.face",String(faceSelection));playtestStorage.setItem("dumshot-region-one-fun-preview-1.dumshot.outfit",String(wardrobeSelection));playtestStorage.setItem("dumshot.dog",String(dogSelection));}catch{}}
  syncCosmetics();
 
@@ -20966,7 +20984,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   [[49,39,37],[77,60,58],[103,82,79]],
   [[168,147,137],[224,209,199],[245,234,222]]
  ];
- function wardrobePalette(q){return wardrobeFabricPalettes[q.id-1];}
+ function wardrobePalette(q){return q.palette??wardrobeFabricPalettes[q.id-1];}
  // Sleeve bounds in the approved 256px v5 arm cells (not a rendered shape).
  // Include the fabric's antialiased edge, but exclude wrist straps and bare skin.
  const wardrobeSleeveRegions={
@@ -21031,27 +21049,57 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   }
   ctx.putImageData(p,0,0);
  }
+ // Detect exposed hand skin on the untouched neutral arm template, before recoloring sleeves.
+ function wardrobeHandMask(ctx,type){
+  const d=ctx.getImageData(0,0,256,256).data,mask=new Uint8Array(65536),sleeve=wardrobeSleeveRegions[type]?.points;
+  for(let i=0;i<mask.length;i++){
+   const k=i*4,r=d[k],g=d[k+1],b=d[k+2];
+   if(!d[k+3]||r<80||r-g<13||g-b<6||sleeve&&wardrobeInsideSleeve(i%256+.5,(i>>8)+.5,sleeve))continue;
+   mask[i]=Math.round(255*wardrobeSat01((r-80)/40)*wardrobeSat01((r-g-13)/15)*wardrobeSat01((g-b-6)/10));
+  }
+  return mask;
+ }
+ function wardrobeMatchedHands(arm,mask,tone){
+  const c=document.createElement("canvas");c.width=c.height=256;
+  const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(arm,0,0);
+  const p=x.getImageData(0,0,256,256),d=p.data;
+  for(let i=0;i<mask.length;i++)if(mask[i]){
+   const k=i*4,t=mask[i]/255;
+   for(let j=0;j<3;j++)d[k+j]=Math.round(d[k+j]*(1+t*(tone[j]-1)));
+  }
+  x.putImageData(p,0,0);return c;
+ }
  function wardrobeLoad(){
   if(!wardrobePromise)wardrobePromise=Promise.all([
    mainLoadImage("assets/characters/dumshot_outfits6_2x3.png?v=art-"+ART_REV),
    mainLoadImage("assets/characters/dumshot_arms_gray_v5.png?v=art-"+ART_REV),
+   mainLoadImage(cosmeticAdditions.outfitSheet),
    Promise.resolve({outfits:[["빨간 재킷",1,"#C34637"],["노란 스카프",1,"#F1B73E"],["갈색 프린지",2,"#A66A44"],["보라 두건",4,"#884B7F"],["검은 재킷",4,"#4D3C3B"],["의무복",1,"#E6D9D0"]].map(([name,armType,sleeveColor],i)=>({id:i+1,name,armType,sleeveColor,bodySourceRect:[(i%3)*256,Math.floor(i/3)*256,256,256],bodyAlphaBounds:[[58,50,203,186],[7,50,204,186],[45,50,203,187],[16,50,197,185],[49,50,199,186],[56,50,208,186]][i]}))})
-  ]).then(([b,a,m])=>{
-   if(b.naturalWidth!==768||b.naturalHeight!==512||a.naturalWidth!==1024||a.naturalHeight!==512||!Array.isArray(m.outfits)||m.outfits.length!==6)throw Error("wardrobe dimensions");
-   const pieces=m.outfits.map((q,i)=>{
+  ]).then(([b,a,extra,m])=>{
+   if(b.naturalWidth!==768||b.naturalHeight!==512||a.naturalWidth!==1024||a.naturalHeight!==512||!Array.isArray(m.outfits)||m.outfits.length!==6||extra.naturalWidth!==256*cosmeticAdditions.outfit.length||extra.naturalHeight!==256)throw Error("wardrobe dimensions");
+   const added=cosmeticAdditions.outfit.map((q,i)=>({...q,id:q.id+1,extra:true,bodySourceRect:[i*256,0,256,256]}));
+   const handMasks=new Map();
+   const pieces=m.outfits.concat(added).map((q,i)=>{
     if(q.id!==i+1||!Number.isInteger(q.armType)||q.armType<0||q.armType>7)throw Error("wardrobe mapping");
     const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
     // Preserve saved outfit indices; remap their sleeve types to the approved v4 atlas.
     const type=[0,1,2,4,3,4,4,7][q.armType];
     const pivots=[[214,83],[212,82],[208,87],[210,83],[210,83],[222,81],[223,81],[223,81]];
     x.drawImage(a,(type%4)*256,Math.floor(type/4)*256,256,256,0,0,256,256);
+    if(!handMasks.has(type))handMasks.set(type,wardrobeHandMask(x,type));
     wardrobeDye(x,q,type);
     wardrobeCleanArmEdge(x);
-    const grips=[[62,155],[60,158],[59,163],[60,166],[57,169],[59,167],[60,167],[57,168]];return {arm:c,info:q,pivot:pivots[type],grip:grips[type]};
-   });return {body:b,pieces};
-  }).catch(e=>{console.error("의상 6종 로딩 실패",e);wardrobePromise=null;return null;});return wardrobePromise;
+    const grips=[[62,155],[60,158],[59,163],[60,166],[57,169],[59,167],[60,167],[57,168]];const variants=new Map();
+    return {get arm(){
+     const tone=addonFaces.get(faceSelection)?.handTone;
+     if(!tone)return c;
+     if(!variants.has(tone))variants.set(tone,wardrobeMatchedHands(c,handMasks.get(type),tone));
+     return variants.get(tone);
+    },body:q.extra?extra:b,info:q,pivot:pivots[type],grip:grips[type]};
+   });return {pieces};
+  }).catch(e=>{console.error("의상 로딩 실패",e);wardrobePromise=null;return null;});return wardrobePromise;
  }
- function wardrobeBody(ctx,art){const w=art.wardrobe;if(!w)return false;const q=w.pieces[wardrobeSelection].info;ctx.drawImage(w.body,...q.bodySourceRect,73.344,128.45,141.312,145.92);return true;}
+ function wardrobeBody(ctx,art){const w=art.wardrobe;if(!w)return false;const q=w.pieces[wardrobeSelection];ctx.drawImage(q.body,...q.info.bodySourceRect,73.344,128.45,141.312,145.92);return true;}
  function wardrobeArm(ctx,art,side,shoulderY,angle,kick=0){
   const w=art.wardrobe;if(!w)return false;
   const q=w.pieces[wardrobeSelection],r=art.rig.characters.red,sh=r.shoulders[side],scale=.34;
@@ -21062,9 +21110,9 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   ctx.scale(side?-scale:scale,.37);ctx.drawImage(q.arm,-px,-py);ctx.restore();return true;
  }
 
- function wardrobeHead(atlas,row=0){
-  const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(atlas,0,row*256,256,256,0,0,256,256);
-  if(row!==0)return c;
+ function wardrobeHead(atlas,row=0,col=0,fixRed=true){
+  const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(atlas,col*256,row*256,256,256,0,0,256,256);
+  if(row!==0||!fixRed)return c;
   const p=x.getImageData(0,0,256,256),d=p.data,n=65536,seen=new Uint8Array(n),queue=new Int32Array(n);let largest=[];
   for(let i=0;i<n;i++){if(seen[i]||!d[i*4+3])continue;let read=0,write=1;queue[0]=i;seen[i]=1;
    while(read<write){const a=queue[read++],xx=a%256,yy=a>>8;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=xx+dx,ny=yy+dy;if(nx<0||nx>255||ny<0||ny>255)continue;const j=ny*256+nx;if(!seen[j]&&d[j*4+3]){seen[j]=1;queue[write++]=j;}}}
@@ -21125,10 +21173,10 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  const headWearOffset=[0,0,0,0,12,0];
  function drawHeroHead(ctx,art,follow,part){
   const r=art.rig.characters.red,overlap=art.rig.breath.headOverlapPixels?.red||0;ctx.save();ctx.translate(0,follow(r.anchor)-r.anchor+(art.wardrobe?6:-overlap));
-  const chosen=art.rig.characters[art.rig.characterOrder[faceSelection]]||r,head=art.heads?.[faceSelection];if(art.wardrobe&&head)ctx.drawImage(head,headWearOffset[faceSelection]||0,r.anchor-chosen.anchor);else part(0);ctx.restore();
+  const chosen=art.rig.characters[art.rig.characterOrder[faceSelection]]||r,head=art.heads?.[faceSelection],extra=addonFaces.get(faceSelection);if(art.wardrobe&&head)ctx.drawImage(head,extra?.dx??headWearOffset[faceSelection]??0,r.anchor-(extra?.anchor??chosen.anchor));else part(0);ctx.restore();
  }
 
- function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png?v=art-"+ART_REV),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();}),wardrobeLoad()]).then(([common,atlas,rig,wardrobe])=>{if(!wardrobe||atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red)throw Error("hero atlas mismatch");const buttons={},colors=new Map();for(const [key,color] of Object.entries(mainColors)){const k=color.join(",");if(!colors.has(k))colors.set(k,{normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)});buttons[key]=colors.get(k);}const art={buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),coinHud:mainSandHud(common),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig,wardrobe,heads:rig.characterOrder.map((_,i)=>wardrobeHead(atlas,i)),feet:wardrobeFeet(atlas,rig)};loadingHeroArt=art;const urls=new Set([...Object.values(buttons).flatMap(b=>[b.normal,b.pressed]),art.popup,art.hud,art.coinHud,art.bar]);return Promise.all([...urls].map(url=>mainLoadImage(url.slice(4,-1)))).then(()=>art);}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
+ function mainArt(){if(!mainArtPromise){mainArtPromise=Promise.all([mainLoadImage("assets/ui/common_ui_source.png?v=art-"+ART_REV),mainLoadImage("assets/characters/dumshot_players_v9_6x6.png"),fetch("assets/characters/dumshot_players_rig_v9.json").then(r=>{if(!r.ok)throw Error("rig "+r.status);return r.json();}),wardrobeLoad(),mainLoadImage(cosmeticAdditions.faceSheet)]).then(([common,atlas,rig,wardrobe,extra])=>{if(!wardrobe||atlas.naturalWidth!==1536||atlas.naturalHeight!==1536||rig.version!==9||!rig.characters.red||rig.characterOrder.length+cosmeticAdditions.face.length!==cosmeticNames.face.length||extra.naturalWidth!==256*cosmeticAdditions.face.length||extra.naturalHeight!==256)throw Error("hero atlas mismatch");const buttons={},colors=new Map();for(const [key,color] of Object.entries(mainColors)){const k=color.join(",");if(!colors.has(k))colors.set(k,{normal:mainCrop(common,MAIN_COMMON.button_normal,color),pressed:mainCrop(common,MAIN_COMMON.button_pressed,color)});buttons[key]=colors.get(k);}const art={buttons,popup:mainCrop(common,MAIN_COMMON.popup),hud:mainCrop(common,MAIN_COMMON.hud),coinHud:mainSandHud(common),bar:mainCrop(common,MAIN_COMMON.bar),atlas,rig,wardrobe,heads:rig.characterOrder.map((_,i)=>wardrobeHead(atlas,i)).concat(cosmeticAdditions.face.map((_,i)=>wardrobeHead(extra,0,i,false))),feet:wardrobeFeet(atlas,rig)};loadingHeroArt=art;const urls=new Set([...Object.values(buttons).flatMap(b=>[b.normal,b.pressed]),art.popup,art.hud,art.coinHud,art.bar]);return Promise.all([...urls].map(url=>mainLoadImage(url.slice(4,-1)))).then(()=>art);}).catch(e=>{mainArtPromise=null;throw e;});}return mainArtPromise;}
  function applyMainArt(root,art){for(const e of root.querySelectorAll("[data-art]")){const b=art.buttons[e.dataset.art]||art.buttons.neutral;e.style.setProperty("--art-normal",b.normal);e.style.setProperty("--art-pressed",b.pressed);}root.style.setProperty("--popup-art",art.popup);root.style.setProperty("--hud-art",art.hud);root.style.setProperty("--coin-hud-art",art.coinHud);if(root.querySelector("[data-category-art]"))drawShopCategoryArt(root,art);}
  function drawHomeHero(ctx,art,t){const r=art.rig.characters.red,phase=2*Math.PI*t/art.rig.breath.periodSeconds,sy=1+art.rig.breath.amplitude*Math.sin(phase),arm=3*Math.PI/180*Math.sin(phase),follow=y=>r.hip+(y-r.hip)*sy;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);if(!art.wardrobe)return;ctx.setTransform(ctx.canvas.width/256,0,0,ctx.canvas.height/256,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   const part=(i)=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
@@ -21176,7 +21224,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  const faceCardAdjust=[
   {zoom:1.00,x:0,y:0}, // red
   {zoom:1.03,x:0,y:0}, // blond
-  {zoom:1.38,x:-.12,y:.10}, // cowgirl: prioritize face and hat; rear hair may crop in thumbnails
+  {zoom:1.00,x:0,y:0}, // Keep the complete wide hat and braid inside the card.
   {zoom:1.02,x:0,y:0}, // hood
   {zoom:1.03,x:0,y:0}, // mohawk
   {zoom:1.00,x:0,y:0}  // nurse
@@ -21199,7 +21247,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   ctx.drawImage(art.heads[i],p.l,p.t,p.width,p.height,(w-dw)/2+a.x*w,(h-dh)/2+a.y*h,dw,dh);
  }
- function cosmeticPreview(ctx,art,kind,i){const tmp=document.createElement("canvas");if(kind==="face"){drawFaceCard(ctx,art,i);return;}else if(kind==="outfit"){const [x,y,w,h]=art.wardrobe.pieces[i].info.bodySourceRect;tmp.width=Math.ceil(w);tmp.height=Math.ceil(h);tmp.getContext("2d").drawImage(art.wardrobe.body,x,y,w,h,0,0,w,h);}else{tmp.width=413;tmp.height=336;paintLoadingDog(tmp.getContext("2d"),0,0,0,false,0,i);}fitChoice(ctx,tmp);}
+ function cosmeticPreview(ctx,art,kind,i){const tmp=document.createElement("canvas");if(kind==="face"){drawFaceCard(ctx,art,i);return;}else if(kind==="outfit"){const piece=art.wardrobe.pieces[i],[x,y,w,h]=piece.info.bodySourceRect;tmp.width=Math.ceil(w);tmp.height=Math.ceil(h);tmp.getContext("2d").drawImage(piece.body,x,y,w,h,0,0,w,h);}else{tmp.width=413;tmp.height=336;paintLoadingDog(tmp.getContext("2d"),0,0,0,false,0,i);}fitChoice(ctx,tmp);}
  function mainCharacter(){
   const outfits=cosmeticNames.outfit,faces=cosmeticNames.face,dogs=cosmeticNames.dog,tabs=[["face","얼굴"],["outfit","의상"],["dog","강아지"]];
   const selectedIndex=()=>characterTab==="face"?faceSelection:characterTab==="outfit"?wardrobeSelection:dogSelection;
