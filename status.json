@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "diversity",
-  "updatedAt": "2026-12-16T06:18:15.498Z",
+  "updatedAt": "2026-12-16T06:18:25.502Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 11,
+      "attempt": 12,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -21,13 +21,16 @@
       ],
       "browser": false,
       "last": {
-        "reason": "실측 contact-runner 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산",
-        "action": "fix-contact-wave",
-        "qualityReasons": [],
-        "cause": null,
-        "source": null,
+        "reason": "독립 배치 탐색 예약",
+        "action": "alternate",
+        "qualityReasons": [
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-runner",
         "repairOutcome": null,
-        "error": "invalid dispersed spawn entries"
+        "error": null
       },
       "best": "won",
       "reused": false
@@ -36,7 +39,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 8,
+      "attempt": 9,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -44,15 +47,51 @@
       ],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
+        "reason": "랩 정책 자동 개정 · exploit · 강도 0.9",
+        "action": "meta:aim-formation",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "large-projectile",
-        "repairOutcome": null,
+        "source": "turret-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "meta:aim-formation"
+        },
         "error": null
       },
       "best": "won",
