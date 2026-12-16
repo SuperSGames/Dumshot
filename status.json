@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:13:05.417Z",
+  "updatedAt": "2026-12-16T06:13:15.421Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,69 +13,46 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 15,
+      "attempt": 17,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "실제 통로 정체 crate / 해당 장애물 위치 개선",
+        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-animal / 실제 통로 정체 crate / 해당 장애물 위치 개선",
         "action": "fix-obstacle-stall",
-        "qualityReasons": [
-          "NO_CLEAR"
-        ],
-        "cause": "MEASURED_large-projectile",
-        "source": "large-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.9871500000000002,
-          "after": 0,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 2.016260162601626,
-              "after": 2.5264227642276422
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.9871500000000002,
-              "after": 0
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0.15000000000000002
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 2.016260162601626,
-              "after": 2.5264227642276422
-            }
-          ],
-          "tradeoff": true,
-          "action": "fix-obstacle-stall"
-        },
-        "error": null
+        "qualityReasons": [],
+        "cause": null,
+        "source": null,
+        "repairOutcome": null,
+        "error": "invalid dispersed spawn entries"
       }
     },
     {
       "key": "formation",
       "name": "편대 습격",
+      "state": "running",
+      "attempt": 14,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "4회 정체 / 독립 배치 우선",
+        "action": "alternate",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "turret-projectile",
+        "repairOutcome": null,
+        "error": null
+      }
+    },
+    {
+      "key": "blast",
+      "name": "폭발통 연쇄 골목",
       "state": "running",
       "attempt": 13,
       "budget": 36,
@@ -86,73 +63,12 @@
         "reason": "독립 배치 탐색 예약",
         "action": "alternate",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT",
-          "WEAK_SIGNATURE"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      }
-    },
-    {
-      "key": "blast",
-      "name": "폭발통 연쇄 골목",
-      "state": "running",
-      "attempt": 12,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
-        "qualityReasons": [
-          "IDLE_TIMEOUT",
           "TOO_EASY",
           "WEAK_SIGNATURE"
         ],
-        "cause": "IDLE_LARGE_REMAINS",
+        "cause": "SIGNATURE",
         "source": "contact-walker",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.00715,
-          "after": 1.00715,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.00715,
-              "after": 1.00715
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.11430000000000007,
-              "after": 0.11430000000000007
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 1,
-              "after": 1
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "large-motion"
-        },
+        "repairOutcome": null,
         "error": null
       }
     },
