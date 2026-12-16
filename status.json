@@ -4,8 +4,8 @@
   "runNumber": 100,
   "runAttempt": 1,
   "commit": "2e53ef73e9d604e512da59a6e67c3e903ff54a7e",
-  "phase": "diversity",
-  "updatedAt": "2026-12-16T06:38:20.147Z",
+  "phase": "error",
+  "updatedAt": "2026-12-16T06:38:33.839Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -81,8 +81,8 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 34,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -90,10 +90,11 @@
       ],
       "browser": false,
       "last": {
-        "reason": "무조작 생존 / 추적·압박 강화",
-        "action": "scale:turret",
+        "reason": "무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
+        "action": "large-motion",
         "qualityReasons": [
-          "IDLE_TIMEOUT"
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
@@ -101,7 +102,9 @@
           "cause": "IDLE_LARGE_REMAINS",
           "before": 2,
           "after": 2,
-          "newFailures": [],
+          "newFailures": [
+            "TOO_EASY"
+          ],
           "sourceDamage": null,
           "improved": false,
           "gateChanges": [
@@ -118,7 +121,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0,
-              "after": 0
+              "after": 0.08489999999999998
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -133,7 +136,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "scale:turret"
+          "action": "large-motion"
         },
         "error": null
       },
@@ -203,5 +206,6 @@
       "best": "won",
       "reused": true
     }
-  ]
+  ],
+  "error": "test-representative-stages.cjs exit 1"
 }
