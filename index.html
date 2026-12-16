@@ -579,7 +579,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.45";
+  const version="5.46";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20008,6 +20008,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const d={...stageData[id],design:{...stageData[id].design,normalPropExit:1}};
    if(fingerprint(d)===after){stageData[id]=d;labPreviewFingerprints[id]=after;}
   }
+  // Atlas preview only. Keep every regular wave and hold the sole boss until the field clears.
+  function finalPhase(d){
+   const wave=d.spawns.filter(e=>e[1]!=="boss"),boss=d.spawns.find(e=>e[1]==="boss");
+   const at=Math.max(boss[0],1+Math.max(...wave.map(e=>e[0])));
+   return {...d,spawns:[...wave,[at,...boss.slice(1)]],design:{...d.design,finalBossPhase:1}};
+  }
+  if(labPreviewMode)for(const [id,before,after] of [["10-2","f0cc241b","827a2ef1"],["20-2","b04e15af","79b6d4c8"],["30-2","76cb5b77","beb5d894"],["40-2","13e094b2","cb7ab2de"],["50-2","6b9e8d41","12179bd3"],["60-2","8b8d6680","035f759a"],["70-2","40d7173f","d472e9f7"],["80-2","26eee682","22862bf4"],["90-2","8fc7d00d","6b97b91a"],["100-2","333f7ffe","0aa7167a"],["110-2","2797f355","1a7dd67c"],["120-2","1e2bc554","9ab32399"],["130-2","e4b6facc","3d41c632"],["140-2","3b5b3c64","2b75771a"],["150-2","1b002f22","f0a67121"],["160-2","8c18e77e","e363ccb0"],["170-2","a7a40dd1","2b281f74"],["180-2","ad36d74a","ec8c021f"]]){
+   const source=stageData[id];
+   if(!source||labPreviewFingerprints[id]!==before||fingerprint(source)!==before)continue;
+   const d=finalPhase(source);
+   if(fingerprint(d)===after){stageData[id]=d;labPreviewFingerprints[id]=after;}
+  }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
@@ -20784,7 +20796,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   }
   function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y},oldHP=g.hp;g.tick++;g.time+=dt;const locked=g.definition?g.tick>=g.arenaTick:g.enemies.some(e=>e.behavior?.screenPattern&&e.hp>0);const scroll=scrollPlayer(g,locked?0:g.scrollSpeed*dt,g.stats.speed*dt);g.moveBudget=Math.max(0,g.stats.speed*dt-Math.hypot(g.x-oldPlayer.x,g.y-oldPlayer.y));advanceFX(g,dt,scroll);for(const e of g.enemies){if(!g.definition?.survival&&!g.definition?.bossEncounter&&g.mode!=="endless"&&!e.behavior?.screenPattern)e.y+=scroll;if(!e.behavior?.screenPattern)eject(g,e,e.type==="boss"?24:12);}for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);if(d>.001){g.heading=Math.atan2(dy,dx);movePlayerDirect(g,g.targetX,g.targetY);}g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
     const difficulty=g.node?g.node.tier+Math.log1p(g.node.depth)*.55:1+(g.time+(g.endless?.startTick||0)/60)/45;g.spawn-=dt;
-    if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex];if(g.definition.design?.finaleTank&&event[1]==="tank"&&g.enemies.some(e=>e.hp>0))break;if(event[1]==="boss"&&g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"){if(g.enemies.some(e=>e.hp>0))break;if(g.galagaReadyAt==null){g.galagaReadyAt=g.tick+42;
+    if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex];if(g.definition.design?.finaleTank&&event[1]==="tank"&&g.enemies.some(e=>e.hp>0))break;if(event[1]==="boss"&&(g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"||g.definition.design?.finalBossPhase===1)){if(g.enemies.some(e=>e.hp>0))break;if(g.galagaReadyAt==null){g.galagaReadyAt=g.tick+42;
       // Preserve every scenery sprite and collision across the phase. Quiet surviving edge
       // turrets rather than deleting, and let any existing bullets age/hit the normal way.
       for(const t of g.turrets){t.parked=true;t.endTick=Math.min(t.endTick,g.tick-1);t.warning=false;t.locked=null;}
@@ -21454,12 +21466,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 
  function map(){
   const done=new Set(s.cleared),statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"},visible=new Map();
-  let art=null,pan=null,frame=0,skipClickUntil=0,camera={x:0,y:0};
+  let art=null,pan=null,frame=0,skipClickUntil=0,camera={x:0,y:0},spacingX=1;
   app.innerHTML='<main class="stageMap" aria-label="스테이지 선택"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+mainIcon("back",50)+'</button><div class="mapTitle" id="mapRegion"></div><div class="mapCoin" aria-label="보유 코인">'+stageMapIcon(8,46)+s.coins.toLocaleString("ko-KR")+'</div></div><div class="mapViewport" id="mapScroll" aria-label="사방으로 펼쳐지는 스테이지 지도"><div class="mapGraph" id="mapGraph"><canvas class="mapLinks" id="mapLinks" width="828" height="1440" aria-hidden="true"></canvas><div class="mapOrigin" id="mapOrigin">시작</div></div></div><button id="progressMap" class="rasterButton" data-art="endless">현재 진행</button><p class="mapTip" id="playtestTip"></p><section id="detail" class="mapInfo" aria-live="polite"></section><button id="enter" class="rasterButton" data-art="stage" disabled>입장</button><small class="mapVersion">'+C.version+'</small></main>';
   const root=app.querySelector(".stageMap"),viewport=$("mapScroll"),graphRoot=$("mapGraph"),region=$("mapRegion"),canvas=$("mapLinks"),origin=$("mapOrigin");
   selected=null;
   function position(p){return atlasPosition(p,s.seed);}
-  function screenPos(p){return {x:p.x-camera.x+MAP_W/2,y:p.y-camera.y+MAP_H/2};}
+  function screenPos(p){return {x:(p.x-camera.x)*spacingX+MAP_W/2,y:p.y-camera.y+MAP_H/2};}
   function setRegion(n){const chapter=n.chapter-1;if(mapPage===chapter&&region.textContent)return;mapPage=chapter;region.textContent=n.region;const small=document.createElement("small");small.textContent="지역 "+(chapter+1)+(labPreview?(C.playtestHasCatalog?" · 재미 확인용":" · 24판만 로드됨"):"");region.appendChild(small);}
   function render(){
    if(!root.isConnected)return;
@@ -21501,7 +21513,25 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    setRegion(nearest);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render();});}
-  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){camera=position(p);render();select(p.n);return;}}const a=C.atlasGrow(s.seed,10),entry=a.regions[0].start;camera=position(entry);select(entry.n);}
+  // Frame a cleared node's playable forks on map entry / explicit recenter only.
+  // Keep 78px tap boxes, labels and artwork at native size; never reframe while panning.
+  function frameProgress(p){
+   camera=position(p);spacingX=1;
+   if(!done.has(p.n.id))return;
+   const atlas=C.atlasGrow(s.seed,p.n.depth);
+   let lo=camera.x,hi=camera.x;
+   for(const id of p.links){
+    const q=atlas.byId.get(id);
+    if(!q||done.has(id)||C.status(s,q.n,done)!=="open")continue;
+    const x=position(q).x;lo=Math.min(lo,x);hi=Math.max(hi,x);
+   }
+   const half=MAP_W/2-41; // half a button + 2px breathing room
+   if(hi-lo>2*half)spacingX=Math.max(.9,2*half/(hi-lo));
+   const reach=half/spacingX;
+   if(hi-lo<=2*reach+1e-6)camera.x=Math.max(hi-reach,Math.min(lo+reach,camera.x));
+   else spacingX=1; // Very wide forks still use normal free panning.
+  }
+  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){frameProgress(p);select(p.n);return;}}const a=C.atlasGrow(s.seed,10),entry=a.regions[0].start;camera=position(entry);select(entry.n);}
   function select(n){
    if(!n)return;n=C.atlasRecord(s.seed,n)?.n||n;selected=n;const state=C.status(s,n,done),r=C.stageReward(s,n);
    render();
@@ -21517,10 +21547,10 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const node=e.target.closest("[data-node]");pan={id:e.pointerId,x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y,drag:false,node:node?.dataset.node,scale:Math.max(.01,viewport.getBoundingClientRect().width/MAP_W)};
    viewport.setPointerCapture(e.pointerId);
   });
-  viewport.addEventListener("pointermove",e=>{if(!pan||e.pointerId!==pan.id)return;const dx=(e.clientX-pan.x)/pan.scale,dy=(e.clientY-pan.y)/pan.scale;if(!pan.drag&&Math.hypot(dx,dy)>4){pan.drag=true;viewport.classList.add("panning");}if(pan.drag){e.preventDefault();camera.x=pan.cx-dx*1.12;camera.y=pan.cy-dy*1.12;schedule();}});
+  viewport.addEventListener("pointermove",e=>{if(!pan||e.pointerId!==pan.id)return;const dx=(e.clientX-pan.x)/pan.scale,dy=(e.clientY-pan.y)/pan.scale;if(!pan.drag&&Math.hypot(dx,dy)>4){pan.drag=true;viewport.classList.add("panning");}if(pan.drag){e.preventDefault();camera.x=pan.cx-dx*1.12/spacingX;camera.y=pan.cy-dy*1.12;schedule();}});
   const stop=e=>{if(!pan||e.pointerId!==pan.id)return;const p=pan;pan=null;viewport.classList.remove("panning");if(p.drag){skipClickUntil=performance.now()+250;}else if(e.type==="pointerup"&&p.node)select(visible.get(p.node)?.n);};
   viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",stop);viewport.addEventListener("lostpointercapture",e=>{if(e.target===viewport)stop(e);});
-  viewport.addEventListener("wheel",e=>{e.preventDefault();camera.x+=e.deltaX;camera.y+=e.deltaY;schedule();},{passive:false});
+  viewport.addEventListener("wheel",e=>{e.preventDefault();camera.x+=e.deltaX/spacingX;camera.y+=e.deltaY;schedule();},{passive:false});
   jumpProgress();
   if(document.fonts){document.fonts.ready.then(()=>{if(root.isConnected)schedule();});}
   mainArt().then(a=>{if(root.isConnected){art=a;applyMainArt(root,a);}}).catch(()=>{});
@@ -21577,10 +21607,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   x.drawImage(v.im,(v.cell%3)*w,Math.floor(v.cell/3)*h,w,h,0,0,w,h);
   const f=monsterFootprint(x.getImageData(0,0,w,h).data,w,h);monsterContactCache.set(k,f);return f;
  }
+ // A 192px finale sprite would put its top at y=-60. Anchor the head to the
+ // existing damage/aim point and move the matching foot shadow with its sprite.
+ // Includes extra headroom for the curved boss; no change to simulation or aim.
+ function monsterArtY(e,g,size){
+  const offset=e.type==="boss"&&g.definition?.design?.finalBossPhase===1?
+   (e.behavior?.motion==="curve"?82:66):0;
+  return e.y+size*.25+offset;
+ }
  function drawMonsterShadow(ctx,e,g){
   const v=monsterVisual(e,g),f=monsterContact(v);if(!f)return;
   const {size,sway,mirror}=v,dx=(f.x-.5)*size*mirror,dy=(f.y-1)*size,c=Math.cos(sway),s=Math.sin(sway);
-  const x=e.x+dx*c-dy*s,y=e.y+size*.25+dx*s+dy*c-size*.025;
+  const x=e.x+dx*c-dy*s,y=monsterArtY(e,g,size)+dx*s+dy*c-size*.025;
   drawContactShadow(ctx,x,y,size*Math.max(.30,Math.min(.46,f.width/2+.10)),size*.12,.95);
  }
  // First Galaga finale only: draw one approved rig preset from its existing raster cells.
@@ -21613,7 +21651,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   const {sheet,cell,im,size,sway}=monsterVisual(e,g);
   if(!imageReady(im))return false;
   const cw=im.naturalWidth/3,ch=im.naturalHeight/2;
-  ctx.save();ctx.translate(e.x,e.y+size*.25);ctx.rotate(sway);if(g.x<e.x)ctx.scale(-1,1);
+  ctx.save();ctx.translate(e.x,monsterArtY(e,g,size));ctx.rotate(sway);if(g.x<e.x)ctx.scale(-1,1);
   if(e.flash>0)ctx.filter="brightness(1.6) saturate(.75)";else if(e.locked!=null&&e.behavior?.screenPattern)ctx.filter="brightness("+ (1.16+.18*Math.sin(g.time*32)) +")";
   ctx.drawImage(im,(cell%3)*cw,Math.floor(cell/3)*ch,cw,ch,-size/2,-size,size,size);
   if(e.flash>.012){const white=zombieWhiteFrame(im,sheet,cell,cw,ch);if(white){ctx.filter="none";ctx.globalAlpha=e.flash>.04?.95:Math.min(.72,(e.flash-.012)/.028*.72);ctx.drawImage(white,-size/2,-size,size,size);}}
@@ -21766,7 +21804,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   root.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();paused?resume():pause();}};
   function updateHud(){const hp=Math.max(0,g.hp);$("battleHealth").value=hp;$("healthText").textContent=Math.ceil(hp)+"/"+g.maxHp;$("battleCoins").textContent=g.earned.toLocaleString("ko-KR");$("combatKills").textContent="처치 "+g.kills;$("combatStats").textContent=g.hands.map(w=>w.name+" "+w.level).join(" / ");let f=0;
    if(g.endless){const p=C.endlessProgress(g),span=p.next-p.checkpoint;f=(p.current-p.checkpoint)/span;$("progressText").textContent=Math.floor(p.current)+"m · 저장 "+p.checkpoint+"m";$("progressRight").textContent="최고 "+Math.floor(p.best)+"m";const marker=$("bestMarker");marker.style.display="block";marker.style.left=(Math.max(0,Math.min(1,(p.priorBest-p.checkpoint)/span))*100)+"%";}
-   else if(g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"){const boss=g.enemies.find(e=>e.type==="boss");const phase=boss||g.bossKilled?"boss":g.galagaReadyAt?"ready":"horde";if(root.dataset.galagaPhase!==phase)root.dataset.galagaPhase=phase;if(phase==="horde"){const total=g.definition.spawns.length-1;f=total?g.kills/total:0;$("progressText").textContent="좀비 무리 정리";$("progressRight").textContent=Math.min(g.kills,total)+"/"+total;}else if(phase==="ready"){f=1;$("progressText").textContent="최종 보스 출현";$("progressRight").textContent="잠시 후 등장";}else{f=g.bossKilled?0:boss.hp/boss.maxHp;$("progressText").textContent=g.bossKilled?"최종 보스 격파":g.tick-boss.bornTick<80?"최종 보스 출현!":"최종 보스 · 탄막 사이 피하기";$("progressRight").textContent=g.bossKilled?"승리":"HP "+Math.ceil(f*100)+"%";}}
+   else if((g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"||g.definition.design?.finalBossPhase===1)){const boss=g.enemies.find(e=>e.type==="boss");const phase=boss||g.bossKilled?"boss":g.galagaReadyAt?"ready":"horde";if(root.dataset.galagaPhase!==phase)root.dataset.galagaPhase=phase;if(phase==="horde"){const total=g.definition.spawns.length-1;const cleared=g.kills+g.escaped;f=total?cleared/total:0;$("progressText").textContent="좀비 무리 정리";$("progressRight").textContent=Math.min(cleared,total)+"/"+total;}else if(phase==="ready"){f=1;$("progressText").textContent="최종 보스 출현";$("progressRight").textContent="잠시 후 등장";}else{f=g.bossKilled?0:boss.hp/boss.maxHp;$("progressText").textContent=g.bossKilled?"최종 보스 격파":g.tick-boss.bornTick<80?"최종 보스 출현!":"최종 보스 · 탄막 사이 피하기";$("progressRight").textContent=g.bossKilled?"승리":"HP "+Math.ceil(f*100)+"%";}}
    else if(g.definition.bossEncounter){const boss=g.enemies.find(e=>e.type==="boss");f=g.bossKilled?1:boss?1-boss.hp/boss.maxHp:0;$("progressText").textContent="보스 처치 목표";$("progressRight").textContent=g.bossKilled?"처치 완료":boss?"HP "+Math.ceil(boss.hp/boss.maxHp*100)+"%":"등장 대기";}else{const total=g.definition.spawns.length;f=total?g.kills/total:0;const large=g.definition.design?.finaleTank&&g.enemies.find(e=>e.type==="tank"&&e.hp>0);$("progressText").textContent=large?"대형 몬스터 처치":"진행도";$("progressRight").textContent=large?"HP "+Math.ceil(100*large.hp/large.maxHp)+"%":"";}
    $("combatFill").style.clipPath="inset(0 "+(100-100*Math.max(0,Math.min(1,f)))+"% 0 0)";
   }
