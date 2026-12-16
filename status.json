@@ -4,9 +4,9 @@
   "runNumber": 107,
   "runAttempt": 1,
   "commit": "5fa7d0d0de3ba6d923f153f5f9c2b925a15da2ed",
-  "phase": "analysis",
-  "updatedAt": "2026-12-16T12:02:33.584Z",
-  "sampleQualityReady": null,
+  "phase": "browser-pending",
+  "updatedAt": "2026-12-16T12:02:47.072Z",
+  "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
     {
@@ -28,7 +28,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 93.97,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "formation",
@@ -49,7 +52,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 127.59,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "blast",
@@ -70,17 +76,34 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 99.69,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 125.55,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "boss",
@@ -101,7 +124,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 155,
+      "maxHp": 200,
+      "idle": "lost"
     }
   ]
 }
