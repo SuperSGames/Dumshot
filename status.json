@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:16:15.468Z",
+  "updatedAt": "2026-12-16T06:16:25.471Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -35,15 +35,17 @@
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "running",
-      "attempt": 35,
+      "state": "done",
+      "attempt": 36,
       "budget": 36,
-      "winCount": 0,
-      "flags": [],
+      "winCount": 2,
+      "flags": [
+        "IDLE_DEATH_NOT_PROVEN"
+      ],
       "browser": false,
       "last": {
-        "reason": "복수 위협 동시 완화",
-        "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large",
+        "reason": "이동 공략 실패 / 주요 위협 완화",
+        "action": "scale:chase",
         "qualityReasons": [
           "FRAGILE_CLEAR",
           "IDLE_TIMEOUT",
@@ -75,7 +77,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0.09959999999999991,
-              "after": 0.1271500000000001
+              "after": 0.11060000000000003
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -101,57 +103,60 @@
             }
           ],
           "tradeoff": true,
-          "action": "scale:chase+turret+turretHP+barrage+barrageInverse+formation+large"
+          "action": "scale:chase"
         },
         "error": null
-      }
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 19,
+      "attempt": 21,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
+        "reason": "직전 실패 원인 직접 수정: SIGNATURE / 폭발 유효 처치 부족 / 폭발 반경·피해 강화",
+        "action": "scale:blast",
         "qualityReasons": [
-          "IDLE_TIMEOUT",
-          "TOO_EASY",
-          "WEAK_SIGNATURE"
+          "FRAGILE_CLEAR",
+          "TOO_EASY"
         ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-walker",
+        "cause": "MEASURED_large-projectile",
+        "source": "large-projectile",
         "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.97,
-          "after": 1.97,
-          "newFailures": [],
+          "cause": "SIGNATURE",
+          "before": 1,
+          "after": 0,
+          "newFailures": [
+            "FRAGILE_CLEAR"
+          ],
           "sourceDamage": null,
           "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
               "before": 0,
-              "after": 0
+              "after": 0.22039999999999998
             },
             {
               "gate": "IDLE",
-              "before": 1.97,
-              "after": 1.97
+              "before": 0,
+              "after": 0
             },
             {
               "gate": "TOO_EASY",
               "before": 0.13,
-              "after": 0.014249999999999985
+              "after": 0.13
             },
             {
               "gate": "WEAK_SIGNATURE",
               "before": 1,
-              "after": 1
+              "after": 0
             },
             {
               "gate": "SIMILAR",
@@ -159,9 +164,15 @@
               "after": 0
             }
           ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "large-motion"
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0.22039999999999998
+            }
+          ],
+          "tradeoff": true,
+          "action": "scale:blast"
         },
         "error": null
       }
