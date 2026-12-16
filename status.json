@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "532ef0994d2eef25872bab4dd6a4ebb18e63f407",
   "phase": "error",
-  "updatedAt": "2026-12-16T09:04:38.013Z",
+  "updatedAt": "2026-12-16T09:04:40.684Z",
   "sampleQualityReady": false,
   "browserComplete": false,
   "stages": [
@@ -225,5 +225,5 @@
     }
   ],
   "learningSyncError": "Unexpected end of JSON input",
-  "error": "test-representative-browser.cjs exit 1"
+  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
 }
