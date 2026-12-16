@@ -4,20 +4,34 @@
   "runNumber": 106,
   "runAttempt": 1,
   "commit": "de6aea22d2cc4f83d431e6672c133e6f12efb807",
-  "phase": "analysis",
-  "updatedAt": "2026-12-16T11:55:45.435Z",
-  "sampleQualityReady": null,
+  "phase": "browser-pending",
+  "updatedAt": "2026-12-16T11:55:59.533Z",
+  "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 3,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "새 설계 대조군 먼저 실측",
+        "action": "control",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "contact-animal",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false,
+      "hp": 93.97,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "formation",
@@ -38,7 +52,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 127.59,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "blast",
@@ -59,7 +76,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 99.69,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "barrage",
@@ -80,7 +100,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 125.55,
+      "maxHp": 200,
+      "idle": "lost"
     },
     {
       "key": "boss",
@@ -101,7 +124,10 @@
         "error": null
       },
       "best": "won",
-      "reused": false
+      "reused": false,
+      "hp": 155,
+      "maxHp": 200,
+      "idle": "lost"
     }
   ]
 }
