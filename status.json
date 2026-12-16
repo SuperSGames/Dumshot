@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:14:05.439Z",
+  "updatedAt": "2026-12-16T06:14:15.442Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,21 +13,63 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 20,
+      "attempt": 24,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "4회 정체 / 독립 배치 우선",
-        "action": "alternate",
+        "reason": "실제 통로 정체 crate / 해당 장애물 위치 개선",
+        "action": "fix-obstacle-stall",
         "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
+          "NO_CLEAR"
         ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
-        "repairOutcome": null,
+        "cause": "MEASURED_large-projectile",
+        "source": "large-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 1.9871500000000002,
+          "after": 0,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 2.016260162601626,
+              "after": 2.355691056910569
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 0
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.15000000000000002,
+              "after": 0.15000000000000002
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 2.016260162601626,
+              "after": 2.355691056910569
+            }
+          ],
+          "tradeoff": true,
+          "action": "fix-obstacle-stall"
+        },
         "error": null
       }
     },
@@ -35,14 +77,14 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 20,
+      "attempt": 21,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "무조작 생존 / 편대가 플레이어 위치까지 접근",
-        "action": "aim-formation",
+        "reason": "무조작 생존 / 추적·압박 강화",
+        "action": "scale:formation",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
@@ -84,7 +126,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "aim-formation"
+          "action": "scale:formation"
         },
         "error": null
       }
