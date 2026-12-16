@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:14:45.448Z",
+  "updatedAt": "2026-12-16T06:14:55.453Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,23 +13,46 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
+      "attempt": 27,
+      "budget": 36,
+      "winCount": 0,
+      "flags": [],
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [
+          "NO_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-animal",
+        "repairOutcome": null,
+        "error": null
+      }
+    },
+    {
+      "key": "formation",
+      "name": "편대 습격",
+      "state": "running",
       "attempt": 26,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
+        "reason": "편대 고정 위치 정체 / 플레이어 추적 하강과 복귀 주기 조정",
+        "action": "formation-pursuit",
         "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "large-projectile",
         "repairOutcome": {
           "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.9871500000000002,
+          "before": 2,
           "after": 2,
           "newFailures": [],
           "sourceDamage": null,
@@ -37,18 +60,18 @@
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 2.016260162601626,
-              "after": 2.024390243902439
+              "before": 0.2188,
+              "after": 0.23349999999999999
             },
             {
               "gate": "IDLE",
-              "before": 1.9871500000000002,
+              "before": 2,
               "after": 2
             },
             {
               "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0.15000000000000002
+              "before": 0.09959999999999991,
+              "after": 0.09959999999999991
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -64,40 +87,13 @@
           "regressions": [
             {
               "gate": "CLEAR",
-              "before": 2.016260162601626,
-              "after": 2.024390243902439
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.9871500000000002,
-              "after": 2
+              "before": 0.2188,
+              "after": 0.23349999999999999
             }
           ],
           "tradeoff": true,
-          "action": "rebuild-terminal-pattern"
+          "action": "formation-pursuit"
         },
-        "error": null
-      }
-    },
-    {
-      "key": "formation",
-      "name": "편대 습격",
-      "state": "running",
-      "attempt": 25,
-      "budget": 36,
-      "winCount": 0,
-      "flags": [],
-      "browser": false,
-      "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
-        "qualityReasons": [
-          "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "large-projectile",
-        "repairOutcome": null,
         "error": null
       }
     },
