@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "532ef0994d2eef25872bab4dd6a4ebb18e63f407",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T09:00:43.479Z",
+  "updatedAt": "2026-12-16T09:00:53.479Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,14 +13,14 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 16,
+      "attempt": 17,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
-        "action": "terminal-aimed-pressure",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
           "NO_CLEAR",
           "IDLE_TIMEOUT"
@@ -38,7 +38,7 @@
             {
               "gate": "CLEAR",
               "before": 2.5360934959349595,
-              "after": 2.567073170731707
+              "after": 2.5752032520325203
             },
             {
               "gate": "IDLE",
@@ -65,11 +65,11 @@
             {
               "gate": "CLEAR",
               "before": 2.5360934959349595,
-              "after": 2.567073170731707
+              "after": 2.5752032520325203
             }
           ],
           "tradeoff": true,
-          "action": "terminal-aimed-pressure"
+          "action": "rebuild-terminal-pattern"
         },
         "error": null
       }
@@ -78,20 +78,57 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 18,
+      "attempt": 21,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
+        "reason": "잔존 일반 적이 도달하지 못함 / 추격 기동 수정",
+        "action": "repair-idle-pursuit",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "repair-idle-pursuit"
+        },
         "error": null
       }
     },
