@@ -579,7 +579,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.49";
+  const version="5.50";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -21616,7 +21616,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  // Render-only artwork. No combat RNG or simulation changes.
  const battleImages={},battleSources=new Map(),battleLoads=new Map();
  function battleImage(key,src){if(!battleSources.has(src)){const im=new Image();battleSources.set(src,im);}return battleImages[key]=battleSources.get(src);}
- function battleImageJobs(){return [...battleSources].map(([src,im])=>{if(!battleLoads.has(src)){battleLoads.set(src,decodeImage(im,src+"?v=art-"+ART_REV).catch(e=>{battleLoads.delete(src);throw e;}));}return battleLoads.get(src);});}
+ function battleImageJobs(){return [...battleSources].map(([src,im])=>{if(!battleLoads.has(src)){battleLoads.set(src,decodeImage(im,src.startsWith("data:")?src:src+"?v=art-"+ART_REV).catch(e=>{battleLoads.delete(src);throw e;}));}return battleLoads.get(src);});}
  function prepareBattleImages(){return Promise.all(battleImageJobs());}
  const imageReady=im=>!!(im&&im.complete&&im.naturalWidth>0);
  const terrain=battleImage("terrain","assets/terrain/dumshot_terrain_72_runtime.png");
@@ -21773,25 +21773,79 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    croppedFX(ctx,combatFX.hit,1,[151,43,40,40],-w/2,-w*.37,w,w*.74);ctx.restore();
   }ctx.globalAlpha=old;
  }
+ const paintedImpact=battleImage("paintedImpact","assets/effects/dumshot_impact_painted_v1.webp");
+ function paintImpact(ctx,row,frame,size){
+  if(!imageReady(paintedImpact)||paintedImpact.naturalWidth!==768||paintedImpact.naturalHeight!==768)return false;
+  const i=Math.min(2,Math.max(0,frame));
+  ctx.drawImage(paintedImpact,i*256,row*256,256,256,-size/2,-size/2,size,size);
+  return true;
+ }
+ // Existing events retain their IDs, size and lifetime. The barrel emitter's .30s primary,
+ // .24s satellite, 0.27s turret and .28/.31s abilities are distinct signatures.
+ // Genuine enemy deaths are the remaining "death" events (never infer a kill from paint).
+ function paintedFXFamily(f){
+  if(f.kind!=="death")return "";
+  if(f.life===.30)return "barrel";
+  if(f.life===.24&&f.size===112)return "barrelSatellite";
+  if(f.life===.27&&f.size===135)return "turret";
+  if((f.life===.28&&f.size===210)||(f.life===.31&&f.size===228))return "skill";
+  return "kill";
+ }
  function drawFX(ctx,g,layer,pose){
   for(const f of g.fx){
-   if(f.age<0)continue;const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":"front")!==layer)continue;
+   if(f.age<0)continue;const family=paintedFXFamily(f),sheet=imageReady(paintedImpact);const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":sheet&&["barrel","barrelSatellite","turret","skill"].includes(family)?"ground":"front")!==layer)continue;
    const p=Math.max(0,Math.min(.999,f.age/f.life)),size=f.kind==="zombieHit"?Math.min(clean?51:f.critical?77:61,f.size||24):f.size||24;
    ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;
    ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);
    ctx.globalAlpha=p<.45?1:Math.max(0,(1-p)/.55);
-   if(number){
+   if(sheet&&family){
+    if(family==="barrelSatellite"){ctx.restore();continue;}
+    const smoke=p>.64,visible=1-Math.max(0,p-.42)/.58;
+    if(family==="kill"){
+     // Quick dark catch → red break → flying solids with the middle clear.
+     const frame=p<.14?0:p<.47?1:2,large=size>=210;
+     const w=Math.min(size,large?236:148)*(.77+p*.56);
+     ctx.rotate((f.id%5-2)*.16);
+     ctx.globalAlpha=Math.min(1,visible)*(.85-(smoke?.04:0));
+     paintImpact(ctx,1,frame,w);
+    }else{
+     // Paint a transparent-center blast below living actors. Only genuine prop explosions
+     // choose this ring. Strip duplicate satellites, but keep each actual chained barrel center.
+     const frame=p<.17?0:p<.58?1:2;
+     const w=Math.min(size,family==="barrel"?255:family==="turret"?136:190)*(.61+p*.74);
+     if(family==="turret")ctx.filter="saturate(.61) brightness(.88)";
+     if(family==="skill")ctx.filter="hue-rotate(124deg) saturate(.72) brightness(.94)";
+     ctx.globalAlpha=Math.min(1,visible)*(family==="barrel"?.97:.83);
+     paintImpact(ctx,2,frame,w);
+    }
+   }else if(number){
     const n=f.size??26,scale=1+.48*Math.max(0,1-p*6);
     ctx.scale(scale,scale);ctx.rotate(f.kind==="crit"?(f.id%2?-.10:.10):0);
     ctx.fillStyle=f.kind==="crit"?"#ffe33f":f.kind==="playerDamage"?"#ff6268":"#ffffff";ctx.font=gameTextFont(n);ctx.textAlign="center";ctx.textBaseline="middle";outlineText(ctx,f.text,0,0,n);
    }else if(f.kind==="muzzle"){
     ctx.rotate(g.hands[f.side].angle);const peak=1-p*.32;
+    if(sheet){
+     // The same directional raster is a tighter muzzle as viewed from our firing hand.
+     const w=Math.min(f.weapon==="shotgun"?67:f.weapon==="rifle"?58:51,size)*(.70+peak*.41);
+     ctx.translate(w*.32,0);ctx.rotate(Math.PI);
+     ctx.globalAlpha=Math.max(0,1-p*.92);
+     paintImpact(ctx,0,p<.44?0:2,w);
+     ctx.restore();continue;
+    }
     // Full star flash at the actual muzzle, with a separate thick forward plume.
     ctx.filter="saturate(1.25) brightness(1.12)";
     if(p<.64){const w=size*.86*peak;fxFrame(ctx,combatFX.hit,p<.40?1:0,-w*.48,-w*.5,w,"hit");}
     bulletFX(ctx,p<.45?0:p<.75?1:2,-size*.34,0,size*1.04*peak,size*.46*peak);
     scatterFX(ctx,f,p,size*.48,3);
    }else if(f.kind==="zombieHit"){
+    if(sheet){
+     const phase=p<.22?0:p<.58?1:2;
+     const w=(size+12)*(phase===1?.91:phase===0?.87:1.04);
+     ctx.rotate((f.angle||0)+Math.PI);
+     ctx.globalAlpha=Math.min(1,1.12-p*.88);
+     paintImpact(ctx,0,phase,w);
+     ctx.restore();continue;
+    }
     // Nonlethal hits: white snap, yellow directional impact, then short outward sparks.
     ctx.rotate((f.angle||0)+Math.PI);
     const w=size*(1.15-.25*p),i=p<.44?1:p<.78?2:3;
