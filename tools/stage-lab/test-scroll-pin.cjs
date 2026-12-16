@@ -1,0 +1,14 @@
+'use strict';
+const A=require('node:assert/strict'),{classify}=require('./scroll-pin.cjs');
+const rows=Array.from({length:60},(_,i)=>({tick:913+i,arena:2760,d0:729.6,d:729.6,x0:126+i%2*3,x:129-i%2*3,y:668,targetY:465,spent:3,capacity:3}));
+A.equal(classify(rows).result,'bottom-scroll-pin');
+A.equal(classify(rows).reversals,59);
+A.equal(classify(rows.slice(1)).result,'insufficient-samples');
+A.equal(classify(rows.map(r=>({...r,arena:913}))).result,'arena-locked');
+A.equal(classify(rows.map(r=>({...r,d:r.d+.8}))).result,'camera-advances');
+A.equal(classify(rows.map(r=>({...r,targetY:665}))).result,'no-upward-input');
+A.equal(classify(rows.map(r=>({...r,spent:1}))).result,'bottom-scroll-hold');
+A.equal(classify(rows.map((r,i)=>({...r,x0:120+i*3,x:123+i*3}))).result,'bottom-scroll-hold');
+A.throws(()=>classify(rows.map((r,i)=>({...r,tick:r.tick+(i>9?1:0)}))),/consecutive/);
+A.throws(()=>classify(rows.map(r=>({...r,d:NaN}))),/invalid/);
+console.log('10 scroll-pin tests passed');

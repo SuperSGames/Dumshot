@@ -62,5 +62,5 @@ function main([html,assets,input,out]){
  const receipt={source:pin,catalog,tool:sha(fs.readFileSync(__filename)),loader:sha(fs.readFileSync(require.resolve('../stage-core.cjs'))),witness:sha(raw),id:w.id,label:n.displayId,fingerprint:w.fingerprint,replays:2,elapsedMs:Date.now()-started,decision,start:base.observed[0],direct:base.finish,detourAtExit:at,detour:back.finish};
  fs.writeFileSync(out,JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(receipt));return receipt;
 }
-module.exports={classify};
+module.exports={classify,readRuntime};
 if(require.main===module)main(process.argv.slice(2));
