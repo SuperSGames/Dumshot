@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "c5b468389513e30b5534bc3ea90d8d7080ab7668",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:30:39.013Z",
+  "updatedAt": "2026-12-16T06:30:49.018Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -35,57 +35,21 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 16,
+      "attempt": 17,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "랩 정책 자동 개정 · switch · 강도 0.9",
-        "action": "meta:aim-formation",
+        "reason": "4회 정체 / 독립 배치 우선",
+        "action": "alternate",
         "qualityReasons": [
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 2,
-              "after": 2
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "meta:aim-formation"
-        },
+        "source": "large-projectile",
+        "repairOutcome": null,
         "error": null
       }
     },
