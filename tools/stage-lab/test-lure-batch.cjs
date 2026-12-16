@@ -1,0 +1,16 @@
+'use strict';
+const A=require('node:assert/strict'),{propose,delta,gate}=require('./lure-batch.cjs');
+const rows=[[18,'boss',3,4],[260,'walker',15,10],[262,'walker',17,12],[263,'tank',10,12]];
+const d={design:{revision:6},spawns:rows,turrets:[{fire:'aimed',aimMode:'track'},{fire:'cross'}],route:[[0,207,460]],economy:{coins:12}};
+const w={tick:220,fireTick:270,source:'turret-0',x:10};
+const v=propose(d,w);
+A(!d.design.lureBeats);A.deepEqual(v.spawns,rows);A.deepEqual(v.economy,d.economy);A.equal(v.design.revision,7);
+A.equal(propose(d,{...w,source:'turret-1'}),null);A.equal(propose({...d,design:{lureBeats:[{}]}},w),null);
+A.equal(delta(d,{...v,economy:{coins:10}}),false);A(delta(d,v));
+const tell={event:'tell',tick:100,id:'p',fireTick:150,rays:1},fire={event:'fire',tick:150,id:'p',rays:1},dodge={event:'dodge',tick:163,id:'p',till:260},pulse={event:'pulse',tick:190,id:'p',count:4,kills:2};
+const b={result:'won',hp:84,coins:19,kills:10,tick:690,escaped:0,boss:true,e:[]},c={...b,hp:80,e:[tell,fire,dodge,pulse]};
+A.deepEqual(gate(b,c,{...c,e:[]}),[]);A(gate(b,c,c).includes('idle-pulse'));
+A(gate(b,{...c,hp:30},{...c,e:[]}).includes('hp-drop'));A(gate(b,{...c,e:[pulse]},{...c,e:[]}).includes('no-causal-pulse'));
+A(gate(b,{...c,coins:20},{...c,e:[]}).includes('coins-drift'));
+A(gate(b,{...c,e:[{...tell,fireTick:151},fire,dodge,pulse]},{...c,e:[]}).includes('no-causal-pulse'));
+console.log('PASS recipe and A/B hold gates');
