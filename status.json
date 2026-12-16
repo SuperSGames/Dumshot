@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "532ef0994d2eef25872bab4dd6a4ebb18e63f407",
   "phase": "browser",
-  "updatedAt": "2026-12-16T09:03:52.926Z",
+  "updatedAt": "2026-12-16T09:04:02.929Z",
   "sampleQualityReady": false,
   "browserComplete": false,
   "stages": [
@@ -79,7 +79,8 @@
       "reused": false,
       "hp": 111.03,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserError": "engine quality flags: ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
     },
     {
       "key": "formation",
