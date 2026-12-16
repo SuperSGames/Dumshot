@@ -579,7 +579,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.48";
+  const version="5.49";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -21626,23 +21626,25 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  const turretArtNames=["gun_turret","toxic_turret","dual_gun_turret","flame_turret","electric_coil","rocket_turret","saw_turret","flail_turret","fortified_gun_turret"];
  const obstacleSmallNames=["spiked_barricade","concrete_barrier","barrel","crate","rock","medical_cart","road_barrier","sandbags","generator"];
  const obstacleWideNames=["wrecked_car","broken_wall","concrete_barrier_wide","barrel_group","crate_wide","sandbags_wide"];
+ // Grade the hand-painted atlas once at its original pixel dimensions. The 5-column
+ // painter, its coordinates, geometry, texture variants and original tile scale are untouched.
+ let tonedTerrain=null;
  function paintGround(ctx,game){
- C.background.paint(ctx,terrain,game);
- if(game.node?.displayId!=="1-1"||game.definition?.design?.introCleanRead!==true)return;
- // Single color grade over the original 5-column raster ground before any props/actors/projectiles.
- ctx.save();ctx.globalAlpha=.18;ctx.fillStyle="#615046";ctx.fillRect(0,0,414,680);ctx.restore();
-}
+  if(!tonedTerrain&&imageReady(terrain)){
+   const img=document.createElement("canvas");img.width=terrain.naturalWidth;img.height=terrain.naturalHeight;
+   const raster=img.getContext("2d");
+   if(raster){
+    raster.filter="saturate(.71) contrast(.77) brightness(.87)";
+    raster.drawImage(terrain,0,0);
+    img.complete=true;img.naturalWidth=img.width;img.naturalHeight=img.height;tonedTerrain=img;
+   }
+  }
+  C.background.paint(ctx,tonedTerrain||terrain,game);
+ }
  function drawObstacle(ctx,o,q){const wide=o.w===2,im=wide?obstaclesWide:obstaclesSmall,idx=(wide?obstacleWideNames:obstacleSmallNames).indexOf(o.kind),cellW=wide?512:256,columns=wide?2:3;if(idx<0||!imageReady(im)||im.naturalWidth!==cellW*columns||im.naturalHeight!==768)return false;ctx.save();if(o.kind==="barrel")ctx.filter="saturate(1.8) sepia(.65) hue-rotate(325deg) brightness("+(o.armed?1.5+.22*Math.sin(g.time*22):1.15)+")";ctx.drawImage(im,(idx%columns)*cellW,Math.floor(idx/columns)*256,cellW,256,q.x,q.y,q.w,q.h);ctx.restore();return true;}
  const zombieSheets=[battleImage("zombie01","assets/monsters/zombie_humans_01.png"),battleImage("zombie02","assets/monsters/zombie_humans_02.png"),battleImage("animal01","assets/monsters/zombie_animals_01.webp")];
  const weaponSheet=battleImage("weapons","assets/weapons/dumshot_weapons_angular_6x6.png");
  const monsterArt={walker:[[1,3],[1,1]],runner:[[1,0],[0,5]],tank:[[0,4]],clown:[[0,0]],animal:[[2,0]],boss:[[0,4]]};
- // White flash is derived from the actual zombie sprite alpha, never a solid rectangle.
- const zombieFlashCache=new Map();
- function zombieWhiteFrame(im,sheet,cell,cw,ch){
-  const k=sheet+":"+cell;if(zombieFlashCache.has(k))return zombieFlashCache.get(k);
-  const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const c=cv.getContext("2d");
-  if(!c)return null;c.drawImage(im,(cell%3)*cw,Math.floor(cell/3)*ch,cw,ch,0,0,cw,ch);c.globalCompositeOperation="source-in";c.fillStyle="#ffffff";c.fillRect(0,0,cw,ch);zombieFlashCache.set(k,cv);return cv;
- }
  const monsterContactCache=new Map();
  function monsterVisual(e,g){
   const variants=monsterArt[e.type]||monsterArt.walker,id=Number((e.uid||"").split("-").at(-1))||0,[sheet,cell]=variants[id%variants.length],im=zombieSheets[sheet];
@@ -21691,7 +21693,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function cell(im,i,x,y,cols){ctx.drawImage(im,i%cols*256,Math.floor(i/cols)*256,256,256,x,y,256,256);}
   const breath=Math.sin((g.tick-e.bornTick)*C.TICK*2.6)*.018;
   ctx.save();ctx.translate(e.x,e.y+69);ctx.scale(.56,.56*(1+breath));
-  if(e.flash>0)ctx.filter="brightness(1.35)";
+  if(e.flash>.012)ctx.filter="brightness("+(1+Math.min(.22,e.flash*2))+") saturate(1.10)";
   cell(body,0,-128,-250,3);
   const aim=(x,y,i,ax,ay,flip)=>{
    ctx.save();ctx.translate(x,y);
@@ -21709,9 +21711,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(!imageReady(im))return false;
   const cw=im.naturalWidth/3,ch=im.naturalHeight/2;
   ctx.save();ctx.translate(e.x,monsterArtY(e,g,size));ctx.rotate(sway);if(g.x<e.x)ctx.scale(-1,1);
-  if(e.flash>0)ctx.filter="brightness(1.6) saturate(.75)";else if(e.locked!=null&&e.behavior?.screenPattern)ctx.filter="brightness("+ (1.16+.18*Math.sin(g.time*32)) +")";
+  if(e.flash>.012)ctx.filter="brightness("+(1+Math.min(.21,e.flash*1.9))+") saturate(1.13)";else if(e.locked!=null&&e.behavior?.screenPattern)ctx.filter="brightness("+(1.12+.12*Math.sin(g.time*32))+")";
   ctx.drawImage(im,(cell%3)*cw,Math.floor(cell/3)*ch,cw,ch,-size/2,-size,size,size);
-  if(e.flash>.012){const white=zombieWhiteFrame(im,sheet,cell,cw,ch);if(white){ctx.filter="none";ctx.globalAlpha=g.definition?.design?.arcadeBoss&&e.type==="boss"?Math.min(.39,e.flash*5):(e.flash>.04?.95:Math.min(.72,(e.flash-.012)/.028*.72));ctx.drawImage(white,-size/2,-size,size,size);}}
   ctx.restore();return true;
  }
  function drawBattleWeapon(ctx,w,p){
@@ -21775,7 +21776,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function drawFX(ctx,g,layer,pose){
   for(const f of g.fx){
    if(f.age<0)continue;const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":"front")!==layer)continue;
-   const p=Math.max(0,Math.min(.999,f.age/f.life)),size=clean&&f.kind==="zombieHit"?Math.min(59,f.size||24):f.size||24;
+   const p=Math.max(0,Math.min(.999,f.age/f.life)),size=f.kind==="zombieHit"?Math.min(clean?51:f.critical?77:61,f.size||24):f.size||24;
    ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;
    ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);
    ctx.globalAlpha=p<.45?1:Math.max(0,(1-p)/.55);
@@ -21795,11 +21796,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     ctx.rotate((f.angle||0)+Math.PI);
     const w=size*(1.15-.25*p),i=p<.44?1:p<.78?2:3;
     const wide=f.weapon==="rifle"?w*1.18:w,high=f.weapon==="rifle"?w*.79:w;
-    ctx.filter=p<.22?"brightness(2.8) saturate(.20)":"brightness(1.32) saturate(1.25)";
+    ctx.filter=p<.22?"brightness(1.53) saturate(1.22)":"brightness(1.21) saturate(1.36)";
     croppedFX(ctx,combatFX.hit,i,fxBounds.hit[i],-wide*.5,-high*.5,wide,high);
-    if(p<.38){ctx.save();ctx.filter="brightness(1.65) saturate(.7)";ctx.rotate(Math.PI/2);const core=w*.43;fxFrame(ctx,combatFX.hit,0,-core/2,-core/2,core,"hit");ctx.restore();}
+    if(p<.38){ctx.save();ctx.filter="brightness(1.65) saturate(.7)";ctx.rotate(Math.PI/2);const core=w*.36;fxFrame(ctx,combatFX.hit,0,-core/2,-core/2,core,"hit");ctx.restore();}
     ctx.filter="brightness(1.22) saturate(1.35)";
-    scatterFX(ctx,f,p,w*.82,f.critical?7:f.weapon==="shotgun"?4:5);
+    scatterFX(ctx,f,p,w*.87,f.critical?6:f.weapon==="shotgun"?4:4);
    }else if(f.kind==="wallHit"){
     // Small, muted ricochet must not look like a zombie impact.
     ctx.rotate(f.angle||0);ctx.filter="saturate(.25) brightness(.9)";
@@ -21834,12 +21835,27 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  }
  const coinFXAtlas=battleImage("coinFXAtlas","assets/ui/stage_icons_3x3.png?v=3.94");
  const enemyOrb=battleImage("enemyOrb","assets/effects/enemy_orb.png");
+ const hostileRasters={};
+ function hostilePaint(tone){
+  if(hostileRasters[tone])return hostileRasters[tone];
+  const bitmap=document.createElement("canvas");
+  bitmap.width=enemyOrb.naturalWidth;bitmap.height=enemyOrb.naturalHeight;
+  const raster=bitmap.getContext("2d");if(!raster)return enemyOrb;
+  raster.filter=tone==="ink"?"brightness(.12) saturate(.35)":tone==="frost"?"hue-rotate(124deg) saturate(1.52) brightness(1.45)":"hue-rotate(-61deg) saturate(1.48) brightness(1.34)";
+  raster.drawImage(enemyOrb,0,0);
+  return hostileRasters[tone]=bitmap;
+ }
  function drawProjectile(ctx,b,hostile=false){
   if(b.ended||b.life<=0)return;
-  if(hostile&&imageReady(enemyOrb)){const size=Math.max(20,(b.radius??2)*(b.arcadeOrb?3.65:3));ctx.save();if(b.arcadeOrb||g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1"){const rim=size*1.22;ctx.filter="brightness(.16) saturate(.3)";ctx.drawImage(enemyOrb,b.x-rim/2,b.y-rim/2,rim,rim);}ctx.filter=b.arcadeOrb?(b.arcadeOrb==="split"?"hue-rotate(-27deg) saturate(1.6) brightness(1.48)":"hue-rotate(134deg) saturate(1.4) brightness(1.5)"):"hue-rotate(-28deg) saturate(1.6) brightness(1.2)";ctx.drawImage(enemyOrb,b.x-size/2,b.y-size/2,size,size);ctx.restore();return;}
+  // Always a round shard with an inked rim for hostile fire. Keep our shots long and gold.
+  if(hostile&&imageReady(enemyOrb)){
+   const size=Math.max(22,Math.min(34,(b.radius??2)*3.8)),rim=size*1.23;
+   ctx.drawImage(hostilePaint("ink"),b.x-rim/2,b.y-rim/2,rim,rim);
+   ctx.drawImage(hostilePaint(b.arcadeOrb==="lock"?"frost":"pink"),b.x-size/2,b.y-size/2,size,size);return;
+  }
   const w=hostile?25:b.weapon==="shotgun"?37:b.weapon==="rifle"?48:44,ht=hostile?14:b.weapon==="shotgun"?16:17;
-  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.filter=hostile?"hue-rotate(-28deg) saturate(1.5) brightness(1.25)":"brightness(1.22) saturate(1.28)";
-  bulletFX(ctx,1,-w*.84,0,w,ht);ctx.restore();
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.filter=hostile?"hue-rotate(-61deg) saturate(1.48) brightness(1.34)":"saturate(1.33) brightness(1.10)";
+  bulletFX(ctx,1,-w*.84,0,w,ht*.88);ctx.restore();
  }
  function fiveMenu(){cancelAnimationFrame(raf);screen="fiveMenu";fiveBattle=null;const stages=globalThis.DumshotFive.stages;app.innerHTML='<main class="stageMap" aria-label="대표 5판 테스트"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+mainIcon("back",50)+'</button><div class="mapTitle">대표 5판 테스트</div></div><section style="position:absolute;top:125px;left:23px;right:23px;display:flex;flex-direction:column;align-items:center;gap:12px">'+stages.map((x,i)=>'<button id="five'+i+'" class="rasterButton" data-art="stage" style="width:330px;height:82px;font-size:23px">'+x.label+' · '+x.name+'</button>').join("")+'<button id="normalMap" class="rasterButton" data-art="neutral" style="width:250px;height:70px;margin-top:18px">기존 지도</button></section><small class="mapVersion">'+C.version+'</small></main>';const root=app.querySelector(".stageMap");bind("home",()=>go("home"));bind("normalMap",()=>go("map"));stages.forEach((x,i)=>bind("five"+i,()=>begin("five",x.key)));mainArt().then(a=>{if(root.isConnected)applyMainArt(root,a);}).catch(()=>{});preparePage("battle").catch(()=>{});}
  function begin(mode,n){enterPage("battle",()=>beginReady(mode,n),()=>mode==="five"?fiveMenu():go(mode==="stage"?"map":"home"));}
