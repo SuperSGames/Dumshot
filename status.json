@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:13:15.421Z",
+  "updatedAt": "2026-12-16T06:13:25.424Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,40 +13,122 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 17,
+      "attempt": 18,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-animal / 실제 통로 정체 crate / 해당 장애물 위치 개선",
-        "action": "fix-obstacle-stall",
-        "qualityReasons": [],
-        "cause": null,
-        "source": null,
-        "repairOutcome": null,
-        "error": "invalid dispersed spawn entries"
+        "reason": "잔존 일반 적이 도달하지 못함 / 추격 기동 수정",
+        "action": "repair-idle-pursuit",
+        "qualityReasons": [
+          "FRAGILE_CLEAR",
+          "IDLE_TIMEOUT"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "contact-runner",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 1.9871500000000002,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 2.016260162601626,
+              "after": 1.1693
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.15000000000000002,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [
+            {
+              "gate": "IDLE",
+              "before": 1.9871500000000002,
+              "after": 2
+            }
+          ],
+          "tradeoff": true,
+          "action": "repair-idle-pursuit"
+        },
+        "error": null
       }
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 14,
+      "attempt": 16,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "4회 정체 / 독립 배치 우선",
-        "action": "alternate",
+        "reason": "대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "turret-projectile",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": true,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0.2188,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.09959999999999991,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "rebuild-terminal-pattern"
+        },
         "error": null
       }
     },
