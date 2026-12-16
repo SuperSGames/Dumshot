@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "diversity",
-  "updatedAt": "2026-12-16T06:17:25.483Z",
+  "updatedAt": "2026-12-16T06:17:35.486Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,7 +13,7 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 3,
+      "attempt": 4,
       "budget": 36,
       "winCount": 1,
       "flags": [
@@ -21,15 +21,52 @@
       ],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
+        "action": "terminal-aimed-pressure",
         "qualityReasons": [
-          "NO_CLEAR",
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
         "source": "contact-runner",
-        "repairOutcome": null,
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": true,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 2.024390243902439,
+              "after": 1
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.15000000000000002,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "terminal-aimed-pressure"
+        },
         "error": null
       },
       "best": "won",
@@ -39,7 +76,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 0,
+      "attempt": 1,
       "budget": 36,
       "winCount": 2,
       "flags": [
@@ -47,8 +84,8 @@
       ],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
-        "action": "terminal-aimed-pressure",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
+        "action": "large-motion",
         "qualityReasons": [
           "IDLE_TIMEOUT",
           "TOO_EASY"
@@ -93,7 +130,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "terminal-aimed-pressure"
+          "action": "large-motion"
         },
         "error": null
       },
