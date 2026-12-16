@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "635d5b3cf494e09070c8ab40af845e2bb4e442f4",
   "phase": "browser",
-  "updatedAt": "2026-12-16T14:51:16.079Z",
+  "updatedAt": "2026-12-16T14:51:26.081Z",
   "sampleQualityReady": true,
   "browserComplete": false,
   "stages": [
@@ -42,7 +42,7 @@
       "budget": 36,
       "winCount": 3,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "새 설계 대조군 먼저 실측",
         "action": "control",
@@ -54,9 +54,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 127.59,
+      "hp": 127.58700000000002,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "blast",
@@ -66,7 +67,7 @@
       "budget": 36,
       "winCount": 4,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
@@ -78,9 +79,10 @@
       },
       "best": "won",
       "reused": false,
-      "hp": 99.69,
+      "hp": 99.68750000000001,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "barrage",
