@@ -1,228 +1,63 @@
 {
   "schema": 1,
-  "runId": "49786658956",
-  "runNumber": 105,
+  "runId": "49790691207",
+  "runNumber": 106,
   "runAttempt": 1,
-  "commit": "3bf3baf48c8f518abeb2df7eb9a16bafb56c1e90",
-  "phase": "error",
-  "updatedAt": "2026-12-16T11:40:01.124Z",
-  "sampleQualityReady": false,
+  "commit": "de6aea22d2cc4f83d431e6672c133e6f12efb807",
+  "phase": "analysis",
+  "updatedAt": "2026-12-16T11:55:33.918Z",
+  "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
     {
       "key": "horde",
       "name": "포위망 돌파",
-      "state": "done",
-      "attempt": 8,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 1,
-      "flags": [
-        "ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 무조작 시간 초과 / 마지막 대형 적 이동 범위 확대",
-        "action": "large-motion",
-        "qualityReasons": [
-          "NO_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 1.85525,
-          "after": 1.86815,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 2.5360934959349595,
-              "after": 2.5360934959349595
-            },
-            {
-              "gate": "IDLE",
-              "before": 1.85525,
-              "after": 1.86815
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0.15000000000000002,
-              "after": 0.15000000000000002
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [
-            {
-              "gate": "IDLE",
-              "before": 1.85525,
-              "after": 1.86815
-            }
-          ],
-          "tradeoff": true,
-          "action": "large-motion"
-        },
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 111.03,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserError": "engine quality flags: ONLY_ONE_OR_NO_TESTED_CLEAR_ROUTE"
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     },
     {
       "key": "formation",
       "name": "편대 습격",
-      "state": "done",
-      "attempt": 36,
+      "state": "pending",
+      "attempt": 0,
       "budget": 36,
-      "winCount": 2,
-      "flags": [
-        "IDLE_DEATH_NOT_PROVEN"
-      ],
-      "browser": false,
-      "last": {
-        "reason": "잔존 일반 적이 도달하지 못함 / 추격 기동 수정",
-        "action": "repair-idle-pursuit",
-        "qualityReasons": [
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "turret-projectile",
-        "repairOutcome": {
-          "cause": "IDLE_LARGE_REMAINS",
-          "before": 2,
-          "after": 2,
-          "newFailures": [],
-          "sourceDamage": null,
-          "improved": false,
-          "gateChanges": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "IDLE",
-              "before": 2,
-              "after": 2
-            },
-            {
-              "gate": "TOO_EASY",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "WEAK_SIGNATURE",
-              "before": 0,
-              "after": 0
-            },
-            {
-              "gate": "SIMILAR",
-              "before": 0,
-              "after": 0
-            }
-          ],
-          "regressions": [],
-          "tradeoff": false,
-          "action": "repair-idle-pursuit"
-        },
-        "error": null
-      },
-      "best": "won",
-      "reused": false,
-      "hp": 112.27,
-      "maxHp": 200,
-      "idle": "timeout",
-      "browserError": "engine quality flags: IDLE_DEATH_NOT_PROVEN"
+      "winCount": 0,
+      "flags": [],
+      "browser": false
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 4,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": true,
-      "hp": 99.68750000000001,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     },
     {
       "key": "barrage",
       "name": "교차 탄막 도로",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 36,
-      "winCount": 3,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": true,
-      "hp": 125.55334399999998,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     },
     {
       "key": "boss",
       "name": "호위대 지휘관",
-      "state": "done",
+      "state": "pending",
       "attempt": 0,
       "budget": 16,
-      "winCount": 2,
+      "winCount": 0,
       "flags": [],
-      "browser": true,
-      "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [],
-        "cause": "UNKNOWN",
-        "source": "large-projectile",
-        "repairOutcome": null,
-        "error": null
-      },
-      "best": "won",
-      "reused": true,
-      "hp": 155,
-      "maxHp": 200,
-      "idle": "lost",
-      "browserRepair": null
+      "browser": false
     }
-  ],
-  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
+  ]
 }
