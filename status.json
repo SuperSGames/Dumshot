@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "532ef0994d2eef25872bab4dd6a4ebb18e63f407",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T08:59:33.471Z",
+  "updatedAt": "2026-12-16T08:59:43.471Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,31 +13,102 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 0,
+      "attempt": 4,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실측 contact-runner 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산",
+        "action": "fix-contact-wave",
+        "qualityReasons": [],
+        "cause": null,
+        "source": null,
+        "repairOutcome": null,
+        "error": "invalid dispersed spawn entries"
+      }
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 0,
+      "attempt": 2,
       "budget": 36,
       "winCount": 0,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
+        "action": "terminal-aimed-pressure",
+        "qualityReasons": [
+          "IDLE_TIMEOUT",
+          "TOO_EASY"
+        ],
+        "cause": "IDLE_LARGE_REMAINS",
+        "source": "turret-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [
+            "TOO_EASY"
+          ],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0,
+              "after": 0.09959999999999991
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "terminal-aimed-pressure"
+        },
+        "error": null
+      }
     },
     {
       "key": "blast",
       "name": "폭발통 연쇄 골목",
-      "state": "running",
-      "attempt": 0,
+      "state": "done",
+      "attempt": 1,
       "budget": 36,
-      "winCount": 0,
+      "winCount": 4,
       "flags": [],
-      "browser": false
+      "browser": false,
+      "last": {
+        "reason": "저장된 최선 경험에서 재개",
+        "action": "resume",
+        "qualityReasons": [],
+        "cause": "UNKNOWN",
+        "source": "large-projectile",
+        "repairOutcome": null,
+        "error": null
+      },
+      "best": "won",
+      "reused": false
     },
     {
       "key": "barrage",
