@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "532ef0994d2eef25872bab4dd6a4ebb18e63f407",
   "phase": "browser",
-  "updatedAt": "2026-12-16T09:04:02.929Z",
+  "updatedAt": "2026-12-16T09:04:12.932Z",
   "sampleQualityReady": false,
   "browserComplete": false,
   "stages": [
@@ -145,7 +145,8 @@
       "reused": false,
       "hp": 112.27,
       "maxHp": 200,
-      "idle": "timeout"
+      "idle": "timeout",
+      "browserError": "engine quality flags: IDLE_DEATH_NOT_PROVEN"
     },
     {
       "key": "blast",
@@ -155,7 +156,7 @@
       "budget": 36,
       "winCount": 4,
       "flags": [],
-      "browser": false,
+      "browser": true,
       "last": {
         "reason": "저장된 최선 경험에서 재개",
         "action": "resume",
@@ -167,9 +168,10 @@
       },
       "best": "won",
       "reused": true,
-      "hp": 99.69,
+      "hp": 99.68750000000001,
       "maxHp": 200,
-      "idle": "lost"
+      "idle": "lost",
+      "browserRepair": null
     },
     {
       "key": "barrage",
