@@ -1,21 +1,21 @@
 {
-  "runId": "49735775379",
-  "sha": "2e53ef73e9d604e512da59a6e67c3e903ff54a7e",
-  "updatedAt": "2026-12-16T06:33:26.317Z",
+  "runId": "49758839837",
+  "sha": "532ef0994d2eef25872bab4dd6a4ebb18e63f407",
+  "updatedAt": "2026-12-16T08:59:53.453Z",
   "total": 1,
   "complete": 1,
   "passed": 0,
   "stages": [
     {
-      "runId": "49735775379",
-      "sha": "2e53ef73e9d604e512da59a6e67c3e903ff54a7e",
-      "version": "5.34",
+      "runId": "49758839837",
+      "sha": "532ef0994d2eef25872bab4dd6a4ebb18e63f407",
+      "version": "5.36",
       "sourceAudit": "crowd-navigation-4",
       "sourceSteps": 7248,
       "id": "3-1",
       "display": "1-6",
       "token": "1:42:3-1:0:15:crowd-navigation-2",
-      "startedAt": "2026-12-16T06:33:09.177Z",
+      "startedAt": "2026-12-16T08:59:36.523Z",
       "rows": [
         {
           "build": "primary",
@@ -29,7 +29,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 393
+          "ms": 562
         },
         {
           "build": "primary",
@@ -43,7 +43,7 @@
           "hp": 156.27499999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 373
+          "ms": 588
         },
         {
           "build": "primary",
@@ -57,7 +57,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 242
+          "ms": 358
         },
         {
           "build": "primary",
@@ -71,7 +71,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 303
+          "ms": 441
         },
         {
           "build": "primary",
@@ -83,165 +83,165 @@
           "kills": 111,
           "escaped": 0,
           "hp": 135.64999999999992,
+          "stuck": null,
+          "overlap": null,
+          "ms": 376
+        },
+        {
+          "build": "primary",
+          "seed": 12345,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "ticks": 2917,
+          "spawned": 111,
+          "kills": 107,
+          "escaped": 0,
+          "hp": 0,
+          "stuck": null,
+          "overlap": null,
+          "ms": 300
+        },
+        {
+          "build": "primary",
+          "seed": 289971689,
+          "mode": "real-no-input",
+          "result": "timeout",
+          "ticks": 4500,
+          "spawned": 111,
+          "kills": 109,
+          "escaped": 0,
+          "hp": 14.787500000000037,
+          "stuck": null,
+          "overlap": null,
+          "ms": 259
+        },
+        {
+          "build": "primary",
+          "seed": 289971689,
+          "mode": "authored",
+          "result": "won",
+          "ticks": 2517,
+          "spawned": 111,
+          "kills": 111,
+          "escaped": 0,
+          "hp": 158.33749999999998,
+          "stuck": null,
+          "overlap": null,
+          "ms": 307
+        },
+        {
+          "build": "primary",
+          "seed": 289971689,
+          "mode": "fixed-origin",
+          "result": "timeout",
+          "ticks": 4500,
+          "spawned": 111,
+          "kills": 109,
+          "escaped": 0,
+          "hp": 14.787500000000037,
+          "stuck": null,
+          "overlap": null,
+          "ms": 251
+        },
+        {
+          "build": "primary",
+          "seed": 314159265,
+          "mode": "real-no-input",
+          "result": "lost",
+          "ticks": 2876,
+          "spawned": 111,
+          "kills": 107,
+          "escaped": 0,
+          "hp": 0,
+          "stuck": null,
+          "overlap": null,
+          "ms": 252
+        },
+        {
+          "build": "primary",
+          "seed": 314159265,
+          "mode": "authored",
+          "result": "won",
+          "ticks": 2534,
+          "spawned": 111,
+          "kills": 111,
+          "escaped": 0,
+          "hp": 135.64999999999992,
+          "stuck": null,
+          "overlap": null,
+          "ms": 290
+        },
+        {
+          "build": "primary",
+          "seed": 314159265,
+          "mode": "fixed-origin",
+          "result": "lost",
+          "ticks": 2876,
+          "spawned": 111,
+          "kills": 107,
+          "escaped": 0,
+          "hp": 0,
+          "stuck": null,
+          "overlap": null,
+          "ms": 253
+        },
+        {
+          "build": "primary",
+          "seed": 987654321,
+          "mode": "real-no-input",
+          "result": "timeout",
+          "ticks": 4500,
+          "spawned": 111,
+          "kills": 109,
+          "escaped": 0,
+          "hp": 14.787500000000037,
+          "stuck": null,
+          "overlap": null,
+          "ms": 249
+        },
+        {
+          "build": "primary",
+          "seed": 987654321,
+          "mode": "authored",
+          "result": "won",
+          "ticks": 2517,
+          "spawned": 111,
+          "kills": 111,
+          "escaped": 0,
+          "hp": 158.33749999999998,
+          "stuck": null,
+          "overlap": null,
+          "ms": 286
+        },
+        {
+          "build": "primary",
+          "seed": 987654321,
+          "mode": "fixed-origin",
+          "result": "timeout",
+          "ticks": 4500,
+          "spawned": 111,
+          "kills": 109,
+          "escaped": 0,
+          "hp": 14.787500000000037,
+          "stuck": null,
+          "overlap": null,
+          "ms": 250
+        },
+        {
+          "build": "minimum",
+          "seed": 42,
+          "mode": "real-no-input",
+          "result": "lost",
+          "ticks": 3226,
+          "spawned": 111,
+          "kills": 107,
+          "escaped": 0,
+          "hp": 0,
           "stuck": null,
           "overlap": null,
           "ms": 261
         },
         {
-          "build": "primary",
-          "seed": 12345,
-          "mode": "fixed-origin",
-          "result": "lost",
-          "ticks": 2917,
-          "spawned": 111,
-          "kills": 107,
-          "escaped": 0,
-          "hp": 0,
-          "stuck": null,
-          "overlap": null,
-          "ms": 203
-        },
-        {
-          "build": "primary",
-          "seed": 289971689,
-          "mode": "real-no-input",
-          "result": "timeout",
-          "ticks": 4500,
-          "spawned": 111,
-          "kills": 109,
-          "escaped": 0,
-          "hp": 14.787500000000037,
-          "stuck": null,
-          "overlap": null,
-          "ms": 166
-        },
-        {
-          "build": "primary",
-          "seed": 289971689,
-          "mode": "authored",
-          "result": "won",
-          "ticks": 2517,
-          "spawned": 111,
-          "kills": 111,
-          "escaped": 0,
-          "hp": 158.33749999999998,
-          "stuck": null,
-          "overlap": null,
-          "ms": 205
-        },
-        {
-          "build": "primary",
-          "seed": 289971689,
-          "mode": "fixed-origin",
-          "result": "timeout",
-          "ticks": 4500,
-          "spawned": 111,
-          "kills": 109,
-          "escaped": 0,
-          "hp": 14.787500000000037,
-          "stuck": null,
-          "overlap": null,
-          "ms": 168
-        },
-        {
-          "build": "primary",
-          "seed": 314159265,
-          "mode": "real-no-input",
-          "result": "lost",
-          "ticks": 2876,
-          "spawned": 111,
-          "kills": 107,
-          "escaped": 0,
-          "hp": 0,
-          "stuck": null,
-          "overlap": null,
-          "ms": 169
-        },
-        {
-          "build": "primary",
-          "seed": 314159265,
-          "mode": "authored",
-          "result": "won",
-          "ticks": 2534,
-          "spawned": 111,
-          "kills": 111,
-          "escaped": 0,
-          "hp": 135.64999999999992,
-          "stuck": null,
-          "overlap": null,
-          "ms": 195
-        },
-        {
-          "build": "primary",
-          "seed": 314159265,
-          "mode": "fixed-origin",
-          "result": "lost",
-          "ticks": 2876,
-          "spawned": 111,
-          "kills": 107,
-          "escaped": 0,
-          "hp": 0,
-          "stuck": null,
-          "overlap": null,
-          "ms": 169
-        },
-        {
-          "build": "primary",
-          "seed": 987654321,
-          "mode": "real-no-input",
-          "result": "timeout",
-          "ticks": 4500,
-          "spawned": 111,
-          "kills": 109,
-          "escaped": 0,
-          "hp": 14.787500000000037,
-          "stuck": null,
-          "overlap": null,
-          "ms": 168
-        },
-        {
-          "build": "primary",
-          "seed": 987654321,
-          "mode": "authored",
-          "result": "won",
-          "ticks": 2517,
-          "spawned": 111,
-          "kills": 111,
-          "escaped": 0,
-          "hp": 158.33749999999998,
-          "stuck": null,
-          "overlap": null,
-          "ms": 192
-        },
-        {
-          "build": "primary",
-          "seed": 987654321,
-          "mode": "fixed-origin",
-          "result": "timeout",
-          "ticks": 4500,
-          "spawned": 111,
-          "kills": 109,
-          "escaped": 0,
-          "hp": 14.787500000000037,
-          "stuck": null,
-          "overlap": null,
-          "ms": 166
-        },
-        {
-          "build": "minimum",
-          "seed": 42,
-          "mode": "real-no-input",
-          "result": "lost",
-          "ticks": 3226,
-          "spawned": 111,
-          "kills": 107,
-          "escaped": 0,
-          "hp": 0,
-          "stuck": null,
-          "overlap": null,
-          "ms": 169
-        },
-        {
           "build": "minimum",
           "seed": 42,
           "mode": "authored",
@@ -253,7 +253,7 @@
           "hp": 156.27499999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 189
+          "ms": 284
         },
         {
           "build": "minimum",
@@ -267,7 +267,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 169
+          "ms": 254
         },
         {
           "build": "minimum",
@@ -281,7 +281,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 169
+          "ms": 249
         },
         {
           "build": "minimum",
@@ -295,7 +295,7 @@
           "hp": 135.64999999999992,
           "stuck": null,
           "overlap": null,
-          "ms": 196
+          "ms": 290
         },
         {
           "build": "minimum",
@@ -309,7 +309,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 169
+          "ms": 254
         },
         {
           "build": "minimum",
@@ -323,7 +323,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 166
+          "ms": 248
         },
         {
           "build": "minimum",
@@ -337,7 +337,7 @@
           "hp": 158.33749999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 189
+          "ms": 278
         },
         {
           "build": "minimum",
@@ -351,7 +351,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 168
+          "ms": 248
         },
         {
           "build": "minimum",
@@ -365,7 +365,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 176
+          "ms": 251
         },
         {
           "build": "minimum",
@@ -379,7 +379,7 @@
           "hp": 135.64999999999992,
           "stuck": null,
           "overlap": null,
-          "ms": 198
+          "ms": 288
         },
         {
           "build": "minimum",
@@ -393,7 +393,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 172
+          "ms": 255
         },
         {
           "build": "minimum",
@@ -407,7 +407,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 168
+          "ms": 259
         },
         {
           "build": "minimum",
@@ -421,7 +421,7 @@
           "hp": 158.33749999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 192
+          "ms": 303
         },
         {
           "build": "minimum",
@@ -435,7 +435,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 170
+          "ms": 250
         }
       ],
       "complete": true,
@@ -446,7 +446,7 @@
       "overlap": 0,
       "timeouts": 8,
       "escaped": 0,
-      "finishedAt": "2026-12-16T06:33:15.234Z"
+      "finishedAt": "2026-12-16T08:59:45.549Z"
     }
   ]
 }
