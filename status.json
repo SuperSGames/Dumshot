@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "d224eddb92f6efdab9cf4118223e617dada90671",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T11:29:30.929Z",
+  "updatedAt": "2026-12-16T11:29:40.934Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -78,7 +78,7 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 18,
+      "attempt": 19,
       "budget": 36,
       "winCount": 0,
       "flags": [],
