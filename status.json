@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "79020ea11596065ea574106781a83b12cee6821e",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:08:40.120Z",
+  "updatedAt": "2026-12-16T06:08:50.122Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -36,21 +36,57 @@
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 25,
+      "attempt": 27,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "기존 실측 대조군",
-        "action": "control",
+        "reason": "시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치",
+        "action": "expose-terminal-large",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "large-projectile",
-        "repairOutcome": null,
+        "source": "turret-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 2,
+          "after": 2,
+          "newFailures": [],
+          "sourceDamage": null,
+          "improved": true,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0.2188,
+              "after": 0
+            },
+            {
+              "gate": "IDLE",
+              "before": 2,
+              "after": 2
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.09959999999999991,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 0,
+              "after": 0
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [],
+          "tradeoff": false,
+          "action": "expose-terminal-large"
+        },
         "error": null
       }
     },
@@ -58,22 +94,67 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 15,
+      "attempt": 16,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "4회 정체 / 독립 배치 우선",
-        "action": "alternate",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
+        "action": "rebuild-terminal-pattern",
         "qualityReasons": [
+          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT",
-          "TOO_EASY",
           "WEAK_SIGNATURE"
         ],
         "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-walker",
-        "repairOutcome": null,
+        "source": "large-projectile",
+        "repairOutcome": {
+          "cause": "IDLE_LARGE_REMAINS",
+          "before": 1.97,
+          "after": 1.97,
+          "newFailures": [
+            "FRAGILE_CLEAR"
+          ],
+          "sourceDamage": null,
+          "improved": false,
+          "gateChanges": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 1
+            },
+            {
+              "gate": "IDLE",
+              "before": 1.97,
+              "after": 1.97
+            },
+            {
+              "gate": "TOO_EASY",
+              "before": 0.13,
+              "after": 0
+            },
+            {
+              "gate": "WEAK_SIGNATURE",
+              "before": 1,
+              "after": 1
+            },
+            {
+              "gate": "SIMILAR",
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "regressions": [
+            {
+              "gate": "CLEAR",
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "tradeoff": true,
+          "action": "rebuild-terminal-pattern"
+        },
         "error": null
       }
     },
