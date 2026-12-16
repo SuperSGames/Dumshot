@@ -579,7 +579,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.50";
+  const version="5.51";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -21785,13 +21785,25 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  // Genuine enemy deaths are the remaining "death" events (never infer a kill from paint).
  function paintedFXFamily(f){
   if(f.kind!=="death")return "";
+  if(f.life===.82&&f.size===250)return "boss";
   if(f.life===.30)return "barrel";
   if(f.life===.24&&f.size===112)return "barrelSatellite";
   if(f.life===.27&&f.size===135)return "turret";
   if((f.life===.28&&f.size===210)||(f.life===.31&&f.size===228))return "skill";
   return "kill";
  }
+ // Only real blast events get a beat. The secondary ring crests later; damage and initial spark are immediate.
+ function blastBeat(f,memo){
+  let beat=0;
+  for(const prior of memo)if(Math.abs(prior.f.age-f.age)<.001&&Math.hypot(prior.f.x-f.x,prior.f.y-f.y)<=152)beat=Math.max(beat,Math.min(2,prior.beat+1));
+  memo.push({f,beat});return beat;
+ }
+ function paintedBlastFrame(p,beat){
+  const delay=beat*.13;
+  return p<.19+delay?0:p<.52+delay*.72?1:2;
+ }
  function drawFX(ctx,g,layer,pose){
+  const blastMemo=[];
   for(const f of g.fx){
    if(f.age<0)continue;const family=paintedFXFamily(f),sheet=imageReady(paintedImpact);const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":sheet&&["barrel","barrelSatellite","turret","skill"].includes(family)?"ground":"front")!==layer)continue;
    const p=Math.max(0,Math.min(.999,f.age/f.life)),size=f.kind==="zombieHit"?Math.min(clean?51:f.critical?77:61,f.size||24):f.size||24;
@@ -21801,7 +21813,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(sheet&&family){
     if(family==="barrelSatellite"){ctx.restore();continue;}
     const smoke=p>.64,visible=1-Math.max(0,p-.42)/.58;
-    if(family==="kill"){
+    if(family==="boss"){
+     // A small bright catch, then a distinct two-part breakup, without camera shake or field whiteout.
+     const frame=p<.11?0:p<.40?1:2;
+     if(p<.13){ctx.globalAlpha=1-p/.13;ctx.filter="brightness(1.32)";paintImpact(ctx,0,0,124+p*240);ctx.filter="none";}
+     ctx.globalAlpha=Math.max(0,1-Math.max(0,p-.33)/.63)*.89;
+     ctx.rotate(-.17+p*.24);paintImpact(ctx,1,frame,194+p*143);
+     if(p>.16&&p<.63){ctx.rotate(.9);ctx.globalAlpha=(1-p)*.46;paintImpact(ctx,2,p<.34?1:2,190+p*180);}
+    }else if(family==="kill"){
      // Quick dark catch → red break → flying solids with the middle clear.
      const frame=p<.14?0:p<.47?1:2,large=size>=210;
      const w=Math.min(size,large?236:148)*(.77+p*.56);
@@ -21811,8 +21830,17 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     }else{
      // Paint a transparent-center blast below living actors. Only genuine prop explosions
      // choose this ring. Strip duplicate satellites, but keep each actual chained barrel center.
-     const frame=p<.17?0:p<.58?1:2;
-     const w=Math.min(size,family==="barrel"?255:family==="turret"?136:190)*(.61+p*.74);
+     const beat=family==="barrel"?blastBeat(f,blastMemo):0;
+     const frame=paintedBlastFrame(p,beat);
+     const w=Math.min(size,family==="barrel"?239:family==="turret"?136:190)*(.58+p*.78);
+     if(family==="barrel"&&p<.14){ctx.filter="brightness(1.27)";ctx.globalAlpha=1-p*4;paintImpact(ctx,0,0,57+p*230);ctx.filter="none";}
+     if(family==="barrel"&&p>.17&&p<.65){
+      // Existing hand-painted red fragments fan out beyond the amber ring, behind actors and enemy fire.
+      const q=(p-.17)/.48;
+      ctx.save();ctx.rotate((f.id%7-3)*.24+q*.18);
+      ctx.globalAlpha=Math.min(.64,q*4)*(1-q*.77);
+      paintImpact(ctx,1,2,w*(1.01+q*.42));ctx.restore();
+     }
      if(family==="turret")ctx.filter="saturate(.61) brightness(.88)";
      if(family==="skill")ctx.filter="hue-rotate(124deg) saturate(.72) brightness(.94)";
      ctx.globalAlpha=Math.min(1,visible)*(family==="barrel"?.97:.83);
@@ -21839,10 +21867,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     scatterFX(ctx,f,p,size*.48,3);
    }else if(f.kind==="zombieHit"){
     if(sheet){
-     const phase=p<.22?0:p<.58?1:2;
-     const w=(size+12)*(phase===1?.91:phase===0?.87:1.04);
+     const phase=p<.20?0:p<.53?1:2;
+     const w=(size+12)*(phase===0?1.04:phase===1?.89:.87);
      ctx.rotate((f.angle||0)+Math.PI);
-     ctx.globalAlpha=Math.min(1,1.12-p*.88);
+     ctx.globalAlpha=phase===0?1:Math.max(0,1.03-p);
+     if(phase===0)ctx.filter="brightness(1.32) saturate(.85)";
      paintImpact(ctx,0,phase,w);
      ctx.restore();continue;
     }
@@ -21955,11 +21984,23 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     ctx.lineWidth=7;ctx.strokeStyle="#311809";ctx.stroke();
     ctx.lineWidth=3;ctx.strokeStyle="#ffcb85";ctx.stroke();ctx.restore();return true;
   }
-  let keyboardMoving=false;
+  let keyboardMoving=false,heardFx=0,lastImpactAt=-Infinity;
   function frame(t){if(screen!=="battle"||paused||!root.isConnected)return;
    const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;
    const kx=Number(keys.has("ArrowRight")||keys.has("d"))-Number(keys.has("ArrowLeft")||keys.has("a")),ky=Number(keys.has("ArrowDown")||keys.has("s"))-Number(keys.has("ArrowUp")||keys.has("w")),kn=Math.hypot(kx,ky);if(!kn&&keyboardMoving){keyboardMoving=false;if(!drag&&!releasePending){g.targetX=g.x;g.targetY=g.y;}}
    accumulator+=dt;while(accumulator+1e-9>=C.TICK&&!g.result){const saved=g.endless?.checkpointTick;if(kn&&!drag){const m=g.stats.speed*C.TICK/kn;g.targetX=g.x+kx*m;g.targetY=g.y+ky*m;keyboardMoving=true;}(fiveBattle?fiveBattle.bridge.step(g,C.TICK):C.step(g,C.TICK));if(releasePending){releasePending=false;g.targetX=g.x;g.targetY=g.y;}if(g.endless&&(saved!==g.endless.checkpointTick||g.tick%60===0)){C.bankEndless(s,g);persist();}accumulator-=C.TICK;}
+   // Observe new battle events once, never feed sound decisions back into combat.
+   let soundHit=0,soundBreak=0,soundBoss=false;
+   for(const f of g.fx)if(f.id>heardFx&&f.age<.10){
+    const type=paintedFXFamily(f);
+    if(type==="boss")soundBoss=true;
+    else if(type==="barrel"||type==="turret"||type==="skill")soundBreak++;
+    else if(f.kind==="zombieHit"||type==="kill")soundHit++;
+   }
+   heardFx=g.fxId;
+   if(soundBoss||soundBreak||(soundHit&&t-lastImpactAt>=76)){
+    battleImpactSound(soundBoss?"boss":soundBreak?"blast":"hit",soundBreak);lastImpactAt=t;
+   }
    const blend=Math.max(0,Math.min(1,accumulator/C.TICK));pose.renderX=g.x;pose.renderY=g.y;ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";paintGround(ctx,g);drawFX(ctx,g,"ground");if(g.definition?.design?.arcadeBoss)drawArcadeBossTelegraph(ctx,g);
    for(const o of g.obstacles){if(o.kind==="turret_base")continue;const q=C.obstacleRect(g,o);if(q.y<680&&q.y+q.h>0)drawContactShadow(ctx,q.x+q.w/2,q.y+q.h*.81,q.w*.39,q.h*.095,.85);}
    for(const t of g.turrets){const q=C.turretCenter(g,t);if(q.y>-C.TILE&&q.y<680+C.TILE)drawContactShadow(ctx,q.x,q.y+C.TILE*.31,C.TILE*.35,C.TILE*.105,.9);}
@@ -22032,6 +22073,23 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  addEventListener("pointerdown",unlockSlotAudio,{passive:true});
  function slotSound(kind){if(!prefs.sfx||!slotAudio||slotAudio.state!=="running")return;try{const ac=slotAudio,t=ac.currentTime;const notes=kind==="jackpot"?[[0,523,.13,.075],[.12,659,.13,.075],[.24,784,.15,.075],[.38,1047,.32,.10]]:kind==="pair"?[[0,520,.09,.05],[.10,780,.16,.06]]:kind==="stop"?[[0,150,.10,.11],[0,430,.055,.035]]:kind==="anticipate"?[[0,330,.14,.04],[.16,440,.19,.05]]:[[0,210,.023,.025]];
   for(const [offset,hz,duration,volume] of notes){const osc=ac.createOscillator(),gain=ac.createGain(),at=t+offset;osc.type=kind==="tick"?"triangle":kind==="stop"?"triangle":"sine";osc.frequency.setValueAtTime(hz,at);if(kind==="stop")osc.frequency.exponentialRampToValueAtTime(hz*.60,at+duration);gain.gain.setValueAtTime(.001,at);gain.gain.linearRampToValueAtTime(volume,at+.006);gain.gain.exponentialRampToValueAtTime(.001,at+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(at);osc.stop(at+duration+.01);}}catch{}}
+ // Short original synthesized impacts. No per-bullet sound pileup; follow the existing SFX switch.
+ function battleImpactSound(kind,count){
+  if(!prefs.sfx||!slotAudio||slotAudio.state!=="running")return;
+  try{
+   const ac=slotAudio,t=ac.currentTime;
+   const beats=kind==="boss"?[[0,165,60,.15,.12],[.095,102,39,.19,.10]]:
+    kind==="blast"?Array.from({length:Math.min(3,count)},(_,i)=>[i*.041,143+i*20,54+i*7,.105,.081]):
+    [[0,388,126,.045,.053],[0,760,420,.019,.016]];
+   for(const [offset,a,b,span,vol] of beats){
+    const at=t+offset,osc=ac.createOscillator(),gain=ac.createGain();osc.type="triangle";
+    osc.frequency.setValueAtTime(a,at);osc.frequency.exponentialRampToValueAtTime(b,at+span);
+    gain.gain.setValueAtTime(.001,at);gain.gain.linearRampToValueAtTime(vol,at+.004);
+    gain.gain.exponentialRampToValueAtTime(.001,at+span);
+    osc.connect(gain);gain.connect(ac.destination);osc.start(at);osc.stop(at+span+.005);
+   }
+  }catch{}
+ }
  function slotVibrate(pattern){if(prefs.vibration)try{navigator.vibrate?.(pattern);}catch{}}
  // Presentation only: calculate the stats using the same real battle initialiser.
  function slotGrowthPreview(s,id){
