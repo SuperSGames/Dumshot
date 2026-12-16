@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1dc1a985de7766fd5ae4a2bb0752aec4263ddada",
   "phase": "analysis",
-  "updatedAt": "2026-12-16T06:15:05.454Z",
+  "updatedAt": "2026-12-16T06:15:15.456Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -13,36 +13,33 @@
       "key": "horde",
       "name": "포위망 돌파",
       "state": "running",
-      "attempt": 28,
+      "attempt": 30,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "저장된 최선 경험에서 재개",
-        "action": "resume",
-        "qualityReasons": [
-          "FRAGILE_CLEAR",
-          "IDLE_TIMEOUT"
-        ],
-        "cause": "IDLE_LARGE_REMAINS",
-        "source": "contact-runner",
+        "reason": "직전 실패 원인 직접 수정: MEASURED_contact-runner / 실측 contact-runner 접촉 피해 / 해당 적의 추격 속도·출현 밀도 분산",
+        "action": "fix-contact-wave",
+        "qualityReasons": [],
+        "cause": null,
+        "source": null,
         "repairOutcome": null,
-        "error": null
+        "error": "invalid dispersed spawn entries"
       }
     },
     {
       "key": "formation",
       "name": "편대 습격",
       "state": "running",
-      "attempt": 27,
+      "attempt": 28,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "시간초과 잔존 대형 적 / 고정 사각지대 축소 및 공격 재배치",
-        "action": "expose-terminal-large",
+        "reason": "무조작 생존 / 추적·압박 강화",
+        "action": "scale:large",
         "qualityReasons": [
           "IDLE_TIMEOUT"
         ],
@@ -54,11 +51,11 @@
           "after": 2,
           "newFailures": [],
           "sourceDamage": null,
-          "improved": true,
+          "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
-              "before": 0.2188,
+              "before": 0,
               "after": 0
             },
             {
@@ -68,7 +65,7 @@
             },
             {
               "gate": "TOO_EASY",
-              "before": 0.09959999999999991,
+              "before": 0,
               "after": 0
             },
             {
@@ -84,7 +81,7 @@
           ],
           "regressions": [],
           "tradeoff": false,
-          "action": "expose-terminal-large"
+          "action": "scale:large"
         },
         "error": null
       }
@@ -93,17 +90,17 @@
       "key": "blast",
       "name": "폭발통 연쇄 골목",
       "state": "running",
-      "attempt": 16,
+      "attempt": 17,
       "budget": 36,
       "winCount": 0,
       "flags": [],
       "browser": false,
       "last": {
-        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 사각지대 / 예고 후 조준하는 상단 순찰 패턴으로 교체",
-        "action": "rebuild-terminal-pattern",
+        "reason": "직전 실패 원인 직접 수정: IDLE_LARGE_REMAINS / 대형 적 조준 사각지대 / 예고 후 추적 조준, 회피 가능",
+        "action": "terminal-aimed-pressure",
         "qualityReasons": [
-          "FRAGILE_CLEAR",
           "IDLE_TIMEOUT",
+          "TOO_EASY",
           "WEAK_SIGNATURE"
         ],
         "cause": "IDLE_LARGE_REMAINS",
@@ -112,16 +109,14 @@
           "cause": "IDLE_LARGE_REMAINS",
           "before": 1.97,
           "after": 1.97,
-          "newFailures": [
-            "FRAGILE_CLEAR"
-          ],
+          "newFailures": [],
           "sourceDamage": null,
           "improved": false,
           "gateChanges": [
             {
               "gate": "CLEAR",
               "before": 0,
-              "after": 1
+              "after": 0
             },
             {
               "gate": "IDLE",
@@ -131,7 +126,7 @@
             {
               "gate": "TOO_EASY",
               "before": 0.13,
-              "after": 0
+              "after": 0.13
             },
             {
               "gate": "WEAK_SIGNATURE",
@@ -144,15 +139,9 @@
               "after": 0
             }
           ],
-          "regressions": [
-            {
-              "gate": "CLEAR",
-              "before": 0,
-              "after": 1
-            }
-          ],
-          "tradeoff": true,
-          "action": "rebuild-terminal-pattern"
+          "regressions": [],
+          "tradeoff": false,
+          "action": "terminal-aimed-pressure"
         },
         "error": null
       }
