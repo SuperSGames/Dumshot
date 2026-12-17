@@ -226,7 +226,7 @@ for(const d of drafts){
   const outcomes=mandatory.map(row=>({policy:row.policy,shopSeed:row.shopSeed,mode:row.mode,build:row.build,coins:row.coins,
    active:row.answer?.result??null,idle:row.idle?.result??null,
    activeDiagnosis:row.answer?.diagnostic??null,idleDiagnosis:row.idle?.diagnostic??null,
-   ...(damageProbe?{activeAttribution:damageProbe.summarizeDamage(row.answer?.trace??[]),idleAttribution:damageProbe.summarizeDamage(row.idle?.trace??[])}:{}),
+   ...(damageProbe?{activeAttribution:damageProbe.summarizeDamage(row.answer?.trace??[]),idleAttribution:damageProbe.summarizeDamage(row.idle?.trace??[]),observedContactPressure:damageProbe.contactPressure(row.answer?.trace??[])}:{}),
    activePressure:row.answer?.trace?.filter(e=>e.event==='pressure-loss').sort((a,b)=>b.weight-a.weight||a.tick-b.tick).slice(0,8)??[],
    idleAttacks:liveEmissions(row.idle?.trace).slice(0,28)}));
   const evidence=evidenceFor(mandatory);
