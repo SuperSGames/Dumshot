@@ -17,6 +17,10 @@ if(probeProfiles){
  a(!process.env.PROPOSALS&&!args.some(x=>['--fail-on-gate','--fail-on-idle','--counterplay-witnesses','--movement-witnesses','--holdout-missing-radius','--alternate-growth'].includes(x)),'profile probes are read-only diagnostics, not proof gates or candidate writers');
 }
 const attribution=args.includes('--damage-attribution');
+const room=args.includes('--warning-room');
+if(room)a(!!probeProfiles,'warning room is read-only');
+const roomProbe=room?require('./warning-room.cjs'):null;
+
 if(attribution)a(!!probeProfiles,'damage attribution is a read-only profile diagnostic');
 const damageProbe=attribution?require('./damage-attribution.cjs'):null;
 const savedProbeFiles=args.filter(x=>x.startsWith('--probe-evidence=')).map(x=>x.slice('--probe-evidence='.length));
@@ -38,7 +42,7 @@ probe=mark(probe,'event:"arcade-warning",key:e.arcadeVolley.key','event:"arcade-
 if(counterplay)probe=mark(probe,'g.spawnIndex++;spawn(g,event[1],event);if(event[1]==="boss")',
  'g.spawnIndex++;spawn(g,event[1],event);if(g.trace&&g.enemies.at(-1))g.enemies.at(-1).labSpawnIndex=g.spawnIndex-1;if(event[1]==="boss")');
 if(damageProbe)probe=damageProbe.instrumentDamage(probe);
-const C=new Function(probe.replace("return {playtestHasCatalog:","return {createBattle,playtestHasCatalog:")+'})();return C;')();
+const C=new Function(probe.replace("return {playtestHasCatalog:",room?"return {createBattle,visibleSegment,playtestHasCatalog:":"return {createBattle,playtestHasCatalog:")+'})();return C;')();
 const map=C.atlasGrow(50,180,0,18).items.map(v=>v.n);
 const requested=process.env.STAGES?.split(',').map(x=>x.trim()).filter(Boolean);
 if(requested){
@@ -61,7 +65,7 @@ function replay(n,state,mode,definition){
  const g=definition?C.createBattle(state,'stage',n,definition):C.start(state,'stage',n);a(g,'Shortest path must actually be open');
  g.labNoFX=true;g.trace=[];
  const route=g.definition.route;let i=0, first=null,drift=0, minHp=g.hp, minBeforePickup=g.hp, followed=false;
- const damage=[];let pathNearBlocked=0;
+ const damage=[],rooms=[];let pathNearBlocked=0;
  while(g.tick<7200&&!g.result){
   if(mode!=='idle'){
    while(route[i+1]?.[0]<=g.tick)i++;[,g.targetX,g.targetY]=route[i];
@@ -91,7 +95,12 @@ function replay(n,state,mode,definition){
   }
   if(mode!=='idle'&&g.tick%20===0&&C.blocked(g,g.targetX,g.targetY))pathNearBlocked++;
   const lastHp=g.hp;
+  const traceStart=g.trace.length;
   C.step(g,C.TICK);
+  if(roomProbe)for(const w of g.trace.slice(traceStart)){
+   const r=roomProbe.warningRoom(w,g,(x,y)=>C.blocked(g,x,y),(x,y,tx,ty)=>C.visibleSegment(g,x,y,tx,ty,12));
+   if(r&&rooms.length<240)rooms.push({event:'lab-warning-room',...r});
+  }
   if(g.hp<lastHp-.5){
    const observation={tick:g.tick,x:Math.round(g.x),y:Math.round(g.y),weight:Math.round(lastHp-g.hp)};
    damage.push(observation);
@@ -108,6 +117,7 @@ function replay(n,state,mode,definition){
    drift=Math.max(drift,Math.hypot(boss.x-first.x,boss.y-first.y),Math.abs(g.distance-first.distance));
   }
  }
+ if(rooms.length)g.trace.push(...rooms);
  return {g,result:g.result,hp:g.hp,minHp,minBeforePickup,max:g.maxHp,tick:g.tick,first,drift,
    waves:g.trace.filter(e=>['finale-support','finale-reserve'].includes(e.event)).length,
    warnings:g.trace.filter(e=>e.event==='arcade-warning').length,diagnostic:inspectCombat(g,{minHp,damage,pathNearBlocked})};
@@ -229,6 +239,8 @@ for(const d of drafts){
    activeDiagnosis:row.answer?.diagnostic??null,idleDiagnosis:row.idle?.diagnostic??null,
    ...(damageProbe?{activeAttribution:damageProbe.summarizeDamage(row.answer?.trace??[]),idleAttribution:damageProbe.summarizeDamage(row.idle?.trace??[]),observedContactPressure:damageProbe.contactPressure(row.answer?.trace??[])}:{}),
    activePressure:row.answer?.trace?.filter(e=>e.event==='pressure-loss').sort((a,b)=>b.weight-a.weight||a.tick-b.tick).slice(0,8)??[],
+   ...(roomProbe?{activeWarningRoom:row.answer?.trace?.filter(x=>x.event==='lab-warning-room').slice(-12)??[],
+     idleWarningRoom:row.idle?.trace?.filter(x=>x.event==='lab-warning-room').slice(-12)??[]}:{}),
    idleAttacks:liveEmissions(row.idle?.trace).slice(0,28)}));
   const evidence=evidenceFor(mandatory);
   const failures=baseline.errors.filter(e=>e.mode!=='extended').map(({policy,reason,predecessor,error})=>({policy,reason,predecessor,error}));
