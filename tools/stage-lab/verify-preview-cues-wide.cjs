@@ -7,7 +7,15 @@ const args=process.argv.slice(2), input=args.find(x=>!x.startsWith('--'))||p.joi
 const retryFlags=args.filter(x=>x.startsWith('--predecessor-retries'));
 a(retryFlags.length<=1&&(!retryFlags.length||/^--predecessor-retries=[0-8]$/.test(retryFlags[0])),'use --predecessor-retries=0..8');
 const retries=retryFlags.length?Number(retryFlags[0].at(-1)):4;
-const counterplay=args.includes('--counterplay-witnesses');
+const probeFlags=args.filter(x=>x.startsWith('--profile-probe'));
+a(probeFlags.length<=1&&(!probeFlags.length||probeFlags[0].startsWith('--profile-probe=')),'provide one --profile-probe=name list');
+const extraProfiles=new Set(['weapon','shotgun','rifle','split','skill','mixed']);
+const probeProfiles=probeFlags.length?probeFlags[0].slice('--profile-probe='.length).split(',').map(x=>x.trim()):null;
+if(probeProfiles){
+ a(probeProfiles.length>=1&&probeProfiles.length<=3&&new Set(probeProfiles).size===probeProfiles.length&&probeProfiles.every(x=>extraProfiles.has(x)),'probe needs 1–3 distinct nonrequired weapon/skill policies');
+ a(!process.env.PROPOSALS&&!args.some(x=>['--fail-on-gate','--fail-on-idle','--counterplay-witnesses','--movement-witnesses','--holdout-missing-radius','--alternate-growth'].includes(x)),'profile probes are read-only diagnostics, not proof gates or candidate writers');
+}
+const counterplay=args.includes('--counterplay-witnesses')||!!probeProfiles;
 if(counterplay)a(!process.env.PROPOSALS,'Counterplay witnesses are read-only and cannot emit installable proposals');
 const sha256=v=>crypto.createHash('sha256').update(v).digest('hex');
 const html=fs.readFileSync(input,'utf8'), assets=process.env.DUMSHOT_ASSET_ROOT||p.dirname(input),catalog=[];
@@ -113,7 +121,7 @@ const run=(d,def,state,mode)=>{
 const lab=factory(C,{key:b=>JSON.stringify(b),build},raw=>({definition:authored.get(raw.id),unsupported:[]}),
  (d,def,s)=>run(d,def,s,'idle'),(d,def,s)=>run(d,def,s,'route'),()=>drafts,{
    probeDraftRoutes:false,
-   policySubset:args.includes('--quick')||args.includes('--sweep')?['save','pistol-skills']:null,
+   policySubset:probeProfiles??(args.includes('--quick')||args.includes('--sweep')?['save','pistol-skills']:null),
    extraPolicies:['pistol-skills'],
    extraShopRng:(s,policy,step)=>{
     const pool=C.skills.filter(k=>(s.skills[k.id]||0)<C.cap).map(k=>k.id);
@@ -165,6 +173,20 @@ for(const d of drafts){
  const recovered=mandatory.length-shortest;
  const growth={shortest,recovered,predecessorRetries:retries,policyPaths:mandatory.map(pathSummary),attempts:baseline.attempts};
  const alternates=baseline.rows.filter(r=>r.mode==='extended'&&r.answer?.result==='won'&&r.idle?.result==='lost');
+ if(probeProfiles){
+  const {evidenceFor,liveEmissions}=require('./counterplay-evidence.cjs');
+  const outcomes=mandatory.map(row=>({policy:row.policy,shopSeed:row.shopSeed,mode:row.mode,build:row.build,coins:row.coins,
+   active:row.answer?.result??null,idle:row.idle?.result??null,
+   activeDiagnosis:row.answer?.diagnostic??null,idleDiagnosis:row.idle?.diagnostic??null,
+   activePressure:row.answer?.trace?.filter(e=>e.event==='pressure-loss').sort((a,b)=>b.weight-a.weight||a.tick-b.tick).slice(0,8)??[],
+   idleAttacks:liveEmissions(row.idle?.trace).slice(0,28)}));
+  const evidence=evidenceFor(mandatory);
+  const failures=baseline.errors.filter(e=>e.mode!=='extended').map(({policy,reason,predecessor,error})=>({policy,reason,predecessor,error}));
+  terminal(n.displayId,'PROFILE_PROBE_ONLY',{disposition:'not-installable',profiles:probeProfiles,source:manifest,base:sourceHash[d.id],policyPaths:growth.policyPaths,
+   outcomes,failures,combinationEvidence:evidence?{pressureWindows:evidence.active.pressure.length,telegraphedAttacks:evidence.idle.emissions.length}:null,selected:null},
+   {gateOK:false,idleOK:false});
+  continue;
+ }
  const failed=baseline.errors.filter(e=>e.mode!=='extended').map(({policy,reason,predecessor,error,missing})=>({policy,reason,predecessor,error,missing}));
  if(failed.length||!mandatory.length){
    terminal(n.displayId,'GROWTH_PATH_BLOCKED',{base:sourceHash[d.id],...growth,failed,selected:null},{gateOK:false,idleOK:false});

@@ -77,3 +77,13 @@ test('counterplay replays changed inputs for both real policy shapes and never e
  a.equal(d.disposition,'not-installable');
  a.equal(r.rows.find(x=>x.terminal).selected,null);
 });
+
+test('profile scouting cannot certify a stage or quietly include mandatory baselines',()=>{
+ const r=run('1-1','good','--profile-probe=shotgun,split');
+ a.equal(r.status,0);
+ const out=r.rows.find(x=>x.terminal);
+ a.equal(out.status,'PROFILE_PROBE_ONLY');
+ a.equal(out.disposition,'not-installable');
+ for(const token of ['save','pistol-skills','shotgun,shotgun','unknown',''])a.notEqual(run('1-1','good','--profile-probe='+token).status,0);
+ a.notEqual(run('1-1','good','--profile-probe=shotgun','--fail-on-gate').status,0);
+});
