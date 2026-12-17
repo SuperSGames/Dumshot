@@ -596,6 +596,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .battleResult.withSlot #slotAdReroll{width:292px;height:70px;min-height:70px;font-size:25px;line-height:1;flex:none;color:#fff1b5}
 .battleResult.withSlot #slotAdReroll{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-size:24px}
 .battleResult.withSlot #slotAdReroll .slotAdPlay{font-size:18px;line-height:1;color:#fff6da}
+.battleResult.withSlot #slotAdReroll .slotAdAction{font-size:24px;line-height:1.05;white-space:nowrap}
+.battleResult.withSlot #slotAdReroll .slotAdBadge{display:inline-flex;align-items:center;gap:3px;font-size:16px;line-height:1.05;color:#fff6da;white-space:nowrap}
 .battleResult.withSlot #slotAdReroll:disabled{opacity:.76}
 .battleResult.withSlot .slotAdStatus,.battleResult.withSlot .slotAdUsed{font-size:16px;color:#f1daab;flex:none}
 .battleResult.withSlot .slotAdStatus{height:18px;min-height:18px;line-height:18px;white-space:nowrap}
@@ -646,7 +648,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.93-test";
+  const version="5.94-test";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20434,6 +20436,62 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   stageData[q.id]=d;labPreviewFingerprints[q.id]=fingerprint(d);
  }
 })([{"id":"1-2","name":"골목 문지기","role":"breather","level":1,"power":0,"rapid":0,"seconds":5.5,"variant":"gate","hp":560},{"id":"1-3","name":"추격대 두목","role":"standard","level":1,"power":0,"rapid":0,"seconds":6.5,"variant":"pursuit","hp":660},{"id":"2-1","name":"폐도로 파수꾼","role":"hard","level":1,"power":1,"rapid":0,"seconds":8.4,"variant":"switch","hp":980},{"id":"2-3","name":"창고 앞 매복대장","role":"breather","level":1,"power":1,"rapid":0,"seconds":6,"variant":"pursuit","hp":700},{"id":"2-4","name":"철문 경비대장","role":"standard","level":1,"power":1,"rapid":0,"seconds":7.8,"variant":"gate","hp":910},{"id":"3-2","name":"폐차장 대장","role":"true","level":1,"power":1,"rapid":1,"seconds":12,"variant":"cross","hp":1700},{"id":"3-3","name":"교차로 난입대장","role":"shortcut","level":1,"power":1,"rapid":0,"seconds":10.4,"variant":"switch","hp":1220},{"id":"4-1","name":"기습조 조장","role":"standard","level":1,"power":1,"rapid":1,"seconds":7.9,"variant":"pursuit","hp":1120},{"id":"4-3","name":"교전지 파수꾼","role":"hard","level":2,"power":1,"rapid":1,"seconds":8.4,"variant":"cross","hp":1530},{"id":"5-1","name":"하역장 두목","role":"breather","level":2,"power":1,"rapid":1,"seconds":6.5,"variant":"gate","hp":1180},{"id":"5-4","name":"좁은 길 경비대장","role":"standard","level":2,"power":1,"rapid":1,"seconds":8.2,"variant":"gate","hp":1490},{"id":"6-1","name":"광장 추격대장","role":"hard","level":2,"power":2,"rapid":1,"seconds":9,"variant":"switch","hp":1850},{"id":"6-4","name":"버려진 역 파수꾼","role":"standard","level":2,"power":2,"rapid":1,"seconds":8,"variant":"pursuit","hp":1640},{"id":"7-2","name":"회전문 경비대장","role":"breather","level":2,"power":2,"rapid":1,"seconds":7,"variant":"gate","hp":1440},{"id":"7-3","name":"후방 수비대장","role":"standard","level":2,"power":2,"rapid":1,"seconds":8.6,"variant":"cross","hp":1770},{"id":"7-4","name":"교대근무 두목","role":"hard","level":2,"power":2,"rapid":1,"seconds":9.3,"variant":"switch","hp":1910},{"id":"8-0","name":"노포 교차로 대장","role":"standard","level":2,"power":2,"rapid":2,"seconds":8.6,"variant":"cross","hp":1900},{"id":"8-1","name":"철길 파수꾼","role":"hard","level":2,"power":2,"rapid":2,"seconds":9.6,"variant":"gate","hp":2120},{"id":"8-3","name":"매복조 선봉장","role":"breather","level":2,"power":2,"rapid":2,"seconds":7.3,"variant":"pursuit","hp":1610},{"id":"8-4","name":"역전 교차대장","role":"hard","level":2,"power":2,"rapid":2,"seconds":9.6,"variant":"cross","hp":2120},{"id":"9-1","name":"이중 차선 경비장","role":"standard","level":2,"power":2,"rapid":2,"seconds":9,"variant":"switch","hp":1990},{"id":"9-4","name":"외곽 방어선 대장","role":"hard","level":2,"power":2,"rapid":2,"seconds":10,"variant":"pursuit","hp":2210},{"id":"10-2","name":"철갑 대장","role":"true","level":3,"power":2,"rapid":2,"seconds":15.5,"variant":"cross","hp":4180}]);
+
+  // 1-8 교차로 난입: deep shots reach retreat lanes; all use the existing charge cue and walls.
+  {
+   const id="3-3",old=stageData[id],p=old.design.arcadeBoss;
+   const routeCuts=new Set([633,649,1254,1275,1688,1702]);
+   const routeAttacks={
+     633:[-16,519,0],649:[430,483,180],
+     1254:[-16,437,0],1275:[430,548,180],
+     1688:[-16,523,0],1702:[430,449,180],
+   };
+   const dashTune=([tick,kind,x,y])=>{
+     const [sx,sy,heading]=routeAttacks[tick];
+     return [tick,"runner",sx,sy,{motion:"dash",attack:true&&tick%2?"aimed":"native",aimMode:"track",bulletSpeed:208,radius:5,life:3.4,damageFactor:.9,group:"crossroad-"+tick,member:0,heading,speedFactor:1.58,amplitude:0,period:3.4,activeSeconds:1.8,windup:.88,cooldown:3.2,range:510,encounterBeat:"dash"}];
+   };
+   const spawns=true?old.spawns.map(e=>routeCuts.has(e[0])?dashTune(e):e):old.spawns;
+   const turrets=true?old.turrets.map((t,i)=>i===0?{...t,damage:26.5,cooldown:2.55,windup:1.08,speed:153}:t):old.turrets;
+   const d={...old,spawns,turrets,design:{...old.design,arcadeBoss:{...p,deepCrossroad:true,lowSweep:true,roadCrossfire:true,armoredOpening:true,flankShutters:true,crossroadRevenge:true,heavyFraction:.24,atk:.23,windup:[47,53],recover:.94}}};
+   stageData[id]=d;labPreviewFingerprints[id]=fingerprint(d);
+  }
+  // Region 1 late road encounters: four spatial attack shapes; terrain/walls and enemy waves remain real.
+  for(const [id,[name,cue,bands]] of Object.entries({"7-4":["교차로 포대","좌우 포격 · 빈 높이로 이동",[[["rail",0,453,414,64,true],["rail",0,535,414,64,false]],[["rail",0,461,414,64,false],["rail",0,543,414,64,true]],[["rail",0,436,414,64,true],["rail",0,518,414,64,false]],[["rail",0,447,414,64,false],["rail",0,529,414,64,true]],[["rail",0,460,414,64,true],["rail",0,542,414,64,false]],[["rail",0,433,414,64,false],["rail",0,515,414,64,true]],[["rail",0,451,414,64,true],["rail",0,533,414,64,false]],[["rail",0,457,414,64,false],["rail",0,539,414,64,true]],[["rail",0,440,414,64,true],["rail",0,522,414,64,false]]]],"8-0":["단선 통로","잠긴 길 · 넓은 빈 통로로",[[["box",160,0,95,680,true],["box",338,0,76,680,true]],[["box",163,0,95,680,true],["box",0,0,76,680,true]],[["box",152,0,95,680,true],["box",338,0,76,680,true]],[["box",172,0,95,680,true],["box",0,0,76,680,true]],[["box",151,0,95,680,true],["box",338,0,76,680,true]],[["box",159,0,95,680,true],["box",0,0,76,680,true]],[["box",170,0,95,680,true],["box",338,0,76,680,true]],[["box",149,0,95,680,true],["box",0,0,76,680,true]],[["box",158,0,95,680,true],["box",338,0,76,680,true]]]],"8-1":["맹수 우리","우리 폭발 · 원 밖으로",[[["disc",207,467,93,0,true],["disc",82,365,61,0,true]],[["disc",207,467,102,0,true],["disc",321,555,61,0,true]],[["disc",207,467,108,0,true],["disc",80,543,61,0,true]],[["disc",207,467,91,0,true],["disc",327,365,61,0,true]],[["disc",207,467,106,0,true],["disc",73,370,61,0,true]],[["disc",207,467,101,0,true],["disc",328,557,61,0,true]],[["disc",207,467,111,0,true],["disc",78,555,61,0,true]],[["disc",207,467,99,0,true],["disc",326,368,61,0,true]],[["disc",207,467,96,0,true],["disc",97,566,61,0,true]],[["disc",207,467,108,0,true],["disc",327,551,61,0,true]]]],"8-3":["새어 나온 독","독 웅덩이 · 마른 길로",[[["box",134,408,151,147,true],["disc",75,553,52,0,true]],[["box",144,405,140,126,true],["disc",325,382,58,0,true]],[["box",125,408,153,134,true],["disc",324,551,52,0,true]],[["box",137,397,145,154,true],["disc",75,386,55,0,true]],[["box",123,410,156,150,true],["disc",335,565,57,0,true]],[["box",145,394,135,151,true],["disc",82,374,54,0,true]],[["box",147,405,139,139,true],["disc",322,553,56,0,true]],[["box",129,408,152,148,true],["disc",80,543,53,0,true]],[["box",147,406,132,144,true],["disc",337,385,51,0,true]],[["box",126,405,150,147,true],["disc",88,556,57,0,true]]]],"8-4":["충전 중계소","전력 망 · 비어 있는 칸으로",[[["box",166,0,82,680,true],["box",52,240,66,300,true],["disc",330,490,53,0,true]],[["box",166,0,82,680,true],["box",294,240,66,300,true],["disc",85,490,53,0,true]],[["box",166,0,82,680,true],["box",38,240,66,300,true],["disc",320,490,53,0,true]],[["box",166,0,82,680,true],["box",304,240,66,300,true],["disc",97,490,53,0,true]],[["box",166,0,82,680,true],["box",66,240,66,300,true],["disc",318,490,53,0,true]],[["box",166,0,82,680,true],["box",290,240,66,300,true],["disc",74,490,53,0,true]],[["box",166,0,82,680,true],["box",36,240,66,300,true],["disc",327,490,53,0,true]],[["box",166,0,82,680,true],["box",300,240,66,300,true],["disc",86,490,53,0,true]],[["box",166,0,82,680,true],["box",44,240,66,300,true],["disc",325,490,53,0,true]],[["box",166,0,82,680,true],["box",308,240,66,300,true],["disc",91,490,53,0,true]],[["box",166,0,82,680,true],["box",53,240,66,300,true],["disc",335,490,53,0,true]]]],"9-1":["두 갈래 습격","양 측면 함정 · 빈 칸으로",[[["box",190,385,122,146,true],["disc",331,438,65,0,true]],[["box",104,385,122,146,true],["disc",75,438,65,0,true]],[["box",190,385,122,146,true],["disc",331,438,65,0,true]],[["box",104,385,122,146,true],["disc",75,438,65,0,true]],[["box",190,385,122,146,true],["disc",331,438,65,0,true]],[["box",104,385,122,146,true],["disc",75,438,65,0,true]],[["box",190,385,122,146,true],["disc",331,438,65,0,true]],[["box",104,385,122,146,true],["disc",75,438,65,0,true]],[["box",190,385,122,146,true],["disc",331,438,65,0,true]],[["box",104,385,122,146,true],["disc",75,438,65,0,true]],[["box",190,385,122,146,true],["disc",331,438,65,0,true]]]],"9-4":["끊긴 활주로","추격 포탄 · 앞뒤로 이동",[[["rail",0,462,414,64,true],["rail",0,361,414,64,false],["disc",94,570,57,0,true]],[["rail",0,461,414,64,false],["rail",0,360,414,64,true],["disc",320,570,57,0,true]],[["rail",0,463,414,64,true],["rail",0,362,414,64,false],["disc",89,570,57,0,true]],[["rail",0,450,414,64,false],["rail",0,349,414,64,true],["disc",310,570,57,0,true]],[["rail",0,453,414,64,true],["rail",0,352,414,64,false],["disc",95,570,57,0,true]],[["rail",0,469,414,64,false],["rail",0,368,414,64,true],["disc",325,570,57,0,true]],[["rail",0,452,414,64,true],["rail",0,351,414,64,false],["disc",90,570,57,0,true]],[["rail",0,460,414,64,false],["rail",0,359,414,64,true],["disc",321,570,57,0,true]],[["rail",0,457,414,64,true],["rail",0,356,414,64,false],["disc",100,570,57,0,true]],[["rail",0,450,414,64,false],["rail",0,349,414,64,true],["disc",312,570,57,0,true]],[["rail",0,461,414,64,true],["rail",0,360,414,64,false],["disc",89,570,57,0,true]],[["rail",0,451,414,64,false],["rail",0,350,414,64,true],["disc",325,570,57,0,true]]]],"10-2":["발전소 총공세","발전기 충격 · 사이로 이동",[[["box",168,330,77,245,true],["disc",91,540,72,0,true]],[["disc",207,455,82,0,true],["disc",325,373,74,0,true]],[["box",168,330,77,245,true],["disc",330,548,72,0,true]],[["disc",207,455,82,0,true],["disc",82,375,74,0,true]],[["box",168,330,77,245,true],["disc",330,542,72,0,true]],[["disc",207,455,82,0,true],["disc",85,376,74,0,true]],[["box",168,330,77,245,true],["disc",313,550,72,0,true]],[["disc",207,455,82,0,true],["disc",79,365,74,0,true]],[["box",168,330,77,245,true],["disc",331,554,72,0,true]]]]})){
+   const old=stageData[id];
+   const start=215, last=old.spawns.at(-1)[0]-104;
+   const events=bands.map((shapes,i)=>({at:Math.round(start+(last-start)*i/(bands.length-1)),shapes,source:id==="8-4"&&i===3?1:id==="9-1"&&i===4?2:null}));
+   const spawns=id==="8-1"?old.spawns.map((z,i)=>z[1]==="animal"&&i%5===0?[z[0],z[1],i%2?-16:430,375,z[4]]:z):old.spawns;
+   const d={...old,spawns,design:{...old.design,lateRoadPressure:{name,cue,events,notice:68,impact:.34,poison:id==="8-3",cover:id==="8-4"}}};
+   stageData[id]=d;labPreviewFingerprints[id]=fingerprint(d);
+  }
+  // Early district authored placements only. No global combat/save settings.
+  for(const [label,q] of [["1-1",{"id":"1-1","fp":"90d7e6b4","concept":"두 안전 쪽을 보여주는 느린 길 안내: 초입의 느린 좌측 팬 유지, 후반 우측 예고 사선을 통과","tune":[{"slot":2,"row":-23,"hp":278,"startTick":1325,"endTick":1830,"windup":1.14,"cooldown":2.9,"speed":123,"damage":10}]}],["1-2",{"id":"1-2","fp":"3d011676","concept":"숨 고르는 갈림길: 우측 표적 예고 뒤 좌측 느린 3발, 가운데 정면 장판 유지하지 않음","tune":[{"slot":0,"hp":432,"fire":"fan","windup":1.33,"cooldown":3.15,"speed":115},{"slot":1,"hp":660,"col":4,"row":-11,"startTick":470,"windup":1.18,"speed":158},{"slot":2,"hp":576,"col":0,"row":-15,"startTick":650,"fire":"fan","count":3,"spread":42,"damage":13,"speed":138,"windup":1.22}]}],["1-3",{"id":"1-3","fp":"bed5b706","concept":"추격대: 오른쪽 좁은 화염 부채를 피해 중앙 왼쪽 빈틈으로 돌고, 끝에서는 조준 단발","tune":[{"slot":0,"hp":468,"windup":1.25,"cooldown":2.7},{"slot":1,"hp":688,"col":3,"row":-12,"startTick":485,"windup":1.02,"spread":72,"cooldown":2.17},{"slot":2,"hp":614,"col":4,"row":-14,"startTick":1018,"windup":1.18,"speed":142,"damage":25}]}],["1-4",{"id":"2-1","fp":"33cee68c","concept":"포대 요새: 독성 팬은 근처를 잠시 어렵게 하지만 왼쪽 길에서 포대 표적을 피하며 중간 여유 둠","tune":[{"slot":0,"hp":754,"col":0,"row":-11,"startTick":325,"cooldown":2.45,"windup":1.12},{"slot":1,"hp":646,"col":4,"row":-13,"windup":1.12,"speed":134,"spread":55},{"slot":2,"hp":718,"col":1,"row":-16,"startTick":1075,"windup":1.15,"cooldown":2.5,"damage":29}]}],["1-5",{"id":"2-3","fp":"d004b890","concept":"창고 구역: 우측 코일 충전이 중간 오른쪽 통로를 닫고, 왼쪽 포대를 돌면 열린 반대편 경로","tune":[{"slot":0,"hp":655,"windup":1.22,"speed":112},{"slot":1,"hp":754,"col":3,"row":-12,"startTick":635,"endTick":1420,"windup":1.08,"cooldown":2.4},{"slot":2,"hp":671,"col":0,"row":-17,"startTick":1080,"windup":1.22,"speed":120}],"relocateObstacles":[{"col":1,"row":-8,"kind":"barrel","toCol":3,"toRow":-8}]}],["1-6",{"id":"2-4","fp":"1a33ae71","concept":"철문 구역전: 왼쪽은 전기 원, 오른쪽은 단발, 뒤쪽 유도탄은 보이는 구조물로 꺾을 선택","tune":[{"slot":0,"hp":752,"col":1,"row":-10,"startTick":242,"windup":1.23,"cooldown":2.85},{"slot":1,"hp":595,"windup":1.27,"speed":135,"cooldown":3.58},{"slot":2,"hp":787,"col":0,"row":-16,"startTick":1028,"windup":1.14,"life":2.65,"speed":148},{"slot":3,"hp":718,"startTick":1425,"windup":1.23,"speed":135}]}],["1-7",{"id":"3-2","fp":"a4663e9d","concept":"폐차장: 사슬 구간은 안쪽 한 칸, 다음 좁은 팬은 오른쪽에 늦게. 근접과 원거리의 타이밍 다름","tune":[{"slot":0,"hp":630,"col":1,"row":-9,"startTick":233,"windup":1.13,"spread":99},{"slot":1,"hp":651,"startTick":550,"windup":1.2,"cooldown":2.77,"speed":150},{"slot":2,"hp":810,"col":3,"row":-16,"startTick":1030,"windup":1.07,"speed":168,"life":4}]}],["1-9",{"id":"4-1","fp":"dcc57004","concept":"매복의 두 박자: 십자 표식이 먼저, 오른쪽 느린 두 발을 빠진 뒤 왼쪽 앞길에서 다시 선택","tune":[{"slot":0,"hp":690,"col":0,"row":-10,"startTick":254,"windup":1.22,"speed":135},{"slot":1,"hp":743,"col":4,"row":-13,"startTick":595,"windup":1.18,"speed":136},{"slot":2,"hp":686,"col":0,"row":-17,"startTick":1112,"windup":1.17,"speed":136,"spread":54,"damage":28.5}]}]]){
+   const old=stageData[q.id];
+   if(!old||fingerprint(old)!==q.fp)throw Error("early-remake unexpected source "+label);
+   const edits=new Map(q.tune.map(({slot,...props})=>[slot,props]));
+   const positions=old.turrets.map(({col,row})=>[col,row]);
+   const turrets=old.turrets.map((t,i)=>edits.has(i)?{...t,...edits.get(i)}:t);
+   const nonTurrets=old.obstacles.filter(o=>o[4]!=="turret_base").map(o=>{
+    const f=q.relocateObstacles?.find(d=>d.col===o[0]&&d.row===o[1]&&d.kind===o[4]);
+    return f?[f.toCol,f.toRow,o[2],o[3],o[4]]:o;
+   });
+   const occupied=new Set(turrets.map(t=>t.col+":"+t.row));
+   if(occupied.size!==turrets.length||turrets.some(t=>t.col<0||t.col>=old.gridCols||!Number.isInteger(t.row)||!["aimed","fan","cross","radial","pulse","cone","homing","melee"].includes(t.fire)))throw Error("early-remake prop bounds/tech "+label);
+   for(const o of nonTurrets)for(let y=o[1];y<o[1]+o[3];y++)for(let x=o[0];x<o[0]+o[2];x++)if(occupied.has(x+":"+y))throw Error("early-remake prop overlap "+label+" "+x+" "+y);
+   const obstacles=[...nonTurrets,...turrets.map(t=>[t.col,t.row,1,1,"turret_base"])];
+   const next={...old,turrets,obstacles};
+   stageData[q.id]=next;labPreviewFingerprints[q.id]=fingerprint(next);
+  }
+  // Early authored warnings use the existing data-keyed shared hazard renderer and runtime.
+  for(const [id,[fp,layout]] of Object.entries({"1-2":["ff204e3a",{"name":"골목 맞은편","cue":"맞은편 포격 · 빈 골목","notice":78,"impact":0.235,"events":[{"at":343,"shapes":[["box",112,421,126,127,true]],"source":null},{"at":1067,"shapes":[["box",183,433,143,121,true],["box",65,508,63,82,true]],"source":1}],"poison":false,"cover":false}],"1-3":["67ffe78d",{"name":"불길 옆 추격","cue":"횡으로 오는 탄 · 위아래 통로","notice":66,"impact":0.275,"events":[{"at":551,"shapes":[["rail",0,435,414,97,false],["box",295,355,69,75,true]],"source":1},{"at":1008,"shapes":[["rail",0,438,414,96,true]],"source":null}],"poison":false,"cover":false}],"2-1":["88b7b6ec",{"name":"포대 사선","cue":"직선 포격 · 옆 엄폐로","notice":72,"impact":0.36,"events":[{"at":369,"shapes":[["rail",0,428,414,94,true],["box",149,415,105,98,true]],"source":null},{"at":935,"shapes":[["box",148,424,116,108,true],["rail",0,345,414,70,true]],"source":2},{"at":1725,"shapes":[["rail",0,436,414,94,false]],"source":null}],"poison":false,"cover":false}],"2-3":["55ca009d",{"name":"창고 코일","cue":"충전 원 · 맞은편 통로","notice":77,"impact":0.352,"events":[{"at":395,"shapes":[["disc",237,443,80,0,true]],"source":null},{"at":1114,"shapes":[["disc",178,422,94,0,true],["disc",319,559,65,0,true]],"source":1},{"at":1847,"shapes":[["disc",224,459,84,0,true]],"source":null}],"poison":false,"cover":false}],"2-4":["62116c52",{"name":"철문 차단선","cue":"전기와 유도탄 · 낮은 턱 밖으로","notice":72,"impact":0.362,"events":[{"at":620,"shapes":[["box",133,409,121,111,true]],"source":null},{"at":1139,"shapes":[["disc",190,434,101,0,true]],"source":null},{"at":1897,"shapes":[["disc",158,485,102,0,true],["disc",314,425,62,0,true]],"source":0},{"at":2138,"shapes":[["box",157,418,113,103,true]],"source":null}],"poison":false,"cover":false}],"3-2":["0aa53f73",{"name":"사슬과 파편","cue":"사슬 바깥 · 빈 틈으로 돌기","notice":71,"impact":0.325,"events":[{"at":1198,"shapes":[["disc",171,493,87,0,true]],"source":null},{"at":2266,"shapes":[["disc",203,457,100,0,true],["disc",87,565,51,0,true]],"source":0}],"poison":false,"cover":false}],"4-1":["eef9c285",{"name":"엇박 매복","cue":"나중에 꺾이는 선 · 지름길","notice":67,"impact":0.363,"events":[{"at":379,"shapes":[["rail",0,431,414,93,true]],"source":null},{"at":1181,"shapes":[["box",186,395,131,140,true],["rail",0,329,414,76,true]],"source":2},{"at":1689,"shapes":[["box",106,421,137,109,true],["rail",0,554,414,66,true]],"source":0},{"at":2185,"shapes":[["box",168,405,145,144,true]],"source":null}],"poison":false,"cover":false}]})){
+   const old=stageData[id];
+   if(!old||fingerprint(old)!==fp||old.design.lateRoadPressure)throw Error("early hazard source mismatch "+id);
+   if(layout.events.at(-1).at>=old.spawns.at(-1)[0])throw Error("early hazard spills into boss "+id);
+   const next={...old,design:{...old.design,lateRoadPressure:layout}};
+   stageData[id]=next;labPreviewFingerprints[id]=fingerprint(next);
+  }
+  for(const [id,routeFieldDanger] of Object.entries({"4-3":[["cross",494,608,[207,460,102,292,318,637,25],"교전지 교차 화염"],["cross",1235,1349,[207,460,53,570,369,345,25],"반대편 교차 화염"]],"5-1":[["circle",385,499,[207,460,68],"하역장 포탄 낙하"],["circle",1735,1849,[207,460,63],"측면 포탄 낙하"]],"5-4":[["sweep",470,584,[45,369,482,443,33],"통로 포격 이동"],["sweep",1330,1444,[45,369,436,481,33],"반대편 통로 포격"]],"6-1":[["column",570,684,[207,347,625,29],"중앙 돌파로 방전"],["column",1380,1494,[207,351,620,29],"후방 전선 방전"]],"6-4":[["cross",530,644,[207,460,78,358,340,563,27],"두 도로 불길"],["colShort",1115,1229,[207,398,595,31],"교차로 지뢰 폭발"]],"7-2":[["pool",410,524,[185,451,58],"독웅덩이 분출"],["pool",1225,1339,[231,465,61],"반대편 독웅덩이"]],"7-3":[["sweep",650,764,[45,369,488,431,37],"후방 소사 전진"],["sweep",1330,1444,[45,369,430,485,36],"후방 소사 후퇴"]]})){const d=stageData[id];if(!d?.design?.campaignFinale)throw Error("Field encounter target mismatch: "+id);const next={...d,design:{...d.design,routeFieldDanger,...(id==="6-1"?{routeMedic:{hp:.32,heal:.036}}:{})}};stageData[id]=next;labPreviewFingerprints[id]=fingerprint(next);}
+  {const id="5-1",d=stageData[id];if(!d?.design?.campaignFinale)throw Error("harbor finale scope");const next={...d,design:{...d.design,harborSalvo:true,arcadeBoss:{...d.design.arcadeBoss,stationary:true}}};stageData[id]=next;labPreviewFingerprints[id]=fingerprint(next);}
   const playable=id=>labPreviewMode?labPreviewFingerprints[id]===fingerprint(stageData[id]||null):certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
   const arenaTick=def=>def?Math.min(Number.isFinite(def.duration)?def.duration*60:Infinity,...def.spawns.filter(e=>e[1]==="boss").map(e=>e[0])):Infinity;
@@ -20631,7 +20689,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function segmentClearance(x,y,nx,ny,r){const dx=nx-x,dy=ny-y,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,-(x*dx+y*dy)/den)):0;return Math.hypot(x+dx*t,y+dy*t)-r;}
   const radians=d=>d*Math.PI/180;
   const turnToward=(a,b,m)=>a+Math.max(-m,Math.min(m,Math.atan2(Math.sin(b-a),Math.cos(b-a))));
-  function turretCenter(g,t){return {x:t.col*TILE+TILE/2,y:680+t.row*TILE+g.distance+TILE/2};}
+  function turretCenter(g,t){return t.crossroadShutter?{x:t.fixedX,y:t.fixedY}:{x:t.col*TILE+TILE/2,y:680+t.row*TILE+g.distance+TILE/2};}
   // Visual FX families only. Existing attack kinds and physics are not changed.
   function attackPropFamily(kind){switch(kind){case "gun_turret":case "dual_gun_turret":case "fortified_gun_turret":return "gun";case "toxic_turret":return "toxic";case "electric_coil":return "coil";default:return "";}}
   function launchHostile(g,b,propCue=""){lureLaunch(g,b);b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;emitFX(g,propCue?"propAttack":"hostile",b.x,b.y,{size:Math.max(32,b.radius*5),angle:Math.atan2(b.vy,b.vx),life:propCue ? .26 : .10,...(propCue?{cue:propCue}:null)});if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
@@ -20770,7 +20828,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     const end=Math.min(1,wx,hx),rx=px-old.x,ry=py-old.y,ex=rx+(nx-g.x-rx)*end,ey=ry+(ny-g.y-ry)*end;
     const clear=Math.min(...hitZones.map(([ox,oy,r])=>segmentClearance(rx-ox,ry-oy,ex-ox,ey-oy,r+radius)));if(clear<(b.minClearance??Infinity)){b.minClearance=clear;b.closestTick=g.tick;}g.threats.minClearance=Math.min(g.threats.minClearance,clear);
     if(wx!==Infinity&&wx<=hx){if(barrel&&barrel.t<=wx+1e-9)explodeBarrel(g,barrel.o);else if(String(b.source).startsWith("turret-"))emitFX(g,"propContact",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx,{life:.19});endHostile(g,b,"blocked",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx);return;}
-    if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);const balanceScale=g.definition?.design?.balance==="horde-v1"?3:1,playerDamage=b.heavyWarning?b.damage:Math.max(b.damage*balanceScale,String(b.source).startsWith("turret-")?(g.definition?.design?.arcadeBoss?.propImpactFloor??0)*g.maxHp:0);g.hp-=playerDamage*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
+    if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);const balanceScale=g.definition?.design?.balance==="horde-v1"?3:1,playerDamage=b.arcadeSweep||b.heavyWarning?b.damage:Math.max(b.damage*balanceScale,String(b.source).startsWith("turret-")?(g.definition?.design?.arcadeBoss?.propImpactFloor??0)*g.maxHp:0);if(!b.arcadeSweep||g.lastArcadeSweepHit!==b.arcadeSweep){g.hp-=playerDamage*g.stats.armor;if(b.arcadeSweep)g.lastArcadeSweepHit=b.arcadeSweep;}else return;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
     b.x=nx;b.y=ny;b.life-=dt;delete b.prevX;delete b.prevY;if(b.life<=0)endHostile(g,b,"expired");else if(b.x<-48||b.x>462||b.y<-48||b.y>728)endHostile(g,b,"offscreen");
   }
   // Navigation only needs visibility. Projectile sweeps still find the first impact.
@@ -21202,22 +21260,89 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function arcadeBossRays(g,e){
    if(!arcadeBoss(g,e)||!e.arcadeVolley)return null;
    const v=e.arcadeVolley,b=e.behavior,profile=arcadeBoss(g,e);
+   if(v.key==="armored"){
+    const r=7,speed=320;
+    // Near-side shutters fire from distinct visible spots; natural obstacle cover still applies.
+    return [-1,1].flatMap(dx=>[416,438,460,482,504].flatMap(y=>{
+      const left=dx>0, candidates=left?[95,113,133,153]:[319,301,281,261];
+      const x=candidates.find(x=>wallHit(g,x,y,x,y,r)===Infinity);
+      if(x==null)return [];
+      const shutter=g.crossroadShutters?.find(t=>left?t.crossroadShutter<0:t.crossroadShutter>0);
+      // The opening capacitor is already charged; shutter destruction only changes future waves.
+      const reach=left?422-x:x+8,limit=Math.min(1,wallHit(g,x,y,x+dx*reach,y,r));
+      return limit<=0?[]:[{x,y,toX:x+dx*reach*limit,toY:y,a:dx>0?0:Math.PI,r,dx,dy:0,heavy:false,speed}];
+    }));
+   }
+   if(v.key==="low"||v.key==="middle"){
+    const x=v.fromLeft?-11:425,dx=v.fromLeft?1:-1,r=8,speed=355;
+    if(profile.flankShutters&&v.key==="middle"){
+     return (g.crossroadShutters||[]).filter(t=>t.hp>0).flatMap(t=>{
+      const dx=-t.crossroadShutter,x=dx>0?-11:425,reach=dx>0?250:250;
+      const ys=v.key==="low"?[520,540,560,580,600,620,640,660]:[120,140,160,180,200,220,240,260,280,381,401,421,441,461,481,501];
+      return ys.flatMap(y=>{const limit=Math.min(1,wallHit(g,x,y,x+dx*reach,y,r));
+       return limit<=0?[]:[{x,y,toX:x+dx*reach*limit,toY:y,a:dx>0?0:Math.PI,r,dx,dy:0,heavy:false,speed}];});
+     });
+    }
+    return (v.key==="low"?[520,540,560,580,600,620,640,660]:[120,140,160,180,200,220,240,260,280,381,401,421,441,461,481,501]).flatMap(y=>{
+      const reach=438,limit=Math.min(1,wallHit(g,x,y,x+dx*reach,y,r));
+      return limit<=0?[]:[{x,y,toX:x+dx*reach*limit,toY:y,a:dx>0?0:Math.PI,r,dx,dy:0,heavy:false,speed}];
+    });
+   }
    return v.angles.flatMap((deg,lane)=>{
-    const heavy=v.key==="lock"&&lane===1&&profile.heavyFraction>0,r=heavy?profile.heavyRadius:b.radius,speed=heavy?profile.heavySpeed:v.speed,reach=Math.min(heavy?680:475,speed*v.life);
+    const heavy=v.key==="lock"&&lane===1&&profile.heavyFraction>0,r=heavy?profile.heavyRadius:b.radius,speed=heavy?profile.heavySpeed:v.speed,reach=Math.min(profile.deepCrossroad?730:heavy?680:475,speed*v.life);
     const a=radians(deg),dx=Math.cos(a),dy=Math.sin(a),m=v.muzzle??(24+r+.2),x=e.x+dx*m,y=e.y+dy*m;
     if(wallHit(g,e.x,e.y,x,y,r)!==Infinity)return [];
     const limit=Math.min(1,wallHit(g,x,y,x+dx*reach,y+dy*reach,r));
     return [{x,y,toX:x+dx*reach*limit,toY:y+dy*reach*limit,a,r,dx,dy,heavy,speed}];
    });
   }
+  function installCrossroadShutters(g,e){
+   if(g.crossroadShutters)return;
+   const yCandidates=[456,431,477,411];
+   const points=[[-1,[100,119,140]],[1,[314,295,274]]].flatMap(([side,xs])=>{
+    for(const y of yCandidates)for(const x of xs)
+     if(!blocked(g,x,y,18))return [{id:side<0?"turret-shutter-left":"turret-shutter-right",kind:"dual_gun_turret",crossroadShutter:side,fixedX:x,fixedY:y,row:-999,col:side<0?-32:32,hp:360,maxHp:360,parked:false,startTick:Infinity,endTick:Infinity,heading:side<0?0:Math.PI,warning:false,locked:null,flash:0,destructible:true}];
+    return [];
+   });
+   g.crossroadShutters=points;
+   g.turrets.push(...points);
+   if(g.trace)g.trace.push({event:"crossroad-shutters-ready",tick:g.tick,positions:points.map(q=>[q.id,q.fixedX,q.fixedY])});
+  }
+  function crossroadArmored(g,e){
+   return e?.type==="boss"&&g.definition?.design?.arcadeBoss?.armoredOpening===true&&g.tick-e.bornTick<148;
+  }
   function arcadeBossAttack(g,e){
    const p=arcadeBoss(g,e);if(!p)return false;
-   if(g.tick-e.bornTick<p.entry)return true;
+   const age=g.tick-e.bornTick;
+   if(p.flankShutters&&age===1)installCrossroadShutters(g,e);
+   if(p.armoredOpening&&age<148){
+    if(age===12){
+     e.arcadeVolley={key:"armored",life:1.12};e.fireTick=g.tick+62;
+     if(g.trace)g.trace.push({event:"armored-crossroad-warning",tick:g.tick,fireTick:e.fireTick,armorUntil:e.bornTick+148});
+    }
+    if(e.arcadeVolley?.key==="armored"&&g.tick>=e.fireTick){
+     const v=e.arcadeVolley;
+     for(const q of arcadeBossRays(g,e))
+      launchHostile(g,{x:q.x,y:q.y,vx:q.dx*q.speed,vy:0,radius:q.r,life:p.flankShutters?Math.hypot(q.toX-q.x,q.toY-q.y)/q.speed:v.life,damage:g.maxHp*.31,source:e.uid,arcadeOrb:"lock",arcadeSweep:e.fireTick});
+     if(g.trace)g.trace.push({event:"armored-crossroad-fire",tick:g.tick});
+     e.arcadeVolley=null;
+    }
+    return true;
+   }
+   if(p.armoredOpening&&age===148&&g.trace)g.trace.push({event:"armored-crossroad-open",tick:g.tick});
+   if(age<p.entry)return true;
    if(!e.arcadeVolley){
     if(e.attack>0)return true;
-    const split=!(((e.volleyIndex||0)+(p.firstLock?1:0))%2);
+    const index=e.volleyIndex||0;
+    if(p.lowSweep&&index%4!==3){
+     e.arcadeVolley={key:index%4===1?"middle":"low",fromLeft:index%2===0,life:1.34};
+     e.fireTick=g.tick+57;
+     if(g.trace)g.trace.push({event:"arcade-warning",key:e.arcadeVolley.key,tick:g.tick,fireTick:e.fireTick});
+     return true;
+    }
+    const split=p.lowSweep?index%8===7:!((index+(p.firstLock?1:0))%2);
     const rawAim=Math.atan2(g.y-e.y,g.x-e.x)*180/Math.PI,aim=p.trackAbove?rawAim:clamp(rawAim,38,142);
-    e.arcadeVolley={key:split?"split":"lock",angles:split?(p.arc==="cross"&&e.hp/e.maxHp<.55?[38,59,121,142]:p.arc==="gate"?[45,69,111,135]:[48,67,113,132]):[aim-(p.arc==="switch"?16:12),aim,aim+(p.arc==="switch"?16:12)],speed:split?150:187,life:split?3.1:2.65,muzzle:!split&&p.nearMuzzle&&Math.hypot(g.x-e.x,g.y-e.y)<52?p.nearMuzzle:undefined};
+    e.arcadeVolley={key:split?"split":"lock",angles:split?(p.deepCrossroad?(p.crossroadRevenge&&e.hp/e.maxHp<.55?((e.volleyIndex||0)%4===0?[58,74,90,106,122]:[65,81,97,113]):(e.volleyIndex||0)%4===0?[64,80,99,116]:[70,85,105,125]):p.arc==="cross"&&e.hp/e.maxHp<.55?[38,59,121,142]:p.arc==="gate"?[45,69,111,135]:[48,67,113,132]):[aim-(p.arc==="switch"?16:12),aim,aim+(p.arc==="switch"?16:12)],speed:p.deepCrossroad?(split?186:200):split?150:187,life:p.deepCrossroad?(split?3.65:3.4):split?3.1:2.65,muzzle:!split&&p.nearMuzzle&&Math.hypot(g.x-e.x,g.y-e.y)<52?p.nearMuzzle:undefined};
     e.fireTick=g.tick+(p.windup?.[split?0:1]??(split?47:40));
     if(g.trace)g.trace.push({event:"arcade-warning",key:e.arcadeVolley.key,tick:g.tick,fireTick:e.fireTick});
     return true;
@@ -21225,13 +21350,52 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(g.tick<e.fireTick)return true;
    const v=e.arcadeVolley;
    for(const q of arcadeBossRays(g,e)){
-    launchHostile(g,{x:q.x,y:q.y,vx:q.dx*q.speed,vy:q.dy*q.speed,radius:q.r,life:v.life,damage:q.heavy?g.maxHp*p.heavyFraction:e.damage*(p.atk??g.definition?.design?.bossSupports?.shotDamage??.24),source:e.uid,arcadeOrb:v.key,heavyWarning:q.heavy});
+    launchHostile(g,{x:q.x,y:q.y,vx:q.dx*q.speed,vy:q.dy*q.speed,radius:q.r,life:p.flankShutters&&v.key==="middle"?Math.hypot(q.toX-q.x,q.toY-q.y)/q.speed:v.life,damage:v.key==="low"||v.key==="middle"?g.maxHp*(v.key==="low"?.35:.36):q.heavy?g.maxHp*p.heavyFraction:e.damage*(p.atk??g.definition?.design?.bossSupports?.shotDamage??.24),source:e.uid,arcadeOrb:v.key,arcadeSweep:v.key==="low"||v.key==="middle"?e.fireTick:0,heavyWarning:q.heavy});
    }
    e.volleyIndex=(e.volleyIndex||0)+1;e.arcadeVolley=null;
-   e.attack=(p.recover??g.definition?.design?.bossSupports?.recovery??1.18)*(p.secondPhase&&e.hp/e.maxHp<.5?.78:1);
+   e.attack=(p.lowSweep&&(v.key==="low"||v.key==="middle")?.59:p.recover??g.definition?.design?.bossSupports?.recovery??1.18)*(p.secondPhase&&e.hp/e.maxHp<.5?.78:1);
    return true;
   }
-  function enemyAttack(g,e){if(arcadeBossAttack(g,e))return true;const b=e.behavior;if(!b||b.attack==="native")return false;const x=g.x-e.x,y=g.y-e.y,visible=e.x>=12&&e.x<=402&&e.y>=12&&e.y<=668;
+  // Owner's harbor finale: warning -> physically blocked salvo -> empty reload.
+  function harborPhase(g,boss){
+   if(!g.definition?.design?.harborSalvo||!boss)return null;
+   const age=g.tick-boss.bornTick;
+   const beat=((age%360)+360)%360, mode=beat<65?"aim":beat<199?"fire":"reload";
+   return {beat,mode,wave:Math.floor(age/360),remain:mode==="aim"?65-beat:mode==="fire"?199-beat:360-beat};
+  }
+  function harborRays(g,boss,wave,stack){
+   const result=[];
+   for(let i=0;i<21;i++){
+    const angle=radians(26+i*6+(wave%2?3:0)-3),dx=Math.cos(angle),dy=Math.sin(angle);
+    const r=8,x=boss.x+dx*34,y=boss.y+dy*34;
+    if(wallHit(g,boss.x,boss.y,x,y,r)!==Infinity)continue;
+    const d=580*Math.min(1,wallHit(g,x,y,x+580*dx,y+580*dy,r));
+    if(d>.05)result.push({x,y,dx,dy,tx:x+d*dx,ty:y+d*dy,r});
+   }
+   return result;
+  }
+  function harborBrace(g,boss){
+   return boss.type==="boss"&&harborPhase(g,boss)?.mode!=="reload"&&!!g.definition?.design?.harborSalvo;
+  }
+  function harborSalvoAttack(g,boss){
+   if(boss.type!=="boss"||!g.definition?.design?.harborSalvo)return false;
+   if(!g.harborCover){
+    // Existing painted wreck and its own alpha mask, not a magic invulnerable zone.
+    const x=207,y=165,o={kind:"concrete_barrier",col:(x-TILE/2)/TILE,row:(y-680-g.distance-TILE/2)/TILE,w:1,h:1};
+    g.harborCover=o;
+    g.obstacles=[...g.obstacles,g.harborCover];
+    if(g.trace)g.trace.push({event:"harbor-cover",tick:g.tick,rect:obstacleRect(g,g.harborCover)});
+   }
+   const p=harborPhase(g,boss),stack=[65,78,91,104].indexOf(p.beat);
+   if(p.beat===0&&g.trace)g.trace.push({event:"harbor-charging",tick:g.tick});
+   if(p.beat===199&&g.trace)g.trace.push({event:"harbor-reload",tick:g.tick});
+   if(stack<0)return true;
+   for(const q of harborRays(g,boss,p.wave,stack))
+    launchHostile(g,{x:q.x,y:q.y,vx:q.dx*402,vy:q.dy*402,radius:q.r,life:1.45,damage:78,source:boss.uid,arcadeOrb:"harbor",heavyWarning:true});
+   if(g.trace)g.trace.push({event:"harbor-fire",tick:g.tick,stack});
+   return true;
+  }
+  function enemyAttack(g,e){if(harborSalvoAttack(g,e)||arcadeBossAttack(g,e))return true;const b=e.behavior;if(!b||b.attack==="native")return false;const x=g.x-e.x,y=g.y-e.y,visible=e.x>=12&&e.x<=402&&e.y>=12&&e.y<=668;
     if(!visible){e.locked=null;return true;}if(e.locked===null){if(e.attack<=0&&Math.hypot(x,y)<=b.range){e.locked=b.aimMode==="fixed"?radians(b.aimAngle):Math.atan2(y,x);e.fireTick=g.tick+Math.round(b.windup*60);if(g.trace)g.trace.push({event:"warning",tick:g.tick,source:e.uid,x:e.x,y:e.y,angle:e.locked*180/Math.PI,fireTick:e.fireTick});}return true;}
     if(g.tick<e.fireTick)return true;const introFan=introBossFan(g,e),finale=e.type==="tank"&&g.definition?.design?.finaleTank,phase=finale?(e.volleyIndex||0)%3:-1,pattern=phase===2?"radial":b.attack,count=phase===0?b.count:phase===1?Math.max(3,b.count-2):phase===2?b.count+1:b.attack==="cross"?4:b.attack==="aimed"?1:introFan?.count??b.count,spread=phase===1?28:introFan?.spread??b.spread;
     for(let i=0;i<count;i++){const a=e.locked+(pattern==="radial"||pattern==="cross"?i*2*Math.PI/count:count===1?0:(i/(count-1)-.5)*radians(spread)),dx=Math.cos(a),dy=Math.sin(a),m=(e.type==="boss"?24:12)+b.radius+.2,px=e.x+dx*m,py=e.y+dy*m;if(wallHit(g,e.x,e.y,px,py,b.radius)!==Infinity)continue;launchHostile(g,{x:px,y:py,vx:dx*b.bulletSpeed,vy:dy*b.bulletSpeed,radius:b.radius,life:b.life,damage:e.damage*b.damageFactor,source:e.uid});}
@@ -21271,6 +21435,85 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     g.playerFlash=Math.max(0,g.playerFlash-dt);
     for(const w of g.hands)w.recoil=Math.max(0,(w.recoil||0)-dt*48);
     for(const e of [...g.enemies,...g.turrets])e.flash=Math.max(0,(e.flash||0)-dt);
+  }
+  function routeFieldShapes(g){
+   const plan=g.definition?.design?.routeFieldDanger;
+   if(!plan)return [];
+   const out=[];for(const [type,begin,end,args,label] of plan){
+    const t=g.tick;if(t<begin-60||t>=end)continue;
+    const live=t>=begin,age=t-begin,rise=Math.max(0,Math.min(1,age/(end-begin-1)));
+    const rail=(x1,y1,x2,y2,r)=>out.push({type,x1,y1,x2,y2,r,live,age,begin,end,label});
+    if(type==="circle"||type==="pool")rail(args[0],args[1],args[0],args[1],args[2]);
+    else if(type==="column"||type==="colShort")rail(args[0],args[1],args[0],args[2],args[3]);
+    else if(type==="cross")rail(args[2],args[3],args[4],args[5],args[6]);
+    else if(type==="sweep"){
+     const y=args[2]+(args[3]-args[2])*rise;
+     if(!live)rail(args[0],(args[2]+args[3])/2,args[1],(args[2]+args[3])/2,args[4]+Math.abs(args[3]-args[2])/2);
+     else rail(args[0],y,args[1],y,args[4]);
+    }
+   }return out;
+  }
+  function routeFieldDamage(g,stats){
+   if(!g.definition?.design?.routeFieldDanger||g.hp<=0)return;
+   const z=routeFieldShapes(g).find(q=>{
+    if(!q.live||q.age%18!==0)return false;
+    const dx=q.x2-q.x1,dy=q.y2-q.y1,zx=g.x-q.x1,zy=g.y-q.y1;
+    const f=Math.max(0,Math.min(1,(zx*dx+zy*dy)/(dx*dx+dy*dy||1)));
+    return Math.hypot(zx-dx*f,zy-dy*f)<=q.r;
+   });
+   if(!z)return;
+   const damage=(z.type==="pool"?76:82)*stats.armor;
+   g.hp-=damage;hurtFX(g);
+   if(g.trace)g.trace.push({event:"route-field-hit",tick:g.tick,type:z.type,damage,x:g.x,y:g.y});
+  }
+  // Only the designated escort-breach encounter summons a physical healing support.
+  function routeMedicSpawn(g){
+   const cfg=g.definition?.design?.routeMedic;
+   if(!cfg||g.routeMedicBorn)return;
+   const lead=g.enemies.find(e=>e.type==="boss"&&e.hp>0);
+   if(!lead)return;
+   // Use a flank away from the initial front line; nothing reacts to whether the player moves.
+   const sign=g.x<207?1:-1;
+   const sites=[];
+   for(const side of [sign,-sign]) for(const y of [84,105,125,161])
+    for(const distance of [121,96,80])sites.push([207+side*distance,y]);
+   const leadDist=Math.hypot(lead.x-g.x,Math.max(60,lead.y)-g.y);
+   const available=([x,y])=>!blocked(g,x,y,27)&&Math.hypot(x-lead.x,y-lead.y)>95
+     &&wallHit(g,x,y-17,lead.x,lead.y-24)===Infinity;
+   const site=sites.find(([x,y])=>Math.hypot(x-g.x,y-g.y)>leadDist+30&&available([x,y]))||sites.find(available);
+   if(!site)return;
+   const [x,y]=site;
+   const coverY=y+115;
+   const coverX=x+(207-x)*.54;
+   const cover={kind:"concrete_barrier",col:(coverX-TILE/2)/TILE,row:(coverY-680-g.distance-TILE/2)/TILE,w:1,h:1};
+   // The same solid painted obstacle participates in movement, player ray tests,
+   // enemy bullets and rendering. The outside flank remains open beside it.
+   if(Math.hypot(g.x-coverX,g.y-coverY)>58&&!g.obstacles.some(o=>{const q=obstacleRect(g,o);return Math.hypot(q.x+q.w/2-coverX,q.y+q.h/2-coverY)<69;}))
+    g.obstacles=[...g.obstacles,cover];
+   spawn(g,"tank",[g.tick,"tank",x,y,{group:"r1-escort-medic",motion:"stationary",attack:"fan",windup:1.05,cooldown:3.25,count:3,spread:45,bulletSpeed:85,life:4,damageFactor:.42}]);
+   const support=g.enemies.at(-1);
+   support.x=x;support.y=y;support.prevX=x;support.prevY=y;support.hp=support.maxHp=Math.round(lead.maxHp*cfg.hp);
+   support.finaleEscort=true;support.routeMedic=true;support.routeMedicLead=lead.uid;g.routeMedicBorn=true;
+   if(g.trace)g.trace.push({event:"route-medic-entry",tick:g.tick,x,y,health:support.hp,uid:support.uid,lead:lead.uid});
+  }
+  function routeMedicLink(g){
+   if(!g.definition?.design?.routeMedic||!g.routeMedicBorn)return null;
+   const support=g.enemies.find(e=>e.routeMedic&&e.hp>0);
+   if(!support)return null;
+   const lead=g.enemies.find(e=>e.uid===support.routeMedicLead);
+   if(!lead||wallHit(g,support.x,support.y-17,lead.x,lead.y-24)!==Infinity)return null;
+   return {support,lead};
+  }
+  function routeMedicHeal(g){
+   const link=routeMedicLink(g);
+   if(!link)return;
+   const {lead}=link;
+   // The visibly linked medic revives a would-be killing hit before cleanup; destroy
+   // the support on that flank to make the boss's HP permanent, even on grown saves.
+   const restored=lead.hp<=0?lead.maxHp*.28-lead.hp:Math.min(lead.maxHp-lead.hp,lead.maxHp*g.definition.design.routeMedic.heal);
+   if(restored<=0)return;
+   lead.hp+=restored;
+   g.routeMedicRestored=(g.routeMedicRestored||0)+restored;
   }
   function hurtFX(g,x=g.x,y=g.y-10,angle=0){g.playerFlash=.13;emitFX(g,"hurt",x,y,{ox:x-g.x,oy:y-g.y,angle,size:108,life:.19});}
   // Shared deterministic battle companion: Lab and live play run this same code.
@@ -21511,6 +21754,30 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    emitFX(g,"playerHeal",g.x,g.y-30,{life:.52,text:"+"+Math.round(healed),size:28,drift:0});
    if(g.trace)g.trace.push({event:"recovery-collect",tick:g.tick,healed});
   }
+  function lateRoadContains(shape,x,y){
+   const [kind,a,b,c,d]=shape;
+   return kind==="disc"?Math.hypot(x-a,y-b)<=c:kind==="rail"?Math.abs(y-b)<=d/2:x>=a&&x<=a+c&&y>=b&&y<=b+d;
+  }
+  function lateRoadStep(g){
+   const p=g.definition?.design?.lateRoadPressure;
+   if(!p||g.bossSpawned)return;
+   const q=p.events.find(e=>g.tick>=e.at-p.notice&&g.tick<=e.at+(p.poison?81:18));
+   if(!q){g.lateRoadCue=null;return;}
+   const linked=q.source==null?null:g.turrets.find(t=>t.id==="turret-"+q.source);
+   const disarmed=q.source!=null&&(!linked||linked.hp<=0);
+   const shapes=disarmed?q.shapes.slice(0,1):q.shapes;
+   g.lateRoadCue={at:q.at,label:p.cue,shapes,poison:p.poison,disarmed};
+   const age=g.tick-q.at;
+   if(age<0||g.hp<=0||(p.poison?age>72||age%24!==0:age!==0))return;
+   const contact=shapes.filter(s=>s[0]!=="rail").some(s=>lateRoadContains(s,g.x,g.y));
+   if(contact){g.hp-=g.maxHp*(p.poison?.092:p.impact)*g.stats.armor;hurtFX(g);if(g.trace)g.trace.push({event:"late-road-impact",tick:g.tick});}
+   for(const shape of shapes.filter(s=>s[0]==="rail")){
+    const [, , y, , span,left]=shape,x=left?-11:425,dx=left?1:-1;
+    for(const yy of [y-span/3,y,y+span/3])
+     launchHostile(g,{x,y:yy,vx:dx*332,vy:0,radius:8,life:1.38,damage:g.maxHp*p.impact,source:"late-road-rail",arcadeOrb:"lock",arcadeSweep:-5000-q.at});
+   }
+   if(g.trace)g.trace.push({event:"late-road-fire",tick:g.tick,shapes:q.shapes,contact});
+  }
   function step(g,dt){if(g.result||g.settled)return;dt=g.definition?TICK:clamp(dt,0,.05);const oldPlayer={x:g.x,y:g.y},oldHP=g.hp;g.tick++;g.time+=dt;const locked=g.definition?g.tick>=g.arenaTick:g.enemies.some(e=>e.behavior?.screenPattern&&e.hp>0);const scroll=scrollPlayer(g,locked?0:g.scrollSpeed*dt,g.stats.speed*dt);g.moveBudget=Math.max(0,g.stats.speed*dt-Math.hypot(g.x-oldPlayer.x,g.y-oldPlayer.y));advanceFX(g,dt,scroll);for(const e of g.enemies){if(!g.definition?.survival&&!g.definition?.bossEncounter&&g.mode!=="endless"&&!e.behavior?.screenPattern)e.y+=scroll;if(!e.behavior?.screenPattern)eject(g,e,e.type==="boss"?24:12);}for(const b of g.hostile){b.prevX=b.x;b.prevY=b.y;b.y+=scroll;}const st=g.stats,dx=g.targetX-g.x,dy=g.targetY-g.y,d=Math.hypot(dx,dy);const moveStartX=g.x,moveStartY=g.y;if(d>.001){g.heading=Math.atan2(dy,dx);movePlayerDirect(g,g.targetX,g.targetY);}collectStagePotion(g,Math.hypot(g.x-moveStartX,g.y-moveStartY)>.15);g.hp=Math.min(g.maxHp,g.hp+st.regen*dt);for(const z of g.poison){const t=Math.min(dt,z.remaining);g.hp-=z.damage*t*st.armor;z.remaining-=t;}g.poison=g.poison.filter(z=>z.remaining>1e-9);
     const difficulty=g.node?g.node.tier+Math.log1p(g.node.depth)*.55:1+(g.time+(g.endless?.startTick||0)/60)/45;g.spawn-=dt;
     if(g.definition){while(g.spawnIndex<g.definition.spawns.length&&g.definition.spawns[g.spawnIndex][0]<=g.tick){const event=g.definition.spawns[g.spawnIndex];if(g.definition.design?.finaleTank&&event[1]==="tank"&&g.enemies.some(e=>e.hp>0))break;if(event[1]==="boss"&&(g.definition.design?.galagaFinale===true&&g.node?.displayId==="1-1"||g.definition.design?.finalBossPhase===1)){if(g.enemies.some(e=>e.hp>0))break;if(g.galagaReadyAt==null){g.galagaReadyAt=g.tick+42;
@@ -21537,6 +21804,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    }}else if(g.spawn<=0&&g.enemies.length<100){const age=g.time+(g.endless?.startTick||0)/60,pool=["walker","walker","runner",...(age>=20?["tank"]:[]),...(age>=45?["clown","animal"]:[])],n=Math.min(100-g.enemies.length,4+Math.floor(Math.min(age,120)/18));const side=Math.floor(g.spawnRng()*4);for(let i=0;i<n;i++){const v=(i+1)/(n+1),p=side===0?[-16,100+480*v]:side===1?[430,100+480*v]:side===2?[35+344*v,-16]:[35+344*v,696];spawn(g,pool[Math.floor(g.spawnRng()*pool.length)],[g.tick,"",p[0],p[1]]);}g.spawn=Math.max(.85,2.2-difficulty*.20);}
     if(g.mode==="endless"&&(g.endless.startTick+g.tick)%3600===0)spawn(g,"boss");
     finaleSupportTick(g);
+    routeMedicSpawn(g);
     // Pet acts independently; gun targeting never excludes its target.
     stepShepherd(g,dt);
     let aimTarget=null,aimDist=g.definition?.design?.campaignFinale&&g.bossSpawned?620**2:420**2,reserved=null;
@@ -21553,18 +21821,31 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     for(const e of g.enemies){if(e.hp<=0||g.tick<(e.petStunUntil||0))continue;let x=g.x-e.x,y=g.y-e.y,dist=Math.hypot(x,y);e.attack-=dt;const ranged=e.type==="clown";if(!enemyMotion(g,e,dt)&&(dist>(ranged?125:14)||e.entryComplete!==true||e.x<12||e.x>402||e.y<12||e.y>668)){moveEnemy(g,e,x,y,dt);}if(enemyAttack(g,e)){if(!e.behavior?.screenPattern&&dist<23&&g.tick>=(e.contactNext??0)){g.hp-=(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor;hurtFX(g);e.contactNext=g.tick+48;}continue;}if(e.attack<=0){if(ranged&&dist<260){launchHostile(g,{x:e.x,y:e.y,vx:x/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),vy:y/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),life:g.definition?.design?.combatProfile==="hybrid-v2"?5:3,radius:g.definition?.design?.combatProfile==="hybrid-v2"?5:2,damage:e.damage,source:"clown"});emitFX(g,"hostile",e.x,e.y,{size:23,angle:Math.atan2(y,x)});e.attack=1.8;}else if(dist<23){if(g.tick>=((g.definition?.design?.balance==="horde-v1"?e.contactNext:g.contactNext)||0)){g.hp-=(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor;hurtFX(g);if(g.definition?.design?.balance==="horde-v1")e.contactNext=g.tick+54;else g.contactNext=g.tick+(g.definition?.survival?54:36);}e.attack=.4;}}}
     // Keep the horde readable instead of collapsing into a single sprite.
     if(g.definition?.survival||g.mode==="endless")for(let i=0;i<g.enemies.length;i++){const a=g.enemies[i];if(a.hp<=0||a.behavior?.screenPattern)continue;for(let j=i+1;j<g.enemies.length;j++){const b=g.enemies[j];if(b.hp<=0||b.behavior?.screenPattern)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),gap=a.type==="tank"||b.type==="tank"?24:17;if(d>=gap)continue;const ux=d>1e-6?dx/d:1,uy=d>1e-6?dy/d:0,m=Math.min(1.1,(gap-d)*.18);moveBody(g,a,a.x-ux*m,a.y-uy*m);moveBody(g,b,b.x+ux*m,b.y+uy*m);}}
-    updateTurrets(g,dt);
+    updateTurrets(g,dt);lateRoadStep(g);
+    if(g.definition?.design?.arcadeBoss?.roadCrossfire&&!g.bossSpawned){
+     // Two authored roadside crossfires, never tied to the player's position/loadout.
+     const beats=[[760,442],[1390,432]],cue=beats.find(([at])=>g.tick>=at-64&&g.tick<=at);
+     g.crossroadWarning=cue?{at:cue[0],ys:[cue[1],cue[1]+20,cue[1]+40],side:cue[0]===760?1:-1}:null;
+     if(cue&&cue[0]===g.tick){
+      const left=cue[0]===760,x=left?-11:425,dx=left?1:-1;
+      for(const y of g.crossroadWarning.ys)
+       launchHostile(g,{x,y,vx:dx*318,vy:0,radius:8,life:1.55,damage:g.maxHp*.34,source:"crossroad-lane",arcadeOrb:"lock",arcadeSweep:-cue[0]});
+      if(g.trace)g.trace.push({event:"crossroad-fire",tick:g.tick,ys:g.crossroadWarning.ys,fromLeft:left});
+     }
+    }else if(g.crossroadWarning)g.crossroadWarning=null;
     lureTick(g);
     spreadEnemies(g,dt);
-     for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0||!enemyEntered(g,e))continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}let turret=null;for(const z of g.turrets){if(z.parked||z.hp<=0)continue;const q=turretCenter(g,z);if(q.y<0||q.y>680)continue;const u=segmentRect(b.x,b.y,nx,ny,{x:q.x-TILE/2,y:q.y-TILE/2,w:TILE,h:TILE});if(u!==Infinity&&u<=t+1e-9){turret=z;t=u;target=null;}}
+     for(const b of g.shots){const nx=b.x+b.vx*dt,ny=b.y+b.vy*dt,wall=wallHit(g,b.x,b.y,nx,ny);let target=null,t=wall;for(const e of g.enemies){if(e.hp<=0||!enemyEntered(g,e))continue;const radius=e.type==="boss"?30:e.type==="tank"?25:21;const u=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,radius);if(u<t){target=e;t=u;}}let turret=null;for(const z of g.turrets){if(z.parked||z.hp<=0)continue;const q=turretCenter(g,z);if(q.y<0||q.y>680)continue;const half=z.crossroadShutter?21:TILE/2,u=segmentRect(b.x,b.y,nx,ny,{x:q.x-half,y:q.y-half,w:half*2,h:half*2});if(u!==Infinity&&u<=t+1e-9){turret=z;t=u;target=null;}}
     if(turret){const q=turretCenter(g,turret),a=Math.atan2(b.vy,b.vx);turret.hp-=b.damage;turret.flash=.085;b.life=0;emitFX(g,"wallHit",b.x+(nx-b.x)*t,b.y+(ny-b.y)*t,{size:49,angle:a,life:.12});if(turret.hp<=0){introDebris(g,"turret",turret);emitFX(g,"death",q.x,q.y,{size:135,life:.27});g.obstacles=g.obstacles.filter(o=>!(o.kind==="turret_base"&&o.col===turret.col&&o.row===turret.row));g.turrets=g.turrets.filter(z=>z!==turret);}continue;}
-    if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;e.hp-=b.damage;if(lureActive(g))lurePulse(g,e,b.damage);else packBurst(g,e,b.damage);if(e.hp>0)e.playerWounded=true;e.flash=.115;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);if(e.hp>0){const size=(b.critical?125:b.weapon==="shotgun"?86:b.weapon==="rifle"?105:98)*Math.min(1.45,1+Math.max(0,(b.level||1)-1)*.07);emitFX(g,"zombieHit",e.x+(hx-e.x)*.60,e.y-20+(hy-e.y+7)*.55,{size,angle:a,critical:b.critical,weapon:b.weapon,side:b.side,life:b.critical?.21:.17});}emitFX(g,b.critical?"crit":"damage",e.x+((g.fxId%5)-2)*9,e.y-22,{text:String(Math.round(b.damage))+(b.critical?"!":""),size:b.critical?39:26,drift:((g.fxId%7)-3)*12});b.life=0;continue;}if(wall!==Infinity){const barrel=barrelHit(g,b.x,b.y,nx,ny);if(!barrel||barrel.t>wall+1e-9||!explodeBarrel(g,barrel.o))emitFX(g,"wallHit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:27,angle:Math.atan2(b.vy,b.vx),life:.075});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
+    if(target){const e=target,hx=b.x+(nx-b.x)*t,hy=b.y+(ny-b.y)*t;if(harborBrace(g,e)){b.life=0;emitFX(g,"wallHit",hx,hy,{size:34,angle:Math.atan2(b.vy,b.vx),life:.11});continue;}if(crossroadArmored(g,e)){emitFX(g,"wallHit",hx,hy,{size:28,angle:Math.atan2(b.vy,b.vx),life:.13});b.life=0;continue;}e.hp-=b.damage;if(lureActive(g))lurePulse(g,e,b.damage);else packBurst(g,e,b.damage);if(e.hp>0)e.playerWounded=true;e.flash=.115;const a=Math.atan2(b.vy,b.vx),kick=e.type==="boss"?2:e.type==="tank"?5:10;if(!e.behavior?.screenPattern)moveBody(g,e,e.x+Math.cos(a)*kick,e.y+Math.sin(a)*kick,e.type==="boss"?24:12);if(e.hp>0){const size=(b.critical?125:b.weapon==="shotgun"?86:b.weapon==="rifle"?105:98)*Math.min(1.45,1+Math.max(0,(b.level||1)-1)*.07);emitFX(g,"zombieHit",e.x+(hx-e.x)*.60,e.y-20+(hy-e.y+7)*.55,{size,angle:a,critical:b.critical,weapon:b.weapon,side:b.side,life:b.critical?.21:.17});}emitFX(g,b.critical?"crit":"damage",e.x+((g.fxId%5)-2)*9,e.y-22,{text:String(Math.round(b.damage))+(b.critical?"!":""),size:b.critical?39:26,drift:((g.fxId%7)-3)*12});b.life=0;continue;}if(wall!==Infinity){const barrel=barrelHit(g,b.x,b.y,nx,ny);if(!barrel||barrel.t>wall+1e-9||!explodeBarrel(g,barrel.o))emitFX(g,"wallHit",b.x+(nx-b.x)*wall,b.y+(ny-b.y)*wall,{size:27,angle:Math.atan2(b.vy,b.vx),life:.075});b.life=0;continue;}b.x=nx;b.y=ny;b.life-=dt;}
     for(const b of g.hostile)moveHostile(g,b,dt,oldPlayer);
     g.shots=g.shots.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);g.hostile=g.hostile.filter(b=>b.life>0&&b.x>=-48&&b.x<=462&&b.y>=-48&&b.y<=728);
+    routeMedicHeal(g);
     for(const e of g.enemies)if(e.hp<=0){dropStagePotion(g,e);emitFX(g,"death",e.x,e.y-(e.type==="boss"?34:e.type==="tank"?28:18),{size:e.type==="boss"?250:e.type==="tank"?230:130,life:e.type==="boss"?.82:e.type==="tank"?.78:.34});if(!e.finaleEscort)emitFX(g,"coin",e.x,e.y-16,{size:26,life:.48});if(e.type==="boss"||e.type==="tank"){for(let j=0;j<3;j++)emitFX(g,"death",e.x+(j-1)*40,e.y-35+Math.abs(j-1)*20,{size:145,life:.55+j*.07,age:-j*.09});}g.kills++;if(e.type==="boss")g.bossKilled=true;if(e.roadElite)g.roadEliteKilled=true;if(g.mode==="endless")endlessEarn(g,e.type);else if(!e.finaleEscort)bankStageKill(g,e.type);}
     g.escaped+=g.enemies.filter(e=>e.hp>0&&e.y>760).length;g.enemies=g.enemies.filter(e=>e.hp>0&&e.y<=760); // Outpaced enemies leave the battlefield without kill rewards.
     if(g.mode==="endless")endlessAdvance(g);
     if(g.hp<oldHP-.5)emitFX(g,"playerDamage",g.x,g.y-30,{text:"-"+Math.max(1,Math.round(oldHP-g.hp)),size:28,drift:0});
+    routeFieldDamage(g,st);
     if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition){if(g.definition.design?.campaignFinale){if(g.escaped>0)g.result="lost";else if(g.bossKilled)g.result="won";}else if(g.definition.bossEncounter){if(g.bossKilled)g.result="won";}else if(g.escaped>0)g.result="lost";else if(g.definition.design?.roadElite){if(g.roadEliteKilled)g.result="won";}else if(g.spawnIndex===g.definition.spawns.length&&g.kills===g.definition.spawns.length&&g.enemies.length===0)g.result="won";}
   }
    function artHash(n){n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0;}
@@ -21688,7 +21969,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 
  const background=Object.freeze({version:7,cols:5,tileSize:82.8,rows:14,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
-  return {playtestHasCatalog:hasCatalog506,attackPropFamily,version, background,skills,weapons,enemies,cap,arcadeBossRays,finaleSupportWarning,firstTankTelegraph,lureLanes,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,canRerollSkillSlot,rerollSkillSlot,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {playtestHasCatalog:hasCatalog506,routeFieldShapes,routeMedicLink,harborPhase,harborRays,attackPropFamily,version, background,skills,weapons,enemies,cap,arcadeBossRays,finaleSupportWarning,firstTankTelegraph,lureLanes,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,canRerollSkillSlot,rerollSkillSlot,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const playtestStorage={getItem(key){return window.localStorage.getItem("dumshot-region1-test-v2:"+key)},setItem(key,value){window.localStorage.setItem("dumshot-region1-test-v2:"+key,value)}};
  const playtestBriefs={"1-1":"드래그로 피하고, 좁게 모인 적을 정리하세요.","1-2":"편한 우회로. 스킬 할인으로 장비를 갖추세요.","1-3":"바로 도전하는 길. 추격이 더 거칠고 코인 보상이 커요.","1-5":"적이 몰리는 쪽을 보고 반대쪽으로 자리를 바꾸세요.","1-6":"정예 우회로. 장비를 강화하고 도전해도 좋아요.","1-8":"첫 지역의 무기 할인 갈림길.","1-10":"포탑의 예고를 읽고 옆으로 빠진 뒤 다시 공격하세요.","1-12":"좁은 통로. 벽 끝보다 안쪽을 넓게 돌아보세요.","1-15":"엄폐 뒤에 오래 머무르지 말고 열린 쪽으로 이동하세요.","1-18":"무기 할인 보상. 정면에서 몰려드는 적을 빠르게 정리하세요.","1-21":"측면 교전. 한 방향으로 계속 밀리지 않게 돌아 나오세요.","1-23":"보스 전의 정예 우회로. 지금 장비로 갈지 선택하세요.","1-24":"지역 보스. 이동하면서 탄막 사이 빈 곳을 찾으세요."};
@@ -23050,13 +23331,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(g.roadEliteKilled){f=0;$("progressText").textContent=p.name+" 격파";$("progressRight").textContent="승리";}
     else if(lead){
      f=lead.hp/lead.maxHp;
-     $("progressText").textContent=lead.arcadeVolley?.key==="split"?"부채꼴 탄막 · 가운데가 빈다":lead.arcadeVolley?.key==="lock"?"조준 사격 · 옆으로 피하기":g.tick-lead.bornTick<p.entry?p.name+" 등장!":p.name+" · 반격 기회";
+     $("progressText").textContent=lead.arcadeVolley?.key==="armored"?"장갑 전개 · 가로 사격 경고":g.definition.design.arcadeBoss?.armoredOpening&&g.tick-lead.bornTick<148?"장갑 전개 중 · 표시 밖으로":lead.arcadeVolley?.key==="low"?"아래쪽 횡사격 · 위로 피하기":lead.arcadeVolley?.key==="middle"?"교차사격 · 가운데 빈 통로로":lead.arcadeVolley?.key==="split"?"부채꼴 탄막 · 가운데가 빈다":lead.arcadeVolley?.key==="lock"?"조준 사격 · 옆으로 피하기":g.tick-lead.bornTick<p.entry?p.name+" 등장!":p.name+" · 반격 기회";
      $("progressRight").textContent="HP "+Math.ceil(f*100)+"%";
     }else if(g.roadEliteReadyAt){f=1;$("progressText").textContent=p.name+" 접근 중";$("progressRight").textContent="미니보스";}
     else{const total=g.definition.spawns.length-1;f=g.kills/total;$("progressText").textContent="도로 확보";$("progressRight").textContent=g.kills+"/"+total;}
    }
    else if(g.definition.bossEncounter){const boss=g.enemies.find(e=>e.type==="boss");f=g.bossKilled?1:boss?1-boss.hp/boss.maxHp:0;$("progressText").textContent="보스 처치 목표";$("progressRight").textContent=g.bossKilled?"처치 완료":boss?"HP "+Math.ceil(boss.hp/boss.maxHp*100)+"%":"등장 대기";}else{const total=g.definition.spawns.length;f=total?g.kills/total:0;const large=g.definition.design?.finaleTank&&g.enemies.find(e=>e.type==="tank"&&e.hp>0);$("progressText").textContent=large?"대형 몬스터 처치":"진행도";$("progressRight").textContent=large?"HP "+Math.ceil(100*large.hp/large.maxHp)+"%":"";}
    if(C.finaleSupportWarning(g).length&&!g.enemies.some(e=>e.arcadeVolley?.key||e.type==="boss"&&e.locked!==null))$("progressText").textContent=g.rally?"지원병 · 측면 주의":"지원병 · 양옆 주의";
+   if(g.lateRoadCue&&!g.bossSpawned&&!g.result)$("progressText").textContent=g.lateRoadCue.disarmed?"포대 파괴 · 보조 공격 차단":g.lateRoadCue.label;
    $("combatFill").style.clipPath="inset(0 "+(100-100*Math.max(0,Math.min(1,f)))+"% 0 0)";
   }
   function shortThreatMarks(ctx,lanes,remaining){
@@ -23075,10 +23357,103 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    }
    ctx.restore();return true;
   }
+  function drawRouteFieldDanger(ctx,g,token){
+   const zones=C.routeFieldShapes(g);
+   if(!zones.length)return;
+   ctx.save();ctx.lineCap="round";
+   for(const q of zones){
+    const poison=q.type==="pool",cool=q.type==="column"||q.type==="colShort";
+    const hot=poison?"#8bd97b":cool?"#8be5ff":"#ff8c72";
+    ctx.beginPath();ctx.moveTo(q.x1,q.y1);ctx.lineTo(q.x2===q.x1&&q.y2===q.y1?q.x2+.01:q.x2,q.y2);
+    ctx.strokeStyle=hot;ctx.lineWidth=q.r*2;
+    ctx.globalAlpha=q.live?.20+.05*Math.sin(q.age*.7):.07;ctx.stroke();
+    ctx.globalAlpha=q.live?.73:.68;ctx.setLineDash(q.live?[]:[5,8]);
+    if(q.x1===q.x2&&q.y1===q.y2){ctx.beginPath();ctx.arc(q.x1,q.y1,q.r,0,Math.PI*2);ctx.lineWidth=q.live?3:2.5;ctx.stroke();}
+    else{
+     const a=Math.atan2(q.y2-q.y1,q.x2-q.x1),nx=-Math.sin(a)*q.r,ny=Math.cos(a)*q.r;
+     ctx.beginPath();ctx.moveTo(q.x1+nx,q.y1+ny);ctx.lineTo(q.x2+nx,q.y2+ny);ctx.moveTo(q.x1-nx,q.y1-ny);ctx.lineTo(q.x2-nx,q.y2-ny);ctx.lineWidth=q.live?3:2;ctx.stroke();
+    }
+    ctx.setLineDash([]);ctx.globalAlpha=1;
+    if(!q.live)token(q.label,(q.x1+q.x2)/2,(q.y1+q.y2)/2-13,"#fff0b1",18);
+   }
+   ctx.restore();
+  }
+  function drawRouteMedic(ctx,g,token,mark=false){
+   const link=C.routeMedicLink(g);
+   if(!link)return;
+   const {lead,support}=link;
+   if(mark){
+    token("치유 지원",support.x,support.y-66,"#b6ffb0",22);
+    token("옆에서 지원부터",support.x,support.y+27,"#e8ffe1",17);
+    token("회복 연결",lead.x,Math.max(52,lead.y-63),"#b6ffb0",18);
+    return;
+   }
+   const x=support.x,y=support.y-17,tx=lead.x,ty=lead.y-24;
+   ctx.save();ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);
+   ctx.lineWidth=13;ctx.strokeStyle="rgba(22,72,22,.83)";ctx.stroke();
+   ctx.lineWidth=6;ctx.strokeStyle="#a9ff72";ctx.stroke();
+   ctx.lineWidth=3;ctx.strokeStyle="#f1ffd7";ctx.setLineDash([9,19]);ctx.lineDashOffset=-g.tick*1.5;ctx.stroke();
+   ctx.restore();
+  }
+  function drawHarborFinale(ctx,g,token){
+   const boss=g.enemies.find(e=>e.type==="boss"&&e.hp>0),p=C.harborPhase(g,boss);
+   if(!p)return;
+   if(p.mode!=="reload")token("장갑 전개",boss.x,59,"#d6eeff",18);
+   if(p.mode==="aim"){
+    const paths=C.harborRays(g,boss,p.wave,0);
+    ctx.save();ctx.strokeStyle="#ffa06d";ctx.globalAlpha=.52;ctx.setLineDash([8,9]);ctx.lineWidth=2;
+    ctx.beginPath();for(let i=0;i<paths.length;i++){const q=paths[i];ctx.moveTo(q.x,q.y);ctx.lineTo(q.tx,q.ty);}ctx.stroke();ctx.restore();
+   }
+   token(p.mode==="aim"?"집중 포격 · 엄폐!":p.mode==="fire"?"포격 중":"재장전 · 지금 공격!",207,146,p.mode==="reload"?"#c1ffab":"#ffd0a0",23);
+   if(g.harborCover&&p.mode==="aim"){
+    const q=C.obstacleRect(g,g.harborCover);
+    token("엄폐물",q.x+q.w*.5,q.y+q.h*.68,"#def5ff",18);
+   }
+  }
   function drawArcadeBossTelegraph(ctx,g,token){
    const boss=g.enemies.find(e=>(e.type==="boss"||e.roadElite)&&e.hp>0);
-   if(!boss?.arcadeVolley)return;
+   if(!boss)return;
+   const opening=g.definition.design?.arcadeBoss?.armoredOpening&&g.tick-boss.bornTick<148;
+   if(opening){
+    ctx.save();ctx.strokeStyle="#6eb9e4b8";ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(boss.x,boss.y-30,56,74,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+   }
+   for(const t of (g.crossroadShutters||[])){
+    if(t.hp>0)token((t.crossroadShutter<0?"왼쪽 ":"오른쪽 ")+"포대 "+Math.ceil(t.hp),t.fixedX,t.fixedY-40,"#ffddad",15);
+    else token(t.crossroadShutter<0?"왼쪽 통로 개방":"오른쪽 통로 개방",t.fixedX,t.fixedY-30,"#a1f4bc",16);
+   }
+   if(!boss.arcadeVolley)return;
    const left=boss.fireTick-g.tick;
+   if(boss.arcadeVolley.key==="armored"){
+    const rays=C.arcadeBossRays(g,boss),src=rays.filter(q=>q.y===460);
+    ctx.save();ctx.fillStyle=left<15?"#ff946735":"#ffba6320";
+    for(const q of rays)ctx.fillRect(Math.max(0,Math.min(q.x,q.toX)),q.y-8,Math.min(414,Math.abs(q.toX-q.x)),16);
+    ctx.restore();
+    for(const q of src){
+     const index=turretArtNames.indexOf("dual_gun_turret");
+     if(index>=0&&imageReady(turretArt)){
+      const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;
+      ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.a);ctx.drawImage(turretArt,(index%3)*cw,Math.floor(index/3)*ch,cw,ch,-23,-23,46,46);ctx.restore();
+     }
+     token(q.dx>0?"››":"‹‹",q.x+q.dx*31,q.y,"#ffd1a6",23);
+    }
+    token("포대를 부수면 그쪽 통로가 열려요",207,392,"#ffe6a3",19);
+    return;
+   }
+   if(boss.arcadeVolley.key==="low"||boss.arcadeVolley.key==="middle"){
+    const rays=C.arcadeBossRays(g,boss);
+    ctx.save();
+    ctx.fillStyle=left<14?"#fb6a3728":"#ffb56a12";
+    for(const q of rays)ctx.fillRect(Math.max(0,Math.min(q.x,q.toX)),q.y-9,Math.min(414,Math.abs(q.toX-q.x)),18);
+    ctx.restore();
+    const edge=boss.arcadeVolley.fromLeft?33:381,low=boss.arcadeVolley.key==="low";
+    if(g.crossroadShutters){
+     for(const t of g.crossroadShutters.filter(q=>q.hp>0))for(const yy of (low?[535,580,625]:[165,250,450]))
+      token(t.crossroadShutter<0?"››":"‹‹",t.crossroadShutter<0?33:381,yy,"#ffce99",22);
+    }else for(const yy of (low?[535,580,625]:[165,250,450]))token(boss.arcadeVolley.fromLeft?"››":"‹‹",edge,yy,"#ffce99",22);
+    token(low?"아래쪽 횡사격 · 위로 피하기":"교차사격 · 가운데 빈 통로로",207,low?500:335,"#ffe3a8",20);
+    return;
+   }
    shortThreatMarks(ctx,C.arcadeBossRays(g,boss),left);
    if(g.definition.design?.campaignFinale&&Math.hypot(g.x-boss.x,g.y-boss.y)<155)token(boss.arcadeVolley.key==="lock"?"옆으로 피하세요":"탄 사이로 피하세요",207,Math.min(212,Math.max(84,boss.y+88)),"#ffe6a3",22);else if(g.definition.design.arcadeBoss?.strafe&&left<=25)token("!",boss.x+(g.x>boss.x?-52:52),boss.y-96,left<10?"#fff2a4":"#ff9a56",left<10?30:23);
   }
@@ -23105,6 +23480,25 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    }
    const blend=Math.max(0,Math.min(1,accumulator/C.TICK));pose.renderX=g.x;pose.renderY=g.y;ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";paintGround(ctx,g);drawYardDetails(ctx,g);drawFX(ctx,g,"ground");
 
+   if(g.crossroadWarning){
+    const w=g.crossroadWarning,left=w.at-g.tick,edge=w.side>0?38:376;
+    ctx.save();ctx.fillStyle=left<16?"#fd782b2b":"#ffbc5e17";
+    for(const y of w.ys)ctx.fillRect(0,y-9,414,18);
+    ctx.restore();
+    for(const y of w.ys)token(w.side>0?"››":"‹‹",edge,y,"#ffda9f",20);
+    token("교차로 사격 · 표시 밖으로",207,w.ys[0]-20,"#ffe3a8",20);
+   }
+   if(g.lateRoadCue&&!g.bossSpawned){
+    const v=g.lateRoadCue,left=v.at-g.tick;
+    ctx.save();ctx.fillStyle=v.poison?(left<0?"#61a34775":"#b9d57f49"):(left<0?"#f4703875":left<16?"#f878424f":"#ffac5433");
+    ctx.strokeStyle="#ffcc92a6";ctx.lineWidth=1.5;
+    for(const [kind,a,b,c,d,side] of v.shapes){
+     if(kind==="disc"){ctx.beginPath();ctx.arc(a,b,c,0,Math.PI*2);ctx.fill();ctx.stroke();}
+     else if(kind==="rail"){ctx.fillRect(0,b-d/2,414,d);token(side?"››":"‹‹",side?33:381,b,"#ffe5ad",22);}
+     else{ctx.fillRect(a,b,c,d);ctx.strokeRect(a,b,c,d);}
+    }
+    ctx.restore();
+   }
    for(const t of g.rallyGrid&&!g.result?[...g.turrets,g.rallyGrid]:g.turrets){
     if(t.hp<=0||t.encounterBeat!=="zone"&&!(t.yardSpecial&&(t.fire==="cone"||t.fire==="melee")))continue;
     const age=t.regionPulseAt==null?999:g.tick-t.regionPulseAt;
@@ -23172,6 +23566,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    }
    for(const o of g.obstacles){const q=C.obstacleRect(g,o);if(q.y<680&&q.y+q.h>0&&o.kind!=="turret_base"&&!drawObstacle(ctx,o,q))token("장애물",q.x+q.w/2,q.y+q.h/2,"#d9b499",14);}
    // Do not hide the player or dog under the chief's raised arm during close dodges.
+   if(g.definition?.design?.routeFieldDanger)drawRouteFieldDanger(ctx,g,token);
+   if(g.definition?.design?.routeMedic)drawRouteMedic(ctx,g,token);
    const actors=g.enemies.map(e=>({y:e.type==="boss"&&g.definition?.design?.arcadeBoss?.strafe?-1:e.y,enemy:e}));actors.push({y:g.y});if(g.pet)actors.push({y:g.pet.y,pet:true});actors.sort((a,b)=>a.y-b.y);
    for(const a of actors){if(a.pet){drawBattleDog(ctx,g,blend);continue;}if(!a.enemy){
     if(g.definition?.design?.packBurst){
@@ -23186,6 +23582,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      ctx.restore();
     }
     if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined&&!drawFirstTankTelegraph(ctx,g,e))token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
+   if(g.definition?.design?.routeMedic)drawRouteMedic(ctx,g,token,true);
+   if(g.definition?.design?.harborSalvo)drawHarborFinale(ctx,g,token);
    for(const b of g.shots)drawProjectile(ctx,b);
    for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.parked)ctx.filter="brightness(.82) saturate(.45)";else if(turret.flash>0)ctx.filter="brightness(1.8)";else if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-C.TILE/2,-C.TILE/2,C.TILE,C.TILE);ctx.restore();}if(turret.warning){
      const localCue=propWindup(ctx,g,turret,q);
@@ -23345,7 +23743,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const slot=q.slot,cells=[...root.querySelectorAll("[data-reel]")],reward=root.querySelector("#slotReward"),buttons=[root.querySelector("#resultShop"),root.querySelector("#resultContinue")],ids=C.skills.map(k=>k.id);
    const confirm=document.createElement("button"),ad=document.createElement("button"),msg=document.createElement("span");
    confirm.type="button";confirm.id="slotConfirm";confirm.className="rasterButton";confirm.dataset.art="stage";confirm.disabled=true;confirm.textContent="스킬 선택 후 강화";
-   ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="skillBonus";ad.disabled=true;const adLabel=()=>{ad.innerHTML=q.slotAdUsed?"재회전 완료":'<span class="slotAdPlay" aria-hidden="true">▶</span>한 번 더 스킬 획득';ad.setAttribute("aria-label",q.slotAdUsed?"재회전 완료":"한 번 더 스킬 획득");};adLabel();
+   ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="skillBonus";ad.disabled=true;const adLabel=(pending=false)=>{const action=pending?"재생 중…":q.slotAdUsed?"재뽑기 완료":"스킬 다시 뽑기";ad.innerHTML='<span class="slotAdAction">'+action+'</span><span class="slotAdBadge"><span class="slotAdPlay" aria-hidden="true">▶</span>광고 보상</span>';ad.setAttribute("aria-label","광고 보상: "+action);};adLabel();
    msg.className="slotAdStatus";msg.setAttribute("role","status");
    const actions=document.createElement("div");actions.className="slotActionStack";actions.append(confirm,ad,msg);root.querySelector(".slotReels").after(actions);
    const priceSpace='<div class="slotPriceInfo" aria-hidden="true"></div>';
@@ -23405,7 +23803,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
          if(awaitingAd||!C.canRerollSkillSlot(s,q))return;
          const api=window.DumshotRewardedAds;
          if(typeof api?.show!=="function"){msg.textContent="지금은 광고를 볼 수 없어요";return;}
-         msg.textContent="";awaitingAd=true;confirm.disabled=true;ad.disabled=true;buttons.forEach(b=>b.disabled=true);ad.textContent="재생 중…";
+         msg.textContent="";awaitingAd=true;confirm.disabled=true;ad.disabled=true;buttons.forEach(b=>b.disabled=true);adLabel(true);
          let timer;
          try{
           const ack=await Promise.race([Promise.resolve(api.show({placement:"skill-slot-reroll"})),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),75000);})]);
