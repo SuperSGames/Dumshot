@@ -109,6 +109,25 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .stageMap #enter{position:absolute;left:79px;top:823px;width:256px;height:62px;font-size:29px;line-height:1}
 .stageMap .mapVersion{position:absolute;right:8px;bottom:3px;font-size:12px}
 
+
+/* Stage atlas: an illustrated, actionable briefing dock, separate from the graph. */
+.stageMap.atlasMap .mapViewport,.stageMap.atlasMap .mapLinks{height:586px}
+.stageMap.atlasMap .mapRail{position:absolute;left:10px;right:10px;top:654px;height:159px;background:url("assets/ui/dumshot_compare_frame.webp") center/contain no-repeat;color:#fff3df;text-align:center;isolation:isolate;z-index:3}
+.stageMap.atlasMap .mapRailHeader{position:absolute;left:34px;right:34px;top:33px;min-height:0;height:19px;display:flex;justify-content:space-between;align-items:center;font-size:17px;line-height:20px}
+.stageMap.atlasMap .mapRailHeader small{font-size:15px;color:#ffe3a1}
+.stageMap.atlasMap .mapChoices{position:absolute;left:30px;right:30px;top:54px;height:42px;display:flex;justify-content:center;gap:4px}
+.stageMap.atlasMap .mapChoices button{display:flex;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0;max-width:88px;height:42px;font-size:18px;line-height:1;color:#fff3e1;background:url("assets/ui/dumshot_square_button_gray.png?v=0.3.75") center/100% 100% no-repeat;border:0;filter:brightness(.94);padding:0}
+.stageMap.atlasMap .mapChoices button:active{background-image:url("assets/ui/dumshot_square_button_gray_pressed.png?v=0.3.75")}
+.stageMap.atlasMap .mapChoices button[aria-pressed="true"]{color:#ffe183;filter:brightness(1.28)}
+.stageMap.atlasMap .mapChoices button:focus-visible{outline:2px solid #ffe183;outline-offset:-4px}
+.stageMap.atlasMap .mapChoices button span:last-child{white-space:nowrap}
+.stageMap.atlasMap .mapChoices[data-count="6"] button,.stageMap.atlasMap .mapChoices[data-count="5"] button{font-size:16px}
+.stageMap.atlasMap .mapChoices[data-count="6"] .stageIcon,.stageMap.atlasMap .mapChoices[data-count="5"] .stageIcon{display:none}
+.stageMap.atlasMap .mapRailEmpty{align-self:center;font-size:16px;color:#e8d9c1}
+.stageMap.atlasMap .mapTip{left:30px;right:30px;top:751px;height:24px;line-height:12px;padding:0 3px;display:flex;align-items:center;justify-content:center;white-space:normal;background:transparent;z-index:4;font-size:13px;color:#fff1d3}
+.stageMap.atlasMap .mapInfo{left:29px;right:29px;top:775px;height:22px;z-index:4;color:#fff3dc;font-size:16px}
+.stageMap.atlasMap .mapInfo .mapReward{gap:3px}
+
 /* Combat presentation: fixed logical field, shared approved UI artwork. */
 .battleView{position:absolute;inset:0;background:#252a24;color:#fff5df;overflow:hidden;text-shadow:1px 2px 2px #211816}
 .battleView .combatHud{position:absolute;left:6px;right:6px;top:5px;height:100px;padding:8px 12px;background-image:var(--hud-art,none);background-size:100% 100%;background-repeat:no-repeat;display:grid;grid-template-columns:minmax(0,1fr) auto 48px;grid-template-rows:25px 25px 28px;align-items:center;gap:1px 6px}
@@ -584,7 +603,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.76";
+  const version="5.77";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20161,6 +20180,17 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const d={...old,spawns,turrets:[{"col":0,"row":-9,"kind":"dual_gun_turret","fire":"fan","angle":90,"rotation":180,"range":650,"windup":1.36,"cooldown":2.95,"count":3,"speed":110,"spread":35,"damage":14,"hp":360,"destructible":true,"aimMode":"track","startTick":162,"endTick":4500,"radius":5,"life":5.5,"id":"turret-0"},{"col":4,"row":-12,"kind":"dual_gun_turret","fire":"aimed","angle":90,"rotation":180,"range":650,"windup":1.05,"cooldown":2.86,"count":1,"speed":180,"spread":0,"damage":17,"hp":360,"destructible":true,"aimMode":"track","startTick":522,"endTick":4500,"radius":5,"life":5.5,"id":"turret-1","encounterBeat":"pincer"},{"col":0,"row":-14,"kind":"gun_turret","fire":"aimed","angle":90,"rotation":180,"range":650,"windup":1,"cooldown":2.6,"count":1,"speed":218,"spread":0,"damage":17,"hp":360,"destructible":true,"aimMode":"track","startTick":610,"endTick":4500,"radius":5,"life":5.5,"id":"turret-2","encounterBeat":"pincer"}],design:{...old.design,encounter:{"primary":"pincer","name":"양면 돌입","hint":"양옆에서 좁혀오고 포탑이 교대로 쏩니다. 느낌표가 뜨면 옆으로 빠지세요.","parts":[465,488,518,546]}}};
    if(fingerprint(d)==="8cdfd9a6"){stageData["1-2"]=d;labPreviewFingerprints["1-2"]="8cdfd9a6";}
   }
+  // Region 1 balance: measured local slots; no player/loot/finale/global edits.
+  for(const [id,before,after,spawnEdits,turretEdits,obstacleEdits] of [["2-3","c51ffde1","86cf876e",[],[[1,{"col":4,"row":-13,"kind":"electric_coil","fire":"pulse","angle":90,"rotation":180,"range":182,"windup":1.12,"cooldown":3.65,"count":1,"speed":100,"spread":360,"damage":9,"hp":360,"destructible":true,"aimMode":"track","startTick":732,"endTick":1199,"radius":5,"life":5.5,"id":"turret-1","encounterBeat":"zone"}]],[]],["3-3","d41a2e67","5dfe83fb",[],[[1,{"col":0,"row":-12,"kind":"electric_coil","fire":"pulse","angle":90,"rotation":180,"range":162,"windup":1.05,"cooldown":3.15,"count":1,"speed":120,"spread":360,"damage":7,"hp":360,"destructible":true,"aimMode":"track","startTick":720,"endTick":1150,"radius":5,"life":5.5,"id":"turret-1","encounterBeat":"zone"}]],[[19,[0,-12,1,1,"turret_base"]]]],["4-1","0442e3f5","da422fa8",[[57,[1047,"tank",207,84,{"motion":"zigzag","attack":"fan","group":"wave-6","member":0,"heading":90,"speedFactor":2,"amplitude":55,"period":5,"activeSeconds":3,"windup":1.1600000000000001,"cooldown":3.9800000000000004,"count":4,"spread":72,"bulletSpeed":105,"radius":5,"life":5,"damageFactor":0.45,"aimMode":"track","aimAngle":90,"range":650,"screenPattern":true,"hpMultiplier":5}]]],[],[]],["5-4","fda3b44e","78b0ff68",[[48,[807,"tank",207,84,{"motion":"zigzag","attack":"fan","group":"wave-4","member":0,"heading":90,"speedFactor":2,"amplitude":55,"period":5,"activeSeconds":3,"windup":1.02,"cooldown":3.8000000000000003,"count":4,"spread":66,"bulletSpeed":105,"radius":5,"life":4.45,"damageFactor":0.45,"aimMode":"track","aimAngle":90,"range":650,"screenPattern":true,"hpMultiplier":5}]]],[],[]],["6-4","e8e28ea4","c95a0d33",[[62,[1006,"tank",207,84,{"motion":"zigzag","attack":"fan","group":"wave-6","member":0,"heading":90,"speedFactor":2,"amplitude":55,"period":5,"activeSeconds":3,"windup":1.08,"cooldown":3.0620000000000007,"count":2,"spread":72,"bulletSpeed":105,"radius":5,"life":4.35,"damageFactor":0.55,"aimMode":"track","aimAngle":90,"range":650,"screenPattern":true,"hpMultiplier":5}]]],[],[]],["8-0","ea246042","c9546511",[[41,[1017,"tank",207,84,{"motion":"zigzag","attack":"fan","group":"wave-6","member":0,"heading":90,"speedFactor":2,"amplitude":55,"period":5,"activeSeconds":3,"windup":1.06,"cooldown":5.341875000000001,"count":4,"spread":62,"bulletSpeed":92,"radius":5,"life":5,"damageFactor":0.37752,"aimMode":"track","aimAngle":90,"range":650,"screenPattern":true,"hpMultiplier":5}]]],[],[]],["8-1","696e7fa4","ba492207",[[60,[1272,"tank",207,84,{"motion":"zigzag","attack":"fan","group":"wave-7","member":0,"heading":90,"speedFactor":2,"amplitude":55,"period":5,"activeSeconds":3,"windup":1.1,"cooldown":3.037200000000001,"count":3,"spread":80,"bulletSpeed":79.212,"radius":5,"life":5,"damageFactor":0.55,"aimMode":"track","aimAngle":90,"range":650,"screenPattern":true,"hpMultiplier":5}]]],[],[]]]){
+   const d=stageData[id];
+   if(!labPreviewMode||labPreviewFingerprints[id]!==before||fingerprint(d)!==before)continue;
+   const spawns=d.spawns.slice(),turrets=d.turrets.slice(),obstacles=d.obstacles.slice();
+   for(const [i,row] of spawnEdits)spawns[i]=row;
+   for(const [i,row] of turretEdits)turrets[i]=row;
+   for(const [i,row] of obstacleEdits)obstacles[i]=row;
+   const next={...d,spawns,turrets,obstacles};
+   if(fingerprint(next)===after){stageData[id]=next;labPreviewFingerprints[id]=after;}
+  }
   const playtestFingerprints={"1-1":"99f79e4c","1-3":"7ac5ea2f","1-2":"c47845f7","2-2":"55555893","2-1":"c7cb89c6","4-1":"6d071725","3-4":"43d39d8b","4-3":"d686da54","3-3":"04605081","9-1":"ac083819","6-3":"3ab99fd4","3-1":"a2ad2b23","7-3":"ca416d2b","8-3":"e2d72e7c","5-3":"ea5b7eaa","7-0":"249e1fd8","7-4":"06c6b1d6","9-2":"2845590e","8-4":"26ada51b","7-2":"8bc8d08a","6-0":"7c2c3ff9","9-3":"9d24c6b6","5-1":"0e601791","10-2":"d6795aba"}; // 24 region-one playtest stages; NOT certified
   const playable=id=>labPreviewMode?labPreviewFingerprints[id]===fingerprint(stageData[id]||null):certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
@@ -21717,7 +21747,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  }
 
 
- const RADIAL_STEP=105,MAP_W=414,MAP_H=720,HEX_Y=Math.sqrt(3)/2;
+ const RADIAL_STEP=105,MAP_W=414,MAP_H=586,HEX_Y=Math.sqrt(3)/2;
  const gameFontFamily=getComputedStyle(document.body).fontFamily;
  function gameTextFont(size){return size+"px "+gameFontFamily;}
  function outlineText(ctx,text,x,y,size){ctx.strokeStyle="#201810";ctx.lineWidth=size*.3;ctx.lineJoin="round";ctx.strokeText(text,x,y);ctx.fillText(text,x,y);}
@@ -21741,8 +21771,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 
  function map(){
   const done=new Set(s.cleared),statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"},visible=new Map();
-  let art=null,pan=null,frame=0,skipClickUntil=0,camera={x:0,y:0},spacingX=1;
-  app.innerHTML='<main class="stageMap" aria-label="스테이지 선택"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+mainIcon("back",50)+'</button><div class="mapTitle" id="mapRegion"></div><div class="mapCoin" aria-label="보유 코인">'+stageMapIcon(8,46)+s.coins.toLocaleString("ko-KR")+'</div></div><div class="mapViewport" id="mapScroll" aria-label="사방으로 펼쳐지는 스테이지 지도"><div class="mapGraph" id="mapGraph"><canvas class="mapLinks" id="mapLinks" width="828" height="1440" aria-hidden="true"></canvas><div class="mapOrigin" id="mapOrigin">시작</div></div></div><button id="progressMap" class="rasterButton" data-art="endless">현재 진행</button><p class="mapTip" id="playtestTip"></p><section id="detail" class="mapInfo" aria-live="polite"></section><button id="enter" class="rasterButton" data-art="stage" disabled>입장</button><small class="mapVersion">'+C.version+'</small></main>';
+  let art=null,pan=null,frame=0,skipClickUntil=0,camera={x:0,y:0},spacingX=1,anchor=null,briefKey="";
+  app.innerHTML='<main class="stageMap atlasMap" aria-label="스테이지 선택"><div class="mapHead"><button class="mapIconButton" id="home" aria-label="뒤로">'+mainIcon("back",50)+'</button><div class="mapTitle" id="mapRegion"></div><div class="mapCoin" aria-label="보유 코인">'+stageMapIcon(8,46)+s.coins.toLocaleString("ko-KR")+'</div></div><div class="mapViewport" id="mapScroll" aria-label="사방으로 펼쳐지는 스테이지 지도"><div class="mapGraph" id="mapGraph"><canvas class="mapLinks" id="mapLinks" width="828" height="1172" aria-hidden="true"></canvas><div class="mapOrigin" id="mapOrigin">시작</div></div></div><button id="progressMap" class="rasterButton" data-art="endless">현재 진행</button><section class="mapRail" aria-label="현재 열려 있는 경로"><header class="mapRailHeader"><span id="mapRailTitle">입장 가능</span><small id="mapRailProgress"></small></header><div class="mapChoices" id="mapChoices"></div></section><p class="mapTip" id="playtestTip"></p><section id="detail" class="mapInfo" aria-live="polite"></section><button id="enter" class="rasterButton" data-art="stage" disabled>입장</button><small class="mapVersion">'+C.version+'</small></main>';
   const root=app.querySelector(".stageMap"),viewport=$("mapScroll"),graphRoot=$("mapGraph"),region=$("mapRegion"),canvas=$("mapLinks"),origin=$("mapOrigin");
   selected=null;
   function position(p){return atlasPosition(p,s.seed);}
@@ -21761,7 +21791,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const selectedState=selected?C.status(s,selected,done):null;
    function line(p,q,from,to){
     const x=screenPos(p),y=screenPos(q),cleared=from&&done.has(from.id)&&done.has(to.id),reachable=!from||done.has(from.id)||done.has(to.id),active=reachable&&selected&&selectedState!=="locked"&&(selected.id===from?.id||selected.id===to.id);
-    ctx.beginPath();ctx.moveTo(x.x,x.y);ctx.lineTo(y.x,y.y);ctx.setLineDash(active||cleared||reachable?[]:[5,5]);const width=active?4.5:cleared?3.5:reachable?3.5:2.4;ctx.lineWidth=width+1.6;ctx.strokeStyle="rgba(255,235,189,.65)";ctx.stroke();ctx.lineWidth=width;ctx.strokeStyle=active?"#783c17":cleared?"#594924":reachable?"#704322":"rgba(91,56,30,.74)";ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x.x,x.y);ctx.lineTo(y.x,y.y);ctx.setLineDash(active||cleared||reachable?[]:[5,5]);const width=active?4.5:cleared?3.5:reachable?3.5:2.4;ctx.lineWidth=width+1.6;ctx.strokeStyle="rgba(255,235,189,.65)";ctx.stroke();ctx.lineWidth=width;ctx.strokeStyle=active?"#824213":cleared?"#594924":reachable?"#805128":"rgba(91,56,30,.53)";ctx.stroke();
    }
    for(const p of records){
     const n=p.n,pos=position(p),screenP=screenPos(pos),distance=Math.hypot(pos.x-camera.x,pos.y-camera.y);
@@ -21791,7 +21821,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   // Frame a cleared node's playable forks on map entry / explicit recenter only.
   // Keep 78px tap boxes, labels and artwork at native size; never reframe while panning.
   function frameProgress(p){
-   camera=position(p);spacingX=1;
+   camera=position(p);spacingX=1;anchor=p;
    if(!done.has(p.n.id))return;
    const atlas=C.atlasGrow(s.seed,p.n.depth);
    let lo=camera.x,hi=camera.x;
@@ -21806,10 +21836,33 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(hi-lo<=2*reach+1e-6)camera.x=Math.max(hi-reach,Math.min(lo+reach,camera.x));
    else spacingX=1; // Very wide forks still use normal free panning.
   }
-  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){frameProgress(p);select(p.n);return;}}const a=C.atlasGrow(s.seed,10),entry=a.regions[0].start;camera=position(entry);select(entry.n);}
+  function renderBriefing(){
+   if(!anchor)return;
+   const atlas=C.atlasGrow(s.seed,anchor.n.depth),zone=atlas.regions[anchor.n.chapter-1],isOpen=p=>p&&C.status(s,p.n,done)==="open";
+   let choices=(isOpen(anchor)?[anchor]:anchor.links.map(id=>atlas.byId.get(id)).filter(isOpen));
+   if(!choices.length)choices=zone.records.filter(isOpen).sort((x,y)=>x.n.depth-y.n.depth||x.n.lane-y.n.lane).slice(0,6);
+   choices.sort((x,y)=>Number(x.n.displayId.split("-").at(-1))-Number(y.n.displayId.split("-").at(-1)));
+   const doneCount=zone.records.filter(p=>done.has(p.n.id)).length;
+   $("mapRailProgress").textContent="지역 "+(zone.chapter+1)+" · "+doneCount+"/"+zone.records.length+" 완료";
+   $("mapRailTitle").textContent=choices.length>1?"갈림길 "+choices.length:"입장 가능";
+   const rail=$("mapChoices"),key=choices.map(p=>p.n.id).join("|");
+   rail.dataset.count=String(choices.length);
+   if(key!==briefKey||!rail.childElementCount){briefKey=key;rail.innerHTML=choices.length?choices.map(({n})=>'<button type="button" data-choice="'+n.id+'" aria-label="'+n.displayId+' 선택">'+stageMapIcon(n.checkpoint?5:n.reward==="weapon"?2:n.reward==="skill"?3:4,25)+'<span>'+n.displayId+'</span></button>').join(""):'<span class="mapRailEmpty">지도를 밀어 다음 길을 둘러보세요.</span>';}
+   for(const b of rail.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.choice===selected?.id));
+  }
+  $("mapChoices").addEventListener("click",e=>{
+   const b=e.target.closest("[data-choice]");if(!b||!anchor)return;
+   const atlas=C.atlasGrow(s.seed,anchor.n.depth),p=atlas.byId.get(b.dataset.choice);
+   if(!p||C.status(s,p.n,done)!=="open")return;
+   const at=screenPos(position(p));
+   if(at.x<39||at.x>MAP_W-39||at.y<35||at.y>MAP_H-50){camera=position(anchor);const now=screenPos(position(p));if(now.x<39||now.x>MAP_W-39||now.y<35||now.y>MAP_H-50)camera=position(p);}
+   select(p.n);
+  });
+  function jumpProgress(){if(s.lastStage){const [depth,lane]=s.lastStage.split("-").map(Number),n=C.node(s.seed,depth,lane),p=C.atlasRecord(s.seed,n);if(p){frameProgress(p);select(p.n);return;}}const a=C.atlasGrow(s.seed,10),entry=a.regions[0].start;frameProgress(entry);select(entry.n);}
   function select(n){
    if(!n)return;n=C.atlasRecord(s.seed,n)?.n||n;selected=n;const state=C.status(s,n,done),r=C.stageReward(s,n);
    render();
+   renderBriefing();
    $("detail").innerHTML='<span>'+n.displayId+'</span>'+('<span class="mapReward">'+stageMapIcon(8,24)+r.coins+(r.replay?' (10%)':'')+'</span>'+(r.discount?'<span class="mapReward">'+stageMapIcon(r.discount.kind==="weapon"?2:3,24)+Math.round(r.discount.amount*100)+'% 할인</span>':''));
    $("playtestTip").textContent=state==="locked"?"":(C.stageDefinition(n.id)?.design?.encounter?.hint||playtestBriefs[n.displayId]||"");
    const enter=$("enter");enter.disabled=!C.selectable(s,n);enter.textContent=state==="open"?"입장":state==="cleared"?"다시하기":C.pathOpen(s,n,done)?"전투 준비 중":"미개방";enter.dataset.art=C.selectable(s,n)?"stage":"neutral";if(art)applyMainArt(root,art);
@@ -21850,6 +21903,50 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  // Original painted location atlas. Keep this out of the gameplay definitions/proof hashes.
  const regionOneScenes={"1-2":[3,2,79,0],"1-3":[1,0,112,1],"1-4":[0,4,139,0],"1-5":[0,1,175,1],"1-6":[4,2,218,0],"1-7":[2,3,0,1],"1-8":[1,4,41,0],"1-9":[3,0,79,1],"1-10":[2,4,112,0],"1-11":[4,1,139,1],"1-12":[5,3,175,0],"1-13":[1,3,218,1],"1-14":[0,2,0,0],"1-15":[3,4,41,1],"1-16":[2,0,79,0],"1-17":[4,3,112,1],"1-18":[2,1,139,0],"1-19":[1,2,175,1],"1-20":[3,1,218,0],"1-21":[5,0,0,1],"1-22":[0,5,41,0],"1-23":[5,2,79,1],"1-24":[4,5,112,0]};
  const regionOneAtlas=battleImage("regionOneAtlas","assets/terrain/region-one-locations-v573.webp");
+ // Five painted tiles across, over the continuous site artwork. Inner paths read as traversable;
+ // the more detailed wear lives on the shoulders. IDs are whole cells in the original 8x9 atlas.
+ const regionPaving=[
+  [[58,59,34,36,35,37,57,60,35],[34,35,39,37,34,56,57,35],[32,32,38,33,32,38,32,38]],
+  [[51,54,55,51,52,54,49,55,51],[48,50,53,19,23,26,28,12,15],[8,9,11,14,15,20,16,17,21,22]],
+  [[40,41,43,44,47,67,70,71],[42,46,66,65,44,42,46,67],[65,66,46,42,45,43,46,65]],
+  [[24,25,26,27,28,13,9,15,14,21],[14,18,22,18,18,13,18,14],[8,9,11,13,17,20,21,24,27]],
+  [[59,61,62,63,31,60,61,30],[57,58,59,60,58,35,34,56],[34,35,39,56,57,58,59,56]],
+  [[67,70,71,65,58,67,66,70],[34,36,37,39,56,57,35,58],[34,35,56,57,39,37,56,35]]
+ ];
+ const pavingInk=[[.64,.66,.75],[.74,.68,.66],[.78,.70,.65],[.75,.59,.71],[.72,.62,.56],[.55,.46,.41]];
+ function paintRegionTiles(ctx,game){
+  if(!imageReady(terrain)||terrain.naturalWidth!==768||terrain.naturalHeight!==864)return;
+  const [first,last,offset,mirror]=regionOneScenes[game.node.displayId];
+  const site=game.node.displayId==="1-24"?last:first;
+  const pitch=C.background.tileSize,drift=game.distance+offset,row=Math.floor(drift/pitch),dy=drift-row*pitch;
+  const seed=Number(game.node.displayId.slice(2))*65537;
+  ctx.save();
+  for(let j=-1;dy+j*pitch<680;j++){
+   const y=Math.round(dy+j*pitch),h=Math.round(dy+(j+1)*pitch)-y;
+   if(y+h<=0)continue;
+   const phase=((j-row+seed)%16+16)%16;
+   for(let col=0;col<5;col++){
+    const x=Math.round(col*pitch),w=Math.round((col+1)*pitch)-x;
+    const band=2-Math.abs(2-col);
+    // No combat randomness or animation tick in the material selection.
+    let k=seed+Math.imul(j-row,104729)+Math.imul(mirror?4-col:col,7919);
+    k=Math.imul(k^k>>>16,0x45d9f3b);k=Math.imul(k^k>>>16,0x45d9f3b);
+    // Group wear in stretches instead of isolated high/low contrast squares.
+    let layer=band;
+    if(band===1&&((col===1?phase:15-phase)<3))layer=0;
+    if(band===0&&phase>=8&&phase<=9)layer=1;
+    const pool=regionPaving[site][layer],variant=((k^k>>>16)>>>0)%pool.length;
+    let tile=pool[variant],ink=pavingInk[site][layer];
+    // Paired tracks wind over the old construction ruts; keep factory chevrons exposed.
+    if(site===3&&band===1&&phase%8<4){tile=phase%8===0?6:5;ink=.55;}
+    if(site===5&&band===0)ink=.43;
+    const u=tile%8*96,v=Math.floor(tile/8)*96;
+    ctx.globalAlpha=ink;
+    ctx.drawImage(terrain,u,v,96,96,x,y,w,h);
+   }
+  }
+  ctx.restore();
+ }
  function regionGround(ctx,game){
   const scene=regionOneScenes[game.node?.displayId];
   if(!scene||game.mode!=="stage")return false;
@@ -21874,7 +21971,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   return true;
  }
  function paintGround(ctx,game){
-  if(regionGround(ctx,game))return;
+  if(regionGround(ctx,game)){paintRegionTiles(ctx,game);return;}
   if(!tonedTerrain&&imageReady(terrain)){
    const img=document.createElement("canvas");img.width=terrain.naturalWidth;img.height=terrain.naturalHeight;
    const raster=img.getContext("2d");
