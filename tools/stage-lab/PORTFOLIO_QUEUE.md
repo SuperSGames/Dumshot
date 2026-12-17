@@ -1,0 +1,5 @@
+# Stage Lab: grouped diagnostic work queue
+
+`node portfolio-queue.cjs portfolio.json` folds a directly tested stage problem and all downstream access failures with a verified same-source display alias into one task. It refuses to merge an unverified internal ID that merely looks like a stage label. It preserves completed partial paths, measured problems on a reachable path, and null outcomes separately. Unreached savings targets remain untested and are only queued for recheck after the predecessor is repaired.
+
+Exact private 5.96 eight-target batch: 1-6 joined 1-12, 1-18, and 1-24 with active clears and idle failures under both actual growth paths. Display 2-1 (internal 18-4) is the single measured upstream block for saving paths to 2-2, 2-4, and 2-6. Purchased paths passed the complete motion check in 2-2 and 2-6. Purchased 2-4 independently died during active combat; its idle run still had live enemies at the analysis cutoff, so do not label it a fail or win. Prioritize structural progress on the shared predecessor, and separately preserve the observed 2-4 challenge for follow-up. All results are diagnostic; no campaign data changed.
