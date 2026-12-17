@@ -4,7 +4,12 @@ const mark=(s,from,to,count=1)=>{
  a.equal(s.split(from).length-1,count,'damage probe signature changed: '+from.slice(0,45));
  return s.split(from).join(to);
 };
-function instrumentDamage(script){
+function instrumentDamage(script,experiment=null){
+ if(experiment)a(/^\d+-\d+$/.test(experiment.stage)&&
+   Array.isArray(experiment.kinds)&&experiment.kinds.length>0&&experiment.kinds.length<=2&&
+   new Set(experiment.kinds).size===experiment.kinds.length&&experiment.kinds.every(k=>['contact','projectile'].includes(k))&&
+   [0.25,0.5,0.75].includes(experiment.factor)&&Number.isSafeInteger(experiment.throughTick)&&
+   experiment.throughTick>=60&&experiment.throughTick<=2400,'invalid damage counterfactual');
  const apply=(expr,meta)=>'g.hp-=labDamage(g,('+expr+'),'+meta+');';
  const zone='t.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor';
  const projectile='playerDamage*g.stats.armor';
@@ -17,7 +22,9 @@ function instrumentDamage(script){
  s=mark(s,'if(b.poison)g.poison.push({remaining:2,damage:b.poison});','if(b.poison){g.poison.push({remaining:2,damage:b.poison});labPoisonSources.set(g.poison.at(-1),b.source);}');
  return `
 const labPoisonSources=new WeakMap();
+const labDamageExperiment=${JSON.stringify(experiment)};
 function labDamage(g,delta,info){
+ if(labDamageExperiment&&g.node?.displayId===labDamageExperiment.stage&&g.tick<=labDamageExperiment.throughTick&&labDamageExperiment.kinds.includes(info.kind))delta*=labDamageExperiment.factor;
  if(g.trace&&Number.isFinite(delta)&&delta>0&&g.hp>0)g.trace.push({event:"lab-damage",tick:g.tick,x:g.x,y:g.y,hpRemoved:Math.min(g.hp,delta),...info});
  return delta;
 }
