@@ -121,3 +121,8 @@ test('damage counterfactual requires one bounded read-only required probe',()=>{
   const r=run('1-1','clean',...flags);a.notEqual(r.status,0);a.match(r.stderr,pattern);
  }
 });
+test('wave carry is read-only and cannot be combined with altered damage',()=>{
+ const n=run('1-1','clean','--wave-carry');a.notEqual(n.status,0);a.match(n.stderr,/unaltered read-only replay/);
+ const y=run('1-1','clean','--required-pressure','--wave-carry','--counterfactual=contact:50:600');
+ a.notEqual(y.status,0);a.match(y.stderr,/unaltered read-only replay/);
+});
