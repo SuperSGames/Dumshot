@@ -646,7 +646,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.91";
+  const version="5.92";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20563,7 +20563,9 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   const radians=d=>d*Math.PI/180;
   const turnToward=(a,b,m)=>a+Math.max(-m,Math.min(m,Math.atan2(Math.sin(b-a),Math.cos(b-a))));
   function turretCenter(g,t){return {x:t.col*TILE+TILE/2,y:680+t.row*TILE+g.distance+TILE/2};}
-  function launchHostile(g,b){lureLaunch(g,b);b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;emitFX(g,"hostile",b.x,b.y,{size:Math.max(32,b.radius*5),angle:Math.atan2(b.vy,b.vx),life:.10});if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
+  // Visual FX families only. Existing attack kinds and physics are not changed.
+  function attackPropFamily(kind){switch(kind){case "gun_turret":case "dual_gun_turret":case "fortified_gun_turret":return "gun";case "toxic_turret":return "toxic";case "electric_coil":return "coil";default:return "";}}
+  function launchHostile(g,b,propCue=""){lureLaunch(g,b);b.id=++g.projectileId;b.radius=b.radius??2;b.life=b.life??3;b.source=b.source??"enemy";g.hostile.push(b);g.threats.launched++;emitFX(g,propCue?"propAttack":"hostile",b.x,b.y,{size:Math.max(32,b.radius*5),angle:Math.atan2(b.vy,b.vx),life:propCue ? .26 : .10,...(propCue?{cue:propCue}:null)});if(g.trace)g.trace.push({event:"launch",tick:g.tick,id:b.id,source:b.source,x:b.x,y:b.y,angle:Math.atan2(b.vy,b.vx)*180/Math.PI,speed:Math.hypot(b.vx,b.vy),radius:b.radius,life:b.life,damage:b.damage});}
   function endHostile(g,b,result,x=b.x,y=b.y){if(b.ended)return;b.ended=true;b.life=0;g.threats[result]=(g.threats[result]||0)+1;if(g.trace)g.trace.push({event:result,tick:g.tick,id:b.id,source:b.source,x,y,minClearance:Number.isFinite(b.minClearance)?b.minClearance:null,closestTick:b.closestTick??null});}
   const turretModes={gun_turret:["aimed","fan","radial","cross","spiral","sweep"],dual_gun_turret:["aimed","fan","cross"],fortified_gun_turret:["aimed","fan","radial","cross","spiral","sweep"],toxic_turret:["fan"],flame_turret:["cone"],electric_coil:["pulse"],rocket_turret:["homing"],saw_turret:["melee"],flail_turret:["melee"]};
   function zoneGeometry(g,t,q,kind,angle,x,y){const dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy),delta=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle)));
@@ -20576,6 +20578,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function zoneHit(g,t,q,kind,angle){const {hit:applied,blocked,reach,clearance}=zoneGeometry(g,t,q,kind,angle,g.x,g.y);g.threats.zoneAttacks=(g.threats.zoneAttacks||0)+1;
     if(applied){g.hp-=t.damage*(g.definition?.design?.balance==="horde-v1"?3:1)*g.stats.armor;hurtFX(g);g.threats.zoneHits=(g.threats.zoneHits||0)+1;}
     if(g.trace)g.trace.push({event:"zone",tick:g.tick,source:t.id,kind,x:q.x,y:q.y,angle:angle*180/Math.PI,range:reach,spread:t.spread,hit:applied,blocked,clearance});
+    if(kind==="pulse"&&t.kind==="electric_coil")emitFX(g,"propAttack",q.x,q.y,{cue:"coil",angle,life:.24});
   }
   function updateTurrets(g,dt){for(const t of g.turrets){const q=turretCenter(g,t);if(t.hp<=0||g.tick<t.startTick||g.tick>t.endTick||q.y<TILE/2||q.y>680-TILE/2){t.warning=false;t.locked=null;continue;}
     const aim=t.aimMode==="fixed"?radians(t.angle):Math.atan2(g.y-q.y,g.x-q.x);
@@ -20584,10 +20587,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(t.encounterBeat==="zone"||t.yardSpecial&&(t.fire==="cone"||t.fire==="melee")){t.regionPulseAt=g.tick;t.zoneAngle=t.locked;}
     if(g.trace&&t.encounterBeat)g.trace.push({event:"region-beat",kind:t.encounterBeat,tick:g.tick,source:t.id,attack:t.fire});
     const base=t.locked+(t.fire==="spiral"?radians(t.shotIndex*25):t.fire==="sweep"?radians((t.shotIndex%5-2)*15):0),count=t.fire==="cross"?4:t.fire==="aimed"||t.fire==="homing"?1:t.count;
+    let propCue=attackPropFamily(t.kind);
     if(["cone","pulse","melee"].includes(t.fire)){zoneHit(g,t,q,t.fire,base);}else
     for(let i=0;i<count;i++){const a=base+(t.fire==="radial"||t.fire==="cross"?i*2*Math.PI/count:count===1?0:(i/(count-1)-.5)*radians(t.spread));const dx=Math.cos(a),dy=Math.sin(a),radius=t.radius??2;const muzzle=(TILE/2+radius+.2)/Math.max(Math.abs(dx),Math.abs(dy));const x=q.x+dx*muzzle,y=q.y+dy*muzzle;
      if(wallHit(g,x,y,x,y,radius)!==Infinity)continue;
-     launchHostile(g,{x,y,vx:dx*t.speed,vy:dy*t.speed,life:t.life??3,radius,damage:t.damage,source:t.id,homing:t.fire==="homing"?Math.min(180,t.rotation):0,poison:t.kind==="toxic_turret"?Math.max(1,Math.round(t.damage*.25)):0});
+     launchHostile(g,{x,y,vx:dx*t.speed,vy:dy*t.speed,life:t.life??3,radius,damage:t.damage,source:t.id,homing:t.fire==="homing"?Math.min(180,t.rotation):0,poison:t.kind==="toxic_turret"?Math.max(1,Math.round(t.damage*.25)):0},propCue);propCue="";
     }t.warning=false;t.heading=t.locked;t.locked=null;t.shotIndex++;t.nextTick=g.tick+Math.max(1,Math.round(t.cooldown*60));
   }}
   const environment=g=>g.definition?.design?.environment;
@@ -20696,7 +20700,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     const cfg=environment(g);if(cfg&&String(b.source).startsWith("turret-")){const dist=Math.hypot(b.x-g.x,b.y-g.y),past=(b.x-g.x)*b.vx+(b.y-g.y)*b.vy>0;if(dist<105&&past&&Math.hypot(g.x-oldPlayer.x,g.y-oldPlayer.y)>.5)b.dodged=true;if(b.dodged){b.crossfireIds??=[];for(const e of g.enemies){if(e.hp<=0||e.behavior?.screenPattern||!enemyEntered(g,e)||b.crossfireIds.includes(e.uid))continue;const t=circleSweep(b.x-e.x,b.y-e.y+7,nx-e.x,ny-e.y+7,19+radius);if(t===Infinity||t>=wx||t>=hx)continue;b.crossfireIds.push(e.uid);e.hp-=b.damage*cfg.turretMultiplier;e.flash=.115;g.friendlyHits=(g.friendlyHits||0)+1;if(e.hp<=0)g.friendlyKills=(g.friendlyKills||0)+1;else emitFX(g,"zombieHit",e.x,e.y-16,{size:98,life:.18,angle:Math.atan2(b.vy,b.vx)});}}}const barrel=barrelHit(g,b.x,b.y,nx,ny,radius);
     const end=Math.min(1,wx,hx),rx=px-old.x,ry=py-old.y,ex=rx+(nx-g.x-rx)*end,ey=ry+(ny-g.y-ry)*end;
     const clear=Math.min(...hitZones.map(([ox,oy,r])=>segmentClearance(rx-ox,ry-oy,ex-ox,ey-oy,r+radius)));if(clear<(b.minClearance??Infinity)){b.minClearance=clear;b.closestTick=g.tick;}g.threats.minClearance=Math.min(g.threats.minClearance,clear);
-    if(wx!==Infinity&&wx<=hx){if(barrel&&barrel.t<=wx+1e-9)explodeBarrel(g,barrel.o);endHostile(g,b,"blocked",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx);return;}
+    if(wx!==Infinity&&wx<=hx){if(barrel&&barrel.t<=wx+1e-9)explodeBarrel(g,barrel.o);else if(String(b.source).startsWith("turret-"))emitFX(g,"propContact",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx,{life:.19});endHostile(g,b,"blocked",b.x+(nx-b.x)*wx,b.y+(ny-b.y)*wx);return;}
     if(hx!==Infinity){const x=b.x+(nx-b.x)*hx,y=b.y+(ny-b.y)*hx;endHostile(g,b,"hit",x,y);const balanceScale=g.definition?.design?.balance==="horde-v1"?3:1,playerDamage=b.heavyWarning?b.damage:Math.max(b.damage*balanceScale,String(b.source).startsWith("turret-")?(g.definition?.design?.arcadeBoss?.propImpactFloor??0)*g.maxHp:0);g.hp-=playerDamage*g.stats.armor;if(b.poison)g.poison.push({remaining:2,damage:b.poison});hurtFX(g,x,y,Math.atan2(b.vy,b.vx));return;}
     b.x=nx;b.y=ny;b.life-=dt;delete b.prevX;delete b.prevY;if(b.life<=0)endHostile(g,b,"expired");else if(b.x<-48||b.x>462||b.y<-48||b.y>728)endHostile(g,b,"offscreen");
   }
@@ -21183,7 +21187,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     shotgun:{flash:.11,size:90,recoil:7,trail:8},
     rifle:{flash:.075,size:57,recoil:2.5,trail:13}
   };
-  const fxLimits={muzzle:24,hit:72,zombieHit:72,wallHit:32,death:32,hurt:12,petBite:10,crit:24,damage:72,playerDamage:18,playerHeal:8,hostile:40,coin:36};
+  const fxLimits={muzzle:24,hit:72,zombieHit:72,wallHit:32,death:32,hurt:12,petBite:10,crit:24,damage:72,playerDamage:18,playerHeal:8,hostile:40,propAttack:10,propContact:8,coin:36};
   function emitFX(g,kind,x,y,opts={}){
     if(g.labNoFX)return;
     const life=opts.life??({muzzle:.12,hit:.20,death:.42,hurt:.28,crit:.48,damage:.42,playerDamage:.46,hostile:.10}[kind]||.2);
@@ -21615,7 +21619,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 
  const background=Object.freeze({version:7,cols:5,tileSize:82.8,rows:14,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
-  return {playtestHasCatalog:hasCatalog506,version,background,skills,weapons,enemies,cap,arcadeBossRays,finaleSupportWarning,firstTankTelegraph,lureLanes,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,canRerollSkillSlot,rerollSkillSlot,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {playtestHasCatalog:hasCatalog506,attackPropFamily,version, background,skills,weapons,enemies,cap,arcadeBossRays,finaleSupportWarning,firstTankTelegraph,lureLanes,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,canRerollSkillSlot,rerollSkillSlot,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const playtestStorage={getItem(key){return window.localStorage.getItem("dumshot-region1-test-v2:"+key)},setItem(key,value){window.localStorage.setItem("dumshot-region1-test-v2:"+key,value)}};
  const playtestBriefs={"1-1":"드래그로 피하고, 좁게 모인 적을 정리하세요.","1-2":"편한 우회로. 스킬 할인으로 장비를 갖추세요.","1-3":"바로 도전하는 길. 추격이 더 거칠고 코인 보상이 커요.","1-5":"적이 몰리는 쪽을 보고 반대쪽으로 자리를 바꾸세요.","1-6":"정예 우회로. 장비를 강화하고 도전해도 좋아요.","1-8":"첫 지역의 무기 할인 갈림길.","1-10":"포탑의 예고를 읽고 옆으로 빠진 뒤 다시 공격하세요.","1-12":"좁은 통로. 벽 끝보다 안쪽을 넓게 돌아보세요.","1-15":"엄폐 뒤에 오래 머무르지 말고 열린 쪽으로 이동하세요.","1-18":"무기 할인 보상. 정면에서 몰려드는 적을 빠르게 정리하세요.","1-21":"측면 교전. 한 방향으로 계속 밀리지 않게 돌아 나오세요.","1-23":"보스 전의 정예 우회로. 지금 장비로 갈지 선택하세요.","1-24":"지역 보스. 이동하면서 탄막 사이 빈 곳을 찾으세요."};
@@ -22693,14 +22697,60 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(killedByBite(g,f))return;
   hardPop(ctx,f,f.age,1,false);
  }
+ // Small painted overlays. No geometry or timing is inferred from the sprites.
+ const attackPropAtlas=battleImage("attackPropAtlas","assets/effects/attack-prop-cues-v1.webp");
+ const attackPropStamp={gun:[5,4,120,70],coil:[132,11,150,54],toxic:[5,81,103,56],contact:[133,82,65,66],smoke:[210,87,59,52]};
+ function attackPropArtReady(){return imageReady(attackPropAtlas)&&attackPropAtlas.naturalWidth===288&&attackPropAtlas.naturalHeight===155;}
+ function paintPropStamp(ctx,id,x,y,w,h){
+  const tile=attackPropStamp[id];if(tile)ctx.drawImage(attackPropAtlas,...tile,x-w/2,y-h/2,w,h);
+ }
+ function propWindup(ctx,g,t,q){
+  const remain=t.fireTick-g.tick,cue=C.attackPropFamily(t.kind);
+  if(!cue||!t.warning||t.parked||t.hp<=0||!Number.isFinite(remain)||remain<0||remain>38||!attackPropArtReady())return false;
+  const push=1-remain/38,blink=remain<12?1:.73+.22*Math.cos(remain*.36);
+  ctx.save();ctx.translate(q.x,q.y);ctx.globalAlpha=(.55+.41*push)*blink;
+  if(cue==="coil"){
+   paintPropStamp(ctx,cue,0,-24,62+25*push,24+7*push);
+  }else{
+   ctx.rotate(t.locked??t.heading??0);
+   paintPropStamp(ctx,cue,25+6*push,0,14+12*push,10+8*push);
+  }
+  ctx.restore();return true;
+ }
+ function propAttackCue(ctx,f,p){
+  if(!attackPropArtReady())return false;
+  const age=f.age;
+  if(f.kind==="propContact"){
+   ctx.globalAlpha=Math.max(0,.83*(1-p));paintPropStamp(ctx,"contact",0,-11-p*6,22+9*p,25+11*p);return true;
+  }
+  if(f.cue==="coil"){
+   ctx.rotate(p<.34?-.13:.13);ctx.globalAlpha=Math.max(0,(1-p)*1.18);
+   paintPropStamp(ctx,"coil",0,-17,117+29*p,42+13*p);return true;
+  }
+  if(f.cue==="toxic"){
+   ctx.rotate(f.angle||0);ctx.globalAlpha=.95*(1-p*p);
+   paintPropStamp(ctx,"toxic",-7+p*16,-10-p*5,47+21*p,28+13*p);return true;
+  }
+  if(age<.105){
+   ctx.save();ctx.rotate(f.angle||0);ctx.globalAlpha=Math.min(1,(.105-age)*22);
+   paintPropStamp(ctx,"gun",-5,0,70+23*Math.min(1,age/.05),43+11*Math.min(1,age/.055));ctx.restore();
+  }
+  if(age>.05){
+   const q=(age-.05)/.22;
+   ctx.globalAlpha=Math.max(0,(1-q)*.78);
+   paintPropStamp(ctx,"smoke",Math.cos(f.angle)*q*15,-8-q*21,35+18*q,31+18*q);
+  }
+  return true;
+ }
  function drawFX(ctx,g,layer,pose){
   const blastMemo=[];
   for(const f of g.fx){
-   if(f.age<0)continue;const family=paintedFXFamily(f),sheet=imageReady(paintedImpact);const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage","playerHeal"].includes(f.kind);if((number?"numbers":f.kind==="hurt"?"heroHurt":sheet&&ordinaryPop(f)?"pop":sheet&&["barrel","barrelSatellite","turret","skill"].includes(family)?"ground":"front")!==layer)continue;
+   if(f.age<0)continue;const family=paintedFXFamily(f),sheet=imageReady(paintedImpact);const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage","playerHeal"].includes(f.kind);if((f.kind==="propContact"?"ground":number?"numbers":f.kind==="hurt"?"heroHurt":sheet&&ordinaryPop(f)?"pop":sheet&&["barrel","barrelSatellite","turret","skill"].includes(family)?"ground":"front")!==layer)continue;
    const p=Math.max(0,Math.min(.999,f.age/f.life)),size=f.kind==="zombieHit"?Math.min(clean?51:f.critical?77:61,f.size||24):f.size||24;
    ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;
    ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);
    ctx.globalAlpha=p<.45?1:Math.max(0,(1-p)/.55);
+   if((f.kind==="propAttack"||f.kind==="propContact")&&propAttackCue(ctx,f,p)){ctx.restore();continue;}
    if(sheet&&family){
     if(family==="barrelSatellite"){ctx.restore();continue;}
     const smoke=p>.64,visible=1-Math.max(0,p-.42)/.58;
@@ -22803,8 +22853,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     // Small, muted ricochet must not look like a zombie impact.
     ctx.rotate(f.angle||0);ctx.filter="saturate(.25) brightness(.9)";
     const w=size*(1-p*.35);fxFrame(ctx,combatFX.hit,3,-w/2,-w/2,w,"hit");
-   }else if(f.kind==="hit"||f.kind==="hostile"){
-    ctx.rotate(f.angle||0);const red=f.kind==="hostile";
+   }else if(f.kind==="hit"||f.kind==="hostile"||f.kind==="propAttack"){
+    ctx.rotate(f.angle||0);const red=f.kind!=="hit";
     if(red)ctx.filter="hue-rotate(-25deg) saturate(1.45)";
     else ctx.filter="saturate(1.2) brightness(1.10)";
     // Hold the strongest drawing for ~0.14s, then release a second burst and sparks.
@@ -23068,6 +23118,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined&&!drawFirstTankTelegraph(ctx,g,e))token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
    for(const b of g.shots)drawProjectile(ctx,b);
    for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.parked)ctx.filter="brightness(.82) saturate(.45)";else if(turret.flash>0)ctx.filter="brightness(1.8)";else if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-C.TILE/2,-C.TILE/2,C.TILE,C.TILE);ctx.restore();}if(turret.warning){
+     const localCue=propWindup(ctx,g,turret,q);
      let rays=C.lureLanes(g,turret);
      if(!rays?.length&&turret.yardSpecial&&["fan","homing"].includes(turret.fire)){
       rays=[];
@@ -23089,7 +23140,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      if(rays?.length){
       shortThreatMarks(ctx,rays,turret.fireTick-g.tick);
      }
-     token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);
+     if(!localCue)token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);
     }}
    if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g,token);
    if(g.rallyGrid?.warning&&!g.result){
