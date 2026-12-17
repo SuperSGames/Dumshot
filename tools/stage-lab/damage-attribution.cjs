@@ -41,4 +41,24 @@ function summarizeDamage(trace,{tickWindow=60}={}){
  const top=set=>[...set.values()].sort((a,b)=>b.hpRemoved-a.hpRemoved).slice(0,10).map(q=>({...q,hpRemoved:round(q.hpRemoved)}));
  return {totalHpRemoved:round(total),events:events.length,sources:top(sources),windows:top(windows)};
 }
-module.exports={instrumentDamage,summarizeDamage};
+// The former proximity estimate could attribute a projectile's whole burst
+// to nearby mobs. Spatial repair needs proof that the cohort actually hit.
+function contactPressure(trace,{tickWindow=60,limit=8}={}){
+ a(Number.isSafeInteger(tickWindow)&&tickWindow>0,'positive tick window required');
+ a(Number.isSafeInteger(limit)&&limit>=0&&limit<=8,'contact pressure limit is 0–8');
+ const windows=new Map();
+ for(const e of trace){
+  if(e.event!=='lab-damage'||e.kind!=='contact'||!Number.isSafeInteger(e.tick)||e.tick<0||
+    !Number.isSafeInteger(e.spawnIndex)||e.spawnIndex<0||!Number.isFinite(e.hpRemoved)||e.hpRemoved<=0)continue;
+  const key=Math.floor(e.tick/tickWindow);
+  const w=windows.get(key)??{tick:0,sources:new Map()};
+  w.tick=Math.max(e.tick,w.tick);
+  w.sources.set(e.spawnIndex,(w.sources.get(e.spawnIndex)??0)+e.hpRemoved);
+  windows.set(key,w);
+ }
+ return [...windows.values()].filter(w=>w.sources.size>=2).map(w=>{
+  const sources=[...w.sources].sort(([ia,a],[ib,b])=>b-a||ia-ib).slice(0,5);
+  return {tick:w.tick,spawnIndexes:sources.map(([i])=>i).sort((a,b)=>a-b),weight:round(sources.reduce((n,[,v])=>n+v,0))};
+ }).sort((a,b)=>b.weight-a.weight||a.tick-b.tick).slice(0,limit);
+}
+module.exports={instrumentDamage,summarizeDamage,contactPressure};
