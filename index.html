@@ -646,7 +646,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.92";
+  const version="5.93-test";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20405,6 +20405,35 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    stageData["10-2"]=next;labPreviewFingerprints["10-2"]=fingerprint(next);
   }
   const playtestFingerprints={"1-1":"99f79e4c","1-3":"7ac5ea2f","1-2":"c47845f7","2-2":"55555893","2-1":"c7cb89c6","4-1":"6d071725","3-4":"43d39d8b","4-3":"d686da54","3-3":"04605081","9-1":"ac083819","6-3":"3ab99fd4","3-1":"a2ad2b23","7-3":"ca416d2b","8-3":"e2d72e7c","5-3":"ea5b7eaa","7-0":"249e1fd8","7-4":"06c6b1d6","9-2":"2845590e","8-4":"26ada51b","7-2":"8bc8d08a","6-0":"7c2c3ff9","9-3":"9d24c6b6","5-1":"0e601791","10-2":"d6795aba"}; // 24 region-one playtest stages; NOT certified
+  (function campaignFinales(chart){
+ const styles={
+  gate:{windup:[53,55],recover:1.16,strafe:0,firstLock:false},
+  pursuit:{windup:[46,49],recover:.93,strafe:24,firstLock:true},
+  cross:{windup:[42,48],recover:.87,strafe:34,firstLock:false},
+  switch:{windup:[43,48],recover:.83,strafe:48,firstLock:true}
+ };
+ for(const q of chart){
+  const base=stageData[q.id];if(!base)throw Error('Missing stage '+q.id);
+  const trueBoss=q.role==='true', challenge=q.role==='shortcut', easy=q.role==='breather';
+  const existing=base.spawns.filter(x=>x[1]==='boss');
+  if(trueBoss&&existing.length!==1)throw Error('True boss source mismatch: '+q.id);
+  const field=base.spawns.filter(x=>x[1]!=='boss');
+  const tick=existing.length?Math.max(existing[0][0],field.at(-1)[0]+1):Math.max(Math.round(base.duration*60),field.at(-1)[0]+1);
+  const boss=existing[0]??[tick,'boss',207,84,{motion:'stationary',attack:'fan',group:'campaign-finale',member:0,
+   heading:90,speedFactor:1,amplitude:0,period:5,activeSeconds:8,windup:.8,cooldown:2.4,count:5,spread:70,bulletSpeed:104,radius:5,life:4.7,damageFactor:.32,aimMode:'track',aimAngle:90,range:650,screenPattern:true,hpMultiplier:10}];
+  const waves=easy?[{warning:-28,arrive:0,units:[['walker',-16,264]]}]:[{warning:-28,arrive:0,units:q.variant==='pursuit'?[['runner',430,273]]:[['walker',-16,264],['walker',430,302]]}];
+  const design={...base.design,finalBossPhase:1,campaignFinale:1,
+   campaignRole:q.role,campaignStyle:q.variant,mobVitals:{...base.design.mobVitals,boss:{[tick]:q.hp}},
+   arcadeBoss:{style:'split-lock',name:q.name,entry:24,trackAbove:true,...styles[q.variant],
+    secondPhase:trueBoss,arc:q.variant,atk:trueBoss?.20:challenge?.15:.095,heavyFraction:trueBoss?.35:challenge?.28:easy?.15:.20,
+    heavySpeed:trueBoss?278:challenge?253:224,heavyRadius:trueBoss?9:challenge?8:7},
+   bossSupports:trueBoss?{...base.design.bossSupports,bossHp:1}:{waves}
+  };
+  delete design.finaleTank;delete design.roadElite;
+  const d={...base,spawns:[...field,[tick,...boss.slice(1)]],design};
+  stageData[q.id]=d;labPreviewFingerprints[q.id]=fingerprint(d);
+ }
+})([{"id":"1-2","name":"골목 문지기","role":"breather","level":1,"power":0,"rapid":0,"seconds":5.5,"variant":"gate","hp":560},{"id":"1-3","name":"추격대 두목","role":"standard","level":1,"power":0,"rapid":0,"seconds":6.5,"variant":"pursuit","hp":660},{"id":"2-1","name":"폐도로 파수꾼","role":"hard","level":1,"power":1,"rapid":0,"seconds":8.4,"variant":"switch","hp":980},{"id":"2-3","name":"창고 앞 매복대장","role":"breather","level":1,"power":1,"rapid":0,"seconds":6,"variant":"pursuit","hp":700},{"id":"2-4","name":"철문 경비대장","role":"standard","level":1,"power":1,"rapid":0,"seconds":7.8,"variant":"gate","hp":910},{"id":"3-2","name":"폐차장 대장","role":"true","level":1,"power":1,"rapid":1,"seconds":12,"variant":"cross","hp":1700},{"id":"3-3","name":"교차로 난입대장","role":"shortcut","level":1,"power":1,"rapid":0,"seconds":10.4,"variant":"switch","hp":1220},{"id":"4-1","name":"기습조 조장","role":"standard","level":1,"power":1,"rapid":1,"seconds":7.9,"variant":"pursuit","hp":1120},{"id":"4-3","name":"교전지 파수꾼","role":"hard","level":2,"power":1,"rapid":1,"seconds":8.4,"variant":"cross","hp":1530},{"id":"5-1","name":"하역장 두목","role":"breather","level":2,"power":1,"rapid":1,"seconds":6.5,"variant":"gate","hp":1180},{"id":"5-4","name":"좁은 길 경비대장","role":"standard","level":2,"power":1,"rapid":1,"seconds":8.2,"variant":"gate","hp":1490},{"id":"6-1","name":"광장 추격대장","role":"hard","level":2,"power":2,"rapid":1,"seconds":9,"variant":"switch","hp":1850},{"id":"6-4","name":"버려진 역 파수꾼","role":"standard","level":2,"power":2,"rapid":1,"seconds":8,"variant":"pursuit","hp":1640},{"id":"7-2","name":"회전문 경비대장","role":"breather","level":2,"power":2,"rapid":1,"seconds":7,"variant":"gate","hp":1440},{"id":"7-3","name":"후방 수비대장","role":"standard","level":2,"power":2,"rapid":1,"seconds":8.6,"variant":"cross","hp":1770},{"id":"7-4","name":"교대근무 두목","role":"hard","level":2,"power":2,"rapid":1,"seconds":9.3,"variant":"switch","hp":1910},{"id":"8-0","name":"노포 교차로 대장","role":"standard","level":2,"power":2,"rapid":2,"seconds":8.6,"variant":"cross","hp":1900},{"id":"8-1","name":"철길 파수꾼","role":"hard","level":2,"power":2,"rapid":2,"seconds":9.6,"variant":"gate","hp":2120},{"id":"8-3","name":"매복조 선봉장","role":"breather","level":2,"power":2,"rapid":2,"seconds":7.3,"variant":"pursuit","hp":1610},{"id":"8-4","name":"역전 교차대장","role":"hard","level":2,"power":2,"rapid":2,"seconds":9.6,"variant":"cross","hp":2120},{"id":"9-1","name":"이중 차선 경비장","role":"standard","level":2,"power":2,"rapid":2,"seconds":9,"variant":"switch","hp":1990},{"id":"9-4","name":"외곽 방어선 대장","role":"hard","level":2,"power":2,"rapid":2,"seconds":10,"variant":"pursuit","hp":2210},{"id":"10-2","name":"철갑 대장","role":"true","level":3,"power":2,"rapid":2,"seconds":15.5,"variant":"cross","hp":4180}]);
   const playable=id=>labPreviewMode?labPreviewFingerprints[id]===fingerprint(stageData[id]||null):certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
   const arenaTick=def=>def?Math.min(Number.isFinite(def.duration)?def.duration*60:Infinity,...def.spawns.filter(e=>e[1]==="boss").map(e=>e[0])):Infinity;
@@ -20495,7 +20524,45 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function moveBody(g,b,x,y,r=12){if(!blocked(g,x,b.y,r))b.x=x;if(!blocked(g,b.x,y,r))b.y=y;}
   // A scrolling obstacle may carry the player. Charge that displacement
   // against the same tick budget as steering. Never search a distant exit.
+  function campaignBottomExit(g){
+ if(g.tick<(g.nextBottomExit??0))return 0;
+ g.nextBottomExit=g.tick+30;
+ const distance=g.distance,x=g.x,y=g.y,step=5;
+ // Search after a small camera yield; player walks reachable waypoints, never teleports.
+ const inputX=g.targetX-x,inputY=g.targetY-y;
+ if(y<628||!(inputY<-18||Math.abs(inputX)>24&&inputX*(207-x)>0))return 0;
+ const side=x<207?1:-1, dirs=[[0,-1],[side,-1],[side,0],[-side,-1],[-side,0],[side,1],[0,1],[-side,1]];
+ for(const back of [0,6,12,18,20,24]){
+  if(distance<back)continue;
+  g.distance=distance-back;
+  if(blocked(g,x,y))continue;
+  const seen=new Set(["0:0"]),q=[[0,0,-1]];let end=-1;
+  for(let i=0;i<q.length&&i<300;i++){
+   const [gx,gy]=q[i];
+   if(gy<=-7||Math.abs(gx)>=8&&gy<=0){
+    const tx=x+gx*step,ty=y+gy*step,old=g.distance;
+    g.distance=old+.81;
+    const room=!blocked(g,tx,ty)&&[[-4,0],[4,0],[0,-4]].some(([dx,dy])=>tx+dx>=12&&tx+dx<=402&&ty+dy>=12&&visibleSegment(g,tx,ty,tx+dx,ty+dy,12));
+    g.distance=old;if(room){end=i;break;}
+   }
+   for(const [sx,sy] of dirs){
+    const nx=gx+sx,ny=gy+sy,key=nx+":"+ny,tx=x+nx*step,ty=y+ny*step;
+    if(seen.has(key)||Math.abs(nx)>11||ny>4||ny< -11||tx<12||tx>402||ty<12||ty>668)continue;
+    if(blocked(g,tx,ty)||!visibleSegment(g,x+gx*step,y+gy*step,tx,ty,12))continue;
+    seen.add(key);q.push([nx,ny,i]);
+   }
+  }
+  if(end>=0){
+   const path=[];for(let i=end;i>0;i=q[i][2])path.unshift([x+q[i][0]*step,y+q[i][1]*step]);
+   g.bottomExit={path,at:0,expires:g.tick+58};
+   // This assist is limited to explicit dragging away from a sealed corner.
+   return back;
+  }
+ }
+ g.distance=distance;return 0;
+}
   function scrollPlayer(g,scroll,budget){
+   if(g.bottomExit&&g.tick<g.bottomExit.expires&&g.bottomExit.at<g.bottomExit.path.length)return 0;
    if(!scroll)return 0;
    const previous=g.distance;
    // Leave room to slide out before a descending silhouette closes a corner.
@@ -20518,14 +20585,16 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     const x=g.x+sign*budget;
     if(x>=12&&x<=402&&!blocked(g,x,g.y)&&wallHit(g,g.x,g.y,x,g.y,12)===Infinity){g.x=x;break;}
    }
+   if(g.definition?.design?.campaignFinale){const back=campaignBottomExit(g);if(back>0)return -back;}
    return 0;
   }
   function movePlayerDirect(g,tx,ty){
+   const recovery=g.bottomExit;if(recovery&&g.tick<recovery.expires){while(recovery.at<recovery.path.length&&Math.hypot(g.x-recovery.path[recovery.at][0],g.y-recovery.path[recovery.at][1])<2)recovery.at++;if(recovery.at<recovery.path.length)[tx,ty]=recovery.path[recovery.at];}
    const y0=g.y;
    const dx=clamp(tx,12,402)-g.x,dy=clamp(ty,12,668)-g.y;
    const scale=Math.min(1,g.moveBudget/(Math.hypot(dx,dy)||1));
    const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)*scale/3));
-   for(let i=0;i<n;i++)moveBody(g,g,g.x+dx*scale/n,g.y+dy*scale/n);
+   const boss=g.definition?.design?.campaignFinale&&g.bossSpawned?g.enemies.find(v=>v.type==="boss"&&v.hp>0):null;for(let i=0;i<n;i++){const x0=g.x,y0=g.y,old=boss?Math.hypot(x0-boss.x,y0-boss.y):Infinity;moveBody(g,g,g.x+dx*scale/n,g.y+dy*scale/n);if(boss&&Math.hypot(g.x-boss.x,g.y-boss.y)<Math.min(58,old)-.01){g.x=x0;g.y=y0;}}
    if(g.definition?.design?.packBurst)g.burstCharge=Math.min(120,(g.burstCharge||0)+Math.max(0,y0-g.y)*2);
   }
   function eject(g,b,r=12){
@@ -21051,7 +21120,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function equip(s,side,id){if(!s.hands[side]?.owned[id])return false;s.hands[side].equipped=id;return true;}
   function buySkill(s,id){if(!s.shop||s.shop.slot?.claimed||!s.shop.offers.includes(id)||s.shop.sold.includes(id)||(s.skills[id]||0)>=cap)return false;const p=skillPrice(s,id);if(s.coins<p)return false;s.coins-=p;s.skills[id]=(s.skills[id]||0)+1;s.shop.sold.push(id);if(s.shop.slot?.version===2&&["single","pair"].includes(s.shop.slot.kind)){s.shop.slot.claimed={id,price:p,after:s.skills[id]};s.shop.sold=[...s.shop.offers];}return true;}
   function buyWeapon(s,side,id,fromMainShop=false){if((!s.shop&&!fromMainShop)||!s.hands[side]||!weapons.some(x=>x.id===id)||(!fromMainShop&&!(s.hands[side].owned[id]>0))||(s.hands[side].owned[id]||0)>=rules(s).weaponLevelCap)return false;const p=weaponPrice(s,side,id);if(s.coins<p)return false;s.coins-=p;s.hands[side].owned[id]=(s.hands[side].owned[id]||0)+1;equip(s,side,id);return true;}
-  function finish(s,g,won,rng=Math.random){if(g.settled)return false;if(won&&g.mode==="stage"&&g.definition&&!(g.definition.bossEncounter?g.bossKilled:g.definition.design?.roadElite?g.roadEliteKilled&&!g.escaped:g.spawnIndex===g.definition.spawns.length&&g.kills===g.definition.spawns.length&&g.enemies.length===0&&!g.escaped))return false;g.settled=true;const replay=g.mode==="stage"&&s.cleared.includes(g.node.id),clearCoins=g.mode==="stage"&&won?stageReward(s,g.node).coins:0;if(g.mode==="endless")bankEndless(s,g);else{g.earned=g.openingCoins?(won?g.earned:0):Math.floor(g.earned*(won?1:rules(s).stage.failedKillPercent/100)*(replay?.1:1));s.coins+=g.earned;}if(g.mode==="stage"&&won){const reward=stageReward(s,g.node);s.lastStage=g.node.id;if(!reward.replay){s.cleared.push(g.node.id);if(g.node.depth>=s.depth){s.depth=g.node.depth;s.lane=g.node.lane;}}s.coins+=reward.coins;s.discount=reward.discount;}else{s.discount=null;}if(g.mode==="stage"&&won){s.shop={offers:[],sold:[]};if(!replay){s.shop.slot=skillSlot(s,rng);if(["single","pair"].includes(s.shop.slot.kind))s.shop.offers=[...new Set(s.shop.slot.reels)];}}else offers(s,rng);s.shop.mode=g.mode;s.shop.stageId=g.node?.id||null;s.shop.won=won;s.shop.earned=g.earned;s.shop.kills=g.kills;s.shop.time=Math.floor(g.time);s.shop.clearCoins=clearCoins;s.shop.resultPending=true;s.shop.slotShown=false;s.shop.reason=g.mode==="endless"?"endless":won?"clear":g.hp<=0?"dead":g.escaped>0?"escaped":"quit";s.shop.displayId=g.node?.displayId??g.node?.id??null;return true;}
+  function finish(s,g,won,rng=Math.random){if(g.settled)return false;if(won&&g.mode==="stage"&&g.definition&&!((g.definition.bossEncounter||g.definition.design?.campaignFinale)?g.bossKilled&&(!g.definition.design?.campaignFinale||!g.escaped):g.definition.design?.roadElite?g.roadEliteKilled&&!g.escaped:g.spawnIndex===g.definition.spawns.length&&g.kills===g.definition.spawns.length&&g.enemies.length===0&&!g.escaped))return false;g.settled=true;const replay=g.mode==="stage"&&s.cleared.includes(g.node.id),clearCoins=g.mode==="stage"&&won?stageReward(s,g.node).coins:0;if(g.mode==="endless")bankEndless(s,g);else{g.earned=g.openingCoins?(won?g.earned:0):Math.floor(g.earned*(won?1:rules(s).stage.failedKillPercent/100)*(replay?.1:1));s.coins+=g.earned;}if(g.mode==="stage"&&won){const reward=stageReward(s,g.node);s.lastStage=g.node.id;if(!reward.replay){s.cleared.push(g.node.id);if(g.node.depth>=s.depth){s.depth=g.node.depth;s.lane=g.node.lane;}}s.coins+=reward.coins;s.discount=reward.discount;}else{s.discount=null;}if(g.mode==="stage"&&won){s.shop={offers:[],sold:[]};if(!replay){s.shop.slot=skillSlot(s,rng);if(["single","pair"].includes(s.shop.slot.kind))s.shop.offers=[...new Set(s.shop.slot.reels)];}}else offers(s,rng);s.shop.mode=g.mode;s.shop.stageId=g.node?.id||null;s.shop.won=won;s.shop.earned=g.earned;s.shop.kills=g.kills;s.shop.time=Math.floor(g.time);s.shop.clearCoins=clearCoins;s.shop.resultPending=true;s.shop.slotShown=false;s.shop.reason=g.mode==="endless"?"endless":won?"clear":g.hp<=0?"dead":g.escaped>0?"escaped":"quit";s.shop.displayId=g.node?.displayId??g.node?.id??null;return true;}
   function start(s,mode,n){if(s.shop||!["stage","endless"].includes(mode))return null;if(mode==="stage"&&!selectable(s,n||{}))return null;const selected=mode==="stage"?atlasRecord(s.seed,n).n:null;return createBattle(s,mode,selected,selected?stageDefinition(selected.id):null);}
   // Offline verifier uses the same simulation, without requiring prior certification.
   function verificationStart(s,id,def){const [depth,lane]=id.split("-").map(Number);const n={...node(s.seed,depth,lane),tier:def.tier,duration:def.duration};return createBattle(s,"stage",n,def);}
@@ -21148,7 +21217,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(e.attack>0)return true;
     const split=!(((e.volleyIndex||0)+(p.firstLock?1:0))%2);
     const rawAim=Math.atan2(g.y-e.y,g.x-e.x)*180/Math.PI,aim=p.trackAbove?rawAim:clamp(rawAim,38,142);
-    e.arcadeVolley={key:split?"split":"lock",angles:split?[48,67,113,132]:[aim-12,aim,aim+12],speed:split?150:187,life:split?3.1:2.65,muzzle:!split&&p.nearMuzzle&&Math.hypot(g.x-e.x,g.y-e.y)<52?p.nearMuzzle:undefined};
+    e.arcadeVolley={key:split?"split":"lock",angles:split?(p.arc==="cross"&&e.hp/e.maxHp<.55?[38,59,121,142]:p.arc==="gate"?[45,69,111,135]:[48,67,113,132]):[aim-(p.arc==="switch"?16:12),aim,aim+(p.arc==="switch"?16:12)],speed:split?150:187,life:split?3.1:2.65,muzzle:!split&&p.nearMuzzle&&Math.hypot(g.x-e.x,g.y-e.y)<52?p.nearMuzzle:undefined};
     e.fireTick=g.tick+(p.windup?.[split?0:1]??(split?47:40));
     if(g.trace)g.trace.push({event:"arcade-warning",key:e.arcadeVolley.key,tick:g.tick,fireTick:e.fireTick});
     return true;
@@ -21159,7 +21228,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     launchHostile(g,{x:q.x,y:q.y,vx:q.dx*q.speed,vy:q.dy*q.speed,radius:q.r,life:v.life,damage:q.heavy?g.maxHp*p.heavyFraction:e.damage*(p.atk??g.definition?.design?.bossSupports?.shotDamage??.24),source:e.uid,arcadeOrb:v.key,heavyWarning:q.heavy});
    }
    e.volleyIndex=(e.volleyIndex||0)+1;e.arcadeVolley=null;
-   e.attack=p.recover??g.definition?.design?.bossSupports?.recovery??1.18;
+   e.attack=(p.recover??g.definition?.design?.bossSupports?.recovery??1.18)*(p.secondPhase&&e.hp/e.maxHp<.5?.78:1);
    return true;
   }
   function enemyAttack(g,e){if(arcadeBossAttack(g,e))return true;const b=e.behavior;if(!b||b.attack==="native")return false;const x=g.x-e.x,y=g.y-e.y,visible=e.x>=12&&e.x<=402&&e.y>=12&&e.y<=668;
@@ -21175,7 +21244,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const i=type==="runner"?0:type==="walker"?1:2;
    return {hp:type==="clown"&&fixed[0]===p.clown[0]?(p.firstClownHp??p.tune.hp[i]):p.tune.hp[i],speed:p.tune.speed[i],contact:p.tune.contact[i]};
   }
-  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;let x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);let b=fixed?.[4]??null;if(type==="boss"||type==="tank"){const big=type==="boss";b={motion:"stationary",attack:"fan",group:"fixed",member:0,heading:90,speedFactor:1,amplitude:0,period:5,activeSeconds:15,windup:.8,cooldown:big?2.4:2.1,count:big?7:4,spread:big?85:48,bulletSpeed:big?95:105,radius:big?6:5,life:5,damageFactor:.55,aimMode:"track",aimAngle:90,range:650,...b,motion:["stationary","zigzag","curve"].includes(b?.motion)?b.motion:"stationary",screenPattern:true};if(b.attack==="native")b.attack="fan";const cy=type==="tank"&&g.definition?.design?.roadElite?g.definition.design.roadElite.y:big&&g.definition?.design?.galagaFinale===true&&g.node?.displayId==="1-1"?fixed[3]:type==="tank"&&g.definition?.design?.finaleTank?125:84;const preferred=[Math.max(75,Math.min(339,x)),cy],options=[preferred,[207,cy],[103,cy],[311,cy],[207,145],[103,145],[311,145]];[x,y]=options.find(([a,c])=>!blocked(g,a,c,24)&&!g.enemies.some(z=>z.behavior?.screenPattern&&z.hp>0&&Math.hypot(z.x-a,z.y-c)<75))||options.find(([a,c])=>!blocked(g,a,c,24))||preferred;}const leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);const finaleHp=type==="tank"&&g.definition?.design?.finaleTank?(g.definition.design.finaleHp??3):1;const normalScale=(g.definition?.survival||g.mode==="endless")?Math.min(scale,1.5):scale;const hp=b?.screenPattern&&Number.isFinite(b.hpMultiplier)?enemies.walker.hp*clamp(b.hpMultiplier,3,15)*normalScale:e.hp*finaleHp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale);const lifeScale=type==="boss"&&g.node?.displayId==="1-1"?(g.definition?.design?.arcadeBoss?.lifeScale??1):1,spawnHp=hp*lifeScale;const guard=roadGuard(g,type,fixed),roadHp=fixed&&!g.bossSpawned?g.definition?.design?.mobVitals?.[type]?.[fixed[0]]:undefined,maxHp=roadHp??guard?.hp??spawnHp;g.enemies.push({type,x,y,hp:maxHp,maxHp,...(roadHp>=57&&type==="walker"?{sturdyMob:true}:{}),speed:e.speed*(guard?.speed??1),damage:e.damage*scale*(guard?.contact??1),...(guard?{roadGuard:true}:{}),attack:0,behavior:b,bornTick:g.tick,scheduledTick:fixed?.[0],uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
+  function spawn(g,type,fixed=null){const spawnRandom=g.mode==="endless"?g.spawnRng:g.rng;const roll=spawnRandom();let side=type==="boss"?2:roll<.65?2:roll<.79?0:roll<.93?1:3;if(side===3&&enemies[type].speed<=g.scrollSpeed+12)side=2;let x=fixed?fixed[2]:side===0?-16:side===1?430:20+spawnRandom()*374,y=fixed?fixed[3]:side===2?-16:side===3?696:40+spawnRandom()*600;const e=enemies[type],scale=1+(g.node?g.node.depth*.075+g.node.tier*.15+Math.floor((g.node.depth-1)/10)*.16:(g.time+(g.endless?.startTick||0)/60)*.004);let b=fixed?.[4]??null;if(type==="boss"||type==="tank"){const big=type==="boss";b={motion:"stationary",attack:"fan",group:"fixed",member:0,heading:90,speedFactor:1,amplitude:0,period:5,activeSeconds:15,windup:.8,cooldown:big?2.4:2.1,count:big?7:4,spread:big?85:48,bulletSpeed:big?95:105,radius:big?6:5,life:5,damageFactor:.55,aimMode:"track",aimAngle:90,range:650,...b,motion:["stationary","zigzag","curve"].includes(b?.motion)?b.motion:"stationary",screenPattern:true};if(b.attack==="native")b.attack="fan";const cy=type==="tank"&&g.definition?.design?.roadElite?g.definition.design.roadElite.y:big&&g.definition?.design?.galagaFinale===true&&g.node?.displayId==="1-1"?fixed[3]:type==="tank"&&g.definition?.design?.finaleTank?125:84;const preferred=[Math.max(75,Math.min(339,x)),cy],options=[preferred,[207,cy],[103,cy],[311,cy],[207,145],[103,145],[311,145]];[x,y]=(big&&g.definition?.design?.campaignFinale?options.find(([a,c])=>Math.hypot(g.x-a,g.y-c)>=120&&!blocked(g,a,c,24)):null)||options.find(([a,c])=>!blocked(g,a,c,24)&&!g.enemies.some(z=>z.behavior?.screenPattern&&z.hp>0&&Math.hypot(z.x-a,z.y-c)<75))||options.find(([a,c])=>!blocked(g,a,c,24))||preferred;}const leader=b&&g.enemies.find(z=>z.behavior?.group===b.group&&z.behavior.member===0);const finaleHp=type==="tank"&&g.definition?.design?.finaleTank?(g.definition.design.finaleHp??3):1;const normalScale=(g.definition?.survival||g.mode==="endless")?Math.min(scale,1.5):scale;const hp=b?.screenPattern&&Number.isFinite(b.hpMultiplier)?enemies.walker.hp*clamp(b.hpMultiplier,3,15)*normalScale:e.hp*finaleHp*((g.definition?.survival||g.mode==="endless")&&["walker","runner"].includes(type)?Math.min(scale,1.5):scale);const lifeScale=type==="boss"&&g.node?.displayId==="1-1"?(g.definition?.design?.arcadeBoss?.lifeScale??1):1,spawnHp=hp*lifeScale;const guard=roadGuard(g,type,fixed),roadHp=fixed&&!g.bossSpawned?g.definition?.design?.mobVitals?.[type]?.[fixed[0]]:undefined,maxHp=roadHp??guard?.hp??spawnHp;g.enemies.push({type,x,y,hp:maxHp,maxHp,...(roadHp>=57&&type==="walker"?{sturdyMob:true}:{}),speed:e.speed*(guard?.speed??1),damage:e.damage*scale*(guard?.contact??1),...(guard?{roadGuard:true}:{}),attack:0,behavior:b,bornTick:g.tick,scheduledTick:fixed?.[0],uid:"enemy-"+g.spawnIndex+"-"+g.tick+"-"+g.enemies.length,locked:null,formationX:leader?x-leader.x:0,formationY:leader?y-leader.y:0});}
   // Presentation-only effect events. No random draws or combat stat changes.
   // Shared battle geometry: the hand, weapon grip, muzzle and shot use one heading.
   const battleWeaponArt={pistol:{cell:0,size:37,grip:[65,157],muzzle:[216,83]},rifle:{cell:1,size:48,grip:[86,155],muzzle:[232,85]},shotgun:{cell:3,size:48,grip:[86,145],muzzle:[234,83]}};
@@ -21470,15 +21539,15 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     finaleSupportTick(g);
     // Pet acts independently; gun targeting never excludes its target.
     stepShepherd(g,dt);
-    let aimTarget=null,aimDist=420**2,reserved=null;
+    let aimTarget=null,aimDist=g.definition?.design?.campaignFinale&&g.bossSpawned?620**2:420**2,reserved=null;
     for(const e of g.enemies){
      if(e.hp<=0||!enemyEntered(g,e))continue;
-     const d2=(e.x-g.x)**2+(e.y-7-g.y)**2;if(d2>420**2)continue;
+     const d2=(e.x-g.x)**2+(e.y-7-g.y)**2;const aimRange=g.definition?.design?.campaignFinale&&e.type==="boss"?620:420;if(d2>aimRange**2)continue;
      if(wallHit(g,g.x,g.y-7,e.x,e.y-7)!==Infinity)continue;
      const score=d2;
      if(score<aimDist){aimDist=score;aimTarget=e;}
     }
-    for(const t of g.turrets){const q=turretCenter(g,t);if(t.parked||t.hp<=0||q.y<0||q.y>680)continue;const d2=(q.x-g.x)**2+(q.y-g.y)**2;if(d2<aimDist){const tHit=segmentRect(g.x,g.y-7,q.x,q.y,{x:q.x-TILE/2,y:q.y-TILE/2,w:TILE,h:TILE});if(wallHit(g,g.x,g.y-7,q.x,q.y)<tHit-1e-6)continue;aimDist=d2;aimTarget={x:q.x,y:q.y+7};}}
+    for(const t of g.turrets){const q=turretCenter(g,t);if(t.parked||t.hp<=0||q.y<0||q.y>680)continue;const d2=(q.x-g.x)**2+(q.y-g.y)**2;if(d2<Math.min(aimDist,420**2)){const tHit=segmentRect(g.x,g.y-7,q.x,q.y,{x:q.x-TILE/2,y:q.y-TILE/2,w:TILE,h:TILE});if(wallHit(g,g.x,g.y-7,q.x,q.y)<tHit-1e-6)continue;aimDist=d2;aimTarget={x:q.x,y:q.y+7};}}
     for(const o of g.obstacles){if(o.kind!=="barrel")continue;const q=barrelCenter(g,o),d2=(q.x-g.x)**2+(q.y-g.y)**2;if(q.y<0||q.y>680||d2>350**2)continue;const targets=barrelTargets(g,o);o.armed=targets.length>0;if(!o.armed)continue;const bh=barrelHit(g,g.x,g.y-7,q.x,q.y);if(bh?.o!==o||wallHit(g,g.x,g.y-7,q.x,q.y)<bh.t-1e-9)continue;const score=-1+Math.sqrt(d2)/1000;if(score<aimDist){aimDist=score;aimTarget={x:q.x,y:q.y+7};}}
     for(const w of g.hands){w.angle=aimTarget?Math.atan2(aimTarget.y-7-g.y,aimTarget.x-g.x):g.heading??-Math.PI/2;w.fire=Math.max(0,w.fire-dt);if(w.fire>0||(!aimTarget&&reserved))continue;const angle=w.angle,fs=fxStyles[w.id]||fxStyles.pistol;w.recoil=fs.recoil;const p=weaponPose(g,w);emitFX(g,"muzzle",p.mx,p.my,{side:w.side,angle,size:fs.size*Math.min(1.65,1+(w.level-1)*.08+Math.max(0,w.damage/(weapons.find(z=>z.id===w.id)?.damage||w.damage)-1)*.07),life:fs.flash,weapon:w.id});for(let i=0;i<w.count;i++){let a=angle+(i-(w.count-1)/2)*w.spread;const critical=g.rng()<st.crit;g.shots.push({side:w.side,weapon:w.id,level:w.level,critical,x:p.mx,y:p.my,vx:Math.cos(a)*450,vy:Math.sin(a)*450,life:1.5,damage:w.damage*(critical?2:1)});}w.fired++;w.fire=w.delay;}
     for(const e of g.enemies){if(e.hp<=0||g.tick<(e.petStunUntil||0))continue;let x=g.x-e.x,y=g.y-e.y,dist=Math.hypot(x,y);e.attack-=dt;const ranged=e.type==="clown";if(!enemyMotion(g,e,dt)&&(dist>(ranged?125:14)||e.entryComplete!==true||e.x<12||e.x>402||e.y<12||e.y>668)){moveEnemy(g,e,x,y,dt);}if(enemyAttack(g,e)){if(!e.behavior?.screenPattern&&dist<23&&g.tick>=(e.contactNext??0)){g.hp-=(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor;hurtFX(g);e.contactNext=g.tick+48;}continue;}if(e.attack<=0){if(ranged&&dist<260){launchHostile(g,{x:e.x,y:e.y,vx:x/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),vy:y/Math.max(1,dist)*(g.definition?.design?.combatProfile==="hybrid-v2"?95:170),life:g.definition?.design?.combatProfile==="hybrid-v2"?5:3,radius:g.definition?.design?.combatProfile==="hybrid-v2"?5:2,damage:e.damage,source:"clown"});emitFX(g,"hostile",e.x,e.y,{size:23,angle:Math.atan2(y,x)});e.attack=1.8;}else if(dist<23){if(g.tick>=((g.definition?.design?.balance==="horde-v1"?e.contactNext:g.contactNext)||0)){g.hp-=(g.definition?.design?.balance==="horde-v1"?Math.max(2,e.damage*.3):e.damage)*st.armor;hurtFX(g);if(g.definition?.design?.balance==="horde-v1")e.contactNext=g.tick+54;else g.contactNext=g.tick+(g.definition?.survival?54:36);}e.attack=.4;}}}
@@ -21496,7 +21565,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     g.escaped+=g.enemies.filter(e=>e.hp>0&&e.y>760).length;g.enemies=g.enemies.filter(e=>e.hp>0&&e.y<=760); // Outpaced enemies leave the battlefield without kill rewards.
     if(g.mode==="endless")endlessAdvance(g);
     if(g.hp<oldHP-.5)emitFX(g,"playerDamage",g.x,g.y-30,{text:"-"+Math.max(1,Math.round(oldHP-g.hp)),size:28,drift:0});
-    if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition){if(g.definition.bossEncounter){if(g.bossKilled)g.result="won";}else if(g.escaped>0)g.result="lost";else if(g.definition.design?.roadElite){if(g.roadEliteKilled)g.result="won";}else if(g.spawnIndex===g.definition.spawns.length&&g.kills===g.definition.spawns.length&&g.enemies.length===0)g.result="won";}
+    if(g.hp<=0){g.hp=0;g.result="lost";}else if(g.definition){if(g.definition.design?.campaignFinale){if(g.escaped>0)g.result="lost";else if(g.bossKilled)g.result="won";}else if(g.definition.bossEncounter){if(g.bossKilled)g.result="won";}else if(g.escaped>0)g.result="lost";else if(g.definition.design?.roadElite){if(g.roadEliteKilled)g.result="won";}else if(g.spawnIndex===g.definition.spawns.length&&g.kills===g.definition.spawns.length&&g.enemies.length===0)g.result="won";}
   }
    function artHash(n){n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0;}
  // Terrain uses only approved atlas pixels. All visual RNG is independent of combat.
@@ -22167,7 +22236,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   const cellPx=418,sheetPx=cellPx*3,crop=384,offset=(cellPx-crop)/2,k=size/crop,x=-((cell%3)*cellPx+offset)*k,y=-(Math.floor(cell/3)*cellPx+offset)*k;
   return '<span aria-hidden="true" class="stageIcon '+extra+'" style="width:'+size+'px;height:'+size+'px;background-size:'+(sheetPx*k)+'px '+(sheetPx*k)+'px;background-position:'+x+'px '+y+'px"></span>';
  }
- function stageNodeArt(n,state){const size=n.checkpoint?78:n.gate?68:n.displayId==="1-3"?53:[0,43,53,64][n.tier],cell=n.checkpoint?5:state==="cleared"?1:n.reward==="weapon"?2:n.reward==="skill"?3:4;return '<span class="nodeArt" style="width:'+size+'px;height:'+size+'px">'+stageMapIcon(cell,size)+(n.checkpoint&&state==="cleared"?stageMapIcon(1,25,"nodeBadge"):"")+stageMapIcon(6,30,"nodePointer")+'</span>';}
+ function stageNodeArt(n,state){const role=C.stageDefinition(n.id)?.design?.campaignRole;const size=n.checkpoint?78:role==="true"?69:role==="shortcut"?61:role==="hard"?55:role==="breather"?43:role==="standard"?48:n.gate?68:n.displayId==="1-3"?53:[0,43,53,64][n.tier],cell=n.checkpoint?5:state==="cleared"?1:n.reward==="weapon"?2:n.reward==="skill"?3:4;return '<span class="nodeArt" style="width:'+size+'px;height:'+size+'px">'+stageMapIcon(cell,size)+(n.checkpoint&&state==="cleared"?stageMapIcon(1,25,"nodeBadge"):"")+stageMapIcon(6,30,"nodePointer")+'</span>';}
 
  function map(){
   const done=new Set(s.cleared),statusLabel={open:"입장 가능",locked:"미개방",cleared:"완료"},visible=new Map();
@@ -22394,9 +22463,10 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  const zombieSheets=[battleImage("zombie01","assets/monsters/zombie_humans_01.png"),battleImage("zombie02","assets/monsters/zombie_humans_02.png"),battleImage("animal01","assets/monsters/zombie_animals_01.webp")];
  const weaponSheet=battleImage("weapons","assets/weapons/dumshot_weapons_angular_6x6.png");
  const monsterArt={roadElite:[[0,3]],walker:[[1,3],[1,1]],runner:[[1,0],[0,5]],tank:[[0,4]],clown:[[0,0]],animal:[[2,0]],boss:[[0,4]]};
+ const campaignBossArt={gate:[[0,4]],pursuit:[[0,0]],cross:[[0,3]],switch:[[1,3]]};
  const monsterContactCache=new Map();
  function monsterVisual(e,g){
-  const variants=monsterArt[e.roadElite?"roadElite":e.type]||monsterArt.walker,id=Number((e.uid||"").split("-").at(-1))||0,[sheet,cell]=variants[id%variants.length],im=zombieSheets[sheet];
+  const variants=(e.type==="boss"&&g.definition?.design?.campaignFinale?campaignBossArt[g.definition.design.campaignStyle]:null)||monsterArt[e.roadElite?"roadElite":e.type]||monsterArt.walker,id=Number((e.uid||"").split("-").at(-1))||0,[sheet,cell]=variants[id%variants.length],im=zombieSheets[sheet];
   const size=e.type==="boss"?192:e.roadElite?172:e.type==="tank"?144:e.type==="runner"?(e.roadGuard?73:64):e.sturdyMob?84:e.roadGuard?81:72;
   return {sheet,cell,im,size,sway:Math.sin(g.time*8+id*2)*.025,mirror:g.x<e.x?-1:1};
  }
@@ -23010,7 +23080,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(!boss?.arcadeVolley)return;
    const left=boss.fireTick-g.tick;
    shortThreatMarks(ctx,C.arcadeBossRays(g,boss),left);
-   if(g.definition.design.arcadeBoss?.strafe&&left<=25)token("!",boss.x+(g.x>boss.x?-52:52),boss.y-96,left<10?"#fff2a4":"#ff9a56",left<10?30:23);
+   if(g.definition.design?.campaignFinale&&Math.hypot(g.x-boss.x,g.y-boss.y)<155)token(boss.arcadeVolley.key==="lock"?"옆으로 피하세요":"탄 사이로 피하세요",207,Math.min(212,Math.max(84,boss.y+88)),"#ffe6a3",22);else if(g.definition.design.arcadeBoss?.strafe&&left<=25)token("!",boss.x+(g.x>boss.x?-52:52),boss.y-96,left<10?"#fff2a4":"#ff9a56",left<10?30:23);
   }
   function drawFirstTankTelegraph(ctx,g,e){
    return shortThreatMarks(ctx,C.firstTankTelegraph(g,e),e.fireTick-g.tick);
@@ -23143,6 +23213,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      if(!localCue)token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);
     }}
    if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g,token);
+   if(g.definition?.design?.campaignFinale&&!g.bossSpawned&&!g.result&&g.spawnIndex===g.definition.spawns.length-1&&g.enemies.length<=2){for(const e of g.enemies)if(e.hp>0)token("남은 적",Math.max(38,Math.min(375,e.x)),Math.max(64,Math.min(627,e.y-40)),"#ffe09a",18);}
    if(g.rallyGrid?.warning&&!g.result){
     const q=C.turretCenter(g,g.rallyGrid);
     token("과부하!",q.x,q.y-50,"#ffde80",17);
