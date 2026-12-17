@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "runId": "49949812768",
-  "runNumber": 131,
+  "runId": "49951252776",
+  "runNumber": 132,
   "runAttempt": 1,
-  "commit": "9c5087a0766f8f04a80fc7c8cc7b1b40b87073ec",
-  "phase": "error",
-  "updatedAt": "2026-12-17T01:21:31.133Z",
+  "commit": "9b6c6b08105a92938f7ba1c8d10f1c3278f8a939",
+  "phase": "analysis",
+  "updatedAt": "2026-12-17T01:31:02.372Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -59,6 +59,5 @@
       "flags": [],
       "browser": false
     }
-  ],
-  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
+  ]
 }
