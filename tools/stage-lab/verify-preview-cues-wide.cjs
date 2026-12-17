@@ -12,6 +12,12 @@ a(probeFlags.length<=1&&(!probeFlags.length||probeFlags[0].startsWith('--profile
 const {probeShopPlan,PROBE_ROTATIONS}=require('./profile-probe-plan.cjs');
 const extraProfiles=new Set(['weapon','shotgun','rifle','split','skill','mixed',...PROBE_ROTATIONS]);
 const requiredPressure=args.includes('--required-pressure');
+const cfFlags=args.filter(x=>x.startsWith('--counterfactual'));
+a(cfFlags.length<=1,'only one counterfactual at a time');
+const cf=cfFlags[0]?.match(/^--counterfactual=(contact|projectile|contact,projectile):(25|50|75):(\d+)$/);
+if(cfFlags.length)a(requiredPressure&&cf,'counterfactual requires read-only required pressure and a bounded damage specification');
+const experiment=cf?{stage:process.env.STAGES?.trim(),kinds:cf[1].split(','),factor:Number(cf[2])/100,throughTick:Number(cf[3])}:null;
+
 if(requiredPressure){
  a(!probeFlags.length,'required pressure cannot mix with supplemental profiles');
  a(/^\s*\d+-\d+\s*$/.test(process.env.STAGES??''),'required pressure takes exactly one STAGES target');
@@ -47,7 +53,7 @@ let probe=mark(engine,'function launchHostile(g,b,propCue=""){','function launch
 probe=mark(probe,'event:"arcade-warning",key:e.arcadeVolley.key','event:"arcade-warning",source:e.uid,key:e.arcadeVolley.key');
 if(counterplay)probe=mark(probe,'g.spawnIndex++;spawn(g,event[1],event);if(event[1]==="boss")',
  'g.spawnIndex++;spawn(g,event[1],event);if(g.trace&&g.enemies.at(-1))g.enemies.at(-1).labSpawnIndex=g.spawnIndex-1;if(event[1]==="boss")');
-if(damageProbe)probe=damageProbe.instrumentDamage(probe);
+if(damageProbe)probe=damageProbe.instrumentDamage(probe,experiment);
 const C=new Function(probe.replace("return {playtestHasCatalog:",room?"return {createBattle,visibleSegment,playtestHasCatalog:":"return {createBattle,playtestHasCatalog:")+'})();return C;')();
 const map=C.atlasGrow(50,180,0,18).items.map(v=>v.n);
 const requested=process.env.STAGES?.split(',').map(x=>x.trim()).filter(Boolean);
@@ -258,7 +264,7 @@ for(const d of drafts){
    idleAttacks:liveEmissions(row.idle?.trace).slice(0,28)}));
   const evidence=evidenceFor(mandatory);
   const failures=baseline.errors.filter(e=>e.mode!=='extended').map(({policy,reason,predecessor,error})=>({policy,reason,predecessor,error}));
-  terminal(n.displayId,requiredPressure?'REQUIRED_PRESSURE_ONLY':'PROFILE_PROBE_ONLY',{disposition:'not-installable',profiles:probeProfiles,source:manifest,base:sourceHash[d.id],policyPaths:growth.policyPaths,
+  terminal(n.displayId,experiment?'COUNTERFACTUAL_PRESSURE_ONLY':requiredPressure?'REQUIRED_PRESSURE_ONLY':'PROFILE_PROBE_ONLY',{disposition:'not-installable',...(experiment?{experiment}:{}),profiles:probeProfiles,source:manifest,base:sourceHash[d.id],policyPaths:growth.policyPaths,
    outcomes,failures,combinationEvidence:evidence?{pressureWindows:evidence.active.pressure.length,telegraphedAttacks:evidence.idle.emissions.length}:null,selected:null},
    {gateOK:false,idleOK:false});
   continue;
