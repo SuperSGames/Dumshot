@@ -5,7 +5,7 @@ const cp=x=>JSON.parse(JSON.stringify(x));
 const policies=["save","weapon","shotgun","rifle","split","skill","mixed"];
 const exactCombatMemo=new Map();
 function exactMemo(key,calculate){if(exactCombatMemo.has(key))return cp(exactCombatMemo.get(key));const v=calculate();exactCombatMemo.set(key,cp(v));if(exactCombatMemo.size>128)exactCombatMemo.delete(exactCombatMemo.keys().next().value);return v;}
-function factory(C,economy,compile,runIdle,runNormal,readDrafts){
+function factory(C,economy,compile,runIdle,runNormal,readDrafts,{replayPredecessor=null,probeDraftRoutes=true,isSelectable=null,extraPolicies=[],extraPurchase=null,extraShopRng=null,policySubset=null}={}){
  function pathsFor(d,known,priorOnly=false){
   const seed=d.progression?.mapSeed??42,target=C.node(seed,...d.id.split("-").map(Number)),atlas=C.atlasGrow(seed,0,0,target.chapter),records=atlas.byId,start=atlas.regions[0].start.n.id;
   if(d.id===start)return {shortest:[],extended:[],missing:[],reachable:true};
@@ -22,9 +22,13 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const missing=[...new Set(extended.flatMap(id=>(records.get(id)?.links??[]).filter(q=>!allowed(q)&&records.get(q)?.n.chapter<=target.chapter)))];
   return {reachable:true,shortest,extended,missing};
  }
- function purchase(s,policy){
+ function purchase(s,policy,step){
   const bought=[];
   function buy(kind,id,side){const before=s.coins;const ok=kind==="skill"?C.buySkill(s,id):C.buyWeapon(s,side,id,true);if(ok)bought.push({kind,id,...(kind==="weapon"?{side,level:s.hands[side].owned[id]}:{level:s.skills[id]}),price:before-s.coins});return ok;}
+  if(extraPolicies.includes(policy)){
+   extraPurchase({s,policy,step,buy});
+   return bought;
+  }
   if(policy==="mixed"||policy==="skill"){
    const offers=(s.shop?.offers??[]).slice().sort((a,b)=>["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(a)-["power","rapid","multi","speed","armor","health","regen","crit"].indexOf(b));
    for(const id of offers){if(C.skillPrice(s,id)<=s.coins&&buy("skill",id)&&policy==="mixed")break;}
@@ -39,7 +43,7 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   const key=[d.id,C.fingerprint(def),economy.key(economy.build(state)),C.fingerprint(state.labEconomy??C.economyPolicy)].join("|");
   if(routeCache.has(key))return routeCache.get(key);
   let route=def.route,answer=runNormal({...d,route},def,state,{growth:true});
-  if(!answer.passed){
+  if(!answer.passed&&probeDraftRoutes){
    const probe=require("./weapon-route-probe.cjs").factory(C,require("./route-probability.cjs").simulate).probe(d.id,def,state,{limit:def.duration>=35?6:4,force:true});
    for(const row of probe.rows.filter(x=>x.proof.won&&x.route.length>=2&&x.route.length<=40).sort((a,b)=>b.proof.minHpPercent-a.proof.minHpPercent)){
     const checked=runNormal({...d,route:row.route},{...def,route:row.route},state,{growth:true});
@@ -57,19 +61,20 @@ function factory(C,economy,compile,runIdle,runNormal,readDrafts){
   if(!paths.reachable)return {paths,states,errors:[{reason:"GROWTH_PATH_UNPROVEN",missing:paths.missing}],invalid};
   const plans=(options.shortestOnly?[["shortest",paths.shortest]]:[["shortest",paths.shortest],["extended",paths.extended]]).filter((p,i,a)=>i===0||JSON.stringify(p[1])!==JSON.stringify(a[0][1]));
 
-  for(const [mode,route] of plans)for(const policy of policies)for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
+  for(const [mode,route] of plans)for(const policy of [...policies,...extraPolicies].filter(p=>!policySubset||policySubset.includes(p)))for(const shopSeed of (policy==="skill"||policy==="mixed"?[42,97]:[42])){
    const s=C.blank();s.seed=seed;s.labEconomy=C.validateEconomy(d.progression?.policy??C.economyPolicy);let r=shopSeed>>>0;const random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296;},ledger=[];
    try{
-    for(const id of route){const source=known.get(id);if(!source||!C.pathOpen(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
+    for(const [step,id] of route.entries()){const source=known.get(id);if(!source||!(isSelectable??C.pathOpen)(s,C.node(seed,...id.split("-").map(Number))))throw Error("unreachable predecessor "+id);
      const def=source.definition,k=id+"|"+C.fingerprint(def)+"|"+economy.key(economy.build(s))+"|"+C.fingerprint(s.labEconomy);
-     let game=memo.get(k);if(!game){const selected=answerFor(source.draft,def,s);const route=selected.route;const g=C.verificationStart(cp(s),id,{...def,route});let i=0,overlap=0;
+     let game=memo.get(k);if(!game&&replayPredecessor){game=replayPredecessor(cp(s),id,def);if(game?.result!=="won")throw Error("predecessor replay failed "+id);memo.set(k,game);}
+     if(!game){const selected=answerFor(source.draft,def,s);const route=selected.route;const g=C.verificationStart(cp(s),id,{...def,route});let i=0,overlap=0;
       while(!g.result&&g.tick<(def.duration+45)*60){while(i+1<route.length&&route[i+1][0]<=g.tick)i++;g.targetX=route[i][1];g.targetY=route[i][2];C.step(g,C.TICK);if(C.blocked(g,g.x,g.y)||g.enemies.some(e=>C.blocked(g,e.x,e.y,e.type==="boss"?24:12)))overlap++;}
       if(g.result!=="won"||(def.bossEncounter?!g.bossKilled:g.kills!==def.spawns.length||g.escaped)||overlap)throw Error("predecessor replay failed "+id);game={mode:"stage",node:cp(g.node),earned:g.earned,kills:g.kills,time:g.time,settled:false};memo.set(k,game);
      }
      // finish() obtains the first-clear reward from stageData; expose only this candidate during settlement.
      const original=C.stageData[id],before=s.coins;C.stageData[id]=def;
-     try{if(!C.finish(s,cp(game),true,random))throw Error("settlement failed "+id);}finally{if(original===undefined)delete C.stageData[id];else C.stageData[id]=original;}
-     const earned=s.coins-before,offers=s.shop.offers.slice(),discount=cp(s.discount),purchases=purchase(s,policy);ledger.push({id,earned,killCoins:game.earned,clearCoins:earned-game.earned-(s.shop.slot?.coins??0),slot:cp(s.shop.slot??null),offers,discount,purchases,remaining:s.coins,build:economy.build(s)});s.shop=null;s.discount=null;
+     try{if(!C.finish(s,cp(game),true,extraPolicies.includes(policy)?extraShopRng(s,policy,step):random))throw Error("settlement failed "+id);}finally{if(original===undefined)delete C.stageData[id];else C.stageData[id]=original;}
+     const earned=s.coins-before,offers=s.shop.offers.slice(),discount=cp(s.discount),purchases=purchase(s,policy,step);ledger.push({id,earned,killCoins:game.earned,clearCoins:earned-game.earned-(s.shop.slot?.coins??0),slot:cp(s.shop.slot??null),offers,discount,purchases,remaining:s.coins,build:economy.build(s)});s.shop=null;s.discount=null;
     }
     if(!C.pathOpen(s,C.node(seed,...d.id.split("-").map(Number))))throw Error("target not unlocked");
     states.push({mode,policy,shopSeed,route:route.slice(),build:economy.build(s),coins:s.coins,ledger,state:s});
