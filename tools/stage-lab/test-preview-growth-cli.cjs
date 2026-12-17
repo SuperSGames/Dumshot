@@ -3,6 +3,7 @@ const a=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'
 const source=`<script>const C=(function(){
  function launchHostile(g,b,propCue=""){}
  function createBattle(){throw Error("fixture must not run live combat");}
+ function visibleSegment(){return true;}
  function spawnMark(g,event){g.spawnIndex++;spawn(g,event[1],event);if(event[1]==="boss")return;}
 
  function cue(e){return {event:"arcade-warning",key:e.arcadeVolley.key};}
@@ -91,4 +92,13 @@ test('profile scouting cannot certify a stage or quietly include mandatory basel
 test('geometry is an explicit read-only scout variant, never a normal release gate',()=>{
  for(const arg of ['--scout-transform=geometry','--scout-transform=unrecognized','--scout-transform'])
   a.notEqual(run('1-1','good',arg).status,0);
+});
+
+test('warning room is an explicitly read-only supplemental result',()=>{
+ const n=run('1-1','clean','--warning-room');
+ a.notEqual(n.status,0);a.match(n.stderr,/warning room is read-only/);
+ const y=run('1-1','clean','--profile-probe=skill','--warning-room');
+ a.equal(y.status,0);a.equal(y.rows.find(r=>r.terminal).disposition,'not-installable');
+ const g=run('1-1','clean','--profile-probe=skill','--warning-room','--fail-on-gate');
+ a.notEqual(g.status,0);a.match(g.stderr,/read-only diagnostics/);
 });
