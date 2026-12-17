@@ -17,6 +17,9 @@ if(probeProfiles){
  a(!process.env.PROPOSALS&&!args.some(x=>['--fail-on-gate','--fail-on-idle','--counterplay-witnesses','--movement-witnesses','--holdout-missing-radius','--alternate-growth'].includes(x)),'profile probes are read-only diagnostics, not proof gates or candidate writers');
 }
 const savedProbeFiles=args.filter(x=>x.startsWith('--probe-evidence=')).map(x=>x.slice('--probe-evidence='.length));
+const scoutFlags=args.filter(x=>x.startsWith('--scout-transform'));
+a(scoutFlags.length<=1&&(!scoutFlags.length||savedProbeFiles.length>0&&['--scout-transform=timing','--scout-transform=geometry'].includes(scoutFlags[0])),'geometry and timing transforms require saved, source-bound evidence');
+const scoutTransform=scoutFlags[0]?.split('=')[1]??'timing';
 if(savedProbeFiles.length)a(!probeProfiles&&args.includes('--quick')&&savedProbeFiles.length<=8&&!args.includes('--alternate-growth')&&!args.includes('--holdout-missing-radius'),'saved probes require --quick and no other probing mode');
 const counterplay=args.includes('--counterplay-witnesses')||!!probeProfiles||savedProbeFiles.length>0;
 if(counterplay)a(!process.env.PROPOSALS,'Counterplay witnesses are read-only and cannot emit installable proposals');
@@ -184,19 +187,26 @@ for(const d of drafts){
    const paths=evidence?lab.buildStates(d,growthOptions):{states:[],errors:[]};
    const required=paths.states.filter(row=>verifiedModes.has(row.mode));
    const canCheck=paths.errors.length===0&&['save','pistol-skills'].every(policy=>required.some(r=>r.policy===policy));
-   const candidates=canCheck?generateCounterplayCandidates({definition:def,evidence,limit:8}):[];
+   const strategyModule=require.resolve(scoutTransform==='geometry'?'./geometry-counterplay.cjs':'./counterplay-candidates.cjs');
+   const generate=scoutTransform==='geometry'?require(strategyModule).generateGeometryCounterplay:generateCounterplayCandidates;
+   const candidates=canCheck?generate({definition:def,evidence,limit:8}):[];
    const reviewed=[];
    for(const item of candidates){
     const proof=lab.audit(d,item.definition,growthOptions);
     const rows=proof.rows.filter(r=>verifiedModes.has(r.mode));
-    const gate=proof.errors.some(e=>e.mode!=='extended')?{pass:false,reason:'UNVERIFIED_GROWTH'}:
+    let gate=proof.errors.some(e=>e.mode!=='extended')?{pass:false,reason:'UNVERIFIED_GROWTH'}:
      judgeCounterplay(required,rows,[item.changes.turret.id]);
-    reviewed.push({id:item.id,changes:item.changes,gate,outcomes:rows.map(r=>({policy:r.policy,active:r.answer?.result??null,idle:r.idle?.result??null}))});
+    if(gate.pass&&scoutTransform==='geometry'&&rows.some(r=>r.answer?.diagnostic?.pathNearBlocked!==0)){
+     gate={pass:false,reason:'AUTHORED_MOVEMENT_TARGETS_OBSTRUCTED'};
+    }
+    reviewed.push({id:item.id,changes:item.changes,gate,outcomes:rows.map(r=>({policy:r.policy,active:r.answer?.result??null,idle:r.idle?.result??null,
+     activeHpPct:r.answer?.diagnostic?.hpPct??null,idleHpPct:r.idle?.diagnostic?.hpPct??null,
+     activeObstructedTargets:r.answer?.diagnostic?.pathNearBlocked??null}))});
     if(gate.pass)break;
    }
-   const report={disposition:'not-installable',selected:null,checked:reviewed.length,reviewed,
+   const report={disposition:'not-installable',scoutTransform,selected:null,checked:reviewed.length,reviewed,
     pressureWindows:evidence?.active.pressure.length??0,telegraphedAttacks:evidence?.idle.emissions.length??0,
-    passedWitness:reviewed.some(r=>r.gate.pass),source:manifest,base:sourceHash[d.id],
+    passedWitness:reviewed.some(r=>r.gate.pass),source:{...manifest,candidateStrategySha256:sha256(fs.readFileSync(strategyModule))},base:sourceHash[d.id],
     required:required.map(r=>({policy:r.policy,route:r.route,coins:r.coins})),pathErrors:paths.errors};
    terminal(n.displayId,'COUNTERPLAY_SCOUT_REPLAY_ONLY',report,{gateOK:false,idleOK:false});
    continue;

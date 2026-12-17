@@ -87,3 +87,8 @@ test('profile scouting cannot certify a stage or quietly include mandatory basel
  for(const token of ['save','pistol-skills','shotgun,shotgun','unknown',''])a.notEqual(run('1-1','good','--profile-probe='+token).status,0);
  a.notEqual(run('1-1','good','--profile-probe=shotgun','--fail-on-gate').status,0);
 });
+
+test('geometry is an explicit read-only scout variant, never a normal release gate',()=>{
+ for(const arg of ['--scout-transform=geometry','--scout-transform=unrecognized','--scout-transform'])
+  a.notEqual(run('1-1','good',arg).status,0);
+});
