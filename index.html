@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.62";
+  const version="5.63";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20074,6 +20074,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    for(const [i,v] of [[42,[716,"walker",-16,165]],[43,[729,"walker",250,-16]],[44,[740,"walker",-16,252]],[45,[747,"runner",430,125,{"motion":"chase","attack":"native","group":"kite-747","member":0,"packStep":1.36}]],[46,[758,"walker",221,-16]],[47,[761,"runner",307,-16,{"motion":"chase","attack":"native","group":"kite-761","member":0,"packStep":1.36}]],[48,[777,"runner",430,177,{"motion":"chase","attack":"native","group":"kite-777","member":0,"packStep":1.36}]],[49,[784,"walker",-16,295]],[50,[789,"walker",-16,249]],[51,[803,"runner",430,229,{"motion":"chase","attack":"native","group":"kite-803","member":0,"packStep":1.36}]],[52,[807,"walker",294,-16]],[53,[815,"walker",360,-16]],[54,[828,"runner",430,282,{"motion":"chase","attack":"native","group":"kite-828","member":0,"packStep":1.36}]],[55,[830,"walker",-16,200]],[56,[851,"walker",-16,404]],[57,[859,"walker",430,319]],[58,[873,"walker",207,-16]],[59,[888,"walker",-16,343]],[60,[920,"walker",300,-16]],[61,[1046,"walker",-16,410]],[62,[1163,"clown",-16,242,{"motion":"straight","attack":"aimed","group":"intro-side-shot-1163","member":0,"heading":0,"speedFactor":1.56,"amplitude":0,"period":5,"activeSeconds":1.55,"windup":0.8,"cooldown":2.85,"count":1,"spread":0,"bulletSpeed":148,"radius":5,"life":3.3,"damageFactor":0.7,"aimMode":"track","aimAngle":90,"range":270}]],[63,[1192,"walker",235,680]],[64,[1222,"walker",135,680]],[65,[1251,"walker",285,-16]],[66,[1263,"walker",235,680]],[67,[1309,"walker",135,680]],[68,[1325,"walker",430,200]]])spawns[i]=v;
    for(const [i,v] of [[14,[1,-16,1,1,"barrel"]]])obstacles[i]=v;
    const d={...o,spawns,obstacles};if(fingerprint(d)==="8be55f49"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="8be55f49";}
+  }
+  // 1-1 only: raise the player-side turret hit floor before armor, and allow another boss volley.
+  if(labPreviewMode&&labPreviewFingerprints["1-1"]==="8be55f49"&&fingerprint(stageData["1-1"])==="8be55f49"){
+   const old=stageData["1-1"],d={...old,design:{...old.design,arcadeBoss:{...old.design.arcadeBoss,propImpactFloor:.21,lifeScale:1.44}}};
+   if(fingerprint(d)==="ccf411a2"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="ccf411a2";}
   }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
