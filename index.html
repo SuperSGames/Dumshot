@@ -578,7 +578,16 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .skillSlot .slotReel.slotDeal{box-shadow:inset 0 0 0 2px #eec460,0 0 9px #bc8a425c}
 .skillSlot .slotActualPrice{font-size:18px;font-weight:950;color:#ffe19b}
 .battleResult.withSlot #slotReward{min-height:31px;height:auto;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:visible}
-.battleResult.withSlot #slotReward:empty{display:none}
+.battleResult.withSlot #slotReward{height:54px;min-height:54px;max-height:54px}
+.battleResult.withSlot{justify-content:flex-start;padding-top:96px}
+.battleResult.withSlot .resultStage{height:32px;line-height:32px;flex:none}
+.battleResult.withSlot h1{height:49px;line-height:49px;flex:none}
+.battleResult.withSlot .resultPanel{height:112px}
+.battleResult.withSlot .resultStat{height:27px;line-height:27px;flex:none}
+.battleResult.withSlot .skillSlot h2{height:30px;line-height:30px}
+.battleResult.withSlot .skillSlot,.battleResult.withSlot .slotReel,.battleResult.withSlot #slotReward strong{animation:none!important}
+.battleResult.withSlot .slotPriceInfo:empty{visibility:hidden}
+.battleResult.withSlot .slotReel .slotPriceInfo{height:28px;min-height:28px}
 .battleResult.withSlot #slotReward .slotDealPct{font-size:46px;line-height:1.13;color:#ffd66b;white-space:nowrap}
 .battleResult.withSlot .slotPairWin .slotDeal{animation:dealLand .3s ease-out}
 @keyframes dealLand{0%{transform:scale(.96)}45%{transform:scale(1.02)}100%{transform:none}}
@@ -587,7 +596,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .battleResult.withSlot #slotAdReroll{width:292px;height:70px;min-height:70px;font-size:25px;line-height:1;flex:none;color:#fff1b5}
 .battleResult.withSlot #slotAdReroll:disabled{opacity:.76}
 .battleResult.withSlot .slotAdStatus,.battleResult.withSlot .slotAdUsed{font-size:16px;color:#f1daab;flex:none}
-.battleResult.withSlot .slotAdStatus:empty{display:none}
+.battleResult.withSlot .slotAdStatus{height:18px;min-height:18px;line-height:18px;white-space:nowrap}
+.battleResult.withSlot .slotAdStatus:empty{visibility:hidden}
 
 
 .stageMap.atlasMap .mapTip[hidden]{display:none}
@@ -607,7 +617,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.82";
+  const version="5.83";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -22970,9 +22980,15 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  }
  function animateSkillSlot(root,q){
    const slot=q.slot,cells=[...root.querySelectorAll("[data-reel]")],reward=root.querySelector("#slotReward"),buttons=[root.querySelector("#resultShop"),root.querySelector("#resultContinue")],ids=C.skills.map(k=>k.id);
+   const confirm=document.createElement("button"),ad=document.createElement("button"),msg=document.createElement("span");
+   confirm.type="button";confirm.id="slotConfirm";confirm.className="rasterButton";confirm.dataset.art="stage";confirm.disabled=true;confirm.textContent="스킬 선택 후 강화";
+   ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="stage";ad.disabled=true;ad.textContent=q.slotAdUsed?"재회전 완료":"광고 보고 한 번 더";
+   msg.className="slotAdStatus";msg.setAttribute("role","status");
+   reward.after(confirm,ad,msg);
+   const priceSpace='<div class="slotPriceInfo" aria-hidden="true"></div>';
    const symbol=id=>slotIcon(id)+'<span class="slotSymbolName">'+(id==="coin"?"코인":C.skills.find(k=>k.id===id)?.name??"")+'</span>';
-   const draw=(cell,id)=>{cell.classList.remove("spinning");cell.innerHTML='<div class="slotWindow"><div class="slotSymbol settled">'+symbol(id)+'</div></div>';};
-   const rolling=cells.map((cell,i)=>{cell.classList.add("spinning");cell.innerHTML='<div class="slotWindow"><div class="slotSymbol"></div><div class="slotSymbol"></div><div class="slotSymbol"></div></div>';return {nodes:[...cell.querySelectorAll(".slotSymbol")],seq:Array.from({length:40},(_,j)=>ids[(j*3+i*2)%ids.length]),last:-1};});
+   const draw=(cell,id)=>{cell.classList.remove("spinning");cell.innerHTML='<div class="slotWindow"><div class="slotSymbol settled">'+symbol(id)+'</div></div>'+priceSpace;};
+   const rolling=cells.map((cell,i)=>{cell.classList.add("spinning");cell.innerHTML='<div class="slotWindow"><div class="slotSymbol"></div><div class="slotSymbol"></div><div class="slotSymbol"></div></div>'+priceSpace;return {nodes:[...cell.querySelectorAll(".slotSymbol")],seq:Array.from({length:40},(_,j)=>ids[(j*3+i*2)%ids.length]),last:-1};});
    const chance=slot.reels[0]===slot.reels[1]&&slot.reels[0]!=="coin",steps=[17,23,chance?32:28],stops=[970,1530,chance?3550:2670];let anticipation=false,lastTick=-1000;
    rolling.forEach((r,i)=>{r.seq[steps[i]]=slot.reels[i];});
    // The visible portion of a vertical cylindrical reel: outgoing faces tilt back and
@@ -22993,7 +23009,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
        const nameOf=id=>C.skills.find(k=>k.id===id)?.name||"";
        const pct=pair?offer(pair).pct:0;
        reward.innerHTML=slot.claimed?'<strong>강화 완료</strong>':pct?'<strong class="slotDealPct">'+pct+'% 할인</strong>':"";
-       const confirm=document.createElement("button");confirm.type="button";confirm.id="slotConfirm";confirm.className="rasterButton";confirm.dataset.art="stage";confirm.disabled=true;confirm.textContent=slot.claimed?"강화 완료":"스킬 선택 후 강화";reward.after(confirm);
+       confirm.textContent=slot.claimed?"강화 완료":"스킬 선택 후 강화";
        const refresh=()=>{
         const id=selected<0?null:slot.reels[selected];
         cells.forEach((cell,i)=>{const on=id===slot.reels[i];cell.classList.toggle("slotSelected",on);if(cell.getAttribute("role")==="button")cell.setAttribute("aria-pressed",String(on));});
@@ -23002,11 +23018,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
         confirm.disabled=awaitingAd||!!slot.claimed||s.coins<price||lv>=C.cap;confirm.textContent=s.coins<price?"코인 부족":price+"코인 강화";
        };
        cells.forEach((cell,i)=>{
-        const id=slot.reels[i],{price,saved,pct}=offer(id),info=document.createElement("div"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap,deal=id===pair&&saved>0;
+        const id=slot.reels[i],{price,saved,pct}=offer(id),info=cell.querySelector(".slotPriceInfo"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap,deal=id===pair&&saved>0;
         info.className="slotPriceInfo";
         info.innerHTML=slot.claimed?(slot.claimed.id===id?"강화 완료":""):(deal?"":mainIcon("coin",17))+'<span class="slotActualPrice">'+price+' 코인</span>';
         if(deal)cell.classList.add("slotDeal");
-        cell.append(info);cell.classList.toggle("slotSelectable",!locked);cell.classList.toggle("slotClaimed",!!slot.claimed);
+        cell.classList.toggle("slotSelectable",!locked);cell.classList.toggle("slotClaimed",!!slot.claimed);
         if(!locked){
          cell.setAttribute("role","button");cell.setAttribute("aria-pressed","false");
          cell.setAttribute("aria-label",nameOf(id)+" · "+price+"코인"+(deal?" · "+pct+"% 할인":""));
@@ -23017,9 +23033,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
        let awaitingAd=false;
        confirm.onclick=()=>{if(!awaitingAd&&selected>=0&&!confirm.disabled&&C.buySkill(s,slot.reels[selected])){markGrowth("skill",slot.reels[selected]);persist();battleResult();}};
        if(C.canRerollSkillSlot(s,q)){
-        const ad=document.createElement("button");ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="stage";
-        const msg=document.createElement("span");msg.className="slotAdStatus";msg.setAttribute("role","status");
-        ad.textContent="광고 보고 한 번 더";confirm.after(ad,msg);
+        ad.disabled=false;
         ad.onclick=async()=>{
          if(awaitingAd||!C.canRerollSkillSlot(s,q))return;
          const api=window.DumshotRewardedAds;
@@ -23036,11 +23050,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
          }catch{if(root.isConnected)msg.textContent="광고를 불러오지 못했어요";}
          finally{clearTimeout(timer);if(root.isConnected){awaitingAd=false;ad.disabled=false;ad.textContent="광고 보고 한 번 더";buttons.forEach(b=>b.disabled=false);refresh();}}
         };
-       }else if(q.slotAdUsed&&!slot.claimed){
-        const note=document.createElement("span");note.className="slotAdUsed";note.textContent="재회전 완료";confirm.after(note);
        }
-       mainArt().then(art=>{if(root.isConnected)applyMainArt(root,art);}).catch(()=>{});
-     }else reward.innerHTML=slot.kind==="coins"?"<strong>보너스 코인 +"+slot.coins+"</strong>":"<strong>"+(slot.kind==="jackpot"?"JACKPOT!":"스킬 강화 완료!")+"</strong><span>"+name+" Lv."+slot.before+" → Lv."+slot.after+"</span>";
+     }else{
+       confirm.textContent=slot.kind==="coins"?"보상 획득":"강화 완료";
+       reward.innerHTML=slot.kind==="coins"?"<strong>보너스 코인 +"+slot.coins+"</strong>":"<strong>"+(slot.kind==="jackpot"?"JACKPOT!":"스킬 강화 완료!")+"</strong><span>"+name+" Lv."+slot.before+" → Lv."+slot.after+"</span>";
+     }
      reward.classList.toggle("jackpot",slot.kind==="jackpot");if(live){if(slot.kind==="jackpot"){root.classList.add("slotJackpot");cells.forEach(cell=>cell.classList.add("reelWin"));slotSound("jackpot");slotVibrate([45,35,45,35,90]);}else if(slot.kind==="pair"){root.classList.add("slotPairWin");cells.forEach((cell,i)=>{if(slot.reels[i]===slot.id)cell.classList.add("reelWin");});slotSound("pair");slotVibrate(25);}}q.slotShown=true;persist();buttons.forEach(b=>b.disabled=false);};
    if(q.slotShown||matchMedia("(prefers-reduced-motion: reduce)").matches){reveal();return;}
    buttons.forEach(b=>b.disabled=true);const start=performance.now();cells.forEach((_,i)=>roll(i,0));
