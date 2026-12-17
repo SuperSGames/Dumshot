@@ -9,13 +9,16 @@ a(retryFlags.length<=1&&(!retryFlags.length||/^--predecessor-retries=[0-8]$/.tes
 const retries=retryFlags.length?Number(retryFlags[0].at(-1)):4;
 const probeFlags=args.filter(x=>x.startsWith('--profile-probe'));
 a(probeFlags.length<=1&&(!probeFlags.length||probeFlags[0].startsWith('--profile-probe=')),'provide one --profile-probe=name list');
-const extraProfiles=new Set(['weapon','shotgun','rifle','split','skill','mixed']);
+const {probeShopPlan,PROBE_ROTATIONS}=require('./profile-probe-plan.cjs');
+const extraProfiles=new Set(['weapon','shotgun','rifle','split','skill','mixed',...PROBE_ROTATIONS]);
 const probeProfiles=probeFlags.length?probeFlags[0].slice('--profile-probe='.length).split(',').map(x=>x.trim()):null;
 if(probeProfiles){
  a(probeProfiles.length>=1&&probeProfiles.length<=3&&new Set(probeProfiles).size===probeProfiles.length&&probeProfiles.every(x=>extraProfiles.has(x)),'probe needs 1–3 distinct nonrequired weapon/skill policies');
  a(!process.env.PROPOSALS&&!args.some(x=>['--fail-on-gate','--fail-on-idle','--counterplay-witnesses','--movement-witnesses','--holdout-missing-radius','--alternate-growth'].includes(x)),'profile probes are read-only diagnostics, not proof gates or candidate writers');
 }
-const counterplay=args.includes('--counterplay-witnesses')||!!probeProfiles;
+const savedProbeFiles=args.filter(x=>x.startsWith('--probe-evidence=')).map(x=>x.slice('--probe-evidence='.length));
+if(savedProbeFiles.length)a(!probeProfiles&&args.includes('--quick')&&savedProbeFiles.length<=8&&!args.includes('--alternate-growth')&&!args.includes('--holdout-missing-radius'),'saved probes require --quick and no other probing mode');
+const counterplay=args.includes('--counterplay-witnesses')||!!probeProfiles||savedProbeFiles.length>0;
 if(counterplay)a(!process.env.PROPOSALS,'Counterplay witnesses are read-only and cannot emit installable proposals');
 const sha256=v=>crypto.createHash('sha256').update(v).digest('hex');
 const html=fs.readFileSync(input,'utf8'), assets=process.env.DUMSHOT_ASSET_ROOT||p.dirname(input),catalog=[];
@@ -40,6 +43,7 @@ const positions=requested?.map(stage=>{
  a(C.stageDefinition(map[pos].id),'No authored definition for requested stage: '+stage);
  return pos;
 });
+if(savedProbeFiles.length)a(requested?.length===1,'saved evidence requires exactly one explicit target stage');
 const regionCap=positions?.length?Math.max(1,...positions.map(pos=>map[pos].chapter)):1;
 const nodes=map.filter(n=>n.chapter<=regionCap&&C.stageDefinition(n.id)),save=C.blank();save.seed=50;
 if(requested)console.error(JSON.stringify({auditStages:requested,reachableMapNodes:nodes.length}));
@@ -122,15 +126,16 @@ const lab=factory(C,{key:b=>JSON.stringify(b),build},raw=>({definition:authored.
  (d,def,s)=>run(d,def,s,'idle'),(d,def,s)=>run(d,def,s,'route'),()=>drafts,{
    probeDraftRoutes:false,
    policySubset:probeProfiles??(args.includes('--quick')||args.includes('--sweep')?['save','pistol-skills']:null),
-   extraPolicies:['pistol-skills'],
+   extraPolicies:['pistol-skills',...PROBE_ROTATIONS.filter(x=>probeProfiles?.includes(x))],
    extraShopRng:(s,policy,step)=>{
     const pool=C.skills.filter(k=>(s.skills[k.id]||0)<C.cap).map(k=>k.id);
-    const desired=Math.max(0,pool.indexOf(step%2?'rapid':'power'));let roll=0;
+    const desired=Math.max(0,pool.indexOf(probeShopPlan(policy,step).skill));let roll=0;
     return ()=>( (desired+roll++%3)%pool.length+.25 )/pool.length;
    },
-   extraPurchase:({step,buy})=>{
-    buy('skill',step%2?'rapid':'power');
-    buy('weapon','pistol',step%2);
+   extraPurchase:({policy,step,buy})=>{
+    const {skill,side}=probeShopPlan(policy,step);
+    buy('skill',skill);
+    buy('weapon','pistol',side);
    },
    isSelectable:(s,n)=>C.selectable(s,byId.get(n.id)),
    replayPredecessor:(s,id,def)=>{
@@ -166,6 +171,35 @@ for(const d of drafts){
  if(inject){
   a(def.design?.arcadeBoss?.heavyRadius>0,'held-out stage must have a working original radius');
   def=structuredClone(def);delete def.design.arcadeBoss.heavyRadius;
+ }
+ if(savedProbeFiles.length){
+   const {mergeBoundScouts}=require('./merge-probe-evidence.cjs');
+   const {judgeCounterplay}=require('./counterplay-evidence.cjs');
+   const {generateCounterplayCandidates}=require('./counterplay-candidates.cjs');
+   const reports=savedProbeFiles.map(path=>{
+    const lines=fs.readFileSync(path,'utf8').trim().split('\n').map(JSON.parse);
+    const row=lines.filter(x=>x.terminal);a(row.length===1,'each evidence file requires one terminal report');return row[0];
+   });
+   const evidence=mergeBoundScouts(reports,{stage:n.displayId,base:sourceHash[d.id],manifest});
+   const paths=evidence?lab.buildStates(d,growthOptions):{states:[],errors:[]};
+   const required=paths.states.filter(row=>verifiedModes.has(row.mode));
+   const canCheck=paths.errors.length===0&&['save','pistol-skills'].every(policy=>required.some(r=>r.policy===policy));
+   const candidates=canCheck?generateCounterplayCandidates({definition:def,evidence,limit:8}):[];
+   const reviewed=[];
+   for(const item of candidates){
+    const proof=lab.audit(d,item.definition,growthOptions);
+    const rows=proof.rows.filter(r=>verifiedModes.has(r.mode));
+    const gate=proof.errors.some(e=>e.mode!=='extended')?{pass:false,reason:'UNVERIFIED_GROWTH'}:
+     judgeCounterplay(required,rows,[item.changes.turret.id]);
+    reviewed.push({id:item.id,changes:item.changes,gate,outcomes:rows.map(r=>({policy:r.policy,active:r.answer?.result??null,idle:r.idle?.result??null}))});
+    if(gate.pass)break;
+   }
+   const report={disposition:'not-installable',selected:null,checked:reviewed.length,reviewed,
+    pressureWindows:evidence?.active.pressure.length??0,telegraphedAttacks:evidence?.idle.emissions.length??0,
+    passedWitness:reviewed.some(r=>r.gate.pass),source:manifest,base:sourceHash[d.id],
+    required:required.map(r=>({policy:r.policy,route:r.route,coins:r.coins})),pathErrors:paths.errors};
+   terminal(n.displayId,'COUNTERPLAY_SCOUT_REPLAY_ONLY',report,{gateOK:false,idleOK:false});
+   continue;
  }
  const baseline=lab.audit(d,def,growthOptions);
  const mandatory=baseline.rows.filter(r=>verifiedModes.has(r.mode));
