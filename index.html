@@ -594,6 +594,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 @media(prefers-reduced-motion:reduce){.battleResult.withSlot .slotPairWin .slotDeal{animation:none}}
 .skillSlot .slotLastRoll.spinning .slotWindow{box-shadow:inset 0 0 10px #e5a9515e}
 .battleResult.withSlot #slotAdReroll{width:292px;height:70px;min-height:70px;font-size:25px;line-height:1;flex:none;color:#fff1b5}
+.battleResult.withSlot #slotAdReroll{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-size:24px}
+.battleResult.withSlot #slotAdReroll .slotAdPlay{font-size:18px;line-height:1;color:#fff6da}
 .battleResult.withSlot #slotAdReroll:disabled{opacity:.76}
 .battleResult.withSlot .slotAdStatus,.battleResult.withSlot .slotAdUsed{font-size:16px;color:#f1daab;flex:none}
 .battleResult.withSlot .slotAdStatus{height:18px;min-height:18px;line-height:18px;white-space:nowrap}
@@ -617,7 +619,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.83";
+  const version="5.84";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20837,13 +20839,15 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(match===3){s.skills[id]=after;return {version:2,reels,kind:"jackpot",id,before,after,match};}
     return {version:2,reels,kind:match===2?"pair":"single",id:match===2?id:null,match,claimed:null};
   }
-  // The host must grant a reward after showing an actual rewarded ad. One replacement, never two purchases.
+  // A verified rewarded ad can open one additional choice only after the first upgrade.
   function canRerollSkillSlot(s,q=s.shop){
    const slot=q?.slot;
-   return Boolean(q===s.shop&&q.won&&!q.slotAdUsed&&slot?.version===2&&["single","pair"].includes(slot.kind)&&!slot.claimed);
+   return Boolean(q===s.shop&&q.won&&!q.slotAdUsed&&slot?.version===2&&(slot.kind==="jackpot"||(["single","pair"].includes(slot.kind)&&slot.claimed))&&skills.some(k=>(s.skills[k.id]||0)<cap));
   }
   function rerollSkillSlot(s,q,verified,rng=Math.random){
    if(verified!==true||!canRerollSkillSlot(s,q))return false;
+   const first=q.slot;
+   q.slotFirstClaim=first.claimed?{...first.claimed}:{id:first.id,before:first.before,after:first.after,jackpot:true};
    q.slotAdUsed=true;
    q.slot=skillSlot(s,rng);q.slotShown=false;
    q.offers=q.slot.kind==="single"||q.slot.kind==="pair"?[...new Set(q.slot.reels)]:[];
@@ -22982,7 +22986,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const slot=q.slot,cells=[...root.querySelectorAll("[data-reel]")],reward=root.querySelector("#slotReward"),buttons=[root.querySelector("#resultShop"),root.querySelector("#resultContinue")],ids=C.skills.map(k=>k.id);
    const confirm=document.createElement("button"),ad=document.createElement("button"),msg=document.createElement("span");
    confirm.type="button";confirm.id="slotConfirm";confirm.className="rasterButton";confirm.dataset.art="stage";confirm.disabled=true;confirm.textContent="스킬 선택 후 강화";
-   ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="stage";ad.disabled=true;ad.textContent=q.slotAdUsed?"재회전 완료":"광고 보고 한 번 더";
+   ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="stage";ad.disabled=true;const adLabel=()=>{ad.innerHTML=q.slotAdUsed?"재회전 완료":'<span class="slotAdPlay" aria-hidden="true">▶</span>한 번 더 스킬 획득';ad.setAttribute("aria-label",q.slotAdUsed?"재회전 완료":"한 번 더 스킬 획득");};adLabel();
    msg.className="slotAdStatus";msg.setAttribute("role","status");
    reward.after(confirm,ad,msg);
    const priceSpace='<div class="slotPriceInfo" aria-hidden="true"></div>';
@@ -23001,6 +23005,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      r.nodes.forEach((el,j)=>{const d=j-1-f,angle=d*Math.PI*.5;el.style.transform='translateY('+(Math.sin(angle)*102).toFixed(2)+'px) rotateX('+(-d*76).toFixed(2)+'deg)';el.style.opacity=String(Math.max(0,Math.cos(angle)));});
    }
    const reveal=(live=false)=>{root.classList.remove("slotAnticipation");cells.forEach((cell,i)=>{if(!cell.classList.contains("stopped")){draw(cell,slot.reels[i]);cell.classList.add("stopped");}});const name=C.skills.find(k=>k.id===slot.id)?.name??"";
+     let awaitingAd=false;
      if(slot.version===2&&["single","pair"].includes(slot.kind)){
        let selected=-1;
        const pair=slot.kind==="pair"&&!slot.claimed?slot.id:null;
@@ -23030,15 +23035,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
          const choose=()=>{selected=i;refresh();};cell.onclick=choose;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}};
         }
        });
-       let awaitingAd=false;
        confirm.onclick=()=>{if(!awaitingAd&&selected>=0&&!confirm.disabled&&C.buySkill(s,slot.reels[selected])){markGrowth("skill",slot.reels[selected]);persist();battleResult();}};
+     }else{
+       confirm.textContent=slot.kind==="coins"?"보상 획득":"강화 완료";
+       reward.innerHTML=slot.kind==="coins"?"<strong>보너스 코인 +"+slot.coins+"</strong>":"<strong>"+(slot.kind==="jackpot"?"JACKPOT!":"스킬 강화 완료!")+"</strong><span>"+name+" Lv."+slot.before+" → Lv."+slot.after+"</span>";
+     }
        if(C.canRerollSkillSlot(s,q)){
         ad.disabled=false;
         ad.onclick=async()=>{
          if(awaitingAd||!C.canRerollSkillSlot(s,q))return;
          const api=window.DumshotRewardedAds;
          if(typeof api?.show!=="function"){msg.textContent="지금은 광고를 볼 수 없어요";return;}
-         msg.textContent="";awaitingAd=true;confirm.disabled=true;ad.disabled=true;buttons.forEach(b=>b.disabled=true);ad.textContent="광고 재생 중…";
+         msg.textContent="";awaitingAd=true;confirm.disabled=true;ad.disabled=true;buttons.forEach(b=>b.disabled=true);ad.textContent="재생 중…";
          let timer;
          try{
           const ack=await Promise.race([Promise.resolve(api.show({placement:"skill-slot-reroll"})),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),75000);})]);
@@ -23048,13 +23056,9 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
           }
           if(root.isConnected)msg.textContent="광고 완료 후 재회전 가능";
          }catch{if(root.isConnected)msg.textContent="광고를 불러오지 못했어요";}
-         finally{clearTimeout(timer);if(root.isConnected){awaitingAd=false;ad.disabled=false;ad.textContent="광고 보고 한 번 더";buttons.forEach(b=>b.disabled=false);refresh();}}
+         finally{clearTimeout(timer);if(root.isConnected){awaitingAd=false;ad.disabled=!C.canRerollSkillSlot(s,q);adLabel();buttons.forEach(b=>b.disabled=false);}}
         };
        }
-     }else{
-       confirm.textContent=slot.kind==="coins"?"보상 획득":"강화 완료";
-       reward.innerHTML=slot.kind==="coins"?"<strong>보너스 코인 +"+slot.coins+"</strong>":"<strong>"+(slot.kind==="jackpot"?"JACKPOT!":"스킬 강화 완료!")+"</strong><span>"+name+" Lv."+slot.before+" → Lv."+slot.after+"</span>";
-     }
      reward.classList.toggle("jackpot",slot.kind==="jackpot");if(live){if(slot.kind==="jackpot"){root.classList.add("slotJackpot");cells.forEach(cell=>cell.classList.add("reelWin"));slotSound("jackpot");slotVibrate([45,35,45,35,90]);}else if(slot.kind==="pair"){root.classList.add("slotPairWin");cells.forEach((cell,i)=>{if(slot.reels[i]===slot.id)cell.classList.add("reelWin");});slotSound("pair");slotVibrate(25);}}q.slotShown=true;persist();buttons.forEach(b=>b.disabled=false);};
    if(q.slotShown||matchMedia("(prefers-reduced-motion: reduce)").matches){reveal();return;}
    buttons.forEach(b=>b.disabled=true);const start=performance.now();cells.forEach((_,i)=>roll(i,0));
