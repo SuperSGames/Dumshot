@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.63";
+  const version="5.64";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20080,6 +20080,11 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const old=stageData["1-1"],d={...old,design:{...old.design,arcadeBoss:{...old.design.arcadeBoss,propImpactFloor:.21,lifeScale:1.44}}};
    if(fingerprint(d)==="ccf411a2"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="ccf411a2";}
   }
+  // The finale gets its own gun and a recover-only sidestep. Keep the road unchanged.
+  if(labPreviewMode&&labPreviewFingerprints["1-1"]==="ccf411a2"&&fingerprint(stageData["1-1"])==="ccf411a2"){
+   const old=stageData["1-1"],d={...old,design:{...old.design,arcadeBoss:{...old.design.arcadeBoss,...{"strafe":55,"flankGun":{"col":4,"row":-25,"hp":108,"windup":0.85,"cooldown":1.45,"speed":143,"range":650}}}}};
+   if(fingerprint(d)==="56c831d0"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="56c831d0";}
+  }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
   const certified=new Set(Object.keys(stageData).filter(id=>certificateFingerprints[id]===fingerprint(stageData[id])));
@@ -20733,6 +20738,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
        return true;
       }
       if(e.arcadeVolley)return true;
+      if(p.strafe){
+       // Step to the next firing lane during recovery only. Never drag a locked tell.
+       if(!e.volleyIndex)return true;
+       const t=clamp((g.tick-e.fireTick)/Math.round(p.recover*60),0,1);
+       const next=e.volleyIndex%2?-1:1,from=e.volleyIndex===1?0:-next;
+       const offset=from+(next-from)*t*t*(3-2*t);
+       moveBody(g,e,e.arcadeX+p.strafe*offset,e.arcadeY,24);return true;
+      }
       const aim=e.arcadeX+Math.sin((age-p.entry)*Math.PI/102)*80;
       const x=e.x+clamp(clamp(aim,75,339)-e.x,-1.46,1.46);
       moveBody(g,e,x,e.arcadeY,24);return true;
@@ -20908,6 +20921,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    // Scrolling geometry cannot permanently strand an immortal dog.
    if(leash>210&&g.tick%30===0){const near=[[g.x+32,g.y],[g.x-32,g.y],[g.x,g.y+32],[g.x,g.y-32]].find(([x,y])=>x>=9&&x<=405&&y>=9&&y<=671&&!blocked(g,x,y,9));if(near){[p.x,p.y]=near;p.prevX=p.x;p.prevY=p.y;p.roamUntil=0;}}
   }
+  function deployFlankGun(g){
+   const cfg=g.definition?.design?.arcadeBoss?.flankGun;
+   if(!cfg)return;
+   const q=turretCenter(g,cfg),tooClose=o=>o&&Math.hypot(q.x-o.x,q.y-o.y)<TILE;
+   // No new collision under a player, pet or an existing prop. Never respawn a destroyed road gun.
+   if(tooClose(g)||tooClose(g.pet)||blocked(g,q.x,q.y,TILE*.7))return;
+   const startTick=g.galagaReadyAt+44;
+   g.obstacles=[...g.obstacles,{col:cfg.col,row:cfg.row,w:1,h:1,kind:"turret_base"}];
+   g.turrets.push({...cfg,id:"turret-flank",kind:"gun_turret",fire:"aimed",aimMode:"track",count:1,
+    angle:90,rotation:360,heading:Math.PI/2,locked:null,warning:false,fireTick:0,shotIndex:0,spread:0,
+    damage:8,life:5,radius:5,destructible:true,maxHp:cfg.hp,startTick,nextTick:startTick,endTick:Number.MAX_SAFE_INTEGER});
+  }
   function finaleSupportWarning(g){
    const profile=g.definition?.design?.bossSupports;
    if(!profile||g.bossKilled||g.result)return [];
@@ -20951,6 +20976,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
       // Preserve every scenery sprite and collision across the phase. Quiet surviving edge
       // turrets rather than deleting, and let any existing bullets age/hit the normal way.
       for(const t of g.turrets){t.parked=true;t.endTick=Math.min(t.endTick,g.tick-1);t.warning=false;t.locked=null;}
+      deployFlankGun(g);
       }if(g.tick<g.galagaReadyAt)break;}const elite=event[1]==="tank"&&g.definition.design?.roadElite;
     if(elite){
      if(g.enemies.some(e=>e.hp>0))break;
@@ -21835,17 +21861,27 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(!imageReady(body)||!imageReady(arms)||!imageReady(head))return false;
   function cell(im,i,x,y,cols){ctx.drawImage(im,i%cols*256,Math.floor(i/cols)*256,256,256,x,y,256,256);}
   const breath=Math.sin((g.tick-e.bornTick)*C.TICK*2.6)*.018;
-  const hit=impactPose(g,e);ctx.save();ctx.translate(e.x+hit.x,e.y+69+hit.y);ctx.rotate(hit.roll);ctx.scale(.56,.56*(1+breath));
+  const hit=impactPose(g,e);ctx.save();ctx.translate(e.x+hit.x,e.y+69+hit.y);ctx.rotate(hit.roll);ctx.scale(.51,.51*(1+breath));
   if(hit.punch)ctx.filter="brightness("+(1+hit.punch*.27)+") saturate("+(1+hit.punch*.20)+")";else if(e.flash>.012)ctx.filter="brightness("+(1+Math.min(.10,e.flash))+")";
+  const attack=g.definition?.design?.arcadeBoss;
+  const charging=attack?.strafe&&e.arcadeVolley,split=charging?.key==="split";
+  const remaining=e.fireTick-g.tick;
+  const wind=charging?Math.max(0,1-remaining/attack.windup[split?0:1]):0;
+  const kick=attack?.strafe&&e.volleyIndex&&!charging?Math.max(0,1+remaining/10)**2:0;
   cell(body,0,-128,-250,3);
   const aim=(x,y,i,ax,ay,flip)=>{
    ctx.save();ctx.translate(x,y);
    // Anchors and component picks are from the approved 0/4/1/2 boss rig preset.
    const tilt=Number.isFinite(e.locked)?Math.max(-.2,Math.min(.2,(e.locked-Math.PI/2)*.23)):0;
-   ctx.rotate(tilt);ctx.scale(flip?-.93:.93,.91);cell(arms,i,-ax,-ay,3);ctx.restore();
+   const side=flip?-1:1;
+   const lead=split||charging&&(charging.angles[1]>90||charging.angles[1]<-90)===!flip;
+   const lift=(lead?.87:.34)*(1-(1-wind)**2);
+   ctx.rotate(tilt+side*(lift-kick*.52));
+   if(lead&&wind>.28)ctx.filter="brightness("+(1+.54*wind)+") saturate(1.42)";
+   ctx.scale(flip?-.93:.93,.91);cell(arms,i,-ax,-ay,3);ctx.restore();
   };
   aim(-85,-179,4,212,39,false);aim(91,-183,1,216,42,true);
-  ctx.save();ctx.translate(0,-199);ctx.scale((g.x>e.x?-1:1)*.64,.64);cell(head,2,-129,-231,4);ctx.restore();
+  ctx.save();ctx.translate(0,-199+wind*13-kick*13);ctx.scale((g.x>e.x?-1:1)*.64,.64);cell(head,2,-129,-231,4);ctx.restore();
   ctx.restore();return true;
  }
  function drawMonster(ctx,e,g){
@@ -22295,9 +22331,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    }
    ctx.restore();return true;
   }
-  function drawArcadeBossTelegraph(ctx,g){
+  function drawArcadeBossTelegraph(ctx,g,token){
    const boss=g.enemies.find(e=>(e.type==="boss"||e.roadElite)&&e.hp>0);
-   if(boss?.arcadeVolley)shortThreatMarks(ctx,C.arcadeBossRays(g,boss),boss.fireTick-g.tick);
+   if(!boss?.arcadeVolley)return;
+   const left=boss.fireTick-g.tick;
+   shortThreatMarks(ctx,C.arcadeBossRays(g,boss),left);
+   if(g.definition.design.arcadeBoss?.strafe&&left<=25)token("!",boss.x+(g.x>boss.x?-52:52),boss.y-96,left<10?"#fff2a4":"#ff9a56",left<10?30:23);
   }
   function drawFirstTankTelegraph(ctx,g,e){
    return shortThreatMarks(ctx,C.firstTankTelegraph(g,e),e.fireTick-g.tick);
@@ -22361,7 +22400,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     }
    }
    for(const o of g.obstacles){const q=C.obstacleRect(g,o);if(q.y<680&&q.y+q.h>0&&o.kind!=="turret_base"&&!drawObstacle(ctx,o,q))token("장애물",q.x+q.w/2,q.y+q.h/2,"#d9b499",14);}
-   const actors=g.enemies.map(e=>({y:e.y,enemy:e}));actors.push({y:g.y});if(g.pet)actors.push({y:g.pet.y,pet:true});actors.sort((a,b)=>a.y-b.y);
+   // Do not hide the player or dog under the chief's raised arm during close dodges.
+   const actors=g.enemies.map(e=>({y:e.type==="boss"&&g.definition?.design?.arcadeBoss?.strafe?-1:e.y,enemy:e}));actors.push({y:g.y});if(g.pet)actors.push({y:g.pet.y,pet:true});actors.sort((a,b)=>a.y-b.y);
    for(const a of actors){if(a.pet){drawBattleDog(ctx,g,blend);continue;}if(!a.enemy){
     if(g.definition?.design?.packBurst){
      const lure=Object.values(g.lureState??{}).find(v=>v.openUntil>=g.tick&&!v.used);
@@ -22383,7 +22423,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      }
      token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);
     }}
-   if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g);
+   if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g,token);
    drawFX(ctx,g,"front",pose);drawFX(ctx,g,"pop",pose);drawFX(ctx,g,"heroHurt",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud(t);
    if(g.result){if(deathHold<(g.result==="won"?.95:.32)){deathHold+=dt;for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);raf=requestAnimationFrame(frame);return;}end(g.result==="won");return;}raf=requestAnimationFrame(frame);
   }
