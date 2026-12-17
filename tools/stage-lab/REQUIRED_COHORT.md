@@ -1,0 +1,5 @@
+# Stage Lab: verified contact cohort spacing
+
+Read-only `--scout-transform=required-cohort` takes one required pressure capture. It rejects mismatched source and requires the observed saving loss and purchased idle win. It changes only two or more known fast contact spawn times in both directions, keeping count, geography, spawn settings, map, phase boundaries and controls. All generated layouts are disposable. The report logs the actual early contact HP and active clock; it cannot serve as release proof.
+
+In private 5.96 2-1, eight unique coordinated variations were replayed with both required real growth paths and motion/idle. The saving route still died in every case (ticks 1972–2730); purchased idle still won with 44–50% HP. Between 102.91 and 127.66 contact HP was actually lost by the moving saving route before tick 1820 despite spacing. Thus staggering these known spawn times is insufficient, and two variants made death earlier. Subsequent iterations should not repeat small timing, lane or turret perturbations; use causal replay decomposition to distinguish a genuinely different counterplay policy from tuning around the same loss trace.
