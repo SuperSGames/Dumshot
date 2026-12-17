@@ -7,6 +7,8 @@ const args=process.argv.slice(2), input=args.find(x=>!x.startsWith('--'))||p.joi
 const retryFlags=args.filter(x=>x.startsWith('--predecessor-retries'));
 a(retryFlags.length<=1&&(!retryFlags.length||/^--predecessor-retries=[0-8]$/.test(retryFlags[0])),'use --predecessor-retries=0..8');
 const retries=retryFlags.length?Number(retryFlags[0].at(-1)):4;
+const counterplay=args.includes('--counterplay-witnesses');
+if(counterplay)a(!process.env.PROPOSALS,'Counterplay witnesses are read-only and cannot emit installable proposals');
 const sha256=v=>crypto.createHash('sha256').update(v).digest('hex');
 const html=fs.readFileSync(input,'utf8'), assets=process.env.DUMSHOT_ASSET_ROOT||p.dirname(input),catalog=[];
 for(const [,src] of html.matchAll(/<script src="\/(assets\/lab\/region-catalog-506-v1\/[^"]+)"/g)){
@@ -16,6 +18,8 @@ const engine=html.split('<script>')[1].split('})();(function mount(C)')[0];
 const mark=(s,from,to)=>{a.equal(s.split(from).length,2,'runtime probe signature changed');return s.replace(from,to);};
 let probe=mark(engine,'function launchHostile(g,b,propCue=""){','function launchHostile(g,b,propCue=""){if(g.trace&&b.heavyWarning)g.trace.push({event:"attack-emission",tick:g.tick,source:b.source,heavy:true,radius:b.radius,speed:Math.hypot(b.vx,b.vy)});');
 probe=mark(probe,'event:"arcade-warning",key:e.arcadeVolley.key','event:"arcade-warning",source:e.uid,key:e.arcadeVolley.key');
+if(counterplay)probe=mark(probe,'g.spawnIndex++;spawn(g,event[1],event);if(event[1]==="boss")',
+ 'g.spawnIndex++;spawn(g,event[1],event);if(g.trace&&g.enemies.at(-1))g.enemies.at(-1).labSpawnIndex=g.spawnIndex-1;if(event[1]==="boss")');
 const C=new Function(probe.replace("return {playtestHasCatalog:","return {createBattle,playtestHasCatalog:")+'})();return C;')();
 const map=C.atlasGrow(50,180,0,18).items.map(v=>v.n);
 const requested=process.env.STAGES?.split(',').map(x=>x.trim()).filter(Boolean);
@@ -69,7 +73,15 @@ function replay(n,state,mode,definition){
   if(mode!=='idle'&&g.tick%20===0&&C.blocked(g,g.targetX,g.targetY))pathNearBlocked++;
   const lastHp=g.hp;
   C.step(g,C.TICK);
-  if(g.hp<lastHp-.5)damage.push({tick:g.tick,x:Math.round(g.x),y:Math.round(g.y),weight:Math.round(lastHp-g.hp)});
+  if(g.hp<lastHp-.5){
+   const observation={tick:g.tick,x:Math.round(g.x),y:Math.round(g.y),weight:Math.round(lastHp-g.hp)};
+   damage.push(observation);
+   if(counterplay&&mode!=='idle'){
+    const near=g.enemies.filter(e=>e.hp>0&&Number.isInteger(e.labSpawnIndex)&&Math.hypot(e.x-g.x,e.y-g.y)<=86)
+      .sort((a,b)=>Math.hypot(a.x-g.x,a.y-g.y)-Math.hypot(b.x-g.x,b.y-g.y));
+    if(near.length>1)g.trace.push({event:'pressure-loss',...observation,spawnIndexes:near.slice(0,5).map(e=>e.labSpawnIndex)});
+   }
+  }
   for(const t of g.turrets)if(t.hp<=0&&!deadSources.has(t.id)){deadSources.add(t.id);g.trace.push({event:'attack-source-removed',source:t.id,tick:g.tick});}minHp=Math.min(minHp,g.hp);if(g.trace.at(-1)?.event==="recovery-collect"||g.stagePotionDropped&&!g.stagePotion)followed=true;if(!followed)minBeforePickup=Math.min(minBeforePickup,g.hp);
   const boss=g.enemies.find(e=>e.type==='boss');
   if(boss){
@@ -188,6 +200,26 @@ for(const d of drafts){
   ...(r.idle?.diagnostic&&r.idle.result!=='lost'?{whyIdle:r.idle.diagnostic}:{})}));
  const idleOK=outcomes.length>0&&outcomes.every(r=>r.idle==='lost'),gateOK=idleOK&&outcomes.every(r=>r.active==='won');
  const movementSearch=movementSearchStatus(outcomes);
+ if(counterplay){
+  const {evidenceFor,judgeCounterplay}=require('./counterplay-evidence.cjs');
+  const {generateCounterplayCandidates}=require('./counterplay-candidates.cjs');
+  const evidence=evidenceFor(mandatory);
+  const all=evidence?evidence.active.pressure.length&&evidence.idle.emissions.length
+    ?generateCounterplayCandidates({definition:def,evidence,limit:8}):[]:[];
+  const reviewed=[];
+  for(const witness of all){
+   const proof=lab.audit(d,witness.definition,growthOptions);
+   const adjusted=(witness.definition.turrets??[]).filter(t=>{
+    const before=(def.turrets??[]).find(q=>q.id===t.id);return before&&JSON.stringify(t)!==JSON.stringify(before);
+   }).map(t=>t.id);
+   const gate=judgeCounterplay(mandatory,proof.rows.filter(r=>verifiedModes.has(r.mode)),adjusted);
+   reviewed.push({id:witness.id,changes:witness.changes,gate});
+   if(gate.pass)break;
+  }
+  console.log(JSON.stringify({stage:n.displayId,event:'COUNTERPLAY_WITNESS_DIAGNOSTIC',
+   disposition:'not-installable',tested:reviewed.length,reviewed,
+   pressureWindows:evidence?.active.pressure.length??0,idleEmissions:evidence?.idle.emissions.length??0}));
+ }
  if(args.includes('--movement-witnesses')&&movementSearch==='ROUTE_SEARCH_ELIGIBLE'){
   const trace=outcomes.flatMap(r=>r.whyActive?.hits??[]);
   let tested=0,qualified=null;

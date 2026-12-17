@@ -3,13 +3,29 @@ const a=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'
 const source=`<script>const C=(function(){
  function launchHostile(g,b,propCue=""){}
  function createBattle(){throw Error("fixture must not run live combat");}
+ function spawnMark(g,event){g.spawnIndex++;spawn(g,event[1],event);if(event[1]==="boss")return;}
+
  function cue(e){return {event:"arcade-warning",key:e.arcadeVolley.key};}
  const n={id:'1-1',displayId:'1-1',chapter:1},missing={id:'1-2',displayId:'1-2',chapter:1};
- const def={spawns:[],turrets:[],route:[[0,207,460],[60,207,460],[170,207,460]]};
+ const def={spawns:[[12,'walker',-16,265],[204,'walker',430,385],[226,'runner',-16,300],[235,'animal',430,330],[266,'walker',430,525],[460,'boss',206,-30]],
+ turrets:[{id:'turret-0',kind:'dual_gun_turret',col:4,row:-10,fire:'fan',aimMode:'track',count:2,spread:30,startTick:254,endTick:5520,cooldown:2.96,windup:1.2,damage:8,speed:112,radius:3}],
+ route:[[0,207,460],[60,207,460],[170,207,460]]};
  return {playtestHasCatalog:true,atlasGrow:()=>({items:[{n},{n:missing}]}),stageDefinition:id=>id===n.id?def:null,blank:()=>({}),fingerprint:()=> 'test'};
 })();(function mount(C){})();</script>`;
 const fixture=`exports.factory=()=>({audit:(d,def)=>{
  const mode=process.env.TEST_PATH;
+ if(mode==='counterplay'){
+  const changed=def.spawns[2][0]!==226||def.spawns[3][0]!==235;
+  const attack=[{event:'warning',source:'turret-0',tick:258,fireTick:330},
+      {event:'launch',source:'turret-0',id:1,tick:330,x:100,y:90,angle:90,speed:100,radius:5},
+      {event:'expired',source:'turret-0',id:1,tick:400,minClearance:8},
+      {event:'warning',source:'turret-0',tick:490,fireTick:562},
+      {event:'launch',source:'turret-0',id:2,tick:562,x:100,y:90,angle:90,speed:100,radius:5},
+      {event:'hit',source:'turret-0',id:2,tick:620,minClearance:0}];
+  return {errors:[],rows:['save','pistol-skills'].map(policy=>({policy,mode:'shortest',shopSeed:42,ledger:[],predecessors:[],coins:0,
+      answer:{result:changed||policy==='pistol-skills'?'won':'lost',hp:42,max:100,tick:625,trace:changed?attack:[{event:'pressure-loss',tick:286,spawnIndexes:[2,3],weight:15}]},
+      idle:{result:changed||policy==='save'?'lost':'won',trace:attack}}))};
+ }
  if(mode==='blocked')return {rows:[],errors:[{mode:'shortest',policy:'save',reason:'GROWTH_PATH_REPLAY_FAILED',predecessor:'1-0'}]};
  return {errors:[], rows:['save','pistol-skills'].map(policy=>({policy,mode:'shortest',shopSeed:42,ledger:[],predecessors:[],coins:0,
   answer:{result:(mode==='active'||mode==='movement'&&def.route.length===3)?'lost':'won',trace:[],
@@ -50,4 +66,14 @@ test('movement witnesses never turn an original failed or idle-clear gate into a
  a.equal(no.status,1);
  a(!no.rows.some(x=>x.event==='MOVEMENT_WITNESS_DIAGNOSTIC'));
  a.equal(no.rows.find(x=>x.terminal).movementSearch,'IDLE_CLEAR_REQUIRES_ENCOUNTER_CHANGE');
+});
+
+test('counterplay replays changed inputs for both real policy shapes and never emits an installable result',()=>{
+ const r=run('1-1','counterplay','--counterplay-witnesses','--fail-on-gate');
+ a.equal(r.status,1,r.stderr);
+ const d=r.rows.find(x=>x.event==='COUNTERPLAY_WITNESS_DIAGNOSTIC');
+ a(d&&d.reviewed.length>0,JSON.stringify(r.rows));
+ a.equal(d.reviewed[0].gate.pass,true);
+ a.equal(d.disposition,'not-installable');
+ a.equal(r.rows.find(x=>x.terminal).selected,null);
 });
