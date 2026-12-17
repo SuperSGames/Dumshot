@@ -16,6 +16,9 @@ if(probeProfiles){
  a(probeProfiles.length>=1&&probeProfiles.length<=3&&new Set(probeProfiles).size===probeProfiles.length&&probeProfiles.every(x=>extraProfiles.has(x)),'probe needs 1–3 distinct nonrequired weapon/skill policies');
  a(!process.env.PROPOSALS&&!args.some(x=>['--fail-on-gate','--fail-on-idle','--counterplay-witnesses','--movement-witnesses','--holdout-missing-radius','--alternate-growth'].includes(x)),'profile probes are read-only diagnostics, not proof gates or candidate writers');
 }
+const attribution=args.includes('--damage-attribution');
+if(attribution)a(!!probeProfiles,'damage attribution is a read-only profile diagnostic');
+const damageProbe=attribution?require('./damage-attribution.cjs'):null;
 const savedProbeFiles=args.filter(x=>x.startsWith('--probe-evidence=')).map(x=>x.slice('--probe-evidence='.length));
 const scoutFlags=args.filter(x=>x.startsWith('--scout-transform'));
 a(scoutFlags.length<=1&&(!scoutFlags.length||savedProbeFiles.length>0&&['--scout-transform=timing','--scout-transform=geometry'].includes(scoutFlags[0])),'geometry and timing transforms require saved, source-bound evidence');
@@ -34,6 +37,7 @@ let probe=mark(engine,'function launchHostile(g,b,propCue=""){','function launch
 probe=mark(probe,'event:"arcade-warning",key:e.arcadeVolley.key','event:"arcade-warning",source:e.uid,key:e.arcadeVolley.key');
 if(counterplay)probe=mark(probe,'g.spawnIndex++;spawn(g,event[1],event);if(event[1]==="boss")',
  'g.spawnIndex++;spawn(g,event[1],event);if(g.trace&&g.enemies.at(-1))g.enemies.at(-1).labSpawnIndex=g.spawnIndex-1;if(event[1]==="boss")');
+if(damageProbe)probe=damageProbe.instrumentDamage(probe);
 const C=new Function(probe.replace("return {playtestHasCatalog:","return {createBattle,playtestHasCatalog:")+'})();return C;')();
 const map=C.atlasGrow(50,180,0,18).items.map(v=>v.n);
 const requested=process.env.STAGES?.split(',').map(x=>x.trim()).filter(Boolean);
@@ -113,7 +117,7 @@ function replay(n,state,mode,definition){
 // Nothing in the preview or its saves is written by the lab.
 const runner=require.resolve(process.env.DUMSHOT_GROWTH_RUNNER||'./preview-growth-adapter.cjs');
 const factory=require(runner).factory;
-const manifest={htmlSha256:sha256(html),verifierSha256:sha256(fs.readFileSync(__filename)),diagnosticSha256:sha256(fs.readFileSync(require.resolve('./combat-diagnose.cjs'))),catalogSha256:sha256(JSON.stringify(catalog)),runnerSha256:sha256(fs.readFileSync(runner)),plannerSha256:sha256(fs.readFileSync(require.resolve('./predecessor-alternates.cjs')))};
+const manifest={...(damageProbe?{damageProbeSha256:sha256(fs.readFileSync(require.resolve('./damage-attribution.cjs')))}:{}),htmlSha256:sha256(html),verifierSha256:sha256(fs.readFileSync(__filename)),diagnosticSha256:sha256(fs.readFileSync(require.resolve('./combat-diagnose.cjs'))),catalogSha256:sha256(JSON.stringify(catalog)),runnerSha256:sha256(fs.readFileSync(runner)),plannerSha256:sha256(fs.readFileSync(require.resolve('./predecessor-alternates.cjs')))};
 const byId=new Map(nodes.map(n=>[n.id,n]));
 const authored=new Map(nodes.map(n=>[n.id,C.stageDefinition(n.id)]));
 const sourceHash=Object.fromEntries(nodes.map(n=>[n.id,C.fingerprint(authored.get(n.id))]));
@@ -222,6 +226,7 @@ for(const d of drafts){
   const outcomes=mandatory.map(row=>({policy:row.policy,shopSeed:row.shopSeed,mode:row.mode,build:row.build,coins:row.coins,
    active:row.answer?.result??null,idle:row.idle?.result??null,
    activeDiagnosis:row.answer?.diagnostic??null,idleDiagnosis:row.idle?.diagnostic??null,
+   ...(damageProbe?{activeAttribution:damageProbe.summarizeDamage(row.answer?.trace??[]),idleAttribution:damageProbe.summarizeDamage(row.idle?.trace??[])}:{}),
    activePressure:row.answer?.trace?.filter(e=>e.event==='pressure-loss').sort((a,b)=>b.weight-a.weight||a.tick-b.tick).slice(0,8)??[],
    idleAttacks:liveEmissions(row.idle?.trace).slice(0,28)}));
   const evidence=evidenceFor(mandatory);
