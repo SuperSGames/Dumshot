@@ -1,21 +1,21 @@
 {
-  "runId": "49983332709",
-  "sha": "470ed0f76a3a0a08f7ac4a7cf41c70e58b6f926f",
-  "updatedAt": "2026-12-17T05:24:30.503Z",
+  "runId": "49984673007",
+  "sha": "ca8c98c10e7f12950ef097c77dcdddb7fc4acae8",
+  "updatedAt": "2026-12-17T05:34:26.915Z",
   "total": 1,
   "complete": 1,
   "passed": 0,
   "stages": [
     {
-      "runId": "49983332709",
-      "sha": "470ed0f76a3a0a08f7ac4a7cf41c70e58b6f926f",
-      "version": "5.86",
+      "runId": "49984673007",
+      "sha": "ca8c98c10e7f12950ef097c77dcdddb7fc4acae8",
+      "version": "5.87",
       "sourceAudit": "crowd-navigation-4",
       "sourceSteps": 7248,
       "id": "3-1",
       "display": "1-6",
       "token": "1:42:3-1:0:15:crowd-navigation-2",
-      "startedAt": "2026-12-17T05:24:10.204Z",
+      "startedAt": "2026-12-17T05:34:09.201Z",
       "rows": [
         {
           "build": "primary",
@@ -29,7 +29,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 361
+          "ms": 729
         },
         {
           "build": "primary",
@@ -43,7 +43,7 @@
           "hp": 156.27499999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 357
+          "ms": 544
         },
         {
           "build": "primary",
@@ -57,7 +57,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 242
+          "ms": 366
         },
         {
           "build": "primary",
@@ -71,7 +71,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 299
+          "ms": 475
         },
         {
           "build": "primary",
@@ -85,7 +85,7 @@
           "hp": 135.64999999999992,
           "stuck": null,
           "overlap": null,
-          "ms": 233
+          "ms": 398
         },
         {
           "build": "primary",
@@ -99,7 +99,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 183
+          "ms": 324
         },
         {
           "build": "primary",
@@ -113,7 +113,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 152
+          "ms": 275
         },
         {
           "build": "primary",
@@ -127,7 +127,7 @@
           "hp": 158.33749999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 193
+          "ms": 306
         },
         {
           "build": "primary",
@@ -141,7 +141,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 145
+          "ms": 263
         },
         {
           "build": "primary",
@@ -155,7 +155,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 150
+          "ms": 275
         },
         {
           "build": "primary",
@@ -169,7 +169,7 @@
           "hp": 135.64999999999992,
           "stuck": null,
           "overlap": null,
-          "ms": 169
+          "ms": 301
         },
         {
           "build": "primary",
@@ -183,7 +183,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 148
+          "ms": 260
         },
         {
           "build": "primary",
@@ -197,7 +197,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 146
+          "ms": 258
         },
         {
           "build": "primary",
@@ -211,7 +211,7 @@
           "hp": 158.33749999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 167
+          "ms": 297
         },
         {
           "build": "primary",
@@ -225,7 +225,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 147
+          "ms": 260
         },
         {
           "build": "minimum",
@@ -239,7 +239,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 149
+          "ms": 261
         },
         {
           "build": "minimum",
@@ -253,7 +253,7 @@
           "hp": 156.27499999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 234
+          "ms": 287
         },
         {
           "build": "minimum",
@@ -267,7 +267,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 149
+          "ms": 258
         },
         {
           "build": "minimum",
@@ -281,7 +281,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 147
+          "ms": 257
         },
         {
           "build": "minimum",
@@ -295,7 +295,7 @@
           "hp": 135.64999999999992,
           "stuck": null,
           "overlap": null,
-          "ms": 169
+          "ms": 294
         },
         {
           "build": "minimum",
@@ -309,7 +309,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 148
+          "ms": 257
         },
         {
           "build": "minimum",
@@ -323,7 +323,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 144
+          "ms": 260
         },
         {
           "build": "minimum",
@@ -337,7 +337,7 @@
           "hp": 158.33749999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 160
+          "ms": 285
         },
         {
           "build": "minimum",
@@ -351,7 +351,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 145
+          "ms": 255
         },
         {
           "build": "minimum",
@@ -365,7 +365,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 145
+          "ms": 275
         },
         {
           "build": "minimum",
@@ -379,7 +379,7 @@
           "hp": 135.64999999999992,
           "stuck": null,
           "overlap": null,
-          "ms": 165
+          "ms": 313
         },
         {
           "build": "minimum",
@@ -393,7 +393,7 @@
           "hp": 0,
           "stuck": null,
           "overlap": null,
-          "ms": 144
+          "ms": 303
         },
         {
           "build": "minimum",
@@ -407,7 +407,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 148
+          "ms": 255
         },
         {
           "build": "minimum",
@@ -421,7 +421,7 @@
           "hp": 158.33749999999998,
           "stuck": null,
           "overlap": null,
-          "ms": 161
+          "ms": 287
         },
         {
           "build": "minimum",
@@ -435,7 +435,7 @@
           "hp": 14.787500000000037,
           "stuck": null,
           "overlap": null,
-          "ms": 141
+          "ms": 253
         }
       ],
       "complete": true,
@@ -446,7 +446,7 @@
       "overlap": 0,
       "timeouts": 8,
       "escaped": 0,
-      "finishedAt": "2026-12-17T05:24:15.676Z"
+      "finishedAt": "2026-12-17T05:34:18.660Z"
     }
   ]
 }
