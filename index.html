@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.75";
+  const version="5.76";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20154,6 +20154,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const spawns=old.spawns.slice();for(const [j,row] of edits)spawns[j]=row;
    const d={...old,spawns,turrets,design};if(fingerprint(d)===after){stageData[id]=d;labPreviewFingerprints[id]=after;}
   }
+  // 1-2 only: interleave the existing emplacements and send committed rushers across playable lanes.
+  if(labPreviewMode&&labPreviewFingerprints["1-2"]==="83f9315a"&&fingerprint(stageData["1-2"])==="83f9315a"){
+   const old=stageData["1-2"],spawns=old.spawns.slice();
+   for(const [i,row] of [[23,[465,"runner",-16,143,{"motion":"straight","attack":"native","group":"r1-pincer-20","member":0,"heading":0,"speedFactor":1.32,"amplitude":0,"period":3,"activeSeconds":1.75,"windup":0.75,"cooldown":2.9,"count":1,"spread":0,"bulletSpeed":151,"radius":5,"life":3.3,"damageFactor":0.55,"aimMode":"track","aimAngle":90,"range":505,"encounterBeat":"pincer"}]],[25,[488,"runner",430,238,{"motion":"straight","attack":"native","group":"r1-pincer-21","member":0,"heading":180,"speedFactor":1.32,"amplitude":0,"period":3,"activeSeconds":1.75,"windup":0.75,"cooldown":2.9,"count":1,"spread":0,"bulletSpeed":151,"radius":5,"life":3.3,"damageFactor":0.55,"aimMode":"track","aimAngle":90,"range":505,"encounterBeat":"pincer"}]],[26,[518,"runner",-16,206,{"motion":"straight","attack":"native","group":"r1-pincer-22","member":0,"heading":0,"speedFactor":1.32,"amplitude":0,"period":3,"activeSeconds":1.75,"windup":0.75,"cooldown":2.9,"count":1,"spread":0,"bulletSpeed":151,"radius":5,"life":3.3,"damageFactor":0.55,"aimMode":"track","aimAngle":90,"range":505,"encounterBeat":"pincer"}]],[29,[546,"runner",430,303,{"motion":"straight","attack":"native","group":"r1-pincer-23","member":0,"heading":180,"speedFactor":1.32,"amplitude":0,"period":3,"activeSeconds":1.75,"windup":0.75,"cooldown":2.9,"count":1,"spread":0,"bulletSpeed":151,"radius":5,"life":3.3,"damageFactor":0.55,"aimMode":"track","aimAngle":90,"range":505,"encounterBeat":"pincer"}]],[44,[824,"clown",250,-16,{"motion":"chase","attack":"aimed","group":"region1-aim-824","member":0,"heading":90,"speedFactor":1,"amplitude":0,"period":5,"activeSeconds":10,"windup":0.82,"cooldown":2.45,"count":1,"spread":0,"bulletSpeed":181,"radius":5,"life":3.4,"damageFactor":0.89,"aimMode":"track","aimAngle":90,"range":390}]]])spawns[i]=row;
+   const d={...old,spawns,turrets:[{"col":0,"row":-9,"kind":"dual_gun_turret","fire":"fan","angle":90,"rotation":180,"range":650,"windup":1.36,"cooldown":2.95,"count":3,"speed":110,"spread":35,"damage":14,"hp":360,"destructible":true,"aimMode":"track","startTick":162,"endTick":4500,"radius":5,"life":5.5,"id":"turret-0"},{"col":4,"row":-12,"kind":"dual_gun_turret","fire":"aimed","angle":90,"rotation":180,"range":650,"windup":1.05,"cooldown":2.86,"count":1,"speed":180,"spread":0,"damage":17,"hp":360,"destructible":true,"aimMode":"track","startTick":522,"endTick":4500,"radius":5,"life":5.5,"id":"turret-1","encounterBeat":"pincer"},{"col":0,"row":-14,"kind":"gun_turret","fire":"aimed","angle":90,"rotation":180,"range":650,"windup":1,"cooldown":2.6,"count":1,"speed":218,"spread":0,"damage":17,"hp":360,"destructible":true,"aimMode":"track","startTick":610,"endTick":4500,"radius":5,"life":5.5,"id":"turret-2","encounterBeat":"pincer"}],design:{...old.design,encounter:{"primary":"pincer","name":"양면 돌입","hint":"양옆에서 좁혀오고 포탑이 교대로 쏩니다. 느낌표가 뜨면 옆으로 빠지세요.","parts":[465,488,518,546]}}};
+   if(fingerprint(d)==="8cdfd9a6"){stageData["1-2"]=d;labPreviewFingerprints["1-2"]="8cdfd9a6";}
+  }
   const playtestFingerprints={"1-1":"99f79e4c","1-3":"7ac5ea2f","1-2":"c47845f7","2-2":"55555893","2-1":"c7cb89c6","4-1":"6d071725","3-4":"43d39d8b","4-3":"d686da54","3-3":"04605081","9-1":"ac083819","6-3":"3ab99fd4","3-1":"a2ad2b23","7-3":"ca416d2b","8-3":"e2d72e7c","5-3":"ea5b7eaa","7-0":"249e1fd8","7-4":"06c6b1d6","9-2":"2845590e","8-4":"26ada51b","7-2":"8bc8d08a","6-0":"7c2c3ff9","9-3":"9d24c6b6","5-1":"0e601791","10-2":"d6795aba"}; // 24 region-one playtest stages; NOT certified
   const playable=id=>labPreviewMode?labPreviewFingerprints[id]===fingerprint(stageData[id]||null):certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
@@ -22522,7 +22529,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(!drawBattleHero(ctx,art,g,pose,dt))token("나",g.x,g.y,"#d7ff9e",20);continue;}const e=a.enemy;drawMonster(ctx,e,g);if(e.locked!==null&&e.locked!==undefined&&!drawFirstTankTelegraph(ctx,g,e))token("!",e.x+Math.cos(e.locked)*27,e.y+Math.sin(e.locked)*27,"#ff9060",17);if(e.dashUntil>g.tick)token("!",e.x+Math.cos(e.dashAngle)*27,e.y+Math.sin(e.dashAngle)*27,"#ff9060",17);}
    for(const b of g.shots)drawProjectile(ctx,b);
    for(const turret of g.turrets){const q=C.turretCenter(g,turret);const i=turretArtNames.indexOf(turret.kind);if(i>=0&&imageReady(turretArt)){const cw=turretArt.naturalWidth/3,ch=turretArt.naturalHeight/3;ctx.save();ctx.translate(q.x,q.y);if(turret.parked)ctx.filter="brightness(.82) saturate(.45)";else if(turret.flash>0)ctx.filter="brightness(1.8)";else if(turret.warning)ctx.filter="brightness(1.25)";ctx.drawImage(turretArt,(i%3)*cw,Math.floor(i/3)*ch,cw,ch,-C.TILE/2,-C.TILE/2,C.TILE,C.TILE);ctx.restore();}if(turret.warning){
-     const rays=C.lureLanes(g,turret);
+     let rays=C.lureLanes(g,turret);
+     if(!rays?.length&&g.node?.displayId==="1-2"&&turret.encounterBeat==="pincer"&&turret.fire==="aimed"){
+      const dx=Math.cos(turret.locked),dy=Math.sin(turret.locked),r=turret.radius??2;
+      const n=(C.TILE/2+r+.2)/Math.max(Math.abs(dx),Math.abs(dy)),x=q.x+dx*n,y=q.y+dy*n;
+      const d=48*Math.min(1,C.wallHit(g,x,y,x+dx*48,y+dy*48,r));
+      if(d>6)rays=[{x,y,toX:x+dx*d,toY:y+dy*d}];
+     }
      if(rays?.length){
       shortThreatMarks(ctx,rays,turret.fireTick-g.tick);
      }
