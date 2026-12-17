@@ -1,7 +1,0 @@
-# Stage Lab: lifetime and pressure carryover
-
-`--wave-carry` is an unaltered read-only probe option, incompatible with damage counterfactuals. It records actual authored spawn tick, confirmed kills, escape count and live-enemy proximity. Enemy age is not inferred from the nominal script: entities without spawn provenance are counted separately. Killed-age medians describe confirmed kills only; surviving or escaped enemies are not zero-age kills. The combat math and release gates are unchanged.
-
-Exact private 5.96 2-1, tick 1620: both routes have had 76 authored spawns. Moving save has 14 alive, 11 aged at least 4 seconds, 10 aged and within 128 px. Purchased idle has 1 alive and none aged. Their first few early contacts do not explain this backlog. The single tank lasts 1679 ticks for moving purchased, but only 271 ticks while stationary purchased; stationary clears nine ticks sooner with more HP. The stage requires every authored spawn killed, so faster stationary damage allocation undercuts its later danger. This supports a structural role-spacing/counterplay experiment, not a stronger global damage setting.
-
-Holdout 1-24 pressed both routes to move: both active runs won and both stationary runs failed. At tick 1620 moving save had 11 alive and only two nearby aged; stationary purchased had none aged at that checkpoint, but later still lost. This indicates that a measured rule for requiring movement cannot simply use a large regular-enemy backlog. No stages, saved data or test web were changed.

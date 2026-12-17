@@ -1,3 +1,0 @@
-"use strict";
-const assert=require("node:assert/strict"),L=require("./lab-core.cjs"),E=require("./economy.cjs");
-const cfg={"mapSeed":42,"shopSeed":42,"path":["1-2","1-3"],"purchases":[{"after":"1-3","kind":"weapon","side":0,"id":"shotgun"},{"after":"1-3","kind":"weapon","side":1,"id":"rifle"}]};const q=E.quote("1-1",cfg);assert.equal(q.build.left,"shotgun");assert.equal(q.build.right,"rifle");const d=L.newDraft({id:"1-1",seed:42,duration:30,difficulty:3});assert.equal(L.growthCompare(d).rows.length,21);assert.throws(()=>E.quote("1-1",{path:[],purchases:[{after:"1-2",kind:"weapon",side:0,id:"pistol"}]}));console.log("Growth smoke tests passed");

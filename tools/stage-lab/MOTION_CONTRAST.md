@@ -1,7 +1,0 @@
-# Stage Lab: shared pressure that differs between moving and stationary play
-
-Replay contrast compares normal required saves only. Both must win moving and die stationary. It looks for a same authored source with a usable warning and trace-confirmed damage to idle, no recorded projectile damage while moving, and complete active damage-source totals. It refuses to infer absence from a truncated source list. Matching two outcomes is evidence of a role worth reusing, not proof that the player saw the cue and dodged a specific ray, nor new release approval.
-
-Exact 5.96 1-24: the two required paths both had the warned right-side mobile guard (authored index 47, spawn tick 1500) deal 48.12/109.30 actual HP to stationary players and no recorded projectile HP to the moving pair. Turret-2 likewise dealt 26.35 to each idle run. The purchased idle also took 64.35 from the following fan guard (index 49, tick 1540), but that second source isn't shared across both losses. Both guards use tracking cues while moving on an authored lane. In contrast, 2-1 has no qualifying motion requirement because the purchased idle run wins, and its stationary tank is eliminated much more quickly by camping.
-
-The modeled lesson is to pair a legible mobile warning with positional shot separation while preventing a crowd from pinning down the stock player. Not simply to copy attack damage or add a health multiplier. This tool reads archived reports; it doesn't replay the same inputs, write proposals, or change the game.

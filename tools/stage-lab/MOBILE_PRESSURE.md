@@ -1,5 +1,0 @@
-# Stage Lab: mobile warning structure, not donor damage
-
-The read-only mobile-pressure scout binds the two diagnostic reports to the same HTML, authored definitions, runner, and damage instrument. It takes a demonstrated donor's side-entry motion and tracking shape, not its attack strength, count, life, warning duration, tell, HP, or timing. It conserves ordinary roles by exchanging some measured fast contacts with earlier walkers. It saves no stage proposal; it replays both required actual growth paths, and reports the resulting life, warnings and hits.
-
-Exact private 5.96, donor 1-24, target 2-1: six distinct left/right + one/two/three exchanges. All save motions still lose. All purchased idle runs win with 50–76% HP. The three right-side variants have no moving purchased completion within the replay horizon. Left entry produced valid warned hits against both moving and idle players but did not pass either overall constraint. Right entry did not hit the purchased idle player at all. Do not reuse this donor mechanically on this geometry: changing threat motion and relocating a few roles in this stage is insufficient. No game data or test web changes.

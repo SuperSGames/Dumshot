@@ -1,7 +1,0 @@
-# Stage Lab: geometry counterplay assessment
-
-Use --scout-transform=geometry alongside the existing --quick --probe-evidence flags and one target stage. It stays read-only. Any passing result is a witness, not a stage approval or a proposal to install. The original timing transform remains the default. Older raw scout evidence is accepted only when the exact authored HTML, stage fingerprint, catalog, growth runner, recovery planner, and diagnostic hashes match.
-
-The geometry generator works from actual matched telegraphs and emissions and known active pressure. It only relocates an existing eligible destructible turret and its exact base together, and separates a small group of existing ordinary arrivals. It does not change projectile speed, health, damage, boss, enemy count, rewards, or player input. Our harness replays both required actual growth paths. It records terminal HP and observed obstruction; even a candidate that appears to pass both combat gates will fail the more conservative geometry check if the required authored route aims at a blocked position. This is not a full manual or game-feel playtest.
-
-Frozen 5.96 entrance result: eight distinct timing-plus-geometry hypotheses across five relocated positions. On every test, the save profile died with input; the pistol-skills profile still won idle with 50–74% HP. One repeated placement in two distinct pacing variants also had two blocked active target samples. None qualified. This rejects the checked one-cell moves; it does not certify any geometry or publish a game change.
