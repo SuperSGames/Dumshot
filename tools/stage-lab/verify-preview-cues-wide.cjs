@@ -30,6 +30,10 @@ if(probeProfiles){
 const cohortScout=args.includes('--scout-transform=required-cohort');
 const attribution=requiredPressure||cohortScout||args.includes('--damage-attribution');
 const room=args.includes('--warning-room');
+const carry=args.includes('--wave-carry');
+if(carry)a(!!probeProfiles&&!experiment,'wave carry requires an unaltered read-only replay');
+const carryProbe=carry?require('./wave-carry.cjs'):null;
+
 if(room)a(!!probeProfiles,'warning room is read-only');
 const roomProbe=room?require('./warning-room.cjs'):null;
 
@@ -52,7 +56,9 @@ const mark=(s,from,to)=>{a.equal(s.split(from).length,2,'runtime probe signature
 let probe=mark(engine,'function launchHostile(g,b,propCue=""){','function launchHostile(g,b,propCue=""){if(g.trace&&b.heavyWarning)g.trace.push({event:"attack-emission",tick:g.tick,source:b.source,heavy:true,radius:b.radius,speed:Math.hypot(b.vx,b.vy)});');
 probe=mark(probe,'event:"arcade-warning",key:e.arcadeVolley.key','event:"arcade-warning",source:e.uid,key:e.arcadeVolley.key');
 if(counterplay)probe=mark(probe,'g.spawnIndex++;spawn(g,event[1],event);if(event[1]==="boss")',
- 'g.spawnIndex++;spawn(g,event[1],event);if(g.trace&&g.enemies.at(-1))g.enemies.at(-1).labSpawnIndex=g.spawnIndex-1;if(event[1]==="boss")');
+ 'g.spawnIndex++;spawn(g,event[1],event);if(g.trace&&g.enemies.at(-1)){g.enemies.at(-1).labSpawnIndex=g.spawnIndex-1;'+(carry?'g.enemies.at(-1).labSpawnTick=g.tick;':'')+'}if(event[1]==="boss")');
+if(carry)probe=mark(probe,'for(const e of g.enemies)if(e.hp<=0){dropStagePotion(g,e);',
+  'for(const e of g.enemies)if(e.hp<=0){if(g.trace&&Number.isInteger(e.labSpawnTick))g.trace.push({event:"lab-life",type:e.type,age:g.tick-e.labSpawnTick});dropStagePotion(g,e);');
 if(damageProbe)probe=damageProbe.instrumentDamage(probe,experiment);
 const C=new Function(probe.replace("return {playtestHasCatalog:",room?"return {createBattle,visibleSegment,playtestHasCatalog:":"return {createBattle,playtestHasCatalog:")+'})();return C;')();
 const map=C.atlasGrow(50,180,0,18).items.map(v=>v.n);
@@ -109,6 +115,8 @@ function replay(n,state,mode,definition){
   const lastHp=g.hp;
   const traceStart=g.trace.length;
   C.step(g,C.TICK);
+  if(carryProbe&&(g.tick%60===0||g.result))rooms.push({event:'lab-carry',...carryProbe.carrySample(g)});
+
   if(roomProbe)for(const w of g.trace.slice(traceStart)){
    const r=roomProbe.warningRoom(w,g,(x,y)=>C.blocked(g,x,y),(x,y,tx,ty)=>C.visibleSegment(g,x,y,tx,ty,12));
    if(r&&rooms.length<240)rooms.push({event:'lab-warning-room',...r});
@@ -261,6 +269,7 @@ for(const d of drafts){
    activePressure:row.answer?.trace?.filter(e=>e.event==='pressure-loss').sort((a,b)=>b.weight-a.weight||a.tick-b.tick).slice(0,8)??[],
    ...(roomProbe?{activeWarningRoom:row.answer?.trace?.filter(x=>x.event==='lab-warning-room').slice(-12)??[],
      idleWarningRoom:row.idle?.trace?.filter(x=>x.event==='lab-warning-room').slice(-12)??[]}:{}),
+   ...(carryProbe?{activeCarry:carryProbe.waveCarry(row.answer?.trace),idleCarry:carryProbe.waveCarry(row.idle?.trace)}:{}),
    idleAttacks:liveEmissions(row.idle?.trace).slice(0,28)}));
   const evidence=evidenceFor(mandatory);
   const failures=baseline.errors.filter(e=>e.mode!=='extended').map(({policy,reason,predecessor,error})=>({policy,reason,predecessor,error}));
