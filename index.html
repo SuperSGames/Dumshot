@@ -646,7 +646,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.89";
+  const version="5.90";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -22734,6 +22734,24 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   raster.drawImage(enemyOrb,0,0);
   return hostileRasters[tone]=bitmap;
  }
+ // Painted player shot silhouettes. Each uses one small raster blit and no per-bullet filters.
+ const playerFlight=battleImage("playerFlight","assets/effects/flight-tracers-v1.webp");
+ const playerFlightShape={
+  pistol:[8,4,104,28,29,8,22,15],      // One solid, pointed head and a short taper.
+  shotgun:[8,36,60,47,15,12,8,6],      // Separate chunky pellets; existing spread creates the fan.
+  rifle:[8,89,109,14,48,6.25,41,19]    // Slim head plus a clearly detached speed streak.
+ };
+ function drawPlayerFlight(ctx,b){
+  const shape=playerFlightShape[b.weapon];
+  if(!Array.isArray(shape)||!imageReady(playerFlight)||playerFlight.naturalWidth!==128||playerFlight.naturalHeight!==112)return false;
+  const [sx,sy,sw,sh,w,h,back,core]=shape;
+  // Only reveal trailing paint as the real projectile leaves the muzzle: no synthetic rear motion.
+  const travel=Math.max(0,1.5-b.life)*Math.hypot(b.vx,b.vy),tail=Math.min(back,core+travel);
+  const cut=back-tail,ratio=cut/w;
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));
+  ctx.drawImage(playerFlight,sx+sw*ratio,sy,sw*(1-ratio),sh,-tail,-h/2,w-cut,h);ctx.restore();
+  return true;
+ }
  function drawProjectile(ctx,b,hostile=false){
   if(b.ended||b.life<=0)return;
   // Always a round shard with an inked rim for hostile fire. Keep our shots long and gold.
@@ -22742,6 +22760,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    ctx.drawImage(hostilePaint("ink"),b.x-rim/2,b.y-rim/2,rim,rim);
    ctx.drawImage(hostilePaint(b.heavyWarning?"pink":b.arcadeOrb==="lock"?"frost":"pink"),b.x-size/2,b.y-size/2,size,size);return;
   }
+  if(!hostile&&drawPlayerFlight(ctx,b))return;
   const w=hostile?25:b.weapon==="shotgun"?37:b.weapon==="rifle"?48:44,ht=hostile?14:b.weapon==="shotgun"?16:17;
   ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.filter=hostile?"hue-rotate(-61deg) saturate(1.48) brightness(1.34)":"saturate(1.33) brightness(1.10)";
   bulletFX(ctx,1,-w*.84,0,w,ht*.88);ctx.restore();
