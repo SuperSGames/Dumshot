@@ -587,6 +587,36 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill{box-sizing:border-box;background:none;border-top:1px solid #8c9bab66;padding:5px 1px 0;margin-top:5px;font-size:15px;line-height:18px;color:#fff5df}
 #app[data-room] .petCompare .petSkill b{color:#ffe19a}
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
+
+/* Make a real match obvious even before the player taps a skill. */
+.skillSlot .slotPairBadge{position:absolute;top:5px;left:11px;right:11px;z-index:4;background:#42290e;color:#ffd778;border:1px solid #e5a54a;border-radius:4px;padding:1px 2px;font-size:12px;line-height:14px;text-align:center;pointer-events:none}
+.skillSlot .slotReel.slotDeal{box-shadow:inset 0 0 0 2px #eec460,0 0 9px #bc8a425c}
+.skillSlot .slotReel.slotDeal:not(.spinning) .slotSkillArt{transform:scale(.87);transform-origin:center bottom}
+.skillSlot .slotReel:not(.spinning) .slotSymbol{justify-content:flex-end;padding-bottom:2px}
+.battleResult.withSlot .slotReel .slotPriceInfo.slotGrowthPrice{height:47px;line-height:15px;font-size:15px;justify-content:center;padding:2px}
+.skillSlot .slotFullPrice{font-size:11px;color:#c3b6a1;text-decoration:line-through;text-decoration-color:#d5aa62}
+.skillSlot .slotActualPrice{font-size:16px;font-weight:950;color:#ffe19b}
+.skillSlot .slotStatInline{flex:0 0 100%;font-size:11px;line-height:14px;font-weight:850;color:#cee9dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skillSlot .slotGrowthLabel{display:none}
+.battleResult.withSlot #slotReward strong.slotDealTitle{font-size:24px;color:#ffe179;text-shadow:0 2px #553111}
+.battleResult.withSlot #slotReward .slotDealSaving{font-size:18px;font-weight:900;color:#ffd579}
+.battleResult.withSlot #slotReward .slotDealSaving s{color:#c9bca6;margin-right:5px;font-size:13px}
+.battleResult.withSlot .slotReel:not(.spinning){padding-bottom:2px}
+.battleResult.withSlot .slotPairWin .slotDeal{animation:dealLand .3s ease-out}
+@keyframes dealLand{0%{transform:scale(.96)}45%{transform:scale(1.02)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.battleResult.withSlot .slotPairWin .slotDeal{animation:none}}
+
+.skillSlot .slotLastRoll.spinning .slotWindow{box-shadow:inset 0 0 10px #e5a9515e}
+.battleResult.withSlot #slotAdReroll{width:180px;height:36px;min-height:36px;font-size:14px;line-height:1;flex:none}
+.battleResult.withSlot #slotAdReroll:disabled{filter:none;color:#d8d2c5;opacity:.80}
+.battleResult.withSlot .slotAdUsed{font-size:14px;color:#daccb0;flex:none}
+.battleResult.withSlot #slotReward{height:auto;min-height:53px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;overflow:visible}
+
+.stageMap.atlasMap .mapTip[hidden]{display:none}
+.stageMap.atlasMap .mapInfo{left:29px;right:29px;top:752px;height:48px;display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:10px;row-gap:1px;font-size:17px;line-height:21px;padding:0 4px}
+.stageMap.atlasMap .mapInfo strong{font-size:22px;white-space:nowrap}
+.stageMap.atlasMap .mapInfo .mapStageKind{font-size:16px;color:#eed69b;white-space:nowrap}
+.stageMap.atlasMap .mapInfo .mapStageDiscount{font-size:15px;color:#f0cd78;white-space:nowrap}
 </style><style id="slotGrowthPreviewStyles">
 .battleView #combatStats[data-growth="true"]{font-size:16px;color:#ffe4a0}
 /* First-clear slot option explanations. Existing raster illustration and reel timing untouched. */
@@ -604,7 +634,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.78";
+  const version="5.79";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20814,6 +20844,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(match===3){s.skills[id]=after;return {version:2,reels,kind:"jackpot",id,before,after,match};}
     return {version:2,reels,kind:match===2?"pair":"single",id:match===2?id:null,match,claimed:null};
   }
+  // The host must grant a reward after showing an actual rewarded ad. One replacement, never two purchases.
+  function canRerollSkillSlot(s,q=s.shop){
+   const slot=q?.slot;
+   return Boolean(q===s.shop&&q.won&&!q.slotAdUsed&&slot?.version===2&&["single","pair"].includes(slot.kind)&&!slot.claimed);
+  }
+  function rerollSkillSlot(s,q,verified,rng=Math.random){
+   if(verified!==true||!canRerollSkillSlot(s,q))return false;
+   q.slotAdUsed=true;
+   q.slot=skillSlot(s,rng);q.slotShown=false;
+   q.offers=q.slot.kind==="single"||q.slot.kind==="pair"?[...new Set(q.slot.reels)]:[];
+   q.sold=[];return true;
+  }
   const skillPrice=(s,id)=>{
    const mapRate=s.discount?.kind==="skill"?s.discount.amount:0;
    const slotRule=s.shop?.slot?.version===2&&["single","pair"].includes(s.shop.slot.kind);
@@ -21369,7 +21411,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 
  const background=Object.freeze({version:7,cols:5,tileSize:82.8,rows:14,spec:backgroundSpec,forDraft:backgroundForDraft,seed:terrainSeed,block:terrainBlock,cell:terrainCell,paint:paintBackground});
 
-  return {playtestHasCatalog:hasCatalog506,version,background,skills,weapons,enemies,cap,arcadeBossRays,finaleSupportWarning,firstTankTelegraph,lureLanes,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
+  return {playtestHasCatalog:hasCatalog506,version,background,skills,weapons,enemies,cap,arcadeBossRays,finaleSupportWarning,firstTankTelegraph,lureLanes,petBreeds,petState,petStats,petUpgradePrice,buyPet,upgradePet,economyPolicy,validateEconomy,defaultStageCoins,endlessRecord,endlessProgress,bankEndless,fxStyles,weaponPose,TICK,TILE,GRID_COLS,stageData,stageDefinition,arenaTick,stageDistance,obstacleRect,wallHit,visibleSegment,blocked,circleSweep,segmentClearance,turretCenter,validateBehavior,motionModes,attackModes,turretModes,zoneGeometry,fingerprint,forkBattle,verificationStart,blank,resetProgress,migrate,map,node,lanes,nextLanes,previousLanes,atlasGrow,atlasRecord,atlasAdjacent,regionUnlocked,frontierRegion,pathOpen,status,stageReward,selectable,offers,canRerollSkillSlot,rerollSkillSlot,skillPrice,weaponPrice,buySkill,buyWeapon,equip,start,step,finish};
 })();(function mount(C){
  const playtestStorage={getItem(key){return window.localStorage.getItem("dumshot-region1-test-v2:"+key)},setItem(key,value){window.localStorage.setItem("dumshot-region1-test-v2:"+key,value)}};
  const playtestBriefs={"1-1":"드래그로 피하고, 좁게 모인 적을 정리하세요.","1-2":"편한 우회로. 스킬 할인으로 장비를 갖추세요.","1-3":"바로 도전하는 길. 추격이 더 거칠고 코인 보상이 커요.","1-5":"적이 몰리는 쪽을 보고 반대쪽으로 자리를 바꾸세요.","1-6":"정예 우회로. 장비를 강화하고 도전해도 좋아요.","1-8":"첫 지역의 무기 할인 갈림길.","1-10":"포탑의 예고를 읽고 옆으로 빠진 뒤 다시 공격하세요.","1-12":"좁은 통로. 벽 끝보다 안쪽을 넓게 돌아보세요.","1-15":"엄폐 뒤에 오래 머무르지 말고 열린 쪽으로 이동하세요.","1-18":"무기 할인 보상. 정면에서 몰려드는 적을 빠르게 정리하세요.","1-21":"측면 교전. 한 방향으로 계속 밀리지 않게 돌아 나오세요.","1-23":"보스 전의 정예 우회로. 지금 장비로 갈지 선택하세요.","1-24":"지역 보스. 이동하면서 탄막 사이 빈 곳을 찾으세요."};
@@ -22013,8 +22055,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(!n)return;n=C.atlasRecord(s.seed,n)?.n||n;selected=n;const state=C.status(s,n,done),r=C.stageReward(s,n);
    render();
    renderBriefing();
-   $("detail").innerHTML='<span>'+n.displayId+'</span>'+('<span class="mapReward">'+stageMapIcon(8,24)+r.coins+(r.replay?' (10%)':'')+'</span>'+(r.discount?'<span class="mapReward">'+stageMapIcon(r.discount.kind==="weapon"?2:3,24)+Math.round(r.discount.amount*100)+'% 할인</span>':''));
-   $("playtestTip").textContent=state==="locked"?"":(C.stageDefinition(n.id)?.design?.encounter?.hint||playtestBriefs[n.displayId]||"");
+   const encounter=C.stageDefinition(n.id)?.design?.encounter?.name;
+   const info=state==="locked"?"미개방":n.checkpoint?"보스전":encounter||"";
+   const rewardTitle=r.replay?"재도전 보상":"클리어 보상";
+   $("detail").innerHTML='<strong>스테이지 '+n.displayId+'</strong>'+(info?'<span class="mapStageKind">'+info+'</span>':'')+
+    '<span class="mapReward" aria-label="'+rewardTitle+' '+r.coins+'코인">'+stageMapIcon(8,23)+r.coins+'코인</span>'+
+    (r.discount?'<span class="mapReward mapStageDiscount">'+(r.discount.kind==="weapon"?'무기':'스킬')+' '+Math.round(r.discount.amount*100)+'% 할인</span>':'');
+   $("playtestTip").hidden=true;
    const enter=$("enter");enter.disabled=!C.selectable(s,n);enter.textContent=state==="open"?"입장":state==="cleared"?"다시하기":C.pathOpen(s,n,done)?"전투 준비 중":"미개방";enter.dataset.art=C.selectable(s,n)?"stage":"neutral";if(art)applyMainArt(root,art);
   }
 
@@ -22967,13 +23014,13 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const symbol=id=>slotIcon(id)+'<span class="slotSymbolName">'+(id==="coin"?"코인":C.skills.find(k=>k.id===id)?.name??"")+'</span>';
    const draw=(cell,id)=>{cell.classList.remove("spinning");cell.innerHTML='<div class="slotWindow"><div class="slotSymbol settled">'+symbol(id)+'</div></div>';};
    const rolling=cells.map((cell,i)=>{cell.classList.add("spinning");cell.innerHTML='<div class="slotWindow"><div class="slotSymbol"></div><div class="slotSymbol"></div><div class="slotSymbol"></div></div>';return {nodes:[...cell.querySelectorAll(".slotSymbol")],seq:Array.from({length:40},(_,j)=>ids[(j*3+i*2)%ids.length]),last:-1};});
-   const chance=slot.reels[0]===slot.reels[1]&&slot.reels[0]!=="coin",steps=[15,20,chance?31:25],stops=[1150,1830,chance?3850:2490];let anticipation=false,lastTick=-1000;
+   const chance=slot.reels[0]===slot.reels[1]&&slot.reels[0]!=="coin",steps=[17,23,chance?32:28],stops=[970,1530,chance?3550:2670];let anticipation=false,lastTick=-1000;
    rolling.forEach((r,i)=>{r.seq[steps[i]]=slot.reels[i];});
    // The visible portion of a vertical cylindrical reel: outgoing faces tilt back and
    // disappear behind the fixed window, while the next face rolls in from below.
    function roll(i,t){const r=rolling[i],u=Math.min(1,t/stops[i]);let pos;
      if(i===2&&chance){const split=stops[1],fastSteps=23,slowSteps=steps[i]-fastSteps;if(t<=split)pos=fastSteps*t/split;else{const v=Math.min(1,(t-split)/(stops[i]-split));pos=fastSteps+slowSteps*(1-Math.pow(1-v,3));}}
-     else{const eased=u<.70?u/.85:1-(1-u)*(1-u)/(.30*.30)*(1-.70/.85);pos=steps[i]*eased;}
+     else{const eased=u<.63?u/.81:1-Math.pow((1-u)/.37,2.6)*(1-.63/.81);pos=steps[i]*eased;}
      const n=Math.floor(pos),f=pos-n;
      if(r.last!==n){if(r.last>=0&&t-lastTick>65){slotSound("tick");lastTick=t;}r.last=n;r.nodes.forEach((el,j)=>{const k=n+j-1;el.innerHTML=symbol(r.seq[Math.max(0,Math.min(r.seq.length-1,k))]);});}
      r.nodes.forEach((el,j)=>{const d=j-1-f,angle=d*Math.PI*.5;el.style.transform='translateY('+(Math.sin(angle)*102).toFixed(2)+'px) rotateX('+(-d*76).toFixed(2)+'deg)';el.style.opacity=String(Math.max(0,Math.cos(angle)));});
@@ -22982,19 +23029,80 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      if(slot.version===2&&["single","pair"].includes(slot.kind)){
        let selected=-1;
        const insights=slot.claimed?new Map():new Map([...new Set(slot.reels)].map(id=>[id,slotGrowthPreview(s,id)]));
-       reward.innerHTML=slot.claimed?'<strong>강화 완료 · 1/1</strong><span>'+C.skills.find(k=>k.id===slot.claimed.id).name+' Lv.'+slot.claimed.after+'</span>':'<strong>'+insights.size+'종 중 1개만 강화 가능</strong><span class="slotGrowthHint">스킬을 눌러 수치 비교 · 보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>';
+       const pair=slot.kind==="pair"&&!slot.claimed?slot.id:null;
+       const full=id=>C.skillPrice({...s,discount:null,shop:null},id);
+       const offer=id=>{const price=C.skillPrice(s,id),normal=full(id),saved=Math.max(0,normal-price);return {price,normal,saved,pct:normal?Math.round(100*saved/normal):0};};
+       const highlight=id=>{const {normal,price,saved}=offer(id);return saved?'<span class="slotDealSaving"><s>'+normal+'코인</s>'+price+'코인 · '+saved+'코인 절약</span>':'';};
+       const compact=id=>{
+        const x=insights.get(id);if(!x)return "";
+        const names={power:"피해",rapid:"초당",speed:"이동",health:"체력",armor:"피해",multi:"탄수",regen:"회복/초",crit:"치명타"};
+        return names[id]+" "+x[1].split(" · ")[0].replace(/^왼손 /,"");
+       };
+       const nameOf=id=>C.skills.find(k=>k.id===id)?.name||"";
+       if(pair&&offer(pair).saved>0)root.classList.add("pairOfferShown");
+       reward.innerHTML=slot.claimed?'<strong>강화 완료 · 1/1</strong><span>'+nameOf(slot.claimed.id)+' Lv.'+slot.claimed.after+'</span>'
+         :pair?'<strong class="slotDealTitle">'+nameOf(pair)+' 2장 일치!</strong>'+highlight(pair)+'<span class="slotGrowthHint">한 가지만 강화 · 보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>'
+         :'<strong>'+insights.size+'종 중 1개만 강화 가능</strong><span class="slotGrowthHint">스킬 비교 · 보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>';
        const confirm=document.createElement("button");confirm.type="button";confirm.id="slotConfirm";confirm.className="rasterButton";confirm.dataset.art="stage";confirm.disabled=true;confirm.textContent=slot.claimed?"강화 완료":"스킬 선택 후 강화";reward.after(confirm);
-       const refresh=()=>{cells.forEach((cell,i)=>{cell.classList.toggle("slotSelected",selected===i);if(cell.getAttribute("role")==="button")cell.setAttribute("aria-pressed",String(selected===i));});if(selected<0)return;const id=slot.reels[selected],price=C.skillPrice(s,id),lv=s.skills[id]||0,k=C.skills.find(k=>k.id===id);confirm.disabled=!!slot.claimed||s.coins<price||lv>=C.cap;confirm.textContent=price+"코인 강화";const insight=insights.get(id);reward.innerHTML='<strong>'+k.name+' Lv.'+lv+' → '+(lv+1)+'</strong>'+(insight?'<span class="slotGrowthCompare">'+insight[0]+' '+insight[1]+(insight[2]?' · '+insight[2]+' (왼손)':'')+'</span>':'')+'<span class="slotGrowthHint">'+(s.coins<price?'코인 부족 · ':'')+'보유 '+s.coins.toLocaleString("ko-KR")+'코인'+(slot.kind==="pair"&&id===slot.id?' · 50% 할인':'')+'</span>';};
-       cells.forEach((cell,i)=>{const id=slot.reels[i],price=C.skillPrice(s,id),info=document.createElement("div"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap;info.className="slotPriceInfo";info.innerHTML=slot.claimed?(slot.claimed.id===id?"강화 완료":"선택 종료"):mainIcon("coin",20)+'<span>'+price+' 코인</span>';const insight=insights.get(id);if(insight){const label=document.createElement("span");label.className="slotGrowthLabel";label.textContent=insight[0];info.classList.add("slotGrowthPrice");info.append(label);}cell.append(info);cell.classList.toggle("slotSelectable",!locked);cell.classList.toggle("slotClaimed",!!slot.claimed);if(!locked){cell.setAttribute("role","button");cell.setAttribute("aria-pressed","false");cell.tabIndex=0;const choose=()=>{selected=i;refresh();};cell.onclick=choose;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}};}});
-
-       confirm.onclick=()=>{if(selected>=0&&!confirm.disabled&&C.buySkill(s,slot.reels[selected])){markGrowth("skill",slot.reels[selected]);persist();battleResult();}};
+       const refresh=()=>{
+        const id=selected<0?null:slot.reels[selected];
+        cells.forEach((cell,i)=>{const on=id===slot.reels[i];cell.classList.toggle("slotSelected",on);if(cell.getAttribute("role")==="button")cell.setAttribute("aria-pressed",String(on));});
+        if(!id)return;
+        const {price}=offer(id),lv=s.skills[id]||0,k=C.skills.find(k=>k.id===id);
+        confirm.disabled=awaitingAd||!!slot.claimed||s.coins<price||lv>=C.cap;confirm.textContent=price+"코인 강화";
+        const insight=insights.get(id);
+        reward.innerHTML='<strong>'+k.name+' Lv.'+lv+' → '+(lv+1)+'</strong>'+(insight?'<span class="slotGrowthCompare">'+insight[0]+' '+insight[1]+(insight[2]?' · '+insight[2]+' (왼손)':'')+'</span>':'')+
+         (id===pair?highlight(id):'')+'<span class="slotGrowthHint">'+(s.coins<price?'코인 부족 · ':'')+'보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>';
+       };
+       cells.forEach((cell,i)=>{
+        const id=slot.reels[i],{price,normal,saved,pct}=offer(id),info=document.createElement("div"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap,deal=id===pair&&saved>0;
+        info.className="slotPriceInfo";
+        info.innerHTML=slot.claimed?(slot.claimed.id===id?"강화 완료":"선택 종료"):(deal?'<s class="slotFullPrice">'+normal+'</s>':mainIcon("coin",17))+'<span class="slotActualPrice">'+price+' 코인</span>';
+        const text=compact(id);
+        if(text){const label=document.createElement("span");label.className="slotStatInline";label.textContent=text;info.classList.add("slotGrowthPrice");info.append(label);}
+        if(deal){
+         const badge=document.createElement("span");badge.className="slotPairBadge";badge.textContent=pct+"% 할인";
+         cell.append(badge);cell.classList.add("slotDeal");
+        }
+        cell.append(info);cell.classList.toggle("slotSelectable",!locked);cell.classList.toggle("slotClaimed",!!slot.claimed);
+        if(!locked){
+         cell.setAttribute("role","button");cell.setAttribute("aria-pressed","false");
+         cell.setAttribute("aria-label",nameOf(id)+" · "+price+"코인"+(deal?" · "+pct+"% 할인":"")+(text?" · "+text:""));
+         cell.tabIndex=0;
+         const choose=()=>{selected=i;refresh();};cell.onclick=choose;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}};
+        }
+       });
+       let awaitingAd=false;
+       confirm.onclick=()=>{if(!awaitingAd&&selected>=0&&!confirm.disabled&&C.buySkill(s,slot.reels[selected])){markGrowth("skill",slot.reels[selected]);persist();battleResult();}};
+       if(C.canRerollSkillSlot(s,q)){
+        const ad=document.createElement("button");ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="neutral";
+        const api=window.DumshotRewardedAds,ready=Boolean(typeof api?.show==="function");
+        ad.textContent=ready?"광고 보고 한 번 더":"광고 재회전 · 연결 대기";
+        ad.disabled=!ready;confirm.after(ad);
+        ad.onclick=async()=>{
+         if(!ready||awaitingAd||!C.canRerollSkillSlot(s,q))return;
+         awaitingAd=true;confirm.disabled=true;ad.disabled=true;buttons.forEach(b=>b.disabled=true);ad.textContent="광고 재생 중…";
+         let timer;
+         try{
+          const ack=await Promise.race([Promise.resolve(api.show({placement:"skill-slot-reroll"})),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),75000);})]);
+          if(root.isConnected&&s.shop===q&&C.rerollSkillSlot(s,q,ack?.rewarded===true)){
+           if(q.slot.kind==="jackpot")markGrowth("skill",q.slot.id);
+           persist();battleResult();return;
+          }
+          if(root.isConnected)ad.textContent="광고 완료 후 재회전 가능";
+         }catch{if(root.isConnected)ad.textContent="광고를 불러오지 못했어요";}
+         finally{clearTimeout(timer);if(root.isConnected){awaitingAd=false;ad.disabled=false;buttons.forEach(b=>b.disabled=false);refresh();}}
+        };
+       }else if(q.slotAdUsed&&!slot.claimed){
+        const note=document.createElement("span");note.className="slotAdUsed";note.textContent="광고 재회전 사용 완료";confirm.after(note);
+       }
        mainArt().then(art=>{if(root.isConnected)applyMainArt(root,art);}).catch(()=>{});
      }else reward.innerHTML=slot.kind==="coins"?"<strong>보너스 코인 +"+slot.coins+"</strong>":"<strong>"+(slot.kind==="jackpot"?"JACKPOT!":"스킬 강화 완료!")+"</strong><span>"+name+" Lv."+slot.before+" → Lv."+slot.after+"</span>";
      reward.classList.toggle("jackpot",slot.kind==="jackpot");if(live){if(slot.kind==="jackpot"){root.classList.add("slotJackpot");cells.forEach(cell=>cell.classList.add("reelWin"));slotSound("jackpot");slotVibrate([45,35,45,35,90]);}else if(slot.kind==="pair"){root.classList.add("slotPairWin");cells.forEach((cell,i)=>{if(slot.reels[i]===slot.id)cell.classList.add("reelWin");});slotSound("pair");slotVibrate(25);}}q.slotShown=true;persist();buttons.forEach(b=>b.disabled=false);};
    if(q.slotShown||matchMedia("(prefers-reduced-motion: reduce)").matches){reveal();return;}
    buttons.forEach(b=>b.disabled=true);const start=performance.now();cells.forEach((_,i)=>roll(i,0));
    function frame(now){if(!root.isConnected||s.shop!==q)return;const t=now-start;cells.forEach((cell,i)=>{if(t>=stops[i]){if(!cell.classList.contains("stopped")){draw(cell,slot.reels[i]);cell.classList.add("stopped");slotSound("stop");slotVibrate(15);}}else roll(i,t);});
-     if(chance&&!anticipation&&t>=stops[1]&&t<stops[2]){anticipation=true;root.classList.add("slotAnticipation");cells[0].classList.add("reelMatch");cells[1].classList.add("reelMatch");reward.innerHTML='<strong>잭팟 찬스!</strong><span>마지막 슬롯 회전 중</span>';slotSound("anticipate");}
+     if(!anticipation&&t>=stops[1]&&t<stops[2]){anticipation=true;cells[2].classList.add("slotLastRoll");if(chance){root.classList.add("slotAnticipation");cells[0].classList.add("reelMatch");cells[1].classList.add("reelMatch");reward.innerHTML='<strong>두 장 일치! 잭팟 찬스</strong><span>마지막 슬롯 회전 중</span>';}else{reward.innerHTML='<strong>마지막 한 장!</strong>';}slotSound("anticipate");}
      if(t>=stops[2])reveal(true);else requestAnimationFrame(frame);}
    requestAnimationFrame(frame);
  }
