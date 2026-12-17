@@ -5,7 +5,7 @@
   "runAttempt": 1,
   "commit": "1abd954f7a92320482690e009ff28338bc2b1804",
   "phase": "error",
-  "updatedAt": "2026-12-17T03:32:30.937Z",
+  "updatedAt": "2026-12-17T03:32:33.961Z",
   "sampleQualityReady": null,
   "browserComplete": false,
   "stages": [
@@ -60,5 +60,5 @@
       "browser": false
     }
   ],
-  "error": "test-representative-stages.cjs exit 1"
+  "error": "CI failure / 필수 검수 또는 브라우저 결과 누락"
 }
