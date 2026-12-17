@@ -574,29 +574,21 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 #app[data-room] .petCompare .petSkill b{color:#ffe19a}
 #app[data-room] .petCompare .petSkill small{color:#d9dde0;font-size:13px;line-height:16px;margin-top:3px}
 
-/* Make a real match obvious even before the player taps a skill. */
-.skillSlot .slotPairBadge{position:absolute;top:5px;left:11px;right:11px;z-index:4;background:#42290e;color:#ffd778;border:1px solid #e5a54a;border-radius:4px;padding:1px 2px;font-size:12px;line-height:14px;text-align:center;pointer-events:none}
+/* One readable discount and one full-size ad action. */
 .skillSlot .slotReel.slotDeal{box-shadow:inset 0 0 0 2px #eec460,0 0 9px #bc8a425c}
-.skillSlot .slotReel.slotDeal:not(.spinning) .slotSkillArt{transform:scale(.87);transform-origin:center bottom}
-.skillSlot .slotReel:not(.spinning) .slotSymbol{justify-content:flex-end;padding-bottom:2px}
-.battleResult.withSlot .slotReel .slotPriceInfo.slotGrowthPrice{height:47px;line-height:15px;font-size:15px;justify-content:center;padding:2px}
-.skillSlot .slotFullPrice{font-size:11px;color:#c3b6a1;text-decoration:line-through;text-decoration-color:#d5aa62}
-.skillSlot .slotActualPrice{font-size:16px;font-weight:950;color:#ffe19b}
-.skillSlot .slotStatInline{flex:0 0 100%;font-size:11px;line-height:14px;font-weight:850;color:#cee9dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.skillSlot .slotGrowthLabel{display:none}
-.battleResult.withSlot #slotReward strong.slotDealTitle{font-size:24px;color:#ffe179;text-shadow:0 2px #553111}
-.battleResult.withSlot #slotReward .slotDealSaving{font-size:18px;font-weight:900;color:#ffd579}
-.battleResult.withSlot #slotReward .slotDealSaving s{color:#c9bca6;margin-right:5px;font-size:13px}
-.battleResult.withSlot .slotReel:not(.spinning){padding-bottom:2px}
+.skillSlot .slotActualPrice{font-size:18px;font-weight:950;color:#ffe19b}
+.battleResult.withSlot #slotReward{min-height:31px;height:auto;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:visible}
+.battleResult.withSlot #slotReward:empty{display:none}
+.battleResult.withSlot #slotReward .slotDealPct{font-size:46px;line-height:1.13;color:#ffd66b;white-space:nowrap}
 .battleResult.withSlot .slotPairWin .slotDeal{animation:dealLand .3s ease-out}
 @keyframes dealLand{0%{transform:scale(.96)}45%{transform:scale(1.02)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.battleResult.withSlot .slotPairWin .slotDeal{animation:none}}
-
 .skillSlot .slotLastRoll.spinning .slotWindow{box-shadow:inset 0 0 10px #e5a9515e}
-.battleResult.withSlot #slotAdReroll{width:180px;height:36px;min-height:36px;font-size:14px;line-height:1;flex:none}
-.battleResult.withSlot #slotAdReroll:disabled{filter:none;color:#d8d2c5;opacity:.80}
-.battleResult.withSlot .slotAdUsed{font-size:14px;color:#daccb0;flex:none}
-.battleResult.withSlot #slotReward{height:auto;min-height:53px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;overflow:visible}
+.battleResult.withSlot #slotAdReroll{width:292px;height:70px;min-height:70px;font-size:25px;line-height:1;flex:none;color:#fff1b5}
+.battleResult.withSlot #slotAdReroll:disabled{opacity:.76}
+.battleResult.withSlot .slotAdStatus,.battleResult.withSlot .slotAdUsed{font-size:16px;color:#f1daab;flex:none}
+.battleResult.withSlot .slotAdStatus:empty{display:none}
+
 
 .stageMap.atlasMap .mapTip[hidden]{display:none}
 .stageMap.atlasMap .mapInfo{left:29px;right:29px;top:771px;height:48px;display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:10px;row-gap:1px;font-size:17px;line-height:21px;padding:0 4px}
@@ -605,11 +597,6 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 .stageMap.atlasMap .mapInfo .mapStageDiscount{font-size:15px;color:#f0cd78;white-space:nowrap}
 </style><style id="slotGrowthPreviewStyles">
 .battleView #combatStats[data-growth="true"]{font-size:16px;color:#ffe4a0}
-/* First-clear slot option explanations. Existing raster illustration and reel timing untouched. */
-.battleResult.withSlot .slotReel .slotPriceInfo.slotGrowthPrice{height:36px;flex-wrap:wrap;align-content:center;column-gap:4px;row-gap:0;font-size:16px;line-height:18px}
-.skillSlot .slotPriceInfo .slotGrowthLabel{width:100%;font-size:13px;line-height:15px;color:#d5eee3}
-.battleResult.withSlot #slotReward .slotGrowthCompare{color:#bcf0d9;font-size:17px;font-weight:850;line-height:1.2;white-space:normal}
-.battleResult.withSlot #slotReward .slotGrowthHint{font-size:15px;line-height:1.2;white-space:normal}
 </style>
 <style id="introGalagaFinaleStyle">.battleView[data-galaga-phase="ready"] .combatProgressLabel,.battleView[data-galaga-phase="boss"] .combatProgressLabel{color:#ffe3a1}.battleView[data-galaga-phase="boss"] .combatProgressLabel #progressRight{color:#ffac95}</style>
 </head><body><div id="app"></div>
@@ -620,7 +607,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.80";
+  const version="5.81";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -22867,7 +22854,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   last=performance.now();updateHud();raf=requestAnimationFrame(frame);
  }
  function end(won){cancelAnimationFrame(raf);if(fiveBattle){fiveBattle.bridge.finish(g);const q=fiveBattle.bridge.report(g),key=fiveKey;screen="fiveResult";app.innerHTML='<main class="battleResult" data-won="'+won+'"><div class="resultStage">'+globalThis.DumshotFive.stages.find(x=>x.key===key).name+'</div>'+mainIcon(won?"clear":"danger",100)+'<h1>'+(won?"전투 성공!":g.result?"전투 실패":"전투 중단")+'</h1><section class="resultPanel"><div class="resultStat"><span>몬스터 처치</span><b>'+q.kills+'/'+q.scheduled+'</b></div><div class="resultStat"><span>전투 시간</span><b>'+(q.ticks/60).toFixed(1)+'초</b></div><div class="resultStat"><span>잔여 체력</span><b>'+Math.ceil(q.hp)+'</b></div></section><div class="resultActions"><button id="fiveRetry" class="rasterButton" data-art="upgrade">다시 도전</button><button id="fiveBack" class="rasterButton" data-art="neutral">다른 판 선택</button></div></main>';const root=app.querySelector(".battleResult");bind("fiveRetry",()=>begin("five",key));bind("fiveBack",fiveMenu);mainArt().then(a=>{if(root.isConnected)applyMainArt(root,a);}).catch(()=>{});return;}if(!C.finish(s,g,won))return;if(s.shop?.slot?.kind==="jackpot")markGrowth("skill",s.shop.slot.id);persist();go("result");}
- function battleResult(){if(!s.shop){go("home");return;}const q=s.shop,endless=q.mode==="endless",won=q.won,title=endless?"전투 종료":won?"전투 성공!":"전투 실패",reason=endless?"무한 모드":q.reason==="escaped"?"몬스터 이탈":q.reason==="quit"?"전투 중단":won?"스테이지 클리어":"체력 소진",stage=endless?"무한 모드":"스테이지 "+(q.displayId??q.stageId??""),total=(q.earned??0)+(q.clearCoins??0)+(q.slot?.coins??0);const growthHint=won&&!endless&&q.displayId==="1-1"&&s.hands[0].equipped==="pistol"&&s.hands[0].owned.pistol===1&&s.coins>=C.weaponPrice(s,0,"pistol")?"첫 강화 추천: 왼손 권총 Lv.2":reason;app.innerHTML='<main class="battleResult" data-won="'+won+'" aria-label="전투 결과"><div class="resultStage">'+stage+'</div>'+mainIcon(won?"clear":endless?"best_record":"danger",100)+'<h1>'+title+'</h1><section class="resultPanel"><div aria-live="polite">'+growthHint+'</div><div class="resultStat"><span>몬스터 처치</span><b>'+q.kills+'</b></div><div class="resultStat"><span>전투 시간</span><b>'+q.time+'초</b></div><div class="resultStat"><span>획득 코인</span><b>'+total.toLocaleString("ko-KR")+'</b></div></section>'+(q.slot?'<section class="skillSlot" aria-label="스킬 슬롯"><h2>스킬 슬롯</h2><div class="slotReels">'+q.slot.reels.map((id,i)=>'<div class="slotReel" data-reel="'+i+'"></div>').join('')+'</div><div id="slotReward" aria-live="polite"></div></section>':'')+'<div class="resultActions"><button class="rasterButton" data-art="upgrade" id="resultShop">'+(q.slot?'무기 강화':'강화하기')+'</button><button class="rasterButton" data-art="neutral" id="resultContinue">'+(endless?"메인으로":won?"스테이지":"다시 도전")+'</button></div><small class="resultVersion">'+C.version+'</small></main>';const root=app.querySelector(".battleResult");if(q.slot){root.classList.add("withSlot");animateSkillSlot(root,q);}bind("resultShop",()=>{q.resultPending=false;persist();go("shop");});bind("resultContinue",()=>playtestResultContinue(q));mainArt().then(art=>{if(root.isConnected)applyMainArt(root,art);}).catch(()=>{});}
+ function battleResult(){if(!s.shop){go("home");return;}const q=s.shop,endless=q.mode==="endless",won=q.won,title=endless?"전투 종료":won?"전투 성공!":"전투 실패",reason=endless?"무한 모드":q.reason==="escaped"?"몬스터 이탈":q.reason==="quit"?"전투 중단":won?"스테이지 클리어":"체력 소진",stage=endless?"무한 모드":"스테이지 "+(q.displayId??q.stageId??""),total=(q.earned??0)+(q.clearCoins??0)+(q.slot?.coins??0);const growthHint=won&&!endless&&q.displayId==="1-1"&&s.hands[0].equipped==="pistol"&&s.hands[0].owned.pistol===1&&s.coins>=C.weaponPrice(s,0,"pistol")?"첫 강화 추천: 왼손 권총 Lv.2":reason;app.innerHTML='<main class="battleResult" data-won="'+won+'" aria-label="전투 결과"><div class="resultStage">'+stage+'</div>'+mainIcon(won?"clear":endless?"best_record":"danger",100)+'<h1>'+title+'</h1><section class="resultPanel">'+(q.slot?'':'<div aria-live="polite">'+growthHint+'</div>')+'<div class="resultStat"><span>몬스터 처치</span><b>'+q.kills+'</b></div><div class="resultStat"><span>전투 시간</span><b>'+q.time+'초</b></div><div class="resultStat"><span>획득 코인</span><b>'+total.toLocaleString("ko-KR")+'</b></div></section>'+(q.slot?'<section class="skillSlot" aria-label="스킬 슬롯"><h2>스킬 슬롯</h2><div class="slotReels">'+q.slot.reels.map((id,i)=>'<div class="slotReel" data-reel="'+i+'"></div>').join('')+'</div><div id="slotReward" aria-live="polite"></div></section>':'')+'<div class="resultActions"><button class="rasterButton" data-art="upgrade" id="resultShop">'+(q.slot?'무기 강화':'강화하기')+'</button><button class="rasterButton" data-art="neutral" id="resultContinue">'+(endless?"메인으로":won?"스테이지":"다시 도전")+'</button></div><small class="resultVersion">'+C.version+'</small></main>';const root=app.querySelector(".battleResult");if(q.slot){root.classList.add("withSlot");animateSkillSlot(root,q);}bind("resultShop",()=>{q.resultPending=false;persist();go("shop");});bind("resultContinue",()=>playtestResultContinue(q));mainArt().then(art=>{if(root.isConnected)applyMainArt(root,art);}).catch(()=>{});}
  function slotIcon(id){if(id==="coin")return mainIcon("coin",88);const i=C.skills.findIndex(k=>k.id===id);return '<span class="slotSkillArt" style="background-position:'+(-88*(i%4))+'px '+(-88*Math.floor(i/4))+'px"></span>';}
  // One short synthesized mechanical sound channel, respecting existing SFX preferences.
  let slotAudio=null;
@@ -22990,46 +22977,29 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const reveal=(live=false)=>{root.classList.remove("slotAnticipation");cells.forEach((cell,i)=>{if(!cell.classList.contains("stopped")){draw(cell,slot.reels[i]);cell.classList.add("stopped");}});const name=C.skills.find(k=>k.id===slot.id)?.name??"";
      if(slot.version===2&&["single","pair"].includes(slot.kind)){
        let selected=-1;
-       const insights=slot.claimed?new Map():new Map([...new Set(slot.reels)].map(id=>[id,slotGrowthPreview(s,id)]));
        const pair=slot.kind==="pair"&&!slot.claimed?slot.id:null;
        const full=id=>C.skillPrice({...s,discount:null,shop:null},id);
-       const offer=id=>{const price=C.skillPrice(s,id),normal=full(id),saved=Math.max(0,normal-price);return {price,normal,saved,pct:normal?Math.round(100*saved/normal):0};};
-       const highlight=id=>{const {normal,price,saved}=offer(id);return saved?'<span class="slotDealSaving"><s>'+normal+'코인</s>'+price+'코인 · '+saved+'코인 절약</span>':'';};
-       const compact=id=>{
-        const x=insights.get(id);if(!x)return "";
-        const names={power:"피해",rapid:"초당",speed:"이동",health:"체력",armor:"피해",multi:"탄수",regen:"회복/초",crit:"치명타"};
-        return names[id]+" "+x[1].split(" · ")[0].replace(/^왼손 /,"");
-       };
+       const offer=id=>{const price=C.skillPrice(s,id),normal=full(id),saved=Math.max(0,normal-price);return {price,saved,pct:normal?Math.round(100*saved/normal):0};};
        const nameOf=id=>C.skills.find(k=>k.id===id)?.name||"";
-       if(pair&&offer(pair).saved>0)root.classList.add("pairOfferShown");
-       reward.innerHTML=slot.claimed?'<strong>강화 완료 · 1/1</strong><span>'+nameOf(slot.claimed.id)+' Lv.'+slot.claimed.after+'</span>'
-         :pair?'<strong class="slotDealTitle">'+nameOf(pair)+' 2장 일치!</strong>'+highlight(pair)+'<span class="slotGrowthHint">한 가지만 강화 · 보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>'
-         :'<strong>'+insights.size+'종 중 1개만 강화 가능</strong><span class="slotGrowthHint">스킬 비교 · 보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>';
+       const pct=pair?offer(pair).pct:0;
+       reward.innerHTML=slot.claimed?'<strong>강화 완료</strong>':pct?'<strong class="slotDealPct">'+pct+'% 할인</strong>':"";
        const confirm=document.createElement("button");confirm.type="button";confirm.id="slotConfirm";confirm.className="rasterButton";confirm.dataset.art="stage";confirm.disabled=true;confirm.textContent=slot.claimed?"강화 완료":"스킬 선택 후 강화";reward.after(confirm);
        const refresh=()=>{
         const id=selected<0?null:slot.reels[selected];
         cells.forEach((cell,i)=>{const on=id===slot.reels[i];cell.classList.toggle("slotSelected",on);if(cell.getAttribute("role")==="button")cell.setAttribute("aria-pressed",String(on));});
         if(!id)return;
-        const {price}=offer(id),lv=s.skills[id]||0,k=C.skills.find(k=>k.id===id);
-        confirm.disabled=awaitingAd||!!slot.claimed||s.coins<price||lv>=C.cap;confirm.textContent=price+"코인 강화";
-        const insight=insights.get(id);
-        reward.innerHTML='<strong>'+k.name+' Lv.'+lv+' → '+(lv+1)+'</strong>'+(insight?'<span class="slotGrowthCompare">'+insight[0]+' '+insight[1]+(insight[2]?' · '+insight[2]+' (왼손)':'')+'</span>':'')+
-         (id===pair?highlight(id):'')+'<span class="slotGrowthHint">'+(s.coins<price?'코인 부족 · ':'')+'보유 '+s.coins.toLocaleString("ko-KR")+'코인</span>';
+        const {price}=offer(id),lv=s.skills[id]||0;
+        confirm.disabled=awaitingAd||!!slot.claimed||s.coins<price||lv>=C.cap;confirm.textContent=s.coins<price?"코인 부족":price+"코인 강화";
        };
        cells.forEach((cell,i)=>{
-        const id=slot.reels[i],{price,normal,saved,pct}=offer(id),info=document.createElement("div"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap,deal=id===pair&&saved>0;
+        const id=slot.reels[i],{price,saved,pct}=offer(id),info=document.createElement("div"),locked=!!slot.claimed||(s.skills[id]||0)>=C.cap,deal=id===pair&&saved>0;
         info.className="slotPriceInfo";
-        info.innerHTML=slot.claimed?(slot.claimed.id===id?"강화 완료":"선택 종료"):(deal?'<s class="slotFullPrice">'+normal+'</s>':mainIcon("coin",17))+'<span class="slotActualPrice">'+price+' 코인</span>';
-        const text=compact(id);
-        if(text){const label=document.createElement("span");label.className="slotStatInline";label.textContent=text;info.classList.add("slotGrowthPrice");info.append(label);}
-        if(deal){
-         const badge=document.createElement("span");badge.className="slotPairBadge";badge.textContent=pct+"% 할인";
-         cell.append(badge);cell.classList.add("slotDeal");
-        }
+        info.innerHTML=slot.claimed?(slot.claimed.id===id?"강화 완료":""):(deal?"":mainIcon("coin",17))+'<span class="slotActualPrice">'+price+' 코인</span>';
+        if(deal)cell.classList.add("slotDeal");
         cell.append(info);cell.classList.toggle("slotSelectable",!locked);cell.classList.toggle("slotClaimed",!!slot.claimed);
         if(!locked){
          cell.setAttribute("role","button");cell.setAttribute("aria-pressed","false");
-         cell.setAttribute("aria-label",nameOf(id)+" · "+price+"코인"+(deal?" · "+pct+"% 할인":"")+(text?" · "+text:""));
+         cell.setAttribute("aria-label",nameOf(id)+" · "+price+"코인"+(deal?" · "+pct+"% 할인":""));
          cell.tabIndex=0;
          const choose=()=>{selected=i;refresh();};cell.onclick=choose;cell.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}};
         }
@@ -23037,13 +23007,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
        let awaitingAd=false;
        confirm.onclick=()=>{if(!awaitingAd&&selected>=0&&!confirm.disabled&&C.buySkill(s,slot.reels[selected])){markGrowth("skill",slot.reels[selected]);persist();battleResult();}};
        if(C.canRerollSkillSlot(s,q)){
-        const ad=document.createElement("button");ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="neutral";
-        const api=window.DumshotRewardedAds,ready=Boolean(typeof api?.show==="function");
-        ad.textContent=ready?"광고 보고 한 번 더":"광고 재회전 · 연결 대기";
-        ad.disabled=!ready;confirm.after(ad);
+        const ad=document.createElement("button");ad.type="button";ad.id="slotAdReroll";ad.className="rasterButton";ad.dataset.art="stage";
+        const msg=document.createElement("span");msg.className="slotAdStatus";msg.setAttribute("role","status");
+        ad.textContent="광고 보고 한 번 더";confirm.after(ad,msg);
         ad.onclick=async()=>{
-         if(!ready||awaitingAd||!C.canRerollSkillSlot(s,q))return;
-         awaitingAd=true;confirm.disabled=true;ad.disabled=true;buttons.forEach(b=>b.disabled=true);ad.textContent="광고 재생 중…";
+         if(awaitingAd||!C.canRerollSkillSlot(s,q))return;
+         const api=window.DumshotRewardedAds;
+         if(typeof api?.show!=="function"){msg.textContent="지금은 광고를 볼 수 없어요";return;}
+         msg.textContent="";awaitingAd=true;confirm.disabled=true;ad.disabled=true;buttons.forEach(b=>b.disabled=true);ad.textContent="광고 재생 중…";
          let timer;
          try{
           const ack=await Promise.race([Promise.resolve(api.show({placement:"skill-slot-reroll"})),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),75000);})]);
@@ -23051,12 +23022,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
            if(q.slot.kind==="jackpot")markGrowth("skill",q.slot.id);
            persist();battleResult();return;
           }
-          if(root.isConnected)ad.textContent="광고 완료 후 재회전 가능";
-         }catch{if(root.isConnected)ad.textContent="광고를 불러오지 못했어요";}
-         finally{clearTimeout(timer);if(root.isConnected){awaitingAd=false;ad.disabled=false;buttons.forEach(b=>b.disabled=false);refresh();}}
+          if(root.isConnected)msg.textContent="광고 완료 후 재회전 가능";
+         }catch{if(root.isConnected)msg.textContent="광고를 불러오지 못했어요";}
+         finally{clearTimeout(timer);if(root.isConnected){awaitingAd=false;ad.disabled=false;ad.textContent="광고 보고 한 번 더";buttons.forEach(b=>b.disabled=false);refresh();}}
         };
        }else if(q.slotAdUsed&&!slot.claimed){
-        const note=document.createElement("span");note.className="slotAdUsed";note.textContent="광고 재회전 사용 완료";confirm.after(note);
+        const note=document.createElement("span");note.className="slotAdUsed";note.textContent="재회전 완료";confirm.after(note);
        }
        mainArt().then(art=>{if(root.isConnected)applyMainArt(root,art);}).catch(()=>{});
      }else reward.innerHTML=slot.kind==="coins"?"<strong>보너스 코인 +"+slot.coins+"</strong>":"<strong>"+(slot.kind==="jackpot"?"JACKPOT!":"스킬 강화 완료!")+"</strong><span>"+name+" Lv."+slot.before+" → Lv."+slot.after+"</span>";
@@ -23064,7 +23035,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    if(q.slotShown||matchMedia("(prefers-reduced-motion: reduce)").matches){reveal();return;}
    buttons.forEach(b=>b.disabled=true);const start=performance.now();cells.forEach((_,i)=>roll(i,0));
    function frame(now){if(!root.isConnected||s.shop!==q)return;const t=now-start;cells.forEach((cell,i)=>{if(t>=stops[i]){if(!cell.classList.contains("stopped")){draw(cell,slot.reels[i]);cell.classList.add("stopped");slotSound("stop");slotVibrate(15);}}else roll(i,t);});
-     if(!anticipation&&t>=stops[1]&&t<stops[2]){anticipation=true;cells[2].classList.add("slotLastRoll");if(chance){root.classList.add("slotAnticipation");cells[0].classList.add("reelMatch");cells[1].classList.add("reelMatch");reward.innerHTML='<strong>두 장 일치! 잭팟 찬스</strong><span>마지막 슬롯 회전 중</span>';}else{reward.innerHTML='<strong>마지막 한 장!</strong>';}slotSound("anticipate");}
+     if(!anticipation&&t>=stops[1]&&t<stops[2]){anticipation=true;cells[2].classList.add("slotLastRoll");if(chance){root.classList.add("slotAnticipation");cells[0].classList.add("reelMatch");cells[1].classList.add("reelMatch");reward.innerHTML='<strong>잭팟 찬스!</strong>';}else{reward.innerHTML='<strong>마지막 한 장!</strong>';}slotSound("anticipate");}
      if(t>=stops[2])reveal(true);else requestAnimationFrame(frame);}
    requestAnimationFrame(frame);
  }
