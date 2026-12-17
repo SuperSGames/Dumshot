@@ -112,3 +112,12 @@ test('required damage probe cannot certify, run unrelated stages, or mix with su
  const mix=run('1-1','clean','--required-pressure','--profile-probe=skill');
  a.notEqual(mix.status,0);a.match(mix.stderr,/cannot mix/);
 });
+test('damage counterfactual requires one bounded read-only required probe',()=>{
+ for(const [flags,pattern] of [
+  [['--counterfactual=contact:50:1820'],/requires read-only required pressure/],
+  [['--required-pressure','--counterfactual=zone:90:1820'],/bounded damage/],
+  [['--required-pressure','--counterfactual=contact:50:1820','--fail-on-gate'],/read-only diagnostics/],
+ ]){
+  const r=run('1-1','clean',...flags);a.notEqual(r.status,0);a.match(r.stderr,pattern);
+ }
+});
