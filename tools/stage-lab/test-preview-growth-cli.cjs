@@ -102,3 +102,13 @@ test('warning room is an explicitly read-only supplemental result',()=>{
  const g=run('1-1','clean','--profile-probe=skill','--warning-room','--fail-on-gate');
  a.notEqual(g.status,0);a.match(g.stderr,/read-only diagnostics/);
 });
+test('required damage probe cannot certify, run unrelated stages, or mix with supplemental policies',()=>{
+ const noTarget=run('', 'clean','--required-pressure');
+ a.notEqual(noTarget.status,0);a.match(noTarget.stderr,/exactly one STAGES target/);
+ const two=run('1-1,1-2', 'clean','--required-pressure');
+ a.notEqual(two.status,0);a.match(two.stderr,/exactly one STAGES target/);
+ const gate=run('1-1','clean','--required-pressure','--fail-on-gate');
+ a.notEqual(gate.status,0);a.match(gate.stderr,/read-only diagnostics/);
+ const mix=run('1-1','clean','--required-pressure','--profile-probe=skill');
+ a.notEqual(mix.status,0);a.match(mix.stderr,/cannot mix/);
+});
