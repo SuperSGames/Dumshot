@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.61";
+  const version="5.62";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -21865,7 +21865,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const swing=Math.sin(pose.phase)*pose.mix*13*Math.PI/180,sy=1+.025*(1-pose.mix)*Math.sin(game.time*2*Math.PI/br.periodSeconds),bob=0,follow=y=>r.hip+(y-r.hip)*sy;
    ctx.save();ctx.translate(pose.renderX??game.x,(pose.renderY??game.y)-bob);ctx.scale(scale,scale);ctx.translate(-144,-178);
    drawHeroGroundShadow(ctx,art,bob/scale);
-   if(game.playerFlash>0)ctx.filter=game.playerFlash>.081?"brightness(1.52) saturate(.7)":"sepia(.55) saturate(1.48) hue-rotate(322deg)";
+   if(game.playerFlash>0)ctx.filter=game.playerFlash>.079?"brightness(1.63) saturate(.52)":"sepia(.60) saturate(1.65) hue-rotate(317deg)";
    const part=i=>ctx.drawImage(art.atlas,i*256,0,256,256,0,0,256,256);
    for(const side of [1,0])drawHeroFoot(ctx,art,side,swing,part);
    ctx.save();if(art.wardrobe)ctx.translate(0,-7);
@@ -21961,41 +21961,80 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    ctx.restore();
   }
  }
+ let angularPressureStamp;
+ function angularPressure(ctx,age,scale){
+  if(age<.016||age>.116)return;
+  if(!angularPressureStamp){
+   if(!imageReady(paintedImpact))return;
+   const plate=document.createElement("canvas");plate.width=plate.height=224;
+   const q=plate.getContext("2d"),cut=(w)=>q.drawImage(paintedImpact,256,512,256,256,(224-w)/2,(224-w)/2,w,w);
+   cut(212);
+   q.globalCompositeOperation="source-in";q.fillStyle="#282029";q.fillRect(0,0,224,224);
+   q.globalCompositeOperation="destination-out";cut(151);
+   q.globalCompositeOperation="source-over";angularPressureStamp=plate;
+   const line=document.createElement("canvas");line.width=line.height=224;
+   const ink=line.getContext("2d"),stroke=(w)=>ink.drawImage(paintedImpact,256,512,256,256,(224-w)/2,(224-w)/2,w,w);
+   stroke(198);
+   ink.globalCompositeOperation="source-in";ink.fillStyle="#fff3b6";ink.fillRect(0,0,224,224);
+   ink.globalCompositeOperation="destination-out";stroke(163);
+   angularPressureStamp.getContext("2d").drawImage(line,0,0);
+  }
+  const u=(age-.016)/.1,w=(140+112*(1-(1-u)**2))*scale;
+  ctx.save();ctx.globalAlpha=Math.max(0,1-u)*.95;ctx.rotate(age*.8);
+  ctx.drawImage(angularPressureStamp,-w/2,-w/2,w,w);ctx.restore();
+ }
  function hardPop(ctx,f,age,scale,heavy){
-  if(age<0||age>=(heavy?.204:.169))return;
+  if(age<0||age>=(heavy?.327:.285))return;
   const clamp=x=>Math.max(0,Math.min(1,x));
   ctx.rotate((f.id%7-3)*.21);
-  // Drop a full-size painted angular flash on the first frame. No swelling ball
-  // or dissolve to smoke. The second cut breaks down rapidly, with a dark ink edge.
-  if(age<.062){
-   const first=age<.027;
+  // Small hand-painted ash strokes drift off the center only after the impact.
+  // Their neutral tone, upward travel and low alpha cannot read as a floor hazard.
+  if(age>.068&&age<.282){
+   const cuts=[[578,287,39,39],[630,339,32,40],[581,365,39,43]];
+   for(let k=0;k<cuts.length;k++){
+    const [sx,sy,sw,sh]=cuts[k],u=clamp((age-.066-k*.015)/(.183-k*.014));
+    if(u<=0||u>=1)continue;
+    const dir=k-1,w=(21+k*2+17*u)*scale;
+    ctx.save();ctx.globalAlpha=Math.min(1,u*5)*(1-u)*.37;
+    ctx.translate(dir*(30+26*u)*scale,-(16+51*u+(k%2)*7)*scale);
+    ctx.rotate(dir*.12+dir*u*.18);
+    ctx.filter="grayscale(1) brightness(1.36)";
+    ctx.drawImage(paintedImpact,sx,sy,sw,sh,-w/2,-w/2,w,w);
+    ctx.restore();
+   }
+  }
+  angularPressure(ctx,age,scale);
+  // Put the white-hot angular silhouette on screen immediately at its full size.
+  // Shrink the center before dropping it, and keep the existing hand-painted linework.
+  if(age<.146){
+   const first=age<.060,fade=first?1:Math.max(0,1-(age-.060)/.095);
+   const size=(first?164:126-(age-.060)*215)*scale;
    ctx.save();
-   ctx.globalAlpha=first?1:1-clamp((age-.027)/.035)*.69;
-   ctx.filter=first?"brightness(1.26) saturate(.69)":"brightness(1.13)";
-   paintImpact(ctx,2,first?1:0,(first?113:87)*scale);
-   ctx.restore();
+   ctx.globalAlpha=fade*.93;ctx.filter="brightness(.18) saturate(.32)";
+   paintImpact(ctx,2,first?1:0,size*1.11);
+   ctx.globalAlpha=fade;
+   ctx.filter=first?"brightness(1.42) saturate(.70)":"brightness(1.30) saturate(.80)";
+   paintImpact(ctx,2,first?1:0,size);ctx.restore();
   }
-  if(age<.02){
-   ctx.save();ctx.rotate(.8);ctx.globalAlpha=.94;ctx.filter="grayscale(.38) brightness(1.36)";
-   paintImpact(ctx,0,1,91*scale);ctx.restore();
+  if(age<.046){
+   ctx.save();ctx.rotate(.86);ctx.globalAlpha=1;ctx.filter="grayscale(.28) brightness(1.44)";
+   paintImpact(ctx,0,1,121*scale);ctx.restore();
   }
-  // Hand-painted jagged chips are already out at impact, not born from a cloud.
-  for(let j=0;j<(heavy?9:7);j++){
-   const hot=j<(heavy?5:4),u=clamp(age/(heavy?.192:.151));
-   if(u>=1)continue;
+  for(let j=0;j<(heavy?8:6);j++){
+   const hot=j<(heavy?3:2),u=clamp(age/(heavy?.231:.203));if(u>=1)continue;
    const theta=j*2.39996+(f.id%5)*.44,leap=1-(1-u)**3;
-   const dist=(22+(hot?63:48)*leap)*scale*(.87+(j%3)*.13);
-   ctx.save();ctx.globalAlpha=(1-u)**.65*(hot?1:.93);
-   ctx.translate(Math.cos(theta)*dist,Math.sin(theta)*dist+u*u*11*scale);
+   const dist=(26+(hot?74:63)*leap)*scale*(.87+(j%3)*.13);
+   ctx.save();ctx.globalAlpha=(1-u)**.63*(hot?1:.94);
+   ctx.translate(Math.cos(theta)*dist,Math.sin(theta)*dist+u*u*12*scale);
    ctx.rotate(theta+Math.PI/2+(hot?.07:1.4)*u);
-   ctx.filter=hot?"brightness(1.24)":"brightness(.84) saturate(.61)";
-   flightShard(ctx,hot,(hot?19:23)*scale*(1-.52*u));ctx.restore();
+   ctx.filter=hot?"brightness(1.37)":"brightness(.88) saturate(.61)";
+   flightShard(ctx,hot,(hot?18:27)*scale*(1-.53*u));ctx.restore();
   }
  }
  function barrelBlowout(ctx,f,p,family,beat){
   if(!imageReady(paintedImpact)||paintedImpact.naturalWidth!==768||paintedImpact.naturalHeight!==768)return false;
   if(family!=="barrel"&&family!=="turret")return false;
-  hardPop(ctx,f,f.age-Math.min(beat,2)*.032,family==="barrel"?1.66:1.24,true);
+  hardPop(ctx,f,f.age-Math.min(beat,2)*.032,family==="barrel"?1.36:1.08,true);
   return true;
  }
  function ordinaryPop(f){return f.kind==="death"&&f.life===.34&&f.size===130;}
@@ -22015,7 +22054,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function drawFX(ctx,g,layer,pose){
   const blastMemo=[];
   for(const f of g.fx){
-   if(f.age<0)continue;const family=paintedFXFamily(f),sheet=imageReady(paintedImpact);const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":sheet&&["barrel","barrelSatellite","turret","skill"].includes(family)?"ground":"front")!==layer)continue;
+   if(f.age<0)continue;const family=paintedFXFamily(f),sheet=imageReady(paintedImpact);const clean=g.definition?.design?.introCleanRead===true&&g.node?.displayId==="1-1";if(clean&&f.kind==="damage")continue;const number=["crit","damage","playerDamage"].includes(f.kind);if((number?"numbers":f.kind==="hurt"?"heroHurt":sheet&&ordinaryPop(f)?"pop":sheet&&["barrel","barrelSatellite","turret","skill"].includes(family)?"ground":"front")!==layer)continue;
    const p=Math.max(0,Math.min(.999,f.age/f.life)),size=f.kind==="zombieHit"?Math.min(clean?51:f.critical?77:61,f.size||24):f.size||24;
    ctx.save();const muzzle=f.kind==="muzzle"?C.weaponPose(g,g.hands[f.side],pose?.renderX??g.x,pose?.renderY??g.y):null;
    ctx.translate(muzzle?muzzle.mx:f.x,muzzle?muzzle.my:f.y);
@@ -22093,8 +22132,8 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(f.finishing&&p<.66){ctx.globalAlpha=Math.min(1,(.66-p)*4);ctx.fillStyle="#d5ffee";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=gameTextFont(20);outlineText(ctx,"물기!",0,-41-p*7,20);}
    }else if(f.kind==="zombieHit"){
     if(sheet){
-     const phase=p<.14?0:p<.33?1:2;
-     const w=Math.min(f.critical?57:44,size+2)*(phase===0?.90:phase===1?1.05:.85);
+     const phase=p<.19?0:p<.45?1:2;
+     const w=Math.min(f.critical?82:64,Math.max(56,size+12))*(phase===0?1.07:phase===1?1.12:.81);
      ctx.rotate((f.angle||0)+Math.PI);
      ctx.globalAlpha=phase<2?1:Math.max(0,1-p*1.15);
      if(phase<2)ctx.filter="brightness(1.44) saturate(.36)";
@@ -22143,9 +22182,22 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      ctx.globalAlpha=alpha;
     }
    }else if(f.kind==="hurt"){
-    ctx.rotate(f.angle||0);ctx.filter="brightness(1.3) saturate(1.55)";
-    const w=size*(.9+p*.24);fxFrame(ctx,combatFX.hurt,Math.min(3,Math.floor(p*4)),-w/2,-w/2,w,"hurt");
-    if(p<.28){ctx.globalAlpha=Math.max(.48,1-p*2);ctx.filter="brightness(1.31) saturate(.84)";const flash=w*.66;fxFrame(ctx,combatFX.hit,0,-flash/2,-flash/2,flash,"hit");}
+    const hitAge=f.age;
+    ctx.rotate((f.angle||0)+Math.PI);
+    if(sheet){
+     // Directional painted spikes, visibly distinct from white-gold death bursts.
+     const w=hitAge<.055?103:88;
+     ctx.globalAlpha=hitAge<.055?1:Math.max(0,1-(hitAge-.055)/.136);
+     ctx.save();ctx.filter="hue-rotate(306deg) saturate(1.26) brightness(1.18)";
+     paintImpact(ctx,0,hitAge<.092?0:2,w);ctx.restore();
+     if(hitAge<.066){
+      ctx.save();ctx.translate(-8,-3);ctx.globalAlpha=1;
+      ctx.filter="grayscale(.82) brightness(1.57)";paintImpact(ctx,0,0,59);ctx.restore();
+     }
+    }else{
+     ctx.filter="brightness(1.45) saturate(1.55)";
+     const w=122;fxFrame(ctx,combatFX.hurt,Math.min(3,Math.floor(p*4)),-w/2,-w/2,w,"hurt");
+    }
    }
    ctx.restore();
   }
@@ -22327,7 +22379,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
      token("!",q.x+Math.cos(turret.locked)*42,q.y+Math.sin(turret.locked)*42,"#ff9060",20);
     }}
    if(g.definition?.design?.arcadeBoss||g.definition?.design?.roadElite)drawArcadeBossTelegraph(ctx,g);
-   drawFX(ctx,g,"front",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud(t);
+   drawFX(ctx,g,"front",pose);drawFX(ctx,g,"pop",pose);drawFX(ctx,g,"heroHurt",pose);drawFX(ctx,g,"numbers",pose);for(const b of g.hostile)drawProjectile(ctx,b,true);updateHud(t);
    if(g.result){if(deathHold<(g.result==="won"?.95:.32)){deathHold+=dt;for(const f of g.fx)f.age+=dt;g.fx=g.fx.filter(f=>f.age<f.life);raf=requestAnimationFrame(frame);return;}end(g.result==="won");return;}raf=requestAnimationFrame(frame);
   }
   last=performance.now();updateHud();raf=requestAnimationFrame(frame);
@@ -22342,10 +22394,32 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
  function slotSound(kind){if(!prefs.sfx||!slotAudio||slotAudio.state!=="running")return;try{const ac=slotAudio,t=ac.currentTime;const notes=kind==="jackpot"?[[0,523,.13,.075],[.12,659,.13,.075],[.24,784,.15,.075],[.38,1047,.32,.10]]:kind==="pair"?[[0,520,.09,.05],[.10,780,.16,.06]]:kind==="stop"?[[0,150,.10,.11],[0,430,.055,.035]]:kind==="anticipate"?[[0,330,.14,.04],[.16,440,.19,.05]]:[[0,210,.023,.025]];
   for(const [offset,hz,duration,volume] of notes){const osc=ac.createOscillator(),gain=ac.createGain(),at=t+offset;osc.type=kind==="tick"?"triangle":kind==="stop"?"triangle":"sine";osc.frequency.setValueAtTime(hz,at);if(kind==="stop")osc.frequency.exponentialRampToValueAtTime(hz*.60,at+duration);gain.gain.setValueAtTime(.001,at);gain.gain.linearRampToValueAtTime(volume,at+.006);gain.gain.exponentialRampToValueAtTime(.001,at+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(at);osc.stop(at+duration+.01);}}catch{}}
  // Short original synthesized impacts. No per-bullet sound pileup; follow the existing SFX switch.
+ const ashSizzles=new WeakMap();
+ let lastAshSoundAt=-1;
+ function ashSizzle(ac,at){
+  if(at-lastAshSoundAt<.089)return;
+  lastAshSoundAt=at;
+  let buffer=ashSizzles.get(ac);
+  if(!buffer){
+   const n=Math.floor(ac.sampleRate*.103);
+   buffer=ac.createBuffer(1,n,ac.sampleRate);
+   const data=buffer.getChannelData(0);let seed=193681;
+   for(let i=0;i<n;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const p=i/n;data[i]=((seed>>>8)/8388608-1)*(1-p)**1.9;
+   }
+   ashSizzles.set(ac,buffer);
+  }
+  const tail=ac.createBufferSource(),shape=ac.createBiquadFilter(),gain=ac.createGain();
+  tail.buffer=buffer;shape.type="bandpass";shape.Q.value=.74;
+  shape.frequency.setValueAtTime(2900,at);shape.frequency.exponentialRampToValueAtTime(1300,at+.10);
+  gain.gain.value=.076;tail.connect(shape);shape.connect(gain);gain.connect(ac.destination);tail.start(at+.018);
+ }
  function battleImpactSound(kind,count){
   if(!prefs.sfx||!slotAudio||slotAudio.state!=="running")return;
   try{
    const ac=slotAudio,t=ac.currentTime;
+   if(kind==="pop"||kind==="blast")ashSizzle(ac,t);
    const beats=kind==="bite"?[[0,830,410,.044,.044],[.028,460,160,.034,.048]]:kind==="boss"?[[0,165,60,.15,.12],[.095,102,39,.19,.10]]:
     kind==="pop"?[[0,260,91,.059,.075],[0,1040,420,.018,.036]]:
     kind==="blast"?Array.from({length:Math.min(3,count)},(_,i)=>[i*.041,143+i*20,54+i*7,.105,.081]):
