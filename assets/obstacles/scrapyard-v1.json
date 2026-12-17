@@ -1,0 +1,38 @@
+{
+  "small": {
+    "cellWidth": 256,
+    "cellHeight": 256,
+    "columns": 3,
+    "rows": 3,
+    "names": [
+      "scrap_locker",
+      "tire_stack",
+      "road_roller",
+      "ticket_box",
+      "cable_reel",
+      "rock_barrow",
+      "hydrant",
+      "lion_stone",
+      "field_radio"
+    ],
+    "decals": []
+  },
+  "wide": {
+    "cellWidth": 512,
+    "cellHeight": 256,
+    "columns": 2,
+    "rows": 3,
+    "names": [
+      "guardrail",
+      "taxi_wreck",
+      "station_gate",
+      "ore_cart",
+      "loose_cable",
+      "tools_flat"
+    ],
+    "decals": [
+      "loose_cable",
+      "tools_flat"
+    ]
+  }
+}
