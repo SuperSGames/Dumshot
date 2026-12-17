@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.69";
+  const version="5.70";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20116,6 +20116,12 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   if(labPreviewMode&&labPreviewFingerprints["1-1"]==="d6b86a03"&&fingerprint(stageData["1-1"])==="d6b86a03"){
    const old=stageData["1-1"],d={...old,design:{...old.design,mobVitals:{"walker":{"24":23,"66":58,"86":24,"125":24,"154":62,"214":25,"242":57,"262":24,"299":25,"324":60,"483":25,"527":27,"716":66,"758":64,"815":25,"851":72,"1046":26,"1192":68,"1222":25,"1436":66,"1493":71,"1522":25,"1661":69,"1673":26,"1764":72},"runner":{"410":22,"453":23,"488":24,"523":22,"557":23,"761":23,"803":23,"1263":56,"1476":57,"1632":58,"1742":60}}}};
    if(fingerprint(d)==="4c503b9b"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="4c503b9b";}
+  }
+  // 1-1 clowns: another hit of endurance, without increasing incoming damage.
+  if(labPreviewMode&&labPreviewFingerprints["1-1"]==="4c503b9b"&&fingerprint(stageData["1-1"])==="4c503b9b"){
+   const old=stageData["1-1"];
+   const d={...old,design:{...old.design,mobVitals:{...old.design.mobVitals,clown:{"441":146,"608":154,"1163":154,"1652":138},walker:{...old.design.mobVitals.walker,...{"66":72,"154":76,"324":74,"1493":85}}}}};
+   if(fingerprint(d)==="3acf6652"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="3acf6652";}
   }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
