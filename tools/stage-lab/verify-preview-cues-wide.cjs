@@ -1,20 +1,33 @@
-// Replay the shortest open paths with rewards, shops, and persisted saves from the preview engine.
-// Usage: node tools/stage-lab/verify-preview-cues-wide.cjs [index.html] [--all] [--fail-on-idle]
+// Replay legally connected shortest paths, then bounded alternatives only after failures.
+// Usage: node tools/stage-lab/verify-preview-cues-wide.cjs [index.html] [--quick] [--predecessor-retries=0..8] [--fail-on-gate]
 // RNG fixtures choose legal rolls; their occurrence rates are not estimated here.
 // Each named policy is just one reachable route, not a certificate for every build.
-const fs=require('node:fs'),p=require('node:path'),vm=require('node:vm'),a=require('node:assert/strict');
+const fs=require('node:fs'),p=require('node:path'),vm=require('node:vm'),a=require('node:assert/strict'),crypto=require('node:crypto');
 const args=process.argv.slice(2), input=args.find(x=>!x.startsWith('--'))||p.join(__dirname,'../../index.html');
-const html=fs.readFileSync(input,'utf8'), assets=process.env.DUMSHOT_ASSET_ROOT||p.dirname(input);
-for(const [,src] of html.matchAll(/<script src="\/(assets\/lab\/region-catalog-506-v1\/[^"]+)"/g))
- vm.runInThisContext(fs.readFileSync(p.join(assets,src),'utf8'));
+const retryFlags=args.filter(x=>x.startsWith('--predecessor-retries'));
+a(retryFlags.length<=1&&(!retryFlags.length||/^--predecessor-retries=[0-8]$/.test(retryFlags[0])),'use --predecessor-retries=0..8');
+const retries=retryFlags.length?Number(retryFlags[0].at(-1)):4;
+const sha256=v=>crypto.createHash('sha256').update(v).digest('hex');
+const html=fs.readFileSync(input,'utf8'), assets=process.env.DUMSHOT_ASSET_ROOT||p.dirname(input),catalog=[];
+for(const [,src] of html.matchAll(/<script src="\/(assets\/lab\/region-catalog-506-v1\/[^"]+)"/g)){
+ const content=fs.readFileSync(p.join(assets,src),'utf8');catalog.push([src,sha256(content)]);vm.runInThisContext(content);
+}
 const engine=html.split('<script>')[1].split('})();(function mount(C)')[0];
 const mark=(s,from,to)=>{a.equal(s.split(from).length,2,'runtime probe signature changed');return s.replace(from,to);};
 let probe=mark(engine,'function launchHostile(g,b,propCue=""){','function launchHostile(g,b,propCue=""){if(g.trace&&b.heavyWarning)g.trace.push({event:"attack-emission",tick:g.tick,source:b.source,heavy:true,radius:b.radius,speed:Math.hypot(b.vx,b.vy)});');
 probe=mark(probe,'event:"arcade-warning",key:e.arcadeVolley.key','event:"arcade-warning",source:e.uid,key:e.arcadeVolley.key');
 const C=new Function(probe.replace("return {playtestHasCatalog:","return {createBattle,playtestHasCatalog:")+'})();return C;')();
 const map=C.atlasGrow(50,180,0,18).items.map(v=>v.n);
-const requested=process.env.STAGES?.split(',').filter(Boolean);
-const positions=requested?.map(stage=>{const pos=map.findIndex(n=>n.displayId===stage);a(pos>=0,'Stage unavailable in this preview: '+stage);return pos;});
+const requested=process.env.STAGES?.split(',').map(x=>x.trim()).filter(Boolean);
+if(requested){
+ a(requested.length>0,'STAGES needs at least one display number');
+ a(new Set(requested).size===requested.length,'STAGES contains duplicate display numbers');
+}
+const positions=requested?.map(stage=>{
+ const pos=map.findIndex(n=>n.displayId===stage);a(pos>=0,'Stage unavailable in this preview: '+stage);
+ a(C.stageDefinition(map[pos].id),'No authored definition for requested stage: '+stage);
+ return pos;
+});
 const regionCap=positions?.length?Math.max(1,...positions.map(pos=>map[pos].chapter)):1;
 const nodes=map.filter(n=>n.chapter<=regionCap&&C.stageDefinition(n.id)),save=C.blank();save.seed=50;
 if(requested)console.error(JSON.stringify({auditStages:requested,reachableMapNodes:nodes.length}));
@@ -64,7 +77,9 @@ function replay(n,state,mode,definition){
 
 // Adapter: invoke the existing regional-growth runner with real preview definitions.
 // Nothing in the preview or its saves is written by the lab.
-const factory=require(process.env.DUMSHOT_GROWTH_RUNNER||'./preview-growth-adapter.cjs').factory;
+const runner=require.resolve(process.env.DUMSHOT_GROWTH_RUNNER||'./preview-growth-adapter.cjs');
+const factory=require(runner).factory;
+const manifest={htmlSha256:sha256(html),catalogSha256:sha256(JSON.stringify(catalog)),runnerSha256:sha256(fs.readFileSync(runner)),plannerSha256:sha256(fs.readFileSync(require.resolve('./predecessor-alternates.cjs')))};
 const byId=new Map(nodes.map(n=>[n.id,n]));
 const authored=new Map(nodes.map(n=>[n.id,C.stageDefinition(n.id)]));
 const sourceHash=Object.fromEntries(nodes.map(n=>[n.id,C.fingerprint(authored.get(n.id))]));
@@ -100,13 +115,24 @@ const lab=factory(C,{key:b=>JSON.stringify(b),build},raw=>({definition:authored.
       roadEliteKilled:g.roadEliteKilled,hp:g.hp,...(g.openingCoins?{openingCoins:g.openingCoins}:{})};
    }
  });
-const L=require('./attack-cue-repair.cjs'),crypto=require('node:crypto');
+const L=require('./attack-cue-repair.cjs');
 const select=requested??nodes.map(n=>n.displayId);
 const useAlternates=args.includes('--alternate-growth');
-const keyRow=r=>JSON.stringify([r.mode,r.policy,r.shopSeed,r.route]);
-const sha=crypto.createHash('sha256').update(html).digest('hex');
+const keyRow=r=>JSON.stringify([r.mode,r.policy,r.shopSeed,r.predecessors??r.route]);
+const growthOptions={shortestOnly:!useAlternates,predecessorRetries:retries};
+const pathSummary=({policy,mode,shopSeed,predecessors,coins,ledger})=>({policy,mode,shopSeed,predecessors,coins,
+ purchases:ledger.reduce((n,q)=>n+q.purchases.length,0)});
+const verifiedModes=new Set(['shortest','fallback']),terminals=new Set();
+const failGate=args.includes('--fail-on-gate'),failIdle=args.includes('--fail-on-idle');
+function terminal(stage,status,fields,{gateOK,idleOK}){
+ a(!terminals.has(stage),'Duplicate terminal result: '+stage);terminals.add(stage);
+ if(failGate&&!gateOK||failIdle&&!idleOK)process.exitCode=1;
+ console.log(JSON.stringify({stage,status,terminal:true,...fields}));
+}
 const inject=args.includes('--holdout-missing-radius');
 if(inject&&process.env.PROPOSALS)throw Error('Fault injection never emits deployable proposals');
+if(process.env.PROPOSALS)for(const stage of select)
+ for(const suffix of ['','.tmp'])a(!fs.existsSync(p.join(process.env.PROPOSALS,stage+'.proposal.json'+suffix)),'Use a fresh proposal directory to avoid stale evidence: '+stage);
 for(const d of drafts){
  const n=byId.get(d.id);let def=authored.get(d.id);
  if(!select.includes(n.displayId))continue;
@@ -114,20 +140,23 @@ for(const d of drafts){
   a(def.design?.arcadeBoss?.heavyRadius>0,'held-out stage must have a working original radius');
   def=structuredClone(def);delete def.design.arcadeBoss.heavyRadius;
  }
- const baseline=lab.audit(d,def,{shortestOnly:!useAlternates});
- const mandatory=baseline.rows.filter(r=>r.mode==='shortest');
- const alternates=baseline.rows.filter(r=>r.mode!=='shortest'&&r.answer?.result==='won'&&r.idle?.result==='lost');
+ const baseline=lab.audit(d,def,growthOptions);
+ const mandatory=baseline.rows.filter(r=>verifiedModes.has(r.mode));
+ const shortest=mandatory.filter(r=>r.mode==='shortest').length;
+ const recovered=mandatory.length-shortest;
+ const growth={shortest,recovered,predecessorRetries:retries,policyPaths:mandatory.map(pathSummary),attempts:baseline.attempts};
+ const alternates=baseline.rows.filter(r=>r.mode==='extended'&&r.answer?.result==='won'&&r.idle?.result==='lost');
  const failed=baseline.errors.filter(e=>e.mode!=='extended').map(({policy,reason,predecessor,error,missing})=>({policy,reason,predecessor,error,missing}));
  if(failed.length||!mandatory.length){
-   console.log(JSON.stringify({stage:n.displayId,base:sourceHash[d.id],status:'GROWTH_PATH_BLOCKED',shortest:mandatory.length,failed,selected:null}));
+   terminal(n.displayId,'GROWTH_PATH_BLOCKED',{base:sourceHash[d.id],...growth,failed,selected:null},{gateOK:false,idleOK:false});
    continue;
  }
  const reports=baseline.rows.map(r=>({trace:r.answer?.trace??[],until:r.answer?.tick??0}));
  const issues=L.inspect(def,reports),variants=L.propose(def,issues);
- console.log(JSON.stringify({stage:n.displayId,base:sourceHash[d.id],issues,candidates:variants.length,shortest:mandatory.length,alternate:alternates.length}));
+ console.log(JSON.stringify({stage:n.displayId,base:sourceHash[d.id],issues,candidates:variants.length,...growth,alternate:alternates.length}));
  const qualify=[];
  for(const proposal of variants){
-  const proof=lab.audit(d,proposal.definition,{shortestOnly:!useAlternates});
+  const proof=lab.audit(d,proposal.definition,growthOptions);
   const byKey=new Map(proof.rows.map(r=>[keyRow(r),r]));
   let gate;
   if([...mandatory,...alternates].some(r=>!byKey.has(keyRow(r))))gate={pass:false,reason:'MISSING_PREVIOUSLY_VERIFIED_ROUTE'};
@@ -142,9 +171,17 @@ for(const d of drafts){
  if(top&&process.env.PROPOSALS){
   const file=p.join(process.env.PROPOSALS,n.displayId+'.proposal.json');
   const discard=({trace,...rest})=>rest;
-  const rows=top.proof.rows.filter(r=>r.mode==='shortest').map(r=>({...r,answer:discard(r.answer),idle:discard(r.idle)}));
-  const result={stage:n.displayId,rawId:d.id,base:sourceHash[d.id],sourceSha256:sha,candidate:{id:top.proposal.id,pass:true,definition:top.proposal.definition,rows},evidence:top.gate};
-  fs.writeFileSync(file+'.tmp',JSON.stringify(result,null,2)+'\n');fs.renameSync(file+'.tmp',file);
+  const rows=top.proof.rows.filter(r=>verifiedModes.has(r.mode)).map(r=>({...r,answer:discard(r.answer),idle:discard(r.idle)}));
+  const result={stage:n.displayId,rawId:d.id,base:sourceHash[d.id],sourceSha256:manifest.htmlSha256,growthSource:manifest,growth,candidate:{id:top.proposal.id,pass:true,definition:top.proposal.definition,rows},evidence:top.gate};
+  fs.writeFileSync(file+'.tmp',JSON.stringify(result,null,2)+'\n',{flag:'wx'});fs.renameSync(file+'.tmp',file);
  }
- console.log(JSON.stringify({stage:n.displayId,selected:top?.proposal.id??null}));
+ const checked=top?top.proof.rows.filter(r=>verifiedModes.has(r.mode)):mandatory;
+ const outcomes=checked.map(r=>({policy:r.policy,shopSeed:r.shopSeed,mode:r.mode,active:r.answer?.result??null,idle:r.idle?.result??null}));
+ const idleOK=outcomes.length>0&&outcomes.every(r=>r.idle==='lost'),gateOK=idleOK&&outcomes.every(r=>r.active==='won');
+ terminal(n.displayId,gateOK?'AUDITED':'TARGET_GATE_FAILED',{selected:top?.proposal.id??null,outcomes},{gateOK,idleOK});
+}
+const missingTerminals=select.filter(stage=>!terminals.has(stage));
+if(missingTerminals.length){
+ console.error(JSON.stringify({status:'MISSING_TERMINAL_RESULTS',stages:missingTerminals}));
+ if(failGate||failIdle)process.exitCode=1;
 }
