@@ -31,11 +31,14 @@ const positions=requested?.map(stage=>{
 const regionCap=positions?.length?Math.max(1,...positions.map(pos=>map[pos].chapter)):1;
 const nodes=map.filter(n=>n.chapter<=regionCap&&C.stageDefinition(n.id)),save=C.blank();save.seed=50;
 if(requested)console.error(JSON.stringify({auditStages:requested,reachableMapNodes:nodes.length}));
+const {inspectCombat,movementSearchStatus}=require('./combat-diagnose.cjs');
+const {generateMovementRoutes}=require('./movement-route-candidates.cjs');
 function replay(n,state,mode,definition){
  const deadSources=new Set();
  const g=definition?C.createBattle(state,'stage',n,definition):C.start(state,'stage',n);a(g,'Shortest path must actually be open');
  g.labNoFX=true;g.trace=[];
  const route=g.definition.route;let i=0, first=null,drift=0, minHp=g.hp, minBeforePickup=g.hp, followed=false;
+ const damage=[];let pathNearBlocked=0;
  while(g.tick<7200&&!g.result){
   if(mode!=='idle'){
    while(route[i+1]?.[0]<=g.tick)i++;[,g.targetX,g.targetY]=route[i];
@@ -63,7 +66,11 @@ function replay(n,state,mode,definition){
     if(y>=35&&y<=625&&!C.blocked(g,x,y)) {g.targetX=x;g.targetY=y;}
    }
   }
-  C.step(g,C.TICK);for(const t of g.turrets)if(t.hp<=0&&!deadSources.has(t.id)){deadSources.add(t.id);g.trace.push({event:'attack-source-removed',source:t.id,tick:g.tick});}minHp=Math.min(minHp,g.hp);if(g.trace.at(-1)?.event==="recovery-collect"||g.stagePotionDropped&&!g.stagePotion)followed=true;if(!followed)minBeforePickup=Math.min(minBeforePickup,g.hp);
+  if(mode!=='idle'&&g.tick%20===0&&C.blocked(g,g.targetX,g.targetY))pathNearBlocked++;
+  const lastHp=g.hp;
+  C.step(g,C.TICK);
+  if(g.hp<lastHp-.5)damage.push({tick:g.tick,x:Math.round(g.x),y:Math.round(g.y),weight:Math.round(lastHp-g.hp)});
+  for(const t of g.turrets)if(t.hp<=0&&!deadSources.has(t.id)){deadSources.add(t.id);g.trace.push({event:'attack-source-removed',source:t.id,tick:g.tick});}minHp=Math.min(minHp,g.hp);if(g.trace.at(-1)?.event==="recovery-collect"||g.stagePotionDropped&&!g.stagePotion)followed=true;if(!followed)minBeforePickup=Math.min(minBeforePickup,g.hp);
   const boss=g.enemies.find(e=>e.type==='boss');
   if(boss){
    first??={tick:g.tick,x:boss.x,y:boss.y,distance:g.distance,regular:g.enemies.filter(e=>e!==boss&&!e.finaleEscort).length};
@@ -72,14 +79,14 @@ function replay(n,state,mode,definition){
  }
  return {g,result:g.result,hp:g.hp,minHp,minBeforePickup,max:g.maxHp,tick:g.tick,first,drift,
    waves:g.trace.filter(e=>['finale-support','finale-reserve'].includes(e.event)).length,
-   warnings:g.trace.filter(e=>e.event==='arcade-warning').length};
+   warnings:g.trace.filter(e=>e.event==='arcade-warning').length,diagnostic:inspectCombat(g,{minHp,damage,pathNearBlocked})};
 }
 
 // Adapter: invoke the existing regional-growth runner with real preview definitions.
 // Nothing in the preview or its saves is written by the lab.
 const runner=require.resolve(process.env.DUMSHOT_GROWTH_RUNNER||'./preview-growth-adapter.cjs');
 const factory=require(runner).factory;
-const manifest={htmlSha256:sha256(html),catalogSha256:sha256(JSON.stringify(catalog)),runnerSha256:sha256(fs.readFileSync(runner)),plannerSha256:sha256(fs.readFileSync(require.resolve('./predecessor-alternates.cjs')))};
+const manifest={htmlSha256:sha256(html),verifierSha256:sha256(fs.readFileSync(__filename)),diagnosticSha256:sha256(fs.readFileSync(require.resolve('./combat-diagnose.cjs'))),catalogSha256:sha256(JSON.stringify(catalog)),runnerSha256:sha256(fs.readFileSync(runner)),plannerSha256:sha256(fs.readFileSync(require.resolve('./predecessor-alternates.cjs')))};
 const byId=new Map(nodes.map(n=>[n.id,n]));
 const authored=new Map(nodes.map(n=>[n.id,C.stageDefinition(n.id)]));
 const sourceHash=Object.fromEntries(nodes.map(n=>[n.id,C.fingerprint(authored.get(n.id))]));
@@ -89,7 +96,7 @@ const drafts=nodes.map(n=>({id:n.id,gridCols:5,combatProfile:'hybrid-v2',progres
 const run=(d,def,state,mode)=>{
  const q=replay(byId.get(d.id),structuredClone(state),mode,def);
  const pass=mode==='idle'?q.result==='lost':q.result==='won';
- return {trace:q.g.trace,passed:pass,result:q.result,reason:pass?null:mode==='idle'&&q.result==='won'?'IDLE_CLEAR':'REPLAY_'+String(q.result),hp:q.hp,minHp:q.minHp,minBeforePickup:q.minBeforePickup,max:q.max,tick:q.tick,shots:q.g.trace.filter(e=>e.event==='launch').length,coil:q.g.trace.filter(e=>e.event==='zone'&&e.kind==='pulse').map(e=>[e.tick,e.hit,e.blocked,e.clearance]),drops:q.g.trace.filter(e=>e.event==='recovery-drop').length,heals:q.g.trace.filter(e=>e.event==='recovery-collect').length};
+ return {trace:q.g.trace,diagnostic:q.diagnostic,passed:pass,result:q.result,reason:pass?null:mode==='idle'&&q.result==='won'?'IDLE_CLEAR':'REPLAY_'+String(q.result),hp:q.hp,minHp:q.minHp,minBeforePickup:q.minBeforePickup,max:q.max,tick:q.tick,shots:q.g.trace.filter(e=>e.event==='launch').length,coil:q.g.trace.filter(e=>e.event==='zone'&&e.kind==='pulse').map(e=>[e.tick,e.hit,e.blocked,e.clearance]),drops:q.g.trace.filter(e=>e.event==='recovery-drop').length,heals:q.g.trace.filter(e=>e.event==='recovery-collect').length};
 };
 const lab=factory(C,{key:b=>JSON.stringify(b),build},raw=>({definition:authored.get(raw.id),unsupported:[]}),
  (d,def,s)=>run(d,def,s,'idle'),(d,def,s)=>run(d,def,s,'route'),()=>drafts,{
@@ -176,9 +183,29 @@ for(const d of drafts){
   fs.writeFileSync(file+'.tmp',JSON.stringify(result,null,2)+'\n',{flag:'wx'});fs.renameSync(file+'.tmp',file);
  }
  const checked=top?top.proof.rows.filter(r=>verifiedModes.has(r.mode)):mandatory;
- const outcomes=checked.map(r=>({policy:r.policy,shopSeed:r.shopSeed,mode:r.mode,active:r.answer?.result??null,idle:r.idle?.result??null}));
+ const outcomes=checked.map(r=>({policy:r.policy,shopSeed:r.shopSeed,mode:r.mode,active:r.answer?.result??null,idle:r.idle?.result??null,
+  ...(r.answer?.diagnostic&&r.answer.result!=='won'?{whyActive:r.answer.diagnostic}:{}),
+  ...(r.idle?.diagnostic&&r.idle.result!=='lost'?{whyIdle:r.idle.diagnostic}:{})}));
  const idleOK=outcomes.length>0&&outcomes.every(r=>r.idle==='lost'),gateOK=idleOK&&outcomes.every(r=>r.active==='won');
- terminal(n.displayId,gateOK?'AUDITED':'TARGET_GATE_FAILED',{selected:top?.proposal.id??null,outcomes},{gateOK,idleOK});
+ const movementSearch=movementSearchStatus(outcomes);
+ if(args.includes('--movement-witnesses')&&movementSearch==='ROUTE_SEARCH_ELIGIBLE'){
+  const trace=outcomes.flatMap(r=>r.whyActive?.hits??[]);
+  let tested=0,qualified=null;
+  try {
+   const candidates=generateMovementRoutes({route:def.route,trace,limit:8,bounds:{minX:0,maxX:414,minY:0,maxY:680}});
+   for(const candidate of candidates){
+    const proof=lab.audit(d,{...def,route:candidate.route},growthOptions);
+    const outcomesByPolicy=new Map(proof.rows.filter(r=>verifiedModes.has(r.mode)).map(r=>[keyRow(r),r]));
+    const passes=mandatory.length>0&&mandatory.every(r=>{
+     const p=outcomesByPolicy.get(keyRow(r));return p?.answer?.result==='won'&&p?.idle?.result==='lost';
+    });
+    tested++;
+    if(passes){qualified={...candidate,passes:mandatory.length};break;}
+   }
+   console.log(JSON.stringify({stage:n.displayId,event:'MOVEMENT_WITNESS_DIAGNOSTIC',tested,qualified,disposition:'not-installable'}));
+  }catch(e){console.log(JSON.stringify({stage:n.displayId,event:'MOVEMENT_WITNESS_DIAGNOSTIC',tested,qualified:null,disposition:'not-installable',error:String(e.message??e)}));}
+ }
+ terminal(n.displayId,gateOK?'AUDITED':'TARGET_GATE_FAILED',{selected:top?.proposal.id??null,outcomes,movementSearch},{gateOK,idleOK});
 }
 const missingTerminals=select.filter(stage=>!terminals.has(stage));
 if(missingTerminals.length){

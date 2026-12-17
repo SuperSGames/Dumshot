@@ -5,14 +5,16 @@ const source=`<script>const C=(function(){
  function createBattle(){throw Error("fixture must not run live combat");}
  function cue(e){return {event:"arcade-warning",key:e.arcadeVolley.key};}
  const n={id:'1-1',displayId:'1-1',chapter:1},missing={id:'1-2',displayId:'1-2',chapter:1};
- const def={spawns:[],turrets:[],route:[[0,15,15]]};
+ const def={spawns:[],turrets:[],route:[[0,207,460],[60,207,460],[170,207,460]]};
  return {playtestHasCatalog:true,atlasGrow:()=>({items:[{n},{n:missing}]}),stageDefinition:id=>id===n.id?def:null,blank:()=>({}),fingerprint:()=> 'test'};
 })();(function mount(C){})();</script>`;
-const fixture=`exports.factory=()=>({audit:()=>{
+const fixture=`exports.factory=()=>({audit:(d,def)=>{
  const mode=process.env.TEST_PATH;
  if(mode==='blocked')return {rows:[],errors:[{mode:'shortest',policy:'save',reason:'GROWTH_PATH_REPLAY_FAILED',predecessor:'1-0'}]};
  return {errors:[], rows:['save','pistol-skills'].map(policy=>({policy,mode:'shortest',shopSeed:42,ledger:[],predecessors:[],coins:0,
-  answer:{result:mode==='active'?'lost':'won',trace:[]},idle:{result:mode==='idle'?'won':'lost'}}))};
+  answer:{result:(mode==='active'||mode==='movement'&&def.route.length===3)?'lost':'won',trace:[],
+   ...(mode==='movement'?{diagnostic:{hits:[{tick:97,x:210,y:460,weight:25}]}}:{})},
+  idle:{result:mode==='idle'?'won':'lost'}}))};
 }});`;
 function run(stage,mode,...flags){
  const dir=fs.mkdtempSync(p.join(os.tmpdir(),'dumshot-growth-cli-'));
@@ -36,4 +38,16 @@ test('real CLI gate is opt-in, closed on blocked paths or active/idle failures, 
   const rows=r.rows.filter(x=>x.terminal);a.equal(rows.length,1);a.equal(rows[0].status,status);a.equal(rows[0].selected,null);
  }
  a.equal(run('1-1','blocked').status,0,'reports remain default');a.equal(run('1-1','idle','--fail-on-idle').status,1);
+});
+
+test('movement witnesses never turn an original failed or idle-clear gate into an installable result',()=>{
+ const yes=run('1-1','movement','--movement-witnesses','--fail-on-gate');
+ a.equal(yes.status,1);
+ const d=yes.rows.find(r=>r.event==='MOVEMENT_WITNESS_DIAGNOSTIC');
+ a(d?.qualified);a.equal(d.qualified.passes,2);a.equal(d.disposition,'not-installable');
+ const r=yes.rows.find(r=>r.terminal);a.equal(r.status,'TARGET_GATE_FAILED');a.equal(r.selected,null);
+ const no=run('1-1','idle','--movement-witnesses','--fail-on-gate');
+ a.equal(no.status,1);
+ a(!no.rows.some(x=>x.event==='MOVEMENT_WITNESS_DIAGNOSTIC'));
+ a.equal(no.rows.find(x=>x.terminal).movementSearch,'IDLE_CLEAR_REQUIRES_ENCOUNTER_CHANGE');
 });
