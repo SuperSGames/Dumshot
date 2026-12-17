@@ -619,7 +619,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.85";
+  const version="5.86";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20221,6 +20221,18 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const v=stageData["1-2"],next={...v,design:{...v.design,roadElite:{...v.design.roadElite,...{"atk":0.24,"heavyFraction":0.24,"heavyRadius":7,"heavySpeed":187,"nearMuzzle":13}}}};
    if(fingerprint(next)==="17f36590"){stageData["1-2"]=next;labPreviewFingerprints["1-2"]="17f36590";}
   }
+  // Shortcut 1-7: ranged pressure on the road, then a separate fixed-position finale.
+  if(labPreviewMode&&labPreviewFingerprints["3-2"]==="871cf04f"&&fingerprint(stageData["3-2"])==="871cf04f"){
+   const d=stageData["3-2"];
+   const dart=(tick,side,y)=>[tick,"clown",side,y,{motion:"straight",attack:"aimed",group:"17-flank-"+tick,member:0,heading:side<0?0:180,speedFactor:1.75,amplitude:0,period:5,activeSeconds:1.2,windup:.64,cooldown:1.88,count:1,spread:0,bulletSpeed:192,radius:5,life:3.2,damageFactor:1.28,aimMode:"track",aimAngle:90,range:520}];
+   const spawns=d.spawns.map(row=>row[0]===664?dart(664,-16,240):row[0]===1254?dart(1254,430,245):row[0]===1558?dart(1558,-16,290):row);
+   spawns.push([Math.ceil(d.duration*60),"boss",207,84,{motion:"stationary",screenPattern:true}]);
+   const design={...d.design,finalBossPhase:1,mobVitals:{...d.design.mobVitals,clown:{664:85,1254:105,1558:95}},
+    arcadeBoss:{style:"split-lock",stationary:true,name:"폐차장 대장",entry:12,windup:[34,34],recover:.66,atk:.29,trackAbove:true,firstLock:true,heavyFraction:.26,heavySpeed:248,heavyRadius:8,nearMuzzle:13},
+    bossSupports:{bossHp:1.48,waves:[{warning:-32,arrive:0,units:[["walker",-16,224],["runner",430,289]]},{warning:97,arrive:126,units:[["runner",-16,327],["walker",430,220]]}],reserve:{repeat:true,wait:40,units:[["walker",-16,246],["runner",430,333]]}}};
+   const next={...d,spawns,bossEncounter:true,design};
+   stageData["3-2"]=next;labPreviewFingerprints["3-2"]=fingerprint(next);
+  }
   const playtestFingerprints={"1-1":"99f79e4c","1-3":"7ac5ea2f","1-2":"c47845f7","2-2":"55555893","2-1":"c7cb89c6","4-1":"6d071725","3-4":"43d39d8b","4-3":"d686da54","3-3":"04605081","9-1":"ac083819","6-3":"3ab99fd4","3-1":"a2ad2b23","7-3":"ca416d2b","8-3":"e2d72e7c","5-3":"ea5b7eaa","7-0":"249e1fd8","7-4":"06c6b1d6","9-2":"2845590e","8-4":"26ada51b","7-2":"8bc8d08a","6-0":"7c2c3ff9","9-3":"9d24c6b6","5-1":"0e601791","10-2":"d6795aba"}; // 24 region-one playtest stages; NOT certified
   const playable=id=>labPreviewMode?labPreviewFingerprints[id]===fingerprint(stageData[id]||null):certified.has(id)||playtestFingerprints[id]===fingerprint(stageData[id]||null);
   const stageDefinition=id=>stageData[id]||null;
@@ -20878,6 +20890,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
   function enemyMotion(g,e,dt){const b=e.behavior,age=(g.tick-e.bornTick)/60;
     const p=arcadeBoss(g,e);
     if(p){
+      if(p.stationary)return true;
       const age=g.tick-e.bornTick;
       e.arcadeY??=e.y;e.arcadeX??=e.x;
       if(age<=p.entry){
@@ -21215,7 +21228,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
     if(g.finaleReserveAt===undefined&&!g.enemies.some(e=>e.hp>0&&e.finaleEscort))
      g.finaleReserveAt=g.tick+profile.reserve.wait;
     if(g.finaleReserveAt!==g.tick)return;
-    g.finaleReserveAt=0;
+    g.finaleReserveAt=profile.reserve.repeat?undefined:0;
     for(const [type,x,y] of profile.reserve.units){
      spawn(g,type,[g.tick,type,x,y]);
      const escort=g.enemies.at(-1);escort.finaleEscort=true;escort.speed*=.76;escort.damage*=.66;escort.hp*=.83;escort.maxHp=escort.hp;
