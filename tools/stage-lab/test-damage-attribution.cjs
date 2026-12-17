@@ -26,3 +26,10 @@ test('unknown engine signatures do not produce a falsely instrumented result',()
  a.throws(()=>instrumentDamage('function unrelated(){}'),/damage probe signature/);
  a.deepEqual(summarizeDamage([{event:'hit',source:'unproven'}]).sources,[]);
 });
+test('counterfactual affects only named damage during its window on the target, never predecessor saves',()=>{
+ const f={stage:'2-1',kinds:['contact'],factor:.5,throughTick:100};
+ const run=(tick,stage)=>{const g={hp:50,tick,node:{displayId:stage},stats:{armor:.5},threats:{},poison:[],trace:[]};
+  new Function('hurtFX','g','args',instrumentDamage(fixture,f)+';probe(g,...args)')(()=>{},g,[{damage:4},{poison:2,source:'t'},null,{damage:8,uid:'e'},6,{armor:.5}]);return g.hp;};
+ a.equal(run(86,'2-1'),40);a.equal(run(101,'2-1'),36);a.equal(run(86,'1-1'),36);
+ a.throws(()=>instrumentDamage(fixture,{...f,factor:0}),/invalid damage counterfactual/);
+});
