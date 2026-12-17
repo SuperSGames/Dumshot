@@ -21,16 +21,17 @@ if(probeProfiles){
  a(probeProfiles.length>=1&&probeProfiles.length<=3&&new Set(probeProfiles).size===probeProfiles.length&&(requiredPressure||probeProfiles.every(x=>extraProfiles.has(x))),'probe needs 1–3 distinct nonrequired weapon/skill policies');
  a(!process.env.PROPOSALS&&!args.some(x=>['--fail-on-gate','--fail-on-idle','--counterplay-witnesses','--movement-witnesses','--holdout-missing-radius','--alternate-growth'].includes(x)),'profile probes are read-only diagnostics, not proof gates or candidate writers');
 }
-const attribution=requiredPressure||args.includes('--damage-attribution');
+const cohortScout=args.includes('--scout-transform=required-cohort');
+const attribution=requiredPressure||cohortScout||args.includes('--damage-attribution');
 const room=args.includes('--warning-room');
 if(room)a(!!probeProfiles,'warning room is read-only');
 const roomProbe=room?require('./warning-room.cjs'):null;
 
-if(attribution)a(!!probeProfiles,'damage attribution is a read-only profile diagnostic');
+if(attribution)a(!!probeProfiles||cohortScout,'damage attribution is a read-only profile diagnostic');
 const damageProbe=attribution?require('./damage-attribution.cjs'):null;
 const savedProbeFiles=args.filter(x=>x.startsWith('--probe-evidence=')).map(x=>x.slice('--probe-evidence='.length));
 const scoutFlags=args.filter(x=>x.startsWith('--scout-transform'));
-a(scoutFlags.length<=1&&(!scoutFlags.length||savedProbeFiles.length>0&&['--scout-transform=timing','--scout-transform=geometry','--scout-transform=contact-lane','--scout-transform=phase-anchor'].includes(scoutFlags[0])),'geometry and timing transforms require saved, source-bound evidence');
+a(scoutFlags.length<=1&&(!scoutFlags.length||savedProbeFiles.length>0&&['--scout-transform=timing','--scout-transform=geometry','--scout-transform=contact-lane','--scout-transform=phase-anchor','--scout-transform=required-cohort'].includes(scoutFlags[0])),'geometry and timing transforms require saved, source-bound evidence');
 const scoutTransform=scoutFlags[0]?.split('=')[1]??'timing';
 if(savedProbeFiles.length)a(!probeProfiles&&args.includes('--quick')&&savedProbeFiles.length<=8&&!args.includes('--alternate-growth')&&!args.includes('--holdout-missing-radius'),'saved probes require --quick and no other probing mode');
 const counterplay=args.includes('--counterplay-witnesses')||!!probeProfiles||savedProbeFiles.length>0;
@@ -202,14 +203,16 @@ for(const d of drafts){
     const lines=fs.readFileSync(path,'utf8').trim().split('\n').map(JSON.parse);
     const row=lines.filter(x=>x.terminal);a(row.length===1,'each evidence file requires one terminal report');return row[0];
    });
-   const evidence=mergeBoundScouts(reports,{stage:n.displayId,base:sourceHash[d.id],manifest});
-   const paths=evidence?lab.buildStates(d,growthOptions):{states:[],errors:[]};
+   const ctx={stage:n.displayId,base:sourceHash[d.id],manifest,damageDigest:manifest.damageProbeSha256};
+   if(cohortScout)a(reports.length===1,'one required pressure capture only');
+   const evidence=cohortScout?null:mergeBoundScouts(reports,ctx);
+   const paths=evidence||cohortScout?lab.buildStates(d,growthOptions):{states:[],errors:[]};
    const required=paths.states.filter(row=>verifiedModes.has(row.mode));
    const canCheck=paths.errors.length===0&&['save','pistol-skills'].every(policy=>required.some(r=>r.policy===policy));
-   const strategyModule=require.resolve(scoutTransform==='geometry'?'./geometry-counterplay.cjs':scoutTransform==='contact-lane'?'./contact-lanes.cjs':scoutTransform==='phase-anchor'?'./phase-anchor.cjs':'./counterplay-candidates.cjs');
+   const strategyModule=require.resolve(scoutTransform==='geometry'?'./geometry-counterplay.cjs':scoutTransform==='contact-lane'?'./contact-lanes.cjs':scoutTransform==='phase-anchor'?'./phase-anchor.cjs':cohortScout?'./required-cohort.cjs':'./counterplay-candidates.cjs');
    const generate=scoutTransform==='geometry'?require(strategyModule).generateGeometryCounterplay:generateCounterplayCandidates;
    const windows=['contact-lane','phase-anchor'].includes(scoutTransform)?require('./contact-separated.cjs').separatedWindows(reports,{stage:n.displayId,base:sourceHash[d.id],manifest,contactDigest:sha256(fs.readFileSync(require.resolve('./damage-attribution.cjs')))}):null;
-   const candidates=!canCheck?[]:windows?(scoutTransform==='phase-anchor'?require(strategyModule).phaseAnchorCandidates:require(strategyModule).contactLaneCandidates)(def,windows,{limit:8}):generate({definition:def,evidence,limit:8});
+   const candidates=!canCheck?[]:cohortScout?require(strategyModule).cohortOptions(def,reports[0],ctx):windows?(scoutTransform==='phase-anchor'?require(strategyModule).phaseAnchorCandidates:require(strategyModule).contactLaneCandidates)(def,windows,{limit:8}):generate({definition:def,evidence,limit:8});
    const reviewed=[];
    for(const item of candidates){
     const proof=lab.audit(d,item.definition,growthOptions);
@@ -220,12 +223,14 @@ for(const d of drafts){
     const sources=phasePrefix?[...new Set(attackRows.flatMap(r=>r.events).map(e=>e.source))]:[item.changes.turret?.id??item.changes.source];
     let gate=proof.errors.some(e=>e.mode!=='extended')?{pass:false,reason:'UNVERIFIED_GROWTH'}:
      judgeCounterplay(required,rows,sources);
+    if(cohortScout&&gate.reason==='NO_OBSERVED_CHANGED_ATTACK')gate={pass:false,reason:'EARLY_RELIEF_ONLY'};
     if(gate.pass&&['geometry','contact-lane','phase-anchor'].includes(scoutTransform)&&rows.some(r=>r.answer?.diagnostic?.pathNearBlocked!==0)){
      gate={pass:false,reason:'AUTHORED_MOVEMENT_TARGETS_OBSTRUCTED'};
     }
     reviewed.push({id:item.id,changes:item.changes,gate,...(phasePrefix?{attackRows}:{}),outcomes:rows.map(r=>({policy:r.policy,active:r.answer?.result??null,idle:r.idle?.result??null,
      activeHpPct:r.answer?.diagnostic?.hpPct??null,idleHpPct:r.idle?.diagnostic?.hpPct??null,
-     activeObstructedTargets:r.answer?.diagnostic?.pathNearBlocked??null}))});
+     activeObstructedTargets:r.answer?.diagnostic?.pathNearBlocked??null,
+     ...(cohortScout?{activeTick:r.answer?.tick??null,contactsBefore1820:(r.answer?.trace??[]).filter(e=>e.event==='lab-damage'&&e.kind==='contact'&&e.tick<1820).reduce((n,e)=>Math.round((n+e.hpRemoved)*100)/100,0)}:{})}))});
     if(gate.pass)break;
    }
    const report={disposition:'not-installable',scoutTransform,selected:null,checked:reviewed.length,reviewed,
