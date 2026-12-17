@@ -18,6 +18,9 @@ for(const {rawId,base,candidate,stage} of chosen){
  block+=`  if(labPreviewMode&&labPreviewFingerprints[${id}]===${hash}&&fingerprint(stageData[${id}])===${hash}){\n   const next={...stageData[${id}],... ${JSON.stringify({spawns,design,...(bossEncounter===undefined?{}:{bossEncounter})})}};\n   stageData[${id}]=next;labPreviewFingerprints[${id}]=fingerprint(next);\n  }\n`;
 }
 let text=src.replace(mark,block+mark);
-a.equal((text.match(/const version="5\.86";/g)||[]).length,1);
-text=text.replace('const version="5.86";','const version="5.87";');
+const versions=[...text.matchAll(/const version="(\d+)\.(\d+)";/g)];
+a.equal(versions.length,1);
+const [declaration,major,minor]=versions[0], next=process.env.DUMSHOT_RELEASE_VERSION??major+'.'+(Number(minor)+1);
+a(/^\d+\.\d+$/.test(next)&&next!==major+'.'+minor,'Supply a new numeric preview version');
+text=text.replace(declaration,'const version="'+next+'";');
 fs.writeFileSync(dest,text,{flag:'wx'});
