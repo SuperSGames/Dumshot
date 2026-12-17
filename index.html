@@ -584,7 +584,7 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
 <script src="/assets/lab/region-catalog-506-v1/region-14-16.js"></script>
 <script src="/assets/lab/region-catalog-506-v1/region-17-18.js"></script>
 <script>const C=(function makeCore(){
-  const version="5.65";
+  const version="5.66";
   const forwardSpeed=48; // World pixels per second; camera travels upward.
   const skills=[{id:"power",name:"공격력",desc:"무기 피해 +15%",price:30},{id:"rapid",name:"연사",desc:"공격 간격 감소",price:35},{id:"speed",name:"이동 속도",desc:"이동 속도 +8%",price:25},{id:"health",name:"체력",desc:"최대 체력 +20",price:30},{id:"armor",name:"방어력",desc:"받는 피해 감소",price:35},{id:"multi",name:"추가 탄환",desc:"발사 탄환 +1",price:55},{id:"regen",name:"회복",desc:"초당 체력 회복 +0.5",price:45},{id:"crit",name:"치명타",desc:"치명타 확률 +8%",price:40}];
   const weapons=[{id:"pistol",name:"권총",damage:24,delay:.27,count:1,spread:.12,price:35},{id:"shotgun",name:"산탄총",damage:10,delay:.8,count:4,spread:.22,price:70},{id:"rifle",name:"기관단총",damage:9,delay:.19,count:1,spread:.08,price:80}];
@@ -20091,6 +20091,14 @@ header b{font-size:26px}header small{font-size:17px}.back{width:58px;height:58px
    const spawns=old.spawns.map(row=>rushers.includes(row[0])?[row[0],"runner",...row.slice(2)]:row);
    const d={...old,spawns,design:{...old.design,roadGuards:{"runner":[471,515,568,747,777,828,1263,1476,1632,1742],"walker":[716,758,851,1192,1436,1493,1661,1690,1764],"clown":[608,1163,1652],"tune":{"hp":[50,54,82],"speed":[1.1,1.06,1],"contact":[2.8,2.5,1]}}}};
    if(fingerprint(d)==="d6eef1ae"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="d6eef1ae";}
+  }
+  // 1-1 mid/late clowns: extra endurance and stronger existing projectiles.
+  if(labPreviewMode&&labPreviewFingerprints["1-1"]==="d6eef1ae"&&fingerprint(stageData["1-1"])==="d6eef1ae"){
+   const old=stageData["1-1"],p=old.design.roadGuards;
+   const spawns=old.spawns.map(row=>row[1]==="clown"&&p.clown.includes(row[0])?[...row.slice(0,4),{...row[4],damageFactor:Math.round(row[4].damageFactor*1.18*10000)/10000}]:row);
+   const tune={...p.tune,hp:[...p.tune.hp.slice(0,2),100]};
+   const d={...old,spawns,design:{...old.design,roadGuards:{...p,tune}}};
+   if(fingerprint(d)==="306b9514"){stageData["1-1"]=d;labPreviewFingerprints["1-1"]="306b9514";}
   }
   const certificateFingerprints=/*CERTIFICATES*/{}/*END_CERTIFICATES*/;
   function fingerprint(d){let h=2166136261;const v=JSON.stringify(d);for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");}
