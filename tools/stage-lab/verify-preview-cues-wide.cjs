@@ -11,12 +11,17 @@ const probeFlags=args.filter(x=>x.startsWith('--profile-probe'));
 a(probeFlags.length<=1&&(!probeFlags.length||probeFlags[0].startsWith('--profile-probe=')),'provide one --profile-probe=name list');
 const {probeShopPlan,PROBE_ROTATIONS}=require('./profile-probe-plan.cjs');
 const extraProfiles=new Set(['weapon','shotgun','rifle','split','skill','mixed',...PROBE_ROTATIONS]);
-const probeProfiles=probeFlags.length?probeFlags[0].slice('--profile-probe='.length).split(',').map(x=>x.trim()):null;
+const requiredPressure=args.includes('--required-pressure');
+if(requiredPressure){
+ a(!probeFlags.length,'required pressure cannot mix with supplemental profiles');
+ a(/^\s*\d+-\d+\s*$/.test(process.env.STAGES??''),'required pressure takes exactly one STAGES target');
+}
+const probeProfiles=requiredPressure?['save','pistol-skills']:probeFlags.length?probeFlags[0].slice('--profile-probe='.length).split(',').map(x=>x.trim()):null;
 if(probeProfiles){
- a(probeProfiles.length>=1&&probeProfiles.length<=3&&new Set(probeProfiles).size===probeProfiles.length&&probeProfiles.every(x=>extraProfiles.has(x)),'probe needs 1–3 distinct nonrequired weapon/skill policies');
+ a(probeProfiles.length>=1&&probeProfiles.length<=3&&new Set(probeProfiles).size===probeProfiles.length&&(requiredPressure||probeProfiles.every(x=>extraProfiles.has(x))),'probe needs 1–3 distinct nonrequired weapon/skill policies');
  a(!process.env.PROPOSALS&&!args.some(x=>['--fail-on-gate','--fail-on-idle','--counterplay-witnesses','--movement-witnesses','--holdout-missing-radius','--alternate-growth'].includes(x)),'profile probes are read-only diagnostics, not proof gates or candidate writers');
 }
-const attribution=args.includes('--damage-attribution');
+const attribution=requiredPressure||args.includes('--damage-attribution');
 const room=args.includes('--warning-room');
 if(room)a(!!probeProfiles,'warning room is read-only');
 const roomProbe=room?require('./warning-room.cjs'):null;
@@ -248,7 +253,7 @@ for(const d of drafts){
    idleAttacks:liveEmissions(row.idle?.trace).slice(0,28)}));
   const evidence=evidenceFor(mandatory);
   const failures=baseline.errors.filter(e=>e.mode!=='extended').map(({policy,reason,predecessor,error})=>({policy,reason,predecessor,error}));
-  terminal(n.displayId,'PROFILE_PROBE_ONLY',{disposition:'not-installable',profiles:probeProfiles,source:manifest,base:sourceHash[d.id],policyPaths:growth.policyPaths,
+  terminal(n.displayId,requiredPressure?'REQUIRED_PRESSURE_ONLY':'PROFILE_PROBE_ONLY',{disposition:'not-installable',profiles:probeProfiles,source:manifest,base:sourceHash[d.id],policyPaths:growth.policyPaths,
    outcomes,failures,combinationEvidence:evidence?{pressureWindows:evidence.active.pressure.length,telegraphedAttacks:evidence.idle.emissions.length}:null,selected:null},
    {gateOK:false,idleOK:false});
   continue;
